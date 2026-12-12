@@ -5,7 +5,7 @@ status: candidate
 sync_with: pcr.zh-CN.md
 ---
 
-# Lower secondary education services, general
+# Campus-based general lower secondary teaching with practical science and design/technology
 
 ## 1. Scope and Applicability
 
@@ -493,9 +493,9 @@ Account for sanitary sewered discharge without assigning segregated educational 
 
 ###### Fossil carbon dioxide to air (`direct_fossil_co2`)
 
-Direct stationary carbon dioxide measured or derived from assigned gas use and a matching technology-specific factor.
+Direct stationary carbon dioxide measured or derived from assigned gas use and a matching technology-specific factor. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study.
 
-- Selected flow: Fossil carbon dioxide to air
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable annual exchange quantity per delivered subject-teaching unit.
 - Value mode: Foreground record (`foreground_record`)

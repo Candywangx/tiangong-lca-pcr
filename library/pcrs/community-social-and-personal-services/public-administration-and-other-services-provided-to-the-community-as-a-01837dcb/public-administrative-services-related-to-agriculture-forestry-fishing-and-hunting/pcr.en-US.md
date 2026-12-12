@@ -401,9 +401,9 @@ If laptop treatment is outside the embodied product dataset, assign documented r
 
 ###### Carbon dioxide, fossil, emitted to air by office gas boiler (`boiler_fossil_co2`)
 
-For qualifying onsite combustion quantify atmospheric fossil CO₂ using the attributed gas load and documented compatible factor. Add other measured or material pollutants as separate elementary exchanges.
+For qualifying onsite combustion quantify atmospheric fossil CO₂ using the attributed gas load and documented compatible factor. Add other measured or material pollutants as separate elementary exchanges. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory.
 
-- Selected flow: Carbon dioxide, fossil, emitted to air by office gas boiler
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from `cp_office` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -412,7 +412,7 @@ For qualifying onsite combustion quantify atmospheric fossil CO₂ using the att
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_office`
-- Sources: `fc-annual-2025-26`, `eu-pef-2021`
+- Sources: `epa-ghg-hub-2024`
 
 ## 7. Allocation and Co-product Handling
 
@@ -471,8 +471,8 @@ For qualifying onsite combustion quantify atmospheric fossil CO₂ using the att
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Gate-bounded foreground inventory of an authority licensing service |
-| downstream_use | One item of the eligible licensing service in an upstream or standalone LCA with the same functional qualifiers |
+| dataset_role | secondary_dataset representing case-level Forestry Commission administration through first issue of a woodland tree felling licence |
+| downstream_use | Link one qualifying first-issue service as an administrative input in a downstream woodland management or project LCA, or assess that service in a standalone study. Match the jurisdiction, statutory route, issue evidence and workflow scope. |
 | allowed_use | Comparable Forestry Commission first-issue service of an evidenced historical or contemporary workflow with case-level foreground boundaries and separate physical supplies |
 | excluded_use | Proxy for all forestry or 91131 administration, resource factors from the 2018 approval map, timber production, general environmental consent or control after issue |
 | required_metadata | Jurisdiction, legal and workflow edition, case and authorization key, approved scope, issue availability evidence and channel, actual conditions/work, periods and cohort, shared driver and supplier coverage |
@@ -493,3 +493,4 @@ For qualifying onsite combustion quantify atmospheric fossil CO₂ using the att
 | fc-annual-2025-26 | official_guidance | Forestry Commission Annual Report and Accounts 2025–26, Sustainability (PDF pp. 24–25, printed pp. 21–22). https://assets.publishing.service.gov.uk/media/6a54f8392467584757371e49/E03631961_Forestry_Commission_ARA_2025-26_ACCESSIBLE.pdf | Agency, landlord and shared-estate energy and travel coverage. The Core Forestry Commission estate is not independently occupied or apportioned by the landlord report. Group totals do not measure this licence. |
 | eu-pef-2021 | official_guidance | European Commission Recommendation (EU) 2021/2279, consolidated Annex I, §§3.2.1, 4.4.3–4.4.4 and 4.5. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | Function, transport, capital relevance and physical attribution methods; use measured local sources. |
 | itu-l1410-2024 | standard | ITU-T Recommendation L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en | Disjoint ICT hosting, supplier operations, equipment and covered stages; no numerical defaults. |
+| epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |

@@ -5,7 +5,7 @@ status: candidate
 sync_with: pcr.zh-CN.md
 ---
 
-# Upper secondary education services, technical and vocational
+# Vila Nova de Poiares upper secondary automotive mechatronics programme
 
 ## 1. Scope and Applicability
 

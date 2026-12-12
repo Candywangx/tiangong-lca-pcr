@@ -452,10 +452,12 @@ process_inventory:
       elementary:
         - row_id: visit_gas_release
           role: "Fossil carbon dioxide to air"
-          name: "Fossil carbon dioxide to air"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "For fuel modelled as separately supplied to a scheme-operated vehicle, record or derive the fossil tailpipe carbon dioxide from vehicle fuel detail using supported factors. Omit the duplicate where the selected transportation dataset already includes it."
+          description: "For fuel modelled as separately supplied to a scheme-operated vehicle, record or derive the fossil tailpipe carbon dioxide from vehicle fuel detail using supported factors. Omit the duplicate where the selected transportation dataset already includes it. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory."
           amount:
             expression: "Use attributable quantity per reference flow from cp_visit."
             value_mode: "calculated_value"
@@ -467,8 +469,7 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_visit
               source_ids:
-                - uk-site-visit-protocol
-                - wales-environmental-data-guide
+                - epa-ghg-hub-2024
             ranges: []
   - id: p_panel
     label: "Accreditation panel deliberation"
@@ -834,10 +835,12 @@ process_inventory:
       elementary:
         - row_id: office_gas_release
           role: "Fossil carbon dioxide to air"
-          name: "Fossil carbon dioxide to air"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Where on-site boiler fuel is separately modelled, derive the attributable fossil occupant-heating carbon dioxide from fuel records and matched combustion factors. Do not double count bundled on-site combustion."
+          description: "Where on-site boiler fuel is separately modelled, derive the attributable fossil occupant-heating carbon dioxide from fuel records and matched combustion factors. Do not double count bundled on-site combustion. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory."
           amount:
             expression: "Use attributable quantity per reference flow from cp_assets."
             value_mode: "calculated_value"
@@ -849,8 +852,7 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_assets
               source_ids:
-                - wales-environmental-data-guide
-                - pef-physical-causality
+                - epa-ghg-hub-2024
             ranges: []
 allocation_rules:
   - rule_id: a_cohort
@@ -938,7 +940,7 @@ dataset_production:
       flow_role: "First Full Accreditation outcome and formal notification"
       record_type: "Panel determination and secure notification event ledger"
       raw_fields: "Stable venue key including prior key history, official status, final decision identifier and award scope, notice recipient, actual first communication timestamp and channel, confirmations and retries, retention clock, complete route version, notice consumed resources"
-      collection_method: "Use the venue key to link the panel’s final award scope to the dated record of the first authorized notice sent or made available for that venue. Reconcile duplicate transmissions, corrections and resubmissions for the same venue. In group dossiers, record the match for each venue counted. Maintain closed no-output, pending and carry-forward registers. Use the public register to corroborate listed accreditation status. Count one item per unique venue at first delivered Full Accreditation under this route. Normalize all attributable closed cohort activities per reference flow after resolving carry-forward and confirming a positive output count."
+      collection_method: "Use the venue key to link the panel’s final award scope to the dated record of the first authorized notice sent or made available for that venue. Reconcile duplicate transmissions, corrections and resubmissions for the same venue. In group dossiers, record the match for each venue counted. Maintain closed no-output, pending and carry-forward registers. Apply the Decision panel and Award letter stages in the first-application guide. Record the public register's review date separately from the first notification timestamp established by the sent letter or portal notice. Count one item per unique venue at first delivered Full Accreditation under this route. Normalize all attributable closed cohort activities per reference flow after resolving carry-forward and confirming a positive output count."
       unit: "item, kWh and GB"
       frequency: "Each dissent, deferral, closure, qualifying notification and reissue, plus cohort closing reconciliation"
       temporal_coverage: "Trace across reporting intervals from entry through first delivery or documented final closure"
@@ -1042,8 +1044,8 @@ validation_rules:
       - uk-site-visit-protocol
       - uk-2026-transition-announcement
 published_dataset_profile:
-  dataset_role: "Attributional life cycle inventory for delivery of one first Full Accreditation administrative outcome for an eligible Welsh museum venue."
-  downstream_use: "Link equivalent accreditation services with the same 2018 Standard route, delivery rule, accounting for closed entry work and compatible report periods."
+  dataset_role: "Attributional secondary_dataset representing the first formal notification of Full Accreditation for an eligible Welsh museum venue."
+  downstream_use: "Link one administrative accreditation service as a downstream input in a museum organisation or project LCA. Match the 2018 Standard route, first-notice delivery rule, treatment of closed entry work and reporting periods."
   allowed_use: "Use documented first-entry public route evidence and disclosed mix or separately measured assessment and panel modes."
   excluded_use: "Routine museum provision or facility environmental declaration, grant administration, private certification, and venue returns or approvals under an unverified standard."
   required_metadata: "Reference venue and authority scope, version, first delivery gate, cohort closure accounting, ledger evidence, shared assets and supplier coverage."
@@ -1057,7 +1059,7 @@ data_sources:
   - id: "uk-first-application"
     type: "official_guidance"
     reference: "[UK Accreditation Partnership eligibility and first application guide, November 2024, PDF pp. 3, 10–11 and 13–17](https://www.gov.wales/sites/default/files/publications/2025-10/Museum-accreditation-eligibility-guidance.pdf)"
-    used_for: "Confirms eligibility before panel appraisal, single-venue or group file, formal first decision notification and follow-on certificate."
+    used_for: "Establishes first-application eligibility and scope, and on PDF p. 16 (printed p. 15) distinguishes the panel decision, the outcome letter sent by email or Grantium, and the later award certificate."
   - id: "uk-2018-standard"
     type: "standard"
     reference: "[UK Museum Accreditation Standard, November 2018, PDF pp. 2–7](https://www.gov.wales/sites/default/files/publications/2019-05/museum-accreditation-scheme-standard.pdf)"
@@ -1098,9 +1100,13 @@ data_sources:
     type: "method_factor"
     reference: "[Commission Recommendation (EU) 2021/2279, Annex I §§4.4.3, 4.4.4 and 4.5](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230)"
     used_for: "Physical travel accounting, capital goods screening, subdivision and physically related allocation principles."
+  - id: "epa-ghg-hub-2024"
+    type: "method_factor"
+    reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
+    used_for: "Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Table 2 illustrates direct mobile CO₂ per fuel unit, and Tables 3–5 distinguish other combustion gases. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f9b18f64c303e526cf5ad285704699ed344a5f202dccd19b46581934d2df26d0"
+  source_sha256: "sha256:c0da5f5f8fcf0346aaed708949db7cdb4175a33a38650ac98ddc462214ce5521"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6179"
@@ -1151,15 +1157,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34398"
+    - unit_id: "normative_35014"
       family: "allocation"
       span:
         start:
-          offset: 34398
+          offset: 35014
           line: 613
           column: 1
         end:
-          offset: 37914
+          offset: 38530
           line: 623
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_cohort | Cohort denominator and traceable application history | Group entrants by a declared intake window, authority and declared route. Include all same-service initial entries after receipt, including entries ultimately closed without an eligible delivered notice. Let their attributable qualifying work or unsuccessful pursuit remain in that cohort. Trace repeat submissions to the same venue using prior case keys and dates. No duplicate output for revised submissions, corrected letters, duplicated channels, deferred panel reappearances or a subsequently issued certificate. A later genuinely different venue is assessed separately. | uk-first-application, pef-physical-causality |\n| a_group | One group file and multiple venues | When group policy or a national operator's service-wide evidence is reviewed centrally, identify the activity once, link each venue actually receiving it and allocate the common part by documented compatible record review or support workload. Keep each venue's site visit and specific review direct. Retain both in-scope and other actual beneficiaries in the driver denominator. For each counted venue, match the group decision’s award scope and the dated first-notice evidence to that venue. | uk-first-application, pef-physical-causality |\n| a_panel | Committee and supporting shared resources | Assign logged venue-specific reading, moderation and discussion directly where possible. Subdivide fixed meeting time, room demand and platform use wherever supported. Allocate the remaining common activity by compatible minutes or other documented physical demand across every actual case and purpose in that pool, including deferrals, unsuccessful cases, later returns, provisional reviews and cases from other jurisdictions if present. Allocate one shared leg or trip once to its actual purposes before allocating to cases. Pay, grant amounts or count of favorable decisions are unsuitable driver substitutes. | uk-first-application, welsh-assessment-procurement, pef-physical-causality |\n| a_relation | Utility, device and supplier pools | Where direct measurements are absent, connect the pool to its underlying use. Use occupied area-time for HVAC or office allocations where supported, device usage for terminals, and measurable compute/storage/network drivers for hosted work. Treat an outsourced package as the reporting basis or subdivide by supplier records. Shared resource denominator covers its full measuring window and all physical uses, without output eligibility restriction. Reconcile direct allocations, residual shares and any measured idle/unassigned residual to the original total. | wales-environmental-data-guide, pef-physical-causality |\n| a_assets | Complete asset service life | For every modelled estate asset, laptop or hosting asset, define the physical asset and supported total service-life use on one compatible basis. Reconcile use by the studied cohort, other actual users, supported future use and explicit remaining residual over that service life. Lifetime asset equivalents across uses must reconcile to the allocated physical asset stock, with no rebooking on replacement or transfer. Update replacement, maintenance, renovation, retirement and collection once when observed. An unsupported service life or unallocated residual with material effect requires disclosure and completeness review. | pef-physical-causality |\n\n"
@@ -1179,11 +1185,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34398
+              offset: 35014
               line: 613
               column: 1
             end:
-              offset: 34438
+              offset: 35054
               line: 613
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1199,15 +1205,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49657"
+    - unit_id: "normative_50425"
       family: "validation"
       span:
         start:
-          offset: 49657
+          offset: 50425
           line: 653
           column: 1
         end:
-          offset: 51669
+          offset: 52437
           line: 662
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_identity | Output gate | Verify one venue identifier, eligibility link, dated application receipt and documented completion against the applicable 2018 Standard. Match that venue to the scope of the final Full Accreditation decision and dated dispatch or portal evidence of its first official notification. If documentary evidence conflicts, hold the output count until reconciled. Use the public register and recipient announcements as corroboration of accreditation status. | uk-first-application, wales-accreditation-register |\n| v_counts | Cohort closure | Reject duplicate venue-level outputs, or a numerator compiled from a different intake cohort or route. Count exactly zero for unsuccessful or unresolved outcomes. Reconcile closure or carry-forward for every initial application, including activities before and after a pending year boundary. A cohort with no positive outputs can report burdens only and must not report a per-reference inventory. | uk-first-application, pef-physical-causality |\n| v_resource | Physical closure | Reject negative residuals, nonpositive shared driver totals for allocated activities, duplicated supplier inputs, mismatched driver units and unsupported zero trip or supplier values. Check asset service-life shares close on a single basis and record material unresolved allocations. A negative or unknown amount remains unresolved rather than being substituted by zero. | wales-environmental-data-guide, pef-physical-causality |\n| v_modes | Casework comparability | Verify report and data marking the assessment and panel modes as actually delivered. Report evidence for a desk/onsite mix if applicable and disclose strata, hours, trip coverage and providers separately. Reassess applicability if the case follows a revised procedure, is a return, or offers an unverified partial or positive status surrogate. | uk-site-visit-protocol, uk-2026-transition-announcement |\n\n"
@@ -1227,11 +1233,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49657
+              offset: 50425
               line: 653
               column: 1
             end:
-              offset: 49679
+              offset: 50447
               line: 653
               column: 23
           text: "## 9. Validation Rules"
@@ -1329,118 +1335,118 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_34398"
+      unit_id: "normative_35014"
       source_span:
         start:
-          offset: 34511
+          offset: 35127
           line: 617
           column: 1
         end:
-          offset: 35203
+          offset: 35819
           line: 617
           column: 693
     - pointer: "/allocation_rules/1"
       rule_id: "a_group"
       identity_kind: "explicit"
-      unit_id: "normative_34398"
+      unit_id: "normative_35014"
       source_span:
         start:
-          offset: 35204
+          offset: 35820
           line: 618
           column: 1
         end:
-          offset: 35794
+          offset: 36410
           line: 618
           column: 591
     - pointer: "/allocation_rules/2"
       rule_id: "a_panel"
       identity_kind: "explicit"
-      unit_id: "normative_34398"
+      unit_id: "normative_35014"
       source_span:
         start:
-          offset: 35795
+          offset: 36411
           line: 619
           column: 1
         end:
-          offset: 36542
+          offset: 37158
           line: 619
           column: 748
     - pointer: "/allocation_rules/3"
       rule_id: "a_relation"
       identity_kind: "explicit"
-      unit_id: "normative_34398"
+      unit_id: "normative_35014"
       source_span:
         start:
-          offset: 36543
+          offset: 37159
           line: 620
           column: 1
         end:
-          offset: 37214
+          offset: 37830
           line: 620
           column: 672
     - pointer: "/allocation_rules/4"
       rule_id: "a_assets"
       identity_kind: "explicit"
-      unit_id: "normative_34398"
+      unit_id: "normative_35014"
       source_span:
         start:
-          offset: 37215
+          offset: 37831
           line: 621
           column: 1
         end:
-          offset: 37912
+          offset: 38528
           line: 621
           column: 698
     - pointer: "/validation_rules/0"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_49657"
+      unit_id: "normative_50425"
       source_span:
         start:
-          offset: 49752
+          offset: 50520
           line: 657
           column: 1
         end:
-          offset: 50286
+          offset: 51054
           line: 657
           column: 535
     - pointer: "/validation_rules/1"
       rule_id: "v_counts"
       identity_kind: "explicit"
-      unit_id: "normative_49657"
+      unit_id: "normative_50425"
       source_span:
         start:
-          offset: 50287
+          offset: 51055
           line: 658
           column: 1
         end:
-          offset: 50762
+          offset: 51530
           line: 658
           column: 476
     - pointer: "/validation_rules/2"
       rule_id: "v_resource"
       identity_kind: "explicit"
-      unit_id: "normative_49657"
+      unit_id: "normative_50425"
       source_span:
         start:
-          offset: 50763
+          offset: 51531
           line: 659
           column: 1
         end:
-          offset: 51226
+          offset: 51994
           line: 659
           column: 464
     - pointer: "/validation_rules/3"
       rule_id: "v_modes"
       identity_kind: "explicit"
-      unit_id: "normative_49657"
+      unit_id: "normative_50425"
       source_span:
         start:
-          offset: 51227
+          offset: 51995
           line: 660
           column: 1
         end:
-          offset: 51667
+          offset: 52435
           line: 660
           column: 441
   diagnostics:
@@ -1470,26 +1476,26 @@ normative_context:
           column: 162
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34398"
+      unit_id: "normative_35014"
       source_span:
         start:
-          offset: 34398
+          offset: 35014
           line: 613
           column: 1
         end:
-          offset: 34438
+          offset: 35054
           line: 613
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49657"
+      unit_id: "normative_50425"
       source_span:
         start:
-          offset: 49657
+          offset: 50425
           line: 653
           column: 1
         end:
-          offset: 49679
+          offset: 50447
           line: 653
           column: 23
 projection_metadata:
@@ -1499,5 +1505,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f9b18f64c303e526cf5ad285704699ed344a5f202dccd19b46581934d2df26d0"
-  generated_content_sha256: "sha256:1603e1aad2839feb927673866990a537e2386a317eb596acac8c5653ed0d9b27"
+    sha256: "sha256:c0da5f5f8fcf0346aaed708949db7cdb4175a33a38650ac98ddc462214ce5521"
+  generated_content_sha256: "sha256:898e3881b2b2d29288a2f5587e323a14e624c4703c9b6e70e36a8e75a174170c"

@@ -5,7 +5,7 @@ status: candidate
 sync_with: pcr.zh-CN.md
 ---
 
-# Upper secondary education services, general
+# In-person two-year A-level programmes with OCR Chemistry A in England
 
 ## 1. Scope and Applicability
 
@@ -562,9 +562,9 @@ Use the verified common sanitary route, separate from technical laboratory efflu
 
 ###### Fossil carbon dioxide to air from stationary gas combustion (`campus_co2`)
 
-Derive the applicable direct species exchange from actual combustion and compatible data. Keep upstream gas and purchased electricity distinct.
+Derive the applicable direct species exchange from actual combustion and compatible data. Keep upstream gas and purchased electricity distinct. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study.
 
-- Selected flow: Fossil carbon dioxide to air from stationary gas combustion
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)

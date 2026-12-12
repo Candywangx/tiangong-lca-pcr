@@ -611,10 +611,12 @@ process_inventory:
       elementary:
         - row_id: facility_co2
           role: "Fossil carbon dioxide to air"
-          name: "Fossil carbon dioxide to air"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Include measured or supported separately calculated emissions if gas combustion occurs within the assigned office boundary. Do not repeat combustion already characterised in an upstream heat profile."
+          description: "Include measured or supported separately calculated emissions if gas combustion occurs within the assigned office boundary. Do not repeat combustion already characterised in an upstream heat profile. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory."
           amount:
             expression: "Attributable quantity from cp_site per reference flow."
             value_mode: "calculated_value"
@@ -626,8 +628,7 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_site
               source_ids:
-                - spu-ghg-2022
-                - eu-pef-2021
+                - epa-ghg-hub-2024
             ranges: []
         - row_id: facility_ch4
           role: "Methane to air"
@@ -938,9 +939,13 @@ data_sources:
     type: "standard"
     reference: "ITU-T L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9, PDF pp. 45 and 59. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
     used_for: "ICT service delivery and separate host, provider and equipment boundary categories. No quantitative provider defaults adopted."
+  - id: "epa-ghg-hub-2024"
+    type: "method_factor"
+    reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
+    used_for: "Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:928843570d96ac7391d595174d7ba3f518faf0df5dc1000be763e7a4efff60b6"
+  source_sha256: "sha256:44e288d4ae4b38ce96b9341516ed4af26337c20cfcb89d4866f6df87e95d6e05"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7043"
@@ -991,15 +996,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32082"
+    - unit_id: "normative_32419"
       family: "allocation"
       span:
         start:
-          offset: 32082
+          offset: 32419
           line: 507
           column: 1
         end:
-          offset: 34252
+          offset: 34589
           line: 515
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_shared | case operations and co-delivery | Assign direct measurements to eligible actions and stage lineage first. From each well-defined shared period pool remove directly assigned quantities, divide the remaining quantity by physical driver totals across all beneficiaries and apply the eligible share. Document each split or exclusion for concurrent drainage, wastewater, building, fire or construction decisions and other work. Where a material shared quantity cannot be separated, the combined case or pool is unavailable for this narrow unit. | spu-wtr440-2026, eu-pef-2021 |\n| lifecycle_shares | shared assets and purchased platforms | Use a consistent physical lifetime driver by asset and phase and multiply relevant per-asset manufacture, replacement, maintenance and retirement inventories by the eligible share. Match device-hours for workstation or assigned equipment, comparable capacity-time for hosting, and occupied or assigned zone area-time for office space. Document service dates, replacement, shared use, attributable reserve/idle capacity and expected remaining life. Reconcile period case / other uses / assigned idle to total covered use and reconcile the full lifetime ledger including past, study and forecast use. Remove embedded capital and operating stages supplied elsewhere before adding separate quantities. | eu-pef-2021, itu-l1410-2024 |\n| nonoutput_work | declined, incomplete and carried cases | Keep negative, existing-only, contract, still-open, canceled, repeated and inseparable combined case work visible in the receipt and resource ledger. Link and include pre-issue work and corrections of the same case that later delivers the eligible outcome. Do not charge directly traceable work of another outcome to a positive case. Allocate genuinely shared administration across all beneficiaries, track carry-in and carry-out explicitly, and reconcile unassigned residuals. Preserve one output even if internally rerouted or reissued for unchanged scope. | spu-development-2019, spu-wtr440-2026, eu-pef-2021 |\n\n"
@@ -1019,11 +1024,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32082
+              offset: 32419
               line: 507
               column: 1
             end:
-              offset: 32122
+              offset: 32459
               line: 507
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1039,15 +1044,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_48000"
+    - unit_id: "normative_48337"
       family: "validation"
       span:
         start:
-          offset: 48000
+          offset: 48337
           line: 549
           column: 1
         end:
-          offset: 49526
+          offset: 49863
           line: 557
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| valid_first_issue | reference product | Reject a dataset unless there is evidence of competent authority and an eligible first released standard approval for new residential domestic service on existing mains without a system change. Reject a generic request, an unissued favorable recommendation, unchanged existing-service or no-service approval, expired reissue, contract or refusal. Reject a mixed case without separately traceable water decision and resource shares. | spu-development-2019, spu-wac-2018, spu-wtr440-2026 |\n| valid_case_count | case and normalization | Require nonzero reconciled N from deduplicated first issues and matching activity records across periods. Reject page, dwelling, parcel, fee, contracted volume or case activity as a substitute count. Reject the same authority case in two cohorts and cases without traceable linkage to the issue event. | spu-development-2019, spu-wac-2018, eu-pef-2021 |\n| valid_scope_and_shares | inventory and allocations | Reject material unassigned quantities, time/asset scope gaps and duplicated authority-supplier burdens. Require same-scope shared and lifetime denominators, tracked negative/outside/carryover uses, embedded stage reconciliation and disclosed unknowns and positive absence evidence. Do not include residential consumption, mains operations or independent construction in this administrative product. | spu-ghg-2022, eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -1067,11 +1072,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 48000
+              offset: 48337
               line: 549
               column: 1
             end:
-              offset: 48022
+              offset: 48359
               line: 549
               column: 23
           text: "## 9. Validation Rules"
@@ -1143,79 +1148,79 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_shared"
       identity_kind: "explicit"
-      unit_id: "normative_32082"
+      unit_id: "normative_32419"
       source_span:
         start:
-          offset: 32195
+          offset: 32532
           line: 511
           column: 1
         end:
-          offset: 32785
+          offset: 33122
           line: 511
           column: 591
     - pointer: "/allocation_rules/1"
       rule_id: "lifecycle_shares"
       identity_kind: "explicit"
-      unit_id: "normative_32082"
+      unit_id: "normative_32419"
       source_span:
         start:
-          offset: 32786
+          offset: 33123
           line: 512
           column: 1
         end:
-          offset: 33576
+          offset: 33913
           line: 512
           column: 791
     - pointer: "/allocation_rules/2"
       rule_id: "nonoutput_work"
       identity_kind: "explicit"
-      unit_id: "normative_32082"
+      unit_id: "normative_32419"
       source_span:
         start:
-          offset: 33577
+          offset: 33914
           line: 513
           column: 1
         end:
-          offset: 34250
+          offset: 34587
           line: 513
           column: 674
     - pointer: "/validation_rules/0"
       rule_id: "valid_first_issue"
       identity_kind: "explicit"
-      unit_id: "normative_48000"
+      unit_id: "normative_48337"
       source_span:
         start:
-          offset: 48095
+          offset: 48432
           line: 553
           column: 1
         end:
-          offset: 48624
+          offset: 48961
           line: 553
           column: 530
     - pointer: "/validation_rules/1"
       rule_id: "valid_case_count"
       identity_kind: "explicit"
-      unit_id: "normative_48000"
+      unit_id: "normative_48337"
       source_span:
         start:
-          offset: 48625
+          offset: 48962
           line: 554
           column: 1
         end:
-          offset: 49024
+          offset: 49361
           line: 554
           column: 400
     - pointer: "/validation_rules/2"
       rule_id: "valid_scope_and_shares"
       identity_kind: "explicit"
-      unit_id: "normative_48000"
+      unit_id: "normative_48337"
       source_span:
         start:
-          offset: 49025
+          offset: 49362
           line: 555
           column: 1
         end:
-          offset: 49524
+          offset: 49861
           line: 555
           column: 500
   diagnostics:
@@ -1245,26 +1250,26 @@ normative_context:
           column: 272
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32082"
+      unit_id: "normative_32419"
       source_span:
         start:
-          offset: 32082
+          offset: 32419
           line: 507
           column: 1
         end:
-          offset: 32122
+          offset: 32459
           line: 507
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_48000"
+      unit_id: "normative_48337"
       source_span:
         start:
-          offset: 48000
+          offset: 48337
           line: 549
           column: 1
         end:
-          offset: 48022
+          offset: 48359
           line: 549
           column: 23
 projection_metadata:
@@ -1274,5 +1279,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:928843570d96ac7391d595174d7ba3f518faf0df5dc1000be763e7a4efff60b6"
-  generated_content_sha256: "sha256:cc0e4a3d2472ef4416f632bf91e8b1e77a3622df2e35ba4b92012892ee7e2c86"
+    sha256: "sha256:44e288d4ae4b38ce96b9341516ed4af26337c20cfcb89d4866f6df87e95d6e05"
+  generated_content_sha256: "sha256:69105bdf4ba6c6dbba3f50d9412f32e63ed6e8c2da8477e25f7893ebb9102221"

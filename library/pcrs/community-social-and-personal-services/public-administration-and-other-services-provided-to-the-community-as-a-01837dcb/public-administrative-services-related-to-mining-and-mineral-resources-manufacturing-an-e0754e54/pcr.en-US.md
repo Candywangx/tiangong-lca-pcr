@@ -461,9 +461,9 @@ Use weighed or documented tablet waste and documented treatment disposition when
 
 ###### Carbon dioxide, fossil, to air from inspection vehicle exhaust (`op_tailpipe_fossil_co2`)
 
-Record fossil CO₂ from the attributed authority fleet fuel using compatible fuel- and technology-specific data. Keep direct exhaust outside electricity and upstream petrol supply profiles covering production alone. Add other actual material emitted constituents individually.
+Record fossil CO₂ from the attributed authority fleet fuel using compatible fuel- and technology-specific data. Keep direct exhaust outside electricity and upstream petrol supply profiles covering production alone. Add other actual material emitted constituents individually. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory.
 
-- Selected flow: Carbon dioxide, fossil, to air from inspection vehicle exhaust
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from `cp_route` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -472,7 +472,7 @@ Record fossil CO₂ from the attributed authority fleet fuel using compatible fu
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_route`
-- Sources: `bd-environment-2025`, `eu-pef-2021`
+- Sources: `epa-ghg-hub-2024`
 
 ## 7. Allocation and Co-product Handling
 
@@ -531,8 +531,8 @@ Record fossil CO₂ from the attributed authority fleet fuel using compatible fu
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Foreground regulatory service inventory per distinct first ordinary occupation permit |
-| downstream_use | Study or background use for one compatible newly built domestic block service under comparable authority, route and gate |
+| dataset_role | secondary_dataset representing the authority’s regulatory administration from formal BA13 receipt through first documented availability of a distinct ordinary occupation permit for one newly built domestic block |
+| downstream_use | Link one qualifying permit administration service in a downstream building or project LCA, or use the same service in a standalone study. Match the authority, BA13 route, domestic block scope and first documented availability gate. |
 | allowed_use | Verified BA13-to-first ordinary availability with separately identifiable public administrative work, measured resources and an independently confirmed complete domestic block |
 | excluded_use | Other construction services, official or private completion tests as standalone products, building operation, inspection after first issue, all CPC 91133 and use of 28 Bonham Road document facts as environmental defaults |
 | required_metadata | Authority, case and approved block, ordinance and actual workflow version, BA13 link and original ordinary permit, first availability and issue channel, actual consultation and site work, cohort, supplier and shared resource measures |
@@ -553,3 +553,4 @@ Record fossil CO₂ from the attributed authority fleet fuel using compatible fu
 | bd-environment-2025 | official_guidance | Buildings Department Environmental Report 2025, printed pp. 17–18, 21–25 and 27. https://www.bd.gov.hk/doc/en/resources/codes-and-references/notices-and-reports/env_reports/EnvironmentalReport2025e.pdf | Department office energy, self-consumed solar power, public-service fleet, chargers shared across building users, hosted/cloud and site device activities, consumables and waste. Department values are not per-permit ranges or technology defaults. |
 | eu-pef-2021 | official_guidance | European Commission Recommendation (EU) 2021/2279, corrected Annex I, §§3.2.1, 4.4.3–4.4.4 and 4.5. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | Functional and reference units, transport and capital relevance and causal attribution. Retain local physical data. |
 | itu-l1410-2024 | standard | ITU-T Recommendation L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en | Hosted platforms and network/server allocation, provider boundary and prevention of stage double counting. No service quantity defaults. |
+| epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 2 illustrates direct mobile CO₂ per fuel unit, and Tables 3–5 distinguish other combustion gases. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |

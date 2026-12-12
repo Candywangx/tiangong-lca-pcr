@@ -277,7 +277,7 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "If used in printing review materials, attribute actual black toner consumed from cartridge mass records or verified yield matched to the print job. Record other consumables independently."
           amount:
-            expression: "Attributable quantity per reference flow from cp_material."
+            expression: "Use measured toner consumption from cartridge records. Where estimating from yield, multiply the verified consumed toner mass per printed side for the actual cartridge and comparable coverage by the attributed printed sides including reruns. Divide attributed mass by eligible decisions."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -303,7 +303,7 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Weigh confidential paper transferred for secure destruction within the gate and match treatment evidence. Avoid accounting for confidential papers retained for post-notice management twice."
           amount:
-            expression: "Attributable quantity per reference flow from cp_material."
+            expression: "Use the net weighed office-paper mass on a secure destruction transfer record in cp_material. If collected in a shared batch, attribute the evidenced share within the gate and divide by eligible decisions."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -424,7 +424,7 @@ process_inventory:
           property_unit: "Volume / L"
           description: "If the panel buys this beverage alone, meter quantity actually delivered, including attributable spoilage, and match supplier preparation coverage. Other refreshments, packaging or catering items need separate actual exchange rows."
           amount:
-            expression: "Attributable quantity per reference flow from cp_material."
+            expression: "Use delivered litres on the supplier docket or the measured delivered volume, including the portion delivered and subsequently spoiled. For a shared panel use the evidenced meeting share before dividing by eligible decisions."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -1010,7 +1010,7 @@ data_sources:
     used_for: "General transport, infrastructure significance and physical allocation principles"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:90c80d4ebe8378f31efcfb8f1aa3a2fd53a246e3e69f314d2bb5873280c84110"
+  source_sha256: "sha256:69e77b14498f5e2e5cb993afa98fd73a8176e5f5fee56f7fec1bf5e1e32ff69f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5699"
@@ -1061,15 +1061,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31383"
+    - unit_id: "normative_31922"
       family: "allocation"
       span:
         start:
-          offset: 31383
+          offset: 31922
           line: 563
           column: 1
         end:
-          offset: 34776
+          offset: 35315
           line: 574
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_docket | Shared panel and unclosed proposals | Trace proposal-specific reviewer work, panel slots, supplement tasks and decision checks. Assign panel discussion by documented agenda time and active reviewer duty when these factors explain resource consumption. Spread necessary common orientation, breaks and room reservation across every benefiting agenda item using matched work minutes or a justified service-use key. Include out-of-scope and incomplete cases in applicable shared-pool driver totals and retain their distinct shares. | nsf-peer-panel, ec-pef-2021 |\n| a_review | External work and conflicts | Assign expert reading, comments and portal activity to the actual commissioned case. A replacement review contributes actual work. Where an expert was recused, record the real presence, no participation in discussion, and device or reservation status. Retain attempted preparatory work with its case where incurred. Do not treat headcount times scheduled hours as measured compute or electricity. | nsf-pappg-2024, itu-l1410-2024 |\n| a_mobility | Trip, venue and accommodation | Assign dedicated legs directly to the panel they serve. For a multi-purpose trip or a single visit spanning several panels, distinguish incremental and shared legs using the actual travel purpose, participant duty time and panel activity. First allocate to the visits that caused the itinerary and then to cases using the panel service driver. Record non-panel shares and reconcile traveller distance, room-nights and any real catering to complete records. Compare plausible drivers if shared travel attribution materially changes the result. | nsf-peer-panel, ec-pef-2021 |\n| a_compute | Shared networks, premises and platforms | Isolate the dedicated work first, including separately metered energy. Choose a driver matching the remaining pool. Active endpoint hours can explain local devices, metered job energy or evidenced resource usage can explain portal operation, and matched transmission or access time can explain selected network components. Use occupied area-time only for compatible premises loads. Record site and interval boundaries and check provider inventories for already included venue utilities, hardware, network or hosting components. | itu-l1410-2024, ec-pef-2021 |\n| a_stock | Durable asset lifetime | Reconcile each material laptop, server or premises stock unit across workstreams. Use the eligible case’s driver and the full useful lifetime driver for the equivalent asset. Include observed uses and justified future uses, non-grant duties and an explicit treatment of reserved or idle capacity. Assign the same manufacturing, maintenance and treatment inventories only once. Close actual, forecast and residual asset shares to the complete stock unit with sensitivity to use and replacement. | itu-l1410-2024, ec-pef-2021 |\n| a_results | One outcome and other services | Reviews, minutes and notice copies are constituent outputs of one decision service. Separately account other funding programmes, appeals and large infrastructure reviews. Never allocate shared burdens by award value, reviewer compensation or likelihood of success. Do not apply avoided-research credits for a decline or benefits credits for an award. | nsf-pappg-2024, ec-pef-2021 |\n\n"
@@ -1089,11 +1089,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31383
+              offset: 31922
               line: 563
               column: 1
             end:
-              offset: 31423
+              offset: 31962
               line: 563
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1109,15 +1109,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43950"
+    - unit_id: "normative_44489"
       family: "validation"
       span:
         start:
-          offset: 43950
+          offset: 44489
           line: 605
           column: 1
         end:
-          offset: 45986
+          offset: 46525
           line: 614
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_complete_case | Output recognition | Reject a decision count without unique full-proposal identity, recorded qualifying panel review, authorized disposition and observed first-notice transmission. A draft or pending recommendation, compliance return, withdrawal and appeal decision fail the qualifying gate. Preserve their physical efforts in attributable ledgers or a separate scope. | nsf-pappg-2024 |\n| v_scope_and_mode | Coverage and mix | Require evidence of actual travel, rooms and connectivity per mode and declare their included providers and stage coverage. For hybrid or partly rescheduled panels, tag each participant session and agenda interval as on-site or remote. Report venue occupation and attributable itinerary or accommodation separately from remote endpoint, platform and network use. Assign shared reservations once using the physical drivers of the matched resource pool. Virtual session attendance alone is insufficient for a claim of zero travel. Reject funded-only normalizations that pool all cases without consistent and disclosed attribution. | nsf-peer-panel, nsf-merit-digest-2024, ec-pef-2021 |\n| v_bounded_shares | Calculation control | Reject negative or nonfinite quantities, zero used denominators, unsupported pooling, and cumulative asset or shared resource allocation beyond the measured or evidenced parent total. Check that actual versus forecast use, direct and shared services, and packaged provider overlap are reconciled. | itu-l1410-2024, ec-pef-2021 |\n| v_evidence_and_secrecy | Data gaps and confidentiality | Require evidence for absence when reporting zero. Leave a material supplier or primary-data gap visibly unresolved and withhold an inventory completeness claim. Release only aggregate or redacted audit data. Keep unpublished proposals, confidential comments and personally identifiable applicant or reviewer information out of the inventory. | nsf-pappg-2024, itu-l1410-2024 |\n\n"
@@ -1137,11 +1137,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43950
+              offset: 44489
               line: 605
               column: 1
             end:
-              offset: 43972
+              offset: 44511
               line: 605
               column: 23
           text: "## 9. Validation Rules"
@@ -1226,131 +1226,131 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_docket"
       identity_kind: "explicit"
-      unit_id: "normative_31383"
+      unit_id: "normative_31922"
       source_span:
         start:
-          offset: 31496
+          offset: 32035
           line: 567
           column: 1
         end:
-          offset: 32068
+          offset: 32607
           line: 567
           column: 573
     - pointer: "/allocation_rules/1"
       rule_id: "a_review"
       identity_kind: "explicit"
-      unit_id: "normative_31383"
+      unit_id: "normative_31922"
       source_span:
         start:
-          offset: 32069
+          offset: 32608
           line: 568
           column: 1
         end:
-          offset: 32543
+          offset: 33082
           line: 568
           column: 475
     - pointer: "/allocation_rules/2"
       rule_id: "a_mobility"
       identity_kind: "explicit"
-      unit_id: "normative_31383"
+      unit_id: "normative_31922"
       source_span:
         start:
-          offset: 32544
+          offset: 33083
           line: 569
           column: 1
         end:
-          offset: 33165
+          offset: 33704
           line: 569
           column: 622
     - pointer: "/allocation_rules/3"
       rule_id: "a_compute"
       identity_kind: "explicit"
-      unit_id: "normative_31383"
+      unit_id: "normative_31922"
       source_span:
         start:
-          offset: 33166
+          offset: 33705
           line: 570
           column: 1
         end:
-          offset: 33781
+          offset: 34320
           line: 570
           column: 616
     - pointer: "/allocation_rules/4"
       rule_id: "a_stock"
       identity_kind: "explicit"
-      unit_id: "normative_31383"
+      unit_id: "normative_31922"
       source_span:
         start:
-          offset: 33782
+          offset: 34321
           line: 571
           column: 1
         end:
-          offset: 34344
+          offset: 34883
           line: 571
           column: 563
     - pointer: "/allocation_rules/5"
       rule_id: "a_results"
       identity_kind: "explicit"
-      unit_id: "normative_31383"
+      unit_id: "normative_31922"
       source_span:
         start:
-          offset: 34345
+          offset: 34884
           line: 572
           column: 1
         end:
-          offset: 34774
+          offset: 35313
           line: 572
           column: 430
     - pointer: "/validation_rules/0"
       rule_id: "v_complete_case"
       identity_kind: "explicit"
-      unit_id: "normative_43950"
+      unit_id: "normative_44489"
       source_span:
         start:
-          offset: 44045
+          offset: 44584
           line: 609
           column: 1
         end:
-          offset: 44452
+          offset: 44991
           line: 609
           column: 408
     - pointer: "/validation_rules/1"
       rule_id: "v_scope_and_mode"
       identity_kind: "explicit"
-      unit_id: "normative_43950"
+      unit_id: "normative_44489"
       source_span:
         start:
-          offset: 44453
+          offset: 44992
           line: 610
           column: 1
         end:
-          offset: 45176
+          offset: 45715
           line: 610
           column: 724
     - pointer: "/validation_rules/2"
       rule_id: "v_bounded_shares"
       identity_kind: "explicit"
-      unit_id: "normative_43950"
+      unit_id: "normative_44489"
       source_span:
         start:
-          offset: 45177
+          offset: 45716
           line: 611
           column: 1
         end:
-          offset: 45548
+          offset: 46087
           line: 611
           column: 372
     - pointer: "/validation_rules/3"
       rule_id: "v_evidence_and_secrecy"
       identity_kind: "explicit"
-      unit_id: "normative_43950"
+      unit_id: "normative_44489"
       source_span:
         start:
-          offset: 45549
+          offset: 46088
           line: 612
           column: 1
         end:
-          offset: 45984
+          offset: 46523
           line: 612
           column: 436
   diagnostics:
@@ -1380,26 +1380,26 @@ normative_context:
           column: 178
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31383"
+      unit_id: "normative_31922"
       source_span:
         start:
-          offset: 31383
+          offset: 31922
           line: 563
           column: 1
         end:
-          offset: 31423
+          offset: 31962
           line: 563
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43950"
+      unit_id: "normative_44489"
       source_span:
         start:
-          offset: 43950
+          offset: 44489
           line: 605
           column: 1
         end:
-          offset: 43972
+          offset: 44511
           line: 605
           column: 23
 projection_metadata:
@@ -1409,5 +1409,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:90c80d4ebe8378f31efcfb8f1aa3a2fd53a246e3e69f314d2bb5873280c84110"
-  generated_content_sha256: "sha256:97969331912cf4df443b40cffa6617912dc820e9ad7b58c79a95014aef943548"
+    sha256: "sha256:69e77b14498f5e2e5cb993afa98fd73a8176e5f5fee56f7fec1bf5e1e32ff69f"
+  generated_content_sha256: "sha256:0051b5658096b4d6a05992fa6f1d771501d3de21e6e0263448cecc99213f9a3b"

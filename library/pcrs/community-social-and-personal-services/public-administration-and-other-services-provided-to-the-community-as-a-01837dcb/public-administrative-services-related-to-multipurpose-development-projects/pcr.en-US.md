@@ -600,7 +600,7 @@ Attribute actual treatment of equipment at its full-life share only if the capit
 | Field | Value |
 | --- | --- |
 | dataset_role | secondary_dataset |
-| downstream_use | Administrative inventory for one first jointly issued integrated multipurpose system decision. |
+| downstream_use | Use the inventory per first joint issue as an administrative input in a study of an integrated multipurpose reservoir decision process with matched public-review and agency boundaries. |
 | allowed_use | A comparable administrative decision process with matching public-review and system-integration scope, disclosed cohort and harmonized stage coverage. |
 | excluded_use | Current legal status determination, energy and water supply, dam work, ecosystem-restoration effects, post-decision monitoring or general CPC subclass average. |
 | required_metadata | Section 3 qualifiers plus docket lineage, cross-agency and supplier coverage, studied periods and physical drivers. |

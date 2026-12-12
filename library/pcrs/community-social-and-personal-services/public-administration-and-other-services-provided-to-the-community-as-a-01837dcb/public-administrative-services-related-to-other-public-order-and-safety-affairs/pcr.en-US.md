@@ -481,9 +481,9 @@ Use observed or traceably specified disjoint treatment for the allocated actual 
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Candidate FEMA-linked foreground administration of a single completed domestic disaster drinking-water order at first authorized state acceptance. |
-| downstream_use | Aggregate environmental studies of verified emergency water order administration under the specified order and case records, with measured administrative service stages. |
-| allowed_use | Compare equivalent completed order administration with compatible authorized state handover, programme scope, site/resource and provider evidence. |
+| dataset_role | Upon publication, `secondary_dataset` for FEMA-linked administration of one domestic disaster drinking-water order through first authorized state acceptance. |
+| downstream_use | Use one accepted order as an administrative input in a downstream emergency drinking-water programme LCA. Keep water production and distribution in separate inventories. |
+| allowed_use | Reuse only for comparable completed orders with matching authorized state acceptance, programme scope, participating authorities, resource evidence and provider coverage. Reconcile shared administrative support already counted elsewhere. |
 | excluded_use | Operational delivery or site logistics comparison, water product footprint, independent freight or storage, household receipt, claims/finance, civil defence, ongoing distribution and other separate supply services. |
 | required_metadata | Authorized FEMA and recipient roles and applicable scope, original order and revision history, verified actual completion and acceptance, breadth of physical administrative workload and available bases. |
 | required_quality_disclosure | Separate shipment and custody evidence, actual resource measurement completeness, any unresolved case status or supplier scope, and privacy-safe reporting boundaries. |

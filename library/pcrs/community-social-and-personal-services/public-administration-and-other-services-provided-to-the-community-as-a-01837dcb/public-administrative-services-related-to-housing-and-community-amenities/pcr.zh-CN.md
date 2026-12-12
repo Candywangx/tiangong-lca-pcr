@@ -461,9 +461,9 @@ sync_with: pcr.en-US.md
 
 ###### 排入空气的化石源二氧化碳（`facility_co2`）
 
-分配的办公边界内实际发生天然气燃烧时，计入实测或有依据的单列计算排放。不得重复计入上游热力清单已核算的燃烧。
+分配的办公边界内实际发生天然气燃烧时，计入实测或有依据的单列计算排放。不得重复计入上游热力清单已核算的燃烧。 排放进入空气且清单依据无法确定更细分区时，采用本行所列交换。有实际排放环境依据可细分空气分区时，采用对应的经核实化石源二氧化碳交换。在完整燃烧清单中核对其他重要燃烧排放物。
 
-- 选定流：排入空气的化石源二氧化碳
+- 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量 / 千克
 - 数量规则：按 `cp_site` 采集每参考流可归属量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -472,7 +472,7 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_site`
-- 来源：`spu-ghg-2022`, `eu-pef-2021`
+- 来源：`epa-ghg-hub-2024`
 
 ###### 排入空气的甲烷（`facility_ch4`）
 
@@ -578,3 +578,4 @@ sync_with: pcr.en-US.md
 | spu-ghg-2022 | official_guidance | 西雅图公共事业局《2022 年温室气体排放年度清单》，购入能源、设施化石天然气及逸散排放，PDF 第 4、11、20 页。 https://www.seattle.gov/documents/Departments/SPU/protecting-our-environment/climate-change/climate-change_HISTORICAL-CONTENT/Greenhouse-Gas-Emissions-Annual-Inventory_2022.pdf | 主管部门运行资源类别及组织边界。未采用许可证层级因子、资源值或跨服务用量。 |
 | eu-pef-2021 | official_guidance | 欧盟委员会建议 (EU) 2021/2279 更正版附件 I，§§3.2.1、4.5。 https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | 功能单位及物理分配优先次序，须由本地案件及寿命驱动证据落实。 |
 | itu-l1410-2024 | standard | ITU-T L.1410（2024 年 11 月版），§§7.2.3.5、7.3.3.9，PDF 第 45、59 页。 https://www.itu.int/rec/T-REC-L.1410-202411-I/en | 信息通信服务交付及托管、供应方和设备的独立边界类别。未采用供应方定量默认值。 |
+| epa-ghg-hub-2024 | method_factor | [美国 EPA《温室气体清单排放因子》，2024 年 6 月 5 日](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | 表 1 示范固定源燃烧分气体因子及其燃料用量或高位热值基准。按实际辖区、燃料混配、设备及时段选取因子。按质量报告化石源二氧化碳，保留所用因子出处及单位换算。 |

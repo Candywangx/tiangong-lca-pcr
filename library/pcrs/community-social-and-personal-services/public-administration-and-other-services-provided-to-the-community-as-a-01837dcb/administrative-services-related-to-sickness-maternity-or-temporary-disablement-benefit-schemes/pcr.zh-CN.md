@@ -534,7 +534,7 @@ DE 429D 等福利计算通知提供初步给付信息，资格判定与 DE 2500E
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
 | validate_reference_execution | 合格初始州计划 DI 付款事件 | 要求核实州计划及合格非职业性暂时不能工作范围、原始关联正向资格状态与首次实际付款。排除单列重发或自动续付、PFL、永久失能、失业福利、工伤赔偿及诊疗。仅计行政事件，私人领款价值和工资替代金额不计入清单。 | unsd-cpc3-2025, edd-di-fund-forecast-may2026, edd-di-claim-process, edd-de2501-2024 |
-| validate_claim_and_route | 内部交接、医疗凭证及交付角色 | 核查两对关联内部案卷、原及替代渠道实际办理阶段和匿名首次付款凭证。情况仅作行政范围及凭证状态核实。临床检查、诊断、独立雇主资料生产及申办人账户详情在界外。 | edd-di-claim-process, edd-benefit-payment-options, edd-direct-deposit |
+| validate_claim_and_route | 内部交接、医疗凭证及交付角色 | 核查两对关联内部案卷，将付款方台账或支票交寄凭证关联至原始申请及其首次经核实的正额付款。EDD 列出直接存款、借记卡及邮寄支票渠道，并说明存款失败可能改用借记卡或支票。将未执行指令、替代渠道尝试及补发与同一申请对账。首次有效发放经核实后，拒绝再次计件。医疗证据仅用于核实行政范围和凭证状态。 | edd-di-claim-process, edd-benefit-payment-options, edd-direct-deposit |
 | validate_physical_accounting | 匹配原子量、全寿命资源和实录结案池 | 核查实录介质和路线容量、完整共用实物池及分立库存和处理，核对实录在办、被拒或换发及首次已付结案的资源跨期连续。物理基础重大未测时不能宣称合格逐案结果。保留待核流和范围，不能用常见默认值。 | edd-document-management-2024, edd-di-fund-forecast-may2026, eu-pef-2021, itu-l1410-2024 |
 | validate_period_and_privacy | 凭证版本、案组与保密 | 按适用规则期间核实 DI 研究队列的实际支付渠道及各提供方职责。分母 N 须与合格原始申请键及各实际渠道首次正额付款的权威执行凭证对账。表 2 的实际及预测数据仅用于说明计划背景。受益人档案、病情叙述、薪资或银行账号数据及访问或交易凭据均不刊载于清单。 | edd-di-fund-forecast-may2026, edd-di-benefits-and-payments, edd-benefit-payment-options, edd-deposit-launch-2024 |
 
@@ -542,8 +542,8 @@ DE 429D 等福利计算通知提供初步给付信息，资格判定与 DE 2500E
 
 | 字段 | 值 |
 | --- | --- |
-| dataset_role | 一项合格 EDD 州计划 DI 申请首次付款行政服务的前景候选。 |
-| downstream_use | 研究所代表 EDD DI 流程、案组、原因及地域范围内的实物运行负荷及实际交付。 |
+| dataset_role | secondary_dataset |
+| downstream_use | 在同一 EDD 州计划失能保险程序的较大范围研究中，将逐案清单作为行政投入，或比较途径、对象及支付机构覆盖范围相当的首次付款案组。 |
 | allowed_use | 按相容描述、供应方及执行边界比较等效经证初次付款行政服务。 |
 | excluded_use | 保险基金财务表现、给付金额、持续福利交付、临床成效、就业损失、永久失能及后续私人金融服务。 |
 | required_metadata | 机关及州计划角色、程序期间、经核合格申请和事件及实际支付路径、场地地域及供应阶段、实物状态及寿命或案组分配。 |

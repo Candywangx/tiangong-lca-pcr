@@ -205,7 +205,7 @@ For fuel-combusting vehicles with directly modelled petrol use, measure the fuel
 
 - Selected flow: Motor gasoline
 - Flow property / unit: Volume / L
-- Amount rule: Attributable quantity per reference flow from `cp_tour`.
+- Amount rule: Use fuel-card and vehicle fuel logs to identify litres of the actual gasoline blend consumed. Reconcile fills to consumption over the tour interval and apply the documented route-leg attribution in `cp_tour`. Divide attributable litres by eligible releases.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
@@ -220,7 +220,7 @@ For fuel-combusting vehicles with directly modelled diesel use, measure the fuel
 
 - Selected flow: Road diesel
 - Flow property / unit: Volume / L
-- Amount rule: Attributable quantity per reference flow from `cp_tour`.
+- Amount rule: Use fuel-card and vehicle fuel logs to identify litres of the actual diesel blend consumed. Reconcile fills to consumption over the tour interval and apply the documented route-leg attribution in `cp_tour`. Divide attributable litres by eligible releases.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
@@ -235,7 +235,7 @@ For opportunity or depot charging accounted for directly, meter grid-side electr
 
 - Selected flow: Grid electricity for vehicle charging
 - Flow property / unit: Energy / kWh
-- Amount rule: Attributable quantity per reference flow from `cp_tour`.
+- Amount rule: Use charger-side meter readings or metered session statements in `cp_tour`. Reconcile charging sessions to the identified vehicles, allocate shared tour legs and divide attributed grid-side kWh by eligible releases.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
@@ -250,7 +250,7 @@ When a survey trip actually uses scheduled bus service, record distance by passe
 
 - Selected flow: Scheduled bus passenger transport
 - Flow property / unit: Transport service / passenger-km
-- Amount rule: Attributable quantity per reference flow from `cp_tour`.
+- Amount rule: Join each traveller’s actual boarding and alighting stops to the route distance in `cp_tour`. Sum distances of attributable passenger legs once per traveller and divide by eligible releases.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
@@ -265,9 +265,9 @@ When a survey trip actually uses scheduled bus service, record distance by passe
 
 ###### Carbon dioxide, fossil (`gasoline_co2`)
 
-For controlled vehicles accounted through fuel inputs plus separate exhaust, derive fossil tailpipe carbon dioxide from assigned gasoline and the documented fuel-specific factor. Screen the biogenic share and other actual species separately.
+For controlled vehicles accounted through fuel inputs plus separate exhaust, derive fossil tailpipe carbon dioxide from assigned gasoline and the documented fuel-specific factor. Screen the biogenic share and other actual species separately. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory.
 
-- Selected flow: Carbon dioxide, fossil
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity per reference flow from `cp_tour`.
 - Value mode: `calculated_value`
@@ -276,13 +276,13 @@ For controlled vehicles accounted through fuel inputs plus separate exhaust, der
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_tour`
-- Sources:
+- Sources: `epa-ghg-hub-2024`
 
 ###### Carbon dioxide, fossil (`diesel_co2`)
 
-Apply the same direct exhaust accounting to assigned diesel using its own factor and blend. Retain factor units and applicable jurisdiction or vehicle scope.
+Apply the same direct exhaust accounting to assigned diesel using its own factor and blend. Retain factor units and applicable jurisdiction or vehicle scope. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory.
 
-- Selected flow: Carbon dioxide, fossil
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity per reference flow from `cp_tour`.
 - Value mode: `calculated_value`
@@ -291,7 +291,7 @@ Apply the same direct exhaust accounting to assigned diesel using its own factor
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_tour`
-- Sources:
+- Sources: `epa-ghg-hub-2024`
 
 ### Process: Process, weight and clear the statistical release (`process`)
 
@@ -584,7 +584,7 @@ Include separately collected paper from survey office work routed to the actual 
 
 - Selected flow: Waste office paper
 - Flow property / unit: Mass / kg
-- Amount rule: Attributable quantity per reference flow from `cp_facility`.
+- Amount rule: Use net mass from the scale or the handler’s weighed transfer docket in `cp_facility`. For a shared collection batch, attribute mass using the documented waste-pool driver before dividing by eligible releases.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
@@ -641,7 +641,7 @@ Record physical disposition mass and route if the laptops reach treatment within
 | c_one_release | all inventory rows | Divide directly attributed activity plus reconciled shared-pool activity over the completed release ledger by the positive count of eligible first releases in the same scope. For a single release ledger the count is exactly one. When aggregating multiple comparable releases, sum eligible counts and all corresponding assigned inputs before division. | cp_release, cp_endpoint, cp_access, cp_mail, cp_tour, cp_compute, cp_facility, cp_assets | release-normalized quantity | statcan-lfs-nov-2025, ec-pef-2021 |
 | c_driver | shared operating pools | Deduct direct assignments from the measured pool first. Multiply the nonnegative remainder by the release’s matching driver divided by the same pool’s positive driver total. Totals must include all programme and outside uses. Reconcile every assignment to the measured parent pool. | cp_endpoint, cp_access, cp_tour, cp_compute, cp_facility | assigned physical quantity | ec-pef-2021 |
 | c_host | disaggregated data centre | Attribute grid electricity as metered workload IT grid electricity plus its supported share of residual facility grid electricity. For a compatible all-electric pool the facility meter already includes IT load. Apply a measured PUE only to matching IT energy if the equivalent facility total otherwise has not been counted. Apply a WUE only to its matching IT energy and water definition. Total input WUE cannot yield a potable cooling-only amount without additional disaggregation. | cp_compute | grid electricity and cooling-water input | eu-dc-2024 |
-| c_exhaust | gasoline_co2, diesel_co2 | Multiply assigned fuel amount by a traceable source factor matching fuel blend, elementary species, fossil fraction, engine or geographical scope and inventory units. Use required density or energy conversions with documented bases and account for exhaust once. Enforce the source factor’s conditions rather than a generic tailpipe estimate. | cp_tour | direct exhaust mass |  |
+| c_exhaust | gasoline_co2, diesel_co2 | Multiply assigned fuel amount by a traceable source factor matching fuel blend, elementary species, fossil fraction, engine or geographical scope and inventory units. Use required density or energy conversions with documented bases and account for exhaust once. Enforce the source factor’s conditions rather than a generic tailpipe estimate. | cp_tour | direct exhaust mass | epa-ghg-hub-2024 |
 | c_wastewater_mass | cooling_blowdown, office_wastewater | Determine the mass of each discharge separately from measured kg or multiply metered volume in m³ by documented stream-specific density in kg/m³. Match stream, conditions, site and period. Use matched data and drivers to attribute the mass to the release before normalization under c_one_release. If a verified treatment inventory requires volume and a compatible mass linkage cannot be established, use a separately declared alternative volume exchange or dataset with a matching treatment interface. Apply the same attribution and release normalization to the alternative and use it once in place of the kg row for that discharge. If neither representation is supported, report the evidence gap. | cp_compute, cp_facility | attributable wastewater mass in kg for the canonical rows |  |
 | c_lifetime | laptop_share, server_share, office_building_share, field_vehicle_share | Multiply the scoped quantity of equivalent asset stock by the share of the positive complete lifetime physical driver attributed to the release. Split observed and forecast driver values. Represent unused capacity consistently with the chosen use or reservation denominator, then close all allocation shares to the asset total without expensing it again in the current period. | cp_assets | assigned asset-stock share | ec-pef-2021 |
 
@@ -682,3 +682,4 @@ Record physical disposition mass and route if the laptops reach treatment within
 | statcan-lfs-nov-2025 | official_guidance | [Statistics Canada, The Daily, Labour Force Survey, November 2025, release of 5 December 2025, p. 1 and Note to readers](https://www150.statcan.gc.ca/n1/daily-quotidien/251205/dq251205a-eng.pdf) | Observed first-public gate and role of coverage qualifiers |
 | ec-pef-2021 | official_guidance | [European Commission Recommendation (EU) 2021/2279, Annex I §§4.4.4 and 4.5, corrected 23 May 2022](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230) | General physical allocation hierarchy and screening of capital goods and end-of-life relevance |
 | eu-dc-2024 | official_guidance | [Commission Delegated Regulation (EU) 2024/1364, Annex II 1(d), (e), (h), (i) and Annex III (a), (b)](https://publications.europa.eu/resource/cellar/fe730afc-13e7-11ef-a251-01aa75ed71a1.0006.01/DOC_1) | Facility and IT energy boundaries, water definitions and facility efficiency metrics. Technical methods only. |
+| epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 2 illustrates direct mobile CO₂ per fuel unit, and Tables 3–5 distinguish other combustion gases. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |

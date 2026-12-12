@@ -461,9 +461,9 @@ Use a separately allocated end-of-life exchange only where the foreground or its
 
 ###### Fossil carbon dioxide to air (`facility_co2`)
 
-Include measured or supported separately calculated emissions if gas combustion occurs within the assigned office boundary. Do not repeat combustion already characterised in an upstream heat profile.
+Include measured or supported separately calculated emissions if gas combustion occurs within the assigned office boundary. Do not repeat combustion already characterised in an upstream heat profile. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory.
 
-- Selected flow: Fossil carbon dioxide to air
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from `cp_site` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -472,7 +472,7 @@ Include measured or supported separately calculated emissions if gas combustion 
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
-- Sources: `spu-ghg-2022`, `eu-pef-2021`
+- Sources: `epa-ghg-hub-2024`
 
 ###### Methane to air (`facility_ch4`)
 
@@ -578,3 +578,4 @@ Account for documented office fuel combustion nitrous oxide using constituent-sp
 | spu-ghg-2022 | official_guidance | Seattle Public Utilities, 2022 Greenhouse Gas Emissions Annual Inventory, purchased energy and Facility Fossil Gas and Fugitive Emissions, PDF pp. 4, 11 and 20. https://www.seattle.gov/documents/Departments/SPU/protecting-our-environment/climate-change/climate-change_HISTORICAL-CONTENT/Greenhouse-Gas-Emissions-Annual-Inventory_2022.pdf | Authority operating resource categories and organisation boundary. No permit-level factors, resource values or cross-service quantities adopted. |
 | eu-pef-2021 | official_guidance | European Commission Recommendation (EU) 2021/2279 corrected Annex I, §§3.2.1 and 4.5. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | Functional unit and physical allocation hierarchy, with local case and lifetime driver evidence required. |
 | itu-l1410-2024 | standard | ITU-T L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9, PDF pp. 45 and 59. https://www.itu.int/rec/T-REC-L.1410-202411-I/en | ICT service delivery and separate host, provider and equipment boundary categories. No quantitative provider defaults adopted. |
+| epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |

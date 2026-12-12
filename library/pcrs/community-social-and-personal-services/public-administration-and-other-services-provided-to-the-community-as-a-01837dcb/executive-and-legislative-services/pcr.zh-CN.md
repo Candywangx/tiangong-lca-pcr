@@ -308,9 +308,9 @@ content_maturity: authored_methodology
 
 ###### 排入空气的化石二氧化碳（`boiler_co2`）
 
-纳入可归属受控燃烧直接产生的化石二氧化碳。采用具体测量值或匹配的燃料燃烧因子并保留计算依据。
+纳入可归属受控燃烧直接产生的化石二氧化碳。采用具体测量值或匹配的燃料燃烧因子并保留计算依据。 排放进入空气且清单依据无法确定更细分区时，采用本行所列交换。有实际排放环境依据可细分空气分区时，采用对应的经核实化石源二氧化碳交换。在完整燃烧清单中核对其他重要燃烧排放物。
 
-- 选定流：排入空气的化石二氧化碳
+- 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量 / kg
 - 数量规则：按采集协议归属并按正的已完成会议数归一化
 - 数值来源模式：计算值（`calculated_value`）
@@ -319,7 +319,7 @@ content_maturity: authored_methodology
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录计算值（`calculated_from_collection`）
 - 采集协议：`cp_stack`
-- 来源：`uk-commons-accounts-2025`
+- 来源：`epa-ghg-hub-2024`
 
 ###### 排入空气的化石甲烷（`boiler_ch4`）
 
@@ -582,3 +582,4 @@ content_maturity: authored_methodology
 | `ca-commons-sitting-362` | literature | 加拿大下议院《议事录》第 362 号，第 42 届议会第 1 会期，2018 年 11 月 30 日，开会程序及散会。https://www.ourcommons.ca/documentviewer/en/42-1/house/sitting-362/journals | 实际全体会议、书记员及代理主持人、文件提交、散会及正式记录的存在。无首次发布时间或设施数据。 |
 | `uk-commons-accounts-2025` | literature | 英国下议院行政部门 2024–25 年度报告及账目，HC 1190，第 39–46 页及 63–64 页。https://www.parliament.uk/globalassets/documents/commons-expenditure/admin-annual-accounts/administration_annual_report_and_accounts_2024-25_a.pdf | 议事厅支持职能及整个建筑群的环境观测。无每次会议的数量或默认处理途径。 |
 | `eu-jrc-ilcd-2010` | handbook | 欧盟委员会联合研究中心，ILCD 手册《生命周期评价通用指南》，2010 年第一版，第 7.9.2–7.9.3 节。https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf | 优先拆分，再按因果关系合理分配。具体的议事厅驱动因子及寿命台账为本规则所定。 |
+| epa-ghg-hub-2024 | method_factor | [美国 EPA《温室气体清单排放因子》，2024 年 6 月 5 日](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | 表 1 示范固定源燃烧分气体因子及其燃料用量或高位热值基准。按实际辖区、燃料混配、设备及时段选取因子。按质量报告化石源二氧化碳，保留所用因子出处及单位换算。 |

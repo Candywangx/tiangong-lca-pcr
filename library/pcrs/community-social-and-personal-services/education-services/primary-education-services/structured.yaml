@@ -395,10 +395,12 @@ process_inventory:
       elementary:
         - row_id: stationary_co2
           role: "Fossil carbon dioxide to air"
-          name: "Fossil carbon dioxide to air"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Quantify direct stationary fuel combustion carbon dioxide from checked use or verified measurement."
+          description: "Quantify direct stationary fuel combustion carbon dioxide from checked use or verified measurement. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study."
           amount:
             expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
             value_mode: "foreground_record"
@@ -912,10 +914,12 @@ process_inventory:
       elementary:
         - row_id: bus_tailpipe_co2
           role: "Fossil carbon dioxide to air"
-          name: "Fossil carbon dioxide to air"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record fossil carbon dioxide from school-operated diesel buses using matched vehicle fuel consumption and either direct evidence or a documented factor."
+          description: "Record fossil carbon dioxide from school-operated diesel buses using matched vehicle fuel consumption and either direct evidence or a documented factor. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study."
           amount:
             expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
             value_mode: "foreground_record"
@@ -1022,7 +1026,7 @@ dataset_production:
       unit: "kWh, m3, zone-area hours, fixture events"
       frequency: "interval measurements where available and one billing reconciliation per month"
       temporal_coverage: "continuous annual cycle with term and break periods separated"
-      site_scope: "grade zones and all common areas and services upstream of each main meter"
+      site_scope: "grade zones and all common areas and services supplied through each main meter"
       aggregation_rule: "per reference flow"
       quality_evidence: "meter topology and calibration, bills, sampled zone load, weather and control assumptions"
     - protocol_id: cp_hvac
@@ -1292,18 +1296,18 @@ data_sources:
     used_for: "Function/reference formulation, relevance of capital and causal subdivision/allocation. The grade-year normalization and asset capacity matrix are this PCR's choices."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0741c88e5b436b23ccd6c5ef549e7c44a34f477b328ef0c5a7eddacebc42f920"
+  source_sha256: "sha256:e0d09e3c0c137559cc5f57e8df2d9dad2f9e344e02bce7d53682804814676026"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6490"
+    - unit_id: "normative_6514"
       family: "system_boundary"
       span:
         start:
-          offset: 6490
+          offset: 6514
           line: 57
           column: 1
         end:
-          offset: 11057
+          offset: 11081
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A designated campus and its supporting district organization prepare a specific regular primary grade with an approved curriculum, staffing and timetable, issued instructional resources and available infrastructure. |\n| starting_condition_role | Collect the physical activities needed to prepare, deliver and support that grade's annual classroom programme, together with upstream supplied materials, equipment and services and downstream treatment of its waste. |\n| product_classification_scope | The regular campus-based ISCED level 1 instructional and assessment programme, with causally attributable school-day support. |\n| recursive_input_rule | A provider delivering an identifiable part of the eligible curriculum is either modelled from its verified service profile or disaggregated to the physical exchanges once. Only the consolidating provider counts attendance in the final grade output. |\n| upstream_dataset_requirement | Use material, electricity, fuel, water, food, ICT and treatment profiles matching the actual supply, unit and responsibility boundary. Verify supplier coverage of freight, facilities, operations, supplies and treatment before adding separate data. |\n| disclosure | State grade and timetable, teaching programme, onsite and hosted services, rights and limits on attendance records, planned versus delivered instruction, site period, shared assets and public-space use, and meal, transport and household exclusions. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `teaching_cycle` | direct teaching and administration | Track curriculum planning and copying, classrooms, learning materials, workbooks and assessment, grade-specific library, ICT and physical education use, and attributable educator and district support activities. Include an educational trip when it delivers the stated curriculum and the provider arranges it. Record preparation and administrative resource burdens, including teacher work on shortened release days. Such hours do not become pupil delivery time. | `flynn-curriculum`, `flynn-schedule`, `sfusd-assessment` |\n| `site_service` | buildings and facilities | Include classroom heat, ventilation, lighting, ICT charging, sanitation, drinking water and attributable shared halls, gym, library and outdoor areas. Collect school-year coverage of background operation, custodial time and empty periods. Include relevant buildings and durable equipment over their life cycle, and account for their repairs, replacement, and exit routes with declared coverage. | `mitchell-lca-2024`, `schwartz-primary-energy-2021`, `epa-school-health`, `ec-pef-2021` |\n| `meal_service` | school-supported meals and sanitation | Include preparation, delivery, cold storage, kitchen utility and wash-up shares and waste for school-provided meals serving the eligible grade. Report the treatment of site residues from meals carried in by pupils. Household acquisition and production of those meals are outside the product boundary. Allocate meal service separately from class activity, leaving meal-only time out of the reference duration. | `sfusd-meals`, `flynn-schedule`, `ec-pef-2021` |\n| `trip_service` | provider-managed transportation | Include the school's arranged buses and curriculum trip transportation, related loading and empty movements, and actual vehicle technology and support. Split out transport dedicated to after-school or other programmes. Exclude independent household travel and employee commuting. | `sfusd-transport`, `flynn-aftercare`, `ec-pef-2021` |\n| `separate_campus_use` | overlapping school uses | Separate pre-primary and secondary grades, after-school care and third-party community use even on the same campus. Assign causally shared baseline operations and custodial support to all beneficiary uses before normalizing the primary grade. Split co-located programmes by curricular offering and verified actual timetable. | `un-cpc3-2025`, `flynn-schedule`, `flynn-aftercare`, `ec-pef-2021` |\n| `treatment_boundary` | consumer products and facility discharges | Trace school and supplier freight, sewered wastewater, recyclables, organics, residual disposal and end-of-use electronics to the actual receiving routes. Use operating licenses, tickets and downstream inventory coverage where available. Identify primary on-site emissions separately from downstream treatment loads. | `mitchell-lca-2024`, `epa-school-health`, `sfusd-meals`, `ec-pef-2021` |\n\n"
@@ -1315,19 +1319,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 192
+              offset: 216
               line: 8
-              column: 29
-          text: "# Primary education services"
+              column: 53
+          text: "# In-person primary grade instruction and attendance"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 6490
+              offset: 6514
               line: 57
               column: 1
             end:
-              offset: 6511
+              offset: 6535
               line: 57
               column: 22
           text: "## 5. System Boundary"
@@ -1343,15 +1347,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39849"
+    - unit_id: "normative_40317"
       family: "allocation"
       span:
         start:
-          offset: 39849
+          offset: 40317
           line: 711
           column: 1
         end:
-          offset: 43212
+          offset: 43680
           line: 721
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_grade_assign` | classrooms, teaching materials, district support | Use dedicated metering, room responsibility, grade-labelled material issues and verified use by grade to split services before allocation. For genuinely shared curriculum development or assessment printing, trace copied sheets, device minutes or documented grade-specific support time with equivalent physical workload. Do not allocate common inputs using test results, fees or grade promotion rates. | `flynn-curriculum`, `sfusd-assessment`, `ec-pef-2021` |\n| `conditioned_space` | time-varying campus uses | For variable loads, use grade and other use schedules combined with zone submetering or a model reconciled to the meter. For residual heating or cooling consider zone served area, operating hours and temperature conditions; for ventilation consider outdoor-air rates and time; for lighting use verified fixture demand and on-time. Treat closure, summer storage, server operation and seasonal retention as separate base-load pools. Assign base-load shares to reserved zones and capacity or to programmes that cause the load, including unrelated campus services in the reconciliation. | `flynn-schedule`, `flynn-aftercare`, `schwartz-primary-energy-2021`, `epa-school-health`, `ec-pef-2021` |\n| `actual_service_drivers` | cafeteria, water, cleaning and pupil travel | Use weighted batch quantities or comparable meals actually served across all programmes for the shared kitchen; use verified fixture events, cleaned floor area and frequency for shared sanitation and custodial inputs. Segment shared trips by stops and assign attributable empty travel to the linked service; use measured segment-level fuel or charge where available and attributable passenger-distance among the beneficiaries for a shared loaded segment. Treat all service-mode shifts as new measured portions. | `sfusd-meals`, `epa-school-health`, `sfusd-transport`, `ec-pef-2021` |\n| `asset_lifetime_matrix` | building, furniture and equipment cohorts | Assign each cohort once using grade and other beneficiary shares across every interval of its usable life. Assign building provision by reserved room capacity expressed with consistent area-time and assign mobile assets by verified or projected capacity-use measures, such as grade-specific device-days including registered loan periods. Capture idle reservation for continuity as an assigned asset driver, even when pupils are absent. Retain transfers and re-use in the lifetime matrix with the receiving beneficiaries. Split each separately inventoried replacement or refurbishment into its own cohort with distinct lifecycle coverage. | `mitchell-lca-2024`, `schwartz-primary-energy-2021`, `ec-pef-2021` |\n| `exports_and_recovery` | export generation and recovery | Retain physical export quantities and do not offset gross school imports. Subdivide onsite generation by self-used and exported supply or apportion shared generation infrastructure by verified lifetime delivered-electricity shares. Count transfers and residues by actual route, including durability effects where reuse extends asset lifetime. Do not count a disposal process or grant a recovery credit a second time. | `mitchell-lca-2024`, `sfusd-meals`, `ec-pef-2021` |\n\n"
@@ -1363,19 +1367,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 192
+              offset: 216
               line: 8
-              column: 29
-          text: "# Primary education services"
+              column: 53
+          text: "# In-person primary grade instruction and attendance"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 39849
+              offset: 40317
               line: 711
               column: 1
             end:
-              offset: 39889
+              offset: 40357
               line: 711
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1391,15 +1395,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_58071"
+    - unit_id: "normative_58544"
       family: "validation"
       span:
         start:
-          offset: 58071
+          offset: 58544
           line: 758
           column: 1
         end:
-          offset: 60710
+          offset: 61183
           line: 768
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_grade_route` | declared product and included programmes | Require an actual institution-based ISCED 1 grade offering with systematic initial reading, writing and mathematics teaching, an instructional calendar, and appropriate grade assessment evidence. A blended scope with pre-primary, secondary, after-school or other programmes is incomplete when assignment and time separation cannot be supported. | `un-cpc3-2025`, `flynn-curriculum`, `flynn-aftercare`, `sfusd-assessment` |\n| `reject_invalid_delivery` | instructional duration and denominator | Require finite positive R and D and plausible, deduplicated actual attendance aligned to delivered blocks. Reject a denominator derived only from enrollment headcounts, ordinary school-day length, school capacity, staffing, expenditure or examinations passed. Reject negative durations, unresolved overlaps and totals with insufficient evidence of actual coverage. Track recovered or excluded records and verify that transfers and simultaneous subject periods do not produce extra pupil minutes. | `flynn-schedule`, `sfusd-assessment`, `ec-pef-2021` |\n| `verify_allocator` | grade partition and asset shares | Reject mixed unit or overlapping or negative driver components, nonpositive or non-finite totals, allocated shares outside zero to one, unresolved omitted users, double-counted contributions and area-based estimates that cannot explain the observed loads. Reject undocumented or unreconciled lifespan and replacement coverage. Treat a documented operational zero separately from missing data. | `ec-pef-2021`, `mitchell-lca-2024`, `schwartz-primary-energy-2021` |\n| `verify_physical_route` | inventory and disclosures | Require physical flow identity, a consistent unit and boundary, supplier coverage and a verified treating route or explicit coverage gap. Prevent duplicate counting between main meter and charging, contracted and operated school rides, purchased lunches and their ingredients, or outgoing recovered items and facility treatment. | `sfusd-meals`, `sfusd-transport`, `epa-school-health`, `ec-pef-2021` |\n| `verify_comparable_mix` | aggregation and interpretation | Disclose the grade and curriculum mix, academic calendar, climate, building mix and included supports. Treat radically different full-year durations, service levels or transportation and meal scope as separately declared variants. Environmental results per delivered grade-year alone do not measure learning or educational quality. | `flynn-schedule`, `sfusd-assessment`, `ec-pef-2021` |\n\n"
@@ -1411,19 +1415,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 192
+              offset: 216
               line: 8
-              column: 29
-          text: "# Primary education services"
+              column: 53
+          text: "# In-person primary grade instruction and attendance"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 58071
+              offset: 58544
               line: 758
               column: 1
             end:
-              offset: 58093
+              offset: 58566
               line: 758
               column: 23
           text: "## 9. Validation Rules"
@@ -1443,258 +1447,258 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "teaching_cycle"
       identity_kind: "explicit"
-      unit_id: "normative_6490"
+      unit_id: "normative_6514"
       source_span:
         start:
-          offset: 8126
+          offset: 8150
           line: 72
           column: 1
         end:
-          offset: 8705
+          offset: 8729
           line: 72
           column: 580
     - pointer: "/system_boundary/rules/1"
       rule_id: "site_service"
       identity_kind: "explicit"
-      unit_id: "normative_6490"
+      unit_id: "normative_6514"
       source_span:
         start:
-          offset: 8706
+          offset: 8730
           line: 73
           column: 1
         end:
-          offset: 9238
+          offset: 9262
           line: 73
           column: 533
     - pointer: "/system_boundary/rules/2"
       rule_id: "meal_service"
       identity_kind: "explicit"
-      unit_id: "normative_6490"
+      unit_id: "normative_6514"
       source_span:
         start:
-          offset: 9239
+          offset: 9263
           line: 74
           column: 1
         end:
-          offset: 9757
+          offset: 9781
           line: 74
           column: 519
     - pointer: "/system_boundary/rules/3"
       rule_id: "trip_service"
       identity_kind: "explicit"
-      unit_id: "normative_6490"
+      unit_id: "normative_6514"
       source_span:
         start:
-          offset: 9758
+          offset: 9782
           line: 75
           column: 1
         end:
-          offset: 10146
+          offset: 10170
           line: 75
           column: 389
     - pointer: "/system_boundary/rules/4"
       rule_id: "separate_campus_use"
       identity_kind: "explicit"
-      unit_id: "normative_6490"
+      unit_id: "normative_6514"
       source_span:
         start:
-          offset: 10147
+          offset: 10171
           line: 76
           column: 1
         end:
-          offset: 10594
+          offset: 10618
           line: 76
           column: 448
     - pointer: "/system_boundary/rules/5"
       rule_id: "treatment_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_6490"
+      unit_id: "normative_6514"
       source_span:
         start:
-          offset: 10595
+          offset: 10619
           line: 77
           column: 1
         end:
-          offset: 11055
+          offset: 11079
           line: 77
           column: 461
     - pointer: "/allocation_rules/0"
       rule_id: "direct_grade_assign"
       identity_kind: "explicit"
-      unit_id: "normative_39849"
+      unit_id: "normative_40317"
       source_span:
         start:
-          offset: 39962
+          offset: 40430
           line: 715
           column: 1
         end:
-          offset: 40497
+          offset: 40965
           line: 715
           column: 536
     - pointer: "/allocation_rules/1"
       rule_id: "conditioned_space"
       identity_kind: "explicit"
-      unit_id: "normative_39849"
+      unit_id: "normative_40317"
       source_span:
         start:
-          offset: 40498
+          offset: 40966
           line: 716
           column: 1
         end:
-          offset: 41239
+          offset: 41707
           line: 716
           column: 742
     - pointer: "/allocation_rules/2"
       rule_id: "actual_service_drivers"
       identity_kind: "explicit"
-      unit_id: "normative_39849"
+      unit_id: "normative_40317"
       source_span:
         start:
-          offset: 41240
+          offset: 41708
           line: 717
           column: 1
         end:
-          offset: 41898
+          offset: 42366
           line: 717
           column: 659
     - pointer: "/allocation_rules/3"
       rule_id: "asset_lifetime_matrix"
       identity_kind: "explicit"
-      unit_id: "normative_39849"
+      unit_id: "normative_40317"
       source_span:
         start:
-          offset: 41899
+          offset: 42367
           line: 718
           column: 1
         end:
-          offset: 42679
+          offset: 43147
           line: 718
           column: 781
     - pointer: "/allocation_rules/4"
       rule_id: "exports_and_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_39849"
+      unit_id: "normative_40317"
       source_span:
         start:
-          offset: 42680
+          offset: 43148
           line: 719
           column: 1
         end:
-          offset: 43210
+          offset: 43678
           line: 719
           column: 531
     - pointer: "/validation_rules/0"
       rule_id: "verify_grade_route"
       identity_kind: "explicit"
-      unit_id: "normative_58071"
+      unit_id: "normative_58544"
       source_span:
         start:
-          offset: 58166
+          offset: 58639
           line: 762
           column: 1
         end:
-          offset: 58656
+          offset: 59129
           line: 762
           column: 491
     - pointer: "/validation_rules/1"
       rule_id: "reject_invalid_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_58071"
+      unit_id: "normative_58544"
       source_span:
         start:
-          offset: 58657
+          offset: 59130
           line: 763
           column: 1
         end:
-          offset: 59279
+          offset: 59752
           line: 763
           column: 623
     - pointer: "/validation_rules/2"
       rule_id: "verify_allocator"
       identity_kind: "explicit"
-      unit_id: "normative_58071"
+      unit_id: "normative_58544"
       source_span:
         start:
-          offset: 59280
+          offset: 59753
           line: 764
           column: 1
         end:
-          offset: 59801
+          offset: 60274
           line: 764
           column: 522
     - pointer: "/validation_rules/3"
       rule_id: "verify_physical_route"
       identity_kind: "explicit"
-      unit_id: "normative_58071"
+      unit_id: "normative_58544"
       source_span:
         start:
-          offset: 59802
+          offset: 60275
           line: 765
           column: 1
         end:
-          offset: 60259
+          offset: 60732
           line: 765
           column: 458
     - pointer: "/validation_rules/4"
       rule_id: "verify_comparable_mix"
       identity_kind: "explicit"
-      unit_id: "normative_58071"
+      unit_id: "normative_58544"
       source_span:
         start:
-          offset: 60260
+          offset: 60733
           line: 766
           column: 1
         end:
-          offset: 60708
+          offset: 61181
           line: 766
           column: 449
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6490"
+      unit_id: "normative_6514"
       source_span:
         start:
-          offset: 6490
+          offset: 6514
           line: 57
           column: 1
         end:
-          offset: 6511
+          offset: 6535
           line: 57
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6490"
+      unit_id: "normative_6514"
       source_span:
         start:
-          offset: 6539
+          offset: 6563
           line: 61
           column: 1
         end:
-          offset: 8053
+          offset: 8077
           line: 68
           column: 266
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39849"
+      unit_id: "normative_40317"
       source_span:
         start:
-          offset: 39849
+          offset: 40317
           line: 711
           column: 1
         end:
-          offset: 39889
+          offset: 40357
           line: 711
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_58071"
+      unit_id: "normative_58544"
       source_span:
         start:
-          offset: 58071
+          offset: 58544
           line: 758
           column: 1
         end:
-          offset: 58093
+          offset: 58566
           line: 758
           column: 23
 projection_metadata:
@@ -1704,5 +1708,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0741c88e5b436b23ccd6c5ef549e7c44a34f477b328ef0c5a7eddacebc42f920"
-  generated_content_sha256: "sha256:9d8be5d5ffdf6d15726233fbde8046b091128c7a398c093fdf7fd3ba62262865"
+    sha256: "sha256:e0d09e3c0c137559cc5f57e8df2d9dad2f9e344e02bce7d53682804814676026"
+  generated_content_sha256: "sha256:f9addd1cc82efa7810afda763be4a3cf9d1768a099bbb00f6f57e1f68bfe0db5"

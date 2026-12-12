@@ -39,7 +39,7 @@ boundary_abstraction:
   declared_starting_condition: "Teaching preparation, course and assessment development, attributable pathway support and procurement of required materials, power and assets. Include the actual substantiated part of shared service resources."
   starting_condition_role: "Delivery of required instruction and assessment, attributable grading and course close-out, and linked treatment of waste. Include upstream supply and relevant capital life cycles. Exclude later transfer, receiving-institution activity and labour market outcomes."
   product_classification_scope: "The named ARC academic transfer programme and its actual required instruction and assessments to the point of delivery."
-  recursive_input_rule: "Review what transport, network, device or purchased service datasets include before adding individual inputs. Link upstream utility, paper, learner travel when required to participate in the delivered programme, equipment and waste routes once where attributable and material."
+  recursive_input_rule: "Check the stages included in each transport, network, device or purchased service before adding separate inputs. For each required travel leg use one complete passenger service or one linked complete direct vehicle inventory. Link upstream utilities, paper, equipment and waste routes once where attributable and material."
   upstream_dataset_requirement: "Use actual provider, campus or learner electricity supply, validated ranges when appropriate, and matched material, waste treatment and asset identities. For required course trips retain observed mode, route, distance, occupancy and other journey purposes. Associate actual passenger transport records with the affected site and activity."
   disclosure: "Use actual campuses, library and study sites, electricity grids, hosting locations and cohort terms. Cover relevant preparation, make-up, standby and breaks using the declared resource pool and reconciliation method. Exclude separately supplied courses outside the applicable pathway, fee-only transfer applications, private tutoring and subsequent bachelor’s instruction. Record cross-program use of shared instruction or facilities before assigning the AA-T share."
 reference_flow_definition:
@@ -99,7 +99,7 @@ measurement_rules:
       name: "Passenger transport"
       uuid: ""
     required_unit: "pkm"
-    rule: "For each actual route leg, multiply its distance in km by the sum of its passengers’ education-purpose shares. Assign 1 to an education-only passenger, 0 to an unrelated passenger, and use a documented share only if the same passenger has mixed purposes on that leg. Record vehicle-km separately. Use observed occupancy when converting on a vehicle basis. Record measured fuel separately only when the direct vehicle inventory replaces the corresponding transport service."
+    rule: "For each actual leg multiply its distance in km by the sum of its passengers’ education-purpose shares. Assign 1 to an education-only passenger, 0 to an unrelated passenger, and a documented fraction only to a passenger with mixed purposes on that leg. Use actual occupancy for conversion between passenger and vehicle bases. For a direct gasoline vehicle inventory, retain vehicle-km and measured litres for the matching route scope."
 process_map:
   - id: academic_delivery
     name: "Degree-path teaching and assessment"
@@ -292,7 +292,7 @@ process_inventory:
           name: "Bus passenger transport for required course activity"
           flow_type: "product"
           property_unit: "Passenger transport / pkm"
-          description: "Include actual bus legs only, with observed route and attributable travellers. Match the service basis to the operator and region. Exclude modelled fuel or service already supplied for the same leg."
+          description: "Use observed bus legs with matching operator, region and a service inventory verified to cover the stages specified for passenger service below."
           amount:
             expression: "Attributable physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -312,7 +312,7 @@ process_inventory:
           name: "Passenger car transport service for required course activity"
           flow_type: "product"
           property_unit: "Passenger transport / pkm"
-          description: "Use for an observed car leg when the matching passenger service inventory covers the vehicle operation. Use actual occupancy for conversion. Do not also model the same vehicle fuel or charging, vehicle operation or included provision."
+          description: "Use observed car legs with a matching passenger service inventory. Verify the service covers upstream energy supply, vehicle operation and its direct emissions, plus any other material stages in the declared transport boundary. Model each leg once on the service basis, without additional fuel, charging, vehicle operation or other exchanges already covered by the service."
           amount:
             expression: "Attributable physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -332,9 +332,9 @@ process_inventory:
           name: "Gasoline for directly modelled learner car travel"
           flow_type: "product"
           property_unit: "Volume / L"
-          description: "Use only for confirmed gasoline vehicle travel where a direct vehicle inventory with evidenced fuel, combustion and relevant vehicle life-cycle coverage replaces the complete passenger transport service. Match fuel to observed vehicle kilometres, the shared ride and actual route use. No default vehicle or fuel technology applies."
+          description: "Use this card for measured gasoline within a complete direct inventory of the observed gasoline vehicle. The linked vehicle dataset must use the matched measured fuel as its input and cover upstream fuel supply, vehicle operation and its tailpipe elementary emissions, and other stages material to the study, including relevant non-exhaust emissions and vehicle and infrastructure life cycles. Enter the measured gasoline once within that dataset. A gasoline supply dataset alone does not model the vehicle leg."
           amount:
-            expression: "Attributable physical quantity per reference flow."
+            expression: "Measured litres used by the linked complete direct vehicle inventory, allocated to the pathway per reference flow."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -516,14 +516,14 @@ dataset_production:
       process_id: "required_learner_transport"
       flow_role: "Required passenger transport and any substantiated direct vehicle inputs"
       record_type: "Verified required activity, mode and journey record, route observation, vehicle log or scoped carrier inventory"
-      raw_fields: "Unique journey and leg key, linked required course or assessment, date, origin destination, mode, measured route kilometres, vehicle occupancy and attributable travellers, education purpose and any independent purpose for each passenger on the leg, observed fuel and carrier coverage if applicable"
-      collection_method: "Cross-check actual course participation against anonymized journey logs or a representative documented sample, and obtain route distance and actual vehicle occupancy where relevant. Identify personal detours and record the purposes of individual passengers sharing a leg. Deduplicate shared vehicle trips, check operator or bundled service coverage, and select a transport service or direct vehicle inputs for each leg only once. Record the basis for any education-purpose share assigned to a passenger with mixed purposes."
+      raw_fields: "Unique trip and leg IDs, linked required activity, date, endpoints, mode, observed distance and occupancy, each passenger’s education purpose and any other purpose, operator or bundled coverage. For direct gasoline travel, retain vehicle and fuel technology, measured fuel use and covered vehicle-km, and the linked vehicle dataset identifier, version, reference unit, fuel parameter and included exchanges and stages."
+      collection_method: "Cross-check course participation against anonymized journey logs or representative documented observations. Deduplicate shared trips, isolate personal detours and document the reason for any fractional purpose share. For gasoline use, match metered vehicle or fuel records to their vehicle-km, reconcile the fuel across legs if measured for a longer interval, and verify the linked inventory covers the observed vehicle and declared stages and uses the collected fuel amount. Check the coverage of each passenger or bundled service against the same transport boundary."
       unit: "km route distance, pkm passenger transport, vehicle-km vehicle distance, L actual gasoline where applicable"
       frequency: "For observed necessary legs, with coverage checked for each relevant term or representative stratum"
       temporal_coverage: "Applicable actual teaching, study and assessed participation dates"
       site_scope: "Actual origins, destinations, operators and vehicle use sites"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Observed route and attribution, transport method and provider boundary, actual occupancy or fuel evidence and non-duplication check"
+      quality_evidence: "Actual itinerary and passenger-specific attribution, measured route-matched fuel when used, and the documented dataset basis, stage and exchange coverage and deduplication check."
     - protocol_id: material_trace
       process_id: "learning_materials"
       flow_role: "Material issue, retention and disposal"
@@ -587,13 +587,14 @@ dataset_production:
         - eu-pef-2021
     - id: calculate_required_person_distance
       applies_to: "Applicable observed passenger transport and direct vehicle model"
-      rule: "For each distinct leg, multiply actual route km by the sum of passenger-specific education-purpose shares. Set the share to 1 for a passenger travelling exclusively for education and 0 for an unrelated passenger. Use a documented fractional share only for that same passenger’s mixed purposes on that leg. Exclude personal detours. For example, a 10 km leg with one education-only passenger and one unrelated passenger contributes 10 education pkm. Sum by mode and divide by D. For a direct vehicle model, record each vehicle leg once and allocate measured or matched vehicle exchanges using a documented physical driver. If using education passenger-km as that driver, divide the calculated education pkm by total actual pkm for the vehicle leg and apply that fraction once to the vehicle exchanges. Use either the passenger transport service or the direct vehicle inventory for a leg."
+      rule: "For each distinct leg multiply actual km by the sum of passenger-specific education-purpose shares. Set a share of 1 for an education-only passenger, 0 for an unrelated passenger and a documented fraction for a passenger with mixed purposes on that leg. Exclude personal detours and deduplicate by passenger and leg. A 10 km leg with one education-only passenger and one unrelated passenger contributes 10 education pkm. Multiply a matched pkm-based service by the educational pkm with no further share. For a whole-vehicle basis, allocate once using educational pkm divided by total actual pkm of that leg, 10/20 in the example. For a direct gasoline inventory, parameterize the supported vehicle process on the matching measured litres before allocating the whole vehicle inventory. Sum the attributable quantities by mode and dataset basis and divide by D. Use one basis per leg."
       inputs:
-        - "Actual route"
-        - "unique leg and trip mode"
-        - "observed passengers and each passenger’s education-purpose share"
-        - "applicable measured vehicle data and positive D"
-      output: "pkm per mode and reference flow, or compatible direct vehicle physical amounts when used instead"
+        - "Observed itinerary and occupants"
+        - "each passenger’s purpose share"
+        - "matching service or complete vehicle dataset basis"
+        - "measured vehicle-km and fuel as applicable"
+        - "and positive D"
+      output: "pkm by mode or compatible vehicle inventory quantities, per reference flow"
       source_ids:
         - arc-catalog-2024
         - eu-pef-2021
@@ -640,15 +641,15 @@ validation_rules:
       - eu-pef-2021
   - rule_id: validate_required_trip_inventory
     applies_to: "Passenger transport coverage and duplicate boundary"
-    rule: "Reject required travel results with missing material travel, unverified modality assumptions or undocumented distance, occupancy or educational attribution. Do not estimate a commute for online participation without evidence of required travel. Verify that route legs and any bundled travel are counted once and that modelled public or private transport services do not overlap direct fuel, electricity or vehicle inventory of the same movement. Verify that passenger composition is applied once and distinguish it from a documented mixed-purpose share for the same passenger."
+    rule: "Require evidence for necessary travel, distance, occupancy, the education-purpose share for each passenger on each leg, and the chosen inventory basis. Do not infer a commute from online participation. Verify that fuel or electricity supply, vehicle operation and direct emissions, and any other stages material to the declared boundary are accounted for once. For a direct gasoline model verify the dataset version, vehicle technology, route and fuel basis, measured litres and resulting tailpipe elementary flows in the linked inventory. Reject a fuel-supply-only link, missing or unverifiable combustion or other material stage coverage, or direct fuel and vehicle exchanges added a second time at the pathway level. Reject any overlap with passenger service or bundled travel. Check that an occupancy share was applied only when allocating whole-vehicle burdens."
     source_ids:
       - arc-review-2022
       - eu-pef-2021
 published_dataset_profile:
-  dataset_role: "Foreground unit process or lifecycle model for one delivered ARC Economics AA-T academic pathway."
-  downstream_use: "Use the per-pathway profile in an educational service study with the same applicable pathway completeness and stated conditions."
-  allowed_use: "Model actual full ARC instruction and linked assessment, documented modes and locations, attributable study burden and matched resource shares."
-  excluded_use: "No substitution for partial paths, occupational credentials, stand-alone assessment, transfer admission or subsequent bachelor’s teaching. Aggregate student aid or institutional statistics cannot replace measured delivery."
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use the published inventory as a secondary input for one complete delivered American River College Economics AA-T pathway in a downstream education-service LCA."
+  allowed_use: "Reuse for the same ARC pathway where the catalog requirements, cohort period, teaching and assessment modes, sites, required travel and allocation boundary match the study, or where any material differences can be documented and adjusted without repeating included burdens."
+  excluded_use: "Exclude partial pathways, other institutions or programmes, occupational credentials, stand-alone assessment, transfer admission and subsequent bachelor’s teaching. Award statistics cannot substitute for delivered pathways."
   required_metadata: "Provider and actual sites, catalog and cohort terms, applicable curriculum and recognized credits, teaching and assessment modes, learner study and required travel, actual supplies, shared use, capital and coverage gaps."
   required_quality_disclosure: "State which material flows are measured or estimated, the matched sites and time, original and allocated totals, supporting records, observed uncertainty and limitations for comparisons."
   update_trigger: "Reassess for catalog requirements, major or general education changes, new delivery modes, materially changed ICT or campus supply, allocation changes or a new study population."
@@ -679,25 +680,25 @@ data_sources:
     used_for: "Actual institutional service availability. Verify which students, assets and resources the studied pathway used."
   - id: "eu-pef-2021"
     type: "official_guidance"
-    reference: "[European Commission Recommendation 2021/2279 PEF method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), Annex I, PDF pp. 54, 59 and 87"
-    used_for: "General transport parameters, capital relevance and subdivision and physical allocation principles. No ARC environmental quantity."
+    reference: "[European Commission Recommendation 2021/2279 PEF method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), Annex I §§4.4.3, 4.4.4 and 4.5, PDF pp. 54, 59 and 87"
+    used_for: "Transport parameters and fuel coverage (§4.4.3), relevance of capital goods (§4.4.4), and subdivision and physical allocation (§4.5). No ARC environmental quantity."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:93835bcb54703021d90f43e838c4f0fa708b69744b4012bed7b56ad91ff5a5a9"
+  source_sha256: "sha256:575d25e03098ee3a7a965ad744c3e2f351befc0e5bacead7ad29021616c58dab"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6858"
+    - unit_id: "normative_6829"
       family: "system_boundary"
       span:
         start:
-          offset: 6858
+          offset: 6829
           line: 61
           column: 1
         end:
-          offset: 10369
+          offset: 10386
           line: 80
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Teaching preparation, course and assessment development, attributable pathway support and procurement of required materials, power and assets. Include the actual substantiated part of shared service resources. |\n| starting_condition_role | Delivery of required instruction and assessment, attributable grading and course close-out, and linked treatment of waste. Include upstream supply and relevant capital life cycles. Exclude later transfer, receiving-institution activity and labour market outcomes. |\n| product_classification_scope | The named ARC academic transfer programme and its actual required instruction and assessments to the point of delivery. |\n| recursive_input_rule | Review what transport, network, device or purchased service datasets include before adding individual inputs. Link upstream utility, paper, learner travel when required to participate in the delivered programme, equipment and waste routes once where attributable and material. |\n| upstream_dataset_requirement | Use actual provider, campus or learner electricity supply, validated ranges when appropriate, and matched material, waste treatment and asset identities. For required course trips retain observed mode, route, distance, occupancy and other journey purposes. Associate actual passenger transport records with the affected site and activity. |\n| disclosure | Use actual campuses, library and study sites, electricity grids, hosting locations and cohort terms. Cover relevant preparation, make-up, standby and breaks using the declared resource pool and reconciliation method. Exclude separately supplied courses outside the applicable pathway, fee-only transfer applications, private tutoring and subsequent bachelor’s instruction. Record cross-program use of shared instruction or facilities before assigning the AA-T share. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `trace_academic_requirement` | Curriculum editions and recognized credits | Map each applicable requirement to one actual delivery occurrence. A course satisfying both major and general education is one physical service occurrence with two curriculum roles. Keep course recognition and documented study separate. Quantify separately attributable advising and prerequisite activity only when actually part of the delivered pathway. | `arc-catalog-2024` |\n| `track_delivery_sites` | Teaching, assessment and Canvas or other hosting | Follow actual section, synchronous or asynchronous activity, assessments and study locations. Classroom with simultaneous streaming counts as one teaching occurrence with distinct legitimate resource uses. Capture relevant hosted and endpoint electricity without overlapping measured facility and device data. | `arc-review-2022`, `arc-library` |\n| `resolve_learner_boundary` | Learner study, materials and travel | Collect actual attributable study outside class and required course materials. For documented transport to degree-path teaching or assessment include only verified required activities with observed legs, modes and purposes. Distinguish educational-only legs from personal detours and attribute common legs using documented passenger purposes and physical allocation drivers. Remove travel already included in a purchased or bundled service. Treat optional unrelated personal consumption separately. | `arc-catalog-2024`, `arc-library`, `eu-pef-2021` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Teaching preparation, course and assessment development, attributable pathway support and procurement of required materials, power and assets. Include the actual substantiated part of shared service resources. |\n| starting_condition_role | Delivery of required instruction and assessment, attributable grading and course close-out, and linked treatment of waste. Include upstream supply and relevant capital life cycles. Exclude later transfer, receiving-institution activity and labour market outcomes. |\n| product_classification_scope | The named ARC academic transfer programme and its actual required instruction and assessments to the point of delivery. |\n| recursive_input_rule | Check the stages included in each transport, network, device or purchased service before adding separate inputs. For each required travel leg use one complete passenger service or one linked complete direct vehicle inventory. Link upstream utilities, paper, equipment and waste routes once where attributable and material. |\n| upstream_dataset_requirement | Use actual provider, campus or learner electricity supply, validated ranges when appropriate, and matched material, waste treatment and asset identities. For required course trips retain observed mode, route, distance, occupancy and other journey purposes. Associate actual passenger transport records with the affected site and activity. |\n| disclosure | Use actual campuses, library and study sites, electricity grids, hosting locations and cohort terms. Cover relevant preparation, make-up, standby and breaks using the declared resource pool and reconciliation method. Exclude separately supplied courses outside the applicable pathway, fee-only transfer applications, private tutoring and subsequent bachelor’s instruction. Record cross-program use of shared instruction or facilities before assigning the AA-T share. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `trace_academic_requirement` | Curriculum editions and recognized credits | Map each applicable requirement to one actual delivery occurrence. A course satisfying both major and general education is one physical service occurrence with two curriculum roles. Keep course recognition and documented study separate. Quantify separately attributable advising and prerequisite activity only when actually part of the delivered pathway. | `arc-catalog-2024` |\n| `track_delivery_sites` | Teaching, assessment and Canvas or other hosting | Follow actual section, synchronous or asynchronous activity, assessments and study locations. Classroom with simultaneous streaming counts as one teaching occurrence with distinct legitimate resource uses. Capture relevant hosted and endpoint electricity without overlapping measured facility and device data. | `arc-review-2022`, `arc-library` |\n| `resolve_learner_boundary` | Learner study, materials and travel | Collect actual attributable study outside class and required course materials. For documented transport to degree-path teaching or assessment include only verified required activities with observed legs, modes and purposes. Distinguish educational-only legs from personal detours and attribute common legs using documented passenger purposes and physical allocation drivers. Remove travel already included in a purchased or bundled service. Treat optional unrelated personal consumption separately. | `arc-catalog-2024`, `arc-library`, `eu-pef-2021` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -706,19 +707,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 234
+              offset: 243
               line: 8
-              column: 50
-          text: "# Short-cycle tertiary general education services"
+              column: 59
+          text: "# American River College Economics AA-T programme delivery"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 6858
+              offset: 6829
               line: 61
               column: 1
             end:
-              offset: 6879
+              offset: 6850
               line: 61
               column: 22
           text: "## 5. System Boundary"
@@ -734,15 +735,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22496"
+    - unit_id: "normative_22842"
       family: "allocation"
       span:
         start:
-          offset: 22496
+          offset: 22842
           line: 302
           column: 1
         end:
-          offset: 24939
+          offset: 25285
           line: 311
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `share_sections_by_delivery` | Multi-programme academic sections | Separate direct-only course prep and assessment first. Allocate shared delivery by actual learner participation time where time drives capacity or staffing. Use separately recorded assessment instances or workload to assign assessment-specific overhead. Include all actual users of the section in the driver denominator. Identify AA-T cohort students, non-AA-T students and unknown affiliations without attributing shared activity wholly to degree recipients. | `arc-catalog-2024`, `arc-review-2022`, `eu-pef-2021` |\n| `reconcile_mode_and_pool` | Campus, learner and hosting loads | Directly assign dedicated measured loads. Subdivide sites, periods and load types before applying a causal physical share, such as serviced area-time for conditioned space, device state time for charging and a validated workload driver for hosting. Include the full matched pool, including idle and break loads. Reconcile allocations across recipients and account for material unassigned quantities. Charges, logins and headcounts alone do not certify electricity use. | `arc-review-2022`, `arc-library`, `eu-pef-2021` |\n| `allocate_complete_lifetime` | Facility, endpoint and other material capital | First check capital relevance under the study method. For an included asset multiply life-cycle asset inventory by pathway-served activity divided by total activity over its full life, using the same driver and complete user population. Handle building, device and component replacements separately where lives differ. Base use, idle and retirement treatment on observed or declared dated lifetime evidence. Do not use the study cohort or a single term as lifetime denominator. | `arc-library`, `eu-pef-2021` |\n| `separate_external_outputs` | Learning, educational outcomes and external services | Treat academic exercises, course records and degree or transfer outcomes as part of the education or its results. If study records show independently supplied external instruction, certification or commercial goods, separate its independently tracked inputs and outputs. Investigate causal physical allocation for genuinely inseparable shared production before proposing a result. Count neither a course mark nor an award as a co-product. | `arc-catalog-2024`, `eu-pef-2021` |\n\n"
@@ -754,19 +755,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 234
+              offset: 243
               line: 8
-              column: 50
-          text: "# Short-cycle tertiary general education services"
+              column: 59
+          text: "# American River College Economics AA-T programme delivery"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 22496
+              offset: 22842
               line: 302
               column: 1
             end:
-              offset: 22536
+              offset: 22882
               line: 302
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -782,18 +783,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36243"
+    - unit_id: "normative_36799"
       family: "validation"
       span:
         start:
-          offset: 36243
+          offset: 36799
           line: 341
           column: 1
         end:
-          offset: 38671
+          offset: 39517
           line: 351
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | CPC and actual programme | Select this PCR only for the documented ARC academic Economics AA-T route. Verify the program edition. Reject stand-alone economics modules, vocational short-cycle training and later bachelor’s teaching as substitute products. | `un-cpc-3-2025`, `oecd-us-isced`, `arc-catalog-2024` |\n| `validate_denominator` | Normalization and quantity | Fail a complete-delivery result when D is zero, missing, negative, nonfinite or fractional, when actual applicable teaching and assessed participation cannot be reconciled, or when teaching or assessment episodes are double counted. Do not substitute awards, grades, seat counts, nominal units or learning hours. | `arc-catalog-2024`, `arc-review-2022`, `nces-ipeds-2024` |\n| `validate_shares` | Shared allocation and capital | Reject unscoped meters, duplicate activity, materially unexplained residual burden, unavailable causal denominators or shares outside zero to one. Shared shares across users plus evidenced residual must reconcile to the original pool. For included capital reject a lifetime denominator truncated to one study term or programme. | `arc-library`, `eu-pef-2021` |\n| `validate_material` | Physical quantities and gaps | Require compatible property units, actual mode, site, record and time for material flows and verified destinations for attributed waste. Distinguish observed zero, irrelevant, excluded and unknown. If material off-campus, external hosted or campus loads are missing and cannot be bounded credibly, withhold a complete per-pathway inventory. | `arc-review-2022`, `arc-library`, `eu-pef-2021` |\n| `validate_required_trip_inventory` | Passenger transport coverage and duplicate boundary | Reject required travel results with missing material travel, unverified modality assumptions or undocumented distance, occupancy or educational attribution. Do not estimate a commute for online participation without evidence of required travel. Verify that route legs and any bundled travel are counted once and that modelled public or private transport services do not overlap direct fuel, electricity or vehicle inventory of the same movement. Verify that passenger composition is applied once and distinguish it from a documented mixed-purpose share for the same passenger. | `arc-review-2022`, `eu-pef-2021` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | CPC and actual programme | Select this PCR only for the documented ARC academic Economics AA-T route. Verify the program edition. Reject stand-alone economics modules, vocational short-cycle training and later bachelor’s teaching as substitute products. | `un-cpc-3-2025`, `oecd-us-isced`, `arc-catalog-2024` |\n| `validate_denominator` | Normalization and quantity | Fail a complete-delivery result when D is zero, missing, negative, nonfinite or fractional, when actual applicable teaching and assessed participation cannot be reconciled, or when teaching or assessment episodes are double counted. Do not substitute awards, grades, seat counts, nominal units or learning hours. | `arc-catalog-2024`, `arc-review-2022`, `nces-ipeds-2024` |\n| `validate_shares` | Shared allocation and capital | Reject unscoped meters, duplicate activity, materially unexplained residual burden, unavailable causal denominators or shares outside zero to one. Shared shares across users plus evidenced residual must reconcile to the original pool. For included capital reject a lifetime denominator truncated to one study term or programme. | `arc-library`, `eu-pef-2021` |\n| `validate_material` | Physical quantities and gaps | Require compatible property units, actual mode, site, record and time for material flows and verified destinations for attributed waste. Distinguish observed zero, irrelevant, excluded and unknown. If material off-campus, external hosted or campus loads are missing and cannot be bounded credibly, withhold a complete per-pathway inventory. | `arc-review-2022`, `arc-library`, `eu-pef-2021` |\n| `validate_required_trip_inventory` | Passenger transport coverage and duplicate boundary | Require evidence for necessary travel, distance, occupancy, the education-purpose share for each passenger on each leg, and the chosen inventory basis. Do not infer a commute from online participation. Verify that fuel or electricity supply, vehicle operation and direct emissions, and any other stages material to the declared boundary are accounted for once. For a direct gasoline model verify the dataset version, vehicle technology, route and fuel basis, measured litres and resulting tailpipe elementary flows in the linked inventory. Reject a fuel-supply-only link, missing or unverifiable combustion or other material stage coverage, or direct fuel and vehicle exchanges added a second time at the pathway level. Reject any overlap with passenger service or bundled travel. Check that an occupancy share was applied only when allocating whole-vehicle burdens. | `arc-review-2022`, `eu-pef-2021` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -802,19 +803,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 234
+              offset: 243
               line: 8
-              column: 50
-          text: "# Short-cycle tertiary general education services"
+              column: 59
+          text: "# American River College Economics AA-T programme delivery"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 36243
+              offset: 36799
               line: 341
               column: 1
             end:
-              offset: 36265
+              offset: 36821
               line: 341
               column: 23
           text: "## 9. Validation Rules"
@@ -834,206 +835,206 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "trace_academic_requirement"
       identity_kind: "explicit"
-      unit_id: "normative_6858"
+      unit_id: "normative_6829"
       source_span:
         start:
-          offset: 8866
+          offset: 8883
           line: 76
           column: 1
         end:
-          offset: 9321
+          offset: 9338
           line: 76
           column: 456
     - pointer: "/system_boundary/rules/1"
       rule_id: "track_delivery_sites"
       identity_kind: "explicit"
-      unit_id: "normative_6858"
+      unit_id: "normative_6829"
       source_span:
         start:
-          offset: 9322
+          offset: 9339
           line: 77
           column: 1
         end:
-          offset: 9746
+          offset: 9763
           line: 77
           column: 425
     - pointer: "/system_boundary/rules/2"
       rule_id: "resolve_learner_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_6858"
+      unit_id: "normative_6829"
       source_span:
         start:
-          offset: 9747
+          offset: 9764
           line: 78
           column: 1
         end:
-          offset: 10367
+          offset: 10384
           line: 78
           column: 621
     - pointer: "/allocation_rules/0"
       rule_id: "share_sections_by_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_22496"
+      unit_id: "normative_22842"
       source_span:
         start:
-          offset: 22609
+          offset: 22955
           line: 306
           column: 1
         end:
-          offset: 23194
+          offset: 23540
           line: 306
           column: 586
     - pointer: "/allocation_rules/1"
       rule_id: "reconcile_mode_and_pool"
       identity_kind: "explicit"
-      unit_id: "normative_22496"
+      unit_id: "normative_22842"
       source_span:
         start:
-          offset: 23195
+          offset: 23541
           line: 307
           column: 1
         end:
-          offset: 23781
+          offset: 24127
           line: 307
           column: 587
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_complete_lifetime"
       identity_kind: "explicit"
-      unit_id: "normative_22496"
+      unit_id: "normative_22842"
       source_span:
         start:
-          offset: 23782
+          offset: 24128
           line: 308
           column: 1
         end:
-          offset: 24373
+          offset: 24719
           line: 308
           column: 592
     - pointer: "/allocation_rules/3"
       rule_id: "separate_external_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_22496"
+      unit_id: "normative_22842"
       source_span:
         start:
-          offset: 24374
+          offset: 24720
           line: 309
           column: 1
         end:
-          offset: 24937
+          offset: 25283
           line: 309
           column: 564
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_36243"
+      unit_id: "normative_36799"
       source_span:
         start:
-          offset: 36338
+          offset: 36894
           line: 345
           column: 1
         end:
-          offset: 36669
+          offset: 37225
           line: 345
           column: 332
     - pointer: "/validation_rules/1"
       rule_id: "validate_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_36243"
+      unit_id: "normative_36799"
       source_span:
         start:
-          offset: 36670
+          offset: 37226
           line: 346
           column: 1
         end:
-          offset: 37099
+          offset: 37655
           line: 346
           column: 430
     - pointer: "/validation_rules/2"
       rule_id: "validate_shares"
       identity_kind: "explicit"
-      unit_id: "normative_36243"
+      unit_id: "normative_36799"
       source_span:
         start:
-          offset: 37100
+          offset: 37656
           line: 347
           column: 1
         end:
-          offset: 37514
+          offset: 38070
           line: 347
           column: 415
     - pointer: "/validation_rules/3"
       rule_id: "validate_material"
       identity_kind: "explicit"
-      unit_id: "normative_36243"
+      unit_id: "normative_36799"
       source_span:
         start:
-          offset: 37515
+          offset: 38071
           line: 348
           column: 1
         end:
-          offset: 37962
+          offset: 38518
           line: 348
           column: 448
     - pointer: "/validation_rules/4"
       rule_id: "validate_required_trip_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_36243"
+      unit_id: "normative_36799"
       source_span:
         start:
-          offset: 37963
+          offset: 38519
           line: 349
           column: 1
         end:
-          offset: 38669
+          offset: 39515
           line: 349
-          column: 707
+          column: 997
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6858"
+      unit_id: "normative_6829"
       source_span:
         start:
-          offset: 6858
+          offset: 6829
           line: 61
           column: 1
         end:
-          offset: 6879
+          offset: 6850
           line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6858"
+      unit_id: "normative_6829"
       source_span:
         start:
-          offset: 6907
+          offset: 6878
           line: 65
           column: 1
         end:
-          offset: 8793
+          offset: 8810
           line: 72
           column: 484
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22496"
+      unit_id: "normative_22842"
       source_span:
         start:
-          offset: 22496
+          offset: 22842
           line: 302
           column: 1
         end:
-          offset: 22536
+          offset: 22882
           line: 302
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36243"
+      unit_id: "normative_36799"
       source_span:
         start:
-          offset: 36243
+          offset: 36799
           line: 341
           column: 1
         end:
-          offset: 36265
+          offset: 36821
           line: 341
           column: 23
 projection_metadata:
@@ -1043,5 +1044,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:93835bcb54703021d90f43e838c4f0fa708b69744b4012bed7b56ad91ff5a5a9"
-  generated_content_sha256: "sha256:764b2028fc78a7141e47a121778e56e44cf3680622ae5ea53df5eba9ba993233"
+    sha256: "sha256:575d25e03098ee3a7a965ad744c3e2f351befc0e5bacead7ad29021616c58dab"
+  generated_content_sha256: "sha256:92625189f6ecf2e9c9e5fb2873f2bbd36331b51e411d350e98c6bed6a5e4295f"

@@ -441,10 +441,12 @@ process_inventory:
       elementary:
         - row_id: natural_gas_co2
           role: "Fossil carbon dioxide to air"
-          name: "Fossil carbon dioxide to air"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "For onsite gas combustion, measure direct fossil carbon dioxide or use the exact allocated fuel quantity and a verified applicable factor."
+          description: "For onsite gas combustion, measure direct fossil carbon dioxide or use the exact allocated fuel quantity and a verified applicable factor. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory."
           amount:
             expression: "Attributable quantity from the collection protocol per reference flow."
             value_mode: "calculated_value"
@@ -456,7 +458,7 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_venue
               source_ids:
-                - eu-pef-2021
+                - epa-ghg-hub-2024
             ranges: []
         - row_id: natural_gas_ch4
           role: "Methane to air"
@@ -746,14 +748,14 @@ dataset_production:
       process_id: "stage"
       flow_role: "Supplies and readiness"
       record_type: "stock, printer, training and dispatch records"
-      raw_fields: "event and venue key, stock kind, opening stock, receipts, sheets issued, replacement and spoilage categories, format, measured sheet mass or basis weight and area, returns, destination, staging and trainee time, storage occupancy"
-      collection_method: "Reconcile store issue, assigned printed stock and receipt records to closing inventory. Use measured paper mass or documented exact format conversion. Trace material disposed, retained or transferred separately and assign training and storage resource shares."
-      unit: "kg, sheets, hours and m³-days"
+      raw_fields: "event and venue key, stock kind, opening stock, receipts, sheets issued, closure-seal material and item counts issued, used, spoiled and returned, replacement and spoilage categories, format, measured sheet mass or basis weight and area, returns, destination, staging and trainee time, storage occupancy"
+      collection_method: "Reconcile store issue, assigned printed stock and receipt records to closing inventory. Use measured paper mass or documented exact format conversion. Reconcile the count of consumed polypropylene closure seals against the event’s issue and return ledger, separating other seal materials. Trace material disposed, retained or transferred separately and assign training and storage resource shares."
+      unit: "kg, sheets, items for seals, hours and m³-days"
       frequency: "Per issue, event preparation stage and stock movement"
       temporal_coverage: "From earliest event-specific staging up to return receipts"
       site_scope: "Stock facility, printer or direct supplier, venue and relevant training sites"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Paper and consumable mass reconciliation and dated records for any transfer to a later use"
+      quality_evidence: "Paper and consumable mass reconciliation, dated seal issue and return tallies, and dated records for any transfer to a later use"
     - protocol_id: cp_transport
       process_id: "move"
       flow_role: "Freight and duty transport"
@@ -793,15 +795,15 @@ dataset_production:
     - protocol_id: cp_assets
       process_id: "assets"
       flow_role: "Equipment and facility life cycle"
-      record_type: "asset, rental, maintenance, building and retirement records"
-      raw_fields: "configuration, service dates and asset count or floor area, installation and replacement, per-period usage or held capacity across all users, floor or storage occupancy, supplier profile stages, annual use history, remaining life and actual end destination"
-      collection_method: "Verify deployable units, use history, documented future use and available periods against asset or facility scope. Include reserve and idle stock through the complete allocation ledger. Isolate production, service and disposal stages from already counted utilities, repairs, returns or treatment."
-      unit: "item, m², hours, capacity-hours or area-hours"
+      record_type: "asset, rental, maintenance, building, retirement and weighed waste transfer records"
+      raw_fields: "configuration, service dates and asset count or floor area, installation and replacement, per-period usage or held capacity across all users, floor or storage occupancy, supplier profile stages, annual use history, remaining life, actual end destination, and net discarded-scanner mass and receiving treatment record for separate transfers"
+      collection_method: "Verify deployable units, use history, documented future use and available periods against asset or facility scope. Include reserve and idle stock through the complete allocation ledger. Isolate production, service and disposal stages from already counted utilities, repairs, returns or treatment. When the scanner retirement treatment is separate, match the net discarded-scanner mass in kg to the dated waste transfer and treatment receipt, then apply the reconciled lifetime share."
+      unit: "item, m², kg for separate waste transfers, hours, capacity-hours or area-hours"
       frequency: "Per dispatch, repair, reassignment and retirement, with regular inventory"
       temporal_coverage: "Entire modeled life with an isolated study event share"
       site_scope: "Dedicated and shared election stock, rentals and venue infrastructure"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Physical count balance, useful-life evidence, actual plus estimated shares, and nonoverlap of supplier profiles"
+      quality_evidence: "Physical count balance, useful-life evidence, actual plus estimated shares, dated scanner weighing and treatment transfer records, and nonoverlap of supplier profiles"
   calculation_rules:
     - id: count_poll_sessions
       applies_to: "polling_session"
@@ -918,9 +920,13 @@ data_sources:
     type: "official_guidance"
     reference: "European Commission, Recommendation (EU) 2021/2279 corrected Annex I, §§3.2.1, 4.4.3–4.4.4 and 4.5. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
     used_for: "Functional unit description, explicit capital relevance and assumptions, priority of subdivision and physical allocation"
+  - id: "epa-ghg-hub-2024"
+    type: "method_factor"
+    reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
+    used_for: "Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:130226533b8cf1c26a7410e7936b197373ada39861cd716b508d45a13723ce6b"
+  source_sha256: "sha256:1dc7d5a543ff55bf71f21b3330b7c9112149f453037c1bf9c0c18d389e15222e"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5685"
@@ -971,15 +977,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31733"
+    - unit_id: "normative_32086"
       family: "allocation"
       span:
         start:
-          offset: 31733
+          offset: 32086
           line: 549
           column: 1
         end:
-          offset: 34528
+          offset: 34881
           line: 558
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| one_session | services and records | The reference product is the completed polling-place session. Multiple races, voters, ballots, scanner counts and closing records are activity or reconciliation quantities. Reserve material dedicated to the session remains in its inventory when unusable elsewhere, even if unopened. Transfer reusable stock only where receiving stock records establish another destination and keep a single charge for its production; local handling and freight remain attributable to their respective use. | eac-emg-2023, duval-precinct-2024, eu-pef-2021 |\n| operate_split | utilities, venue and staff support | Use direct metering or traced records before physical allocation. Assign room and equipment time to polling, other concurrent services and idle support. Prefer metered circuit and conditioned-zone energy, or justified equipment runtime for assigned loads. For residual zone HVAC use measured conditioned area-hours with zone or temperature adjustment if required to represent load. Use measured volume or attributable occupancy and use for sanitation. Allocate shared training by actual staff-hours supporting all covered assignments. Assign reserved support to the beneficiary requiring reservation. | eu-pef-2021, duval-precinct-2024 |\n| freight_split | inbound and return transport | For a dedicated trip assign all loaded and causally connected empty legs. Within each shared leg use measured payload mass, occupied volume or capacity slots according to the documented limiting constraint. Charge shared stops and attributable deadhead across the shipments they serve, with actual return journeys recorded. Do not combine a tonne-kilometre background with the same fleet fuel, vehicle and emissions. Assign passenger duties separately unless already represented in the same recorded vehicle trip. | eu-pef-2021, eac-emg-2023 |\n| asset_split | reusable goods and facilities | For each device, container, booth or facility pool, reconcile asset inventory and a consistent driver to the entire modeled service life. Include setup/test use, genuine availability reserved for the election, operation, cleaning, idle periods and any documented redeployment, using asset-appropriate capacity-hours, assigned deployment time or attributable occupied area-hours. Allocate shared storage by occupied volume-days to the assets it holds and then to their service recipients. Document expected future placements and alternative life scenarios. Track operations separately from asset production, installed equipment maintenance and retirement, and reconcile replacement or retirement once across original and subsequent users. | eu-pef-2021, eac-emg-2023 |\n\n"
@@ -999,11 +1005,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31733
+              offset: 32086
               line: 549
               column: 1
             end:
-              offset: 31773
+              offset: 32126
               line: 549
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1019,15 +1025,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44569"
+    - unit_id: "normative_45571"
       family: "validation"
       span:
         start:
-          offset: 44569
+          offset: 45571
           line: 588
           column: 1
         end:
-          offset: 46157
+          offset: 47159
           line: 597
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| reject_wrong_service | reference flow | Reject an uncommissioned service, missing closeout acceptance, incomplete assigned service window or unaccounted interruption, or a different technology/route. Reject counting a ballot, voter, contest, day of preparation, shared desk or reassigned venue as a distinct complete session. | unsd-cpc3-2025, eac-emg-2023, duval-precinct-2024 |\n| reject_missing_mass | supplies and movements | Reject unexplained inventory deficits, stock mass conversions using unsupported formats, missing dedicated stock or committed logistics, package and equipment overlap with supplier datasets, disputed treatment scope, or records in lawful custody classified as disposed. | eac-emg-2023, eu-pef-2021 |\n| reject_incomplete_alloc | allocation and service group | Reject positive residual pools with an unsupported or zero causal denominator, unreconciled loaded/empty vehicle legs, unassigned material standby or lifetime shares, modelled quantities lacking evidence, and N ≤ 0. Do not compare groups with incompatible authority service scope, route, scheduled hours, access provision or resource coverage. | eu-pef-2021 |\n| reject_individual_records | published evidence | Reject data packages containing voter-identifying, individual ballot or choice-linked records. Treat turnout, raw ballot supplies and station deployment as operational context, independent of vote content, election integrity determinations or outcomes. | eac-emg-2023, duval-precinct-2024 |\n\n"
@@ -1047,11 +1053,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44569
+              offset: 45571
               line: 588
               column: 1
             end:
-              offset: 44591
+              offset: 45593
               line: 588
               column: 23
           text: "## 9. Validation Rules"
@@ -1110,105 +1116,105 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "one_session"
       identity_kind: "explicit"
-      unit_id: "normative_31733"
+      unit_id: "normative_32086"
       source_span:
         start:
-          offset: 31846
+          offset: 32199
           line: 553
           column: 1
         end:
-          offset: 32424
+          offset: 32777
           line: 553
           column: 579
     - pointer: "/allocation_rules/1"
       rule_id: "operate_split"
       identity_kind: "explicit"
-      unit_id: "normative_31733"
+      unit_id: "normative_32086"
       source_span:
         start:
-          offset: 32425
+          offset: 32778
           line: 554
           column: 1
         end:
-          offset: 33117
+          offset: 33470
           line: 554
           column: 693
     - pointer: "/allocation_rules/2"
       rule_id: "freight_split"
       identity_kind: "explicit"
-      unit_id: "normative_31733"
+      unit_id: "normative_32086"
       source_span:
         start:
-          offset: 33118
+          offset: 33471
           line: 555
           column: 1
         end:
-          offset: 33710
+          offset: 34063
           line: 555
           column: 593
     - pointer: "/allocation_rules/3"
       rule_id: "asset_split"
       identity_kind: "explicit"
-      unit_id: "normative_31733"
+      unit_id: "normative_32086"
       source_span:
         start:
-          offset: 33711
+          offset: 34064
           line: 556
           column: 1
         end:
-          offset: 34526
+          offset: 34879
           line: 556
           column: 816
     - pointer: "/validation_rules/0"
       rule_id: "reject_wrong_service"
       identity_kind: "explicit"
-      unit_id: "normative_44569"
+      unit_id: "normative_45571"
       source_span:
         start:
-          offset: 44664
+          offset: 45666
           line: 592
           column: 1
         end:
-          offset: 45045
+          offset: 46047
           line: 592
           column: 382
     - pointer: "/validation_rules/1"
       rule_id: "reject_missing_mass"
       identity_kind: "explicit"
-      unit_id: "normative_44569"
+      unit_id: "normative_45571"
       source_span:
         start:
-          offset: 45046
+          offset: 46048
           line: 593
           column: 1
         end:
-          offset: 45394
+          offset: 46396
           line: 593
           column: 349
     - pointer: "/validation_rules/2"
       rule_id: "reject_incomplete_alloc"
       identity_kind: "explicit"
-      unit_id: "normative_44569"
+      unit_id: "normative_45571"
       source_span:
         start:
-          offset: 45395
+          offset: 46397
           line: 594
           column: 1
         end:
-          offset: 45813
+          offset: 46815
           line: 594
           column: 419
     - pointer: "/validation_rules/3"
       rule_id: "reject_individual_records"
       identity_kind: "explicit"
-      unit_id: "normative_44569"
+      unit_id: "normative_45571"
       source_span:
         start:
-          offset: 45814
+          offset: 46816
           line: 595
           column: 1
         end:
-          offset: 46155
+          offset: 47157
           line: 595
           column: 342
   diagnostics:
@@ -1238,26 +1244,26 @@ normative_context:
           column: 277
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31733"
+      unit_id: "normative_32086"
       source_span:
         start:
-          offset: 31733
+          offset: 32086
           line: 549
           column: 1
         end:
-          offset: 31773
+          offset: 32126
           line: 549
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44569"
+      unit_id: "normative_45571"
       source_span:
         start:
-          offset: 44569
+          offset: 45571
           line: 588
           column: 1
         end:
-          offset: 44591
+          offset: 45593
           line: 588
           column: 23
 projection_metadata:
@@ -1267,5 +1273,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:130226533b8cf1c26a7410e7936b197373ada39861cd716b508d45a13723ce6b"
-  generated_content_sha256: "sha256:01661a9afd5108f6a741bf1437946c6e4b916473e3ef6e9add6997d33e30092a"
+    sha256: "sha256:1dc7d5a543ff55bf71f21b3330b7c9112149f453037c1bf9c0c18d389e15222e"
+  generated_content_sha256: "sha256:890011a71b30a2606240ec73e29cae1304c1b18dd48730e650a116fc13acf01d"

@@ -600,7 +600,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | dataset_role | secondary_dataset |
-| downstream_use | 一次首次联合签发的多用途一体化系统行政决定清单。 |
+| downstream_use | 在公共审查与主管机构边界相匹配的多用途水库一体化决策研究中，将每件联合首发清单作为行政投入。 |
 | allowed_use | 公共审查及系统一体化范围匹配的可比行政决定，披露案件队列并协调各阶段边界。 |
 | excluded_use | 认定当前法律状态、供电或供水、水坝实施、生态恢复效果、决定后监测或 CPC 子类平均值。 |
 | required_metadata | 第 3 节限定信息，加案卷链、跨机关与供应方覆盖、研究期间及物理驱动量。 |

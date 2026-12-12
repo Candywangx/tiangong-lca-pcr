@@ -5,7 +5,7 @@ status: candidate
 sync_with: pcr.zh-CN.md
 ---
 
-# Short-cycle tertiary vocational education services
+# Edinburgh College two-year Technical Theatre and Production Arts HND delivery
 
 ## 1. Scope and Applicability
 
@@ -486,9 +486,9 @@ Activate each discrete exchange where actual teaching activity, site use or asso
 | Field | Value |
 | --- | --- |
 | dataset_role | secondary_dataset |
-| downstream_use | Environmental inventory for a delivered full Edinburgh College Technical Theatre and Production Arts HND pathway |
-| allowed_use | Documented full route and actual technical teaching, cohort operations, verified work placement and assessment, with comparable venue roles and data scope |
-| excluded_use | Independent production and venue hire, performance or qualification outcomes, HNC-only or direct second-year top-up, progression or external examination |
+| downstream_use | Use the published inventory as a secondary input for one complete delivered Edinburgh College Technical Theatre and Production Arts HND pathway in a downstream education-service LCA. |
+| allowed_use | Reuse for the same two-year route with comparable technical teaching and assessment, cohort and venue operations, actual placement and host roles, and material and shared-asset boundaries. Document and adjust material differences without repeating included burdens. |
+| excluded_use | Exclude other HNDs, HNC-only or direct second-year entry, separately hired venues or supplied productions, stand-alone assessment, award outcomes and later education. |
 | required_metadata | Provider, exact route and entry edition, both years, participant attendance and scope, crew, venue, host and assessment roles, actual stock and products, equipment and utility scope and full lifetime attribution |
 | required_quality_disclosure | Actual observation, uncertainty, missing sources or coverage, independently supplied event and inventory boundary, scope of estimated asset life and end use |
 | update_trigger | Curriculum version or assessment change, new venue or host, technical and occupancy change, material life or supplier boundary change, or new counter-evidence on actual measured shares |

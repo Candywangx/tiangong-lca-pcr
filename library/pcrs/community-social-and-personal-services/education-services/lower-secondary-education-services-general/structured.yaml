@@ -673,10 +673,12 @@ process_inventory:
       elementary:
         - row_id: direct_fossil_co2
           role: "Fossil carbon dioxide to air"
-          name: "Fossil carbon dioxide to air"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Direct stationary carbon dioxide measured or derived from assigned gas use and a matching technology-specific factor."
+          description: "Direct stationary carbon dioxide measured or derived from assigned gas use and a matching technology-specific factor. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study."
           amount:
             expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
             value_mode: "foreground_record"
@@ -1277,18 +1279,18 @@ data_sources:
     used_for: "Functional unit, documented capital relevance and physical allocation. Subject unit and lifetime ledger are PCR-specific choices."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c5f72003d5b5650fc8c37db675bee05657d4833867afa6cc6f3d3ec5c4add7b0"
+  source_sha256: "sha256:ac04090faff674efc408d77c2fb20848343d8f787fb34f4c87c4df3ba1d4d4f4"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6800"
+    - unit_id: "normative_6847"
       family: "system_boundary"
       span:
         start:
-          offset: 6800
+          offset: 6847
           line: 58
           column: 1
         end:
-          offset: 11081
+          offset: 11128
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A school prepares a confirmed lower secondary general programme with departmental staff, subject timetable, subject rooms, equipment and booked practical rotations. |\n| starting_condition_role | Include resource preparation and use through classroom instruction, practical work and curriculum assessment, plus supporting facility, supply chain and downstream treatment. |\n| product_classification_scope | Regular school-campus ISCED 2 general teaching with a broad subject basket and scheduled practical science and general design/technology. |\n| recursive_input_rule | For a shared or externally provided eligible subject period, consolidate either the verified service inventory or its underlying activities once. Cross-check unique pupil lesson participation across sites and assign its minutes only in the consolidated service. |\n| upstream_dataset_requirement | Match physical carrier, material, device, supply chain and treatment profiles to actual place and period. Distinguish components already covered by a whole-asset or contractor inventory, and identify freight and energy held outside campus accounts. |\n| disclosure | Record curriculum level and orientation, observed subject mix, cancelled sessions, specialist room modes, material and destination identities, asset usage and evidence, imported or exported utility boundaries, and included or excluded school support. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `subjects_and_labs` | curriculum and practical rotations | Include subject planning, teacher and technician preparation, distribution or copying of learning materials, actual classroom and practical activity, marking, laboratory resets, machine cleaning and tank or filter servicing where used. Preserve materials and energy already consumed in an interrupted or cancelled practical even if no qualifying minutes are generated. | `dfe-key-stage-3`, `wilmslow-ks3`, `dfe-school-estates` |\n| `specialist_spaces` | environmental control and assets | Inventory actual general-zone operation and separately attribute laboratory extraction, preparatory room storage, workbench machine use, workshop local exhaust and make-up air, machine standby and wash-up. Include relevant manufacture, delivery, installation, upkeep, replacement and retirement of rooms, extraction systems and teaching equipment. Document evidence of relevance or any screening exclusion. | `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `separate_other_users` | shared campuses and routes | Subdivide school stages and general/vocational programmes using actual governance, rosters and teaching schedules before attributing shared resources. Retain unrelated entities in the allocation ledger, including after-hours clubs and external room users. Distinguish support to the eligible school day before and after lessons from lessons themselves. | `un-cpc3-2025`, `oecd-england-isced-2023`, `wilmslow-school-day`, `ec-pef-2021` |\n| `support_boundaries` | catering and school-managed journeys | Include attributable support for school-day meals, practical food lessons, and school-arranged regular or curriculum trip transport. Differentiate teaching food from cafeteria food. Include actual preparation, vehicle journey stages and catering waste. Treat independently arranged pupil journeys, household food production and ordinary employee commuting as outside this product boundary. Record site handling of pupil-brought food. | `wilmslow-ks3`, `wilmslow-catering`, `wilmslow-visits`, `ec-pef-2021` |\n| `practical_residues` | instructional exchanges and final routes | Follow returned stock, reusable apparatus, retained pupil project products, sorted offcuts, captured dust, spent solutions and cafeteria residues to distinct destinations. Offcuts and projects going home remain attributable to the teaching activity unless independently supplying a verified co-product. Record direct releases at their real point of emission, and link collected material to its separate treatment. Select a sewer discharge only with route-specific authorization and identity evidence. | `wilmslow-ks3`, `dfe-school-estates`, `ec-pef-2021` |\n\n"
@@ -1300,19 +1302,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 225
+              offset: 272
               line: 8
-              column: 46
-          text: "# Lower secondary education services, general"
+              column: 93
+          text: "# Campus-based general lower secondary teaching with practical science and design/technology"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 6800
+              offset: 6847
               line: 58
               column: 1
             end:
-              offset: 6821
+              offset: 6868
               line: 58
               column: 22
           text: "## 5. System Boundary"
@@ -1328,15 +1330,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38648"
+    - unit_id: "normative_38917"
       family: "allocation"
       span:
         start:
-          offset: 38648
+          offset: 38917
           line: 681
           column: 1
         end:
-          offset: 42464
+          offset: 42733
           line: 692
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `room_and_batch` | directly attributable teaching exchanges | Assign curriculum stock issues, pupil-project material, assessment copies and lesson prep to the actual subject group or documented intended group where the batch was prepared but not taught. Account for shared prep batches with weighed issues or returned material. Record consumable contributions to both practical and theory without multiplying them by the number of pupil hours. | `wilmslow-ks3`, `ec-pef-2021` |\n| `specialist_loads` | variable campus heat, lighting and extraction | First separate physical submeters and dedicated loads. Reconcile remaining pumps, fans, fume cupboards and heat to whole-zone or campus supply. Allocate machine and extract electricity by logged operating modes and metered or verified load by mode. For make-up air heating or cooling, use measured air volume and matched temperature or enthalpy difference where necessary. Normal occupancy alone is not a proxy for specialist ventilation. | `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `banked_baseload` | shared service kept available during nonteaching time | Assign controls, storage, standby extract, security and frost protection to the served zones and retained beneficiary capacity. If a separately maintained zone supports multiple programme stages or an after-hours user, identify beneficiary reservations in the same period before dividing that metered residual. Account for preparation, cleanup and cancellations even with low attendance, using the booked purpose unless measured physical evidence assigns them elsewhere. | `wilmslow-school-day`, `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `asset_use_and_wear` | specialist equipment, fixtures and buildings | Establish each asset cohort's complete lifecycle exchange amounts, time boundaries and all beneficiaries for its expected useful life. For wear-limited machines use verified effective machine cycles or runtime by mode and assign maintenance-causing checks where evidenced. For room fit-out, building fabric and kept-ready cabinets use occupied and reserved service-area/time data appropriate to the asset. Use one consistent driver within each cohort or coverage phase, track reuse and other users, and assign retained capacity during idle periods to its beneficiaries. Re-evaluate remaining use and retirements on evidence and reconcile to the whole-life cohort. | `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `separate_food_and_travel` | mixed catering and pupil travel | Allocate kitchen supplies by direct batch, equivalent served portion or verified physical preparation workload. Partition journeys using actual pupil passenger-distance by segment for mixed service or verified exclusive group booking, plus the associated empty operation. Separately identify curricular trips and journeys serving excluded activities. Do not attribute service based on assessed grades, school charges or nominal places. | `wilmslow-catering`, `wilmslow-visits`, `ec-pef-2021` |\n| `material_exits` | outputs other than attended curriculum delivery | Count reusable workpieces and unused material on store return, and reduce net consumption only by the verified reusable return. Do not count student projects as an independent product simply because the student can take them home. Disclose measured output, actual downstream use and grade allocation if a separately supplied product exists. Subdivide any power export and use gross grid supply, assigning shared export generation equipment by verified lifetime physical output. No substituted-material or avoided-electricity credit is permitted here. | `wilmslow-ks3`, `ec-pef-2021` |\n\n"
@@ -1348,19 +1350,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 225
+              offset: 272
               line: 8
-              column: 46
-          text: "# Lower secondary education services, general"
+              column: 93
+          text: "# Campus-based general lower secondary teaching with practical science and design/technology"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 38648
+              offset: 38917
               line: 681
               column: 1
             end:
-              offset: 38688
+              offset: 38957
               line: 681
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1376,15 +1378,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_57236"
+    - unit_id: "normative_57505"
       family: "validation"
       span:
         start:
-          offset: 57236
+          offset: 57505
           line: 729
           column: 1
         end:
-          offset: 60239
+          offset: 60508
           line: 740
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_route_stage` | education route | Require verified national ISCED 2 correspondence or equivalent documented programme classification and broad subject intent. Verify scheduled science and workshop practice. Reject a stage inferred only from age or campus name, and refuse models with inseparable upper/lower stage or general/vocational use. | `un-cpc3-2025`, `oecd-england-isced-2023`, `dfe-key-stage-3`, `wilmslow-ks3` |\n| `verify_reference_delivery` | pupil-minutes and subject mix | Require a finite positive delivered total from consistent, unique, in-scope pupil intervals. Reject uncorroborated half-day attendance extrapolation, capacity, enrolment, duplicates, unresolved overlapping records and nonteaching periods. Require positive substantiated delivery in both practical science and design/technology within the programme period. If either is absent or unmeasured, withhold use as a complete model of this route. Confirm share sum one and identify differences from planned mix. | `dfe-attendance-2026`, `wilmslow-attendance`, `wilmslow-school-day`, `wilmslow-ks3` |\n| `verify_shared_drivers` | specialist, general and idle allocation | Reject missing beneficiaries or unresolved negative residuals, inconsistent units, nonpositive or nonfinite driver totals, overlaps between fuel/electric and contractor boundaries, or allocation based only on building enrolment. Confirm the observed mode controls and retain resources consumed for shortened or cancelled delivery. | `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `verify_full_asset` | re-used or shared asset cohorts | Require evidenced service life and usage or capacity totals that account for all life intervals and beneficiaries. Reject extrapolated life or phases without evidence, double-counted replacement, common asset outputs with no assignment, or unreconciled final treatment. | `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `verify_identified_exchange` | physical product, residue and release pathways | Require one identified flow and property per exchange. Validate matching physical identities, treatment, carrier and supplier boundaries. Reject double counting a retained material as waste, a laboratory discharge already transferred as collected waste, shared ventilation included in campus supply, or travel energy included in purchased service. | `dfe-school-estates`, `wilmslow-visits`, `ec-pef-2021` |\n| `verify_comparability` | data used downstream | For comparisons require comparable subject and teaching mode mix, grades, in-person practical evidence, facility control and climate, full annual operating cycles and support scope. Declare differences and sensitivity. School learning outcomes or certified competencies are not inferred from the count of delivered units or the environmental result. | `dfe-key-stage-3`, `wilmslow-ks3`, `jain-burntwood-2020`, `ec-pef-2021` |\n\n"
@@ -1396,19 +1398,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 225
+              offset: 272
               line: 8
-              column: 46
-          text: "# Lower secondary education services, general"
+              column: 93
+          text: "# Campus-based general lower secondary teaching with practical science and design/technology"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 57236
+              offset: 57505
               line: 729
               column: 1
             end:
-              offset: 57258
+              offset: 57527
               line: 729
               column: 23
           text: "## 9. Validation Rules"
@@ -1428,271 +1430,271 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "subjects_and_labs"
       identity_kind: "explicit"
-      unit_id: "normative_6800"
+      unit_id: "normative_6847"
       source_span:
         start:
-          offset: 8371
+          offset: 8418
           line: 73
           column: 1
         end:
-          offset: 8860
+          offset: 8907
           line: 73
           column: 490
     - pointer: "/system_boundary/rules/1"
       rule_id: "specialist_spaces"
       identity_kind: "explicit"
-      unit_id: "normative_6800"
+      unit_id: "normative_6847"
       source_span:
         start:
-          offset: 8861
+          offset: 8908
           line: 74
           column: 1
         end:
-          offset: 9389
+          offset: 9436
           line: 74
           column: 529
     - pointer: "/system_boundary/rules/2"
       rule_id: "separate_other_users"
       identity_kind: "explicit"
-      unit_id: "normative_6800"
+      unit_id: "normative_6847"
       source_span:
         start:
-          offset: 9390
+          offset: 9437
           line: 75
           column: 1
         end:
-          offset: 9882
+          offset: 9929
           line: 75
           column: 493
     - pointer: "/system_boundary/rules/3"
       rule_id: "support_boundaries"
       identity_kind: "explicit"
-      unit_id: "normative_6800"
+      unit_id: "normative_6847"
       source_span:
         start:
-          offset: 9883
+          offset: 9930
           line: 76
           column: 1
         end:
-          offset: 10454
+          offset: 10501
           line: 76
           column: 572
     - pointer: "/system_boundary/rules/4"
       rule_id: "practical_residues"
       identity_kind: "explicit"
-      unit_id: "normative_6800"
+      unit_id: "normative_6847"
       source_span:
         start:
-          offset: 10455
+          offset: 10502
           line: 77
           column: 1
         end:
-          offset: 11079
+          offset: 11126
           line: 77
           column: 625
     - pointer: "/allocation_rules/0"
       rule_id: "room_and_batch"
       identity_kind: "explicit"
-      unit_id: "normative_38648"
+      unit_id: "normative_38917"
       source_span:
         start:
-          offset: 38761
+          offset: 39030
           line: 685
           column: 1
         end:
-          offset: 39240
+          offset: 39509
           line: 685
           column: 480
     - pointer: "/allocation_rules/1"
       rule_id: "specialist_loads"
       identity_kind: "explicit"
-      unit_id: "normative_38648"
+      unit_id: "normative_38917"
       source_span:
         start:
-          offset: 39241
+          offset: 39510
           line: 686
           column: 1
         end:
-          offset: 39813
+          offset: 40082
           line: 686
           column: 573
     - pointer: "/allocation_rules/2"
       rule_id: "banked_baseload"
       identity_kind: "explicit"
-      unit_id: "normative_38648"
+      unit_id: "normative_38917"
       source_span:
         start:
-          offset: 39814
+          offset: 40083
           line: 687
           column: 1
         end:
-          offset: 40448
+          offset: 40717
           line: 687
           column: 635
     - pointer: "/allocation_rules/3"
       rule_id: "asset_use_and_wear"
       identity_kind: "explicit"
-      unit_id: "normative_38648"
+      unit_id: "normative_38917"
       source_span:
         start:
-          offset: 40449
+          offset: 40718
           line: 688
           column: 1
         end:
-          offset: 41247
+          offset: 41516
           line: 688
           column: 799
     - pointer: "/allocation_rules/4"
       rule_id: "separate_food_and_travel"
       identity_kind: "explicit"
-      unit_id: "normative_38648"
+      unit_id: "normative_38917"
       source_span:
         start:
-          offset: 41248
+          offset: 41517
           line: 689
           column: 1
         end:
-          offset: 41806
+          offset: 42075
           line: 689
           column: 559
     - pointer: "/allocation_rules/5"
       rule_id: "material_exits"
       identity_kind: "explicit"
-      unit_id: "normative_38648"
+      unit_id: "normative_38917"
       source_span:
         start:
-          offset: 41807
+          offset: 42076
           line: 690
           column: 1
         end:
-          offset: 42462
+          offset: 42731
           line: 690
           column: 656
     - pointer: "/validation_rules/0"
       rule_id: "verify_route_stage"
       identity_kind: "explicit"
-      unit_id: "normative_57236"
+      unit_id: "normative_57505"
       source_span:
         start:
-          offset: 57331
+          offset: 57600
           line: 733
           column: 1
         end:
-          offset: 57761
+          offset: 58030
           line: 733
           column: 431
     - pointer: "/validation_rules/1"
       rule_id: "verify_reference_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_57236"
+      unit_id: "normative_57505"
       source_span:
         start:
-          offset: 57762
+          offset: 58031
           line: 734
           column: 1
         end:
-          offset: 58417
+          offset: 58686
           line: 734
           column: 656
     - pointer: "/validation_rules/2"
       rule_id: "verify_shared_drivers"
       identity_kind: "explicit"
-      unit_id: "normative_57236"
+      unit_id: "normative_57505"
       source_span:
         start:
-          offset: 58418
+          offset: 58687
           line: 735
           column: 1
         end:
-          offset: 58881
+          offset: 59150
           line: 735
           column: 464
     - pointer: "/validation_rules/3"
       rule_id: "verify_full_asset"
       identity_kind: "explicit"
-      unit_id: "normative_57236"
+      unit_id: "normative_57505"
       source_span:
         start:
-          offset: 58882
+          offset: 59151
           line: 736
           column: 1
         end:
-          offset: 59272
+          offset: 59541
           line: 736
           column: 391
     - pointer: "/validation_rules/4"
       rule_id: "verify_identified_exchange"
       identity_kind: "explicit"
-      unit_id: "normative_57236"
+      unit_id: "normative_57505"
       source_span:
         start:
-          offset: 59273
+          offset: 59542
           line: 737
           column: 1
         end:
-          offset: 59761
+          offset: 60030
           line: 737
           column: 489
     - pointer: "/validation_rules/5"
       rule_id: "verify_comparability"
       identity_kind: "explicit"
-      unit_id: "normative_57236"
+      unit_id: "normative_57505"
       source_span:
         start:
-          offset: 59762
+          offset: 60031
           line: 738
           column: 1
         end:
-          offset: 60237
+          offset: 60506
           line: 738
           column: 476
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6800"
+      unit_id: "normative_6847"
       source_span:
         start:
-          offset: 6800
+          offset: 6847
           line: 58
           column: 1
         end:
-          offset: 6821
+          offset: 6868
           line: 58
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6800"
+      unit_id: "normative_6847"
       source_span:
         start:
-          offset: 6849
+          offset: 6896
           line: 62
           column: 1
         end:
-          offset: 8298
+          offset: 8345
           line: 69
           column: 268
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38648"
+      unit_id: "normative_38917"
       source_span:
         start:
-          offset: 38648
+          offset: 38917
           line: 681
           column: 1
         end:
-          offset: 38688
+          offset: 38957
           line: 681
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_57236"
+      unit_id: "normative_57505"
       source_span:
         start:
-          offset: 57236
+          offset: 57505
           line: 729
           column: 1
         end:
-          offset: 57258
+          offset: 57527
           line: 729
           column: 23
 projection_metadata:
@@ -1702,5 +1704,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c5f72003d5b5650fc8c37db675bee05657d4833867afa6cc6f3d3ec5c4add7b0"
-  generated_content_sha256: "sha256:63712e39b641cd8bde75bcdc599e8ab439e15d8e471b2d49a2f5d6cb4ca42dee"
+    sha256: "sha256:ac04090faff674efc408d77c2fb20848343d8f787fb34f4c87c4df3ba1d4d4f4"
+  generated_content_sha256: "sha256:a5ad0859eb6286f015f399fe33d458e7232c167c28bece4955e189d6535cc391"

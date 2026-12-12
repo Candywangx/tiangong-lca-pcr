@@ -438,18 +438,18 @@ sync_with: pcr.en-US.md
 
 ## 9. 验证规则
 
-| rule_id | applies_to | rule | severity |
+| rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| qualifying_basic_service | 参考产品 | 要求合资格新基本养老金待遇及实际首次成功支付证据。拒绝单独计入通知、批准、无效交易、合并补助、后续周期、重复支出与无有效替代的撤回。 | error |
-| measured_not_monetary | 实物清单与公开背景 | 要求匹配实际路径及有实物证据的供方或过程数据。金额、价格或首月服务绩效不作为资源代理量。公开清单排除其他计划和个人标识。 | error |
-| complete_use_basis | 资源池及单位足迹 | 采用涵盖资源池全体用户的物理驱动量，另报无产出或未归属余额，避免政府与供方数据集交叠。单位足迹要求大于零的 N。 | error |
+| qualifying_basic_service | 参考产品 | 合格的新基本养老金待遇缺少按实际途径首次成功付款的关联凭证时，拒绝计为产出。付款含其他项目时，基本待遇仅计一次。通知、批准、无效交易、续付、重复发放或撤回但未有效重发均不得计为产出。 | oas-act-canada, service-canada-oas-after-apply, service-canada-oas-receiving |
+| measured_not_monetary | 实物清单与公开背景 | 清单量缺少与实有途径匹配的供应商或过程实物凭证，或采用福利金额、价格或公布的首月服务绩效代替实物量时，拒绝该数量。公开清单排除其他计划及个人标识。 | service-canada-oas-receiving, esdc-results-2025-26, eu-pef-2021 |
+| complete_use_basis | 资源池及单位足迹 | N 不为正数、实物驱动量未覆盖全体使用者，或无产出及未归属余额未经核对时，拒绝每件结果。拒绝重复计入重叠的政府和供应商阶段。 | eu-pef-2021, itu-l1410-2024 |
 
 ## 10. 发布数据集画像
 
 | 字段 | 值 |
 | --- | --- |
-| dataset_role | 一件新合资格首次执行的基本养老金支付的前景公共行政服务。 |
-| downstream_use | 对等效计划个案、路径和供方范围比较经核实的加拿大服务局初笔支付个案组。 |
+| dataset_role | secondary_dataset |
+| downstream_use | 在较大范围的新办老年保障基本养老金研究中，将每笔付款的清单作为行政投入，或比较个案途径及供方覆盖范围相当且经核实的加拿大服务局首笔付款案组。 |
 | allowed_use | 在声明的联邦及时间边界内，建模实测的新基本 OAS 待遇处理至首次有效执行。 |
 | excluded_use | 待遇金额或时间建议、社会保障资格预测、周期性养老金给付、其他计划或金额转付足迹。 |
 | required_metadata | 非敏感待遇谱系、计划及规则、接收路径、决定状态与支付凭证、供方及个案组范围、实际物量与供方覆盖。 |

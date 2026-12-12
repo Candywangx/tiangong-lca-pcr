@@ -26,7 +26,7 @@ system_boundary:
         - gardiner-studio-policies
     - rule_id: bound_previous_piece
       applies_to: "Prior and current work and follow-up sessions"
-      rule: "Identify the original studio piece and physical state before any current work. Where the participant glazes a prior eligible fired piece retained at the museum, link it as a custody and stock transfer with prior body and previous firing burdens identified. Include only the current measured glazing or hand-building and any actual current entitled firing. An independently booked return to glaze remains a separate class. Do not invent a second firing stage inside one class based on a process description."
+      rule: "Identify the original studio piece and physical state before any current work. For prior-piece glazing, verify the first class and the actual follow-up glazing dates, the governing museum policy edition and continuous museum custody after the first firing and before glazing. For the cited edition verify that the follow-up was booked and glazing occurred within two months of the first class. Link the eligible piece as a custody and stock transfer with prior body and firing burdens identified. Include only the current measured glazing or hand-building and any actual current entitled firing. An independently booked return to glaze remains a separate class. Do not invent a second firing stage inside one class based on a process description."
       source_ids:
         - gardiner-single-class
         - gardiner-studio-policies
@@ -67,6 +67,7 @@ reference_flow_definition:
     - "attendance and actual delivered instruction"
     - "entitlement and firing disposition"
     - "marked piece and material state"
+    - "first-class date and actual follow-up glazing date with continuous museum custody where a prior piece is glazed"
     - "actual kiln load and energy"
     - "stock and waste destinations"
     - "separate add-ons and external supply"
@@ -562,7 +563,7 @@ dataset_production:
       process_id: "piece_and_waste_fates"
       flow_role: "Custody, returns and actual waste evacuation"
       record_type: "Piece ID register, stocks, dispatch receipt, waste and wastewater treatment manifest"
-      raw_fields: "Pseudonymized piece and session links, actual custody date and receiving role, observed unfired or fired state, pieces and as-handed measured kg, moisture basis and measured or documented dry-solids fraction where applicable, associated kiln load if actually fired, prior or later class, retained or reclaimed stock, affected waste and actual destination"
+      raw_fields: "Pseudonymized piece and session links, actual custody date and receiving role, observed unfired or fired state, pieces and as-handed measured kg, moisture basis and measured or documented dry-solids fraction where applicable, associated kiln load if actually fired, for prior-piece glazing, the first-class date, follow-up booking and actual glazing dates, governing policy edition and continuous museum custody, retained or reclaimed stock, affected waste and actual destination"
       collection_method: "Link each actual unfired handoff to the studio and receiving participant and measure mass in the observed condition at transfer. Use matched moisture or dry-solids evidence for dry-basis balances. Track fired pickup, held or reclaimed stock and verified discard as separate fates. Link firing and processing to the actual event. Resolve a disposition from observed handoff or a documented receiving record."
       unit: "Item(s), kg and m3 by compatible basis"
       frequency: "Every actual receipt, return, piece, treatment decision or close"
@@ -682,7 +683,7 @@ validation_rules:
       - gardiner-studio-policies
   - rule_id: reject_kiln_stock_errors
     applies_to: "Material closure, secondary firing and site shares"
-    rule: "Require distinct actual custody records for unfired handoff and fired pickup, stock retention or reclaim and documented disposal. Check the as-handed mass and moisture basis and matching dry-solids evidence when a dry balance is used. Check that an unfired handoff carries no kiln burden, additional instructional unit or substitution credit. Reject duplicate stock, unsupported destinations, incompatible physical bases, invalid shares or divisors and overlapping kiln or supplier stages. Report incomplete coverage where material custody or kiln records remain unresolved."
+    rule: "Require distinct actual custody records for unfired handoff and fired pickup, stock retention or reclaim and documented disposal. Check the as-handed mass and moisture basis and matching dry-solids evidence when a dry balance is used. Check that an unfired handoff carries no kiln burden, additional instructional unit or substitution credit. For prior-piece glazing, verify dated records of the original class, follow-up booking and glazing, and custody against the governing policy. Exclude pieces that left the museum or fail the applicable time limit from the eligible glazing route. Keep participant-sessions separate from piece counts. Reject duplicate stock, unsupported destinations, incompatible physical bases, invalid shares or divisors and overlapping kiln or supplier stages. Report incomplete coverage where material custody or kiln records remain unresolved."
     source_ids:
       - gardiner-single-class
       - gardiner-studio-policies
@@ -696,10 +697,10 @@ validation_rules:
       - eu-pef-2021
 published_dataset_profile:
   dataset_role: "secondary_dataset"
-  downstream_use: "Environmental inventory per Gardiner Hand Building or Glazing Single Class instructional delivery"
-  allowed_use: "Documented beginner nondegree course route and compatible actual studio, modes, optional firing selection and closure"
+  downstream_use: "Use as a secondary environmental inventory per completed participant-session in a study of the named course or a compatible delivery of the same service."
+  allowed_use: "Match the documented course edition, actual studio and instruction mode, prior-piece glazing eligibility where applicable, actual firing share and custody outcome before reuse."
   excluded_use: "Pottery production or market assessment, museum access, class booking or certificate outcomes and unrelated kiln operation"
-  required_metadata: "Provider, edition, site and dates, actual session mode and D, prior piece and actual optional entitlements, material and kiln activities, disposition and allocation and full-life scope"
+  required_metadata: "Provider, course and policy edition, site and dates, actual mode and D, first-class and follow-up dates and continuous custody where a prior piece is glazed, actual firing entitlement and use, material and kiln activities, actual disposition, allocation and full-life scope."
   required_quality_disclosure: "Data and mode coverage, actual firings and unclosed stock, measured or estimated quantities, other users, lifetime or allocation sensitivity and uncertainty"
   update_trigger: "Class offer, firing entitlement, storage or collection, kiln technology and load, room schedule, material stock and routes, treatment or source evidence change"
 data_sources:
@@ -714,32 +715,32 @@ data_sources:
   - id: "gardiner-single-class"
     type: "official_guidance"
     reference: "[Gardiner Museum, Single Class: Hand Building & Glazing](https://www.gardinermuseum.on.ca/single-class-hand-building-glazing/), Class description, age and accompaniment, included firing, glazing and pickup"
-    used_for: "Named two-hour instructor-led class, published 14+ minimum and ticketed adult accompaniment under age 18, allowed learning modes, one included firing entitlement and distinct extra work"
+    used_for: "Named two-hour instructor-led class, published 14+ minimum and ticketed adult accompaniment under age 18, allowed learning modes, one included firing entitlement, extra work, and the two-month follow-up booking and retained-piece conditions"
   - id: "gardiner-studio-policies"
     type: "official_guidance"
     reference: "[Gardiner Museum, Museum Policies](https://www.gardinermuseum.on.ca/the-museum/policies/), Clay Studio Policies and Additional Policies for Single Classes"
-    used_for: "Studio setup and cleanup, eligibility and custody, piece labelling, reclaim and the unfired take-home option"
+    used_for: "Studio setup and cleanup, the two-month glazing deadline and continuous custody for prior pieces, piece labelling, reclaim and the unfired take-home option"
   - id: "eu-pef-2021"
     type: "official_guidance"
     reference: "[European Commission Recommendation (EU) 2021/2279, PEF Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§4.4.4 and 4.5, PDF pp. 59 and 87"
     used_for: "Generic conditional relevance of capital and physical allocation methodology"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:79bf983f3db31f7692e0f31027ebc30e6341f0440920604db7537286a1024480"
+  source_sha256: "sha256:e266cdbc438c95667788ea0fc28d28452917e0c2fc1176afa09a600640e5822a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6707"
+    - unit_id: "normative_7057"
       family: "system_boundary"
       span:
         start:
-          offset: 6707
+          offset: 7057
           line: 59
           column: 1
         end:
-          offset: 11216
+          offset: 11806
           line: 79
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A documented Gardiner Museum hand-building or glazing Single Class is scheduled with a verified instructor, actual site and selected supply edition. Link cohort and distinct participants without treating a booked place as delivery. |\n| starting_condition_role | Trace preparation, instruction, supplied clay or glazing, working materials and cleanup and the included firing if used and actual piece custody through handoff, retention, reclaim or disposal. Link any eligible previous piece to its earlier class without transferring the earlier teaching or kiln burden to the present class. |\n| product_classification_scope | Single nonformal art-instruction service under CPC 92911 in the documented Gardiner museum route. A piece handed to the participant, unfired or fired, is incidental to the instructional service. Count the instructional output by eligible completed participant-session. |\n| recursive_input_rule | Use observed physical supplies, studio or kiln operation and treatment. Keep purchased external pottery, subcontracted kiln or waste services from overlapping their already covered materials, energy, carriage and assets. Exclude independently marketed services at the same location. |\n| upstream_dataset_requirement | Match clay supply and glaze formulation category, wet or dry units, energy source and actual studio and kiln site, waste classification and actual custody. Use only verified technology profiles for direct releases and treatment. |\n| disclosure | Disclose instruction mode and times, participant counting and work outcomes, actual materials and kiln stages, whole batch energy attribution and unfired handoffs, fired pickups, retained or reclaimed pieces and actual disposal, shared activities and limits. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `bound_instruction` | Preparation and actual class delivery | Include actual setup, instruction and cleanup for the eligible session. Match the class edition to provider eligibility. For the cited edition verify each learner is at least 14 and that any learner under 18 was accompanied by an adult with a ticket. Keep instructor, participant and accompaniment roles distinct. Count an accompanying adult only when their own eligible complete instruction is verified. | `gardiner-single-class`, `gardiner-annual-2024`, `gardiner-studio-policies` |\n| `bound_previous_piece` | Prior and current work and follow-up sessions | Identify the original studio piece and physical state before any current work. Where the participant glazes a prior eligible fired piece retained at the museum, link it as a custody and stock transfer with prior body and previous firing burdens identified. Include only the current measured glazing or hand-building and any actual current entitled firing. An independently booked return to glaze remains a separate class. Do not invent a second firing stage inside one class based on a process description. | `gardiner-single-class`, `gardiner-studio-policies` |\n| `bound_actual_firing` | Eligibility, firing, stock and collection | Trace one included firing of one eligible piece per delivered participant-session only when actually carried out under the documented course offer. Separately maintain counts and resource records for unaccepted, not submitted, awaiting, fired, failed, not collected or resolved pieces. Additional paid or separately supplied firing and independent re-firing use different service records. Assign otherwise documented physical service failure and its rework to the original obligation only when directly attributable and once without a second output count. Actual pickup resolves custody but cannot substitute for instruction. | `gardiner-single-class`, `gardiner-studio-policies` |\n| `bound_material_fates` | Clay reclaim, workshop waste and incidental pieces | Follow actual studio custody from stock or class work to retention, internal reclaim, participant handoff or documented disposal. The policy allows an unfired take-home piece. Record its actual transfer as an incidental teaching object in its as-handed material state, separately from fired pickup, reclaimed clay and discarded material. Assign kiln burdens only to documented actual firing. A handoff contributes to the physical balance and adds no teaching unit or substitution credit. | `gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A documented Gardiner Museum hand-building or glazing Single Class is scheduled with a verified instructor, actual site and selected supply edition. Link cohort and distinct participants without treating a booked place as delivery. |\n| starting_condition_role | Trace preparation, instruction, supplied clay or glazing, working materials and cleanup and the included firing if used and actual piece custody through handoff, retention, reclaim or disposal. Link any eligible previous piece to its earlier class without transferring the earlier teaching or kiln burden to the present class. |\n| product_classification_scope | Single nonformal art-instruction service under CPC 92911 in the documented Gardiner museum route. A piece handed to the participant, unfired or fired, is incidental to the instructional service. Count the instructional output by eligible completed participant-session. |\n| recursive_input_rule | Use observed physical supplies, studio or kiln operation and treatment. Keep purchased external pottery, subcontracted kiln or waste services from overlapping their already covered materials, energy, carriage and assets. Exclude independently marketed services at the same location. |\n| upstream_dataset_requirement | Match clay supply and glaze formulation category, wet or dry units, energy source and actual studio and kiln site, waste classification and actual custody. Use only verified technology profiles for direct releases and treatment. |\n| disclosure | Disclose instruction mode and times, participant counting and work outcomes, actual materials and kiln stages, whole batch energy attribution and unfired handoffs, fired pickups, retained or reclaimed pieces and actual disposal, shared activities and limits. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `bound_instruction` | Preparation and actual class delivery | Include actual setup, instruction and cleanup for the eligible session. Match the class edition to provider eligibility. For the cited edition verify each learner is at least 14 and that any learner under 18 was accompanied by an adult with a ticket. Keep instructor, participant and accompaniment roles distinct. Count an accompanying adult only when their own eligible complete instruction is verified. | `gardiner-single-class`, `gardiner-annual-2024`, `gardiner-studio-policies` |\n| `bound_previous_piece` | Prior and current work and follow-up sessions | Identify the original studio piece and physical state before any current work. For prior-piece glazing, verify the first class and the actual follow-up glazing dates, the governing museum policy edition and continuous museum custody after the first firing and before glazing. For the cited edition verify that the follow-up was booked and glazing occurred within two months of the first class. Link the eligible piece as a custody and stock transfer with prior body and firing burdens identified. Include only the current measured glazing or hand-building and any actual current entitled firing. An independently booked return to glaze remains a separate class. Do not invent a second firing stage inside one class based on a process description. | `gardiner-single-class`, `gardiner-studio-policies` |\n| `bound_actual_firing` | Eligibility, firing, stock and collection | Trace one included firing of one eligible piece per delivered participant-session only when actually carried out under the documented course offer. Separately maintain counts and resource records for unaccepted, not submitted, awaiting, fired, failed, not collected or resolved pieces. Additional paid or separately supplied firing and independent re-firing use different service records. Assign otherwise documented physical service failure and its rework to the original obligation only when directly attributable and once without a second output count. Actual pickup resolves custody but cannot substitute for instruction. | `gardiner-single-class`, `gardiner-studio-policies` |\n| `bound_material_fates` | Clay reclaim, workshop waste and incidental pieces | Follow actual studio custody from stock or class work to retention, internal reclaim, participant handoff or documented disposal. The policy allows an unfired take-home piece. Record its actual transfer as an incidental teaching object in its as-handed material state, separately from fired pickup, reclaimed clay and discarded material. Assign kiln burdens only to documented actual firing. A handoff contributes to the physical balance and adds no teaching unit or substitution credit. | `gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -748,19 +749,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 194
+              offset: 221
               line: 8
-              column: 30
-          text: "# Cultural education services"
+              column: 57
+          text: "# Gardiner Museum hand-building and glazing single class"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 6707
+              offset: 7057
               line: 59
               column: 1
             end:
-              offset: 6728
+              offset: 7078
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -776,15 +777,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25489"
+    - unit_id: "normative_26079"
       family: "allocation"
       span:
         start:
-          offset: 25489
+          offset: 26079
           line: 329
           column: 1
         end:
-          offset: 29337
+          offset: 29927
           line: 339
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_session_and_stock` | Instructor, participant and studio inputs | Directly attribute logged preparation, materials, cleanup and complete or partial classroom work by actual session and role. Assign weighed or measured batches by their actual use or matched physical driver across attendees and class modes. Distinguish withdrawn, incomplete and other programmes without crediting their work as a full delivered session. Use actual equipment or area-time and staff input only where they physically drive measured loads. Include attributable nonproductive activity caused by the declared sessions. | `gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021` |\n| `allocate_kiln_cycle` | Mixed kiln loads, stages and standby | Reconcile total whole-cycle measured energy and distinct ancillary or standby demand at the actual kiln. Tag each charge by class edition, included entitlement and physical stage. Subdivide physically observable dedicated firing where possible. For a genuinely shared homogeneous charge choose the actual heat-load basis or usable occupied shelf volume or area-time matched to batch constraint and operating conditions. Include all pieces, including extra paid, independent, other classes and verified commercial uses, and disclose how shared support or unused capacity is accounted for. Item count or advertised limit alone does not allocate unlike pieces. For all materially separate kiln configurations, carry separate stage and meter records. | `gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021` |\n| `track_component_reuse` | Unfired stock, fired works and independently supplied goods | Track clean clay reclaim as internal stock and actual unfired participant handoff as an outgoing physical custody transfer. Exclude unfired handoff from kiln allocation and use no substitution credit for incidental pieces. If a prior eligible fired piece is used in an independently booked glazing workshop, transfer its documented state and custody and assign its prior kiln and material burdens to the earlier service. Verify independently marketed items and separately billed firing on their own service records and subdivide or physically allocate shared burdens before normalizing. | `gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021` |\n| `allocate_studio_meter_tree` | Shared rooms, water and common loads | Deduct all independently attributed child loads from physically matched main meters before sharing. Use actual served area-time and present operation for shared heat, ventilation and lighting, and observed water end use or matched attendance only if causal. Include other studio groups, nonclass kiln operation, prep, museum or operator background consumption, in-site recovery and standby. Disclose the method of assigning supported common idle and the residual boundary. Keep direct water, captured liquids and verified wastewater outlets separate. | `gardiner-studio-policies`, `eu-pef-2021` |\n| `allocate_actual_asset_life` | Verified kiln and studio asset allocation | Screen equipment and structures for relevance under the declared method. Assign each included asset's non-overlapping manufacture, refurbishment, repair, replacement or end-of-life stage against the full matched useful life and all user roles, including other courses, contracted work, repairs, downtime and future use or custody change. Use verified cycle-equivalent duty for kilns, documented device time for shared tools or served area-time for facilities as causally appropriate. A temporary course period or an accounting depreciation schedule does not establish lifetime. Exclude capital phases already in a purchased profile. | `gardiner-studio-policies`, `eu-pef-2021` |\n\n"
@@ -796,19 +797,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 194
+              offset: 221
               line: 8
-              column: 30
-          text: "# Cultural education services"
+              column: 57
+          text: "# Gardiner Museum hand-building and glazing single class"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 25489
+              offset: 26079
               line: 329
               column: 1
             end:
-              offset: 25529
+              offset: 26119
               line: 329
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -824,18 +825,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42166"
+    - unit_id: "normative_42881"
       family: "validation"
       span:
         start:
-          offset: 42166
+          offset: 42881
           line: 370
           column: 1
         end:
-          offset: 44598
+          offset: 45612
           line: 379
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `check_nonformal_class_scope` | Named class and exclusions | Require actual instructed Gardiner Hand Building or Glazing Single Class delivery and its observed mode. Reject formal academic or vocational qualifications, audience or museum admission, unrelated studio rental or wheel-only or multi-session classes as replacement services. Keep stand-alone firing and sold pottery outside the educational output. | `unsd-cpc-92911`, `gardiner-single-class`, `gardiner-studio-policies` |\n| `reject_invalid_participant_count` | D and complete learning delivery | Verify course-edition eligibility and complete direct instruction for each counted participant. For the cited edition require age 14 or older and a ticketed adult accompanying each participant under 18. Count an accompanying adult only for their own verified eligible complete instruction. Reject missing, nonpositive, fractional or nonfinite D and unresolved duplicate people. Match any included firing to its course and piece, including unclosed cases in the disclosure. | `gardiner-annual-2024`, `gardiner-single-class`, `gardiner-studio-policies` |\n| `reject_kiln_stock_errors` | Material closure, secondary firing and site shares | Require distinct actual custody records for unfired handoff and fired pickup, stock retention or reclaim and documented disposal. Check the as-handed mass and moisture basis and matching dry-solids evidence when a dry balance is used. Check that an unfired handoff carries no kiln burden, additional instructional unit or substitution credit. Reject duplicate stock, unsupported destinations, incompatible physical bases, invalid shares or divisors and overlapping kiln or supplier stages. Report incomplete coverage where material custody or kiln records remain unresolved. | `gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021` |\n| `check_comparable_activity` | Comparable delivery and mode and firing share | Compare only demonstrated equivalent learning time, instructor-led participation, workshop mode and actual eligible firing share, technology and total coverage. State whether additional visits, material stock, cleanup and disposal, takeover of prior pieces or facility allocation differ. An environmental result does not quantify artistic achievement. | `unsd-cpc-92911`, `gardiner-single-class`, `eu-pef-2021` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `check_nonformal_class_scope` | Named class and exclusions | Require actual instructed Gardiner Hand Building or Glazing Single Class delivery and its observed mode. Reject formal academic or vocational qualifications, audience or museum admission, unrelated studio rental or wheel-only or multi-session classes as replacement services. Keep stand-alone firing and sold pottery outside the educational output. | `unsd-cpc-92911`, `gardiner-single-class`, `gardiner-studio-policies` |\n| `reject_invalid_participant_count` | D and complete learning delivery | Verify course-edition eligibility and complete direct instruction for each counted participant. For the cited edition require age 14 or older and a ticketed adult accompanying each participant under 18. Count an accompanying adult only for their own verified eligible complete instruction. Reject missing, nonpositive, fractional or nonfinite D and unresolved duplicate people. Match any included firing to its course and piece, including unclosed cases in the disclosure. | `gardiner-annual-2024`, `gardiner-single-class`, `gardiner-studio-policies` |\n| `reject_kiln_stock_errors` | Material closure, secondary firing and site shares | Require distinct actual custody records for unfired handoff and fired pickup, stock retention or reclaim and documented disposal. Check the as-handed mass and moisture basis and matching dry-solids evidence when a dry balance is used. Check that an unfired handoff carries no kiln burden, additional instructional unit or substitution credit. For prior-piece glazing, verify dated records of the original class, follow-up booking and glazing, and custody against the governing policy. Exclude pieces that left the museum or fail the applicable time limit from the eligible glazing route. Keep participant-sessions separate from piece counts. Reject duplicate stock, unsupported destinations, incompatible physical bases, invalid shares or divisors and overlapping kiln or supplier stages. Report incomplete coverage where material custody or kiln records remain unresolved. | `gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021` |\n| `check_comparable_activity` | Comparable delivery and mode and firing share | Compare only demonstrated equivalent learning time, instructor-led participation, workshop mode and actual eligible firing share, technology and total coverage. State whether additional visits, material stock, cleanup and disposal, takeover of prior pieces or facility allocation differ. An environmental result does not quantify artistic achievement. | `unsd-cpc-92911`, `gardiner-single-class`, `eu-pef-2021` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -844,19 +845,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 194
+              offset: 221
               line: 8
-              column: 30
-          text: "# Cultural education services"
+              column: 57
+          text: "# Gardiner Museum hand-building and glazing single class"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 42166
+              offset: 42881
               line: 370
               column: 1
             end:
-              offset: 42188
+              offset: 42903
               line: 370
               column: 23
           text: "## 9. Validation Rules"
@@ -876,219 +877,219 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "bound_instruction"
       identity_kind: "explicit"
-      unit_id: "normative_6707"
+      unit_id: "normative_7057"
       source_span:
         start:
-          offset: 8637
+          offset: 8987
           line: 74
           column: 1
         end:
-          offset: 9185
+          offset: 9535
           line: 74
           column: 549
     - pointer: "/system_boundary/rules/1"
       rule_id: "bound_previous_piece"
       identity_kind: "explicit"
-      unit_id: "normative_6707"
+      unit_id: "normative_7057"
       source_span:
         start:
-          offset: 9186
+          offset: 9536
           line: 75
           column: 1
         end:
-          offset: 9823
+          offset: 10413
           line: 75
-          column: 638
+          column: 878
     - pointer: "/system_boundary/rules/2"
       rule_id: "bound_actual_firing"
       identity_kind: "explicit"
-      unit_id: "normative_6707"
+      unit_id: "normative_7057"
       source_span:
         start:
-          offset: 9824
+          offset: 10414
           line: 76
           column: 1
         end:
-          offset: 10575
+          offset: 11165
           line: 76
           column: 752
     - pointer: "/system_boundary/rules/3"
       rule_id: "bound_material_fates"
       identity_kind: "explicit"
-      unit_id: "normative_6707"
+      unit_id: "normative_7057"
       source_span:
         start:
-          offset: 10576
+          offset: 11166
           line: 77
           column: 1
         end:
-          offset: 11214
+          offset: 11804
           line: 77
           column: 639
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_session_and_stock"
       identity_kind: "explicit"
-      unit_id: "normative_25489"
+      unit_id: "normative_26079"
       source_span:
         start:
-          offset: 25602
+          offset: 26192
           line: 333
           column: 1
         end:
-          offset: 26279
+          offset: 26869
           line: 333
           column: 678
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_kiln_cycle"
       identity_kind: "explicit"
-      unit_id: "normative_25489"
+      unit_id: "normative_26079"
       source_span:
         start:
-          offset: 26280
+          offset: 26870
           line: 334
           column: 1
         end:
-          offset: 27162
+          offset: 27752
           line: 334
           column: 883
     - pointer: "/allocation_rules/2"
       rule_id: "track_component_reuse"
       identity_kind: "explicit"
-      unit_id: "normative_25489"
+      unit_id: "normative_26079"
       source_span:
         start:
-          offset: 27163
+          offset: 27753
           line: 335
           column: 1
         end:
-          offset: 27910
+          offset: 28500
           line: 335
           column: 748
     - pointer: "/allocation_rules/3"
       rule_id: "allocate_studio_meter_tree"
       identity_kind: "explicit"
-      unit_id: "normative_25489"
+      unit_id: "normative_26079"
       source_span:
         start:
-          offset: 27911
+          offset: 28501
           line: 336
           column: 1
         end:
-          offset: 28579
+          offset: 29169
           line: 336
           column: 669
     - pointer: "/allocation_rules/4"
       rule_id: "allocate_actual_asset_life"
       identity_kind: "explicit"
-      unit_id: "normative_25489"
+      unit_id: "normative_26079"
       source_span:
         start:
-          offset: 28580
+          offset: 29170
           line: 337
           column: 1
         end:
-          offset: 29335
+          offset: 29925
           line: 337
           column: 756
     - pointer: "/validation_rules/0"
       rule_id: "check_nonformal_class_scope"
       identity_kind: "explicit"
-      unit_id: "normative_42166"
+      unit_id: "normative_42881"
       source_span:
         start:
-          offset: 42261
+          offset: 42976
           line: 374
           column: 1
         end:
-          offset: 42746
+          offset: 43461
           line: 374
           column: 486
     - pointer: "/validation_rules/1"
       rule_id: "reject_invalid_participant_count"
       identity_kind: "explicit"
-      unit_id: "normative_42166"
+      unit_id: "normative_42881"
       source_span:
         start:
-          offset: 42747
+          offset: 43462
           line: 375
           column: 1
         end:
-          offset: 43373
+          offset: 44088
           line: 375
           column: 627
     - pointer: "/validation_rules/2"
       rule_id: "reject_kiln_stock_errors"
       identity_kind: "explicit"
-      unit_id: "normative_42166"
+      unit_id: "normative_42881"
       source_span:
         start:
-          offset: 43374
+          offset: 44089
           line: 376
           column: 1
         end:
-          offset: 44103
+          offset: 45117
           line: 376
-          column: 730
+          column: 1029
     - pointer: "/validation_rules/3"
       rule_id: "check_comparable_activity"
       identity_kind: "explicit"
-      unit_id: "normative_42166"
+      unit_id: "normative_42881"
       source_span:
         start:
-          offset: 44104
+          offset: 45118
           line: 377
           column: 1
         end:
-          offset: 44596
+          offset: 45610
           line: 377
           column: 493
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6707"
+      unit_id: "normative_7057"
       source_span:
         start:
-          offset: 6707
+          offset: 7057
           line: 59
           column: 1
         end:
-          offset: 6728
+          offset: 7078
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6707"
+      unit_id: "normative_7057"
       source_span:
         start:
-          offset: 6756
+          offset: 7106
           line: 63
           column: 1
         end:
-          offset: 8564
+          offset: 8914
           line: 70
           column: 276
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25489"
+      unit_id: "normative_26079"
       source_span:
         start:
-          offset: 25489
+          offset: 26079
           line: 329
           column: 1
         end:
-          offset: 25529
+          offset: 26119
           line: 329
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42166"
+      unit_id: "normative_42881"
       source_span:
         start:
-          offset: 42166
+          offset: 42881
           line: 370
           column: 1
         end:
-          offset: 42188
+          offset: 42903
           line: 370
           column: 23
 projection_metadata:
@@ -1098,5 +1099,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:79bf983f3db31f7692e0f31027ebc30e6341f0440920604db7537286a1024480"
-  generated_content_sha256: "sha256:9e993614a1c3b1dbf4920146ec9f9a026ee4817a2dd0a8fe0c539a0e9fd8dde9"
+    sha256: "sha256:e266cdbc438c95667788ea0fc28d28452917e0c2fc1176afa09a600640e5822a"
+  generated_content_sha256: "sha256:26408e7c0432fe2f4300b7d240479638af8ec1e6a0be34dd9efb2e7faf62ad48"

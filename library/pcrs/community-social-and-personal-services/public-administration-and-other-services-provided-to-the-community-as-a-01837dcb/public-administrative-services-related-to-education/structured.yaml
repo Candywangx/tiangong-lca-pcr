@@ -453,7 +453,7 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "If actual new printing uses black toner, derive consumed mass from cartridge or service records and match print job evidence. Use separate cards for other inks or toners."
           amount:
-            expression: "Attributable quantity per reference flow from cp_material."
+            expression: "Use the consumed black toner mass shown in cartridge or service records. For a shared cartridge allocate its observed consumption by inspection print-job sides with comparable coverage, including reprints, and divide by eligible first reports."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -774,10 +774,12 @@ process_inventory:
       elementary:
         - row_id: office_fossil_co2
           role: "Carbon dioxide, fossil"
-          name: "Carbon dioxide, fossil"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "For actually controlled and separately represented natural gas combustion, obtain fossil carbon dioxide mass using the matching gas specification, quantity, factor and compartment, or actual monitoring. Foreground supplier coverage must exclude equivalent combustion to avoid counting it twice."
+          description: "For actually controlled and separately represented natural gas combustion, obtain fossil carbon dioxide mass using the matching gas specification, quantity, factor and compartment, or actual monitoring. Foreground supplier coverage must exclude equivalent combustion to avoid counting it twice. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory."
           amount:
             expression: "Attributable quantity per reference flow from cp_facility."
             value_mode: "calculated_value"
@@ -788,7 +790,8 @@ process_inventory:
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_facility
-              source_ids: []
+              source_ids:
+                - epa-ghg-hub-2024
             ranges: []
 allocation_rules:
   - rule_id: a_episode
@@ -965,7 +968,8 @@ dataset_production:
       inputs:
         - cp_facility
       output: "direct fossil carbon dioxide mass"
-      source_ids: []
+      source_ids:
+        - epa-ghg-hub-2024
   data_quality_requirements:
     - id: q_case
       applies_to: "Status and published artifacts"
@@ -1050,9 +1054,13 @@ data_sources:
     type: "official_guidance"
     reference: "[European Commission Recommendation (EU) 2021/2279, Annex I §§4.4.3, 4.4.4 and 4.5](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230)"
     used_for: "Transport parameters, capital goods relevance, subdivision and physical allocation"
+  - id: "epa-ghg-hub-2024"
+    type: "method_factor"
+    reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
+    used_for: "Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4c9174768e71c955bbce6c5019954ac33b6b1687d50352e2ad19bb4412ea1255"
+  source_sha256: "sha256:fc99b911e2e5daeffecded891687d1cbc5cf48952c5b8816fb13da77baf4e892"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5905"
@@ -1103,15 +1111,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32759"
+    - unit_id: "normative_33315"
       family: "allocation"
       span:
         start:
-          offset: 32759
+          offset: 33315
           line: 580
           column: 1
         end:
-          offset: 36359
+          offset: 36915
           line: 591
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_episode | One case and report components | Trace case-specific resource use to the official case and school identity before any shared division. Several visits, school sites on the same inspection mandate, quality cycles, formats and translations of one report are constituent activities. A monitoring visit previously treated as a standalone activity remains in its own account. Formally converted precursor and continuation work on the same complete full inspection is assigned once to the resulting full case. | ofsted-school-guide-2026, ofsted-barrow-report-2026, ec-pef-2021 |\n| a_multischool | Journeys across schools | Assign dedicated legs and hotel stays to their cause, including a return visit and unsuccessful travel that occurred. For an itinerary serving several schools or official services, partition shared distances by actual legs and the case purposes that caused them. Document a reproducible physical allocation for common segments, apply the same assignment to paired return legs and align hotel-night attribution with actual trip purpose. Reconcile all shares including out-of-scope purposes to the full itinerary. Passenger-distance is counted once under the chosen provider unit. | ofsted-accounts-2026, ec-pef-2021 |\n| a_context | School increments and inspection location | Isolate case-induced room and equipment changes first. For shared school rooms, compare against a matched normal timetable, zone and metering boundary. Allocate a measured increment using supported occupied area-time or device use, if causal. Use the normal school asset only if a separately supported inspection-provisioned share is material. If ordinary school operation and incremental inspection activity cannot be distinguished, report an unresolved coverage gap with sensitivity. | ec-pef-2021 |\n| a_shared_work | Shared inspectorate or external support | Divide residual tracked premises, digital platforms and office support by demonstrable physical drivers after removing direct metered or contracted services. Use matches such as meter zone area-time, tagged host job power and time, actual network traffic where it drives demand, or documented device activity. Full denominators include other school cases, abandoned/unclosed cases, unrelated administrative purposes and any separate research that used the pool. Keep their shares outside the completed cases ledger. | itu-l1410-2024, ec-pef-2021 |\n| a_lifetime | Capital use and disposal | For material cases, assign the appropriate fraction of long-lived laptops, report servers and premises stock to the case. Measure the case driver and the equivalent asset’s total complete lifetime driver with actual and justified forecast uses. Document occupied or reserved capacity, unallocated stock or idle duty, and all other uses. Close case, other-use, future and residual shares to the asset total, including maintenance and case-apportioned treatment only once. Disclose asset vintage and test life and utilization assumptions. | itu-l1410-2024, ec-pef-2021 |\n| a_outcome | Inspection findings and external data use | Report grades and statutory findings describe service scope and never determine physical burden allocation. Do not apply credits for observed educational benefits or funded improvements. If the authority also carries out a distinct research activity, assign its directly traceable resources separately while retaining its share in any common pool that it used. | ofsted-school-info-2026, ec-pef-2021 |\n\n"
@@ -1131,11 +1139,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32759
+              offset: 33315
               line: 580
               column: 1
             end:
-              offset: 32799
+              offset: 33355
               line: 580
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1151,15 +1159,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45975"
+    - unit_id: "normative_46547"
       family: "validation"
       span:
         start:
-          offset: 45975
+          offset: 46547
           line: 622
           column: 1
         end:
-          offset: 47984
+          offset: 48556
           line: 631
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_gate | Eligible output | Reject a reference report without one authoritative case key, public state-funded primary school identity, complete onsite full-inspection mandate, release clearance or independently verifiable public publication. Reject duplicate case keys, pages/versions as outputs, standalone monitoring and isolated orientations. A full report with adverse findings can count if procedurally complete. | un-cpc3-2025, ofsted-school-guide-2026, ofsted-school-info-2026 |\n| v_failed_and_renewed | Deferred, interrupted or renewed work | Require original and continuation links for a converted or suspended case. Missing publication leaves zero observed qualifying items and no denominator for that open ledger. Document cancelled or superseded resources, exclude them from unrelated case numerators and keep every actual contributing shared use in the appropriate total driver. Later statutory inspection after publication uses a separate eligible case only if it independently meets the full scope and release gate. | ofsted-school-guide-2026, ofsted-barrow-report-2026, ofsted-barrow-register-2026 |\n| v_basis | Physical and supplier coverage | Reject negative or nonfinite quantities, invalid shared driver totals, gaps in the physical case ledger, duplicated supplier scope and lifetime shares above the original asset amount. Document genuine absence rather than setting missing increments to zero. Do not claim complete coverage where material provider or primary evidence is unavailable. | itu-l1410-2024, ec-pef-2021 |\n| v_privacy | Evidence handling | Use school-level public records, case counters and redacted resource evidence. Do not include pupil-level information, secure safeguarding records, original witness interviews or staff identities in the LCA foreground package. Confirm that the official artifact is already public before recording it as such. | ofsted-school-info-2026 |\n\n"
@@ -1179,11 +1187,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45975
+              offset: 46547
               line: 622
               column: 1
             end:
-              offset: 45997
+              offset: 46569
               line: 622
               column: 23
           text: "## 9. Validation Rules"
@@ -1268,131 +1276,131 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_episode"
       identity_kind: "explicit"
-      unit_id: "normative_32759"
+      unit_id: "normative_33315"
       source_span:
         start:
-          offset: 32872
+          offset: 33428
           line: 584
           column: 1
         end:
-          offset: 33457
+          offset: 34013
           line: 584
           column: 586
     - pointer: "/allocation_rules/1"
       rule_id: "a_multischool"
       identity_kind: "explicit"
-      unit_id: "normative_32759"
+      unit_id: "normative_33315"
       source_span:
         start:
-          offset: 33458
+          offset: 34014
           line: 585
           column: 1
         end:
-          offset: 34118
+          offset: 34674
           line: 585
           column: 661
     - pointer: "/allocation_rules/2"
       rule_id: "a_context"
       identity_kind: "explicit"
-      unit_id: "normative_32759"
+      unit_id: "normative_33315"
       source_span:
         start:
-          offset: 34119
+          offset: 34675
           line: 586
           column: 1
         end:
-          offset: 34678
+          offset: 35234
           line: 586
           column: 560
     - pointer: "/allocation_rules/3"
       rule_id: "a_shared_work"
       identity_kind: "explicit"
-      unit_id: "normative_32759"
+      unit_id: "normative_33315"
       source_span:
         start:
-          offset: 34679
+          offset: 35235
           line: 587
           column: 1
         end:
-          offset: 35286
+          offset: 35842
           line: 587
           column: 608
     - pointer: "/allocation_rules/4"
       rule_id: "a_lifetime"
       identity_kind: "explicit"
-      unit_id: "normative_32759"
+      unit_id: "normative_33315"
       source_span:
         start:
-          offset: 35287
+          offset: 35843
           line: 588
           column: 1
         end:
-          offset: 35897
+          offset: 36453
           line: 588
           column: 611
     - pointer: "/allocation_rules/5"
       rule_id: "a_outcome"
       identity_kind: "explicit"
-      unit_id: "normative_32759"
+      unit_id: "normative_33315"
       source_span:
         start:
-          offset: 35898
+          offset: 36454
           line: 589
           column: 1
         end:
-          offset: 36357
+          offset: 36913
           line: 589
           column: 460
     - pointer: "/validation_rules/0"
       rule_id: "v_gate"
       identity_kind: "explicit"
-      unit_id: "normative_45975"
+      unit_id: "normative_46547"
       source_span:
         start:
-          offset: 46070
+          offset: 46642
           line: 626
           column: 1
         end:
-          offset: 46556
+          offset: 47128
           line: 626
           column: 487
     - pointer: "/validation_rules/1"
       rule_id: "v_failed_and_renewed"
       identity_kind: "explicit"
-      unit_id: "normative_45975"
+      unit_id: "normative_46547"
       source_span:
         start:
-          offset: 46557
+          offset: 47129
           line: 627
           column: 1
         end:
-          offset: 47186
+          offset: 47758
           line: 627
           column: 630
     - pointer: "/validation_rules/2"
       rule_id: "v_basis"
       identity_kind: "explicit"
-      unit_id: "normative_45975"
+      unit_id: "normative_46547"
       source_span:
         start:
-          offset: 47187
+          offset: 47759
           line: 628
           column: 1
         end:
-          offset: 47611
+          offset: 48183
           line: 628
           column: 425
     - pointer: "/validation_rules/3"
       rule_id: "v_privacy"
       identity_kind: "explicit"
-      unit_id: "normative_45975"
+      unit_id: "normative_46547"
       source_span:
         start:
-          offset: 47612
+          offset: 48184
           line: 629
           column: 1
         end:
-          offset: 47982
+          offset: 48554
           line: 629
           column: 371
   diagnostics:
@@ -1422,26 +1430,26 @@ normative_context:
           column: 204
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32759"
+      unit_id: "normative_33315"
       source_span:
         start:
-          offset: 32759
+          offset: 33315
           line: 580
           column: 1
         end:
-          offset: 32799
+          offset: 33355
           line: 580
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45975"
+      unit_id: "normative_46547"
       source_span:
         start:
-          offset: 45975
+          offset: 46547
           line: 622
           column: 1
         end:
-          offset: 45997
+          offset: 46569
           line: 622
           column: 23
 projection_metadata:
@@ -1451,5 +1459,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4c9174768e71c955bbce6c5019954ac33b6b1687d50352e2ad19bb4412ea1255"
-  generated_content_sha256: "sha256:ee32363f2cf7a15b1629ba3b62020580844484e7d8ea7ef8d9860698b068edb9"
+    sha256: "sha256:fc99b911e2e5daeffecded891687d1cbc5cf48952c5b8816fb13da77baf4e892"
+  generated_content_sha256: "sha256:ed352ffe0d6d8ca9c8a62e487cb433f3022dbe287eedabc7a58ec687d8aa96ed"

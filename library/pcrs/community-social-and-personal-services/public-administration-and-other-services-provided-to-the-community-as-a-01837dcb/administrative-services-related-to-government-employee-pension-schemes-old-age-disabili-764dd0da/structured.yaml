@@ -718,19 +718,27 @@ dataset_production:
 validation_rules:
   - rule_id: qualifying_basic_service
     applies_to: "reference product"
-    rule: "Require an eligible new basic pension episode and actual first successful payment evidence. Reject separate counts for notices, approvals, invalid transactions, bundled supplements, recurring cycles, duplicate releases and reversals without valid reissue."
-    source_ids: []
+    rule: "Reject an output without evidence linking a new eligible basic pension episode to a first successful payment on the actual route. Count the basic entitlement once when a payment includes other components. Reject counting a notice, approval, invalid transaction, recurring instalment, duplicate release or reversal without valid reissue as an output."
+    source_ids:
+      - oas-act-canada
+      - service-canada-oas-after-apply
+      - service-canada-oas-receiving
   - rule_id: measured_not_monetary
     applies_to: "physical inventory and public context"
-    rule: "Require actual matched route and physically evidenced supplier or process data. Reject amounts, price or first-month service performance as resource proxies. Exclude other programmes and personal identifiers from public inventories."
-    source_ids: []
+    rule: "Reject inventory quantities without route-matched, physically evidenced supplier or process data, or that use benefit amounts, prices or reported first-month service performance as physical proxies. Keep other programmes and personal identifiers outside the public inventory."
+    source_ids:
+      - service-canada-oas-receiving
+      - esdc-results-2025-26
+      - eu-pef-2021
   - rule_id: complete_use_basis
     applies_to: "pool and per-item footprint"
-    rule: "Use a physical driver with full pool users, separately report non-output or unassigned balances and prevent double counting across overlapping government or supplier profiles. Positive N is required for unit footprints."
-    source_ids: []
+    rule: "Reject a per-item result without positive N, an all-user physical driver or reconciled non-output and unassigned balances. Reject overlapping government and supplier stages counted more than once."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
 published_dataset_profile:
-  dataset_role: "Foreground public administration service for one new eligible first executed basic pension payment."
-  downstream_use: "Compare verified Service Canada initial-payment cohorts for equivalent programme case, route and provider scopes."
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use the per-payment inventory as an administrative input to a broader study of new basic OAS pensions, or compare verified Service Canada first-payment cohorts with equivalent case routes and provider coverage."
   allowed_use: "Model measured new basic OAS entitlement processing through first valid payment execution within stated federal and temporal boundaries."
   excluded_use: "Benefit size or timing advice, social entitlement eligibility prediction, recurring pension delivery, other programmes or monetary transfer footprint."
   required_metadata: "Non-sensitive episode lineage, programme and rules, intake route and decision status and payment evidence, provider and cohort boundaries, actual physical and supplier coverage."
@@ -775,7 +783,7 @@ data_sources:
     used_for: "ITU-T L.1410 sections 7.1.5, 7.2.3.5 and 7.3.3.9, ICT service, usage and life allocation."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5e1403950a64f8282e3e793eef93ab9f3e63c52e498137457a5faf2a25ff0ad0"
+  source_sha256: "sha256:e8661166ca737b0deeb9cdd8b5c480d828d7c06bb5ce6a43ec25cd90ad8b6571"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6627"
@@ -882,10 +890,10 @@ normative_context:
           line: 439
           column: 1
         end:
-          offset: 38616
+          offset: 38883
           line: 447
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | severity |\n| --- | --- | --- | --- |\n| qualifying_basic_service | reference product | Require an eligible new basic pension episode and actual first successful payment evidence. Reject separate counts for notices, approvals, invalid transactions, bundled supplements, recurring cycles, duplicate releases and reversals without valid reissue. | error |\n| measured_not_monetary | physical inventory and public context | Require actual matched route and physically evidenced supplier or process data. Reject amounts, price or first-month service performance as resource proxies. Exclude other programmes and personal identifiers from public inventories. | error |\n| complete_use_basis | pool and per-item footprint | Use a physical driver with full pool users, separately report non-output or unassigned balances and prevent double counting across overlapping government or supplier profiles. Positive N is required for unit footprints. | error |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| qualifying_basic_service | reference product | Reject an output without evidence linking a new eligible basic pension episode to a first successful payment on the actual route. Count the basic entitlement once when a payment includes other components. Reject counting a notice, approval, invalid transaction, recurring instalment, duplicate release or reversal without valid reissue as an output. | oas-act-canada, service-canada-oas-after-apply, service-canada-oas-receiving |\n| measured_not_monetary | physical inventory and public context | Reject inventory quantities without route-matched, physically evidenced supplier or process data, or that use benefit amounts, prices or reported first-month service performance as physical proxies. Keep other programmes and personal identifiers outside the public inventory. | service-canada-oas-receiving, esdc-results-2025-26, eu-pef-2021 |\n| complete_use_basis | pool and per-item footprint | Reject a per-item result without positive N, an all-user physical driver or reconciled non-output and unassigned balances. Reject overlapping government and supplier stages counted more than once. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1033,39 +1041,39 @@ normative_context:
       unit_id: "normative_37615"
       source_span:
         start:
-          offset: 37708
+          offset: 37710
           line: 443
           column: 1
         end:
-          offset: 38022
+          offset: 38189
           line: 443
-          column: 315
+          column: 480
     - pointer: "/validation_rules/1"
       rule_id: "measured_not_monetary"
       identity_kind: "explicit"
       unit_id: "normative_37615"
       source_span:
         start:
-          offset: 38023
+          offset: 38190
           line: 444
           column: 1
         end:
-          offset: 38331
+          offset: 38599
           line: 444
-          column: 309
+          column: 410
     - pointer: "/validation_rules/2"
       rule_id: "complete_use_basis"
       identity_kind: "explicit"
       unit_id: "normative_37615"
       source_span:
         start:
-          offset: 38332
+          offset: 38600
           line: 445
           column: 1
         end:
-          offset: 38614
+          offset: 38881
           line: 445
-          column: 283
+          column: 282
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1122,5 +1130,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5e1403950a64f8282e3e793eef93ab9f3e63c52e498137457a5faf2a25ff0ad0"
-  generated_content_sha256: "sha256:1a0f27eb9f14b6a5a1694254cca006bd6d029f804a52683c603e1a163aba34d1"
+    sha256: "sha256:e8661166ca737b0deeb9cdd8b5c480d828d7c06bb5ce6a43ec25cd90ad8b6571"
+  generated_content_sha256: "sha256:2926220ee31da0ed8d73b441e18db3939e57af1be4faf02997cc84e3808f30b5"

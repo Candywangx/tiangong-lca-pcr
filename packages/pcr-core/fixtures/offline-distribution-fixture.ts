@@ -19,7 +19,7 @@ function entries(value: unknown): Record<string, unknown>[] { assert.ok(Array.is
  * Material PCR/module bytes are copied unchanged; legacy state uses retained test
  * bytes so canonical authoring cannot turn this fixture into another material record.
  * Classification membership is reduced; this does not qualify the full corpus. */
-export function createOfflineDistributionFixture(t: TestContext): { root: string; sourceCommit: string } {
+export function createCatalogFixture(t: TestContext, retiredCode: '92200' | '99000'): string {
   const root = realpathSync(mkdtempSync(path.join(tmpdir(), 'pcr-offline-source-')));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const put = (relative: string, content: string): void => {
@@ -48,13 +48,13 @@ export function createOfflineDistributionFixture(t: TestContext): { root: string
   put('classifications/mappings/cpc-2.1-to-pcr.yaml', renderYaml({ schema_version: 2, classification_system: 'CPC', classification_version: '2.1', status: 'current', mappings: [] }));
   const leavesPath = 'classifications/systems/cpc/3.0/normalized/leaves.json';
   const leaves = document(JSON.parse(readFileSync(path.join(repositoryRoot, leavesPath), 'utf8')) as unknown);
-  leaves.leaves = entries(leaves.leaves).filter(leaf => ['01111', '01112', '99000'].includes(String(leaf.code)));
+  leaves.leaves = entries(leaves.leaves).filter(leaf => ['01111', '01112', retiredCode].includes(String(leaf.code)));
   assert.equal(entries(leaves.leaves).length, 3);
   put(leavesPath, JSON.stringify(leaves, null, 2) + '\n');
   const registryPath = 'classifications/aliases/pcr-id-aliases.yaml';
   const slugsPath = 'classifications/systems/cpc/3.0/normalized/leaf-slugs.json';
   const slugs = document(JSON.parse(readFileSync(path.join(repositoryRoot, slugsPath), 'utf8')) as unknown);
-  slugs.leaves = entries(slugs.leaves).filter(leaf => ['01111', '01112', '99000'].includes(String(leaf.code)));
+  slugs.leaves = entries(slugs.leaves).filter(leaf => ['01111', '01112', retiredCode].includes(String(leaf.code)));
   put(slugsPath, JSON.stringify(slugs, null, 2) + '\n');
   const registry = createPcrIdAliasRegistry({ leafSlugs: slugs, mapping });
   assert.equal(registry.aliases.length, 1);
@@ -63,6 +63,11 @@ export function createOfflineDistributionFixture(t: TestContext): { root: string
   const generated = createCatalogArtifacts(root);
   assert.deepEqual(generated.issues, [], 'Compact source must satisfy the production catalog invariants.');
   for (const artifact of generated.artifacts) put(artifact.path, artifact.content);
+  return root;
+}
+
+export function createOfflineDistributionFixture(t: TestContext): { root: string; sourceCommit: string } {
+  const root = createCatalogFixture(t, '99000');
   const git = (...args: string[]): string => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
   git('init', '-q'); git('config', 'user.name', 'Offline Fixture'); git('config', 'user.email', 'offline@example.invalid');
   git('add', '.'); git('-c', 'commit.gpgsign=false', 'commit', '-qm', 'bounded real offline source');

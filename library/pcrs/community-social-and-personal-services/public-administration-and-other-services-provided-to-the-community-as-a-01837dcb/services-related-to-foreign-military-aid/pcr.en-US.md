@@ -429,19 +429,19 @@ Record the measured segregated paper waste from linked administrative work and m
 
 ## 9. Validation Rules
 
-| rule_id | applies_to | rule | severity |
+| rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| eligible_original_act | reference product | Count only a donor central-government eligible original grant with documented signed execution and matched first official donor disclosure. Reject proposals, undisclosed signatures, other-body notices as the sole disclosure evidence, revisions, duplicate versions and projects in implementation without case-matched original disclosure. | error |
-| administrative_only_inventory | physical scope | Verify that each included quantity derives from real documented administrative or initial publisher activity. Exclude financial transfer and implementation, aid items and any guessed operating quantities outside this service. | error |
-| compatible_total_use | allocation and normalized footprint | Require matching boundaries and physical units and positive coverage of eligible outputs. Check complete compatible user counts, separation of stalled and unfinished cases, and non-overlap of purchased and constituent exchanges. | error |
+| eligible_original_act | reference product | Count only an eligible original grant of the donor central government with documented signed execution and matching first official donor disclosure. Reject proposals, undisclosed signatures, revisions, duplicates and grants with only an embassy or recipient notice. Reject implementation evidence as a substitute for the original disclosure. | unsd-cpc-3-91230, mofa-osa-guidelines-2023, mofa-fiji-osa-2026 |
+| administrative_only_inventory | physical scope | Require records of actual donor administrative or initial publishing work for every included quantity. Reject transfers, aid implementation and physical aid items, and reject quantities inferred from programme remit or grant amount. Verify case quantities against physical activity records. | mofa-osa-guidelines-2023, mofa-osa-division-2023, eu-pef-2021 |
+| compatible_total_use | allocation and normalized footprint | Reject a normalized footprint if boundaries or physical units mismatch, the eligible count is nonpositive, shared use omits relevant users, stalled or unfinished cases are unreconciled, or purchased service and its constituent exchanges overlap. | eu-pef-2021, itu-l1410-2024 |
 
 ## 10. Published Dataset Profile
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Foreground administrative service inventory for one original eligible national-government grant authorised, executed and initially disclosed for non-lethal foreign military aid. |
-| downstream_use | Compare resource use for matched donor central authority grant administration and first official disclosure. |
-| allowed_use | Case-linked donor central administrative and initial disclosure stages with the stated physical boundaries and evidence coverage. |
+| dataset_role | Upon publication, `secondary_dataset` for administration of one eligible original non-lethal national-government grant through first official donor disclosure of signed execution. |
+| downstream_use | Use one eligible grant-lineage unit for donor central-government administration in a downstream environmental inventory. Include covered publishing work once. |
+| allowed_use | Reuse only for a matched central-government programme, original grant, signed execution and first official donor disclosure with compatible verified administrative boundary and supplier coverage. |
 | excluded_use | EU or embassy services, recipient administration, grant transfers, procurement, recipient use, operations, aid project materials and projections based on aggregate funding values. |
 | required_metadata | Original eligible grant lineage, donor central programme role, execution and disclosure evidence, actual approval and legal effect chronology or evidenced gaps, measured administrative inputs and compatible cohort. |
 | required_quality_disclosure | Actual administrative route, delivery scope, unknown work and asset use, publisher and authority coverage, overlapping and unassigned resources. |

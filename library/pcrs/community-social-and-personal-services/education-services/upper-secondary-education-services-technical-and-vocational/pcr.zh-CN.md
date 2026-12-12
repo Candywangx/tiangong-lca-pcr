@@ -5,7 +5,7 @@ status: candidate
 sync_with: pcr.en-US.md
 ---
 
-# 高中技术和职业教育服务
+# 葡萄牙 Vila Nova de Poiares 汽车机电职业高中课程
 
 ## 1. 范围与适用性
 

@@ -93,7 +93,7 @@ measurement_rules:
       name: "Passenger transport"
       uuid: ""
     required_unit: "pkm"
-    rule: "Use actual leg kilometres times attributable passenger count and measured purpose share. Keep vehicle kilometres separate and use known occupancy only where converting a vehicle service basis. Use one basis for the same journey and no implied commute for fully online delivery."
+    rule: "For each observed leg multiply actual distance in km by the sum of the passengers’ education-purpose shares. Assign a share of 1 for education-only travel, 0 for unrelated travel and a documented fraction only to a passenger with mixed purposes on that leg. Keep vehicle-km and observed occupancy separately where a whole-vehicle dataset is used. Verify actual required activity before assigning travel to the fully online programme."
 process_map:
   - id: msc_delivery
     name: "Taught MSc delivery and dissertation assessment"
@@ -468,8 +468,8 @@ dataset_production:
       process_id: "approved_project_travel"
       flow_role: "Required scoped travel"
       record_type: "Actual travel observation and approved course or dissertation activity"
-      raw_fields: "Unique trip and leg IDs, eligibility purpose, endpoints, actual distance, transport mode and passenger count, required activity, other purposes and bundled service claim"
-      collection_method: "Match actual trip to a required documented activity. Confirm route and actual occupation where needed, separate private detours and justify shared journey shares with recorded physical drivers. Deduplicate group or bundled travel. Pump fuel or charging can only be a distinct matched direct model in lieu of the same transport service."
+      raw_fields: "Unique trip and leg IDs, required activity and participant role, dates, origin and destination, distance and mode, observed occupancy, each passenger’s purposes and education-purpose share, and provider or bundled service coverage"
+      collection_method: "Match actual movement, including any attributable return legs, to the required documented activity. Separate personal detours and deduplicate by passenger and leg. Record the reason for a fractional share for a passenger with mixed purposes. Check the operator or vehicle dataset basis and any service coverage. Use direct fuel or electricity only within a complete matching vehicle model that replaces the passenger service for that leg."
       unit: "km, pkm or vehicle-km in appropriate supplier basis"
       frequency: "Each included substantial trip or representative documented sample"
       temporal_coverage: "Actual approved activity and dates within the education study boundary"
@@ -528,15 +528,15 @@ dataset_production:
         - eu-pef-2021
     - id: calculate_actual_required_passenger_transport
       applies_to: "Evidenced required scoped journeys"
-      rule: "Multiply actual leg distance in km by verifiable attributable passengers, and weight genuinely shared legs by the documented educational physical share. Deduplicate multiple claims for the same passenger and leg. Keep mode and passenger-km separate from vehicle-km. A mode-specific service and its direct vehicle fuel, electricity and vehicle operation cannot both be added for the same scoped leg. Divide the matched attributable quantities by D."
+      rule: "For each unique leg, multiply actual route km by the sum of each passenger’s education-purpose share. Use 1 for an education-only passenger, 0 for an unrelated passenger and a documented fraction for a passenger with mixed purposes on that leg. Exclude personal detours. A 10 km leg with one education-only passenger and one unrelated passenger contributes 10 education pkm. Use these pkm directly with a pkm-based service. For a whole-vehicle basis, apply education pkm divided by the leg’s total actual pkm once to the whole vehicle burden, 10/20 in this example. Use a single dataset basis for each leg and sum the attributable quantities by mode and basis, then divide by D."
       inputs:
-        - "Actual activity linked to trip"
-        - "observed distance"
-        - operator
-        - route
-        - "passenger evidence"
-        - "shared allocation if relevant and D"
-      output: "pkm by verified mode per reference flow"
+        - "Unique observed legs and activity links"
+        - "actual distance"
+        - "mode and occupancy"
+        - "each passenger’s education-purpose share"
+        - "dataset unit and coverage"
+        - "and positive D"
+      output: "pkm by verified mode or compatible vehicle-based quantities, per reference flow"
       source_ids:
         - edinburgh-msc-programme
         - eu-pef-2021
@@ -576,15 +576,15 @@ validation_rules:
       - eu-pef-2021
   - rule_id: validate_travel_and_separate_outputs
     applies_to: "Separate educational, optional and other outputs or travel"
-    rule: "Do not use trips or events as educational inputs without observed required activity. For included travel require measured routes and verified allocation, and reject a passenger service and other fuel or operation of the same trip counted twice. Require independent transaction or disjoint product evidence before assigning a commercial research, training or publishing output to a separate inventory."
+    rule: "Do not use trips or events as educational inputs without observed required activity. For included travel require measured routes and verified allocation, and reject a passenger service and other fuel or operation of the same trip counted twice. Require independent transaction or disjoint product evidence before assigning a commercial research, training or publishing output to a separate inventory. Verify the passenger-specific shares on each leg and their application once in education pkm. Verify any whole-vehicle allocation applies only to the vehicle burden. Confirm one dataset basis per leg and reconcile overlap with any bundled travel."
     source_ids:
       - edinburgh-msc-programme
       - eu-pef-2021
 published_dataset_profile:
-  dataset_role: "Foreground process or lifecycle education model for one actual complete online Edinburgh MSc Digital Education pathway."
-  downstream_use: "Use with the same delivered taught and assessed MSc service and consistent verified remote, dissertation, device geography and phase boundaries."
-  allowed_use: "Represent actual taught modules, supervised dissertation and relevant remote activity; include appropriately attributed measured or evidenced foreground operations."
-  excluded_use: "Other award outcomes, consulting, later publishing or doctoral outputs, separable short course and nominal online student footprint."
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use the published inventory as a secondary input for one complete delivered University of Edinburgh part-time online MSc Digital Education pathway in a downstream education-service LCA."
+  allowed_use: "Reuse for the same taught and assessed MSc where the cohort and delivery period, modality, supervised dissertation, device and hosting locations and required travel boundary are comparable. Document and adjust material differences without repeating included burdens."
+  excluded_use: "Exclude other online or campus programmes, separate short courses or exit awards, consulting, later publication or doctoral research, and generic online learner footprints."
   required_metadata: "Provider and applicable academic edition, cohort and actual terms, mode mix, study and teaching sites, host and network operator scope, device and content lives, travel and separate service boundary, estimations or exclusions."
   required_quality_disclosure: "Actual count and stage evidence, boundary reconciliation, measured or bounded foreground resource quantities, allocations and material unknowns."
   update_trigger: "Reroute the assessment if official MSc provision, dissertation requirements or major modes, physical infrastructure, host region or shared capital change materially."
@@ -611,22 +611,22 @@ data_sources:
     used_for: "University evidence for supervised independent research, feedback, data collection and assessed dissertation as a distinct route stage. No material quantitative defaults."
   - id: "eu-pef-2021"
     type: "official_guidance"
-    reference: "[European Commission Recommendation 2021/2279 PEF method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), Annex I, PDF pp. 54, 59 and 87"
+    reference: "[European Commission Recommendation 2021/2279 PEF method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), Annex I §§4.4.3, 4.4.4 and 4.5, PDF pp. 54, 59 and 87"
     used_for: "General travel scope, capital relevance and verified physical allocation methods. No Edinburgh pathway environmental data."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8cc4f6e8fb4b7d26b396bc28345ad7cee0214fb57fb772240e4541614877f542"
+  source_sha256: "sha256:e280ef82ebdba3fe5035b906383a5efd70672418e52011b537ef3eee013859c8"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6759"
+    - unit_id: "normative_6946"
       family: "system_boundary"
       span:
         start:
-          offset: 6759
+          offset: 6946
           line: 60
           column: 1
         end:
-          offset: 10519
+          offset: 10706
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An eligible enrolled learner starts the applicable Edinburgh fully online Digital Education MSc track. Include attributable digital resource preparation and remote teaching site operation before learner delivery. |\n| starting_condition_role | Include actual taught participation, asynchronous work or live delivery, linked feedback, approved dissertation supervision, independent assessed research and assessment close-out. Include actual data retention or archival use supporting the scoped pathway to the bounded verified extent. |\n| product_classification_scope | Specific taught MSc pathway with a dissertation under an ISCED level 7 qualification. The home or campus location of the staff or endpoint does not change the programme’s fully online delivery route. |\n| recursive_input_rule | Connect actual upstream electricity, campus room operation, endpoint, contracted hosting, network provider and equipment inventories. When a bought service includes electricity, server capital or data network, review decomposition before adding same resources. Add only actual standalone physical materials or necessary approved project travel where applicable. |\n| upstream_dataset_requirement | Match actual endpoint, educator and platform electricity mixes to supply sites and observation time. Match hardware by actual asset function and life, and any network by service boundary and geography. Track separately provisioned material and waste by actual identity and fate. |\n| disclosure | Report approved editions, actual period and study status, complete cohort definition, study and teaching sites, modes, actual ICT scope and supply geography, resource sharing, and reason for material exclusion, unresolved quantities or absent provider records. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_digital_education_boundary` | Taught study, assessment and actual dissertation | Link coursework, required feedback, supervision and assessment to the official module and dissertation records. Include in-scope data collection, preparation and writing supporting the assessed dissertation. Separate additional company work, research funded or produced for a downstream commissioning service, independent publication, and award or graduation events. Exclude separately supplied PgCert and PgDip provision. Review recognition or exit status against actual educational delivery. | `edinburgh-msc-programme`, `edinburgh-online-alumni-2026`, `edinburgh-digital-msc-dissertation` |\n| `bound_modes_and_periods` | Synchronous class, recording, independent study and retained assets | Operate one learning activity ledger using unique event, activity and material identifiers. Separate a live stream, recording and repeated subsequent plays by resource use while counting actual required participation or approved equivalent once. Include verified repeated physical work and actual shared resource standby across the study window, including known pauses, and allocate reusable content when the linked beneficiary and storage life can be evidenced. | `edinburgh-msc-programme`, `eu-pef-2021` |\n| `bound_actual_sites` | Learner, teaching, facilities and network location | Inventory actual learner and staff endpoint use, at-home or institutional room energy when causally attributable, and contracted provider assets and load without overlap. Include a non-campus journey only if documented as necessary for the assessed path or delivery-support activity. An optional visit, independent travel, graduation event or personal commute provides no basis to assume a required journey. | `edinburgh-msc-programme`, `eu-pef-2021` |\n\n"
@@ -638,19 +638,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 220
+              offset: 251
               line: 8
-              column: 43
-          text: "# Masters or equivalent education services"
+              column: 74
+          text: "# University of Edinburgh part-time online MSc Digital Education delivery"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 6759
+              offset: 6946
               line: 60
               column: 1
             end:
-              offset: 6780
+              offset: 6967
               line: 60
               column: 22
           text: "## 5. System Boundary"
@@ -666,15 +666,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20855"
+    - unit_id: "normative_21042"
       family: "allocation"
       span:
         start:
-          offset: 20855
+          offset: 21042
           line: 252
           column: 1
         end:
-          offset: 24265
+          offset: 24452
           line: 262
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_msc_from_external_work` | Teaching and overlapping employer or research activity | Directly assign MSc-only module and supervision activities first. Split evidenced work used for assessed dissertation learning and independently produced employer, sponsor or academic publication work by verifiable activity, asset use and responsible organization. If both functions use the same research operation, prefer subdivision of distinct tasks. Allocate the remaining shared operation by causal physical activity using all beneficiaries. A published thesis, award, funding amount or continuing employer access alone is insufficient to determine a separate product or share. | `edinburgh-msc-programme`, `eu-pef-2021` |\n| `assign_reusable_education_media` | Content preparation, recordings and shared virtual class | Link new content production to documented resource use and beneficiary groups. Allocate reused media over its supported effective life and actual or justified verifiable user activity, incorporating other programmes with access. Distinguish creation, one-time encoding, record copies, retained storage and each stream. Reconcile one original recording to underlying teaching and the single capture event. Attribute multiple views or repeated work only where actual additional service use is recorded. | `edinburgh-msc-programme`, `eu-pef-2021` |\n| `reconcile_computing_and_sites` | Shared platform, endpoints and facility operation | Subdivide by physical system and site before allocation. Use actual electricity or matched and calibrated compute, storage retention or traffic drivers within shared loads. Allocate material background load or unused capacity with a documented causal pool. Route actual facility energy and staff or learner endpoint energy once, and do not add separately estimated operations already in host or network service. Do not treat titles, log-ins, nominal cloud fees, or one generic kWh-per-GB relationship as evidence. | `edinburgh-msc-programme`, `eu-pef-2021` |\n| `share_durable_ict_and_rooms` | Endpoints, institutional rooms and hosted asset lifecycle | Review relevance of capital under the study method. For each included asset calculate the share of physical inventory from attributed educational activity divided by all corresponding user activity over the complete useful life. Use a verified matching driver for a device, a room or a server. Include relevant maintenance, replacements and treatment. Reconcile residuals and uncertainty across all users, including employer or household uses. The current intake, loan period or study window is not the lifetime denominator. | `edinburgh-msc-programme`, `eu-pef-2021` |\n| `assign_open_cohort_work` | Cohort breaks, resubmission or incomplete delivery | Report direct and shared attributable resubmission, cancellations and interruptions once as scoped activity. Include actual residual resource use of a paused or withdrawn learner in a declared shared burden pool when attributable. Where physically separable unrelated or separately supplied partial provision is removed report the excluded numerator basis and its output separately. Do not count incomplete pathways as completed or omit linked resources simply because records span periods. | `edinburgh-msc-programme`, `eu-pef-2021` |\n\n"
@@ -686,19 +686,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 220
+              offset: 251
               line: 8
-              column: 43
-          text: "# Masters or equivalent education services"
+              column: 74
+          text: "# University of Edinburgh part-time online MSc Digital Education delivery"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 20855
+              offset: 21042
               line: 252
               column: 1
             end:
-              offset: 20895
+              offset: 21082
               line: 252
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -714,18 +714,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36267"
+    - unit_id: "normative_36927"
       family: "validation"
       span:
         start:
-          offset: 36267
+          offset: 36927
           line: 292
           column: 1
         end:
-          offset: 38335
+          offset: 39242
           line: 301
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_named_msc` | Programme applicability | Require verified fully online University of Edinburgh MSc Digital Education with the applicable course and dissertation requirements. Reject substitute PgDip, PgCert, independent modules, a doctoral route, campus taught programs or employer development output offered as the same product. | `un-cpc-3-2025`, `scotland-isced-levels`, `edinburgh-msc-programme`, `edinburgh-digital-msc-dissertation` |\n| `reject_invalid_delivery_counts` | Reference flow and measurement scope | Reject zero, negative, nonfinite, fractional or unverified D, missing documented required instruction or dissertation assessment, double counted participation or cross-period duplication of completion. Course completions, actual degree awards and time online cannot determine D. | `edinburgh-msc-programme`, `edinburgh-online-alumni-2026` |\n| `validate_no_load_overlap` | Endpoint, electricity, hosted network and shared capital overlap | Reject unsupported use of registered learner counts, study hours, data quantity or cloud spend as direct electricity proxies. Require energy boundary reconciliation and physically matched driver and population, non-overlap of own device, host and room scope and valid full-lifetime denominators. Do not claim a complete result when materially missing external, learner or staff loads cannot be credibly bounded. | `edinburgh-msc-programme`, `eu-pef-2021` |\n| `validate_travel_and_separate_outputs` | Separate educational, optional and other outputs or travel | Do not use trips or events as educational inputs without observed required activity. For included travel require measured routes and verified allocation, and reject a passenger service and other fuel or operation of the same trip counted twice. Require independent transaction or disjoint product evidence before assigning a commercial research, training or publishing output to a separate inventory. | `edinburgh-msc-programme`, `eu-pef-2021` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_named_msc` | Programme applicability | Require verified fully online University of Edinburgh MSc Digital Education with the applicable course and dissertation requirements. Reject substitute PgDip, PgCert, independent modules, a doctoral route, campus taught programs or employer development output offered as the same product. | `un-cpc-3-2025`, `scotland-isced-levels`, `edinburgh-msc-programme`, `edinburgh-digital-msc-dissertation` |\n| `reject_invalid_delivery_counts` | Reference flow and measurement scope | Reject zero, negative, nonfinite, fractional or unverified D, missing documented required instruction or dissertation assessment, double counted participation or cross-period duplication of completion. Course completions, actual degree awards and time online cannot determine D. | `edinburgh-msc-programme`, `edinburgh-online-alumni-2026` |\n| `validate_no_load_overlap` | Endpoint, electricity, hosted network and shared capital overlap | Reject unsupported use of registered learner counts, study hours, data quantity or cloud spend as direct electricity proxies. Require energy boundary reconciliation and physically matched driver and population, non-overlap of own device, host and room scope and valid full-lifetime denominators. Do not claim a complete result when materially missing external, learner or staff loads cannot be credibly bounded. | `edinburgh-msc-programme`, `eu-pef-2021` |\n| `validate_travel_and_separate_outputs` | Separate educational, optional and other outputs or travel | Do not use trips or events as educational inputs without observed required activity. For included travel require measured routes and verified allocation, and reject a passenger service and other fuel or operation of the same trip counted twice. Require independent transaction or disjoint product evidence before assigning a commercial research, training or publishing output to a separate inventory. Verify the passenger-specific shares on each leg and their application once in education pkm. Verify any whole-vehicle allocation applies only to the vehicle burden. Confirm one dataset basis per leg and reconcile overlap with any bundled travel. | `edinburgh-msc-programme`, `eu-pef-2021` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -734,19 +734,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 220
+              offset: 251
               line: 8
-              column: 43
-          text: "# Masters or equivalent education services"
+              column: 74
+          text: "# University of Edinburgh part-time online MSc Digital Education delivery"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 36267
+              offset: 36927
               line: 292
               column: 1
             end:
-              offset: 36289
+              offset: 36949
               line: 292
               column: 23
           text: "## 9. Validation Rules"
@@ -766,206 +766,206 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "verify_digital_education_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_6759"
+      unit_id: "normative_6946"
       source_span:
         start:
-          offset: 8694
+          offset: 8881
           line: 75
           column: 1
         end:
-          offset: 9378
+          offset: 9565
           line: 75
           column: 685
     - pointer: "/system_boundary/rules/1"
       rule_id: "bound_modes_and_periods"
       identity_kind: "explicit"
-      unit_id: "normative_6759"
+      unit_id: "normative_6946"
       source_span:
         start:
-          offset: 9379
+          offset: 9566
           line: 76
           column: 1
         end:
-          offset: 9986
+          offset: 10173
           line: 76
           column: 608
     - pointer: "/system_boundary/rules/2"
       rule_id: "bound_actual_sites"
       identity_kind: "explicit"
-      unit_id: "normative_6759"
+      unit_id: "normative_6946"
       source_span:
         start:
-          offset: 9987
+          offset: 10174
           line: 77
           column: 1
         end:
-          offset: 10517
+          offset: 10704
           line: 77
           column: 531
     - pointer: "/allocation_rules/0"
       rule_id: "separate_msc_from_external_work"
       identity_kind: "explicit"
-      unit_id: "normative_20855"
+      unit_id: "normative_21042"
       source_span:
         start:
-          offset: 20968
+          offset: 21155
           line: 256
           column: 1
         end:
-          offset: 21690
+          offset: 21877
           line: 256
           column: 723
     - pointer: "/allocation_rules/1"
       rule_id: "assign_reusable_education_media"
       identity_kind: "explicit"
-      unit_id: "normative_20855"
+      unit_id: "normative_21042"
       source_span:
         start:
-          offset: 21691
+          offset: 21878
           line: 257
           column: 1
         end:
-          offset: 22333
+          offset: 22520
           line: 257
           column: 643
     - pointer: "/allocation_rules/2"
       rule_id: "reconcile_computing_and_sites"
       identity_kind: "explicit"
-      unit_id: "normative_20855"
+      unit_id: "normative_21042"
       source_span:
         start:
-          offset: 22334
+          offset: 22521
           line: 258
           column: 1
         end:
-          offset: 22980
+          offset: 23167
           line: 258
           column: 647
     - pointer: "/allocation_rules/3"
       rule_id: "share_durable_ict_and_rooms"
       identity_kind: "explicit"
-      unit_id: "normative_20855"
+      unit_id: "normative_21042"
       source_span:
         start:
-          offset: 22981
+          offset: 23168
           line: 259
           column: 1
         end:
-          offset: 23644
+          offset: 23831
           line: 259
           column: 664
     - pointer: "/allocation_rules/4"
       rule_id: "assign_open_cohort_work"
       identity_kind: "explicit"
-      unit_id: "normative_20855"
+      unit_id: "normative_21042"
       source_span:
         start:
-          offset: 23645
+          offset: 23832
           line: 260
           column: 1
         end:
-          offset: 24263
+          offset: 24450
           line: 260
           column: 619
     - pointer: "/validation_rules/0"
       rule_id: "validate_named_msc"
       identity_kind: "explicit"
-      unit_id: "normative_36267"
+      unit_id: "normative_36927"
       source_span:
         start:
-          offset: 36362
+          offset: 37022
           line: 296
           column: 1
         end:
-          offset: 36811
+          offset: 37471
           line: 296
           column: 450
     - pointer: "/validation_rules/1"
       rule_id: "reject_invalid_delivery_counts"
       identity_kind: "explicit"
-      unit_id: "normative_36267"
+      unit_id: "normative_36927"
       source_span:
         start:
-          offset: 36812
+          offset: 37472
           line: 297
           column: 1
         end:
-          offset: 37228
+          offset: 37888
           line: 297
           column: 417
     - pointer: "/validation_rules/2"
       rule_id: "validate_no_load_overlap"
       identity_kind: "explicit"
-      unit_id: "normative_36267"
+      unit_id: "normative_36927"
       source_span:
         start:
-          offset: 37229
+          offset: 37889
           line: 298
           column: 1
         end:
-          offset: 37783
+          offset: 38443
           line: 298
           column: 555
     - pointer: "/validation_rules/3"
       rule_id: "validate_travel_and_separate_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_36267"
+      unit_id: "normative_36927"
       source_span:
         start:
-          offset: 37784
+          offset: 38444
           line: 299
           column: 1
         end:
-          offset: 38333
+          offset: 39240
           line: 299
-          column: 550
+          column: 797
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6759"
+      unit_id: "normative_6946"
       source_span:
         start:
-          offset: 6759
+          offset: 6946
           line: 60
           column: 1
         end:
-          offset: 6780
+          offset: 6967
           line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6759"
+      unit_id: "normative_6946"
       source_span:
         start:
-          offset: 6808
+          offset: 6995
           line: 64
           column: 1
         end:
-          offset: 8621
+          offset: 8808
           line: 71
           column: 278
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20855"
+      unit_id: "normative_21042"
       source_span:
         start:
-          offset: 20855
+          offset: 21042
           line: 252
           column: 1
         end:
-          offset: 20895
+          offset: 21082
           line: 252
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36267"
+      unit_id: "normative_36927"
       source_span:
         start:
-          offset: 36267
+          offset: 36927
           line: 292
           column: 1
         end:
-          offset: 36289
+          offset: 36949
           line: 292
           column: 23
 projection_metadata:
@@ -975,5 +975,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8cc4f6e8fb4b7d26b396bc28345ad7cee0214fb57fb772240e4541614877f542"
-  generated_content_sha256: "sha256:88f54c57658e5c8b947f7141bb558efa192efddb3335ab1c70c323f85d997c06"
+    sha256: "sha256:e280ef82ebdba3fe5035b906383a5efd70672418e52011b537ef3eee013859c8"
+  generated_content_sha256: "sha256:63a27e063eb3877e29a24ec6b95d7eebedc0d2b2bff64dc49cb87a792fe49722"

@@ -545,9 +545,9 @@ Assign separately measured retired equipment waste using the same full-life serv
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Foreground public consular service inventory for first issue and official release of one limited-use emergency travel document |
-| downstream_use | One compatible reference unit for an LCA of the bounded consular decision and issuing service |
-| allowed_use | Qualified case or representative completion cohort with matching overseas authority, regulatory condition, actual first release, measured issuer and attributed support coverage |
+| dataset_role | Upon publication, `secondary_dataset` for the Canadian overseas consular service that first issues and officially makes available one limited-use emergency travel document. |
+| downstream_use | Use as one compatible administrative-service input in a downstream LCA or consular programme environmental inventory. |
+| allowed_use | Reuse for a qualified case or representative completion cohort only when sending authority, overseas issuer, document class, first official availability and supplier coverage match. Use the published unit of one document and reconcile any consular support already included. |
 | excluded_use | Whole travel document programme, temporary passport or visa/protection output, actual travel, airport support, domestic passport issuing, other sovereign authority or quantified personal case profile |
 | required_metadata | Jurisdiction, applicable edition, de-identified case linkage, qualifying class and limited use, authorized first availability, support mode and site or supplier scope, data period and collection and allocation basis |
 | required_quality_disclosure | Authorized scope, historical case limits, physical stock and actual provider coverage, uncertainty and measurement gaps and life stages with no private data |

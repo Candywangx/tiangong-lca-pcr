@@ -905,10 +905,12 @@ process_inventory:
       elementary:
         - row_id: workshop_fossil_co2
           role: "Fossil carbon dioxide to air from workshop fuel"
-          name: "Fossil carbon dioxide to air from workshop fuel"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Collect direct on-site fossil CO₂ when fuel is combusted. Keep upstream fuel production and any host releases separately attributed."
+          description: "Collect direct on-site fossil CO₂ when fuel is combusted. Keep upstream fuel production and any host releases separately attributed. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study."
           amount:
             expression: "Attributed physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -1460,18 +1462,18 @@ data_sources:
     used_for: "Actual CEF vocational guidance and assessed results reported in aggregate"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4d644a343caeab149881f91070832ec4d748d29b840370ce040606a16f44316f"
+  source_sha256: "sha256:9b4e0992adc296cebd5e2163cd8463e270ce5208c749b486a60d2e6bfe3c900a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6856"
+    - unit_id: "normative_6859"
       family: "system_boundary"
       span:
         start:
-          offset: 6856
+          offset: 6859
           line: 58
           column: 1
         end:
-          offset: 10919
+          offset: 10922
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Provider has an authorized Tipo 2 bakery/pastry cohort, its applicable curriculum and timetable, workshop capacity, and planned credited workplace training. |\n| starting_condition_role | Collect cohort preparation, materials and services, school delivery, approved placement, assessment and attributable closure through verified receiving routes. |\n| product_classification_scope | Formal lower secondary vocational training delivered as one approved bakery/pastry programme, including the occupational and general components and credited workplace practice. |\n| recursive_input_rule | If the host supplies a verified training service inventory, use that attributed inventory once or disaggregate it into actual exchanges. Check that purchased preparation, ingredient supply, plant service and downstream disposal are each counted once. The programme provider counts the final learner output. |\n| upstream_dataset_requirement | Match electricity, fuels, ingredients, packaging, equipment, building materials and treatment to actual route, material and physical unit. Document compatible supplier datasets and included freight, infrastructure and waste treatment. |\n| disclosure | Report timetable and delivery coverage by phase, sites and host activities, batch conditions, metering and idle loads, ingredient and food custody, fitness and destinations, major assets, scope exclusions and material unresolved exchanges. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `bound_curricular_delivery` | School and vocational programme | Cover sociocultural and scientific education, technology and occupational practice, learning resources, programme preparation and the practical examination. Track the practical assessment as a dated event. Assign its workshop resource use to the same batch and meter records as other practice, irrespective of who marks it. | `un-cpc3-2025`, `pt-cef-framework`, `valongo-assessment` |\n| `bound_host_training` | Credited workplace placements | Include resource use of training documented in each current placement agreement, individual task plan and supervisor record. Include school planning, supervision and arranged journeys and attributable host workbench, hygiene, material, machinery and utilities. Separate independent production and training-only use at the host. Assign mixed batches following the allocation rules. | `pt-cef-framework`, `valongo-provider`, `eu-pef-2021` |\n| `bound_batch_service` | Workshop and assessment batches | Include storage, weighing, mixing, proofing, oven preheat, partial-load baking and holding, extraction, cooling or chilling, cleaning and downstream treatment where applicable. Record shared workshop ventilation, hygiene power and water, and chilled storage across occupied and empty periods. Track reusable stock and transfer containers, food fractions and the final custody route. | `valongo-assessment`, `bakery-lca-food`, `bakery-lca-italy` |\n| `bound_sites_and_assets` | Shared school and host support | Attribute classrooms, workshop, host equipment and relevant building and kitchen assets including repairs, refurbishment, replacements and end of life. Include actual cohort preparation, seasonal closure, standby and downtime loads and support relevant to delivery. Keep unrelated co-located education, routine household commuting, and host-only services outside the programme share. | `pt-cef-framework`, `valongo-provider`, `eu-pef-2021` |\n| `bound_food_destinations` | Food and wash streams | Record actual internal sensory assessment or tasting, safe retention or rework, independent use, sales, donations and treatment, distinguished by food identity and origin. Trace washing water, screened solids and grease to the actual sewer, pretreatment, recovery or disposal routes. Keep retained and reused product as a tracked internal transfer until it crosses the study boundary. | `bakery-lca-food`, `bakery-lca-italy`, `eu-pef-2021` |\n\n"
@@ -1483,19 +1485,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 259
+              offset: 262
               line: 8
-              column: 63
-          text: "# Lower secondary education services, technical and vocational"
+              column: 66
+          text: "# Portuguese CEF Tipo 2 vocational programme in baking and pastry"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 6856
+              offset: 6859
               line: 58
               column: 1
             end:
-              offset: 6877
+              offset: 6880
               line: 58
               column: 22
           text: "## 5. System Boundary"
@@ -1511,15 +1513,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42441"
+    - unit_id: "normative_42647"
       family: "allocation"
       span:
         start:
-          offset: 42441
+          offset: 42647
           line: 812
           column: 1
         end:
-          offset: 46777
+          offset: 46983
           line: 823
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_before_shared` | All education and commercial processes | Directly assign dedicated ingredients, supervisor resources, event loads and packaging to the actual activity. Split commercial-only recipes, batches and work shifts first. Assign training-only demonstration, preparation, idle reservation, spoilage and remedial practice to the cohort where caused by its service, even if it yields no edible food or learner output. Follow physically separable transfers between school and host once. | `pt-cef-framework`, `eu-pef-2021` |\n| `divide_mixed_loads` | Oven, proofing, lighting, cold store and wash sessions | Track the actual energy draw, firing state and timing across preheat, productive load and idle windows. Use segregated metering or equipment event data where available. For a verified simultaneous mixed batch, use measured energy or a justified physical relation such as rack-space-time with settings and loading, energy-demand evidence or actual cleanup work by batch. For shared chilled storage use occupied or reserved volume-time by temperature regime and record baseline loads. Identify startup, changeover and committed idle for beneficiaries, and reconcile all training, commercial and other shares to the meter. A simple count of trainee hours does not by itself explain oven load. | `bakery-lca-italy`, `bakery-lca-food`, `eu-pef-2021` |\n| `classify_food_benefit` | Output of workshop and real host batches | Track edible mass through internal tasting or assessment, reuse, independent donation or external provision, sale and rejection. An internal teaching sample remains part of educational consumption. Confirm an independently usable output from acceptance and destination records before separately assigning co-product burdens. A transfer for disposal remains a waste route. A side stream's price, no-price status or safety classification alone does not establish its function or a credit. | `bakery-lca-italy`, `eu-pef-2021` |\n| `partition_independent_outputs` | Joint educational and independent food production | Subdivide distinct tasks and end uses before assigning any joint pool. For the irreducible pool document a physical relation supported by records for each beneficiary and assign each input and waste once. On a commercial host line, an independently transferred batch can carry its demonstrated production share while the attributable training increment and support remain with education. If physical attribution is infeasible, disclose a sensitivity based on a justified alternative with documented measurable evidence. Where the relation or either beneficiary's share is unverified, flag the joint inventory as incomplete. Do not divide teaching overhead by food mass or use fees, market credits or substitution by default. | `eu-pef-2021`, `bakery-lca-italy` |\n| `allocate_site_baseload` | Buildings, electrical loads and common services | For common utilities after direct workshop and host assignment, use measured zone activity or a documented physically causal driver such as occupied or reserved area-time, operating hours and served airflow. Reconcile baseline operation, breaks and idle periods to the complete facility meter period and all programmes, hosts and commercial uses. Disclose any separately evidenced residual or missing share. | `eu-pef-2021` |\n| `allocate_lifetime_benefit` | School and host buildings, refrigeration, ovens and durable equipment | Identify included manufacture, installation, maintenance, replacement and retirement stages for each actual asset and its service life. For every shared asset use the cohort's attributable physical driver divided by the same driver accumulated over all users and all periods of the complete life. Include predecessor and later cohorts, non-education operation and committed idle or reserved capacity when these cause the burden. Reconcile lifetime shares to the full asset quantity, including accounted residual or idle shares. Use a documented asset life and future-use scenario if observed lifetime is incomplete. At transfer, carry forward only the unassigned lifetime burden and avoid duplicate manufacture, replacement or treatment in supplier profiles. | `bakery-lca-italy`, `eu-pef-2021` |\n\n"
@@ -1531,19 +1533,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 259
+              offset: 262
               line: 8
-              column: 63
-          text: "# Lower secondary education services, technical and vocational"
+              column: 66
+          text: "# Portuguese CEF Tipo 2 vocational programme in baking and pastry"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 42441
+              offset: 42647
               line: 812
               column: 1
             end:
-              offset: 42481
+              offset: 42687
               line: 812
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1559,15 +1561,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_62005"
+    - unit_id: "normative_62211"
       family: "validation"
       span:
         start:
-          offset: 62005
+          offset: 62211
           line: 862
           column: 1
         end:
-          offset: 64342
+          offset: 64548
           line: 872
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_programme_classification` | Route qualification | Require confirmed authorised CEF Tipo 2 for the declared occupational qualification, a verified ISCED 254-level curriculum, practical instruction, documented workplace training and assessment. Identify other programmes and independent production even if the same facility, employee or age group is involved. | `un-cpc3-2025`, `pt-cef-level`, `pt-cef-framework`, `valongo-provider`, `pt-cef-call`, `valongo-operations-2026`, `valongo-actual-report` |\n| `reject_invalid_pathways` | Reference flow and comparison | Reject unavailable, zero, negative, fractional or non-finite D, unexplained overlaps, incomplete phases or unsupported substitutions. Capacity, funding or fees, enrollment, grades or number of qualifications awarded cannot stand in for complete delivery. Retain incomplete, cancelled and repeat activity in the attributable ledger, alongside otherwise eligible complete pathways. | `pt-cef-framework`, `eu-pef-2021` |\n| `verify_meters_and_batches` | Physical inventory | Check dated start and closing reconciliation against material and utility records, and prevent duplicated invoices, meters, event exchanges or casual mixing of network energy and onsite production. Reject incompatible units, unverified typical batch or plant values, unsupported nonuse, and untraceable wastewater destination when material. | `bakery-lca-food`, `bakery-lca-italy`, `eu-pef-2021` |\n| `reject_bad_shared_shares` | Co-products and shared assets | Reject zero or non-finite driver totals, negative drivers, inconsistent time or physical scope, omitted beneficiaries, shares outside zero to one, and unresolved co-product demand or asset-life partition. Do not assume a material flow is zero when school or host records are missing. | `eu-pef-2021`, `bakery-lca-italy` |\n| `check_upstream_coverage` | Comparison and geographic transfer | Confirm material, transport, electricity or fuel and treatment datasets match collected activities. Compare only with equivalent curricula, learning and host mix, completion criteria and resource scope. Record site and period, metered and estimated coverage, surviving gaps and sensitivity. | `pt-cef-framework`, `eu-pef-2021`, `bakery-lca-food` |\n\n"
@@ -1579,19 +1581,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 259
+              offset: 262
               line: 8
-              column: 63
-          text: "# Lower secondary education services, technical and vocational"
+              column: 66
+          text: "# Portuguese CEF Tipo 2 vocational programme in baking and pastry"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 62005
+              offset: 62211
               line: 862
               column: 1
             end:
-              offset: 62027
+              offset: 62233
               line: 862
               column: 23
           text: "## 9. Validation Rules"
@@ -1611,258 +1613,258 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "bound_curricular_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_6856"
+      unit_id: "normative_6859"
       source_span:
         start:
-          offset: 8463
+          offset: 8466
           line: 73
           column: 1
         end:
-          offset: 8913
+          offset: 8916
           line: 73
           column: 451
     - pointer: "/system_boundary/rules/1"
       rule_id: "bound_host_training"
       identity_kind: "explicit"
-      unit_id: "normative_6856"
+      unit_id: "normative_6859"
       source_span:
         start:
-          offset: 8914
+          offset: 8917
           line: 74
           column: 1
         end:
-          offset: 9410
+          offset: 9413
           line: 74
           column: 497
     - pointer: "/system_boundary/rules/2"
       rule_id: "bound_batch_service"
       identity_kind: "explicit"
-      unit_id: "normative_6856"
+      unit_id: "normative_6859"
       source_span:
         start:
-          offset: 9411
+          offset: 9414
           line: 75
           column: 1
         end:
-          offset: 9917
+          offset: 9920
           line: 75
           column: 507
     - pointer: "/system_boundary/rules/3"
       rule_id: "bound_sites_and_assets"
       identity_kind: "explicit"
-      unit_id: "normative_6856"
+      unit_id: "normative_6859"
       source_span:
         start:
-          offset: 9918
+          offset: 9921
           line: 76
           column: 1
         end:
-          offset: 10421
+          offset: 10424
           line: 76
           column: 504
     - pointer: "/system_boundary/rules/4"
       rule_id: "bound_food_destinations"
       identity_kind: "explicit"
-      unit_id: "normative_6856"
+      unit_id: "normative_6859"
       source_span:
         start:
-          offset: 10422
+          offset: 10425
           line: 77
           column: 1
         end:
-          offset: 10917
+          offset: 10920
           line: 77
           column: 496
     - pointer: "/allocation_rules/0"
       rule_id: "direct_before_shared"
       identity_kind: "explicit"
-      unit_id: "normative_42441"
+      unit_id: "normative_42647"
       source_span:
         start:
-          offset: 42554
+          offset: 42760
           line: 816
           column: 1
         end:
-          offset: 43093
+          offset: 43299
           line: 816
           column: 540
     - pointer: "/allocation_rules/1"
       rule_id: "divide_mixed_loads"
       identity_kind: "explicit"
-      unit_id: "normative_42441"
+      unit_id: "normative_42647"
       source_span:
         start:
-          offset: 43094
+          offset: 43300
           line: 817
           column: 1
         end:
-          offset: 43922
+          offset: 44128
           line: 817
           column: 829
     - pointer: "/allocation_rules/2"
       rule_id: "classify_food_benefit"
       identity_kind: "explicit"
-      unit_id: "normative_42441"
+      unit_id: "normative_42647"
       source_span:
         start:
-          offset: 43923
+          offset: 44129
           line: 818
           column: 1
         end:
-          offset: 44518
+          offset: 44724
           line: 818
           column: 596
     - pointer: "/allocation_rules/3"
       rule_id: "partition_independent_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_42441"
+      unit_id: "normative_42647"
       source_span:
         start:
-          offset: 44519
+          offset: 44725
           line: 819
           column: 1
         end:
-          offset: 45369
+          offset: 45575
           line: 819
           column: 851
     - pointer: "/allocation_rules/4"
       rule_id: "allocate_site_baseload"
       identity_kind: "explicit"
-      unit_id: "normative_42441"
+      unit_id: "normative_42647"
       source_span:
         start:
-          offset: 45370
+          offset: 45576
           line: 820
           column: 1
         end:
-          offset: 45874
+          offset: 46080
           line: 820
           column: 505
     - pointer: "/allocation_rules/5"
       rule_id: "allocate_lifetime_benefit"
       identity_kind: "explicit"
-      unit_id: "normative_42441"
+      unit_id: "normative_42647"
       source_span:
         start:
-          offset: 45875
+          offset: 46081
           line: 821
           column: 1
         end:
-          offset: 46775
+          offset: 46981
           line: 821
           column: 901
     - pointer: "/validation_rules/0"
       rule_id: "verify_programme_classification"
       identity_kind: "explicit"
-      unit_id: "normative_62005"
+      unit_id: "normative_62211"
       source_span:
         start:
-          offset: 62100
+          offset: 62306
           line: 866
           column: 1
         end:
-          offset: 62609
+          offset: 62815
           line: 866
           column: 510
     - pointer: "/validation_rules/1"
       rule_id: "reject_invalid_pathways"
       identity_kind: "explicit"
-      unit_id: "normative_62005"
+      unit_id: "normative_62211"
       source_span:
         start:
-          offset: 62610
+          offset: 62816
           line: 867
           column: 1
         end:
-          offset: 63089
+          offset: 63295
           line: 867
           column: 480
     - pointer: "/validation_rules/2"
       rule_id: "verify_meters_and_batches"
       identity_kind: "explicit"
-      unit_id: "normative_62005"
+      unit_id: "normative_62211"
       source_span:
         start:
-          offset: 63090
+          offset: 63296
           line: 868
           column: 1
         end:
-          offset: 63540
+          offset: 63746
           line: 868
           column: 451
     - pointer: "/validation_rules/3"
       rule_id: "reject_bad_shared_shares"
       identity_kind: "explicit"
-      unit_id: "normative_62005"
+      unit_id: "normative_62211"
       source_span:
         start:
-          offset: 63541
+          offset: 63747
           line: 869
           column: 1
         end:
-          offset: 63925
+          offset: 64131
           line: 869
           column: 385
     - pointer: "/validation_rules/4"
       rule_id: "check_upstream_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_62005"
+      unit_id: "normative_62211"
       source_span:
         start:
-          offset: 63926
+          offset: 64132
           line: 870
           column: 1
         end:
-          offset: 64340
+          offset: 64546
           line: 870
           column: 415
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6856"
+      unit_id: "normative_6859"
       source_span:
         start:
-          offset: 6856
+          offset: 6859
           line: 58
           column: 1
         end:
-          offset: 6877
+          offset: 6880
           line: 58
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6856"
+      unit_id: "normative_6859"
       source_span:
         start:
-          offset: 6905
+          offset: 6908
           line: 62
           column: 1
         end:
-          offset: 8390
+          offset: 8393
           line: 69
           column: 257
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42441"
+      unit_id: "normative_42647"
       source_span:
         start:
-          offset: 42441
+          offset: 42647
           line: 812
           column: 1
         end:
-          offset: 42481
+          offset: 42687
           line: 812
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_62005"
+      unit_id: "normative_62211"
       source_span:
         start:
-          offset: 62005
+          offset: 62211
           line: 862
           column: 1
         end:
-          offset: 62027
+          offset: 62233
           line: 862
           column: 23
 projection_metadata:
@@ -1872,5 +1874,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4d644a343caeab149881f91070832ec4d748d29b840370ce040606a16f44316f"
-  generated_content_sha256: "sha256:0055b49c548d7c15acf06a6010a2eb81b15df39aba47a0435525d154f7c85eb2"
+    sha256: "sha256:9b4e0992adc296cebd5e2163cd8463e270ce5208c749b486a60d2e6bfe3c900a"
+  generated_content_sha256: "sha256:f8664534fc26e35e91f53aa26e610aecea22f64597aa98baca90ed5c8dfddf99"

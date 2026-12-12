@@ -5,7 +5,7 @@ status: candidate
 sync_with: pcr.zh-CN.md
 ---
 
-# Primary education services
+# In-person primary grade instruction and attendance
 
 ## 1. Scope and Applicability
 
@@ -278,9 +278,9 @@ Report separately metered renewable generation delivered to the grid. Preserve g
 
 ###### Fossil carbon dioxide to air (`stationary_co2`)
 
-Quantify direct stationary fuel combustion carbon dioxide from checked use or verified measurement.
+Quantify direct stationary fuel combustion carbon dioxide from checked use or verified measurement. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study.
 
-- Selected flow: Fossil carbon dioxide to air
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Annual grade-attributed quantity per delivered pupil-grade-year equivalent.
 - Value mode: Foreground record (`foreground_record`)
@@ -678,9 +678,9 @@ Verified diesel physically consumed by a school-operated combustion bus for the 
 
 ###### Fossil carbon dioxide to air (`bus_tailpipe_co2`)
 
-Record fossil carbon dioxide from school-operated diesel buses using matched vehicle fuel consumption and either direct evidence or a documented factor.
+Record fossil carbon dioxide from school-operated diesel buses using matched vehicle fuel consumption and either direct evidence or a documented factor. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study.
 
-- Selected flow: Fossil carbon dioxide to air
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Annual grade-attributed quantity per delivered pupil-grade-year equivalent.
 - Value mode: Foreground record (`foreground_record`)
@@ -726,7 +726,7 @@ Each listed material, utility, emission and waste stream is conditional on the d
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_grade_calendar` | `grade_delivery` | full-grade calendar and eligible delivery | instructional calendar and attendance record | approved days and instructional minutes by grade, breaks, delivered blocks, pupil pseudonym, grade, enrolment interval, present/not-present and partial-day exception, programme, transfers and cancellations, assessment schedule | Reconstruct taught time from approved instructional schedule, actual school events, signed attendance data and short-day or cancellation records. Resolve uncertain cells at school; supply only anonymized grade aggregates to the data package. | scheduled grade min, delivered pupil-min, item | daily and on calendar change; validate by term | one complete declared grade year | relevant teaching rooms, approved curricular activities and consolidating providers | per reference flow | approved timetable, delivered-day log, attendance exception and duplicate checks |
 | `cp_teaching_stock` | `grade_delivery` | grade consumables, tests and distributed support | procurement and issue ledger | material identity, delivered quantities, beginning/ending stock, transfers, grade allocations, reusable status, print information and actual mass, ICT service coverage where applicable | Trace directed stock issue and reconcile shared stock and copy records. Measure physical contents of representative packs or use verified specifications. Record district facility and hosted service claims with their physical usage and scope. | kg by material, sheets or use-minutes as driver | each issue, reconcile at terms and year-end | same academic cycle, including teacher planning periods | grade rooms, library or assessment stores and relevant district operations | per reference flow | records of issue and return, metered printing, material labels and coverage of purchased services |
-| `cp_campus_meters` | `campus_service` | measured utility and space use | meter, bill and usage diary | meter ID and unit, period reads, multiplier, thermal zones, detailed loads, reserve and actual room bookings, climate and control settings, school and nonschool days, water end uses | Reconcile billing and building-meter intervals to a single ledger, then work downward to submeters, end-use checks and room attribution. Mark bills spanning school terms and breaks. Identify separately metered occupiers, exported generation and kitchen loads. | kWh, m3, zone-area hours, fixture events | interval measurements where available and one billing reconciliation per month | continuous annual cycle with term and break periods separated | grade zones and all common areas and services upstream of each main meter | per reference flow | meter topology and calibration, bills, sampled zone load, weather and control assumptions |
+| `cp_campus_meters` | `campus_service` | measured utility and space use | meter, bill and usage diary | meter ID and unit, period reads, multiplier, thermal zones, detailed loads, reserve and actual room bookings, climate and control settings, school and nonschool days, water end uses | Reconcile billing and building-meter intervals to a single ledger, then work downward to submeters, end-use checks and room attribution. Mark bills spanning school terms and breaks. Identify separately metered occupiers, exported generation and kitchen loads. | kWh, m3, zone-area hours, fixture events | interval measurements where available and one billing reconciliation per month | continuous annual cycle with term and break periods separated | grade zones and all common areas and services supplied through each main meter | per reference flow | meter topology and calibration, bills, sampled zone load, weather and control assumptions |
 | `cp_hvac` | `campus_service` | refrigerant charge and losses | HVAC service record | tag, refrigerant composition, opening and closing in-unit mass, additions, recovery, transfer, disposal and served zones | Pair maintenance tickets with asset registry and service dates, then construct a separate charge balance for each confirmed refrigerant and connected equipment group. | kg by chemical or registered formulation | installation, recharge, repair, retirement and year-end | annual cycle and equipment changes applied to the correct period | school equipment with served zones and central plant | per reference flow | nameplate, fill and recovery weights, contractor declaration and recharge balance |
 | `cp_stationary_release` | `campus_service` | on-site stationary emissions | fuel and discharge evidence | equipment, operating interval, fuel specification, consumed quantity, heating value and conversion basis when needed, species, method/factor or measurements | Cross-check fuel from school or kitchen supply, identify the actual appliance, and apply traceable technology-specific assessment or measurements. Track direct and supplier-emitted flows at different points. | kg by species; source fuel unit | fuel billing cycle or equipment change | annual cycle | stationary plant, distinct from mobile sources and purchased energy producers | per reference flow | meter records and factor geographic, temporal and technology match |
 | `cp_food_service` | `school_meals` | ingredients, packed meals, service and discards | kitchen procurement, point-of-service count and waste ticket | supply route, recipe or contracted meal type, ingredient and packaging masses, prepared, served and unused portions, meal programme and grade, cleanup products, measured discards | Reconcile prepared, received, served, donated, unserved and discarded quantities. Trace lunch-period grades and distinguish before-school, after-school or community operations. Subdivide a supplier meal from separately added materials and site utilities. | kg by ingredient or waste, number of comparable portions | each service day and supply route change | whole reporting cycle | campus kitchen and canteen, linked commissary and supplied route | per reference flow | tariff or contract scope, food specifications, items served reconciled to inventories and waste tickets |

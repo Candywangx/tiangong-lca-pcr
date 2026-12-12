@@ -5,7 +5,7 @@ status: candidate
 sync_with: pcr.zh-CN.md
 ---
 
-# Post-secondary non-tertiary education services, general
+# KME Zürich full-time two-semester Passerelle programme
 
 ## 1. Scope and Applicability
 
@@ -64,7 +64,7 @@ The count unit item corresponds to the native unit label Item(s) in the referenc
 | --- | --- |
 | declared_starting_condition | Verify qualifying prior credentials and the actual KME cohort and mode for its preparatory curriculum and integrated internal examination. |
 | starting_condition_role | Trace assigned teaching preparation, timetable and actual delivery, self-study support and attributable offsite activity plus preparation, administration, marking and closure of the internal assessment. |
-| product_classification_scope | General ISCED-P 444 Swiss Passerelle for eligible earlier credential holders. The route includes curricular teaching and study and internal assessment. Vocational antecedents are an entry condition. |
+| product_classification_scope | General ISCED-P 444 Swiss Passerelle for eligible earlier credential holders. The route includes curricular teaching and study and internal assessment. A qualifying vocational or specialized baccalaureate is an entry condition, outside the pathway inventory. |
 | recursive_input_rule | Obtain matched upstream data for study materials, paper, equipment, electricity, delivered heat, passenger transport and treatment. If a contracted hosting, heat or examination service profile includes operations and capital, enter only the remaining evidenced foreground processes separately. |
 | upstream_dataset_requirement | Match physical stock and waste by form and route, Zürich grid and Seefeld boundary by interval and metering point, household electricity by observed geography, and device or carrier services by actual technology and use basis. |
 | disclosure | Disclose learner and curriculum scope, allocated stage burdens, actual assessment system, active sites, separate household and facility contributions, coverage and estimates, and route-specific asset and waste assumptions. |
@@ -535,7 +535,7 @@ Verify each physical exchange for actual activities. The existence of a subject,
 | --- | --- | --- | --- |
 | `unsd-cpc-92410` | official_guidance | [United Nations Statistics Division, CPC Version 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), June 2025, p. 502 | General post-secondary non-tertiary education and adjacent vocational or tertiary boundaries |
 | `oecd-isced-p444` | official_guidance | [OECD, Eurostat and UNESCO Institute for Statistics, Guide opérationnel CITE 2011](https://www.oecd.org/content/dam/oecd/fr/publications/reports/2015/03/isced-2011-operational-manual_g1g4f697/9789264248823-fr.pdf), PDF p. 71, printed p. 69 | Explicit Switzerland Passerelle ISCED-P 444 example and destination |
-| `oecd-eag-2025` | official_guidance | [OECD, Education at a Glance 2025](https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/09/education-at-a-glance-2025_c58fc9ae/1c0d9c79-en.pdf), Chapter D7, PDF p. 213 | Current official corroboration of general post-secondary non-tertiary category |
+| `oecd-eag-2025` | official_guidance | [OECD, Education at a Glance 2025](https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/09/education-at-a-glance-2025_c58fc9ae/1c0d9c79-en.pdf), Chapter B3, PDF p. 213 / printed p. 211 | Current official corroboration of general post-secondary non-tertiary category |
 | `kme-passerelle-brochure` | official_guidance | [KME, Passerelle brochure](https://kme.ch/wp-content/uploads/2026/10/KME_Broschuere_Passerelle_2026_GZD.pdf), PDF pp. 2–4 | Two semesters, self-study scope, subject structure and own-provider exam |
 | `kme-passerelle-programme` | official_guidance | [KME, Passerelle](https://kme.ch/angebot/passerelle/), programme overview and 2026/27 dates and syllabus | Required fields, current published modes and declared course calendar |
 | `kme-2026-cohort` | official_guidance | [KME, Passerellenfeier 2026](https://kme.ch/veranstaltungen/erfolgreicher-sprung-ueber-die-bildungsbruecke-passerellenfeier-2026/), 4 September event and cohort report | Actual annual cycle delivery and differing registration, start and successful outcomes |

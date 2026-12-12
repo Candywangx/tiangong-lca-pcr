@@ -523,9 +523,9 @@ Only attribute an electronics waste treatment stage when the equipment and dispo
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Candidate foreground administrative service for one qualifying initial correctional plan first available inside CSC. |
-| downstream_use | Case administration environmental study with anonymized, operational workflow and measurements in a compatible site and governing edition. |
-| allowed_use | Comparable initial plan administrative services with matching role distribution, first eligible availability and physical operating basis. |
+| dataset_role | Upon publication, `secondary_dataset` for one eligible initial Correctional Plan first approved and filed in the Canadian federal penitentiary system. |
+| downstream_use | Use one approved and filed plan as an administrative input in a downstream correctional-services LCA. Reconcile office and assessment resources already included in the study. |
+| allowed_use | Reuse for comparable post-admission plan cases with a matching CSC role, governing edition, institutional setting, physical operating scope and evidenced first filed availability of the approved plan. |
 | excluded_use | Facility-level detention modelling, recidivism, effectiveness, progress monitoring, healthcare, education or program activity intensity, and later judicial or release functions. |
 | required_metadata | CSC scope, authority case edition and geography, deidentified output gate, evidence/role route coverage, resource acquisition, supplier stage and temporal allocation. |
 | required_quality_disclosure | Material missing or unavailable events, true status of quantity and observed usage, uncertainty of all-user and lifecycle allocation, explicit treatment and record limits. |

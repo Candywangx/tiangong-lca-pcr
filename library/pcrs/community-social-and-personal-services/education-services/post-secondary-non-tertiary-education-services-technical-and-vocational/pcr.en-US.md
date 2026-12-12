@@ -5,7 +5,7 @@ status: candidate
 sync_with: pcr.zh-CN.md
 ---
 
-# Post-secondary non-tertiary education services, technical and vocational
+# Cork College of FET Horticulture 1 Post-Leaving Certificate programme
 
 ## 1. Scope and Applicability
 

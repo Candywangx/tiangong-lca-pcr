@@ -5,7 +5,7 @@ status: candidate
 sync_with: pcr.en-US.md
 ---
 
-# 加拿大国防部 A 类预备役例行薪资过账首次批准
+# 加拿大国防部 A 类预备役例行薪资首次获批并实际过账
 
 ## 1. 范围与适用性
 
@@ -481,9 +481,9 @@ DND 存档的 2017 年《预备役军人薪资审核》记载审计人员在三�
 
 | 字段 | 值 |
 | --- | --- |
-| dataset_role | DND A 类预备役一次首次获准例行薪资过账历史前景候选。 |
-| downstream_use | 对确证范围及地域分组内首次获批过账前的实际薪资办事资源开展历史环境研究。 |
-| allowed_use | 比较阶段物理相容及范围有记录的相当历史 A 类例行行政个案路径。 |
+| dataset_role | 发布后用作 `secondary_dataset`，代表加拿大国防部一件首次获批并实际过账的合格历史 A 类预备役例行薪资个案。 |
+| downstream_use | 在确证历史期间及地域分组内，以一件已获批并实际过账的个案为单位计入下游环境研究的薪资办公室行政投入。 |
+| allowed_use | 仅用于适用历史规则、首次批准及实际过账、行政职责和供应方覆盖均相匹配的同等 A 类例行个案。核对下游已计入的共享办公室及薪资系统投入。 |
 | excluded_use | 军事活动、出勤履行或兵员指标、底层任务时间地点、薪资或现金数额、全程养老金或招募。 |
 | required_metadata | 历史授权或薪资制度、匿名个体与期间关联和实际行政截止、实物办公室作业、运营方范围、地域分组及案组或分配。 |
 | required_quality_disclosure | 实际有据数据、个案时点状态、待核实物标识或数量、完整一般行政使用量及全寿命边界，并说明数据一致性发现。 |
@@ -493,7 +493,7 @@ DND 存档的 2017 年《预备役军人薪资审核》记载审计人员在三�
 
 | source_id | type | reference | used_for |
 | --- | --- | --- | --- |
-| unsd-cpc3-2025 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 冻结 CPC 3.0 注释 PDF 第 495–496 页，91240 明确涵盖预备役及辅助部队国防公共行政。本方法排除其他军事行动及独立司法、民防和养老金行政。 |
+| unsd-cpc3-2025 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 冻结 CPC 3.0 注释 PDF 第 495 页，91240 子类及其纳入和排除说明。该子类涵盖国防部所属预备役和辅助部队的行政服务。 |
 | dnd-review-reserve-payroll-2017 | official_guidance | https://www.canada.ca/en/department-national-defence/corporate/reports-publications/audit-evaluation/review-military-reserve-payroll.html | DND 存档 2017 年预备役军人薪资审核，范围及观察项 1–2。证实例行办公室工作和分立例外。56 份 A 类考勤表含 38 份旧模板及 18 份新模板；样本非首次获批过账或人数。 |
 | dnd-reserve-pension-evidence-2020 | official_guidance | https://www.canada.ca/en/department-national-defence/corporate/reports-publications/audit-evaluation/audit-supporting-info-reserve-force-pension-plan.html | DND 2020 年 10 月预备役养老金计划支持资料审计，范围及 §2.1 人事和薪资信息。历史薪资记录复用及人工文档办理印证后期养老金处理分立；不推定个人出勤或过账及环境用量。 |
 | eu-pef-2021 | standard | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | 经勘误的欧盟建议 2021/2279 附件 I §§3.2.1、4.4.3–4.4.4 及 4.5。参考功能单位、实际运输和资本信息及实物分配方法。不引用数值。 |

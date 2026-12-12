@@ -5,13 +5,13 @@ status: candidate
 sync_with: pcr.en-US.md
 ---
 
-# 教育支持服务
+# 校内 TOEFL ITP Level 1 施测、计分与首次正式提供成绩
 
 ## 1. 范围与适用性
 
 本规则适用于机构在本校监考考场内独立提供的 TOEFL ITP Level 1 英语评测。功能单位为一名符合资格的考生实际完成的一次考试，至首次经授权提供正式 Level 1 成绩单为止。记录实际采用纸质还是数字施测，以及哪方负责相应计分及经授权的成绩提供。ETS 公布有数字及纸质形式，并区分即时非正式结果与正式提供路径。
 
-顺天堂大学院系学报记载，2025 年 7 月 7 日及 9 月 24–25 日举行了实际校内监考 Level 1 考试，并由 ETS 当地办公室负责计分。该记录证实该机构实际使用此项评测及相应计分。学报不能确定纸质或数字形式、各考生首次正式提供成绩的安排及日期、处理场址的实物消耗或单独开票的服务。ETS 的 2025 年全球 Level 1 成绩汇编另证实实际活动，不能作为观测场址的系统分母。
+Park、Fukuda 和 Umehara 在 2026 年 3 月发表的研究论文记载，校内监考 Level 1 前测于 2025 年 7 月 7 日施测，后测于同年 9 月 24–25 日施测，计分由当地 ETS 办公室负责。该案例用于核实机构实际施测及计分。考试媒介、首份正式成绩单实际提供方式及日期、运营资源量和运输须另从研究对象的运行记录核实。ETS 的 2025 年全球 Level 1 成绩汇编另证实实际活动，不能作为观测场址的系统分母。
 
 排除由教师提供的英语教学、预备或练习、与授课型资格项目（包括学位以及非学位证书、文凭项目）不可分离的内部考核、在线远程预约、其他 TOEFL 产品、Level 2 及口语模块、临时成绩显示、后续查看或复件及补印、所指考试范围外的可选支持及后续学业决定。评测成绩日后供教学项目使用，不改变独立施测服务的边界。
 
@@ -55,7 +55,7 @@ sync_with: pcr.en-US.md
 | `count_completed_level1_service` | 计分完成并首次正式提供成绩的机构考次 | 物品数量 | 件 | 分别核实符合资格的考次完成、实际 Level 1 计分及首次经授权正式提供，只按核对过的独立考生与考次组合计一次。成绩层级、表现阈值、注册及费用均不能换算为参考单位。 |
 | `measure_testing_site_and_scoring_power` | 校内及计分用电 | 能量 | kWh | 采用匹配的实际电表 kWh，或实测运行状态功率（瓦）乘以记录小时再除以 1000。包括适用活跃及待机时间，避免场址总量、终端或供应及网络服务清单重叠。不得由考试时长、成绩、计分算式或授权名额推定实际能耗。 |
 | `measure_distinct_test_paper` | 核实考试材料或首次正式纸质成绩单 | 质量 | kg | 各类印制媒介优先采用实称质量。记录已经清点的实体纸张或成品件数时，乘以对应的有据单位质量。仅在原始记录提供版面页数或纸张印面数时，按每份印件的实际排版换成实物张数，再换算成 kg。排版换算只做一次。按媒介分列原料、外购印品、复用、留存、退还和处置。 |
-| `measure_authorized_shipments` | 范围内实际场址间货运 | 货运量 | tkm | 对范围内实际经授权运输的实体考试材料或首次正式纸质成绩单，逐段以可归属载荷吨数乘核实的路线公里数。数据集要求车辆口径时，采用相容的车辆公里基准。同一路段仅计一次，包含在供方服务中的运输沿用该服务边界。个人往返在货运边界之外。 |
+| `measure_authorized_shipments` | 范围内实际场址间货运 | 货运量 | tkm | 对范围内实际经授权运输的实体考试材料或首次正式纸质成绩单，逐段以可归属载荷吨数乘核实的路线公里数。载荷和路线取自送货或承运记录。分别核实考试及成绩单媒介，货运仅纳入有据实际实体路段。数据集要求车辆口径时，采用相容的车辆公里基准。同一路段仅计一次，包含在供方服务中的运输沿用该服务边界。个人往返在货运边界之外。 |
 
 ## 5. 系统边界
 
@@ -224,7 +224,7 @@ sync_with: pcr.en-US.md
 
 ###### 实际评测材料公路货运（`road_freight_test_material`）
 
-仅在经授权的真实实体考试、答题或首次成绩单媒介发生观测公路运输且未计入外购或已含物流服务时启用。匹配批次质量、路线及经核实承运方；其他方式建立独立原子交换。
+仅在经授权的真实实体考试、答题或首次成绩单媒介发生观测公路运输且未计入外购或已含物流服务时启用。分别核实考试与成绩单媒介，按送货记录匹配批次质量、实际路线及承运方。其他方式分别记录为独立原子交换。
 
 - 选定流：实际评测材料公路货运
 - 流属性/单位：货运量 / tkm
@@ -235,7 +235,7 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`authorized_carrier_log`
-- 来源：`ets-itp-administration`, `ets-itp-handbook`, `eu-pef-2021`
+- 来源：`eu-pef-2021`
 
 ### 过程：授权计分与首次成绩单运行（`scoring_and_result_operations`）
 
@@ -343,7 +343,7 @@ sync_with: pcr.en-US.md
 | `normalize_distinct_assessment_resources` | 实物供应及耗用 | 对每个经核实的独立实物流，汇总实际专用量与实测支持的合理份额。可归属共用负荷、实际所用媒介或第三方服务仅计一次。除以 D。为分子和分母采用相容范围，不以地区或公布有成绩总体人数归一化。 | 实际场址、计分及提供者测量、相容份额及分配的有效机构考次 | 每参考流按清单单位计的可归属实物量 | `ets-itp-administration`, `ets-itp-handbook`, `juntendo-itp-campus-2025`, `eu-pef-2021` |
 | `compute_separated_processing_pool` | 校园房间及设备与经核实提供方的计量或工作量 | 无法直接分表分离整线路 kWh 时，可计算设备实测运行功率瓦数乘对应状态实际小时后除以 1000，或用相容资源池总实测负荷乘研究工作量占该池全部可比工作量的比值。各负荷阶段须对应实际资源类型、地域及记录时段。仅相加互不重叠的量，除以 D 前核对场址和外购服务覆盖以及真实附加工作的证据。 | 实测运行状态用电数据、可归属及总实物工作量或直接读数、处理及报告边界凭证 | 分场址及可归属运行每参考流 kWh | `ets-itp-administration`, `ets-itp-handbook`, `juntendo-itp-campus-2025`, `eu-pef-2021` |
 | `reconcile_independent_print_mass` | 实体印制存量及核实处置 | 直接采用实称 kg。已有实物张数或成品件数时，质量 kg = 实物数量 × 对应实物每张或每件有据质量 kg。原始记录仅有版面页数或纸张印面数时，先按每份印件及每项印制任务的实际排版换成实物张数。一面一页时，单面印刷一印面占一张，整份双面印刷每两印面占一张，每份末尾单独的一印面另占一张。混合排版依据实际印面配对及每面页位求张数。实称质量和已数实物张数直接采用。对账期初库存、购入、本地印制、复用、领用、退回、留存及真实交付或处置。对同一答题纸的保管转移只计一次。逐物料及有据废物路线除以 D。 | 实称质量，或实物张数或成品件数及单位质量，或版面页数或印面数、逐份实际排版和单张质量，并有实际保管、存量或处置记录 | 按独立实物材料或真实去向计每参考流 kg | `ets-itp-handbook`, `eu-pef-2021` |
-| `attribute_actual_batch_transport` | 真实道路货运或核实的其他方式 | 逐观测纳入货运路段将实测公斤数除以 1000 得载荷吨数。以可归属吨数乘实际公里数，并按有记录行程和供应口径核对包装皮重及同运货件。车辆公里仅用于匹配的车辆基准投入，同一路段不得叠加等效货物基准。各适用方式分别汇总后除以 D。 | 实测货载质量及已核路线、关联批次份额、快递方式和实际供应边界 | 按核实实际路段身份拆分的每参考流 tkm | `ets-itp-administration`, `ets-itp-handbook`, `eu-pef-2021` |
+| `attribute_actual_batch_transport` | 真实道路货运或核实的其他方式 | 逐笔采用经核实实体货运的送货或承运记录，将可归属载荷的公斤数除以 1000 得吨数。以可归属吨数乘实际公里数，并按有记录行程和供应口径核对包装皮重及同运货件。车辆公里仅用于匹配的车辆基准投入，同一路段不得叠加等效货物基准。各适用方式分别汇总后除以 D。 | 实测货载质量及已核路线、关联批次份额、快递方式和实际供应边界 | 按核实实际路段身份拆分的每参考流 tkm | `eu-pef-2021` |
 
 ### 数据质量要求
 
@@ -366,9 +366,9 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| dataset_role | 每个实际交付并计分且首次授权正式提供成绩的校内 TOEFL ITP Level 1 的单元过程或生命周期模型。 |
-| downstream_use | 用于同一实际考试与首次正式成绩单边界的独立评测研究。 |
-| allowed_use | 实际已核实的机构考试、计分过程、首次正式提供及正确归属的运行资源。 |
+| dataset_role | secondary_dataset |
+| downstream_use | 在边界相容的评测服务下游生命周期评价中，以每次完成 Level 1 考试且首次经授权正式提供成绩为单位，采用该清单。 |
+| allowed_use | 复用前核对实际校内施测、计分方、首个正式接收方、施测与成绩单媒介及有据实体物流边界。 |
 | excluded_use | 独立教学、模拟测试、远程预约、真实评测范围外的支持、非正式成绩及后续复件。 |
 | required_metadata | 施测方及接收链、完成的 Level 1 考次日期和范围、实际模式、实物场址分配、资格及首发正式状态的证据、计分与工作量边界、实际数量与材料去向。 |
 | required_quality_disclosure | 说明考试及计分方法边界、实际校园及供应数据和实测、估计或未知项。披露影响可比性的实质限制，并核查活动计数和数据不重叠。 |
@@ -381,6 +381,6 @@ sync_with: pcr.en-US.md
 | `un-cpc-3-2025` | official_guidance | [联合国统计司 CPC 3.0 解释性说明](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), PDF 第 505 页，92920 教育支持服务及教育评测 | 非授课评测服务适用边界及与教学的区别。 |
 | `ets-itp-administration` | official_guidance | [ETS TOEFL ITP 施测说明](https://www.ets.org/toefl/itp/administration.html), 灵活施测与数字考试说明 | 条件对应的不同模式及即时非正式成绩输出的区别。 |
 | `ets-itp-handbook` | official_guidance | [ETS TOEFL ITP 考生手册](https://www.jp.ets.org/pdfs/toefl-itp-test-taker-handbook.pdf), PDF 第 5、11 页，概述、关于考试及成绩单 | 提供方的考试形式、机构成绩提供及取消边界。不采用考生分数。 |
-| `juntendo-itp-campus-2025` | official_guidance | [顺天堂大学院系学报，机构 TOEFL ITP Level 1 个案](https://www.juntendo.ac.jp/academics/faculty/ila/assets/0bc025f258270e189f60bdd05aa31fcc.pdf), PDF 第 8 页，印刷第 7 页，第 3.3 节测量与程序 | 2025 年实际校内评测与 ETS 当地计分。首次正式成绩单形式、个体结果和日期未核实。 |
+| `juntendo-itp-campus-2025` | literature | [Park、Fukuda 和 Umehara，English Proficiency Gains in Four Weeks Abroad: Evidence from Cebu](https://www.juntendo.ac.jp/academics/faculty/ila/assets/0bc025f258270e189f60bdd05aa31fcc.pdf)，《顺天堂全球教养论集》第 11 卷，2026 年 3 月，第 3.3 节测量与程序，印刷第 7 页（整卷 PDF 第 8 页，[单篇 PDF](https://www.juntendo.ac.jp/academics/faculty/ila/assets/01_English%20Proficiency%20Gains%20in%20Four%20Weeks%20Abroad%20Evidence%20from%20Ceb.pdf)第 5 页） | 2025 年实际校内施测及由当地 ETS 办公室计分。考试媒介、首次正式提供及实际运输须依据运行记录核实。 |
 | `ets-itp-2025-score-data` | official_guidance | [ETS TOEFL ITP 考试与成绩数据汇总，2025 年](https://www.in.ets.org/content/dam/ets-org/pdfs/toefl/toefl-itp-test-score-data-2025.pdf), PDF 第 5 页，全球 Level 1 施测说明 | 独立核实全球 Level 1 实际评测活动，分数及全球总量均不用于前景。 |
-| `eu-pef-2021` | official_guidance | [欧盟委员会建议 2021/2279 的产品环境足迹方法](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), 附件 I，PDF 第 54、59、87 页 | 一般运输参数、资本品相关性及细分或核实的实物分配。无实际场址用量。 |
+| `eu-pef-2021` | official_guidance | [欧盟委员会建议 2021/2279 的产品环境足迹方法](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), 附件 I 第 4.4.3、4.4.4 和 4.5 节，PDF 第 54、59、87 页 | 运输方式、载量、距离等货运建模参数，以及资本品相关性和细分或实物分配。实际发运数据采用送货或承运记录。 |

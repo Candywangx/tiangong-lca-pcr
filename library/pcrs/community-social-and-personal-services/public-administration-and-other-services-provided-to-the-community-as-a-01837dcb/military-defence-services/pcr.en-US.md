@@ -481,9 +481,9 @@ Attribute actual validated or documented life-end treatment for the scoped devic
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Historical foreground candidate for one first authorized routine payroll posting for Class A Reserve Force under DND. |
-| downstream_use | Historical environmental study of actual payroll-office resources through original approved posting within the verified scope and region grouping. |
-| allowed_use | Compare equivalent ordinary historical Class A administrative case routes with recorded physically compatible stages and scope. |
+| dataset_role | Upon publication, `secondary_dataset` for one eligible historical Class A Reserve Force regular payroll case first approved and actually posted by Canada’s Department of National Defence. |
+| downstream_use | Use one approved and posted case as a payroll-office administrative input in a downstream environmental study within the verified historical period and region grouping. |
+| allowed_use | Reuse for equivalent ordinary Class A cases with matching historical rules, original approval and actual posting, administrative roles and supplier coverage. Reconcile shared office and payroll-system inputs already counted elsewhere. |
 | excluded_use | Military activity, attendance-performance or force metrics, underlying duty hours and locations, monetary payroll/cash amounts, and life-cycle pensions or recruitment. |
 | required_metadata | Historical authorizing/payroll regime, anonymized personnel/period linkage and actual administrative endpoint, physical office work, operator scope, region grouping and cohort/allocation. |
 | required_quality_disclosure | Real supported data, case timing state, unresolved physical identity or amounts, complete general administrative usage and full-life boundaries, and findings about data consistency. |
@@ -493,7 +493,7 @@ Attribute actual validated or documented life-end treatment for the scoped devic
 
 | source_id | type | reference | used_for |
 | --- | --- | --- | --- |
-| unsd-cpc3-2025 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | Frozen CPC 3.0 Explanatory Notes, PDF pp. 495–496: 91240 expressly covers public defence administrative services for reserve and auxiliary forces. The method excludes other defence operations and separate judicial, civil defence and pension administration. |
+| unsd-cpc3-2025 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | Frozen CPC 3.0 Explanatory Notes, PDF p. 495, subclass 91240 and its inclusion and exclusion notes. The subclass includes administrative services for reserve and auxiliary forces attached to the department of defence. |
 | dnd-review-reserve-payroll-2017 | official_guidance | https://www.canada.ca/en/department-national-defence/corporate/reports-publications/audit-evaluation/review-military-reserve-payroll.html | Archived DND 2017 Review of Military Reserve Payroll, Scope and Observations 1–2. Actual ordinary office work and distinct exceptions. 56 Class A attendance sheets comprised 38 older and 18 newer templates; sample is not a count of first approved postings or people. |
 | dnd-reserve-pension-evidence-2020 | official_guidance | https://www.canada.ca/en/department-national-defence/corporate/reports-publications/audit-evaluation/audit-supporting-info-reserve-force-pension-plan.html | DND October 2020 Audit of Supporting Information for the Reserve Force Pension Plan, Scope and §2.1 HR & Pay Information. Historical payroll record reuse and manually handled paperwork confirm distinct later pension processing; no inference of individual attendance/posting or environmental quantities. |
 | eu-pef-2021 | standard | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | Corrected EU Recommendation 2021/2279 Annex I §§3.2.1, 4.4.3–4.4.4 and 4.5. Functional reference unit, actual transport and capital information, and physically supported allocation only. No quantity borrowed. |

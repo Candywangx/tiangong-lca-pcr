@@ -229,7 +229,6 @@ Example for an appliance charged with this refrigerant. Record the purchased ser
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerants`
-- Sources: `ec-pef-2021`
 
 #### Outputs
 
@@ -237,9 +236,9 @@ Example for an appliance charged with this refrigerant. Record the purchased ser
 
 ###### Fossil carbon dioxide to air (`direct_fossil_co2`)
 
-For actual on-site fossil fuel use, use measurement or a documented equipment and fuel-specific emission factor. Keep combustion outside fuel-supply profiles where represented here.
+For actual on-site fossil fuel use, use measurement or a documented equipment and fuel-specific emission factor. Keep combustion outside fuel-supply profiles where represented here. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study.
 
-- Selected flow: Fossil carbon dioxide to air
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable period quantity divided by the total eligible delivery unit count.
 - Value mode: Calculated (`calculated_value`)
@@ -282,7 +281,7 @@ Quantify the direct release for the actual on-site equipment and fuel when appli
 
 ###### R-134a to air (`direct_r134a`)
 
-Record the documented escaped mass only. Exclude refrigerant recovered for treatment and losses already covered by the asset or contractor profile.
+Use the equipment service ledger and reconciled charge balance to quantify escaped mass. Track refrigerant sent for reclamation or treatment in its own exchange. If the asset or contractor profile already includes the same release, attribute it there once.
 
 - Selected flow: R-134a to air
 - Flow property / unit: Mass / kg
@@ -293,7 +292,6 @@ Record the documented escaped mass only. Exclude refrigerant recovered for treat
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerants`
-- Sources: `ec-pef-2021`
 
 ### Process: Diapering, sanitation and bedding laundry (`hygiene-laundry`)
 
@@ -705,7 +703,6 @@ If applicable, maintain a manifest of recovered refrigerant and its destination.
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_asset_end`
-- Sources: `ec-pef-2021`
 
 ### Process: Supply and programme-related journeys (`service-logistics`)
 
@@ -764,9 +761,9 @@ Use where the provider operates an allocated diesel vehicle without a complete p
 
 ###### Fossil carbon dioxide to air (`vehicle_fossil_co2`)
 
-Add direct combustion for owned diesel operation if absent from the modelled transport profile. Add each other evidenced combustion release as a separate flow.
+Add direct combustion for owned diesel operation if absent from the modelled transport profile. Add each other evidenced combustion release as a separate flow. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study.
 
-- Selected flow: Fossil carbon dioxide to air
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable period quantity divided by the total eligible delivery unit count.
 - Value mode: Calculated (`calculated_value`)
@@ -894,7 +891,7 @@ Use this distinct collected stream for the residual mass after removing separate
 | `cp_electricity` | `facility-operation` | Electrical supply | Meter | Supply and zone meter IDs, readings, dates, multiplier, tariffs, equipment schedule, meter coverage | Reconcile mains and submeter readings, including closures and standing loads. If unmetered at end use, derive and check a physical load estimate from appliance or circuit data. | kWh | Interval reading or bill | Full operating year | Center, affiliated circuits and supported zones | per reference flow | Bills, interval exports, meter map and balance |
 | `cp_combustion` | `facility-operation` | Heat, fuel and direct combustion | Bill, equipment and emission record | Fuel quantity and standard conditions, heat meter, auxiliary equipment, run logs, fuel analysis or factor reference, releasing equipment and pollutant | Reconcile bills to site equipment and operating scopes; calculate distinct direct species from confirmed fuel use where measured releases are unavailable. | m3, MJ, kg | Per bill, delivery or test | Full operating year | Center heat network and appliances | per reference flow | Gas or heat bills, volume and calorific basis, factor applicability and conversion check |
 | `cp_water` | `facility-operation` | Water supply and end uses | Meter and end-use log | Main and submeter values, fixture flow and usage, kitchen and laundry cycles, losses or leaks, source and units | Meter or estimate end uses and reconcile to the supply total. Use records during closures where available. | m3 | Monthly plus representative activity measurements | Full operating year | Study building, dedicated rooms and common services | per reference flow | Water bills, meter map, end-use reconciliation |
-| `cp_refrigerants` | `facility-operation` | Service refill and direct leak | Refrigerant service record | Equipment ID and refrigerant, opening and closing charge, top-ups, transfers, recovered mass and measured releases | Close the refrigerant ledger by appliance and date. For blends use documented mass composition where emission identity requires individual species. | kg | Per maintenance event, annual review | Full operating year | Refrigerators and HVAC assigned to the centre | per reference flow | Certified service logs and charge/recovery balance |
+| `cp_refrigerants` | `facility-operation` | Service refill and direct leak | Refrigerant service record | Equipment ID and refrigerant, opening and closing installed charge, charge added including transfers in, recovered mass, other transfers out, measured releases and measurement basis | Close the ledger by appliance, refrigerant and date using service and recovery records. Classify each outgoing mass once. For blends use documented mass composition where emission identity requires individual species. | kg | Per maintenance event, annual review | Full operating year | Refrigerators and HVAC assigned to the centre | per reference flow | Certified service logs and charge/recovery balance |
 | `cp_hygiene` | `hygiene-laundry` | Hygiene and cleaning product provisions | Issues, usage and dilution | Product SKU, formulation concentration, container weight, quantity received, stock change, issue and use location, cleaning operation and on-site wash load | Reconcile purchase and issue data. Weigh articles and record the supplied formulation mass. Reconcile doses with activity counts where direct issue data are absent. | kg | Per issue, daily log or monthly close | Full operating year | Eligible classrooms, toilets, laundry and common areas | per reference flow | Receipts, issues, supplier composition, weight, stock and dose check |
 | `cp_laundry` | `hygiene-laundry` | Contract bedding laundering | Contractor batch | Batch, textile type, dry weight, centre issue and return, route, scope of utilities and wastewater | Weigh dry loads by beneficiary. Reconcile issued and returned bedding and disaggregate off-site supplier coverage from central utility records. | kg dry textile | Per load or pickup | Full operating year | Center and documented off-site provider | per reference flow | Weigh slips, invoices, textile count, contractor profile |
 | `cp_food` | `feeding` | Ingredients, feeding and dishwashing | Stock, recipe and allocation | Food identity, unit and mass, recipe, served portions, infant bottle and kitchen logs, stock change, serving losses, cleaning issues and package use | Reconcile purchases, stocks, recipes and production with actual group portions. Record supplying boundaries, package and waste destinations. Keep kitchen meter quantities in the utilities balance. | kg | Daily by batch and monthly stock close | Full operating year | Eligible rooms and serving kitchen, including documented caterer boundary | per reference flow | Menu, receipt, portion and waste weights, documented data for outside provision |
@@ -911,7 +908,7 @@ Use this distinct collected stream for the residual mass after removing separate
 | `eligible_attendance` | `delivered_child_hour` | Link actual session intervals to the qualifying programme or stage and apply the age and service filters. Sum unique eligible child-minutes, then divide by 60 child-minutes per attendance unit without rounding. Reject negative or reversed intervals and exclude absence, cancelled sessions and care-only or pre-primary hours. | `cp_attendance` | H, total equivalent eligible child-hours expressed as attendance units for the site-period | `un-cpc3-2025`, `hhs-head-start-2025`, `cdss-options-inspection`, `oecd-eu-uis-isced-2011-operational-manual-2015` |
 | `physical_pool_share` | shared operational quantities | Deduct reconciled direct uses from the metered or purchased pool exactly once. Multiply the remaining shared total by the cohort's measured driver divided by the sum of the same driver over all beneficiaries. Include tracked residual use in the pool balance; retain readiness loads. Require nonnegative shares and verify allocated quantities plus explicitly unassigned remainder equal the original pool within documented measurement uncertainty. | Measured pool and direct uses, programme physical drivers | Attributable operational quantity per atomic exchange for the reporting period | `ec-pef-2021` |
 | `whole_life_share` | capital quantities and retirement | For each independently tracked asset or component burden pool B, compute period-cohort quantity B × X / L, with X the cohort's physical driver for this period and L the sum of the same driver over all nonoverlapping lifetime intervals, all beneficiaries and any unassigned residual. Require L positive, X between zero and L, total shares across all cells equal to one, and duplicate-stage check against upstream profiles. | `cp_assets`, `cp_asset_end`, full lifetime driver schedule | Attributable period amount per durable asset or component exchange | `ec-pef-2021` |
-| `refrigerant_balance` | refrigerant flows | Determine direct loss as opening charge plus documented additions less closing charge, measured removals and verified transfers out. Reconcile measured losses with the same ledger, inspect negative balances, and use actual blend composition if individual releases are required. | `cp_refrigerants` | Lost mass by refrigerant identity | `ec-pef-2021` |
+| `refrigerant_balance` | refrigerant flows | Calculate direct release as opening installed charge plus additions, including transfers in, minus closing installed charge, recovered mass and other verified transfers out. Count each removal once. Reconcile measured release against the balance and investigate any negative or unexplained residual before reporting. Use actual blend composition if individual releases are required. | `cp_refrigerants` | Emitted mass by refrigerant identity | |
 | `normalise_attendance` | all attributable quantities | Divide each attributable period quantity by H after completing attribution and physical balances. Use the same site, period and cohort on both sides of the division. For compatible aggregation, divide the sum of attributable period quantities by the sum of H. | Eligible attendance H and attributable period quantities | Inventory quantities per 1 item, equal to 1 eligible child-hour | `ec-pef-2021` |
 
 ### Data Quality Requirements
@@ -953,6 +950,6 @@ Use this distinct collected stream for the residual mass after removing separate
 | `oecd-eu-uis-isced-2011-operational-manual-2015` | official_guidance | [OECD, European Union and UNESCO Institute for Statistics, ISCED 2011 Operational Manual (2015)](https://www.uis.unesco.org/sites/default/files/medias/fichiers/2025/04/isced-2011-operational-manual-guidelines-for-classifying-national-education-programmes-and-related-qualifications-2015-en_1.pdf), printed pp. 21–23, §§105–110, including §109 for integrated programmes and §110 for intensity and duration | ISCED level 0 category and stage classification, age fallback for undivided integrated programmes, minimum intensity and duration of intentional education, and distinction between expected participation and site opening hours. |
 | `hhs-head-start-2025` | standard | [United States, 45 CFR Part 1302, 2025 edition](https://www.govinfo.gov/content/pkg/CFR-2025-title45-vol5/pdf/CFR-2025-title45-vol5-part1302.pdf), §§ 1302.21, 1302.31–32 and 1302.44 | Example center-based route, infant/toddler learning environment, space, materials and nutritional support. |
 | `options-infant-toddler` | handbook | [Options for Learning, Infant and Toddler Care](https://www.optionsforlearning.org/programs/infant-toddler-care), Infant and Toddler Care and Learning Through Play sections | Provider evidence of center-based infant and toddler programme design and developmental learning. |
-| `cdss-options-inspection` | dataset | [California Department of Social Services, Options Early Head Start facility 198015784 annual inspection, 8 November 2024](https://www.ccld.dss.ca.gov/TransparencyAPI/api/FacilityReports?facNum=198015784&inx=1), report pp. 1–2 | Observed classrooms and room use, integrated meals, sleep and bedding, hygiene, digital attendance, equipment and play facilities. |
+| `cdss-options-inspection` | dataset | [California Department of Social Services, Options Early Head Start facility 198015784 annual inspection, 8 November 2024](https://www.ccld.dss.ca.gov/TransparencyAPI/api/FacilityReports?facNum=198015784&inx=1), report pp. 1–2 | Observed classrooms and room use, integrated meals, sleep and bedding, hygiene, digital attendance system, equipment and play facilities. |
 | `cdc-ece-hygiene-2024` | official_guidance | [CDC, How To Clean and Disinfect Early Care and Education Settings, 19 April 2024](https://www.cdc.gov/hygiene/about/how-to-clean-and-disinfect-early-care-and-education-settings.html), Overview and Reducing the spread of germs | Operational hygiene decomposition and cleaning, sanitization and disinfection distinctions. |
 | `ec-pef-2021` | method_factor | [Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§ 3.2, 4.4.3–4.4.4 and 4.5 | Functional unit, relevant transport and capital disclosure, and subdivision followed by physically causal allocation. The PCR specifies the foreground attendance and lifetime rules for this service. |

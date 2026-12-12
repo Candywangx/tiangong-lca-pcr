@@ -408,19 +408,19 @@ Use measured relevant segregated office-paper waste and documented resulting tre
 
 ## 9. Validation Rules
 
-| rule_id | applies_to | rule | severity |
+| rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| one_national_event | reference count | Require an actually completed Tier 4 national core event for the defined organiser and natural-hazard scope. Reject counting each day, host, course, prior phase, attendance or debrief as an output. | error |
-| quantified_real_use | physical inventory | Require observed or adequately evidenced real resource use. Exclude simulation quantities, real emergency response, and speculative resources based on earlier exercises or unverified headcounts. | error |
-| reconcile_coverage | case chronology and shared burdens | Require matched phases and units, all relevant pool users, one allocation and positive count for normalization. Missing closure or resource evidence must remain declared as a coverage limitation. | error |
+| one_national_event | reference count | Require a completed Tier 4 national core exercise for the defined organizer and natural-hazard scope. Reject separate counts for days, hosts, courses, supporting phases, attendance or debriefs. | nema-annual-2024-25, otago-cdem-2026, unsd-cpc-3-2025 |
+| quantified_real_use | physical inventory | Require measured or adequately evidenced exercise resource use. Reject simulated physical quantities, resources for real emergency response, and estimates inferred solely from an earlier exercise or unverified headcounts. | nema-exercise-guideline, rangitikei-annual-2025-26, eu-pef-2021 |
+| reconcile_coverage | case chronology and shared burdens | Reject normalization if documented phases or physical units mismatch, relevant pool users are omitted, allocations overlap or the eligible count is nonpositive. Disclose gaps in closure or resource evidence. | nema-exercise-guideline, eu-pef-2021, itu-l1410-2024 |
 
 ## 10. Published Dataset Profile
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Foreground public civil defence exercise service inventory for one completed national core event. |
-| downstream_use | Compare actual New Zealand Tier 4 civil defence exercise delivery with comparable integrated time and provider coverage. |
-| allowed_use | Exercises led by NEMA for simulated natural hazards, with verified core delivery and stated attributable linked preparations and closure coverage. |
+| dataset_role | Upon publication, `secondary_dataset` for one completed New Zealand national Tier 4 civil defence core exercise with disclosed supporting phases. |
+| downstream_use | Use one completed exercise as a civil defence preparedness input in a downstream programme LCA. Check overlap with preparation and debrief already modelled elsewhere. |
+| allowed_use | Reuse only for NEMA-led natural-hazard exercises with comparable tier, core delivery and documented coverage of attributable preparation, closure and participating providers. |
 | excluded_use | Real emergency response, preparedness training courses, routine service metrics, simulated physical operations, post-event remediation and plant or infrastructure resilience claims. |
 | required_metadata | National event, tier, broad hazard class, core dates, supporting actual phases and closure status, supplier and participation coverage, evidence and allocation. |
 | required_quality_disclosure | Missing use data, relevant actual modalities, excluded states, shared and independent activities and capital and closure assumptions. |

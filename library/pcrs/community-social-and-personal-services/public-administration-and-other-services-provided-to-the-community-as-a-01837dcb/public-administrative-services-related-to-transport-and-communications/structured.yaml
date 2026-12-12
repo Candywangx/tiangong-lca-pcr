@@ -352,10 +352,12 @@ process_inventory:
       elementary:
         - row_id: test_fossil_co2
           role: "Fossil carbon dioxide to air"
-          name: "Fossil carbon dioxide to air"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct fossil carbon dioxide from separately modelled incremental onboard combustion once, using the specific measured activity and a documented fuel-specific relationship or direct data. Do not add the same release if embedded in a purchased complete test profile."
+          description: "Record direct fossil carbon dioxide from separately modelled incremental onboard combustion once, using the specific measured activity and a documented fuel-specific relationship or direct data. Do not add the same release if embedded in a purchased complete test profile. Use this elementary flow in kg for fossil CO₂ emitted to unspecified air. When the release compartment is documented more specifically, use a verified flow for that compartment. Check the separately modelled activity for other material combustion emissions and account for each in a distinct exchange or in the complete process that covers it."
           amount:
             expression: "Attributable recorded or calculated quantity from cp_field per reference flow."
             value_mode: "calculated_value"
@@ -958,7 +960,7 @@ data_sources:
     used_for: "Commission Recommendation (EU) 2021/2279 Annex I §§4.4.3–4.5. Transport, relevant infrastructure and causal allocation based on documented physical relationships."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5166219fa42699ed05839e47ac34b34f5e9cd8e2a4768898ccad8a29d0b0d35f"
+  source_sha256: "sha256:cc918bf4828bcaea1e97438d8c5bb2a47ea94ffead1ae117f4b7b5cbfed39274"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6135"
@@ -1009,15 +1011,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31127"
+    - unit_id: "normative_31505"
       family: "allocation"
       span:
         start:
-          offset: 31127
+          offset: 31505
           line: 509
           column: 1
         end:
-          offset: 33660
+          offset: 34038
           line: 519
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| split_before_share | shared port run, field visit or multi-purpose inspection | Subdivide independently measured activities and distinct services first. Retain the genuine user set for each unsplit pool, including other inspections and administration, separate revisits and external users where they share the pool. Apply an evidenced causal driver. Without one, disclose the unassigned resource and data gap. | eu-pef-2021, mca-accounts-2024-25 |\n| shared_leg | inspector duty travel and transfer | Reconstruct actual segmented outward and return movements, occupancy and the actual uses of each shared leg. Record a dedicated purchased movement once. Use a matching passenger or vehicle basis, assigning deadhead when it is included in the supplier scope. A vehicle-distance record does not get multiplied by passenger count. If one run serves other cases or a separate revisit, retain those users in the same compatible driver. | eu-pef-2021, mca-accounts-2024-25 |\n| common_work | premises, field kit and reporting systems | Allocate pool quantity Q by Q × x / X where x is the case use and X is total compatible use on the same provider, time and unit basis. Use metered end use, device time, relevant occupied-space time or substantiated resource-specific workload. Include incomplete and ineligible users before applying output eligibility. Identify shared idle use explicitly and reconcile all assigned and unassigned shares to Q. | eu-pef-2021, mca-accounts-2024-25 |\n| lifetime_use | reusable office and field assets | Attribute manufacture, maintenance and end of life using documented compatible use across the same asset life. Include relevant case time, other uses, replacement, retirement and unassigned capacity in the asset reconciliation. Keep operation separately only if absent from the capital inventory. | eu-pef-2021 |\n| case_balance | closed cohort, unfinished and failed cases | Track each started inspection. Keep case work pending until resolved under the same lineage. Record abandoned non-output work separately and include its attributable workload in a closed cohort only if it belongs to that population and has not been included elsewhere. Where no eligible report is issued, report physical quantities and leave the per-report result undefined. Do not shift work to an unrelated port window or the next issued report for the vessel. | eu-pef-2021, mca-msn1832-2021, uk-psc-si-2026 |\n\n"
@@ -1037,11 +1039,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31127
+              offset: 31505
               line: 509
               column: 1
             end:
-              offset: 31167
+              offset: 31545
               line: 509
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1057,15 +1059,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44020"
+    - unit_id: "normative_44398"
       family: "validation"
       span:
         start:
-          offset: 44020
+          offset: 44398
           line: 554
           column: 1
         end:
-          offset: 45547
+          offset: 45925
           line: 563
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| valid_output | reference flow | Both language reference definitions and the output row represent 1 item of the first report provided in the same qualifying case. Require case first-provision evidence. Public summaries, release and deficiency totals provide no substitute. | uk-psc-si-2011-reg7, mca-despina-k-2024, paris-mou-detention-june-2024, uk-psc-si-2026 |\n| validate_transfers | case transfers and physical activities | Reconcile the same case record across processes. Require a traceable provider, correct port, stage, unit and evidence for each physical activity. Separate observed absence from missing data and avoid overlap between authority, supplier and ship records. | eu-pef-2021, mca-mgn711-2026 |\n| validate_pools | allocation and data usability | Require compatible driver and resource scopes, full users before attribution and no zero divisor. Resolve product and inventory identities before validated dataset use. Disclose material exclusions and align method, access route, inspection depth and outcome mix before comparison. | eu-pef-2021, mca-accounts-2024-25 |\n| validate_print_stock | first_report_paper, discarded_report_paper | Verify measured mass or reconstruction from actual physical sheets by stock format. Reject page counts treated as sheet counts without job evidence. Check delivered, retained and discarded quantities against paper consumed, with spoilage and supplier scope reconciled. |  |\n\n"
@@ -1085,11 +1087,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44020
+              offset: 44398
               line: 554
               column: 1
             end:
-              offset: 44042
+              offset: 44420
               line: 554
               column: 23
           text: "## 9. Validation Rules"
@@ -1161,118 +1163,118 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "split_before_share"
       identity_kind: "explicit"
-      unit_id: "normative_31127"
+      unit_id: "normative_31505"
       source_span:
         start:
-          offset: 31240
+          offset: 31618
           line: 513
           column: 1
         end:
-          offset: 31689
+          offset: 32067
           line: 513
           column: 450
     - pointer: "/allocation_rules/1"
       rule_id: "shared_leg"
       identity_kind: "explicit"
-      unit_id: "normative_31127"
+      unit_id: "normative_31505"
       source_span:
         start:
-          offset: 31690
+          offset: 32068
           line: 514
           column: 1
         end:
-          offset: 32210
+          offset: 32588
           line: 514
           column: 521
     - pointer: "/allocation_rules/2"
       rule_id: "common_work"
       identity_kind: "explicit"
-      unit_id: "normative_31127"
+      unit_id: "normative_31505"
       source_span:
         start:
-          offset: 32211
+          offset: 32589
           line: 515
           column: 1
         end:
-          offset: 32718
+          offset: 33096
           line: 515
           column: 508
     - pointer: "/allocation_rules/3"
       rule_id: "lifetime_use"
       identity_kind: "explicit"
-      unit_id: "normative_31127"
+      unit_id: "normative_31505"
       source_span:
         start:
-          offset: 32719
+          offset: 33097
           line: 516
           column: 1
         end:
-          offset: 33083
+          offset: 33461
           line: 516
           column: 365
     - pointer: "/allocation_rules/4"
       rule_id: "case_balance"
       identity_kind: "explicit"
-      unit_id: "normative_31127"
+      unit_id: "normative_31505"
       source_span:
         start:
-          offset: 33084
+          offset: 33462
           line: 517
           column: 1
         end:
-          offset: 33658
+          offset: 34036
           line: 517
           column: 575
     - pointer: "/validation_rules/0"
       rule_id: "valid_output"
       identity_kind: "explicit"
-      unit_id: "normative_44020"
+      unit_id: "normative_44398"
       source_span:
         start:
-          offset: 44115
+          offset: 44493
           line: 558
           column: 1
         end:
-          offset: 44479
+          offset: 44857
           line: 558
           column: 365
     - pointer: "/validation_rules/1"
       rule_id: "validate_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_44020"
+      unit_id: "normative_44398"
       source_span:
         start:
-          offset: 44480
+          offset: 44858
           line: 559
           column: 1
         end:
-          offset: 44830
+          offset: 45208
           line: 559
           column: 351
     - pointer: "/validation_rules/2"
       rule_id: "validate_pools"
       identity_kind: "explicit"
-      unit_id: "normative_44020"
+      unit_id: "normative_44398"
       source_span:
         start:
-          offset: 44831
+          offset: 45209
           line: 560
           column: 1
         end:
-          offset: 45201
+          offset: 45579
           line: 560
           column: 371
     - pointer: "/validation_rules/3"
       rule_id: "validate_print_stock"
       identity_kind: "explicit"
-      unit_id: "normative_44020"
+      unit_id: "normative_44398"
       source_span:
         start:
-          offset: 45202
+          offset: 45580
           line: 561
           column: 1
         end:
-          offset: 45545
+          offset: 45923
           line: 561
           column: 344
   diagnostics:
@@ -1302,26 +1304,26 @@ normative_context:
           column: 196
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31127"
+      unit_id: "normative_31505"
       source_span:
         start:
-          offset: 31127
+          offset: 31505
           line: 509
           column: 1
         end:
-          offset: 31167
+          offset: 31545
           line: 509
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44020"
+      unit_id: "normative_44398"
       source_span:
         start:
-          offset: 44020
+          offset: 44398
           line: 554
           column: 1
         end:
-          offset: 44042
+          offset: 44420
           line: 554
           column: 23
 projection_metadata:
@@ -1331,5 +1333,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5166219fa42699ed05839e47ac34b34f5e9cd8e2a4768898ccad8a29d0b0d35f"
-  generated_content_sha256: "sha256:5c9cab6f8d7ca1b363f65e937973e2543e29a11972b70f58cc5cea8206fe0822"
+    sha256: "sha256:cc918bf4828bcaea1e97438d8c5bb2a47ea94ffead1ae117f4b7b5cbfed39274"
+  generated_content_sha256: "sha256:2ec7414be6a70f1e1f4d35be6fda8249549b190500fc2d032e700837ae5ac480"

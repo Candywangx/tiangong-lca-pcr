@@ -873,7 +873,7 @@ dataset_production:
 validation_rules:
   - rule_id: validate_original_active
     applies_to: "Statutory priority administration output"
-    rule: "Verify eligible home-organization formal surplus status, pre-activation consent, applicable manager attestation or documented authorized handling, submitted and first active actual status. Match legal start, initial statutory case and relevant workflow. Do not infer the activation from issuance of an entitlement right, referral or appointment count or status."
+    rule: "Verify formal surplus status, applicable attestation or authorized exception, consent and submission for the same statutory entitlement. Use the PSC portal manual’s Active Status definition and a timestamped PIMS state record or matched initial activation confirmation to verify that home-organization approval moved the registration to Active for the first time. Reject a pending submission, update to an already active record, later reactivation or appointment as a first activation."
     source_ids:
       - unsd-cpc3-2025
       - canada-psea-section-40
@@ -898,7 +898,7 @@ validation_rules:
       - itu-l1410-2024
   - rule_id: validate_stats_and_privacy
     applies_to: "Cohorts, reported volumes and evidence limits"
-    rule: "Verify that observed first activations are linked by protected, nonidentifying event keys or safely aggregated evidence. Show pending and closed nonoutput activity and no double count of shared assets/usage. Public usage contains no beneficiary data. Public registrations, broader priority populations and appointments cannot substitute for activation events."
+    rule: "Verify that observed first activations are linked by protected, non-identifying event keys or safely aggregated evidence. Show pending and closed non-output activity and prevent duplicate resource attribution. Use the FY 2023–24 CFPPSC_PIMS01 surplus employee rows for programme context only: CSV line 52 reports 9 appointments and line 53 reports 15 new entitlements. The first-activation denominator requires verified events. Exclude personal case details from the published inventory."
     source_ids:
       - psc-pims-data-methodology
       - psc-pims-2023-24
@@ -906,8 +906,8 @@ validation_rules:
       - psc-priority-administration-2025
       - eu-pef-2021
 published_dataset_profile:
-  dataset_role: "Foreground candidate administration through one first validated statutory surplus PIMS registration activation."
-  downstream_use: "Study scoped administrative operational resource use from actual eligible case records under a declared regime and region."
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use the per-activation inventory as one public administration input in a broader life-cycle study, or compare matched Canadian federal statutory surplus priority cohorts with equivalent procedure, geography and provider boundaries."
   allowed_use: "Compare equivalent original statutory priority administrative activation outputs with matched timing and provider boundaries."
   excluded_use: "Measure statutory rights, total surplus headcount, job filling, payroll or employment insurance intensity, system matching or general data availability."
   required_metadata: "Home authority, applicable legal and procedural instruments, anonymized records and gates, actual role and route, geographic and supplier coverage, complete denominator and lifetime scope."
@@ -972,7 +972,7 @@ data_sources:
     used_for: "ITU-T L.1410 (11/2024) §§7.2.3.5 and 7.3.3.9 matching ICT device and provider phases and allocation; no particular system technology or amount."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5e133828a5e53b75801f6128b6cc8283dbbed86befc1f33b1499cdf9d09d2ff6"
+  source_sha256: "sha256:748b1e80ffccf1fce75da7ab02bbe22ae2cd771e32456c272af7d2bb5ce3a520"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7600"
@@ -1079,10 +1079,10 @@ normative_context:
           line: 502
           column: 1
         end:
-          offset: 54162
+          offset: 54414
           line: 511
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_original_active | Statutory priority administration output | Verify eligible home-organization formal surplus status, pre-activation consent, applicable manager attestation or documented authorized handling, submitted and first active actual status. Match legal start, initial statutory case and relevant workflow. Do not infer the activation from issuance of an entitlement right, referral or appointment count or status. | unsd-cpc3-2025, canada-psea-section-40, psc-priority-administration-2025, psc-surplus-priority-guide, psc-priority-portal-manual |\n| validate_provider_and_case | Domestic actors, shared records and service phases | Verify the two matched internal dossiers and one documented first activation. Subdivide joint home-organization, PSC and external service activities and keep employer actions after activation and other statutes' benefits outside. Confirm official case regime and indicate unresolved case milestones without personal records. | canada-psea-section-40, canada-pser-section-5, psc-priority-administration-2025, psc-surplus-priority-guide, psc-general-priority-guide |\n| validate_balance_and_gaps | Measured carriers and asset/host scope | Check physical material and timing records, all-user and cross-period pool reconciliation, independent provider scopes and lifecycle allocations. Distinguish retained paper, actual waste and confirmed separate treatment. A missing material flow identity or typical quantity is a candidate gap, not evidence of a default. | psc-sustainability-2024-25, eu-pef-2021, itu-l1410-2024 |\n| validate_stats_and_privacy | Cohorts, reported volumes and evidence limits | Verify that observed first activations are linked by protected, nonidentifying event keys or safely aggregated evidence. Show pending and closed nonoutput activity and no double count of shared assets/usage. Public usage contains no beneficiary data. Public registrations, broader priority populations and appointments cannot substitute for activation events. | psc-pims-data-methodology, psc-pims-2023-24, psc-annual-report-2025-26, psc-priority-administration-2025, eu-pef-2021 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_original_active | Statutory priority administration output | Verify formal surplus status, applicable attestation or authorized exception, consent and submission for the same statutory entitlement. Use the PSC portal manual’s Active Status definition and a timestamped PIMS state record or matched initial activation confirmation to verify that home-organization approval moved the registration to Active for the first time. Reject a pending submission, update to an already active record, later reactivation or appointment as a first activation. | unsd-cpc3-2025, canada-psea-section-40, psc-priority-administration-2025, psc-surplus-priority-guide, psc-priority-portal-manual |\n| validate_provider_and_case | Domestic actors, shared records and service phases | Verify the two matched internal dossiers and one documented first activation. Subdivide joint home-organization, PSC and external service activities and keep employer actions after activation and other statutes' benefits outside. Confirm official case regime and indicate unresolved case milestones without personal records. | canada-psea-section-40, canada-pser-section-5, psc-priority-administration-2025, psc-surplus-priority-guide, psc-general-priority-guide |\n| validate_balance_and_gaps | Measured carriers and asset/host scope | Check physical material and timing records, all-user and cross-period pool reconciliation, independent provider scopes and lifecycle allocations. Distinguish retained paper, actual waste and confirmed separate treatment. A missing material flow identity or typical quantity is a candidate gap, not evidence of a default. | psc-sustainability-2024-25, eu-pef-2021, itu-l1410-2024 |\n| validate_stats_and_privacy | Cohorts, reported volumes and evidence limits | Verify that observed first activations are linked by protected, non-identifying event keys or safely aggregated evidence. Show pending and closed non-output activity and prevent duplicate resource attribution. Use the FY 2023–24 CFPPSC_PIMS01 surplus employee rows for programme context only: CSV line 52 reports 9 appointments and line 53 reports 15 new entitlements. The first-activation denominator requires verified events. Exclude personal case details from the published inventory. | psc-pims-data-methodology, psc-pims-2023-24, psc-annual-report-2025-26, psc-priority-administration-2025, eu-pef-2021 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1234,20 +1234,20 @@ normative_context:
           line: 506
           column: 1
         end:
-          offset: 52598
+          offset: 52722
           line: 506
-          column: 567
+          column: 691
     - pointer: "/validation_rules/1"
       rule_id: "validate_provider_and_case"
       identity_kind: "explicit"
       unit_id: "normative_51937"
       source_span:
         start:
-          offset: 52599
+          offset: 52723
           line: 507
           column: 1
         end:
-          offset: 53147
+          offset: 53271
           line: 507
           column: 549
     - pointer: "/validation_rules/2"
@@ -1256,11 +1256,11 @@ normative_context:
       unit_id: "normative_51937"
       source_span:
         start:
-          offset: 53148
+          offset: 53272
           line: 508
           column: 1
         end:
-          offset: 53599
+          offset: 53723
           line: 508
           column: 452
     - pointer: "/validation_rules/3"
@@ -1269,13 +1269,13 @@ normative_context:
       unit_id: "normative_51937"
       source_span:
         start:
-          offset: 53600
+          offset: 53724
           line: 509
           column: 1
         end:
-          offset: 54160
+          offset: 54412
           line: 509
-          column: 561
+          column: 689
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1332,5 +1332,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5e133828a5e53b75801f6128b6cc8283dbbed86befc1f33b1499cdf9d09d2ff6"
-  generated_content_sha256: "sha256:23f4c13d333d5c342d712f3e13669560dd0247ed8b206ac51a21ca5270def5fe"
+    sha256: "sha256:748b1e80ffccf1fce75da7ab02bbe22ae2cd771e32456c272af7d2bb5ce3a520"
+  generated_content_sha256: "sha256:0d99bec847c245e1427bf702c9cc11fd5129b8253d1b7cf6ac2cf5d1ca10b70d"

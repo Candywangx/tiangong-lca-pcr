@@ -408,18 +408,18 @@ Attribute actual segregated waste paper to the relevant administrative activity 
 
 ## 9. Validation Rules
 
-| rule_id | applies_to | rule | severity |
+| rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| valid_issue_unit | output count | Require one eligible type 04 first issuing action per tracked initial instrument and no more than one product for that lineage. Reject counting a selection, signed-only document without issue evidence, a duplicated send or post-award action as the reference product. | error |
-| valid_pool_normalization | attributable resource inventory | Require units to match within each pool, complete user denominator, and reconciliation of attributable, open, closed non-award and outside-scope quantities using shared or direct routes once. A nonzero normalized amount requires positive evidenced first issue count. | error |
-| valid_supply_boundary | physical scope and data quality | Require traceable activity and boundaries for technology, service, capital and treatment. Reject conversions from award or budget values and overlap with attributed external footprints. Disclose unconfirmed case stages, route, actual delivery medium and physical records. | error |
+| valid_issue_unit | output count | Reject an output unless its FAIN and original action link a Track I type 04 project grant to a signed instrument and verified first official issue. Count one qualifying first issue per lineage. Reject a selection announcement, a signature without issuing evidence, a repeated send or a post-award action as the reference product. | epa-selections-summary, treasury-timma-97t24301, court-doc-29-8, epa-award-documentation |
+| valid_pool_normalization | attributable resource inventory | Reject per-grant results with an absent or nonpositive verified first-issue count, incompatible pool units, incomplete pool-user coverage or unreconciled resource balances. Reconcile attributable, open, closed non-award and outside-scope quantities and count each physical quantity once. | eu-pef-2021 |
+| valid_supply_boundary | physical scope and data quality | Reject material exchanges with untraceable activity or unresolved overlap across technology, service, capital and treatment stages. Reject amounts converted from grant or budget values. Disclose unconfirmed case stages, medium and physical records without treating unconfirmed activity as observed. | eu-pef-2021, itu-l1410-2024 |
 
 ## 10. Published Dataset Profile
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Foreground administrative service for one first officially issued EPA Track I project grant. |
-| downstream_use | Compare authority case-work and documented resource use for matched Track I project-grant cohorts. |
+| dataset_role | secondary_dataset |
+| downstream_use | Use the inventory per first issue as a grant-administration input in a broader study, or compare matched EPA Track I project-grant cohorts with the same instrument and documented issuing stages. |
 | allowed_use | Footprint or process analysis of first issue within the stated instrument, boundaries, route, geography and period. |
 | excluded_use | Cooperative agreements, other tracks, grants management after issue, cash payment, quantified recipient project outcomes, recipient construction or adoption as an emissions factor for environmental projects. |
 | required_metadata | Scope, track, version, clear first action and issue discriminator, actual route and modality status, site and period, case-cohort definitions, operating and capital coverage, evidence and attribution. |

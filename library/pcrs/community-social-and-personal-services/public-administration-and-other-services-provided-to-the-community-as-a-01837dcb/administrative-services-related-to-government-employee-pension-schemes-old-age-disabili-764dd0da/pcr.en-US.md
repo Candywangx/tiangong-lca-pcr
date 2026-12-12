@@ -438,18 +438,18 @@ Measure actual in-scope discarded paper and match verified treatment. Keep archi
 
 ## 9. Validation Rules
 
-| rule_id | applies_to | rule | severity |
+| rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| qualifying_basic_service | reference product | Require an eligible new basic pension episode and actual first successful payment evidence. Reject separate counts for notices, approvals, invalid transactions, bundled supplements, recurring cycles, duplicate releases and reversals without valid reissue. | error |
-| measured_not_monetary | physical inventory and public context | Require actual matched route and physically evidenced supplier or process data. Reject amounts, price or first-month service performance as resource proxies. Exclude other programmes and personal identifiers from public inventories. | error |
-| complete_use_basis | pool and per-item footprint | Use a physical driver with full pool users, separately report non-output or unassigned balances and prevent double counting across overlapping government or supplier profiles. Positive N is required for unit footprints. | error |
+| qualifying_basic_service | reference product | Reject an output without evidence linking a new eligible basic pension episode to a first successful payment on the actual route. Count the basic entitlement once when a payment includes other components. Reject counting a notice, approval, invalid transaction, recurring instalment, duplicate release or reversal without valid reissue as an output. | oas-act-canada, service-canada-oas-after-apply, service-canada-oas-receiving |
+| measured_not_monetary | physical inventory and public context | Reject inventory quantities without route-matched, physically evidenced supplier or process data, or that use benefit amounts, prices or reported first-month service performance as physical proxies. Keep other programmes and personal identifiers outside the public inventory. | service-canada-oas-receiving, esdc-results-2025-26, eu-pef-2021 |
+| complete_use_basis | pool and per-item footprint | Reject a per-item result without positive N, an all-user physical driver or reconciled non-output and unassigned balances. Reject overlapping government and supplier stages counted more than once. | eu-pef-2021, itu-l1410-2024 |
 
 ## 10. Published Dataset Profile
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Foreground public administration service for one new eligible first executed basic pension payment. |
-| downstream_use | Compare verified Service Canada initial-payment cohorts for equivalent programme case, route and provider scopes. |
+| dataset_role | secondary_dataset |
+| downstream_use | Use the per-payment inventory as an administrative input to a broader study of new basic OAS pensions, or compare verified Service Canada first-payment cohorts with equivalent case routes and provider coverage. |
 | allowed_use | Model measured new basic OAS entitlement processing through first valid payment execution within stated federal and temporal boundaries. |
 | excluded_use | Benefit size or timing advice, social entitlement eligibility prediction, recurring pension delivery, other programmes or monetary transfer footprint. |
 | required_metadata | Non-sensitive episode lineage, programme and rules, intake route and decision status and payment evidence, provider and cohort boundaries, actual physical and supplier coverage. |

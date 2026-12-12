@@ -308,9 +308,9 @@ Weigh the attributed residual stream and link its actual collection and destinat
 
 ###### Fossil carbon dioxide to air (`boiler_co2`)
 
-Include direct fossil CO2 for attributed controlled combustion. Use specific measurements or a matching fuel-combustion factor and retain the calculation basis.
+Include direct fossil CO2 for attributed controlled combustion. Use specific measurements or a matching fuel-combustion factor and retain the calculation basis. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory.
 
-- Selected flow: Fossil carbon dioxide to air
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Collection-protocol attribution and positive completed-sitting denominator
 - Value mode: Calculated value (`calculated_value`)
@@ -319,7 +319,7 @@ Include direct fossil CO2 for attributed controlled combustion. Use specific mea
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stack`
-- Sources: `uk-commons-accounts-2025`
+- Sources: `epa-ghg-hub-2024`
 
 ###### Fossil methane to air (`boiler_ch4`)
 
@@ -582,3 +582,4 @@ Include own-operated rack server assets used for capture and official staging, w
 | `ca-commons-sitting-362` | literature | House of Commons of Canada, Journals No. 362, 42nd Parliament, 1st Session, 30 November 2018, opening proceedings and Adjournment. https://www.ourcommons.ca/documentviewer/en/42-1/house/sitting-362/journals | Observed plenary, Clerk and acting presiding officer, tabled business and adjournment, and existence of an official record. No first-publication time or facilities data. |
 | `uk-commons-accounts-2025` | literature | UK House of Commons Administration Annual Report and Accounts 2024–25, HC 1190, pp. 39–46 and 63–64. https://www.parliament.uk/globalassets/documents/commons-expenditure/admin-annual-accounts/administration_annual_report_and_accounts_2024-25_a.pdf | Chamber support roles and estate-wide environmental observations. These provide no per-sitting quantities or default treatments. |
 | `eu-jrc-ilcd-2010` | handbook | European Commission JRC, ILCD Handbook, General Guide for Life Cycle Assessment, first edition 2010, §§7.9.2–7.9.3. https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf | Subdivision then causally justified allocation. Specific chamber drivers and lifetime ledgers are PCR rules. |
+| epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |

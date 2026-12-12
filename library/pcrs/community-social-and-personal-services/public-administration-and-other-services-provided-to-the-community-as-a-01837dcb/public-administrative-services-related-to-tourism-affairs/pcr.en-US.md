@@ -423,18 +423,18 @@ Measure discarded administrative paper of a verified sorted stream and attribute
 
 ## 9. Validation Rules
 
-| rule_id | applies_to | rule | severity |
+| rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| valid_authoritative_case | reference product | Require positive operative authority decision and evidence of its first authoritative record for the distinct eligible dossier. Reject counting mere recommendation, distinct camper planning, cash transfer, duplicate publicity and subsequent grant agreement as outputs of this method. | error |
-| auditable_pool_and_cohort | normalization and physical shares | Require provenance, compatible period and units, positive eligible count for unit inventory, all uses in case allocation pools, exactly-once case and failed-work handling and separately reconciled unknowns. | error |
-| actual_administrative_exchanges | inputs and waste | Require a traceable resource or supplier profile of evidenced government administrative activities. Verify separability from construction, recipient works and routine on-site facility service. A dollar or infrastructure quantity basis cannot substitute for physical operation evidence. | error |
+| valid_authoritative_case | reference product | Reject an output without a distinct eligible dossier, an operative positive decision by the competent authority and evidence of its first authoritative recording. Reject a panel recommendation, separate campground planning, cash transfer, duplicate publicity or a subsequent grant agreement counted as an approval. | mbie-tif-applicant-guide, mbie-round7-recipients, kaipara-dec-camper |
+| auditable_pool_and_cohort | normalization and physical shares | Reject a per-approval inventory without a traceable positive count for the declared cohort, compatible resource periods and units, or a physical allocation denominator covering all users of each pool. Reconcile duplicate cases, unsuccessful work and unknown balances before using the result. | eu-pef-2021 |
+| actual_administrative_exchanges | inputs and waste | Reject material exchanges without traceable records of authority activity or a scoped supplier inventory. Reject quantities inferred from award value or from funded construction, recipient work or routine amenity operation. Attribute only materially relevant resource use evidenced within the administrative boundary. | mbie-tif-applicant-guide, eu-pef-2021 |
 
 ## 10. Published Dataset Profile
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Foreground administrative service for one authoritatively recorded TIF Round 7 visitor-amenity grant approval. |
-| downstream_use | Compare resource use for corresponding New Zealand Round 7 public tourism grant cohorts and competent decision routes. |
+| dataset_role | secondary_dataset |
+| downstream_use | Use the per-approval inventory as a public administration input in a broader study of equivalent New Zealand TIF Round 7 visitor-amenity cases, or compare cohorts with matched decision authority and supplier stages. |
 | allowed_use | Eligible local visitor-pressure public amenity approval and first authoritative award recording, at evidenced resource boundary. |
 | excluded_use | Budget-to-impact calculation, public sanitation operation, tourist services, funded infrastructure or long-term asset operation, other rounds, programme planning or downstream payments. |
 | required_metadata | Case lineage, round, visitor-pressure purpose, eligibility and authority evidence, decision and record chronology, actual modality and coverage, cohort and missing data. |

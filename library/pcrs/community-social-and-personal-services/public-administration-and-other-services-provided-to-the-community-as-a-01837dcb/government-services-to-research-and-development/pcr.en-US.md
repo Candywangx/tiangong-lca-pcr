@@ -200,7 +200,7 @@ If used in printing review materials, attribute actual black toner consumed from
 
 - Selected flow: Black laser printer toner
 - Flow property / unit: Mass / kg
-- Amount rule: Attributable quantity per reference flow from `cp_material`.
+- Amount rule: Use measured toner consumption from cartridge records. Where estimating from yield, multiply the verified consumed toner mass per printed side for the actual cartridge and comparable coverage by the attributed printed sides including reruns. Divide attributed mass by eligible decisions.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
@@ -219,7 +219,7 @@ Weigh confidential paper transferred for secure destruction within the gate and 
 
 - Selected flow: Waste office paper
 - Flow property / unit: Mass / kg
-- Amount rule: Attributable quantity per reference flow from `cp_material`.
+- Amount rule: Use the net weighed office-paper mass on a secure destruction transfer record in `cp_material`. If collected in a shared batch, attribute the evidenced share within the gate and divide by eligible decisions.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
@@ -315,7 +315,7 @@ If the panel buys this beverage alone, meter quantity actually delivered, includ
 
 - Selected flow: Prepared brewed coffee
 - Flow property / unit: Volume / L
-- Amount rule: Attributable quantity per reference flow from `cp_material`.
+- Amount rule: Use delivered litres on the supplier docket or the measured delivered volume, including the portion delivered and subsequently spoiled. For a shared panel use the evidenced meeting share before dividing by eligible decisions.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow

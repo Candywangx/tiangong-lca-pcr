@@ -439,19 +439,19 @@ Measure the segregated waste office paper from attributable CRT activities and r
 
 ## 9. Validation Rules
 
-| rule_id | applies_to | rule | severity |
+| rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| valid_fulfilment | issued and initially provided product | Require an ordinary contested merits case under the post-transition rule, authoritative initial decision and documented provision for every required party. Treat absent evidence of initial official provision as incomplete output coverage. A published judgment or multiple orders and recipients cannot establish extra output. | error |
-| compatible_physical_measure | all inventory and providers | Use a measured or explicitly justified record at the matching physical boundary for each included mode and resource. Reconcile overlap of room, platform, network and assets. A money award, handling-day standard or reporting count cannot determine use. | error |
-| coherent_workload | allocation and output-normalizing count | Confirm all shared-use beneficiaries, positive matched reference denominator where reported, case and non-output separation, and once-only carry-forward. Distinguish missing electricity or communications from verified absence. | error |
+| valid_fulfilment | issued and initially provided product | Require an ordinary contested merits case under the post-transition rules, an authoritative initial decision and documented official provision to each required party. Reject an output count without evidence of first official provision. A published decision, multiple orders or multiple recipients add no outputs. | bc-crta, bc-transition-2022, crt-rules-jan-2024, crt-final-decisions |
+| compatible_physical_measure | all inventory and providers | Require measurements or explicit documentary justification at a matching physical boundary. Reject overlapping room, platform, network or asset exchanges, and reject resource quantities inferred solely from an award amount, handling-day standard or reported count. | crt-annual-2022-23, eu-pef-2021, itu-l1410-2024 |
+| coherent_workload | allocation and output-normalizing count | Reject normalized reporting if shared-use beneficiaries are missing, the matched reference denominator is nonpositive, case and non-output work are mixed or carry-forward is counted more than once. Record missing electricity or communications separately from verified absence. | eu-pef-2021, itu-l1410-2024 |
 
 ## 10. Published Dataset Profile
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Foreground public adjudicative service inventory for one first officially provided CRT small-claims merits final decision. |
-| downstream_use | Assess and compare adjudication and first provision for like statutory small-claims cohorts. |
-| allowed_use | British Columbia ordinary CRT merits case under identified rules, when the original outcome and first party provision are evidenced. |
+| dataset_role | Upon publication, `secondary_dataset` for one first officially provided British Columbia CRT small-claims merits final decision. |
+| downstream_use | Use one qualifying decision as an adjudication input in a downstream justice-service environmental inventory. Keep party provision and any administrative resources it includes within that input. |
+| allowed_use | Reuse for ordinary CRT merits cases only when statutory regime, eligible procedure, original decision, first official provision to required parties and tribunal-service resource coverage match. |
 | excluded_use | General legal services, court and enforcement footprints, non-merits decisions, settlements, other jurisdictions, publication programmes or claimed values. |
 | required_metadata | De-identified case, eligible route, regime and applicable procedure, modes, original decision and party provision basis, data geography and periods, shared supplies and documented exclusions. |
 | required_quality_disclosure | Gaps in modalities, delivery and physical data, shared and missing flows, status-specific support and allocations. |

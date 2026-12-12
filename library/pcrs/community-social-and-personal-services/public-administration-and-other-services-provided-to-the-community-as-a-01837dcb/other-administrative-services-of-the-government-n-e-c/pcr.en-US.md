@@ -571,8 +571,8 @@ Attribute only actual or traceably specified end-of-use equipment sent for a sep
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Foreground service candidate for one first eligible central common procurement lot. |
-| downstream_use | Environmental accounting of matched UK common framework establishment activities under the explicitly identified procedure or regime. |
+| dataset_role | secondary_dataset |
+| downstream_use | Use the per-lot inventory as an administrative input in a broader study of UK central common procurement, or compare equivalent first-availability cohorts using the declared legal regime and contributor coverage. |
 | allowed_use | Comparison of equivalent authorized framework lots with verified first availability and compatible geographic and contributor coverage. |
 | excluded_use | Comparison of selected products or fulfilment, admitted supplier intensity, end-user call-off or procurement amounts, private purchasing and performance after activation. |
 | required_metadata | Operating authority, procurement regime, business roles, framework and lot with approved signature/availability provenance, physical inventory, allocations, cohort and supplier stage scope. |

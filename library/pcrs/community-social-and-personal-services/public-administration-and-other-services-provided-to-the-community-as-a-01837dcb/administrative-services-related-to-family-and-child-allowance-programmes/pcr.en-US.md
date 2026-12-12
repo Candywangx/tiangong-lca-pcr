@@ -89,7 +89,7 @@ Use a de-identified key maintained by the responsible data custodian that pairs 
 | ccb_application | CCB partner or applicant receipt | required | Receipt logged against a new candidate family case and actual route | Link the actual authorised submission, verify intake and keep amendments | One linked CCB application case for actual work |
 | ccb_initial_approval | Initial CCB eligibility and payment determination | required | Case activity to establish initial approved eligibility and authorised benefit terms | Assess eligibility, process actual clarification and authorise an initial payment record | One linked approved CCB initial payment record |
 | ccb_issuer_handoff | First-payment batch preparation and validation | required | Documented release preparation and actual handoff to the accountable issuer, including internal manual route where verified | Build and verify the linked first payment instruction and reconcile mixed batches | One initial CCB issue instruction aligned to the accountable issuer |
-| ccb_issue | Actual CCB first release | required | Valid electronic release or officially dispatched valid cheque against approved case | Record issuer evidence and medium, match final event and handle any actual reissue before the valid gate | One first issued CCB payment administration per qualifying family entitlement |
+| ccb_issue | Actual CCB first release | required | Valid electronic release or officially dispatched valid cheque against approved case | Verify release in the issuer records and handle any reissue before the first valid release against the same case | One first-issue administrative service per verified recipient and new approved entitlement pair |
 | ccb_provider_support | Agency and issuer accommodation, ICT and capital support | conditional | Resources used within the actual matching physical and service boundary | Measure and allocate shared physical processes across complete user and batch populations | Attributable flows per linked eligible first CCB issue |
 
 Use actual route and physical quantities for electronic, physical or shared exchanges. Report internal linking records without counting them as additional public administration outputs.
@@ -502,18 +502,18 @@ Use supported whole-life run hours or comparable print units. A bundled print pr
 
 ## 9. Validation Rules
 
-| rule_id | applies_to | rule | severity |
+| rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| eligible_first_release_only | reference product | Require an independently verifiable eligible recipient and newly approved CCB entitlement pair with its first actual valid issue linked to dated authorisation and issuer evidence. For shared custody, reconcile each eligible recipient’s case separately, including any update to an existing entitlement for the same child. Reject child-only or household-only keys, existing entitlement updates, programme aggregates, later instalments, duplicate replacements, failed records and notices without effective release. | error |
-| physical_cf_reconciliation | all-use physical inventory and supplier boundary | Require the compatible all-use denominator, distinct providers and disjoint inventory or supplier profiles. Reject use of dollars or elapsed days as exchange amounts, double counting or a unit result when N is zero. | error |
-| scope_and_privacy | programme, period and case evidence | Keep post-issue risk validation separate from initial administration. Require output-cohort and route evidence without disclosure of personal case details. Aggregate application service statistics cannot satisfy case evidence. | error |
+| eligible_first_release_only | reference product | Reject an output without a verifiable eligible recipient and newly approved CCB entitlement pair, dated approval and issuer evidence of the first valid release. In shared custody, reconcile each recipient’s entitlement separately. Reject child-only or household-only keys and counts based on existing-entitlement updates, programme aggregates, later instalments, duplicates, failed issues or notices without effective release. | canada-income-tax-act-eligible-individual, canada-income-tax-act-shared-custody-payment, oag-ccb-report-4, cra-ccb-payment |
+| physical_cf_reconciliation | all-use physical inventory and supplier boundary | Reject per-item results without a positive N, a compatible all-use denominator or distinct provider records. Reject overlapping inventory and supplier stages, and reject dollars or elapsed days used as physical exchange quantities. | eu-pef-2021, itu-l1410-2024 |
+| scope_and_privacy | programme, period and case evidence | Reject an initial-administration inventory that includes post-issue risk validation, lacks de-identified cohort or actual route evidence, or publishes personal case details. Use aggregate application service statistics only as programme context. | oag-ccb-report-4, cra-ccb-service-standards |
 
 ## 10. Published Dataset Profile
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Foreground administrative service ending in verified first issue of a newly approved CCB case. |
-| downstream_use | Compare physically verified first-issue administration for like programme coverage and route treatment. |
+| dataset_role | secondary_dataset |
+| downstream_use | Use the per-entitlement inventory as a public administrative input in a broader study of the Canada Child Benefit, or compare verified CRA first-issue cohorts with equivalent eligibility, application and issuer coverage. |
 | allowed_use | Specific Canadian CRA first-family-case approval and issue, with observed partner and issuer stages. |
 | excluded_use | Other family benefits, overall application throughput, subsequent awards and cycles, transfers in dollars, childcare and private receipt estimates. |
 | required_metadata | Programme and date scope, auditable de-identified recipient and entitlement linkage, actual routes, first issue proof, provider and batching scope, asset and resource coverage. |

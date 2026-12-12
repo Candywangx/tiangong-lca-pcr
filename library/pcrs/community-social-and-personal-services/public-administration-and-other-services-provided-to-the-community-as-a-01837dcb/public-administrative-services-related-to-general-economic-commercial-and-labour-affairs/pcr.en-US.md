@@ -431,9 +431,9 @@ If not embedded in the selected device dataset, allocate documented end-of-life 
 
 ###### Carbon dioxide, fossil, emitted to air by office boiler combustion (`office_gas_co2`)
 
-For independently modeled in-boundary gas combustion, use documented attributed fuel consumption and technology or fuel specific factors for fossil CO₂. Other material emitted constituents require separate rows.
+For independently modeled in-boundary gas combustion, use documented attributed fuel consumption and technology or fuel specific factors for fossil CO₂. Other material emitted constituents require separate rows. Use this elementary flow in kg for fossil CO₂ emitted to unspecified air. When the release compartment is documented more specifically, use a verified flow for that compartment. Check the separately modelled activity for other material combustion emissions and account for each in a distinct exchange or in the complete process that covers it.
 
-- Selected flow: Carbon dioxide, fossil, emitted to air by office boiler combustion
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from `cp_office` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -501,8 +501,8 @@ For independently modeled in-boundary gas combustion, use documented attributed 
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Service-gate foreground inventory of an authenticated U.S. national design patent first eGrant |
-| downstream_use | One item of a compatible first design patent grant in a standalone study or as an attributable administrative service input |
+| dataset_role | secondary_dataset |
+| downstream_use | Use one first design patent eGrant as an attributable administrative service input in a broader life-cycle study, or compare USPTO cohorts with equivalent filing, examination and electronic issuance boundaries. |
 | allowed_use | Original domestic Chapter 16 design grant of the USPTO for defined filing and electronic issuance route. Studied case activity and evidence determine tool, site and supply stages. |
 | excluded_use | Proxy for all patent services or CPC 91138, physical design output, overseas grant, independent attorney work, official certificates after first issuance or agency-wide energy statistics |
 | required_metadata | Issuing authority and edition, direct route, case linkage, issue and first availability, actual search and provider boundary, cohort and parameter provenance |

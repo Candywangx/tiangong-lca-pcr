@@ -503,17 +503,17 @@ PSC 的 CFPPSC_PIMS01 公开 CSV 在 2023–24 财年的员额冗余员工类别
 
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| validate_original_active | 法定优先权行政产出 | 核实合格原任职机构正式员额冗余状态、激活前同意、适用主管证明或有据授权办理、提交及实际首次激活状态。匹配法律起点、初始法定个案及相应流程。不能依权利授予、转介或任命件数及状态推断激活。 | unsd-cpc3-2025, canada-psea-section-40, psc-priority-administration-2025, psc-surplus-priority-guide, psc-priority-portal-manual |
+| validate_original_active | 法定优先权行政产出 | 对同一法定优先权核实正式员额冗余状态、适用主管证明或授权例外、本人同意及提交。按 PSC 门户手册的 Active 状态定义，依据带时间戳的 PIMS 状态记录或匹配的首次激活确认，核验原任职机构批准后登记首次进入 Active。待审批提交、已激活登记的更新、后续重新激活或任命均不得计作首次激活。 | unsd-cpc3-2025, canada-psea-section-40, psc-priority-administration-2025, psc-surplus-priority-guide, psc-priority-portal-manual |
 | validate_provider_and_case | 联邦参与方、共用记录及服务阶段 | 验证两对内部案卷和一个有据首次激活。分割原任职机构、PSC 及外供的合办活动；雇主激活后行为和其他法规福利在界外。确认机关适用个案制度并在无个人案卷条件下指明待核办理节点。 | canada-psea-section-40, canada-pser-section-5, psc-priority-administration-2025, psc-surplus-priority-guide, psc-general-priority-guide |
 | validate_balance_and_gaps | 实测介质及资产或托管覆盖 | 核对实物介质及时序记录、全用户及跨期池核对、独立供应方覆盖及生命周期分配。区分留存纸、实有废物和确证的分立处理。缺少重大流标识或常见用量属于候选待核项，不证明预设用量。 | psc-sustainability-2024-25, eu-pef-2021, itu-l1410-2024 |
-| validate_stats_and_privacy | 案组、报告量值及凭证限定 | 核实通过受保护的无身份事件代号或可安全汇总凭证关联实录首次激活。示明未结束及结案无产出活动，避免共用资产或用量重计。公开使用不含受益人数据。公开登记、较宽优先权总体和任命不能代替激活事件。 | psc-pims-data-methodology, psc-pims-2023-24, psc-annual-report-2025-26, psc-priority-administration-2025, eu-pef-2021 |
+| validate_stats_and_privacy | 案组、报告量值及凭证限定 | 核实通过受保护的去标识事件键或可安全汇总的凭证关联实录首次激活。展示在办及已结案无产出作业，避免重复归属资源。2023–24 财年 CFPPSC_PIMS01 员额冗余员工两行仅用于说明计划背景：CSV 第 52 行报告 9 笔任命，第 53 行报告 15 笔新增优先权。首次激活分母须采用经核实的事件。公开清单排除个人案卷细节。 | psc-pims-data-methodology, psc-pims-2023-24, psc-annual-report-2025-26, psc-priority-administration-2025, eu-pef-2021 |
 
 ## 10. 发布数据集画像
 
 | 字段 | 值 |
 | --- | --- |
-| dataset_role | 一个最初经核实的 PIMS 员额冗余法定优先权登记首次激活前景行政服务候选。 |
-| downstream_use | 在已声明制度及地域按实际合格案卷对有边界行政资源实耗开展研究。 |
+| dataset_role | secondary_dataset |
+| downstream_use | 在较大范围的生命周期研究中，将每件激活清单作为一项公共行政投入，或比较程序、地域及提供方边界相当的加拿大联邦员额冗余法定优先权案组。 |
 | allowed_use | 比较时间及供应边界相似的等效原始法定优先权行政激活产出。 |
 | excluded_use | 衡量法定权利、总冗余人数、岗位填补、发薪或就业保险强度、系统匹配或通用数据可用性。 |
 | required_metadata | 原任职机关、适用法律及程序文件、匿名记录及节点、实际角色及路径、地域及供方范围、完整分母和寿命覆盖。 |

@@ -627,10 +627,12 @@ process_inventory:
       elementary:
         - row_id: op_tailpipe_fossil_co2
           role: "Carbon dioxide, fossil, to air from inspection vehicle exhaust"
-          name: "Carbon dioxide, fossil, to air from inspection vehicle exhaust"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record fossil CO₂ from the attributed authority fleet fuel using compatible fuel- and technology-specific data. Keep direct exhaust outside electricity and upstream petrol supply profiles covering production alone. Add other actual material emitted constituents individually."
+          description: "Record fossil CO₂ from the attributed authority fleet fuel using compatible fuel- and technology-specific data. Keep direct exhaust outside electricity and upstream petrol supply profiles covering production alone. Add other actual material emitted constituents individually. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory."
           amount:
             expression: "Attributable quantity from cp_route per reference flow."
             value_mode: "calculated_value"
@@ -642,8 +644,7 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_route
               source_ids:
-                - bd-environment-2025
-                - eu-pef-2021
+                - epa-ghg-hub-2024
             ranges: []
 allocation_rules:
   - rule_id: separate_authorizations
@@ -894,8 +895,8 @@ validation_rules:
       - eu-pef-2021
       - itu-l1410-2024
 published_dataset_profile:
-  dataset_role: "Foreground regulatory service inventory per distinct first ordinary occupation permit"
-  downstream_use: "Study or background use for one compatible newly built domestic block service under comparable authority, route and gate"
+  dataset_role: "secondary_dataset representing the authority’s regulatory administration from formal BA13 receipt through first documented availability of a distinct ordinary occupation permit for one newly built domestic block"
+  downstream_use: "Link one qualifying permit administration service in a downstream building or project LCA, or use the same service in a standalone study. Match the authority, BA13 route, domestic block scope and first documented availability gate."
   allowed_use: "Verified BA13-to-first ordinary availability with separately identifiable public administrative work, measured resources and an independently confirmed complete domestic block"
   excluded_use: "Other construction services, official or private completion tests as standalone products, building operation, inspection after first issue, all CPC 91133 and use of 28 Bonham Road document facts as environmental defaults"
   required_metadata: "Authority, case and approved block, ordinance and actual workflow version, BA13 link and original ordinary permit, first availability and issue channel, actual consultation and site work, cohort, supplier and shared resource measures"
@@ -942,9 +943,13 @@ data_sources:
     type: "standard"
     reference: "ITU-T Recommendation L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
     used_for: "Hosted platforms and network/server allocation, provider boundary and prevention of stage double counting. No service quantity defaults."
+  - id: "epa-ghg-hub-2024"
+    type: "method_factor"
+    reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
+    used_for: "Table 2 illustrates direct mobile CO₂ per fuel unit, and Tables 3–5 distinguish other combustion gases. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:83d6348634e9398644d2109225cc3b545940d417107412b10c066aa3d549319b"
+  source_sha256: "sha256:9fc908ceeab49276774c5061273071367efcde8e38657f0b695a3a322920d1c2"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7155"
@@ -995,15 +1000,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33440"
+    - unit_id: "normative_33736"
       family: "allocation"
       span:
         start:
-          offset: 33440
+          offset: 33736
           line: 477
           column: 1
         end:
-          offset: 36505
+          offset: 36801
           line: 486
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| separate_authorizations | direct work and true separate regulatory outputs | Directly assign BD staff, specific provider and incremental host work to assessed case activities. Separate ordinary permits, TOP, independent FSD and utility certification and other authorizations, including where the same staff or visit works for several offices or scopes. Use evidenced review time, itemized tests or separately metered use for genuinely common work. If an appreciable joint scope cannot be partitioned physically, withhold the study result and disclose the omitted or mixed activities. | hk-buildings-cap123, bd-app78-2026, hk-fsd-approval, eu-pef-2021 |\n| case_attempts_and_non_outputs | refusals, stopped inspections, linked re-application and open cases | Count zero output for pending, withdrawn, cancelled, expired or finally refused cases and for permit deeming without actual issue. Retain their separately attributable work and shares in each all-user denominator. After refusal, determine from authority records whether correction or any fresh BA13 continues the same first ordinary permit lineage. If it does, carry the linked eligible work to first issue. An independent altered scope or final refusal with no continuation receives no issue share. Reconcile abortive scheduling, failed visits, repeat inspections and each transition once across periods. | hk-buildings-cap123, bd-app78-2026, eu-pef-2021 |\n| operating_driver_partition | common BD and site operations | Use disaggregated and measured load first. Shared review and support use actual active task time where comparable. Shared visit legs use measured or recorded distances, occupant or served-stop weights and actual route purposes, including return and failed visits. For the common charging supply reconcile all departments’ delivered charge, upstream metering and losses before apportioning to eligible cases. Partition shared office base and active loads using served area/occupancy time and measured workload, and shared digital services with observed compute or capacity-time, network throughput or equivalent causal load. Retain idle and unassigned shares and avoid assigning them twice. | bd-environment-2025, eu-pef-2021, itu-l1410-2024 |\n| lifetime_driver_partition | full asset service life and stage coverage | For each materially relevant vehicle, charger, tablet, computing, building-fit-out or other asset, take the case users’ fraction of all users’ physical service across its entire justified life. Use the applicable lifetime distance, charger metered throughput, effective service time or occupied area-time. Include all case and non-case work, predictive future life if evidenced, and reserved/idle capacity as applicable. Model manufacture, replacements, maintenance and retirement with allocated stage inventories, avoiding duplicates with direct energy, provider services and overlapping treatment. | bd-environment-2025, eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -1023,11 +1028,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33440
+              offset: 33736
               line: 477
               column: 1
             end:
-              offset: 33480
+              offset: 33776
               line: 477
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1043,15 +1048,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49960"
+    - unit_id: "normative_50256"
       family: "validation"
       span:
         start:
-          offset: 49960
+          offset: 50256
           line: 521
           column: 1
         end:
-          offset: 51889
+          offset: 52185
           line: 530
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_output | first ordinary whole-block permit | Require a competent BD/BA actual ordinary issue and first availability, BA13 linked receipt, one eligible whole domestic block and one original permit. Reject table-based assumptions, multiple outputs for flats, mere passage of a statutory period, temporary or partial cases, and copies as a qualifying issued output. | hk-buildings-cap123, bd-ba12-ba13, bd-op-case-2026-09 |\n| validate_path_and_cutoff | technical assessment and authorization path | Confirm matched internal dossier handovers, required statutory evidence, actual OP inspections and rechecks, scope of each issued decision, first availability and applicable protocol version. Inspect separate FS 172, building-agent and other authorization stages. Disclose and prove any earlier substitution and separate physical activity exclusions. | hk-buildings-cap123, bd-new-building, bd-app78-2026, hk-fsd-approval |\n| validate_inventory_balance | physical resources and matched coverage | Check each row, direction, physical measure, coverage and dataset stage. Reconcile media stock and waste, vehicle/site fuel and electricity, solar and charge accounting, supplier/BD separation and direct emissions. Withhold results for material unsupported cases or inconsistent shared meter/asset denominators. | bd-environment-2025, eu-pef-2021, itu-l1410-2024 |\n| validate_full_cohort | attribution and useful life | Verify zero qualifying output of excluded or pending branches, reuse of linked BA13 correction work exactly once, complete cross-period balances and full-life shares of user loads and stages. Require measured or documented driver bases for cross-office chargers, offices and shared site inspections. Report exclusions and incomplete shares. | bd-app78-2026, bd-environment-2025, eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -1071,11 +1076,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49960
+              offset: 50256
               line: 521
               column: 1
             end:
-              offset: 49982
+              offset: 50278
               line: 521
               column: 23
           text: "## 9. Validation Rules"
@@ -1147,105 +1152,105 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "separate_authorizations"
       identity_kind: "explicit"
-      unit_id: "normative_33440"
+      unit_id: "normative_33736"
       source_span:
         start:
-          offset: 33553
+          offset: 33849
           line: 481
           column: 1
         end:
-          offset: 34207
+          offset: 34503
           line: 481
           column: 655
     - pointer: "/allocation_rules/1"
       rule_id: "case_attempts_and_non_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_33440"
+      unit_id: "normative_33736"
       source_span:
         start:
-          offset: 34208
+          offset: 34504
           line: 482
           column: 1
         end:
-          offset: 34969
+          offset: 35265
           line: 482
           column: 762
     - pointer: "/allocation_rules/2"
       rule_id: "operating_driver_partition"
       identity_kind: "explicit"
-      unit_id: "normative_33440"
+      unit_id: "normative_33736"
       source_span:
         start:
-          offset: 34970
+          offset: 35266
           line: 483
           column: 1
         end:
-          offset: 35775
+          offset: 36071
           line: 483
           column: 806
     - pointer: "/allocation_rules/3"
       rule_id: "lifetime_driver_partition"
       identity_kind: "explicit"
-      unit_id: "normative_33440"
+      unit_id: "normative_33736"
       source_span:
         start:
-          offset: 35776
+          offset: 36072
           line: 484
           column: 1
         end:
-          offset: 36503
+          offset: 36799
           line: 484
           column: 728
     - pointer: "/validation_rules/0"
       rule_id: "validate_output"
       identity_kind: "explicit"
-      unit_id: "normative_49960"
+      unit_id: "normative_50256"
       source_span:
         start:
-          offset: 50055
+          offset: 50351
           line: 525
           column: 1
         end:
-          offset: 50486
+          offset: 50782
           line: 525
           column: 432
     - pointer: "/validation_rules/1"
       rule_id: "validate_path_and_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_49960"
+      unit_id: "normative_50256"
       source_span:
         start:
-          offset: 50487
+          offset: 50783
           line: 526
           column: 1
         end:
-          offset: 50985
+          offset: 51281
           line: 526
           column: 499
     - pointer: "/validation_rules/2"
       rule_id: "validate_inventory_balance"
       identity_kind: "explicit"
-      unit_id: "normative_49960"
+      unit_id: "normative_50256"
       source_span:
         start:
-          offset: 50986
+          offset: 51282
           line: 527
           column: 1
         end:
-          offset: 51423
+          offset: 51719
           line: 527
           column: 438
     - pointer: "/validation_rules/3"
       rule_id: "validate_full_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_49960"
+      unit_id: "normative_50256"
       source_span:
         start:
-          offset: 51424
+          offset: 51720
           line: 528
           column: 1
         end:
-          offset: 51887
+          offset: 52183
           line: 528
           column: 464
   diagnostics:
@@ -1275,26 +1280,26 @@ normative_context:
           column: 291
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33440"
+      unit_id: "normative_33736"
       source_span:
         start:
-          offset: 33440
+          offset: 33736
           line: 477
           column: 1
         end:
-          offset: 33480
+          offset: 33776
           line: 477
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49960"
+      unit_id: "normative_50256"
       source_span:
         start:
-          offset: 49960
+          offset: 50256
           line: 521
           column: 1
         end:
-          offset: 49982
+          offset: 50278
           line: 521
           column: 23
 projection_metadata:
@@ -1304,5 +1309,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:83d6348634e9398644d2109225cc3b545940d417107412b10c066aa3d549319b"
-  generated_content_sha256: "sha256:c55373f58343a714bd8c929d59e56e4054964781df9c1ee138ee714a445b2b9d"
+    sha256: "sha256:9fc908ceeab49276774c5061273071367efcde8e38657f0b695a3a322920d1c2"
+  generated_content_sha256: "sha256:a45c3f762e389ae191e438464bbfce06cd9d6b9c0d858e64923c694adfa3f75d"

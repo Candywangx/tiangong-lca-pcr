@@ -109,7 +109,7 @@ Classification acceptance is not methodology/translation approval or publication
           {
             "pcr_pointer": "pcr.en-US.md#scope-and-applicability",
             "source_ref": "materials:58325040d0079a0d888734ea0115577eb1d3d1e9afcd04fca807f6ee92818c87",
-            "locator": "Frozen CPC explanatory notes p.496, 91240",
+            "locator": "Frozen CPC explanatory notes p.495, 91240",
             "observation": "Specific staff and military administration support covers this office-only service."
           },
           {

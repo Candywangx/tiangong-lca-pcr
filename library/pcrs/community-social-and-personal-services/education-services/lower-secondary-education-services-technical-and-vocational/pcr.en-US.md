@@ -5,7 +5,7 @@ status: candidate
 sync_with: pcr.zh-CN.md
 ---
 
-# Lower secondary education services, technical and vocational
+# Portuguese CEF Tipo 2 vocational programme in baking and pastry
 
 ## 1. Scope and Applicability
 
@@ -671,9 +671,9 @@ Separate shared sanitary effluent from school and host workshop wash water.
 
 ###### Fossil carbon dioxide to air from workshop fuel (`workshop_fossil_co2`)
 
-Collect direct on-site fossil CO₂ when fuel is combusted. Keep upstream fuel production and any host releases separately attributed.
+Collect direct on-site fossil CO₂ when fuel is combusted. Keep upstream fuel production and any host releases separately attributed. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study.
 
-- Selected flow: Fossil carbon dioxide to air from workshop fuel
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributed physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)

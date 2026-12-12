@@ -5,7 +5,7 @@ status: candidate
 sync_with: pcr.zh-CN.md
 ---
 
-# Sports and recreation education services
+# YMCA of Greater New York staged adult indoor swimming lessons
 
 ## 1. Scope and Applicability
 
@@ -343,9 +343,9 @@ Collect inventory for the verified YMCA branch and basin serving the lesson. Use
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Foreground unit process or lifecycle model per actually delivered adult staged swimming participant-lesson. |
-| downstream_use | Compare adult swimming lesson services only with verified same or compatible stage, actual duration, basin use and declared energy/water service and travel scope. |
-| allowed_use | Represent actual delivered instructor-led adult YMCA swimming service and physically measured or justified allocated pool resources. |
+| dataset_role | secondary_dataset |
+| downstream_use | Use the inventory per completed adult participant-lesson as an input to a downstream LCA of compatible staged indoor adult swimming instruction. |
+| allowed_use | Match the stage, observed lesson duration, branch and basin conditions, and energy, water, travel and allocation boundaries. Use measured or physically justified pool-resource shares. |
 | excluded_use | Open and lap swim, facility rental, academic provision, lifeguard training or credential, therapy, personal travel and unrelated closure. |
 | required_metadata | Branch and basin, stage, observation and matching utility period, actual wet and deck times, pupil/instructor actual scope, physical sharing and lifetime model, actual water, verified treatment product and heat boundary or validated alternative, destination and exclusions. |
 | required_quality_disclosure | Actual supplied participants, allocation and closure scope, major quantities and uncertainties, real physical destination and uncertainties affecting comparability. |

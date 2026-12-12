@@ -258,10 +258,12 @@ process_inventory:
       elementary:
         - row_id: survey_rig_fossil_co2
           role: "Carbon dioxide, fossil, to air"
-          name: "Carbon dioxide, fossil, to air"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "If the administered scope includes direct rig combustion, calculate only fossil CO₂ with actual fuel and compatible measured or documented factor, distinguishing upstream fuel production."
+          description: "This exchange records fossil CO₂ to air from actual in-scope survey rig combustion. Use measured emissions or actual consumed fuel and a documented compatible factor. For every other applicable combustion emission, check whether it is already covered by the selected full process, requires a separate elementary exchange, or is inapplicable with documented evidence. Check at least CH₄ and N₂O and assess other relevant combustion emissions against the study scope. Keep upstream fuel supply separate from direct combustion, and use a complete supplier process once when its coverage is documented. Never use missing emissions evidence as a zero. Use the selected Tiangong flow when the inventory supports classifying the release as emissions to air, unspecified. Where the case records substantiate a more specific air compartment, select and document the corresponding verified Tiangong flow for the produced dataset."
           amount:
             expression: "Attributable quantity from cp_survey per reference flow."
             value_mode: "calculated_value"
@@ -274,7 +276,7 @@ process_inventory:
               collection_protocol_id: cp_survey
               source_ids:
                 - jica-ta-khmau-survey-final
-                - eu-pef-2021
+                - epa-ghg-hub-2024
             ranges: []
   - id: grant_appraisal
     label: "Project grant appraisal, approvals and bilateral alignment"
@@ -745,8 +747,8 @@ dataset_production:
       process_id: "grant_survey"
       flow_role: "Mandated survey dossier and survey-specific physical exchanges"
       record_type: "Commission, survey field log and supplier deliveries"
-      raw_fields: "Project key, receiving/signoff, campaign dates and work locations, field methods, sample id and material, service test count, rig and issued fuel, factor basis, suppliers and embedded stages"
-      collection_method: "Map actual rather than planned deployments to the report and documented appraisal use. Verify raw-water samples, lab test suite, issued fuel and emissions geography, and return/exclusion or third-party coverage. Consolidate drafts for one case dossier. For shared surveys, attribute documented observation/field hours and sample processing separately by stage."
+      raw_fields: "Project key, receiving/signoff, campaign dates and work locations, field methods, sample id and material, service test count, rig category, fuel type and blend, quantity actually combusted and unit, geography, factor source and basis, supplier stage and per-emission coverage"
+      collection_method: "Match actual field work to the report and documented appraisal use. Verify raw-water samples, lab tests, actual fuel consumption with returns reconciled, and direct emissions geography and coverage. Consolidate drafts for one case dossier. For shared surveys, attribute documented observation/field hours and sample processing separately by stage."
       unit: "item; sample; L; kg"
       frequency: "Each applicable observed event or auditable reporting interval"
       temporal_coverage: "Authorized scope and first eligible physical campaign through use of the evidence"
@@ -881,6 +883,7 @@ dataset_production:
         - "and consumed fuel amount and method-compatible factors"
       output: "Passenger-km, room-night, kg of paper, kg CO₂, compatible quantities per exchange"
       source_ids:
+        - epa-ghg-hub-2024
         - eu-pef-2021
         - jica-ta-khmau-survey-final
         - jica-organization-environment
@@ -915,6 +918,10 @@ dataset_production:
       applies_to: "Mandate and physical project preparation"
       requirement: "Verify commissioned survey scope and real appraisal use, actual field log, collected or measured activities, cross-border geography, supplier coverage and deduplicated personnel. No inference of observed modes or amount from a mission schedule alone."
       evidence: "Survey contract and receipt, report appendix, field and laboratory log, supplier and counterparty coverage map"
+    - id: quality_rig_combustion
+      applies_to: "Direct survey fuel"
+      requirement: "Verify actual consumed fuel and its units. Match each emission measurement or factor to the rig category, fuel, geography, period and factor denominator. Retain a per-emission record of coverage in a full process, a separate elementary exchange or supported inapplicability. Treat missing evidence as a gap."
+      evidence: "Fuel reconciliation, factor specification or measured emissions, fuel-supply and supplier stage inventory, and per-emission coverage record"
     - id: quality_inventory
       applies_to: "Inventory facts, allocation, geography and timing"
       requirement: "Record specific roles, complete physical pools, multi-period bridges, complete useful life, disclosure for stage overlap and compatible factors. Record applicability, missing quantities, measured zero, estimates and observed nonapplicability separately. Agency-level annual disclosures establish resource types only."
@@ -943,16 +950,17 @@ validation_rules:
       - itu-l1410-2024
   - rule_id: verify_overlap_and_cohort
     applies_to: "Provider and temporal boundaries"
-    rule: "Reject unresolved material double counting or attribution, including supplier aggregates with their underlying rows, bilateral records of the same event, and unsupported extrapolation from the public release, investigation examples or organization's later aggregate metrics. Require separate lifecycle and incomplete-case evidence."
+    rule: "Reject unresolved material double counting or attribution, including supplier aggregates with their underlying rows, bilateral records of the same event, and unsupported extrapolation from the public release, investigation examples or organization's later aggregate metrics. Require separate lifecycle and incomplete-case evidence. When modelling direct survey fuel, reject a claim of complete combustion coverage if an applicable emission is undocumented, duplicated or marked inapplicable without evidence."
     source_ids:
       - jica-mef-ta-khmau-execution
       - jica-organization-environment
+      - epa-ghg-hub-2024
       - eu-pef-2021
       - itu-l1410-2024
 published_dataset_profile:
-  dataset_role: "Candidate foreground administrative service for one initial JICA bilateral water-infrastructure grant agreement."
-  downstream_use: "Aid agency or partner government's environmental accounting of verified grant administration stages with compatible geography, regime and scope."
-  allowed_use: "Compare functionally equivalent authorized project grant administration on matching first-execution terms with explicit supplier, timeframe and role coverage."
+  dataset_role: "Upon publication, secondary_dataset for administration through first execution of one JICA bilateral water-infrastructure grant agreement."
+  downstream_use: "Use one signed-agreement unit as the grant administration input in an aid-programme or water-infrastructure LCA. Keep project implementation and water supply in their own inventories."
+  allowed_use: "Reuse for an authorized grant with equivalent first bilateral execution, geography, period, role and supplier coverage. Check whether any commissioned survey or appraisal activity is already included in another downstream input before adding it."
   excluded_use: "Absolute project investment, general grant value, benefits, water delivered, military aid, construction or standalone consulting comparisons."
   required_metadata: "Authority, country, project and aid instrument signals, work/milestone gates and dual signature completion, geography/time, supplier stages, reference basis and evidence and allocation traceability."
   required_quality_disclosure: "Sign date evidence and alternative source date; incomplete administrative records, affected nonoutput cases and life stage scope; all excluded or unresolved inventories."
@@ -985,14 +993,18 @@ data_sources:
   - id: "eu-pef-2021"
     type: "standard"
     reference: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
-    used_for: "Corrected Recommendation (EU) 2021/2279, Annex I §§3.2.1, 4.4.3–4.4.4 and 4.5. Functional unit, physical allocation, electricity/transport and data quality methods, with no numerical data reuse."
+    used_for: "Corrected Recommendation (EU) 2021/2279, Annex I §§3.2.1, 4.4.2–4.4.4 and 4.5. Functional unit, electricity, transport, capital goods and physical allocation methods. No numerical data reuse."
+  - id: "epa-ghg-hub-2024"
+    type: "method_factor"
+    reference: "https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf"
+    used_for: "US EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024, PDF pp. 2–3, Tables 2 and 5. Illustrates separate fossil CO₂ and non-road CH₄ and N₂O factor bases. Match the actual rig category, fuel, units, geography and period using applicable evidence. This US source supplies no default factor for overseas survey work."
   - id: "itu-l1410-2024"
     type: "standard"
     reference: "https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
     used_for: "ITU-T L.1410 (November 2024), §§7.2.3.5 and 7.3.3.9. ICT equipment and provider activities in stated lifecycle boundaries."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:66bf194b03b3a0465ce5e5b3193c8e0ba80ebef713826097aa8ee1daf8ef39f1"
+  source_sha256: "sha256:669eac0075ea4bec18d6dd51fffdafc4697cf6f8935c68909f8969bc73c840c4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7126"
@@ -1043,15 +1055,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35054"
+    - unit_id: "normative_35823"
       family: "allocation"
       span:
         start:
-          offset: 35054
+          offset: 35823
           line: 516
           column: 1
         end:
-          offset: 38192
+          offset: 38961
           line: 525
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| assign_one_case | Actual agencies and suppliers | Authenticate group-level and case-level attribution before any division. Directly assign measured project, actor, geography, time and stage events. Build one reconciled foreground exchange ledger keyed by provider, project, task, site/time and resource, including activities contributed by the recipient government and distinct bought survey work. Use the payer and supplier mapping solely to recognize responsibility. Multiple agencies recording the same ticket, meeting or instrument use still represent one physical event. | jica-ta-khmau-survey-final, jica-project-grant-cycle, eu-pef-2021 |\n| full_resource_pool | Shared sites, campaigns, travel and ICT | For every resource and period pool, reconcile total physical quantity with all competing beneficiaries and uses. Use measured field and review work-hours for shared campaign or appraisal tasks, route or occupancy shares for actual common trips and rooms, and process workload or reserved capacity-time for metered ICT. Take the complete measured or auditable allocation base including relevant other projects, open/no-output tasks and noncase work. Allocate common and idle load over a justified full physical use basis and retain a separately explained residual if the basis is incomplete. Do not allocate by aid value, request count without equal workload proof, plant capacity, water production, or downstream beneficiaries. | jica-ta-khmau-survey-final, jica-organization-environment, itu-l1410-2024, eu-pef-2021 |\n| observation_and_cohort_bridge | Across periods and nonoutput cases | Keep matched input, work-in-progress and decision ledgers across periods. Use a completed execution cohort with case-linked work carried in from earlier periods and a disclosed full workload ledger, or a closed observation-period service family with a traceable work-in-progress bridge. Retain attributable failed, withdrawn, declined and otherwise closed no-output work in the service family's resource accounting. Keep unresolved open cases and carry-in/out visible and prevent dropping or counting them in both an observation-period and a completion cohort. Report the policy, partial data and effects of allocation. With incomplete material bases or zero outputs, report unresolved period totals without deriving a per-agreement quantity. | jica-mef-ta-khmau-execution, jica-project-grant-cycle, eu-pef-2021 |\n| complete_life_share | Assets and buildings across full use | For each disjoint asset production, replacement, maintenance and disposal stage, use a real complete-life denominator in the same physical unit as the granted case shares. Include retained useful life used for other routes, users and outputs, with observed or documented expected total hours, occupancy or service, not only the reporting year. Reconcile stages already purchased as venue, survey, energy or host service and do not double count asset manufacturing, associated operation or end-of-life treatment. | eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -1071,11 +1083,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35054
+              offset: 35823
               line: 516
               column: 1
             end:
-              offset: 35094
+              offset: 35863
               line: 516
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1091,18 +1103,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51827"
+    - unit_id: "normative_53186"
       family: "validation"
       span:
         start:
-          offset: 51827
-          line: 560
+          offset: 53186
+          line: 561
           column: 1
         end:
-          offset: 53673
-          line: 569
+          offset: 55227
+          line: 570
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_first_grant | Eligibility and execution | Match CPC 3.0 91220 nonmilitary foreign economic aid with this narrower JICA water-infrastructure project grant service. Require one uniquely traceable first bilateral execution and separate Notes, appraisals, later amendments, grant funding delivery, implementation and downstream water-service outputs. | unsd-cpc3-2025, jica-mef-ta-khmau-execution, jica-project-grant-cycle, jica-ta-khmau-project-register |\n| verify_internal_links | Documented process transfers | Validate all three internal transfer pairs, including the conditional survey path. Require declared actual transfer version, scale, nonzero reference output and consistent items. Match the intake and approved execution dossiers and reconcile a used survey if present. | jica-project-grant-cycle, jica-ta-khmau-survey-final |\n| verify_distinct_inventory | Physical flows and data | Require one selected flow per inventory row, justified physical occurrence, compatible units, measurable records, conversion and allocation. Unknown Tiangong flow identities remain explicitly unresolved pending review. An absent flow UUID or underlying case amount never licenses an invented default. | jica-ta-khmau-survey-final, eu-pef-2021, itu-l1410-2024 |\n| verify_overlap_and_cohort | Provider and temporal boundaries | Reject unresolved material double counting or attribution, including supplier aggregates with their underlying rows, bilateral records of the same event, and unsupported extrapolation from the public release, investigation examples or organization's later aggregate metrics. Require separate lifecycle and incomplete-case evidence. | jica-mef-ta-khmau-execution, jica-organization-environment, eu-pef-2021, itu-l1410-2024 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_first_grant | Eligibility and execution | Match CPC 3.0 91220 nonmilitary foreign economic aid with this narrower JICA water-infrastructure project grant service. Require one uniquely traceable first bilateral execution and separate Notes, appraisals, later amendments, grant funding delivery, implementation and downstream water-service outputs. | unsd-cpc3-2025, jica-mef-ta-khmau-execution, jica-project-grant-cycle, jica-ta-khmau-project-register |\n| verify_internal_links | Documented process transfers | Validate all three internal transfer pairs, including the conditional survey path. Require declared actual transfer version, scale, nonzero reference output and consistent items. Match the intake and approved execution dossiers and reconcile a used survey if present. | jica-project-grant-cycle, jica-ta-khmau-survey-final |\n| verify_distinct_inventory | Physical flows and data | Require one selected flow per inventory row, justified physical occurrence, compatible units, measurable records, conversion and allocation. Unknown Tiangong flow identities remain explicitly unresolved pending review. An absent flow UUID or underlying case amount never licenses an invented default. | jica-ta-khmau-survey-final, eu-pef-2021, itu-l1410-2024 |\n| verify_overlap_and_cohort | Provider and temporal boundaries | Reject unresolved material double counting or attribution, including supplier aggregates with their underlying rows, bilateral records of the same event, and unsupported extrapolation from the public release, investigation examples or organization's later aggregate metrics. Require separate lifecycle and incomplete-case evidence. When modelling direct survey fuel, reject a claim of complete combustion coverage if an applicable emission is undocumented, duplicated or marked inapplicable without evidence. | jica-mef-ta-khmau-execution, jica-organization-environment, epa-ghg-hub-2024, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1119,12 +1131,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51827
-              line: 560
+              offset: 53186
+              line: 561
               column: 1
             end:
-              offset: 51849
-              line: 560
+              offset: 53208
+              line: 561
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1195,107 +1207,107 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "assign_one_case"
       identity_kind: "explicit"
-      unit_id: "normative_35054"
+      unit_id: "normative_35823"
       source_span:
         start:
-          offset: 35167
+          offset: 35936
           line: 520
           column: 1
         end:
-          offset: 35814
+          offset: 36583
           line: 520
           column: 648
     - pointer: "/allocation_rules/1"
       rule_id: "full_resource_pool"
       identity_kind: "explicit"
-      unit_id: "normative_35054"
+      unit_id: "normative_35823"
       source_span:
         start:
-          offset: 35815
+          offset: 36584
           line: 521
           column: 1
         end:
-          offset: 36698
+          offset: 37467
           line: 521
           column: 884
     - pointer: "/allocation_rules/2"
       rule_id: "observation_and_cohort_bridge"
       identity_kind: "explicit"
-      unit_id: "normative_35054"
+      unit_id: "normative_35823"
       source_span:
         start:
-          offset: 36699
+          offset: 37468
           line: 522
           column: 1
         end:
-          offset: 37583
+          offset: 38352
           line: 522
           column: 885
     - pointer: "/allocation_rules/3"
       rule_id: "complete_life_share"
       identity_kind: "explicit"
-      unit_id: "normative_35054"
+      unit_id: "normative_35823"
       source_span:
         start:
-          offset: 37584
+          offset: 38353
           line: 523
           column: 1
         end:
-          offset: 38190
+          offset: 38959
           line: 523
           column: 607
     - pointer: "/validation_rules/0"
       rule_id: "verify_first_grant"
       identity_kind: "explicit"
-      unit_id: "normative_51827"
+      unit_id: "normative_53186"
       source_span:
         start:
-          offset: 51922
-          line: 564
+          offset: 53281
+          line: 565
           column: 1
         end:
-          offset: 52383
-          line: 564
+          offset: 53742
+          line: 565
           column: 462
     - pointer: "/validation_rules/1"
       rule_id: "verify_internal_links"
       identity_kind: "explicit"
-      unit_id: "normative_51827"
+      unit_id: "normative_53186"
       source_span:
         start:
-          offset: 52384
-          line: 565
+          offset: 53743
+          line: 566
           column: 1
         end:
-          offset: 52765
-          line: 565
+          offset: 54124
+          line: 566
           column: 382
     - pointer: "/validation_rules/2"
       rule_id: "verify_distinct_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_51827"
+      unit_id: "normative_53186"
       source_span:
         start:
-          offset: 52766
-          line: 566
+          offset: 54125
+          line: 567
           column: 1
         end:
-          offset: 53182
-          line: 566
+          offset: 54541
+          line: 567
           column: 417
     - pointer: "/validation_rules/3"
       rule_id: "verify_overlap_and_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_51827"
+      unit_id: "normative_53186"
       source_span:
         start:
-          offset: 53183
-          line: 567
+          offset: 54542
+          line: 568
           column: 1
         end:
-          offset: 53671
-          line: 567
-          column: 489
+          offset: 55225
+          line: 568
+          column: 684
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1323,27 +1335,27 @@ normative_context:
           column: 327
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35054"
+      unit_id: "normative_35823"
       source_span:
         start:
-          offset: 35054
+          offset: 35823
           line: 516
           column: 1
         end:
-          offset: 35094
+          offset: 35863
           line: 516
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51827"
+      unit_id: "normative_53186"
       source_span:
         start:
-          offset: 51827
-          line: 560
+          offset: 53186
+          line: 561
           column: 1
         end:
-          offset: 51849
-          line: 560
+          offset: 53208
+          line: 561
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1352,5 +1364,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:66bf194b03b3a0465ce5e5b3193c8e0ba80ebef713826097aa8ee1daf8ef39f1"
-  generated_content_sha256: "sha256:a72ff1fc74c47742c8f3ca163ec657e2940e0aa6514d5acd3803b3f882af2bdd"
+    sha256: "sha256:669eac0075ea4bec18d6dd51fffdafc4697cf6f8935c68909f8969bc73c840c4"
+  generated_content_sha256: "sha256:f460395b7ffb9e6e4ee72bb6f8cfbae7f91f6c607cb74585586c8638627da666"

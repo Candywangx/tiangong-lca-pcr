@@ -598,10 +598,12 @@ process_inventory:
       elementary:
         - row_id: office_gas_co2
           role: "Carbon dioxide, fossil, emitted to air by office boiler combustion"
-          name: "Carbon dioxide, fossil, emitted to air by office boiler combustion"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "For independently modeled in-boundary gas combustion, use documented attributed fuel consumption and technology or fuel specific factors for fossil CO₂. Other material emitted constituents require separate rows."
+          description: "For independently modeled in-boundary gas combustion, use documented attributed fuel consumption and technology or fuel specific factors for fossil CO₂. Other material emitted constituents require separate rows. Use this elementary flow in kg for fossil CO₂ emitted to unspecified air. When the release compartment is documented more specifically, use a verified flow for that compartment. Check the separately modelled activity for other material combustion emissions and account for each in a distinct exchange or in the complete process that covers it."
           amount:
             expression: "Attributable quantity from cp_office per reference flow."
             value_mode: "calculated_value"
@@ -868,8 +870,8 @@ validation_rules:
       - eu-pef-2021
       - itu-l1410-2024
 published_dataset_profile:
-  dataset_role: "Service-gate foreground inventory of an authenticated U.S. national design patent first eGrant"
-  downstream_use: "One item of a compatible first design patent grant in a standalone study or as an attributable administrative service input"
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use one first design patent eGrant as an attributable administrative service input in a broader life-cycle study, or compare USPTO cohorts with equivalent filing, examination and electronic issuance boundaries."
   allowed_use: "Original domestic Chapter 16 design grant of the USPTO for defined filing and electronic issuance route. Studied case activity and evidence determine tool, site and supply stages."
   excluded_use: "Proxy for all patent services or CPC 91138, physical design output, overseas grant, independent attorney work, official certificates after first issuance or agency-wide energy statistics"
   required_metadata: "Issuing authority and edition, direct route, case linkage, issue and first availability, actual search and provider boundary, cohort and parameter provenance"
@@ -926,7 +928,7 @@ data_sources:
     used_for: "Provider, data centre, delivery network and device lifecycle and allocation boundaries that avoid overlapping stages."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ed80ec344598c082a7150242524dc660f501f37bd960efaaa24db0b8747caa18"
+  source_sha256: "sha256:4be9ebc6e2fd7348a8849c7cf4500edce85c99f2464845f86a91bcfdab9823e6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7200"
@@ -977,15 +979,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32719"
+    - unit_id: "normative_33059"
       family: "allocation"
       span:
         start:
-          offset: 32719
+          offset: 33059
           line: 447
           column: 1
         end:
-          offset: 35706
+          offset: 36046
           line: 456
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| design_case_driver | direct national design application work | Assign measured staff, equipment, paper, search or release resources directly to the linked case stage when possible. Subdivide resource use shared with utility, plant, trademark, foreign-priority acquisition and other work, including a related continuation or divisional. Preserve attribution of authority work verifying the eligible domestic priority or terminal disclaimer input, without transferring the separate application’s stages. When a material common work package cannot be separated by relevant drivers, disclose the limitation and withhold a qualified case result. | us-code-title35, uspto-mpep-1500, eu-pef-2021 |\n| failed_and_pending | negative branches, rework and period boundaries | Each office and provider ledger retains work for pending, finally rejected, abandoned, withdrawn, duplicate and other non-issuing applications. Final non-grants have zero reference output and keep their share of all shared denominators. A refusal or objection in a case that eventually issues can add linked pre-issue work only once. Reconcile case activity through opening and closing balances, shifting evidenced linked activity to the completion cohort and retaining independent family applications and issues in their own buckets. | us-code-title35, uspto-design-guide, uspto-mpep-1500, eu-pef-2021 |\n| shared_platform_and_office | office, PE2E or related platforms and shared issue work | For each resource pool use scope- and time-matched physical measures, including active staff/equipment time, metered office load, area-time or documented workload by case and entity. Subdivide shared image searches and docket or publication jobs by measured execution or case-attributable image processing. Allocate shared query, cache, updates, reserved or idle functions with documented relevance and full all-user coverage across application outcomes, other agencies or departments as applicable. Prefer measured compute, capacity-time, transmitted data or physical site drivers over counts, fees, days or agency aggregates. Reconcile any residual and disclose effect if meaningful. | uspto-designvision, uspto-afr2025, uspto-par2021, eu-pef-2021, itu-l1410-2024 |\n| capital_complete_life | capital and supplier stages across useful life | Use the case share of the full useful-life service provided by each relevant device, server/network asset and fit-out. Separate manufacture, office operation, repair and replacement, end of life, and hosting service stages. Include documented observed and prospective use for all users and reserve or idle capacity where relevant. Identify actual stage scope at the operating meter, facility owner and provider. Use either supplier whole-stage evidence or independently quantified resource stages with no material overlap. | uspto-par2021, eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -1005,11 +1007,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32719
+              offset: 33059
               line: 447
               column: 1
             end:
-              offset: 32759
+              offset: 33099
               line: 447
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1025,15 +1027,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49476"
+    - unit_id: "normative_49816"
       family: "validation"
       span:
         start:
-          offset: 49476
+          offset: 49816
           line: 491
           column: 1
         end:
-          offset: 51464
+          offset: 51804
           line: 500
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_grant | scope and authentic first grant | Confirm the original domestic design application and unique issued patent plus coupled first official availability of the authenticated complete grant. Reject non-authorizing application notices, granted claims from other procedures, separate continuation/divisional issues, ceremonial or electronic copies and duplicates in the denominator. | us-code-title35, uspto-egrant-rule, uspto-egrants, uspto-case-d1143471 |\n| validate_gate | actual stage boundaries and case file handovers | Match the process units, docket and operative drawing/claim, search history and outgoing official decisions. Confirm case-specific authorized issue functions. Remove independent appeal, foreign authority, application production and post-issue record use. Retain the physical workload of observed in-gate rework and case-linked rejection handling. | uspto-mpep-1500, uspto-design-guide, uspto-designvision, uspto-egrant-rule |\n| validate_balance | atomic exchanges, stages and computation | Confirm exchange direction, physical units and conversions, actual office/provider support and covered usage stages, compatible asset-life quantities, paper/waste balances and emission-factor basis. Verify no shared provider and local charges duplicate the same process or asset stage. | uspto-designvision, uspto-par2021, eu-pef-2021, itu-l1410-2024 |\n| validate_user_coverage | case cohort, shared capacity and lifetime allocation | Verify all cases incl. failed/pending work and non-case users appear in physical pool and lifetime drivers. Reconcile period bridges and completed issue counts without using raw filing volume, Gazette pages, claim length, design term or agency statistics as intensity. Require traceable disjoint supply for each declared materially relevant route. | us-code-title35, uspto-mpep-1500, uspto-par2021, eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -1053,11 +1055,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49476
+              offset: 49816
               line: 491
               column: 1
             end:
-              offset: 49498
+              offset: 49838
               line: 491
               column: 23
           text: "## 9. Validation Rules"
@@ -1129,105 +1131,105 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "design_case_driver"
       identity_kind: "explicit"
-      unit_id: "normative_32719"
+      unit_id: "normative_33059"
       source_span:
         start:
-          offset: 32832
+          offset: 33172
           line: 451
           column: 1
         end:
-          offset: 33524
+          offset: 33864
           line: 451
           column: 693
     - pointer: "/allocation_rules/1"
       rule_id: "failed_and_pending"
       identity_kind: "explicit"
-      unit_id: "normative_32719"
+      unit_id: "normative_33059"
       source_span:
         start:
-          offset: 33525
+          offset: 33865
           line: 452
           column: 1
         end:
-          offset: 34202
+          offset: 34542
           line: 452
           column: 678
     - pointer: "/allocation_rules/2"
       rule_id: "shared_platform_and_office"
       identity_kind: "explicit"
-      unit_id: "normative_32719"
+      unit_id: "normative_33059"
       source_span:
         start:
-          offset: 34203
+          offset: 34543
           line: 453
           column: 1
         end:
-          offset: 35059
+          offset: 35399
           line: 453
           column: 857
     - pointer: "/allocation_rules/3"
       rule_id: "capital_complete_life"
       identity_kind: "explicit"
-      unit_id: "normative_32719"
+      unit_id: "normative_33059"
       source_span:
         start:
-          offset: 35060
+          offset: 35400
           line: 454
           column: 1
         end:
-          offset: 35704
+          offset: 36044
           line: 454
           column: 645
     - pointer: "/validation_rules/0"
       rule_id: "validate_grant"
       identity_kind: "explicit"
-      unit_id: "normative_49476"
+      unit_id: "normative_49816"
       source_span:
         start:
-          offset: 49571
+          offset: 49911
           line: 495
           column: 1
         end:
-          offset: 50040
+          offset: 50380
           line: 495
           column: 470
     - pointer: "/validation_rules/1"
       rule_id: "validate_gate"
       identity_kind: "explicit"
-      unit_id: "normative_49476"
+      unit_id: "normative_49816"
       source_span:
         start:
-          offset: 50041
+          offset: 50381
           line: 496
           column: 1
         end:
-          offset: 50534
+          offset: 50874
           line: 496
           column: 494
     - pointer: "/validation_rules/2"
       rule_id: "validate_balance"
       identity_kind: "explicit"
-      unit_id: "normative_49476"
+      unit_id: "normative_49816"
       source_span:
         start:
-          offset: 50535
+          offset: 50875
           line: 497
           column: 1
         end:
-          offset: 50951
+          offset: 51291
           line: 497
           column: 417
     - pointer: "/validation_rules/3"
       rule_id: "validate_user_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_49476"
+      unit_id: "normative_49816"
       source_span:
         start:
-          offset: 50952
+          offset: 51292
           line: 498
           column: 1
         end:
-          offset: 51462
+          offset: 51802
           line: 498
           column: 511
   diagnostics:
@@ -1257,26 +1259,26 @@ normative_context:
           column: 284
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32719"
+      unit_id: "normative_33059"
       source_span:
         start:
-          offset: 32719
+          offset: 33059
           line: 447
           column: 1
         end:
-          offset: 32759
+          offset: 33099
           line: 447
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49476"
+      unit_id: "normative_49816"
       source_span:
         start:
-          offset: 49476
+          offset: 49816
           line: 491
           column: 1
         end:
-          offset: 49498
+          offset: 49838
           line: 491
           column: 23
 projection_metadata:
@@ -1286,5 +1288,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ed80ec344598c082a7150242524dc660f501f37bd960efaaa24db0b8747caa18"
-  generated_content_sha256: "sha256:923a94a84646370defb2fc333fcf7546edcb43c586d2196c43723344a4b2dfe9"
+    sha256: "sha256:4be9ebc6e2fd7348a8849c7cf4500edce85c99f2464845f86a91bcfdab9823e6"
+  generated_content_sha256: "sha256:07279e746b3caa18b846b9a33aa60b1c6636117411882be0c07ca75c491079b8"

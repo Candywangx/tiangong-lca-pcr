@@ -777,10 +777,12 @@ process_inventory:
       elementary:
         - row_id: campus_co2
           role: "Fossil carbon dioxide to air from stationary gas combustion"
-          name: "Fossil carbon dioxide to air from stationary gas combustion"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Derive the applicable direct species exchange from actual combustion and compatible data. Keep upstream gas and purchased electricity distinct."
+          description: "Derive the applicable direct species exchange from actual combustion and compatible data. Keep upstream gas and purchased electricity distinct. Use this flow for a release to air when the receiving-air compartment is unspecified. If a more specific receiving-air compartment is documented, use the corresponding flow for the study."
           amount:
             expression: "Attributable physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -1289,18 +1291,18 @@ data_sources:
     used_for: "Functional unit, capital relevance and subdivision or physical allocation. Full-life sharing and pathway counting are choices of this PCR."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:72ddcaa717485c38efec6b5a7f30014eddf096e84f2d4e6cc1828c8e99cf3650"
+  source_sha256: "sha256:1cae3cce68232d0a73fe881f8ea79e34ee5d33e8f8023bfed15f094eca26fc04"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6354"
+    - unit_id: "normative_6380"
       family: "system_boundary"
       span:
         start:
-          offset: 6354
+          offset: 6380
           line: 59
           column: 1
         end:
-          offset: 10564
+          offset: 10590
           line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An English sixth-form provider prepares an authorized academic cohort, its named academic subject portfolio, Chemistry A version, scheduled laboratory support and assessment plan. |\n| starting_condition_role | Collect attributable two-year instruction, laboratory preparation and practice, study support and assessment, relevant site and asset use and verified waste pathways. |\n| product_classification_scope | In-person academic A-level education with Chemistry A H432 and associated study and laboratory support, classified within ISCED-P 344. |\n| recursive_input_rule | Count a supplier's documented preparation, marking or waste-management service once. Unpack its physical exchanges only where the equivalent contracted dataset does not already contain them. Count education delivered to a given learner once at the responsible provider boundary. |\n| upstream_dataset_requirement | Match electricity, heating, chemical grade and formulation, expendables, assets, carrier services and actual wastewater or hazardous-waste routes to the measured physical exchanges. Document supplier included phases and site/year coverage. |\n| disclosure | Disclose cohort and subjects, activity and assessment coverage, practical delivery mode, shared spaces and external examination, procurement and consumable units, waste composition and destination, supply setup and relevant asset lives. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `bound_academic_learning` | Subject teaching, study support and assessment | Include attributable tuition, curriculum preparation, academic project where part of the declared programme, coursework support and the actual examination provision. Identify separate subject timetable and actual learner participation. Exclude independent tutoring and subsequent tertiary learning. Independent home study and routine learner or staff commuting are outside this on-campus programme boundary. Include material provider-arranged travel only if it is required by the declared curriculum and its actual carrier inventory is documented. | `ofsted-hills-2025`, `hills-chemistry`, `hills-results` |\n| `bound_supervised_practical` | School chemistry laboratory cycles | Include technician set-up, actual classroom demonstrations and supervised personal or shared practical work, assessment support, cleaning, storage and waste handling. An allowed group apparatus configuration can support multiple individual observations but is one physical bench event. Verify material and equipment actually used with local event and inventory records. | `ocr-h432`, `hills-prospectus`, `hills-chemistry` |\n| `bound_assessment_service` | Written exams and practical endorsement | Keep preparation, supervised practical activities, final written exam operations, scripts, transport and marking where procured in scope. Record resources once when practical assessment already forms part of a teaching session. Separate general exam-centre services, prior endorsements and separately supplied private or repeat sittings. | `ocr-h432`, `hills-separate-exams`, `hills-chemistry` |\n| `bound_campus_phases` | Campus support and facilities | Include attributable classrooms, labs, shared study rooms, ventilation and heating/cooling, utility loads and equipment operation during preparation, active periods and applicable breaks. Keep sections, accounting periods and site utility topology explicit. Include relevant durable equipment and building fabric over their full service life. | `hills-financials`, `hills-study-centre`, `hills-prospectus`, `eu-pef-2021` |\n| `bound_lab_release_routes` | Waste, sewer and actual direct release | Trace used solutions, separately collected contaminated materials, reusable apparatus and washwater to their actual receiving paths. Use documented characteristics and records for hazardous-waste collection and permitted discharge where applicable. Itemize verified direct emissions separately from captured waste and treatment. No automatic sink disposal or emissions deduction. | `ea-waste-classification`, `ocr-h432`, `eu-pef-2021` |\n\n"
@@ -1312,19 +1314,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 225
+              offset: 251
               line: 8
-              column: 46
-          text: "# Upper secondary education services, general"
+              column: 72
+          text: "# In-person two-year A-level programmes with OCR Chemistry A in England"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 6354
+              offset: 6380
               line: 59
               column: 1
             end:
-              offset: 6375
+              offset: 6401
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -1340,15 +1342,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38626"
+    - unit_id: "normative_38843"
       family: "allocation"
       span:
         start:
-          offset: 38626
+          offset: 38843
           line: 698
           column: 1
         end:
-          offset: 41937
+          offset: 42154
           line: 708
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `practical_event_shares` | Practical classes, preparation and laboratory stocking | Directly assign dated stock issues, trained observation, technician support and equipment operation to the actual event, where distinguishable. Assign shared preparation batches using measured quantities issued to all participating groups and other uses, including retained stock and waste. Record a shared bench or demonstration once physically while preserving distinct individual participation evidence. | `ocr-h432`, `hills-prospectus`, `eu-pef-2021` |\n| `split_room_services` | Laboratories, classrooms and learning spaces | Assign metered electricity and water before partitioning common ventilation, heat and study support. Use drivers that represent each service, such as actual equipment runtime and load, served zone and measured airflow-time, or occupied or committed floor-area-time. Match drivers to actual laboratory and campus operations, including other subjects, assessment, unrelated users, preparation, closures and idle capacity. Reconcile attributed, directly used and documented residual quantities to metered totals. | `hills-financials`, `hills-study-centre`, `dfe-estate`, `eu-pef-2021` |\n| `split_exam_users` | College candidate and outside exam-centre services | Assign scripts, adaptations and courier parcels directly where traceable. Allocate attendance-dependent workload by evidenced candidate sittings or scripts for all beneficiaries, and common room overhead by actual room bookings and candidate occupancy where physically causal. Externally bought marking or assessment is accounted for once. Exam-only and carried-forward endorsement records contribute no complete pathway. | `ocr-h432`, `hills-separate-exams`, `eu-pef-2021` |\n| `allocate_usable_life` | Estate, laboratory equipment, classroom ICT and furnishings | Define component inventory, the complete expected or observed lifetime and commissioning, maintenance, replacement and exit boundaries. Allocate the cohort's share using its physical use or committed capacity divided by the same driver over the entire life across all users and periods. Record past and future courses, other college uses, reuse, idle or retained capacity and any residual. Verify that all lifetime shares sum to the complete asset burden and avoid duplicate construction or treatment after transfer. | `hills-prospectus`, `hills-study-centre`, `eu-pef-2021` |\n| `preserve_output_role` | Teaching demonstration outputs and independently supplied products | Ordinary samples, corrected scripts and student projects remain educational activities and outcomes. Treat exported electricity or a separately marketed output only if a verified transfer and separate function are documented. Subdivide dedicated activity and apply justified physical allocation to residual common burdens. Never infer revenue, material substitution or credits from a held result, recovered component or unavailable data. Allocate verified onsite generation assets to own use or separately transferred electricity by the established physical service data; report onsite use, grid import and export distinctly. | `hills-chemistry`, `hills-financials`, `eu-pef-2021` |\n\n"
@@ -1360,19 +1362,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 225
+              offset: 251
               line: 8
-              column: 46
-          text: "# Upper secondary education services, general"
+              column: 72
+          text: "# In-person two-year A-level programmes with OCR Chemistry A in England"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 38626
+              offset: 38843
               line: 698
               column: 1
             end:
-              offset: 38666
+              offset: 38883
               line: 698
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1388,15 +1390,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56146"
+    - unit_id: "normative_56363"
       family: "validation"
       span:
         start:
-          offset: 56146
+          offset: 56363
           line: 743
           column: 1
         end:
-          offset: 58242
+          offset: 58459
           line: 753
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `check_level_and_subject` | Product scope | Require actual full-time in-person academic A-level delivery and verified H432 practical provision, including programme-level ISCED 344 evidence. Exclude occupational upper secondary and separate testing services even at the same provider. | `un-cpc3-2025`, `oecd-isced-344`, `hills-chemistry`, `dfe-t-levels` |\n| `reject_ineligible_count` | Denominator | Reject missing, zero, negative, fractional or non-finite D and unresolved duplicate attendance, absent terminal or practical evidence or unlinked prior work. Timetables, campus scans, funding, examinations entered or passed and practical endorsements awarded cannot replace verified delivered pathways. | `hills-enrolment`, `dfe-planned-hours`, `ocr-h432`, `hills-separate-exams` |\n| `check_waste_and_unit` | Lab supply, measured releases and waste | Require source-specific concentration, physical form and units for substances where relevant. Reject incompatible stock counts, negative unexplained balance, unsupported waste transfer or assumed routine sewer discharge. Quantities remain conditional on documented processes. | `ocr-h432`, `ea-waste-classification`, `eu-pef-2021` |\n| `check_burden_reconciliation` | Site split and asset lifetime | Reject overlapping known or unknown beneficiary claims, nonpositive or non-finite driver totals, unbounded occupancy or lifecycle assumptions, and shares outside zero to one. Reconcile parent totals and distinguish missing data from measured zero. | `hills-financials`, `hills-study-centre`, `eu-pef-2021` |\n| `check_equivalent_programme` | Comparability | Disclose subject portfolio, actual teaching and laboratory mix, scope of examination, calendar, campus and procurement boundaries. Compare only where equivalent educational service, resource allocation and data completeness are demonstrated. Scores and qualifications are described independently of environmental results. | `oecd-isced-344`, `ofsted-hills-2025`, `ocr-h432`, `eu-pef-2021` |\n\n"
@@ -1408,19 +1410,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 225
+              offset: 251
               line: 8
-              column: 46
-          text: "# Upper secondary education services, general"
+              column: 72
+          text: "# In-person two-year A-level programmes with OCR Chemistry A in England"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 56146
+              offset: 56363
               line: 743
               column: 1
             end:
-              offset: 56168
+              offset: 56385
               line: 743
               column: 23
           text: "## 9. Validation Rules"
@@ -1440,245 +1442,245 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "bound_academic_learning"
       identity_kind: "explicit"
-      unit_id: "normative_6354"
+      unit_id: "normative_6380"
       source_span:
         start:
-          offset: 7923
+          offset: 7949
           line: 74
           column: 1
         end:
-          offset: 8609
+          offset: 8635
           line: 74
           column: 687
     - pointer: "/system_boundary/rules/1"
       rule_id: "bound_supervised_practical"
       identity_kind: "explicit"
-      unit_id: "normative_6354"
+      unit_id: "normative_6380"
       source_span:
         start:
-          offset: 8610
+          offset: 8636
           line: 75
           column: 1
         end:
-          offset: 9103
+          offset: 9129
           line: 75
           column: 494
     - pointer: "/system_boundary/rules/2"
       rule_id: "bound_assessment_service"
       identity_kind: "explicit"
-      unit_id: "normative_6354"
+      unit_id: "normative_6380"
       source_span:
         start:
-          offset: 9104
+          offset: 9130
           line: 76
           column: 1
         end:
-          offset: 9572
+          offset: 9598
           line: 76
           column: 469
     - pointer: "/system_boundary/rules/3"
       rule_id: "bound_campus_phases"
       identity_kind: "explicit"
-      unit_id: "normative_6354"
+      unit_id: "normative_6380"
       source_span:
         start:
-          offset: 9573
+          offset: 9599
           line: 77
           column: 1
         end:
-          offset: 10053
+          offset: 10079
           line: 77
           column: 481
     - pointer: "/system_boundary/rules/4"
       rule_id: "bound_lab_release_routes"
       identity_kind: "explicit"
-      unit_id: "normative_6354"
+      unit_id: "normative_6380"
       source_span:
         start:
-          offset: 10054
+          offset: 10080
           line: 78
           column: 1
         end:
-          offset: 10562
+          offset: 10588
           line: 78
           column: 509
     - pointer: "/allocation_rules/0"
       rule_id: "practical_event_shares"
       identity_kind: "explicit"
-      unit_id: "normative_38626"
+      unit_id: "normative_38843"
       source_span:
         start:
-          offset: 38739
+          offset: 38956
           line: 702
           column: 1
         end:
-          offset: 39281
+          offset: 39498
           line: 702
           column: 543
     - pointer: "/allocation_rules/1"
       rule_id: "split_room_services"
       identity_kind: "explicit"
-      unit_id: "normative_38626"
+      unit_id: "normative_38843"
       source_span:
         start:
-          offset: 39282
+          offset: 39499
           line: 703
           column: 1
         end:
-          offset: 39938
+          offset: 40155
           line: 703
           column: 657
     - pointer: "/allocation_rules/2"
       rule_id: "split_exam_users"
       identity_kind: "explicit"
-      unit_id: "normative_38626"
+      unit_id: "normative_38843"
       source_span:
         start:
-          offset: 39939
+          offset: 40156
           line: 704
           column: 1
         end:
-          offset: 40490
+          offset: 40707
           line: 704
           column: 552
     - pointer: "/allocation_rules/3"
       rule_id: "allocate_usable_life"
       identity_kind: "explicit"
-      unit_id: "normative_38626"
+      unit_id: "normative_38843"
       source_span:
         start:
-          offset: 40491
+          offset: 40708
           line: 705
           column: 1
         end:
-          offset: 41156
+          offset: 41373
           line: 705
           column: 666
     - pointer: "/allocation_rules/4"
       rule_id: "preserve_output_role"
       identity_kind: "explicit"
-      unit_id: "normative_38626"
+      unit_id: "normative_38843"
       source_span:
         start:
-          offset: 41157
+          offset: 41374
           line: 706
           column: 1
         end:
-          offset: 41935
+          offset: 42152
           line: 706
           column: 779
     - pointer: "/validation_rules/0"
       rule_id: "check_level_and_subject"
       identity_kind: "explicit"
-      unit_id: "normative_56146"
+      unit_id: "normative_56363"
       source_span:
         start:
-          offset: 56241
+          offset: 56458
           line: 747
           column: 1
         end:
-          offset: 56598
+          offset: 56815
           line: 747
           column: 358
     - pointer: "/validation_rules/1"
       rule_id: "reject_ineligible_count"
       identity_kind: "explicit"
-      unit_id: "normative_56146"
+      unit_id: "normative_56363"
       source_span:
         start:
-          offset: 56599
+          offset: 56816
           line: 748
           column: 1
         end:
-          offset: 57024
+          offset: 57241
           line: 748
           column: 426
     - pointer: "/validation_rules/2"
       rule_id: "check_waste_and_unit"
       identity_kind: "explicit"
-      unit_id: "normative_56146"
+      unit_id: "normative_56363"
       source_span:
         start:
-          offset: 57025
+          offset: 57242
           line: 749
           column: 1
         end:
-          offset: 57426
+          offset: 57643
           line: 749
           column: 402
     - pointer: "/validation_rules/3"
       rule_id: "check_burden_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_56146"
+      unit_id: "normative_56363"
       source_span:
         start:
-          offset: 57427
+          offset: 57644
           line: 750
           column: 1
         end:
-          offset: 57800
+          offset: 58017
           line: 750
           column: 374
     - pointer: "/validation_rules/4"
       rule_id: "check_equivalent_programme"
       identity_kind: "explicit"
-      unit_id: "normative_56146"
+      unit_id: "normative_56363"
       source_span:
         start:
-          offset: 57801
+          offset: 58018
           line: 751
           column: 1
         end:
-          offset: 58240
+          offset: 58457
           line: 751
           column: 440
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6354"
+      unit_id: "normative_6380"
       source_span:
         start:
-          offset: 6354
+          offset: 6380
           line: 59
           column: 1
         end:
-          offset: 6375
+          offset: 6401
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6354"
+      unit_id: "normative_6380"
       source_span:
         start:
-          offset: 6403
+          offset: 6429
           line: 63
           column: 1
         end:
-          offset: 7850
+          offset: 7876
           line: 70
           column: 254
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38626"
+      unit_id: "normative_38843"
       source_span:
         start:
-          offset: 38626
+          offset: 38843
           line: 698
           column: 1
         end:
-          offset: 38666
+          offset: 38883
           line: 698
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56146"
+      unit_id: "normative_56363"
       source_span:
         start:
-          offset: 56146
+          offset: 56363
           line: 743
           column: 1
         end:
-          offset: 56168
+          offset: 56385
           line: 743
           column: 23
 projection_metadata:
@@ -1688,5 +1690,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:72ddcaa717485c38efec6b5a7f30014eddf096e84f2d4e6cc1828c8e99cf3650"
-  generated_content_sha256: "sha256:80891bb3b3f2c13506a63bfa41e2d42110ed50f0f672985a768454ca7a6c0db1"
+    sha256: "sha256:1cae3cce68232d0a73fe881f8ea79e34ee5d33e8f8023bfed15f094eca26fc04"
+  generated_content_sha256: "sha256:deb8997f016900c2be53a2a1c652c8037893fbaec84b588ccb6bda9069fedd96"

@@ -5,7 +5,7 @@ status: candidate
 sync_with: pcr.en-US.md
 ---
 
-# 中学后非高等普通教育服务
+# 苏黎世 KME 两学期全日制 Passerelle 课程
 
 ## 1. 范围与适用性
 
@@ -64,7 +64,7 @@ KME 公布八门必修学科、有组织的授课、自组织学习及自主研�
 | --- | --- |
 | declared_starting_condition | 核实先前入学资质及 KME 实际队列、预备课程模式和集成校内考试。 |
 | starting_condition_role | 追溯归属的教学准备、课表及实际交付、自主学习支持和可归属校外活动，以及校内考核的准备、实施、阅卷和收尾。 |
-| product_classification_scope | 面向持有符合条件的先前学历者的瑞士普通 Passerelle，属 ISCED-P 444。包括课程授课、研习及校内考核。先前职业教育是入学条件。 |
+| product_classification_scope | 面向持有符合条件的先前学历者的瑞士普通 Passerelle，属 ISCED-P 444。包括课程授课、研习及校内考核。入学须持有符合条件的职业方向或专业方向高中毕业资格，其中任一种均可。取得该先前学历的过程在本路径清单边界之外。 |
 | recursive_input_rule | 获取与学习材料、纸张、设备、电力、交付热量、客运及处理相匹配的上游数据。外购托管、供热或考务数据集若已覆盖运行及资本品，仅将其余有证据的前景过程另列。 |
 | upstream_dataset_requirement | 按形态和路线匹配实物物资及废物，按时段和计量点匹配苏黎世电网和 Seefeld 边界，按观察的地域匹配家庭电力，并按实际技术和使用基础匹配设备或承运服务。 |
 | disclosure | 披露学员及课程范围、分配的阶段负担、实际考核制度、使用场址、家庭及设施各自贡献、覆盖和估计，以及路线特定资产和废物假设。 |
@@ -535,7 +535,7 @@ KME 公布八门必修学科、有组织的授课、自组织学习及自主研�
 | --- | --- | --- | --- |
 | `unsd-cpc-92410` | official_guidance | [联合国统计司，CPC 3.0 解释性说明](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), 2025 年 6 月，第 502 页 | 中学后非高等普通教育及相邻职业或高等教育边界 |
 | `oecd-isced-p444` | official_guidance | [OECD、Eurostat 及联合国教科文组织统计研究所，CITE 2011 操作手册](https://www.oecd.org/content/dam/oecd/fr/publications/reports/2015/03/isced-2011-operational-manual_g1g4f697/9789264248823-fr.pdf), PDF 第 71 页，印刷第 69 页 | 瑞士 Passerelle 的明确 ISCED-P 444 案例及升学目标 |
-| `oecd-eag-2025` | official_guidance | [OECD，2025 年教育概览](https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/09/education-at-a-glance-2025_c58fc9ae/1c0d9c79-en.pdf), 第 D7 章，PDF 第 213 页 | 官方近年资料佐证中学后非高等普通教育类别 |
+| `oecd-eag-2025` | official_guidance | [OECD，2025 年教育概览](https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/09/education-at-a-glance-2025_c58fc9ae/1c0d9c79-en.pdf), 第 B3 章，PDF 第 213 页（印刷第 211 页） | 官方近年资料佐证中学后非高等普通教育类别 |
 | `kme-passerelle-brochure` | official_guidance | [KME，Passerelle 招生手册](https://kme.ch/wp-content/uploads/2026/10/KME_Broschuere_Passerelle_2026_GZD.pdf), PDF 第 2–4 页 | 两学期、自学内容、学科结构及本校考试 |
 | `kme-passerelle-programme` | official_guidance | [KME，Passerelle](https://kme.ch/angebot/passerelle/), 项目概述、2026/27 时间及课程 | 必需学科、公布的现行模式及声明课程日历 |
 | `kme-2026-cohort` | official_guidance | [KME，2026 年 Passerelle 毕业活动](https://kme.ch/veranstaltungen/erfolgreicher-sprung-ueber-die-bildungsbruecke-passerellenfeier-2026/), 9 月 4 日活动及队列报道 | 实际年度交付及有别的报名、开始和成功结果 |

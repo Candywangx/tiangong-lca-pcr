@@ -683,19 +683,26 @@ dataset_production:
 validation_rules:
   - rule_id: valid_issue_unit
     applies_to: "output count"
-    rule: "Require one eligible type 04 first issuing action per tracked initial instrument and no more than one product for that lineage. Reject counting a selection, signed-only document without issue evidence, a duplicated send or post-award action as the reference product."
-    source_ids: []
+    rule: "Reject an output unless its FAIN and original action link a Track I type 04 project grant to a signed instrument and verified first official issue. Count one qualifying first issue per lineage. Reject a selection announcement, a signature without issuing evidence, a repeated send or a post-award action as the reference product."
+    source_ids:
+      - epa-selections-summary
+      - treasury-timma-97t24301
+      - court-doc-29-8
+      - epa-award-documentation
   - rule_id: valid_pool_normalization
     applies_to: "attributable resource inventory"
-    rule: "Require units to match within each pool, complete user denominator, and reconciliation of attributable, open, closed non-award and outside-scope quantities using shared or direct routes once. A nonzero normalized amount requires positive evidenced first issue count."
-    source_ids: []
+    rule: "Reject per-grant results with an absent or nonpositive verified first-issue count, incompatible pool units, incomplete pool-user coverage or unreconciled resource balances. Reconcile attributable, open, closed non-award and outside-scope quantities and count each physical quantity once."
+    source_ids:
+      - eu-pef-2021
   - rule_id: valid_supply_boundary
     applies_to: "physical scope and data quality"
-    rule: "Require traceable activity and boundaries for technology, service, capital and treatment. Reject conversions from award or budget values and overlap with attributed external footprints. Disclose unconfirmed case stages, route, actual delivery medium and physical records."
-    source_ids: []
+    rule: "Reject material exchanges with untraceable activity or unresolved overlap across technology, service, capital and treatment stages. Reject amounts converted from grant or budget values. Disclose unconfirmed case stages, medium and physical records without treating unconfirmed activity as observed."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
 published_dataset_profile:
-  dataset_role: "Foreground administrative service for one first officially issued EPA Track I project grant."
-  downstream_use: "Compare authority case-work and documented resource use for matched Track I project-grant cohorts."
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use the inventory per first issue as a grant-administration input in a broader study, or compare matched EPA Track I project-grant cohorts with the same instrument and documented issuing stages."
   allowed_use: "Footprint or process analysis of first issue within the stated instrument, boundaries, route, geography and period."
   excluded_use: "Cooperative agreements, other tracks, grants management after issue, cash payment, quantified recipient project outcomes, recipient construction or adoption as an emissions factor for environmental projects."
   required_metadata: "Scope, track, version, clear first action and issue discriminator, actual route and modality status, site and period, case-cohort definitions, operating and capital coverage, evidence and attribution."
@@ -740,7 +747,7 @@ data_sources:
     used_for: "ITU-T L.1410 November 2024, §§7.1.5, 7.2.3.5 and 7.3.3.9. Supports ICT boundaries and infrastructure use allocation over appropriate operational or lifetime bases."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:56cc8dac9fa7c19736a5b6985d738b91c92af7ef108a8e97bf1400bbe80bae26"
+  source_sha256: "sha256:20e3f6df386d20d3ce112bf7f7f7e074c6c2a318a2bf2499169915fde5047a07"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6040"
@@ -847,10 +854,10 @@ normative_context:
           line: 409
           column: 1
         end:
-          offset: 38375
+          offset: 38599
           line: 417
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | severity |\n| --- | --- | --- | --- |\n| valid_issue_unit | output count | Require one eligible type 04 first issuing action per tracked initial instrument and no more than one product for that lineage. Reject counting a selection, signed-only document without issue evidence, a duplicated send or post-award action as the reference product. | error |\n| valid_pool_normalization | attributable resource inventory | Require units to match within each pool, complete user denominator, and reconciliation of attributable, open, closed non-award and outside-scope quantities using shared or direct routes once. A nonzero normalized amount requires positive evidenced first issue count. | error |\n| valid_supply_boundary | physical scope and data quality | Require traceable activity and boundaries for technology, service, capital and treatment. Reject conversions from award or budget values and overlap with attributed external footprints. Disclose unconfirmed case stages, route, actual delivery medium and physical records. | error |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| valid_issue_unit | output count | Reject an output unless its FAIN and original action link a Track I type 04 project grant to a signed instrument and verified first official issue. Count one qualifying first issue per lineage. Reject a selection announcement, a signature without issuing evidence, a repeated send or a post-award action as the reference product. | epa-selections-summary, treasury-timma-97t24301, court-doc-29-8, epa-award-documentation |\n| valid_pool_normalization | attributable resource inventory | Reject per-grant results with an absent or nonpositive verified first-issue count, incompatible pool units, incomplete pool-user coverage or unreconciled resource balances. Reconcile attributable, open, closed non-award and outside-scope quantities and count each physical quantity once. | eu-pef-2021 |\n| valid_supply_boundary | physical scope and data quality | Reject material exchanges with untraceable activity or unresolved overlap across technology, service, capital and treatment stages. Reject amounts converted from grant or budget values. Disclose unconfirmed case stages, medium and physical records without treating unconfirmed activity as observed. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -985,39 +992,39 @@ normative_context:
       unit_id: "normative_37286"
       source_span:
         start:
-          offset: 37379
+          offset: 37381
           line: 413
           column: 1
         end:
-          offset: 37691
+          offset: 37839
           line: 413
-          column: 313
+          column: 459
     - pointer: "/validation_rules/1"
       rule_id: "valid_pool_normalization"
       identity_kind: "explicit"
       unit_id: "normative_37286"
       source_span:
         start:
-          offset: 37692
+          offset: 37840
           line: 414
           column: 1
         end:
-          offset: 38031
+          offset: 38206
           line: 414
-          column: 340
+          column: 367
     - pointer: "/validation_rules/2"
       rule_id: "valid_supply_boundary"
       identity_kind: "explicit"
       unit_id: "normative_37286"
       source_span:
         start:
-          offset: 38032
+          offset: 38207
           line: 415
           column: 1
         end:
-          offset: 38373
+          offset: 38597
           line: 415
-          column: 342
+          column: 391
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1074,5 +1081,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:56cc8dac9fa7c19736a5b6985d738b91c92af7ef108a8e97bf1400bbe80bae26"
-  generated_content_sha256: "sha256:7c4e978264d642ba89df135fcdfc1de4dcc339bb1208a2aeee901dcb581cc6a5"
+    sha256: "sha256:20e3f6df386d20d3ce112bf7f7f7e074c6c2a318a2bf2499169915fde5047a07"
+  generated_content_sha256: "sha256:80b69ac44a4a95dae5e460f5e211f5551b710ae709fc6a7670393e5a2e029ec1"

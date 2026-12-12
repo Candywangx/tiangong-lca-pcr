@@ -46,7 +46,7 @@ system_boundary:
         - itu-l1410-2024
     - rule_id: fleet_emissions_boundary
       applies_to: "direct combustion and fire exclusion"
-      rule: "Record direct provider mobile-source fossil combustion emissions from verified incident fuel use with a matching factor or directly compatible measured inventory. Do not include the burning building or contents, incident-generated airborne pollution, avoided losses or recovery effects. Use upstream fuel supply that excludes the already declared direct combustion, or use the complete provider fuel-use profile alone."
+      rule: "Record direct provider mobile-source combustion emissions using verified fuel use and matching factors or a compatible measured inventory. Document coverage of applicable emissions for the chosen route. Do not include the burning building or contents, incident-generated airborne pollution, avoided losses or recovery effects. Use upstream fuel supply that excludes the already declared direct combustion, or use the complete provider fuel-use profile alone."
       source_ids:
         - epa-ghg-hub-2024
         - eu-pef-2021
@@ -273,10 +273,12 @@ process_inventory:
       elementary:
         - row_id: direct_fleet_fossil_co2
           role: "Carbon dioxide, fossil to air"
-          name: "Carbon dioxide, fossil to air"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Include only compatible actual in-scope provider vehicle fossil emissions with measured fuel or directly evidenced emissions. Confirm no overlap with embedded combustion in an upstream service. Air releases from the house fire are outside."
+          description: "This exchange records fossil CO₂ to air from in-scope provider vehicle combustion. Use measured emissions or actual fuel consumed and a compatible factor. For each other applicable emission, check whether a complete provider process already covers it, a separate elementary exchange is required, or evidence establishes inapplicability. Check at least CH₄ and N₂O and assess other relevant combustion emissions within the study scope. Separate upstream supply from direct combustion and avoid duplicate coverage. Keep releases from the affected property outside the provider inventory. Use the selected Tiangong flow when the inventory supports classifying the release as emissions to air, unspecified. Where the case records substantiate a more specific air compartment, select and document the corresponding verified Tiangong flow for the produced dataset."
           amount:
             expression: "Attributable quantity calculated from cp_fleet per reference flow."
             value_mode: "calculated_value"
@@ -569,16 +571,16 @@ dataset_production:
       quality_evidence: "Class and actual fire work evidence, compatible event lineage"
     - protocol_id: cp_fleet
       process_id: "public_fire_response"
-      flow_role: "Measured vehicle energy and direct provider carbon"
+      flow_role: "Measured vehicle energy and direct provider combustion"
       record_type: "Aggregate fuel or charging and environmental record"
-      raw_fields: "De-identified case linkage, actual consumed fuel and blend, measured charging and boundary, duration or total fleet work only as validated allocation driver, included scales and factor year/value basis"
-      collection_method: "Use actual consumed fuel or charging measures. Reconcile any use-pool allocation and purchased stock over the aligned period. Derive direct fossil CO2 only when matched to actual fuel or measured emissions evidence, independent of the burning property. Suppress vehicle movements and operational details in outputs."
-      unit: "L, kWh, kg CO2 and evidence-matched driver unit"
+      raw_fields: "De-identified case linkage, actual fuel consumed and blend, vehicle category and applicable model-year group, measured charging boundary, measured activity in the factor unit, factor source and period, and provider coverage per emission"
+      collection_method: "Reconcile actual fuel or charging and any use-pool allocation against stock and the aligned period. Match evidence and factor bases to each combustion emission. Use vehicle activity separately only when required by the factor or a validated allocation driver. Retain aggregate evidence and suppress vehicle movements and operational details in public outputs."
+      unit: "L, kWh, kg per emission and the documented factor or driver unit"
       frequency: "Each evidenced response-linked measure or actual metered resource interval"
       temporal_coverage: "Actual response-linked fleet use through closure"
       site_scope: "Scoped FDNY or contracted fleet aggregate"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Meter, reconciled fuel consumption, fuel and factor or measured emissions evidence"
+      quality_evidence: "Meter, reconciled fuel consumption, matched activity and factor or measured emissions, and per-emission coverage record"
     - protocol_id: cp_response_water
       process_id: "public_fire_response"
       flow_role: "Confirmed actual provider water use"
@@ -713,6 +715,10 @@ dataset_production:
       applies_to: "resources, emissions and waste"
       requirement: "Distinguish actual FDNY supply and releases from dwelling fuel, smoke, rubble, injury-related work, mixed runoff and subsequent restoration. Where release or treatment source cannot be verified, retain a gap."
       evidence: "Direct resource measure, compatible vehicle or utility record, known waste origin and treatment evidence"
+    - id: fleet_combustion_coverage
+      applies_to: "Direct provider fuel"
+      requirement: "Verify the matching fuel blend, vehicle category, geography, period, activity denominator and units. For each applicable emission, document coverage in a complete provider process or a separate elementary exchange. Retain evidence for inapplicability and identify missing evidence as a gap."
+      evidence: "Fleet fuel and activity reconciliation, factor specification or measured emissions, fuel-supply and provider stage inventory, and per-emission coverage record"
     - id: denominator_and_shared_scope
       applies_to: "stations, equipment and provider overlap"
       requirement: "Reconcile all relevant usage and both unit and period consistency and provider coverage of shared services. Specify measurement and allocation uncertainty for readiness and cross-period incidents."
@@ -720,20 +726,28 @@ dataset_production:
 validation_rules:
   - rule_id: real_confirmed_closed
     applies_to: "eligible count"
-    rule: "Require actual FDNY service and a matching confirmed residential structural fire and final closure. Reject company counts, aggregate annual indicator totals, open and duplicate records, and unrelated emergency activity as reference outputs."
-    source_ids: []
+    rule: "Require actual FDNY service, a matching final residential structural fire classification and definitive closure. Reject company responses, aggregate annual indicators, open or duplicate records and unrelated activities as reference outputs."
+    source_ids:
+      - fdny-incident-metadata
+      - nyc-fy2024-definitions
   - rule_id: attributable_physical_only
     applies_to: "material and emissions scope"
-    rule: "Include only matched actual provider exchanges with unit basis and coverage. Exclude fire emissions from affected property, unevidenced usage and tactical or identifiable deployment information."
-    source_ids: []
+    rule: "Reject exchanges without attributable provider evidence and compatible physical units and scope. Reject emissions from affected property and tactical or identifiable deployment information. For the direct fuel route, reject claims of complete combustion coverage when an applicable emission is missing, overlaps another process or is marked inapplicable without evidence."
+    source_ids:
+      - unsd-cpc-3-2025
+      - epa-ghg-hub-2024
+      - eu-pef-2021
   - rule_id: valid_case_pools
     applies_to: "allocation and normalization"
-    rule: "Verify matches between closing cohort and attributed physical inventory, all compatible user shares, separate cancelled or unresolved activity and no duplication with full external profiles. Require a positive unique eligible count for per-item reporting."
-    source_ids: []
+    rule: "Reject per-case reporting if the attributed physical inventory and closed cohort mismatch, a compatible user share is absent, cancelled or unresolved work is unreconciled, full supplier profiles duplicate individual exchanges, or the unique eligible case count is nonpositive."
+    source_ids:
+      - fdny-incident-metadata
+      - eu-pef-2021
+      - itu-l1410-2024
 published_dataset_profile:
-  dataset_role: "Foreground provider environmental inventory for one closed FDNY residential structural fire response."
-  downstream_use: "Compare administrative, operational and allocated readiness exchanges across evidenced equivalent cohorts."
-  allowed_use: "Study of environmental exchange for actual FDNY residential structural fire cases with authorized closure and confirmed eligibility records."
+  dataset_role: "Upon publication, secondary_dataset for one confirmed and closed FDNY residential structural fire response."
+  downstream_use: "Use one closed response as the environmental service input for compatible downstream public-service accounting. Reconcile any separately counted fleet, supplies and readiness resources."
+  allowed_use: "Reuse only where the actual FDNY provider, final residential structural classification, authorized closure, cohort period, and incident and readiness coverage are compatible and evidenced."
   excluded_use: "Comparison of deployment capabilities or temporal advice, modeled building combustion, other response agencies, nonresidential and nonstructural responses, medical services and repair."
   required_metadata: "Confirmed case class and eligible response closure, de-identified record linkage, scope and method edition, observed supplies, participant coverage and data quality."
   required_quality_disclosure: "Service mix and readiness allocation, data and treatment gaps, linked resources and omitted issues, time boundary and direct emission provenance."
@@ -758,7 +772,7 @@ data_sources:
   - id: "epa-ghg-hub-2024"
     type: "method_factor"
     reference: "https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf"
-    used_for: "US EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024, physical p. 2 Table 2. Supports fuel-specific tank-to-wheel CO2 factors with explicit denominator and no upstream supply coverage. Apply only to measured provider fuel and compatible cases."
+    used_for: "US EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024, PDF p. 2 Table 2 and p. 3 Tables 4–5. Table 2 supports fuel-specific tank-to-wheel CO₂ quantities. Table 4 expresses on-road diesel and alternative-fuel CH₄ and N₂O per vehicle-mile and Table 5 lists non-road bases per gallon. Apply only to an evidenced compatible fuel, vehicle category, geography, period and denominator. The tables cover direct combustion."
   - id: "eu-pef-2021"
     type: "method_factor"
     reference: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
@@ -769,7 +783,7 @@ data_sources:
     used_for: "Recommendation ITU-T L.1410, November 2024, §§7.1.5, 7.2.3.5 and 7.3.3.9, general ICT resource, lifetime and compatible physical allocation principles. Supplies no incident observations or response metrics."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8154ada84b3d3b6bf7d6c37342c637c60b544cb8231b4b682823dc1ea44d4dd4"
+  source_sha256: "sha256:65238d5bcd3ceb04f102fb12b1c21bb34d169e071530a43c0be302c374bf4301"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6411"
@@ -780,10 +794,10 @@ normative_context:
           line: 59
           column: 1
         end:
-          offset: 10226
+          offset: 10266
           line: 80
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Earliest documented actual FDNY response handling tied to the subsequently confirmed and closed residential structural incident. |\n| starting_condition_role | Links case-specific emergency coordination and real provider workload to one dossier, retaining updates, merged reports and linked reopening as one case. |\n| product_classification_scope | Public fire brigade administrative and operational fire-response service for the defined residential structural fire class. |\n| recursive_input_rule | Use de-identified FDNY case linkage internally. Use a matched contracted service profile or its evidenced disjoint physical exchanges for service components, waste handling and utility supply. |\n| upstream_dataset_requirement | Match fuel and electricity origin and use and direct emission coverage, actual water supply and observed treatment, vehicle and equipment manufacturing, provider readiness and relevant service intervals. |\n| disclosure | Report scope, aggregated cohort and closure validation, separate fire service and parallel roles, actual flows and treatment evidence, sharing pool completeness and data or allocation gaps without sensitive details. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| case_record_boundary | emergency coordination and closure | Include only documented incident-linked FDNY call and case handling within the provider boundary and closure processing for an actual confirmed case. Exclude unconfirmed calls, alarms and nonresidential or nonstructural responses from the eligible count. Use their real burden in the relevant all-use record, not as eligible outputs. | fdny-incident-metadata, nyc-fy2024-mmr, nyc-fy2024-definitions |\n| actual_responder_supply | actual FDNY fire-response resources | Record physically verified fuel, electricity, water and materials used by in-scope public response and its accountable providers. Separate any medical or police workload when reliably attributable. Record inseparable mixed activities as unresolved coverage rather than attributing outside services in full. No operational instructions, location, tactics or capacity assumptions enter the inventory. | fdny-incident-metadata, nyc-fy2024-definitions, unsd-cpc-3-2025, eu-pef-2021 |\n| cleaning_and_treatment | evidenced case-related cleaning and carried waste | Include actual response-linked equipment or clothing cleaning when assigned to the case inside the declared activity boundary. Trace actual wastewater or waste generated and include its observed receiving treatment as the downstream profile even when collection occurs later. Exclude building destruction, presumed runoff, pollutant composition without evidence, later nonresponse cleaning, and remediation or repair. | nyc-fy2024-mmr, eu-pef-2021 |\n| service_capital_and_readiness | compatible public readiness and equipment | Include relevant readiness and provider sites or systems and the attributable lifetime apparatus or equipment where coverage is known. Allocate all measured uses of such shared service and keep direct response consumption from being counted again within depot, fuel or other supplier profiles. | eu-pef-2021, itu-l1410-2024 |\n| fleet_emissions_boundary | direct combustion and fire exclusion | Record direct provider mobile-source fossil combustion emissions from verified incident fuel use with a matching factor or directly compatible measured inventory. Do not include the burning building or contents, incident-generated airborne pollution, avoided losses or recovery effects. Use upstream fuel supply that excludes the already declared direct combustion, or use the complete provider fuel-use profile alone. | epa-ghg-hub-2024, eu-pef-2021 |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Earliest documented actual FDNY response handling tied to the subsequently confirmed and closed residential structural incident. |\n| starting_condition_role | Links case-specific emergency coordination and real provider workload to one dossier, retaining updates, merged reports and linked reopening as one case. |\n| product_classification_scope | Public fire brigade administrative and operational fire-response service for the defined residential structural fire class. |\n| recursive_input_rule | Use de-identified FDNY case linkage internally. Use a matched contracted service profile or its evidenced disjoint physical exchanges for service components, waste handling and utility supply. |\n| upstream_dataset_requirement | Match fuel and electricity origin and use and direct emission coverage, actual water supply and observed treatment, vehicle and equipment manufacturing, provider readiness and relevant service intervals. |\n| disclosure | Report scope, aggregated cohort and closure validation, separate fire service and parallel roles, actual flows and treatment evidence, sharing pool completeness and data or allocation gaps without sensitive details. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| case_record_boundary | emergency coordination and closure | Include only documented incident-linked FDNY call and case handling within the provider boundary and closure processing for an actual confirmed case. Exclude unconfirmed calls, alarms and nonresidential or nonstructural responses from the eligible count. Use their real burden in the relevant all-use record, not as eligible outputs. | fdny-incident-metadata, nyc-fy2024-mmr, nyc-fy2024-definitions |\n| actual_responder_supply | actual FDNY fire-response resources | Record physically verified fuel, electricity, water and materials used by in-scope public response and its accountable providers. Separate any medical or police workload when reliably attributable. Record inseparable mixed activities as unresolved coverage rather than attributing outside services in full. No operational instructions, location, tactics or capacity assumptions enter the inventory. | fdny-incident-metadata, nyc-fy2024-definitions, unsd-cpc-3-2025, eu-pef-2021 |\n| cleaning_and_treatment | evidenced case-related cleaning and carried waste | Include actual response-linked equipment or clothing cleaning when assigned to the case inside the declared activity boundary. Trace actual wastewater or waste generated and include its observed receiving treatment as the downstream profile even when collection occurs later. Exclude building destruction, presumed runoff, pollutant composition without evidence, later nonresponse cleaning, and remediation or repair. | nyc-fy2024-mmr, eu-pef-2021 |\n| service_capital_and_readiness | compatible public readiness and equipment | Include relevant readiness and provider sites or systems and the attributable lifetime apparatus or equipment where coverage is known. Allocate all measured uses of such shared service and keep direct response consumption from being counted again within depot, fuel or other supplier profiles. | eu-pef-2021, itu-l1410-2024 |\n| fleet_emissions_boundary | direct combustion and fire exclusion | Record direct provider mobile-source combustion emissions using verified fuel use and matching factors or a compatible measured inventory. Document coverage of applicable emissions for the chosen route. Do not include the burning building or contents, incident-generated airborne pollution, avoided losses or recovery effects. Use upstream fuel supply that excludes the already declared direct combustion, or use the complete provider fuel-use profile alone. | epa-ghg-hub-2024, eu-pef-2021 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -820,15 +834,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26934"
+    - unit_id: "normative_27626"
       family: "allocation"
       span:
         start:
-          offset: 26934
+          offset: 27626
           line: 399
           column: 1
         end:
-          offset: 28841
+          offset: 29533
           line: 407
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| route_direct_measures | incident and constituent provider resources | Directly assign eligible real case work and flow quantities before considering resource sharing. Match fuel purchase to actual consumption. Use one compatible full supplier or constituent boundary per actual supply and reconcile FDNY, utility and cleaning/treatment overlaps. | eu-pef-2021, epa-ghg-hub-2024 |\n| readiness_all_users | shared station, vehicle and communications pools | Use a compatible causal use indicator for all actual benefiting uses of each residual physical pool. Include all relevant other service lines, cancelled or open cases, stand-by activity under the measured readiness scope and nonresponse use of the same resource. Reconcile overlapping driver time, allocated and unallocated balances. Distinguish load during occupied station activity from building baseline service when relevant and allocate both with defensible matched drivers. Keep records for noneligible and no-output cases and never allocate their incident-specific effort exclusively to the residential-response cohort. | fdny-incident-metadata, nyc-fy2024-definitions, eu-pef-2021, itu-l1410-2024 |\n| matched_life_and_care | buildings, apparatus and service equipment | For relevant buildings apply attributable floor-area-hours over all compatible lifetime floor-area-hours. For response vehicles and reusable gear use a compatible documented lifetime use basis such as service-hours or use cycles. Include manufacture, replenishment, replacement and end of life only at matching asset or supply boundaries. Distinguish repeat-use materials from consumables and use a documented retirement and replacement history or a disclosed sensitivity rather than assumptions taken from the fire category. | eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -848,11 +862,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26934
+              offset: 27626
               line: 399
               column: 1
             end:
-              offset: 26974
+              offset: 27666
               line: 399
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -868,18 +882,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39936"
+    - unit_id: "normative_41272"
       family: "validation"
       span:
         start:
-          offset: 39936
-          line: 440
+          offset: 41272
+          line: 441
           column: 1
         end:
-          offset: 40909
-          line: 448
+          offset: 42573
+          line: 449
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | severity |\n| --- | --- | --- | --- |\n| real_confirmed_closed | eligible count | Require actual FDNY service and a matching confirmed residential structural fire and final closure. Reject company counts, aggregate annual indicator totals, open and duplicate records, and unrelated emergency activity as reference outputs. | error |\n| attributable_physical_only | material and emissions scope | Include only matched actual provider exchanges with unit basis and coverage. Exclude fire emissions from affected property, unevidenced usage and tactical or identifiable deployment information. | error |\n| valid_case_pools | allocation and normalization | Verify matches between closing cohort and attributed physical inventory, all compatible user shares, separate cancelled or unresolved activity and no duplication with full external profiles. Require a positive unique eligible count for per-item reporting. | error |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| real_confirmed_closed | eligible count | Require actual FDNY service, a matching final residential structural fire classification and definitive closure. Reject company responses, aggregate annual indicators, open or duplicate records and unrelated activities as reference outputs. | fdny-incident-metadata, nyc-fy2024-definitions |\n| attributable_physical_only | material and emissions scope | Reject exchanges without attributable provider evidence and compatible physical units and scope. Reject emissions from affected property and tactical or identifiable deployment information. For the direct fuel route, reject claims of complete combustion coverage when an applicable emission is missing, overlaps another process or is marked inapplicable without evidence. | unsd-cpc-3-2025, epa-ghg-hub-2024, eu-pef-2021 |\n| valid_case_pools | allocation and normalization | Reject per-case reporting if the attributed physical inventory and closed cohort mismatch, a compatible user share is absent, cancelled or unresolved work is unreconciled, full supplier profiles duplicate individual exchanges, or the unique eligible case count is nonpositive. | fdny-incident-metadata, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -896,12 +910,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39936
-              line: 440
+              offset: 41272
+              line: 441
               column: 1
             end:
-              offset: 39958
-              line: 440
+              offset: 41294
+              line: 441
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -979,87 +993,87 @@ normative_context:
           line: 78
           column: 1
         end:
-          offset: 10224
+          offset: 10264
           line: 78
-          column: 521
+          column: 561
     - pointer: "/allocation_rules/0"
       rule_id: "route_direct_measures"
       identity_kind: "explicit"
-      unit_id: "normative_26934"
+      unit_id: "normative_27626"
       source_span:
         start:
-          offset: 27047
+          offset: 27739
           line: 403
           column: 1
         end:
-          offset: 27428
+          offset: 28120
           line: 403
           column: 382
     - pointer: "/allocation_rules/1"
       rule_id: "readiness_all_users"
       identity_kind: "explicit"
-      unit_id: "normative_26934"
+      unit_id: "normative_27626"
       source_span:
         start:
-          offset: 27429
+          offset: 28121
           line: 404
           column: 1
         end:
-          offset: 28210
+          offset: 28902
           line: 404
           column: 782
     - pointer: "/allocation_rules/2"
       rule_id: "matched_life_and_care"
       identity_kind: "explicit"
-      unit_id: "normative_26934"
+      unit_id: "normative_27626"
       source_span:
         start:
-          offset: 28211
+          offset: 28903
           line: 405
           column: 1
         end:
-          offset: 28839
+          offset: 29531
           line: 405
           column: 629
     - pointer: "/validation_rules/0"
       rule_id: "real_confirmed_closed"
       identity_kind: "explicit"
-      unit_id: "normative_39936"
+      unit_id: "normative_41272"
       source_span:
         start:
-          offset: 40029
-          line: 444
+          offset: 41367
+          line: 445
           column: 1
         end:
-          offset: 40322
-          line: 444
-          column: 294
+          offset: 41701
+          line: 445
+          column: 335
     - pointer: "/validation_rules/1"
       rule_id: "attributable_physical_only"
       identity_kind: "explicit"
-      unit_id: "normative_39936"
+      unit_id: "normative_41272"
       source_span:
         start:
-          offset: 40323
-          line: 445
+          offset: 41702
+          line: 446
           column: 1
         end:
-          offset: 40589
-          line: 445
-          column: 267
+          offset: 42186
+          line: 446
+          column: 485
     - pointer: "/validation_rules/2"
       rule_id: "valid_case_pools"
       identity_kind: "explicit"
-      unit_id: "normative_39936"
+      unit_id: "normative_41272"
       source_span:
         start:
-          offset: 40590
-          line: 446
+          offset: 42187
+          line: 447
           column: 1
         end:
-          offset: 40907
-          line: 446
-          column: 318
+          offset: 42571
+          line: 447
+          column: 385
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1087,27 +1101,27 @@ normative_context:
           column: 233
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26934"
+      unit_id: "normative_27626"
       source_span:
         start:
-          offset: 26934
+          offset: 27626
           line: 399
           column: 1
         end:
-          offset: 26974
+          offset: 27666
           line: 399
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39936"
+      unit_id: "normative_41272"
       source_span:
         start:
-          offset: 39936
-          line: 440
+          offset: 41272
+          line: 441
           column: 1
         end:
-          offset: 39958
-          line: 440
+          offset: 41294
+          line: 441
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1116,5 +1130,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8154ada84b3d3b6bf7d6c37342c637c60b544cb8231b4b682823dc1ea44d4dd4"
-  generated_content_sha256: "sha256:6f86b5f94be9c981bd26e4e40a9c4b3777ccd66b67a035dac712af03afbb7c41"
+    sha256: "sha256:65238d5bcd3ceb04f102fb12b1c21bb34d169e071530a43c0be302c374bf4301"
+  generated_content_sha256: "sha256:85d29150a606d00fbd344ad52b07f4583b4f58863c3fbc905a9ffcf7d5e444cd"

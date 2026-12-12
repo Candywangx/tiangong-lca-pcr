@@ -5,7 +5,7 @@ status: candidate
 sync_with: pcr.zh-CN.md
 ---
 
-# Public administrative services related to the distributive and catering trades, hotels and restaurants
+# Chicago’s first full retail food establishment licence issuance for a seated restaurant
 
 ## 1. Scope and Applicability
 
@@ -332,9 +332,9 @@ For actual purchased taxi travel, compute passenger distance with documented rid
 
 ###### Fossil carbon dioxide to air from agency vehicle gasoline combustion (`inspection_vehicle_fossil_co2`)
 
-Use measured combustion or a compatible tailpipe factor with actual attributed gasoline. Exclude embodied fuel supply and outsourced travel emissions from this direct exchange.
+Use measured combustion or a compatible tailpipe factor with actual attributed gasoline. Exclude embodied fuel supply and outsourced travel emissions from this direct exchange. Use this elementary flow in kg for fossil CO₂ emitted to unspecified air. When the release compartment is documented more specifically, use a verified flow for that compartment. Check the separately modelled activity for other material combustion emissions and account for each in a distinct exchange or in the complete process that covers it.
 
-- Selected flow: Fossil carbon dioxide to air from agency vehicle gasoline combustion
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -434,9 +434,9 @@ Determine the sewer-bound volume from discharge data or a supported physical bal
 
 ###### Fossil carbon dioxide to air from office gas combustion (`licensing_office_gas_fossil_co2`)
 
-Use actual attributed stationary gas and compatible direct-gas combustion evidence. Differentiate the purchased fuel chain, purchased heat and actual direct releases.
+Use actual attributed stationary gas and compatible direct-gas combustion evidence. Differentiate the purchased fuel chain, purchased heat and actual direct releases. Use this elementary flow in kg for fossil CO₂ emitted to unspecified air. When the release compartment is documented more specifically, use a verified flow for that compartment. Check the separately modelled activity for other material combustion emissions and account for each in a distinct exchange or in the complete process that covers it.
 
-- Selected flow: Fossil carbon dioxide to air from office gas combustion
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)

@@ -548,10 +548,12 @@ process_inventory:
       elementary:
         - row_id: boiler_fossil_co2
           role: "Carbon dioxide, fossil, emitted to air by office gas boiler"
-          name: "Carbon dioxide, fossil, emitted to air by office gas boiler"
+          name: "carbon dioxide (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "For qualifying onsite combustion quantify atmospheric fossil CO₂ using the attributed gas load and documented compatible factor. Add other measured or material pollutants as separate elementary exchanges."
+          description: "For qualifying onsite combustion quantify atmospheric fossil CO₂ using the attributed gas load and documented compatible factor. Add other measured or material pollutants as separate elementary exchanges. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory."
           amount:
             expression: "Attributable quantity from cp_office per reference flow."
             value_mode: "calculated_value"
@@ -563,8 +565,7 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_office
               source_ids:
-                - fc-annual-2025-26
-                - eu-pef-2021
+                - epa-ghg-hub-2024
             ranges: []
 allocation_rules:
   - rule_id: case_direct
@@ -815,8 +816,8 @@ validation_rules:
       - eu-pef-2021
       - itu-l1410-2024
 published_dataset_profile:
-  dataset_role: "Gate-bounded foreground inventory of an authority licensing service"
-  downstream_use: "One item of the eligible licensing service in an upstream or standalone LCA with the same functional qualifiers"
+  dataset_role: "secondary_dataset representing case-level Forestry Commission administration through first issue of a woodland tree felling licence"
+  downstream_use: "Link one qualifying first-issue service as an administrative input in a downstream woodland management or project LCA, or assess that service in a standalone study. Match the jurisdiction, statutory route, issue evidence and workflow scope."
   allowed_use: "Comparable Forestry Commission first-issue service of an evidenced historical or contemporary workflow with case-level foreground boundaries and separate physical supplies"
   excluded_use: "Proxy for all forestry or 91131 administration, resource factors from the 2018 approval map, timber production, general environmental consent or control after issue"
   required_metadata: "Jurisdiction, legal and workflow edition, case and authorization key, approved scope, issue availability evidence and channel, actual conditions/work, periods and cohort, shared driver and supplier coverage"
@@ -863,9 +864,13 @@ data_sources:
     type: "standard"
     reference: "ITU-T Recommendation L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
     used_for: "Disjoint ICT hosting, supplier operations, equipment and covered stages; no numerical defaults."
+  - id: "epa-ghg-hub-2024"
+    type: "method_factor"
+    reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
+    used_for: "Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:19dc94f3281e8148ecbde17d72eea166477e62cabed925ea758a93763de70c02"
+  source_sha256: "sha256:62d27b9d9a79293d9a7159cb781c421f69567e6fba1a9a735c08b6c1b23825e6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5846"
@@ -916,15 +921,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27289"
+    - unit_id: "normative_27590"
       family: "allocation"
       span:
         start:
-          offset: 27289
+          offset: 27590
           line: 417
           column: 1
         end:
-          offset: 29981
+          offset: 30282
           line: 426
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| case_direct | dedicated qualifying administrative work | Assign authority and commissioned work to the beneficiary case from linked records, including intake corrections and field checks. Subdivide distinct activities and outputs first. Treat a true independent authorization issued from the same dossier as a separate output. If a material component remains inseparable on physical evidence, withhold a qualifying dataset. | fc-tree-felling-2025, eu-pef-2021 |\n| non_issue_case | refused, withdrawn, pending and repeated records | Keep refused and withdrawn case work as separately recorded regulatory work with zero qualifying output. Preserve its shares in every shared driver. Record pending work with an opening and closing case ledger and carry linked quantities to the period of first issue only if completed. Link corrections and resubmissions still inside the initial licence lineage to the same result. Disclose and reconcile distinct later cases and unlinked overhead separately without recasting any negative outcome as a licence. | uk-forestry-act-1967, fc-tree-felling-2025, fc-flo-2025, eu-pef-2021 |\n| pool_partition | shared transport, site, consultation and digital pools | For each measured period and compatible exchange, use the causally relevant driver covering every user before summing the issued-case shares. Use officer minutes for shared review sessions and case-support tasks, leg distances and passengers for transport, metered demand or connected-load time for electricity, occupancy and floor area for thermal/site pools, and compute time, capacity-time or documented load metrics for digital pools. Subdivide heterogeneous workloads and cover common work, idle or unassigned shares explicitly. Use a supplier composite only if all included activities and stages are declared, partitioned once and compatible. | fc-tree-felling-2025, fc-annual-2025-26, eu-pef-2021, itu-l1410-2024 |\n| asset_life | full lifetime and end-of-life partition | Across all users and both qualifying and other uses, reconcile each relevant asset's full useful-life workload against the same driver for the cohort. Use actual or documented forward lifetime asset-use time, office area-time, or vehicle lifetime distance for the corresponding stage. Apply the share to manufacture, maintenance, replacements and end of life. Track the numerator and denominator per stage if activity or life differs. Avoid double-counting supplier hardware, facilities, use-phase energy or treatment already present in another dataset. | fc-annual-2025-26, eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -944,11 +949,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27289
+              offset: 27590
               line: 417
               column: 1
             end:
-              offset: 27329
+              offset: 27630
               line: 417
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -964,15 +969,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41791"
+    - unit_id: "normative_42092"
       family: "validation"
       span:
         start:
-          offset: 41791
+          offset: 42092
           line: 461
           column: 1
         end:
-          offset: 43473
+          offset: 43774
           line: 470
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_output | reference flow and completion cohort | Reject a reference without one item for a first-approved Forestry Commission woodland licence with evidence that the licence and its first issue notice were made available. Validate date/edition scope and stable case-to-authorization lineage including repeated polygons, corrections, permits and channels. | uk-forestry-act-1967, fc-flo-2025, fc-felling-case |\n| validate_intermediate | linked regulatory process | Check that the validated dossier and assessed record match the corresponding handovers and conserve amounts on both sides. Verify qualifying maps, scope and conditions, actual consultation and field status and the independently modelled or excluded adjacent decisions. | fc-tree-felling-2025, fc-public-register, fc-flo-2025 |\n| validate_quantities | foreground physical exchanges | Check direction, dimensions, source-to-row conversions, provider boundary and data coverage. One exchange per row. Assert conditional flows only with evidence. Quantify missing relevant flows or flag and withhold a qualified result if the material gap remains. | fc-tree-felling-2025, eu-pef-2021, itu-l1410-2024 |\n| validate_reconcile | shared pools and assets | Check driver coverage over all activities, refusal and withdrawal shares, full-life documented denominators, period carryover and attribution reconciliation. Reject material double counting or out-of-scope forestry operations, post-issue activity and separately delivered regulatory outputs. | fc-tree-felling-2025, fc-annual-2025-26, eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -992,11 +997,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41791
+              offset: 42092
               line: 461
               column: 1
             end:
-              offset: 41813
+              offset: 42114
               line: 461
               column: 23
           text: "## 9. Validation Rules"
@@ -1068,105 +1073,105 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "case_direct"
       identity_kind: "explicit"
-      unit_id: "normative_27289"
+      unit_id: "normative_27590"
       source_span:
         start:
-          offset: 27402
+          offset: 27703
           line: 421
           column: 1
         end:
-          offset: 27865
+          offset: 28166
           line: 421
           column: 464
     - pointer: "/allocation_rules/1"
       rule_id: "non_issue_case"
       identity_kind: "explicit"
-      unit_id: "normative_27289"
+      unit_id: "normative_27590"
       source_span:
         start:
-          offset: 27866
+          offset: 28167
           line: 422
           column: 1
         end:
-          offset: 28519
+          offset: 28820
           line: 422
           column: 654
     - pointer: "/allocation_rules/2"
       rule_id: "pool_partition"
       identity_kind: "explicit"
-      unit_id: "normative_27289"
+      unit_id: "normative_27590"
       source_span:
         start:
-          offset: 28520
+          offset: 28821
           line: 423
           column: 1
         end:
-          offset: 29317
+          offset: 29618
           line: 423
           column: 798
     - pointer: "/allocation_rules/3"
       rule_id: "asset_life"
       identity_kind: "explicit"
-      unit_id: "normative_27289"
+      unit_id: "normative_27590"
       source_span:
         start:
-          offset: 29318
+          offset: 29619
           line: 424
           column: 1
         end:
-          offset: 29979
+          offset: 30280
           line: 424
           column: 662
     - pointer: "/validation_rules/0"
       rule_id: "validate_output"
       identity_kind: "explicit"
-      unit_id: "normative_41791"
+      unit_id: "normative_42092"
       source_span:
         start:
-          offset: 41886
+          offset: 42187
           line: 465
           column: 1
         end:
-          offset: 42305
+          offset: 42606
           line: 465
           column: 420
     - pointer: "/validation_rules/1"
       rule_id: "validate_intermediate"
       identity_kind: "explicit"
-      unit_id: "normative_41791"
+      unit_id: "normative_42092"
       source_span:
         start:
-          offset: 42306
+          offset: 42607
           line: 466
           column: 1
         end:
-          offset: 42686
+          offset: 42987
           line: 466
           column: 381
     - pointer: "/validation_rules/2"
       rule_id: "validate_quantities"
       identity_kind: "explicit"
-      unit_id: "normative_41791"
+      unit_id: "normative_42092"
       source_span:
         start:
-          offset: 42687
+          offset: 42988
           line: 467
           column: 1
         end:
-          offset: 43057
+          offset: 43358
           line: 467
           column: 371
     - pointer: "/validation_rules/3"
       rule_id: "validate_reconcile"
       identity_kind: "explicit"
-      unit_id: "normative_41791"
+      unit_id: "normative_42092"
       source_span:
         start:
-          offset: 43058
+          offset: 43359
           line: 468
           column: 1
         end:
-          offset: 43471
+          offset: 43772
           line: 468
           column: 414
   diagnostics:
@@ -1196,26 +1201,26 @@ normative_context:
           column: 238
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27289"
+      unit_id: "normative_27590"
       source_span:
         start:
-          offset: 27289
+          offset: 27590
           line: 417
           column: 1
         end:
-          offset: 27329
+          offset: 27630
           line: 417
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41791"
+      unit_id: "normative_42092"
       source_span:
         start:
-          offset: 41791
+          offset: 42092
           line: 461
           column: 1
         end:
-          offset: 41813
+          offset: 42114
           line: 461
           column: 23
 projection_metadata:
@@ -1225,5 +1230,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:19dc94f3281e8148ecbde17d72eea166477e62cabed925ea758a93763de70c02"
-  generated_content_sha256: "sha256:5c293b7be0bb8a9a650f983c8171dd1fdf2f8314cd1e884d836d65bddef4f383"
+    sha256: "sha256:62d27b9d9a79293d9a7159cb781c421f69567e6fba1a9a735c08b6c1b23825e6"
+  generated_content_sha256: "sha256:0b2ca81c0f44d61acb072f4a300bd93f95ceb54dd96def29446715e2a2a9f314"

@@ -326,7 +326,7 @@ If actual new printing uses black toner, derive consumed mass from cartridge or 
 
 - Selected flow: Black laser printer toner
 - Flow property / unit: Mass / kg
-- Amount rule: Attributable quantity per reference flow from `cp_material`.
+- Amount rule: Use the consumed black toner mass shown in cartridge or service records. For a shared cartridge allocate its observed consumption by inspection print-job sides with comparable coverage, including reprints, and divide by eligible first reports.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
@@ -564,9 +564,9 @@ If the treatment is modelled as an explicit asset share, use actual asset dispos
 
 ###### Carbon dioxide, fossil (`office_fossil_co2`)
 
-For actually controlled and separately represented natural gas combustion, obtain fossil carbon dioxide mass using the matching gas specification, quantity, factor and compartment, or actual monitoring. Foreground supplier coverage must exclude equivalent combustion to avoid counting it twice.
+For actually controlled and separately represented natural gas combustion, obtain fossil carbon dioxide mass using the matching gas specification, quantity, factor and compartment, or actual monitoring. Foreground supplier coverage must exclude equivalent combustion to avoid counting it twice. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory.
 
-- Selected flow: Carbon dioxide, fossil
+- Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity per reference flow from `cp_facility`.
 - Value mode: `calculated_value`
@@ -575,7 +575,7 @@ For actually controlled and separately represented natural gas combustion, obtai
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_facility`
-- Sources:
+- Sources: `epa-ghg-hub-2024`
 
 ## 7. Allocation and Co-product Handling
 
@@ -610,7 +610,7 @@ For actually controlled and separately represented natural gas combustion, obtai
 | site_increment | inspection-induced site use | Use dedicated metering for work solely induced by the inspection. In shared zones compare the use with an evidenced like-for-like ordinary school baseline, with weather, opening hours and occupancy controlled where relevant. Reject unsupported or negative differences. Use only demonstrated increments and avoid double-counting separately metered equipment or ancillary operations. | cp_site, cp_ict | attributable school resource quantity | ec-pef-2021 |
 | pool_share | shared resource pools | Deduct direct traced quantities first. Multiply the positive or zero residual by the case’s matched driver divided by the positive total driver of every use of that same pool, including open, cancelled and other work. Sum allocated and explicitly outside portions to the actual pool quantity. | cp_ict, cp_trip, cp_site, cp_facility | allocated residual activity | itu-l1410-2024, ec-pef-2021 |
 | asset_share | laptop_share, office_stock_share, host_stock_share, retired_laptop | Multiply reference asset stock or treatment quantity by the case’s evidenced driver share of complete lifetime use or justified reserved capacity over complete life. Require reconciled historic, current, future and remaining shares. Link the same treatment only once even when a purchased asset process already includes treatment. | cp_asset | case-assigned stock or treatment share | itu-l1410-2024, ec-pef-2021 |
-| gas_exhaust | office_fossil_co2 | Where actual separately accounted foreground combustion applies, multiply the assigned natural gas quantity by a traceable matching factor in compatible units, or use valid direct measurements. Preserve the factor’s fuel composition, date, receiving compartment and operator scope and exclude combustion already covered by supplied heat. | cp_facility | direct fossil carbon dioxide mass |  |
+| gas_exhaust | office_fossil_co2 | Where actual separately accounted foreground combustion applies, multiply the assigned natural gas quantity by a traceable matching factor in compatible units, or use valid direct measurements. Preserve the factor’s fuel composition, date, receiving compartment and operator scope and exclude combustion already covered by supplied heat. | cp_facility | direct fossil carbon dioxide mass | epa-ghg-hub-2024 |
 
 ### Data Quality Requirements
 
@@ -654,3 +654,4 @@ For actually controlled and separately represented natural gas combustion, obtai
 | ofsted-accounts-2026 | official_guidance | [Ofsted Annual Report and Accounts 2025–26, Sustainability report and Appendix D](https://assets.publishing.service.gov.uk/media/6a7ae44d0a700895e2d7a07f/Ofsted_Annual_Report_and_Accounts_25_26_Accessible.pdf) | Institutional resource pools, travel modes, utilities, waste and ICT; no case-level quantities |
 | itu-l1410-2024 | standard | [ITU-T L.1410, November 2024, §§7.1.5, 7.2.3.5 and 7.3.3.9](https://www.itu.int/rec/T-REC-L.1410-202411-I/en) | ICT boundaries, asset life and physically justified allocation |
 | ec-pef-2021 | official_guidance | [European Commission Recommendation (EU) 2021/2279, Annex I §§4.4.3, 4.4.4 and 4.5](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230) | Transport parameters, capital goods relevance, subdivision and physical allocation |
+| epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |

@@ -1365,14 +1365,18 @@ test("buildGuidance returns structured rules for Agent data package construction
   assert.equal(guidance.readiness.usable_for_guidance, true);
 });
 
-test("buildGuidance redirects retired scaffold ids before attempting content access", () => {
+test("buildGuidance redirects retired scaffold ids before attempting content access", (t) => {
+  const root = createBoundRepositoryFixture("tiangong-pcr-retired-");
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  writePcrAliasFixture(root);
+  writeCoverageFixture(root);
   assert.throws(
-    () => buildGuidance({ root: repoRoot, pcrId: pilot99000PcrId }),
+    () => buildGuidance({ root, pcrId: scaffoldPcrId }),
     (error) => {
       assert.equal(field(error, "code"), "PCR_LEGACY_ID_REDIRECT");
-      assert.equal(errorDetails(error).source_pcr_id, pilot99000PcrId);
+      assert.equal(errorDetails(error).source_pcr_id, scaffoldPcrId);
       assert.equal(record(errorDetails(error).target).kind, "classification_coverage");
-      assert.match(string(errorDetails(error).next_command), /resolve --classification cpc:3\.0:99000/);
+      assert.match(string(errorDetails(error).next_command), /resolve --classification cpc:3\.0:92200/);
       return true;
     },
   );
@@ -1663,12 +1667,16 @@ test("read context rejects catalog drift between parsing declarations and captur
   }
 });
 
-test("validation redirects retired scaffold ids before attempting content access", () => {
+test("validation redirects retired scaffold ids before attempting content access", (t) => {
+  const root = createBoundRepositoryFixture("tiangong-pcr-retired-");
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  writePcrAliasFixture(root);
+  writeCoverageFixture(root);
   assert.throws(
-    () => validateDatasetAgainstGuidance({ root: repoRoot, pcrId: pilot99000PcrId, dataset: {} }),
+    () => validateDatasetAgainstGuidance({ root, pcrId: scaffoldPcrId, dataset: {} }),
     (error) => {
       assert.equal(field(error, "code"), "PCR_LEGACY_ID_REDIRECT");
-      assert.equal(errorDetails(error).source_pcr_path, pilot99000RelativePcrPath);
+      assert.equal(errorDetails(error).source_pcr_path, scaffoldRelativePcrPath);
       assert.equal(errorDetails(error).reason, "empty_scaffold_migration");
       return true;
     },

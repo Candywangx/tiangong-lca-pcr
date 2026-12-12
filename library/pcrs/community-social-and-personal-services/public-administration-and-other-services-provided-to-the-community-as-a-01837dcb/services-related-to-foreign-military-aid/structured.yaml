@@ -699,20 +699,28 @@ dataset_production:
 validation_rules:
   - rule_id: eligible_original_act
     applies_to: "reference product"
-    rule: "Count only a donor central-government eligible original grant with documented signed execution and matched first official donor disclosure. Reject proposals, undisclosed signatures, other-body notices as the sole disclosure evidence, revisions, duplicate versions and projects in implementation without case-matched original disclosure."
-    source_ids: []
+    rule: "Count only an eligible original grant of the donor central government with documented signed execution and matching first official donor disclosure. Reject proposals, undisclosed signatures, revisions, duplicates and grants with only an embassy or recipient notice. Reject implementation evidence as a substitute for the original disclosure."
+    source_ids:
+      - unsd-cpc-3-91230
+      - mofa-osa-guidelines-2023
+      - mofa-fiji-osa-2026
   - rule_id: administrative_only_inventory
     applies_to: "physical scope"
-    rule: "Verify that each included quantity derives from real documented administrative or initial publisher activity. Exclude financial transfer and implementation, aid items and any guessed operating quantities outside this service."
-    source_ids: []
+    rule: "Require records of actual donor administrative or initial publishing work for every included quantity. Reject transfers, aid implementation and physical aid items, and reject quantities inferred from programme remit or grant amount. Verify case quantities against physical activity records."
+    source_ids:
+      - mofa-osa-guidelines-2023
+      - mofa-osa-division-2023
+      - eu-pef-2021
   - rule_id: compatible_total_use
     applies_to: "allocation and normalized footprint"
-    rule: "Require matching boundaries and physical units and positive coverage of eligible outputs. Check complete compatible user counts, separation of stalled and unfinished cases, and non-overlap of purchased and constituent exchanges."
-    source_ids: []
+    rule: "Reject a normalized footprint if boundaries or physical units mismatch, the eligible count is nonpositive, shared use omits relevant users, stalled or unfinished cases are unreconciled, or purchased service and its constituent exchanges overlap."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
 published_dataset_profile:
-  dataset_role: "Foreground administrative service inventory for one original eligible national-government grant authorised, executed and initially disclosed for non-lethal foreign military aid."
-  downstream_use: "Compare resource use for matched donor central authority grant administration and first official disclosure."
-  allowed_use: "Case-linked donor central administrative and initial disclosure stages with the stated physical boundaries and evidence coverage."
+  dataset_role: "Upon publication, secondary_dataset for administration of one eligible original non-lethal national-government grant through first official donor disclosure of signed execution."
+  downstream_use: "Use one eligible grant-lineage unit for donor central-government administration in a downstream environmental inventory. Include covered publishing work once."
+  allowed_use: "Reuse only for a matched central-government programme, original grant, signed execution and first official donor disclosure with compatible verified administrative boundary and supplier coverage."
   excluded_use: "EU or embassy services, recipient administration, grant transfers, procurement, recipient use, operations, aid project materials and projections based on aggregate funding values."
   required_metadata: "Original eligible grant lineage, donor central programme role, execution and disclosure evidence, actual approval and legal effect chronology or evidenced gaps, measured administrative inputs and compatible cohort."
   required_quality_disclosure: "Actual administrative route, delivery scope, unknown work and asset use, publisher and authority coverage, overlapping and unassigned resources."
@@ -756,7 +764,7 @@ data_sources:
     used_for: "ITU-T L.1410 November 2024 §§7.1.5, 7.2.3.5 and 7.3.3.9. General ICT capital and operating-scope boundary and allocation using physical use. Does not give case technology or resource data."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:cdafb2c67f7348137a81e968bfb4591a14c8ba28014a0e9ff2a1b9fb0e90e7d4"
+  source_sha256: "sha256:d7bc0e2c7bee5d8235184d6eab27191724afae6dad062d29c6f8043b7e4ec700"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7723"
@@ -863,10 +871,10 @@ normative_context:
           line: 430
           column: 1
         end:
-          offset: 40098
+          offset: 40322
           line: 438
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | severity |\n| --- | --- | --- | --- |\n| eligible_original_act | reference product | Count only a donor central-government eligible original grant with documented signed execution and matched first official donor disclosure. Reject proposals, undisclosed signatures, other-body notices as the sole disclosure evidence, revisions, duplicate versions and projects in implementation without case-matched original disclosure. | error |\n| administrative_only_inventory | physical scope | Verify that each included quantity derives from real documented administrative or initial publisher activity. Exclude financial transfer and implementation, aid items and any guessed operating quantities outside this service. | error |\n| compatible_total_use | allocation and normalized footprint | Require matching boundaries and physical units and positive coverage of eligible outputs. Check complete compatible user counts, separation of stalled and unfinished cases, and non-overlap of purchased and constituent exchanges. | error |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| eligible_original_act | reference product | Count only an eligible original grant of the donor central government with documented signed execution and matching first official donor disclosure. Reject proposals, undisclosed signatures, revisions, duplicates and grants with only an embassy or recipient notice. Reject implementation evidence as a substitute for the original disclosure. | unsd-cpc-3-91230, mofa-osa-guidelines-2023, mofa-fiji-osa-2026 |\n| administrative_only_inventory | physical scope | Require records of actual donor administrative or initial publishing work for every included quantity. Reject transfers, aid implementation and physical aid items, and reject quantities inferred from programme remit or grant amount. Verify case quantities against physical activity records. | mofa-osa-guidelines-2023, mofa-osa-division-2023, eu-pef-2021 |\n| compatible_total_use | allocation and normalized footprint | Reject a normalized footprint if boundaries or physical units mismatch, the eligible count is nonpositive, shared use omits relevant users, stalled or unfinished cases are unreconciled, or purchased service and its constituent exchanges overlap. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1001,39 +1009,39 @@ normative_context:
       unit_id: "normative_39022"
       source_span:
         start:
-          offset: 39115
+          offset: 39117
           line: 434
           column: 1
         end:
-          offset: 39507
+          offset: 39571
           line: 434
-          column: 393
+          column: 455
     - pointer: "/validation_rules/1"
       rule_id: "administrative_only_inventory"
       identity_kind: "explicit"
       unit_id: "normative_39022"
       source_span:
         start:
-          offset: 39508
+          offset: 39572
           line: 435
           column: 1
         end:
-          offset: 39794
+          offset: 39979
           line: 435
-          column: 287
+          column: 408
     - pointer: "/validation_rules/2"
       rule_id: "compatible_total_use"
       identity_kind: "explicit"
       unit_id: "normative_39022"
       source_span:
         start:
-          offset: 39795
+          offset: 39980
           line: 436
           column: 1
         end:
-          offset: 40096
+          offset: 40320
           line: 436
-          column: 302
+          column: 341
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1090,5 +1098,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:cdafb2c67f7348137a81e968bfb4591a14c8ba28014a0e9ff2a1b9fb0e90e7d4"
-  generated_content_sha256: "sha256:93d50ca0c0846ef19c1c29548a6be66c0bde0702a372e3bf4f8600257e009a0b"
+    sha256: "sha256:d7bc0e2c7bee5d8235184d6eab27191724afae6dad062d29c6f8043b7e4ec700"
+  generated_content_sha256: "sha256:62afbab7e29c39e695c42db72a1d064850f022b21bc2a818b276c2c5e365862c"

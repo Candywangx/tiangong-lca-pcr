@@ -504,7 +504,7 @@ Allocate measured retired hardware mass only when the specific asset's actual tr
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
 | validate_earliest_compensable_positive | Earliest compensable week vs first week paid | Verify ordinary state coverage, authorized actual positive claimant issue for the first compensable week and distinct benefit-year key. Waiting credit and unresolved denial can precede ordinary continued payments without a first compensable-week issue. Do not include zero-net intercepts or offsets, no-output cases, ordinary later-payment administration or reissues. | eta-handbook-9050, edd-ui-certify, edd-ui-first-payment |
-| validate_release_and_branch | Actual payment route and custody of execution evidence | Match the two internal administrative record transfers and actual route proof to first payment. Test check dispatch separately from print or signature, and electronic actual release separately from a pending or rejected release. Isolate any actual separately commissioned service and distinguish claimant banking, clearing after issuance and other post-issue activities. | eta-claimant-status, edd-ui-certify, edd-ui-first-payment |
+| validate_release_and_branch | Actual payment route and custody of execution evidence | Match the two internal administrative records to the approved first compensable week and to EDD or its authorized issuer’s evidence of actual positive release on the observed route. For electronic delivery require an executed release status. For a check require actual dispatch. Reject instructions still pending, rejected transactions, printed but unsent checks and duplicated releases as completed issuances. Track any separately commissioned work and keep later clearing and claimant banking outside the boundary. | eta-handbook-9050, eta-claimant-status, edd-ui-first-payment |
 | validate_public_stats_limits | Observed and projected reporting scope | Check May 2026 Table 2 original year and row: 2024 calendar First Payments 1,014,774. Footnote (a) follows New Claims. Do not normalize from this figure or substitute forecast-labelled columns, regulatory report counts, claimant headcounts, certification counts, number of compensated weeks or payment dollars. | edd-ui-fund-may2026, eta-handbook-9050 |
 | validate_atomic_and_full_life | Quantities, media, sharing and no-output work | Check atomic units, stock/disposal and attributable stage consumption, pool coverage, life-use denominator and closed or outstanding relation to N. Verify only observed flows and supplier boundaries, with candidate identity gaps, state route differences, and no separate data for transfer dollars or post-gate activity. | eu-pef-2021, itu-l1410-2024, edd-ui-first-payment |
 
@@ -512,8 +512,8 @@ Allocate measured retired hardware mass only when the specific asset's actual tr
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Foreground California regular state UI first compensable week first positive issuance administration |
-| downstream_use | Studies of matched government claim administration and their documented service stages, routes and periods |
+| dataset_role | secondary_dataset |
+| downstream_use | Use the per-case inventory as a public administrative input in a broader study of California regular state UI, or compare first-payment cohorts with equivalent first compensable week rules, periods, routes and issuer scopes. |
 | allowed_use | Combine with a compatible observed case boundary and actual week-level issuance and provider evidence |
 | excluded_use | Whole UI programme statistics, other benefit programmes, training, claims-side banking or the environmental impact of transfers or claimant spending |
 | required_metadata | Applicable California programme and claimant stratum, documented claim-week–first-issue link, actual release channel, scope and period, asset and other provider boundaries |

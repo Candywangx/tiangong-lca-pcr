@@ -5,7 +5,7 @@ status: candidate
 sync_with: pcr.en-US.md
 ---
 
-# 中学后非高等技术和职业教育服务
+# 爱尔兰 Cork College of FET Horticulture 1 中学毕业后证书课程
 
 ## 1. 范围与适用性
 

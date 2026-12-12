@@ -703,19 +703,25 @@ dataset_production:
 validation_rules:
   - rule_id: valid_authoritative_case
     applies_to: "reference product"
-    rule: "Require positive operative authority decision and evidence of its first authoritative record for the distinct eligible dossier. Reject counting mere recommendation, distinct camper planning, cash transfer, duplicate publicity and subsequent grant agreement as outputs of this method."
-    source_ids: []
+    rule: "Reject an output without a distinct eligible dossier, an operative positive decision by the competent authority and evidence of its first authoritative recording. Reject a panel recommendation, separate campground planning, cash transfer, duplicate publicity or a subsequent grant agreement counted as an approval."
+    source_ids:
+      - mbie-tif-applicant-guide
+      - mbie-round7-recipients
+      - kaipara-dec-camper
   - rule_id: auditable_pool_and_cohort
     applies_to: "normalization and physical shares"
-    rule: "Require provenance, compatible period and units, positive eligible count for unit inventory, all uses in case allocation pools, exactly-once case and failed-work handling and separately reconciled unknowns."
-    source_ids: []
+    rule: "Reject a per-approval inventory without a traceable positive count for the declared cohort, compatible resource periods and units, or a physical allocation denominator covering all users of each pool. Reconcile duplicate cases, unsuccessful work and unknown balances before using the result."
+    source_ids:
+      - eu-pef-2021
   - rule_id: actual_administrative_exchanges
     applies_to: "inputs and waste"
-    rule: "Require a traceable resource or supplier profile of evidenced government administrative activities. Verify separability from construction, recipient works and routine on-site facility service. A dollar or infrastructure quantity basis cannot substitute for physical operation evidence."
-    source_ids: []
+    rule: "Reject material exchanges without traceable records of authority activity or a scoped supplier inventory. Reject quantities inferred from award value or from funded construction, recipient work or routine amenity operation. Attribute only materially relevant resource use evidenced within the administrative boundary."
+    source_ids:
+      - mbie-tif-applicant-guide
+      - eu-pef-2021
 published_dataset_profile:
-  dataset_role: "Foreground administrative service for one authoritatively recorded TIF Round 7 visitor-amenity grant approval."
-  downstream_use: "Compare resource use for corresponding New Zealand Round 7 public tourism grant cohorts and competent decision routes."
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use the per-approval inventory as a public administration input in a broader study of equivalent New Zealand TIF Round 7 visitor-amenity cases, or compare cohorts with matched decision authority and supplier stages."
   allowed_use: "Eligible local visitor-pressure public amenity approval and first authoritative award recording, at evidenced resource boundary."
   excluded_use: "Budget-to-impact calculation, public sanitation operation, tourist services, funded infrastructure or long-term asset operation, other rounds, programme planning or downstream payments."
   required_metadata: "Case lineage, round, visitor-pressure purpose, eligibility and authority evidence, decision and record chronology, actual modality and coverage, cohort and missing data."
@@ -764,7 +770,7 @@ data_sources:
     used_for: "ITU-T L.1410 November 2024, §§7.1.5, 7.2.3.5 and 7.3.3.9. Supports relevant ICT use, physical resource boundaries and long-life attribution, without supplying historical programme data."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:08c3a57a41c50008b82568d8503e495238e23ed2494d88fb54c611f4ae06dff3"
+  source_sha256: "sha256:c2743cd315481bbe9c2c744b9df54f3e882e17b59e27393261936e00887b4dc2"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6772"
@@ -871,10 +877,10 @@ normative_context:
           line: 424
           column: 1
         end:
-          offset: 39624
+          offset: 39875
           line: 432
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | severity |\n| --- | --- | --- | --- |\n| valid_authoritative_case | reference product | Require positive operative authority decision and evidence of its first authoritative record for the distinct eligible dossier. Reject counting mere recommendation, distinct camper planning, cash transfer, duplicate publicity and subsequent grant agreement as outputs of this method. | error |\n| auditable_pool_and_cohort | normalization and physical shares | Require provenance, compatible period and units, positive eligible count for unit inventory, all uses in case allocation pools, exactly-once case and failed-work handling and separately reconciled unknowns. | error |\n| actual_administrative_exchanges | inputs and waste | Require a traceable resource or supplier profile of evidenced government administrative activities. Verify separability from construction, recipient works and routine on-site facility service. A dollar or infrastructure quantity basis cannot substitute for physical operation evidence. | error |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| valid_authoritative_case | reference product | Reject an output without a distinct eligible dossier, an operative positive decision by the competent authority and evidence of its first authoritative recording. Reject a panel recommendation, separate campground planning, cash transfer, duplicate publicity or a subsequent grant agreement counted as an approval. | mbie-tif-applicant-guide, mbie-round7-recipients, kaipara-dec-camper |\n| auditable_pool_and_cohort | normalization and physical shares | Reject a per-approval inventory without a traceable positive count for the declared cohort, compatible resource periods and units, or a physical allocation denominator covering all users of each pool. Reconcile duplicate cases, unsuccessful work and unknown balances before using the result. | eu-pef-2021 |\n| actual_administrative_exchanges | inputs and waste | Reject material exchanges without traceable records of authority activity or a scoped supplier inventory. Reject quantities inferred from award value or from funded construction, recipient work or routine amenity operation. Attribute only materially relevant resource use evidenced within the administrative boundary. | mbie-tif-applicant-guide, eu-pef-2021 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1009,39 +1015,39 @@ normative_context:
       unit_id: "normative_38553"
       source_span:
         start:
-          offset: 38646
+          offset: 38648
           line: 428
           column: 1
         end:
-          offset: 38988
+          offset: 39084
           line: 428
-          column: 343
+          column: 437
     - pointer: "/validation_rules/1"
       rule_id: "auditable_pool_and_cohort"
       identity_kind: "explicit"
       unit_id: "normative_38553"
       source_span:
         start:
-          offset: 38989
+          offset: 39085
           line: 429
           column: 1
         end:
-          offset: 39271
+          offset: 39458
           line: 429
-          column: 283
+          column: 374
     - pointer: "/validation_rules/2"
       rule_id: "actual_administrative_exchanges"
       identity_kind: "explicit"
       unit_id: "normative_38553"
       source_span:
         start:
-          offset: 39272
+          offset: 39459
           line: 430
           column: 1
         end:
-          offset: 39622
+          offset: 39873
           line: 430
-          column: 351
+          column: 415
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1098,5 +1104,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:08c3a57a41c50008b82568d8503e495238e23ed2494d88fb54c611f4ae06dff3"
-  generated_content_sha256: "sha256:ea505280b7f1dcbc2b1e30506e99a5b8e67ec18bc3ddd0d1594c88b629cc5441"
+    sha256: "sha256:c2743cd315481bbe9c2c744b9df54f3e882e17b59e27393261936e00887b4dc2"
+  generated_content_sha256: "sha256:3f210fb6c45a81d076293623a3a8ea8fd888abd6e508e0d0cc79c14eee2c8e2e"
