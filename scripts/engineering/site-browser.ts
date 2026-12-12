@@ -254,7 +254,48 @@ function observeSiteRequests(page:Page,context:{engine:SiteBrowserEngine;viewpor
  page.on('request',started);page.on('response',response);page.on('requestfailed',failed);
  return {setPhase(value:string){phase=value;},stop(){page.off('request',started);page.off('response',response);page.off('requestfailed',failed);}};
 }
-interface BrowserEvidence {engine:string;engineVersion:string;viewport:string;route:SiteRoute;assertions:string[];errors:string[];ignoredPrefetchAborts:string[];requestFailures:CancelledRequest[];prefetchUrls:string[];screenshot:string;screenshots?:string[];diagnosticError?:string;search?:{query:string;hits:number;workerUrls:string[]};failure?:string}
+interface BrowserEvidence {engine:string;engineVersion:string;viewport:string;route:SiteRoute;assertions:string[];errors:string[];ignoredPrefetchAborts:string[];requestFailures:CancelledRequest[];prefetchUrls:string[];screenshot:string;screenshots?:string[];diagnosticError?:string;search?:{query:string;hits:number;workerUrls:string[];phase?:string};failure?:string;consoleErrors?:{text:string;url:string}[];omittedConsoleErrors?:number;searchFailureDiagnostics?:SiteSearchFailureDiagnostics}
+export type FailureObservation<T>={status:'observed';value:T}|{status:'unavailable';reason:'timeout'|'evaluation-failed'};
+export interface SiteSearchFailureDiagnostics {
+ schema:'tiangong-pcr.site-search-failure.v1';
+ page:FailureObservation<{path:string;language:string;visibility:string;query:string|null;footerCount:number;errorCount:number;optionCount:number;status:string[]}>;
+ workers:{path:string;observation:FailureObservation<{resources:{path:string;initiatorType:string;startTimeMs:number;durationMs:number;responseStartMs:number;responseEndMs:number;transferBytes:number;decodedBytes:number}[]}>}[];
+}
+/** Failure-only observation; its fixed bound cannot extend or replace acceptance. */
+export async function observeSiteFailure<T>(read:()=>Promise<T>,budgetMs=2000):Promise<FailureObservation<T>> {
+ if(!Number.isInteger(budgetMs)||budgetMs<1||budgetMs>2000)throw Error('Invalid diagnostic observation budget.');
+ let timer:ReturnType<typeof setTimeout>|undefined;
+ try{return await Promise.race([
+  Promise.resolve().then(read).then(value=>({status:'observed',value}) as const,()=>({status:'unavailable',reason:'evaluation-failed'}) as const),
+  new Promise<FailureObservation<T>>(resolve=>{timer=setTimeout(()=>resolve({status:'unavailable',reason:'timeout'}),budgetMs);}),
+ ]);}finally{if(timer!==undefined)clearTimeout(timer);}
+}
+/** Preserve the original failure first. Optional diagnostics cannot make it pass. */
+export function recordSiteBrowserFailure(evidence:BrowserEvidence,error:unknown,consoleErrors:readonly {text:string;url:string}[],errorsAlreadyChecked=false):void {
+ evidence.failure=message(error)||'Browser case failed without an error message.';
+ const bounded=consoleErrors.slice(0,32).map(row=>({text:row.text.slice(0,4096),url:row.url.slice(0,2048)}));
+ evidence.consoleErrors=bounded;evidence.omittedConsoleErrors=consoleErrors.length-bounded.length;
+ if(!errorsAlreadyChecked){try{assertSiteBrowserErrors(evidence,bounded);}catch{/* Errors stay fatal in this already-failed case; retain its original reason. */}}
+}
+function diagnosticPath(value:string):string {try{const url=new URL(value);return ['http:','https:'].includes(url.protocol)?url.pathname.slice(0,512):'[non-http]';}catch{return '[invalid-url]';}}
+export async function captureSiteSearchFailure(page:Page,evidence:BrowserEvidence):Promise<void> {
+ if(!evidence.search)return;
+ const pageState=observeSiteFailure(()=>page.evaluate(()=>{
+  const dialog=document.querySelector('[data-pcr-search]'),input=dialog?.querySelector<HTMLInputElement>('[role="combobox"]');
+  return {path:location.pathname.slice(0,512),language:document.documentElement.lang.slice(0,64),visibility:document.visibilityState,
+   query:input?.value.slice(0,1024)??null,footerCount:dialog?.querySelectorAll('.pcr-search-footer').length??0,errorCount:dialog?.querySelectorAll('.pcr-search-error').length??0,
+   optionCount:dialog?.querySelectorAll('[role="option"]').length??0,status:Array.from(dialog?.querySelectorAll('[role="status"],[role="alert"]')??[]).slice(0,4).map(node=>(node.textContent??'').slice(0,1024))};
+ }));
+ const workers=page.workers().slice(0,2).map(async worker=>({path:diagnosticPath(worker.url()),observation:await observeSiteFailure(()=>worker.evaluate(()=>({
+  resources:performance.getEntriesByType('resource').slice(-32).map(entry=>{
+   const row=entry as PerformanceResourceTiming;
+   let path='[invalid-url]';try{const url=new URL(row.name);path=['http:','https:'].includes(url.protocol)?url.pathname.slice(0,512):'[non-http]';}catch{}
+   return {path,initiatorType:row.initiatorType.slice(0,64),startTimeMs:row.startTime,durationMs:row.duration,responseStartMs:row.responseStart,responseEndMs:row.responseEnd,transferBytes:row.transferSize,decodedBytes:row.decodedBodySize};
+  }),
+ })))}));
+ const [observedPage,observedWorkers]=await Promise.all([pageState,Promise.all(workers)]);
+ evidence.searchFailureDiagnostics={schema:'tiangong-pcr.site-search-failure.v1',page:observedPage,workers:observedWorkers};
+}
 /** Apply the unchanged fatal-error policy to the complete observed case evidence. */
 export function assertSiteBrowserErrors(evidence:BrowserEvidence,consoleErrors:readonly {text:string;url:string}[]):void {
  for(const request of evidence.requestFailures){if(isCancelledSitePrefetch(request,evidence.prefetchUrls))evidence.ignoredPrefetchAborts.push(request.url);else evidence.errors.push(`requestfailed: ${request.reason}: ${request.method} ${request.url}`);}
@@ -327,16 +368,16 @@ async function checkPage(page:Page,origin:string,route:SiteRoute,viewport:string
   if(viewport==='mobile'){await page.locator('#nd-sidebar-mobile').getByRole('button',{name:expectedLocale==='zh'?'关闭侧栏':'Close sidebar',exact:true}).click();await page.locator('#nd-sidebar-mobile').waitFor({state:'hidden'});evidence.assertions.push('mobile sidebar opens and closes');}
  }
 }
-async function checkSearch(page:Page,route:SiteRoute,evidence:BrowserEvidence){
+export async function checkSearch(page:Page,route:SiteRoute,evidence:BrowserEvidence){
  const locale=route.locale==='zh'?'zh':'en',heading=await page.locator('h1').first().innerText();
  const query=locale==='zh'?(heading.match(/[\p{Script=Han}]{2,}/u)?.[0].slice(0,2)??'产品'):(heading.match(/[A-Za-z]{3,}/u)?.[0]??'PCR');
- const workers:string[]=[];evidence.search={query,hits:0,workerUrls:workers};page.on('worker',worker=>workers.push(worker.url()));
+ const workers:string[]=[];evidence.search={query,hits:0,workerUrls:workers,phase:'opening'};page.on('worker',worker=>workers.push(worker.url()));
  const triggers=page.locator('button[data-search], button[data-search-full]');let clicked=false;for(let i=0;i<await triggers.count();i++){const trigger=triggers.nth(i);if(await trigger.evaluate(button=>{const rect=button.getBoundingClientRect();const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);return rect.width>0&&rect.height>0&&hit!==null&&button.contains(hit);})){await trigger.click();clicked=true;break;}}assert.ok(clicked,'No unobstructed search trigger');
  const dialog=page.locator('[data-pcr-search]');await dialog.waitFor({state:'visible'});await page.getByLabel(locale==='zh'?'搜索 PCR、领域或关键词…':'Search PCRs, domains, or keywords…',{exact:true}).fill(query);
- await page.waitForFunction(()=>{const dialog=document.querySelector('[data-pcr-search]');return !!dialog?.querySelector('.pcr-search-footer, .pcr-search-error')||/^(没有匹配的 PCR|No PCR matches)/u.test(dialog?.querySelector('[role="status"]')?.textContent??'');},{},{timeout:45_000});assert.ok(await dialog.locator('.pcr-search-footer').count(),`Search returned no results for ${query}: ${await dialog.innerText()}`);const options=dialog.getByRole('listbox').getByRole('option');const hits=await options.count();assert.ok(hits>0,'Search must return actual result options');assert.ok(workers.some(url=>new URL(url,page.url()).href===new URL('/generated/search-worker.mjs',page.url()).href),'Search must use the emitted Worker');
+ evidence.search.phase='awaiting-terminal-state';await page.waitForFunction(()=>{const dialog=document.querySelector('[data-pcr-search]');return !!dialog?.querySelector('.pcr-search-footer, .pcr-search-error')||/^(没有匹配的 PCR|No PCR matches)/u.test(dialog?.querySelector('[role="status"]')?.textContent??'');},{},{timeout:45_000});assert.ok(await dialog.locator('.pcr-search-footer').count(),`Search returned no results for ${query}: ${await dialog.innerText()}`);const options=dialog.getByRole('listbox').getByRole('option');const hits=await options.count();assert.ok(hits>0,'Search must return actual result options');assert.ok(workers.some(url=>new URL(url,page.url()).href===new URL('/generated/search-worker.mjs',page.url()).href),'Search must use the emitted Worker');
  assert.doesNotMatch((await options.allTextContents()).join('\n'),/<\/?mark>/u,'Search titles must not display injected highlight markup');
  const input=dialog.getByRole('combobox');await input.press('ArrowDown');const active=await input.getAttribute('aria-activedescendant');assert.ok(active,'Keyboard search must identify an active result');assert.equal(await options.evaluateAll((items,id)=>items.filter(item=>item.id===id&&item.getAttribute('aria-selected')==='true').length,active),1,'Active search result must be a selected option');
- evidence.search={query,hits,workerUrls:workers};evidence.assertions.push('emitted Worker returns semantic search options without injected markup','keyboard search selects an accessible option');const origin=new URL(page.url()).origin;await options.first().click();await page.waitForLoadState('networkidle');assert.equal(new URL(page.url()).origin,origin);assert.ok(new URL(page.url()).pathname.startsWith(`/${locale}/docs/`));await page.locator('h1').first().waitFor();evidence.assertions.push('search result navigation');
+ evidence.search={query,hits,workerUrls:workers,phase:'result-navigation'};evidence.assertions.push('emitted Worker returns semantic search options without injected markup','keyboard search selects an accessible option');const origin=new URL(page.url()).origin;await options.first().click();await page.waitForLoadState('networkidle');assert.equal(new URL(page.url()).origin,origin);assert.ok(new URL(page.url()).pathname.startsWith(`/${locale}/docs/`));await page.locator('h1').first().waitFor();evidence.assertions.push('search result navigation');
 }
 /** Exercise the shipped selector and neutral entry rather than a second implementation. */
 async function openLanguageSelector(page:Page):Promise<void> {
@@ -583,13 +624,13 @@ const samples=scanDownloads(exported,true);nativeSamples=samples.native;inlineSa
     for(const selected of [...nativeSamples,...inlineSamples.filter(item=>!nativeSamples.some(native=>native.name===item.name&&native.url===item.url&&native.route===item.route)).map(item=>({...item,transport:'inline' as const}))]){const evidence={engine:name,...await checkNativeDownload(browser,name,origin,selected,exported.root)};if(nativeSamples.some(item=>item.name===selected.name&&item.url===selected.url&&item.route===selected.route))nativeDownloads.push(evidence);if(inlineSamples.some(item=>item.name===selected.name&&item.url===selected.url&&item.route===selected.route)){inlineDownloads.push(evidence);if(selected.name==='manifest.yaml')inlineManifestDownloads.push(evidence);}}
     for(const [viewport,size] of [['desktop',{width:1440,height:1000}],['mobile',{width:390,height:844}]] as const){const context=await browser.newContext({viewport:size,locale:'zh-CN'});
     try {for(const route of exported.routes){const page=await context.newPage();const evidence:BrowserEvidence={engine:name,engineVersion:browser.version(),viewport,route,assertions:[],errors:[],ignoredPrefetchAborts:[],requestFailures:[],prefetchUrls:[],screenshot:`${name}-${viewport}-${route.locale}-${route.kind}.png`};results.push(evidence);
-     const consoleErrors:{text:string;url:string}[]=[],{requestFailures:failedRequests,prefetchUrls}=evidence;
+     const consoleErrors:{text:string;url:string}[]=[],{requestFailures:failedRequests,prefetchUrls}=evidence;let errorsAlreadyChecked=false;
      const trace=observeSiteRequests(page,{engine:name,viewport},failedRequests,prefetchUrls);
      page.on('pageerror',error=>evidence.errors.push('pageerror: '+error.message));page.on('console',event=>{if(event.type()==='error')consoleErrors.push({text:event.text(),url:event.location().url});});
      page.on('response',response=>{if(response.status()>=400)evidence.errors.push(`HTTP ${response.status()}: ${response.url()}`);});
-     try {await checkPage(page,origin,route,viewport,evidence,exported);evidence.screenshots=await captureSiteEvidence(page,report,evidence.screenshot);if(route.kind==='home'){trace.setPhase('home-guide-navigation');const guide=gettingStartedGuide(route.locale==='default'?'zh':route.locale);await page.locator('.pcr-hero-actions a[href="'+guide.url+'"]').click();await page.locator('#getting-started-content').waitFor();assert.equal(new URL(page.url()).pathname,guide.url);evidence.assertions.push('home entry navigates to corresponding documentation language');}if(route.kind==='guide')await checkGuideCounterpart(page,origin,route,evidence,trace.setPhase);if(route.kind==='pcr'||route.kind==='guide'){trace.setPhase('search');await checkSearch(page,route,evidence);}trace.setPhase('request-error-check');assertSiteBrowserErrors(evidence,consoleErrors);}
-     catch(error){evidence.failure=message(error);try{writeFileSync(path.join(report,evidence.screenshot+'.html'),await page.content());}catch(diagnostic){evidence.diagnosticError=message(diagnostic);}}
-     finally {try{if(!existsSync(path.join(report,evidence.screenshot)))evidence.screenshots=await captureSiteEvidence(page,report,evidence.screenshot);}catch(diagnostic){evidence.diagnosticError=message(diagnostic);if(!evidence.failure)throw diagnostic;}finally{trace.stop();await page.close();}}
+     try {await checkPage(page,origin,route,viewport,evidence,exported);evidence.screenshots=await captureSiteEvidence(page,report,evidence.screenshot);if(route.kind==='home'){trace.setPhase('home-guide-navigation');const guide=gettingStartedGuide(route.locale==='default'?'zh':route.locale);await page.locator('.pcr-hero-actions a[href="'+guide.url+'"]').click();await page.locator('#getting-started-content').waitFor();assert.equal(new URL(page.url()).pathname,guide.url);evidence.assertions.push('home entry navigates to corresponding documentation language');}if(route.kind==='guide')await checkGuideCounterpart(page,origin,route,evidence,trace.setPhase);if(route.kind==='pcr'||route.kind==='guide'){trace.setPhase('search');await checkSearch(page,route,evidence);}trace.setPhase('request-error-check');errorsAlreadyChecked=true;assertSiteBrowserErrors(evidence,consoleErrors);}
+     catch(error){recordSiteBrowserFailure(evidence,error,consoleErrors,errorsAlreadyChecked);try{await captureSiteSearchFailure(page,evidence);}catch{evidence.diagnosticError='Search failure metadata unavailable.';}try{writeFileSync(path.join(report,evidence.screenshot+'.html'),await page.content());}catch(diagnostic){evidence.diagnosticError=message(diagnostic);}}
+     finally {try{if(!existsSync(path.join(report,evidence.screenshot)))evidence.screenshots=await captureSiteEvidence(page,report,evidence.screenshot);}catch(diagnostic){evidence.diagnosticError=message(diagnostic);if(!evidence.failure)throw diagnostic;}finally{trace.stop();await page.close();if(evidence.failure)recordSiteBrowserFailure(evidence,evidence.failure,consoleErrors,true);}}
     }}finally{await context.close();}
     const documentPath=exported.routes.find(route=>route.kind==='pcr'&&route.locale==='en')?.path;
     assert.ok(documentPath,'Language qualification requires an English PCR document');

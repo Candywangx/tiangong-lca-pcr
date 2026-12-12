@@ -276,3 +276,31 @@ test('CAS server requires an explicit bound external store and leaves archive or
   f.put(rawPath.slice(1),raw.toString('utf8'));assert.throws(()=>inspectSiteExport(f.root),/zero static raw originals/);
  }finally{f.close();}
 });
+
+test('failed search cases preserve console and request diagnostics without replacing the primary failure', async () => {
+ const {recordSiteBrowserFailure}=await import('./site-browser.ts');
+ const evidence:Parameters<typeof recordSiteBrowserFailure>[0]={engine:'webkit',engineVersion:'27.2',viewport:'desktop',route:{kind:'guide',locale:'zh',path:'/zh/docs/getting-started/'},assertions:[],errors:[],ignoredPrefetchAborts:[],requestFailures:[{engine:'webkit',url:'http://127.0.0.1:1/generated/search/failed.json',reason:'connection refused',method:'GET',headers:{},resourceType:'fetch',isNavigationRequest:false}],prefetchUrls:[],screenshot:'fixture.png'};
+ recordSiteBrowserFailure(evidence,new Error('page.waitForFunction: Timeout 45000ms exceeded.'),[{text:'controlled worker console error',url:'http://127.0.0.1:1/generated/search-worker.mjs'}]);
+ assert.equal(evidence.failure,'page.waitForFunction: Timeout 45000ms exceeded.');
+ assert.ok(evidence.errors.some(error=>error.includes('controlled worker console error')));
+ assert.ok(evidence.errors.some(error=>error.includes('connection refused')));
+ assert.equal(evidence.consoleErrors?.length,1);assert.equal(evidence.omittedConsoleErrors,0);
+ const empty={...evidence,errors:[],requestFailures:[]};recordSiteBrowserFailure(empty,new Error(''),[]);assert.ok(empty.failure,'An empty Error message must remain a failed case.');
+ const count=evidence.errors.length;recordSiteBrowserFailure(evidence,new Error('original failure'),[{text:'controlled worker console error',url:'fixture'}],true);assert.equal(evidence.errors.length,count);
+ recordSiteBrowserFailure(evidence,evidence.failure,[{text:'controlled worker console error',url:'fixture'},{text:'observed during failure capture',url:'fixture'}],true);assert.equal(evidence.consoleErrors?.length,2);assert.equal(evidence.errors.length,count);
+});
+
+test('failed-case console observations are bounded and omitted messages stay explicit',async()=>{
+ const {recordSiteBrowserFailure}=await import('./site-browser.ts');
+ const evidence:Parameters<typeof recordSiteBrowserFailure>[0]={engine:'webkit',engineVersion:'27.2',viewport:'desktop',route:{kind:'guide',locale:'zh',path:'/zh/docs/getting-started/'},assertions:[],errors:[],ignoredPrefetchAborts:[],requestFailures:[],prefetchUrls:[],screenshot:'fixture.png'};
+ recordSiteBrowserFailure(evidence,new Error('failed'),Array.from({length:40},()=>({text:'x'.repeat(5000),url:'y'.repeat(3000)})));
+ assert.equal(evidence.consoleErrors?.length,32);assert.equal(evidence.consoleErrors?.[0]?.text.length,4096);assert.equal(evidence.consoleErrors?.[0]?.url.length,2048);assert.equal(evidence.omittedConsoleErrors,8);assert.equal(evidence.failure,'failed');
+});
+
+test('optional failure observations cannot hang or replace a qualification failure',async()=>{
+ const {observeSiteFailure}=await import('./site-browser.ts');
+ assert.deepEqual(await observeSiteFailure(async()=>({phase:'fixture'})),{status:'observed',value:{phase:'fixture'}});
+ assert.deepEqual(await observeSiteFailure(async()=>{throw Error('private diagnostic exception');}),{status:'unavailable',reason:'evaluation-failed'});
+ assert.deepEqual(await observeSiteFailure(()=>new Promise<never>(()=>{}),5),{status:'unavailable',reason:'timeout'});
+ await assert.rejects(observeSiteFailure(async()=>null,2001),/diagnostic observation budget/u);
+});
