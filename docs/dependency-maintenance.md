@@ -14,9 +14,9 @@ whenToUpdate:
 checkPaths:
   - .github/dependabot.yml
   - docs/dependency-maintenance.md
-lastReviewedAt: 2026-10-26
-lastReviewedCommit: 42ec3ae0b97a8cbf3a482cf1411d1765ccd5734a
-lastReviewedNote: "PCR #152: reviewed the exact @types/node >=25.0.0 ceiling in both existing npm updater entries and the Node 24 LTS revisit condition. Dependency/runtime pins, graph ownership, canonical authoring and full qualification/publication boundaries are unchanged; static checks do not claim hosted activation."
+lastReviewedAt: 2026-12-12
+lastReviewedCommit: 89d99286dcb3a7db62752f4e9e601f0d10dcbec1
+lastReviewedNote: "PCR #238: reviewed aged site-tool/type maintenance and bounded failed-search diagnostics; primary failures, exact source/seal identities, original acceptance deadlines, complete required qualification, raw originals and methodology/publication authority remain unchanged."
 ---
 
 # Dependency maintenance
@@ -106,3 +106,26 @@ Capability evidence: [multi-directory grouping](https://docs.github.com/en/code-
 [npm 12 support](https://github.com/dependabot/dependabot-core/blob/780c17e16ac2cd5b8e04a9e27fc2da4de6043290/npm_and_yarn/lib/dependabot/npm_and_yarn/npm_package_manager.rb#L27),
 [updater toolchain](https://github.com/dependabot/dependabot-core/blob/780c17e16ac2cd5b8e04a9e27fc2da4de6043290/npm_and_yarn/Dockerfile#L19)
 and [published ecosystem table](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories).
+
+## Site-tool and WebKit qualification (#238)
+
+The independent site graph advances only the six aged proposal versions:
+`@tailwindcss/postcss@4.3.5`, `tailwindcss@4.3.5`, `postcss@8.5.34`,
+`linkedom@0.18.15`, `@types/node@24.19.4` and `@types/react@19.3.3`.
+Registry timestamps checked on 2026-12-12 put every selected version beyond the
+existing seven-day cooldown. The newer PostCSS 8.5.35 and Playwright 1.66.0 were
+inside that window; Node types 25+ remain excluded. Root dependencies, npm 12.2.0,
+Node 24.19.0, Playwright 1.65.1 and its matching engines remain independently
+pinned. Site-tool maintenance does not silently upgrade the root test graph.
+
+The original #231 product at merge source
+`428d9e4946a8fd3f247d1749163c661982cf048b` remains an immutable historical input.
+Its Linux x64 WebKit failure was a desktop Chinese guide search for `开始` waiting
+45 seconds for terminal UI state after the Worker had launched. A fresh Linux
+arm64 replay of that exact sealed product, tool bytes and WebKit 27.2 passed all
+20 cases, including 24 search results for the same query. That observation does
+not locate the historical cause or qualify a different source. The original
+failed receipt stays failed. Candidate updates still need a fresh source-bound
+build, seal and complete required acceptance; old-artifact diagnostics cannot be
+relabeled as current release evidence. Private retained artifacts and captures
+stay in ignored task evidence and are not committed or uploaded by this task.

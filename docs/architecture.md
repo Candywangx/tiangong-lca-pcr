@@ -26,9 +26,9 @@ checkPaths:
   - .github/ISSUE_TEMPLATE/**
   - classifications/**
   - library/modules/**
-lastReviewedAt: 2026-12-07
-lastReviewedCommit: c0453d25e2f8df75996d320cfef8b63b975742a4
-lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate. PCR #215 reviewed the 0.4.16 forward recovery from immutable 0.4.15/d8: Node transport host is not authority, fixed protected GitHub OIDC claims remain, native Request transfer preserves one bounded raw stream despite the legacy body getter, and diagnostics retain only safe HTTP status/phase. Recovery is closed to the exact old source and unchanged four-field original table with a fresh schema2 full-reuse signature; post-flip real OIDC verification remains mandatory before stable channels. Canonical108/432, raw originals, offline dependency closure, v4 navigation and the sole accepted CPC HEAD policy are unchanged; no old tag/package overwrite or manual promotion."
+lastReviewedAt: 2026-12-12
+lastReviewedCommit: 89d99286dcb3a7db62752f4e9e601f0d10dcbec1
+lastReviewedNote: "PCR #238: reviewed aged site-tool/type maintenance and bounded failed-search diagnostics; primary failures, exact source/seal identities, original acceptance deadlines, complete required qualification, raw originals and methodology/publication authority remain unchanged."
 ---
 
 # PCR 资料库架构
@@ -601,3 +601,13 @@ review identities and dimensions. The generated projection and portable package
 are distinct from PCR catalog, category identity and publication history. Consumers
 independently pin the delivered artifact and reviewed Main source; package conformance
 is not scientific approval or study qualification.
+
+## Scoped site qualification maintenance (#238)
+
+The site npm graph's six aged tool/type updates remain independent of the pinned
+root runtime and browser graph. Browser failure capture now preserves bounded
+console and search/Worker observations while retaining the original primary
+failure, deadline and all source/seal/acceptance checks. These diagnostic records
+are not product, publication or methodology authority. See the [engineering
+contract](typescript-engineering.md#failed-search-case-evidence-238) and
+[dependency guide](dependency-maintenance.md#site-tool-and-webkit-qualification-238).

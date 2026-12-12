@@ -21,9 +21,9 @@ checkPaths:
   - tests/agent/**
   - scripts/engineering/**
   - .github/workflows/**
-lastReviewedAt: 2026-12-07
-lastReviewedCommit: 25afac6aed5d40a674622d52eab7fb7cd60279ec
-lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged."
+lastReviewedAt: 2026-12-12
+lastReviewedCommit: 89d99286dcb3a7db62752f4e9e601f0d10dcbec1
+lastReviewedNote: "PCR #238: reviewed aged site-tool/type maintenance and bounded failed-search diagnostics; primary failures, exact source/seal identities, original acceptance deadlines, complete required qualification, raw originals and methodology/publication authority remain unchanged."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md
@@ -632,3 +632,29 @@ Successive Goal runtime overlays compare both the original Goal baseline and the
 actual receiving runtime tree. They retain the original receipt behavior while
 restoring unchanged source-format markers and deleting legacy modules introduced
 by an intervening runtime; canonical PCR content remains outside the allowlist.
+
+## Failed search-case evidence (#238)
+
+The browser qualifier preserves the primary case failure before optional
+observation. Console diagnostics previously collected before a search timeout
+must not disappear merely because the later fatal-error assertion was not
+reached. Failed cases retain up to 32 console records (4,096 text characters and
+2,048 URL characters each) and an explicit omitted count. The last failure
+snapshot is refreshed after case closure. Existing request/prefetch and fatal
+console policies stay unchanged; an empty Error message also remains a failure.
+
+Only an already-failed search case receives the additional DOM state and Worker
+resource observations. They record locale, query, visibility, terminal controls,
+and at most two Workers with the last 32 completed resource entries. Resource
+URLs become bounded paths without query strings. Each parallel observation has
+a two-second bound and a fixed unavailable category; it cannot replace the
+failure or extend its acceptance deadline. Empty timing data does not prove that
+no request was pending. These records grant no source or artifact authority.
+
+The search acceptance remains the original 45-second wait followed by actual
+result, emitted Worker, keyboard-selection and navigation checks. No retry,
+synthetic success, error waiver or deadline increase is added. A real WebKit
+regression holds an actual Worker HTTP request through that complete 45-second
+wait and requires the original failure plus bounded console/Worker evidence.
+Controlled timing tests and historical sealed replays remain separate from fresh
+complete-source and current sealed-product qualification.
