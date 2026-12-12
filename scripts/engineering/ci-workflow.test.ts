@@ -43,6 +43,7 @@ test('only the generated root lock uses focused existence obligations while sema
   ['packages/pcr-docs/package-lock.json', ['pcr-consumption-contract', 'pcr-documentation-site']],
   ['builder/lib/markdown-projection.ts', ['normative-source-context', 'pcr-builder-contract']],
   ['scripts/engineering/ci-plan.ts', ['typescript-engineering']],
+  ['config/ci-review-evidence.json', ['typescript-engineering']],
   ['.github/workflows/validate.yml', ['pcr-bootstrap-contract', 'typescript-engineering']],
  ] as const) {
   assert.deepEqual(matching(filename).map(rule => text(rule.id)).sort(), [...expected].sort(), filename);

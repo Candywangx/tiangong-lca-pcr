@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -9,6 +9,7 @@ export interface QualificationDecision {
   readonly reason: string;
   readonly changedPaths: readonly string[];
   readonly changedPcrs: readonly string[];
+  readonly firstUnsupportedPath?: string;
 }
 export interface ChangeContext {
   readonly event: string;
@@ -16,6 +17,8 @@ export interface ChangeContext {
   readonly verifiedDiff: boolean;
   readonly paths: readonly string[];
   readonly forceFull?: boolean;
+  /** Populated only after checking the owned registry, Git modes and source references. */
+  readonly verifiedReviewPaths?: readonly string[];
 }
 export interface CiPlan extends QualificationDecision {
   readonly schema: 1;
@@ -54,17 +57,21 @@ export function classifyQualification(context: ChangeContext): QualificationDeci
   const changedPcrs = [...new Set(paths.flatMap(p => {
     const match = canonical.exec(p); return match ? [`library/pcrs/${match[1]}`] : [];
   }))].sort();
-  const full = (reason: string): QualificationDecision => ({ mode: 'full', reason, changedPaths: paths, changedPcrs });
+  const full = (reason: string, firstUnsupportedPath?: string): QualificationDecision => ({ mode: 'full', reason, changedPaths: paths, changedPcrs,
+    ...(firstUnsupportedPath ? { firstUnsupportedPath } : {}) });
   if (context.reusable || context.event === 'workflow_call') return full('reusable-release-qualification');
   if (context.forceFull) return full('forced-full-qualification');
   if (!['pull_request', 'push'].includes(context.event)) return full('unrecognized-or-manual-event');
   if (!context.verifiedDiff) return full('diff-not-proven');
   if (!paths.length) return full('empty-diff');
-  if (paths.some(p => p.includes('\\') || /[\u0000-\u0020\u007f]/u.test(p)
-    || path.posix.isAbsolute(p) || p.split('/').some(part => part === '..' || part === '.' || part === ''))) return full('unrecognized-path');
+  const invalid = paths.find(p => p.includes('\\') || /[\u0000-\u0020\u007f]/u.test(p)
+    || path.posix.isAbsolute(p) || p.split('/').some(part => part === '..' || part === '.' || part === ''));
+  if (invalid) return full('unrecognized-path', invalid);
+  const reviews = new Set(context.verifiedReviewPaths ?? []);
+  const isPrDocumentation = (p: string): boolean => isDocsOnlyPath(p) || reviews.has(p);
   const isDataPath = (p: string): boolean => canonical.test(p) || derived.has(p)
     || /^docs\/adr\/[0-9]{4}-[a-z0-9-]+\.md$/u.test(p);
-  if (context.event === 'pull_request' && changedPcrs.length && paths.every(p => isDataPath(p) || isDocsOnlyPath(p))) {
+  if (context.event === 'pull_request' && changedPcrs.length && paths.every(p => isDataPath(p) || isPrDocumentation(p))) {
     return { mode: 'pr-data', reason: 'pr-canonical-records-and-bounded-derived-data', changedPaths: paths, changedPcrs };
   }
   if (changedPcrs.length && paths.every(isDataPath)) {
@@ -73,13 +80,17 @@ export function classifyQualification(context: ChangeContext): QualificationDeci
   // PR-only reduced lanes never apply to main pushes, reusable releases, ADRs, web/docs-app,
   // dependencies, workflows, or engineering harnesses.
   if (context.event === 'pull_request') {
-    if (paths.every(isDocsOnlyPath)) return { mode: 'docs-only', reason: 'repository-docs-only-pr', changedPaths: paths, changedPcrs };
-    if (paths.every(isPrCodePath)) return { mode: 'pr-code', reason: 'non-web-non-release-code-pr', changedPaths: paths, changedPcrs };
+    if (paths.every(isPrDocumentation)) return { mode: 'docs-only', reason: 'repository-docs-only-pr', changedPaths: paths, changedPcrs };
+    if (paths.every(p => isPrCodePath(p) || reviews.has(p))) return { mode: 'pr-code', reason: 'non-web-non-release-code-pr', changedPaths: paths, changedPcrs };
   }
   if (!changedPcrs.length && paths.every(p => derived.has(p) || /^docs\/adr\/[0-9]{4}-[a-z0-9-]+\.md$/u.test(p))) {
     return full('no-selected-canonical-record');
   }
-  return full('code-shared-or-unknown-change');
+  // Explain the first path that prevents the otherwise applicable reduced lane.
+  const allowed = context.event === 'pull_request'
+    ? (p: string) => changedPcrs.length ? isDataPath(p) || isPrDocumentation(p) : isPrCodePath(p) || reviews.has(p)
+    : (p: string) => changedPcrs.length && isDataPath(p);
+  return full('code-shared-or-unknown-change', paths.find(p => !allowed(p)));
 }
 /** Reusable workflows receive declared inputs even for an empty legacy product
  * tag. Never infer the full release gate from the tag's truthiness. */
@@ -93,6 +104,45 @@ export function isReusableContext(value: string | undefined): boolean {
 }
 function git(root: string, args: readonly string[]): string {
   return execFileSync('git', [...args], { cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+}
+const reviewRegistry = 'config/ci-review-evidence.json';
+/** Registration is a reviewed source decision, not a declaration supplied by the
+ * PR's evidence. Editing the registry itself always selects full qualification.
+ * The reference check additionally catches accidental use as a code/test fixture. */
+export function verifiedReviewEvidence(root: string, paths: readonly string[], base: string, head: string): string[] {
+  const candidates = paths.filter(p => p.startsWith('docs/reviews/'));
+  if (!candidates.length || paths.includes(reviewRegistry)) return [];
+  try {
+    if (!git(root, ['ls-tree', head, '--', reviewRegistry]).startsWith('100644 blob ')) return [];
+    const registry: unknown = JSON.parse(git(root, ['show', `${head}:${reviewRegistry}`]));
+    if (!registry || typeof registry !== 'object' || Array.isArray(registry)) return [];
+    const value = registry as Record<string, unknown>;
+    if (Object.keys(value).sort().join(',') !== 'roots,schema' || value.schema !== 1 || !Array.isArray(value.roots)) return [];
+    const roots: unknown[] = value.roots;
+    if (roots.some(p => typeof p !== 'string' || !/^docs\/reviews\/[a-z0-9-]+\/$/u.test(p)) || new Set(roots).size !== roots.length) return [];
+    const verified: string[] = [];
+    for (const folder of roots as string[]) {
+      const selected = candidates.filter(p => {
+        if (!p.startsWith(folder)) return false;
+        const name = p.slice(folder.length);
+        return /^[a-zA-Z0-9][a-zA-Z0-9._-]*\.(?:md|json|tar\.gz)$/u.test(name)
+          && !/^(?:package(?:-lock)?|npm-shrinkwrap|tsconfig(?:\.[a-zA-Z0-9_-]+)?|jsconfig|deno(?:\.lock)?)\.json$/u.test(name);
+      });
+      if (!selected.length) continue;
+      // Scan all tracked non-document inputs, not just imports. Canonical data
+      // and mappings count too: offline packaging follows their evidence references.
+      const referenced = spawnSync('git', ['grep', '-I', '-l', '-z', '-F', '-e', folder, '-e', folder.split('/')[2]!, head, '--',
+        '.', ':(exclude)docs/**/*.md', ':(exclude)docs/**/*.json', ':(exclude)docs/**/*.log', ':(exclude)docs/**/*.txt', `:(exclude)${reviewRegistry}`],
+      { cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+      if (referenced.status !== 1 || referenced.error) continue;
+      const modes = [base, head].flatMap(revision => git(root, ['ls-tree', '-r', '-z', revision, '--', folder]).split('\0').filter(Boolean));
+      for (const filename of selected) {
+        const entries = modes.filter(entry => entry.slice(entry.indexOf('\t') + 1) === filename);
+        if (entries.length && entries.every(entry => entry.startsWith('100644 blob '))) verified.push(filename);
+      }
+    }
+    return verified.sort();
+  } catch { return []; } // Missing/malformed registry or unavailable source proof is never permission to reduce.
 }
 export function createCiPlan(root: string, context: { event: string; reusable: boolean; base?: string; head: string; forceFull?: boolean }): CiPlan {
   if (!SHA.test(context.head) || git(root, ['rev-parse', 'HEAD']).trim() !== context.head) throw new Error('CI head must identify the exact checked-out commit.');
@@ -109,8 +159,10 @@ export function createCiPlan(root: string, context: { event: string; reusable: b
     } catch { /* Missing or non-ancestral history must select full qualification. */ }
   }
   const forceFull = context.forceFull === true;
+  const verifiedReviewPaths = verifiedDiff && base && context.event === 'pull_request' && !context.reusable && !forceFull
+    ? verifiedReviewEvidence(root, paths, base, context.head) : [];
   return { schema: 1, base, head: context.head, event: context.event, reusable: context.reusable, ...(forceFull ? { forceFull: true } : {}),
-    ...classifyQualification({ event: context.event, reusable: context.reusable, verifiedDiff, paths, forceFull }) };
+    ...classifyQualification({ event: context.event, reusable: context.reusable, verifiedDiff, paths, forceFull, verifiedReviewPaths }) };
 }
 export function verifyCiPlan(root: string, value: unknown, context: { event: string; reusable: boolean; base?: string; head: string; forceFull?: boolean }): CiPlan {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Invalid CI plan.');
