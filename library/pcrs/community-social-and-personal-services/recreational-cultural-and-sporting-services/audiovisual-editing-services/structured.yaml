@@ -576,11 +576,11 @@ dataset_production:
       raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for source ingest, checksum and proxy generation equipment, standby and supplier boundary"
       collection_method: "Record actual electricity for source ingest, checksum and proxy generation equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "Each metered interval for source ingest, checksum and proxy generation equipment"
-      temporal_coverage: "Each metered interval for source ingest, checksum and proxy generation equipment"
-      site_scope: "Each metered interval for source ingest, checksum and proxy generation equipment"
+      frequency: "Read each meter interval or log each discrete receipt, copy, checksum or proxy-generation task."
+      temporal_coverage: "Cover first source receipt, repeated transfers and integrity checks, ingest backups and proxy or linkage corrections until verified; retain any further ingest work attributable before closure."
+      site_scope: "Actual editor ingest stations, local storage and proxy equipment inputs or their metered circuits; identify the associated site and electricity supply."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+      quality_evidence: "Calibration records for meters or power instruments; timestamped power traces matched to receipt, proxy and checksum logs; reconcile assigned ingest, standby and other loads to the parent total."
     - protocol_id: cp_power_cut
       process_id: "cut"
       flow_role: "cut_electricity"
@@ -588,11 +588,11 @@ dataset_production:
       raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for editing workstation, display and project playback in actual cut states, standby and supplier boundary"
       collection_method: "Record actual electricity for editing workstation, display and project playback in actual cut states using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "Each metered interval for editing workstation, display and project playback in actual cut states"
-      temporal_coverage: "Each metered interval for editing workstation, display and project playback in actual cut states"
-      site_scope: "Each metered interval for editing workstation, display and project playback in actual cut states"
+      frequency: "Record each metered interval or work block for editing, playback or a draft export."
+      temporal_coverage: "Cover assembly, rough and fine cuts, review, idle or standby and failed or superseded exports through lock, including corrective editing before receipt and acceptance close."
+      site_scope: "Actual editing workstations, their displays and project playback equipment or circuits at the editing facilities used for the job."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+      quality_evidence: "Calibrated power traces or measured operating-state profiles; sequence and task logs identifying review, idle, correction and export attempts; reconcile measured totals and job allocations."
     - protocol_id: cp_power_turnover
       process_id: "turnover"
       flow_role: "handoff_electricity"
@@ -600,11 +600,11 @@ dataset_production:
       raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for QC playback, eligible export and delivery/verification equipment, standby and supplier boundary"
       collection_method: "Record actual electricity for QC playback, eligible export and delivery/verification equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "Each metered interval for QC playback, eligible export and delivery/verification equipment"
-      temporal_coverage: "Each metered interval for QC playback, eligible export and delivery/verification equipment"
-      site_scope: "Each metered interval for QC playback, eligible export and delivery/verification equipment"
+      frequency: "Read each meter interval or log each compatibility check, eligible export, delivery or retry separately."
+      temporal_coverage: "Cover lock verification, eligible exports, playback and delivery activity until both successful initial receipt and authorized acceptance, retaining re-export, storage and review between those recorded endpoints."
+      site_scope: "Editor-controlled QC playback, export and transfer endpoint inputs or circuits at the actual turnover sites; identify linked supply and included provider scope."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+      quality_evidence: "Calibration records and dated power traces; link to QC playback, export/retry logs and the receipt and acceptance records for the same version; close assigned totals to the shared meter where applicable."
     - protocol_id: cp_power_support
       process_id: "support"
       flow_role: "lighting_electricity; cooling_electricity"
@@ -612,11 +612,11 @@ dataset_production:
       raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for shared premises lighting and cooling loads distinct from direct editing devices, standby and supplier boundary"
       collection_method: "Measure shared premises lighting and cooling loads distinct from direct editing devices by circuit. Reconcile the parent and child intervals once; close all directly assigned stages, shared attributable loads, losses and unrelated uses to the parent. Exclude already included provider supply."
       unit: "kWh; W; h"
-      frequency: "Each metered interval for shared premises lighting and cooling loads distinct from direct editing devices"
-      temporal_coverage: "Each metered interval for shared premises lighting and cooling loads distinct from direct editing devices"
-      site_scope: "Each metered interval for shared premises lighting and cooling loads distinct from direct editing devices"
+      frequency: "Read each lighting or cooling meter interval and log each associated zone-use or operating-state interval used for allocation."
+      temporal_coverage: "Cover attributable lighting and cooling from ingest through the later of the recipient's initial successful receipt of the locked cut and authorized acceptance of the same version, including standby, rework and operations between those endpoints."
+      site_scope: "Actual editing premises and shared lighting and cooling zones; record facility parent and relevant lighting and cooling circuit meters separately from device loads."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for shared-site metering and load allocation"
+      quality_evidence: "Calibration and interval traces for supply and branch meters; zoned occupancy and operating logs; reconcile stage, support, loss and unrelated shares against the common measured total and check the cutoff against matching-version receipt and acceptance records."
     - protocol_id: cp_data
       process_id: "support"
       flow_role: "local and hosted occupancy and transfer"
@@ -625,10 +625,10 @@ dataset_production:
       collection_method: "Read job/source, provider storage, meter/transfer/compute logs. Trace occupied capacity/time and provider system boundary, recording whether indirect network/energy/hosting is already included Use one service-side ledger for local occupancy, inbound and outgoing transfers and temporary hosted work. Key copies by job, file version and endpoint, reconcile both ends to one transfer and distinguish provider electricity already included."
       unit: "GB; GB·h; CPU·h"
       frequency: "every transfer and status interval"
-      temporal_coverage: "receipt, review and until both actual endpoints close"
+      temporal_coverage: "Cover initial source receipt, review, transfer and temporary retention through the later of the recipient's initial successful receipt of the locked cut and authorized acceptance of the same version."
       site_scope: "local storage and actual provider systems/endpoints"
       aggregation_rule: "per reference flow"
-      quality_evidence: "time/region logs, provider and source scope, deduplication"
+      quality_evidence: "Time and region logs, provider and source scope and transfer deduplication; match the successful receipt and authorized acceptance records for the delivered version to verify the retention cutoff."
     - protocol_id: cp_assets
       process_id: "support"
       flow_role: "workstation, display, storage and network assets"
@@ -656,27 +656,27 @@ dataset_production:
     - protocol_id: cp_logistics_ingest
       process_id: "ingest"
       flow_role: "source_courier"
-      record_type: "Inward source media courier record"
-      raw_fields: "Source/custody ID, actual courier leg, carrier mode, distance, load and provider scope"
-      collection_method: "Match receipt and courier leg to the original physical incoming source. Reconcile carrier's included route mileage and avoid counting the same leg elsewhere."
+      record_type: "Shared physical-media vehicle transport ledger"
+      raw_fields: "Order, media/custody, trip and leg IDs; receipt, delivery, redelivery or related return; actual vehicle mode and fuel, loaded or empty status, distance, payload and provider inventory coverage"
+      collection_method: "Use one vehicle ledger for source-media receipt and editorial delivery or redelivery. Match each actual leg to its order and media or custody IDs. For source_courier, attribute only legs of a matching petrol light van, including job-caused empty and return legs. Record other modes and fuels separately. Count each physical leg once across both stages, and exclude mileage already covered by a carrier inventory or another service."
       unit: "vehicle-km; tonne-km; item"
-      frequency: "Each evidenced incoming media courier leg"
-      temporal_coverage: "Each evidenced incoming media courier leg"
-      site_scope: "Each evidenced incoming media courier leg"
+      frequency: "Record each actual physical-media receipt, delivery and redelivery leg and each related empty or return leg."
+      temporal_coverage: "Cover transport from source-media dispatch through the later of initial successful receipt of the locked cut and authorized acceptance of the same version. Include attributable correction and redelivery within that window, and allocate any related return or empty leg triggered by those movements once, even if completed after closure."
+      site_scope: "Actual source dispatch and editor intake points, editor dispatch and recipient custody points, and the included transfer points and routes, including related empty or return routes."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for inward source media courier record"
+      quality_evidence: "Match order and media custody records to dispatch and recipient receipts, including failed attempts. Verify leg IDs, distances, mode/fuel, load and related return or empty legs against trip or carrier records, and reconcile the operator and provider inventories to one vehicle entry per physical leg."
     - protocol_id: cp_logistics_turnover
       process_id: "turnover"
       flow_role: "delivery_ssd"
       record_type: "Turnover SSD handoff ledger"
-      raw_fields: "Drive and version IDs, new/reused status, ownership, units issued and custody acknowledgement"
-      collection_method: "Record actual delivery of each physical SSD through turnover, link version and media ID to cp_accept and separate new drives from documented attributable reuse."
+      raw_fields: "Order, drive and version IDs, new/reused status, ownership, units issued and custody acknowledgement; shared transport ledger leg IDs when applicable"
+      collection_method: "Record each physical SSD by drive ID and link its version and custody to cp_accept. Distinguish a new item from documented attributable reuse. Link transport by order, media and leg IDs to cp_logistics_ingest. Repeated handoffs of the same SSD do not add an item, and SSD counts do not add vehicle trips or carrier activity."
       unit: "item"
-      frequency: "Each physical turn-over handoff or documented return"
-      temporal_coverage: "Each physical turn-over handoff or documented return"
-      site_scope: "Each physical turn-over handoff or documented return"
+      frequency: "Log each drive issue, physical transfer and return, including any replacement delivery of the locked cut."
+      temporal_coverage: "Cover preparation and transfer of physical delivery SSDs through the later of initial successful receipt and authorized acceptance of the same locked cut, including attributable redelivery. Use supported life for any reused drive share and the shared transport ledger for the coverage and attribution of linked vehicle legs."
+      site_scope: "Actual operator stocking and dispatch points, physical delivery routes and recipient custody or return points."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for turnover ssd handoff ledger"
+      quality_evidence: "Media stock and custody records with drive and version IDs, ownership and new/reused evidence. Match recipient acknowledgement and acceptance to the successful version and reconcile any trip or carrier records to cp_logistics_ingest by leg ID."
     - protocol_id: cp_logistics_support
       process_id: "support"
       flow_role: "retired_cache_ssd"
@@ -684,11 +684,11 @@ dataset_production:
       raw_fields: "Persistent asset ID and configuration, retired units, tared net kg, measuring record or comparable exact-configuration net kg, separate components, receiver and provider treatment coverage"
       collection_method: "Join the actual drive and retirement receipt to cp_assets. Verify net drive mass after excluding packaging and independent parts. Include only disjoint equipment and provider treatment, multiply net waste mass by the evidenced compatible lifetime share and divide once by the positive accepted picture-edit count."
       unit: "kg; item"
-      frequency: "Each actual disposal of cache hardware and receiver transfer"
-      temporal_coverage: "Each actual disposal of cache hardware and receiver transfer"
-      site_scope: "Each actual disposal of cache hardware and receiver transfer"
+      frequency: "Record each cache-drive retirement, segregated weighing and handover to a receiver."
+      temporal_coverage: "Cover cache SSD use associated with the project up to service closure, linked to the actual retirement event and supported whole-life record used to allocate waste."
+      site_scope: "Facilities where the drive was used and retired, weighing or collection point, and actual waste receiver and treatment provider."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for cache ssd retirement record"
+      quality_evidence: "Persistent drive and asset IDs and lifetime share reconciliation; traceable tare and net mass for the exact configuration; stock retirement record, custody receipt and provider treatment proof."
   calculation_rules:
     - id: normalize_accepted
       applies_to: "all inventory rows"
@@ -817,7 +817,7 @@ data_sources:
     used_for: "General life-cycle scope, subdivisions, physical allocation and data quality"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:731a89514327b31bda180b9c102da4be01a8fc50a1900c4b03c27596fa70b300"
+  source_sha256: "sha256:966c0192282e8ff74fb56558d91c698c1d8f821087443bc3b74a498773ce7bd7"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5835"
@@ -916,15 +916,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37926"
+    - unit_id: "normative_41657"
       family: "validation"
       span:
         start:
-          offset: 37926
+          offset: 41657
           line: 437
           column: 1
         end:
-          offset: 39496
+          offset: 43227
           line: 446
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_editorial` | eligible service | Require independent contracted picture editorial using supplied footage and a shot selection/arrangement deliverable. Reject standalone duplication, encoding, grade/restoration, effects, animation, captions, sound-design/mixing, full production and unclear service scope. | unsd-cpc3-editing-2025; newdoc-picture-editorial |\n| `validate_inputs` | supplied rights and data | Require source IDs, permission for disclosed processing, native media and authenticated version linkage. Retain gaps and do not claim licensing approval, shared-provider coverage or a recreated source inventory without evidence. | adobe-ingest-proxy; eu-pef-annex-i |\n| `validate_lock` | closed package | Require correct accepted edit sequence, linked source or explicit handles, reference-file agreement and both receipt and acceptance timestamps. Reject mismatched versions, significant unresolved import/relink or continuity problems, individually counting review drafts, and using later archive or distribution as service output. | adobe-xml-turnover; story-client-footage-case |\n| `validate_attribution` | power, assets and hosted services | Reject nameplate or nominal storage size as measured usage, aggregate power without allocation, unsupported GB-to-energy or equally spread asset charges, reset lifetime shares and duplicate provider links. Incomplete material evidence prevents a complete footprint claim. | itu-ict-lca-2024; eu-pef-annex-i |\n\n"
@@ -944,11 +944,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37926
+              offset: 41657
               line: 437
               column: 1
             end:
-              offset: 37948
+              offset: 41679
               line: 437
               column: 23
           text: "## 9. Validation Rules"
@@ -1072,53 +1072,53 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_editorial"
       identity_kind: "explicit"
-      unit_id: "normative_37926"
+      unit_id: "normative_41657"
       source_span:
         start:
-          offset: 38021
+          offset: 41752
           line: 441
           column: 1
         end:
-          offset: 38389
+          offset: 42120
           line: 441
           column: 369
     - pointer: "/validation_rules/1"
       rule_id: "validate_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_37926"
+      unit_id: "normative_41657"
       source_span:
         start:
-          offset: 38390
+          offset: 42121
           line: 442
           column: 1
         end:
-          offset: 38706
+          offset: 42437
           line: 442
           column: 317
     - pointer: "/validation_rules/2"
       rule_id: "validate_lock"
       identity_kind: "explicit"
-      unit_id: "normative_37926"
+      unit_id: "normative_41657"
       source_span:
         start:
-          offset: 38707
+          offset: 42438
           line: 443
           column: 1
         end:
-          offset: 39122
+          offset: 42853
           line: 443
           column: 416
     - pointer: "/validation_rules/3"
       rule_id: "validate_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_37926"
+      unit_id: "normative_41657"
       source_span:
         start:
-          offset: 39123
+          offset: 42854
           line: 444
           column: 1
         end:
-          offset: 39494
+          offset: 43225
           line: 444
           column: 372
   diagnostics:
@@ -1160,14 +1160,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37926"
+      unit_id: "normative_41657"
       source_span:
         start:
-          offset: 37926
+          offset: 41657
           line: 437
           column: 1
         end:
-          offset: 37948
+          offset: 41679
           line: 437
           column: 23
 projection_metadata:
@@ -1177,5 +1177,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:731a89514327b31bda180b9c102da4be01a8fc50a1900c4b03c27596fa70b300"
-  generated_content_sha256: "sha256:2bb5262d35647fa3d0ddc4bd54822ef1373132dfacb765397113005a4475575d"
+    sha256: "sha256:966c0192282e8ff74fb56558d91c698c1d8f821087443bc3b74a498773ce7bd7"
+  generated_content_sha256: "sha256:540f1179f7a9bdd4425ff9e03e1b565cc2e4d0426030c50113ef1376847f3e78"
