@@ -130,5 +130,17 @@ and repository-required Poppler, the original baseline controls pass 1 coordinat
 `3d06735cd649468704b96bc911657f13d726dd51` then completes full validation with
 3,848 tests: 3,843 passed, zero failed and five expected skips. An earlier Linux
 attempt without Poppler is preserved with nine PDF-tool failures; it is not used
-as a passing qualification. The final generation-change qualification is recorded
-separately. Fresh remote full static/product qualification is still required.
+as a passing qualification. The final generation change at
+`099cd5cb2366af109e9dfd280fcd328823a9dbe2` then passes the complete Linux
+`npm run validate`: **3,847 tests, 3,842 passed, zero failed, five expected
+filesystem/platform skips**. The [source-bound validation and cleanup receipt](validation.json)
+retains exact counts, log hashes, baseline controls, failed setup attempts and
+owned-resource disposition. Its code is unchanged by this final evidence update.
+Fresh remote full static/product qualification is still required.
+
+All task-owned containers and the #237 volume have been removed. Large temporary
+Git bundles, copied baseline source and compression payloads were removed after
+receipts were retained. Only lightweight local diagnostics and the development
+worktree remain for parent review. The exact browser dependency cache alone was
+transferred, at the #238 owner's request, to its independently labeled volume;
+no source, product or qualification evidence was transferred.
