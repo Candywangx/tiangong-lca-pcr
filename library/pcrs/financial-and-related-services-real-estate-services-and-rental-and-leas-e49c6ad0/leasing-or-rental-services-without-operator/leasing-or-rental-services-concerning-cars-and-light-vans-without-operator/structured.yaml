@@ -466,7 +466,7 @@ process_inventory:
           name: "Nitrogen oxides"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe mass, never a second subset of a total PM estimate. Actual measured or evidence-modelled emissions with specified compartment and route; absent only with evidence; never add supplier-contained exhaust."
+          description: "Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe mass, never a second subset of a total PM estimate. Actual measured or evidence-modelled emissions with specified compartment and route; absent only with evidence; never add supplier-contained exhaust. Use one reporting path in kg NO2 equivalent for this row."
           amount:
             expression: "cp_operation collects or evidence-calculates this direct elementary quantity; native conversion and one disjoint attribution yield E_nox. Inventory is E_nox/Q only, without supplier expansion or another posting to P, T or H."
             value_mode: "foreground_record"
@@ -1095,8 +1095,8 @@ dataset_production:
       process_id: "operation"
       flow_role: "availability, energy and emissions"
       record_type: "Vehicle contract intervals and metered activity ledger"
-      raw_fields: "vehicle/contract ID; UTC endpoints; usable/suspended state; replacement links; mileage; trip purpose; fuel opening/closing and posting states; purchases/transfers/loss; charging energy; emissions/carbon species"
-      collection_method: "Reconcile contract, handover and failure records by vehicle; meter energy/tanks; separate customer/provider activities; invoice is not combustion Mandatory derivation and reconciliation before delivery: Union overlapping same-vehicle/same-right intervals, do not double-count rights for replacements; A_s sums disjoint qualifying seconds, Q=A_s/3600; convert then attribute native B; trip-attributed distance receives no second occupancy share Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      raw_fields: "vehicle/contract ID; UTC endpoints; usable/suspended state; replacement links; mileage; trip purpose; fuel opening/closing and posting states; purchases/transfers/loss; charging energy; emissions/carbon species Separate NO and NO2 masses or aggregate NOx, original reporting basis, units, covered interval and conversion evidence."
+      collection_method: "Reconcile contract, handover and failure records by vehicle; meter energy/tanks; separate customer/provider activities; invoice is not combustion Mandatory derivation and reconciliation before delivery: Union overlapping same-vehicle/same-right intervals, do not double-count rights for replacements; A_s sums disjoint qualifying seconds, Q=A_s/3600; convert then attribute native B; trip-attributed distance receives no second occupancy share Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. Report NOx as kg NO2 equivalent. For separate NO and NO2 on the same boundary use kg NO × 46/30 + kg NO2. Alternatively multiply NOx reported as kg N by 46/14. Ratios use nominal molar masses. Use amounts already expressed as NO2 equivalents directly. Exclude N2O."
       unit: "s; km; kg; kWh; MJ; passenger-km"
       frequency: "Each event, meter interval and close"
       temporal_coverage: "Window clipped with cross-window stocks"
@@ -1200,6 +1200,11 @@ validation_rules:
     rule: "Report unresolved identity, classification, actual customer driving, unassessed assets/infrastructure, treatment-route and residue-coverage gaps. Shared pool must be known finite nonnegative; a positive pool requires complete finite nonnegative drivers and finite D>0 with d_j<=D; otherwise block, while zero pool bypasses D. Assets require finite N_a>0, R_a>0, C_k>0, f_k in [0,1] and sum of all drivers<=C_k; unknown/invalid values block. Unsupported automated algebra requires manual review rather than a complete pass."
     source_ids:
       - ec-vehicle-lca-2020
+  - rule_id: verify_nox_basis
+    applies_to: "nox"
+    rule: "Reject combining NOx totals with their components. Keep unresolved any amount whose species or mass basis prevents conversion."
+    source_ids:
+      - ec-vehicle-lca-2020
 published_dataset_profile:
   dataset_role: "secondary_dataset; background_dataset"
   downstream_use: "One-vehicle-hour rental service lifecycle for declared stratum"
@@ -1219,7 +1224,7 @@ data_sources:
     used_for: "Vehicle manufacture, maintenance, use energy/emissions and retirement lifecycle logic, functional comparability and study limitations. No numerical defaults, blanket infrastructure exclusions, recycling credits or rental-duration equivalence adopted. Q, allocation, stock and vector equations are explicit authored foreground accounting rules."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0cebd02c6c1deb20778652ffcc54da5ff0547f256dd377b96531ce3c242261ea"
+  source_sha256: "sha256:caa98f6b916688a07e4349c673440753719cfdc616527d25399055aac063e11a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4963"
@@ -1270,15 +1275,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_58285"
+    - unit_id: "normative_58343"
       family: "allocation"
       span:
         start:
-          offset: 58285
+          offset: 58343
           line: 956
           column: 1
         end:
-          offset: 60963
+          offset: 61021
           line: 965
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_drivers | all processes | Shared pool p must be known, finite and nonnegative. If p=0, B_j=0 bypasses division even when D is unknown. If p>0, complete known finite nonnegative drivers include all beneficiaries, failed work and idle; D=sum(d_all) must be positive finite and 0<=d_j<=D before B_j=p*d_j/D. A positive pool with D=0, missing drivers, negatives or nonfinite inputs blocks allocation and remains a gap, never zero. Direct/already-attributed quantities bypass another share. Price, rent and insurance value are not default physical drivers. |  |\n| a_assets | asset | All five asset cards use only the native original-asset-equivalent path. N_a is the original complete asset quantity (Item(s)) covered by the supplier vector; L_a is manufacture vector per positive finite compatible R_a original items. Opening phase residual fraction f_k lies in [0,1], reconciled from original quantity minus historical posted equivalents. C_k is positive finite remaining deliverable capacity frozen together with residual. Raw records derive all beneficiary/idle nonnegative finite d_j with sum(d_j)<=C_k. B_aj=N_a*f_k*d_j/C_k is already-attributed native Item(s), never another shared share; only (B_aj/Q)/R_a*L_a is an expanded vector. Closing f_close=f_k-sum_j(B_aj)/N_a subtracts current-phase postings only. Separately reconcile original N_a minus all history and current postings; never subtract history again from f_k. Life revision conserves residual with jointly frozen new C, or uses versioned full restatement. Early-retirement nonnegative residual enters final beneficiaries under a conserved responsibility rule. | ec-vehicle-lca-2020 |\n| a_idle | operation | Q counts maintained contractual availability; no customer driving does not remove usable rights. Unrented fleet idle is not Q. Retain its burden as a separate idle stratum and assign under a complete fleet-period causal rule to reported service, or retain unallocated only in a supplemental whole-fleet reconciliation, which is not a complete normalized service result; do not delete it. A complete normalized service result assigns the applicable idle pool with an evidenced complete causal driver. Cancellation, failure and suspension produce no Q but retain consumed resources. |  |\n| a_resale | treatment | Resale transfers residual burden and future-use responsibility; sale price is not output and manufacture is not restarted as a new vehicle. No avoided-new-vehicle/recycling credit without evidence. Declare recycling method and supplier containment once. | ec-vehicle-lca-2020 |\n\n"
@@ -1298,11 +1303,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 58285
+              offset: 58343
               line: 956
               column: 1
             end:
-              offset: 58325
+              offset: 58383
               line: 956
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1318,18 +1323,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_74959"
+    - unit_id: "normative_75402"
       family: "validation"
       span:
         start:
-          offset: 74959
+          offset: 75402
           line: 998
           column: 1
         end:
-          offset: 76387
-          line: 1006
+          offset: 77008
+          line: 1007
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_q | rental_output | Block unknown, nonpositive or nonfinite Q; 1 Item(s) must correspond to the declared one-vehicle 3600s object. Missing fault records alone do not prove availability. |  |\n| v_inventory | all inventory rows | Check each flow type: P purchased-product B/Q expands once; T actual-treatment T/Q expands once with exclusive stages; E direct elementary E/Q never expands; D waste-dispatch D/Q is a handover ledger and never expands; H inherited already-expanded vector H/Q never expands again; reference output is excluded from the sum. Check protocol, unit, occurrence evidence, raw quantity and one attribution. Conserve asset equivalents, fuel carbon, refrigerants, supplier containment and residue treatment without double count. |  |\n| v_scope | all processes | Report unresolved identity, classification, actual customer driving, unassessed assets/infrastructure, treatment-route and residue-coverage gaps. Shared pool must be known finite nonnegative; a positive pool requires complete finite nonnegative drivers and finite D>0 with d_j<=D; otherwise block, while zero pool bypasses D. Assets require finite N_a>0, R_a>0, C_k>0, f_k in [0,1] and sum of all drivers<=C_k; unknown/invalid values block. Unsupported automated algebra requires manual review rather than a complete pass. | ec-vehicle-lca-2020 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_q | rental_output | Block unknown, nonpositive or nonfinite Q; 1 Item(s) must correspond to the declared one-vehicle 3600s object. Missing fault records alone do not prove availability. |  |\n| v_inventory | all inventory rows | Check each flow type: P purchased-product B/Q expands once; T actual-treatment T/Q expands once with exclusive stages; E direct elementary E/Q never expands; D waste-dispatch D/Q is a handover ledger and never expands; H inherited already-expanded vector H/Q never expands again; reference output is excluded from the sum. Check protocol, unit, occurrence evidence, raw quantity and one attribution. Conserve asset equivalents, fuel carbon, refrigerants, supplier containment and residue treatment without double count. |  |\n| v_scope | all processes | Report unresolved identity, classification, actual customer driving, unassessed assets/infrastructure, treatment-route and residue-coverage gaps. Shared pool must be known finite nonnegative; a positive pool requires complete finite nonnegative drivers and finite D>0 with d_j<=D; otherwise block, while zero pool bypasses D. Assets require finite N_a>0, R_a>0, C_k>0, f_k in [0,1] and sum of all drivers<=C_k; unknown/invalid values block. Unsupported automated algebra requires manual review rather than a complete pass. | ec-vehicle-lca-2020 |\n| verify_nox_basis | nox | Reject combining NOx totals with their components. Keep unresolved any amount whose species or mass basis prevents conversion. | ec-vehicle-lca-2020 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1346,11 +1351,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 74959
+              offset: 75402
               line: 998
               column: 1
             end:
-              offset: 74981
+              offset: 75424
               line: 998
               column: 23
           text: "## 9. Validation Rules"
@@ -1422,94 +1427,107 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_drivers"
       identity_kind: "explicit"
-      unit_id: "normative_58285"
+      unit_id: "normative_58343"
       source_span:
         start:
-          offset: 58398
+          offset: 58456
           line: 960
           column: 1
         end:
-          offset: 58958
+          offset: 59016
           line: 960
           column: 561
     - pointer: "/allocation_rules/1"
       rule_id: "a_assets"
       identity_kind: "explicit"
-      unit_id: "normative_58285"
+      unit_id: "normative_58343"
       source_span:
         start:
-          offset: 58959
+          offset: 59017
           line: 961
           column: 1
         end:
-          offset: 60049
+          offset: 60107
           line: 961
           column: 1091
     - pointer: "/allocation_rules/2"
       rule_id: "a_idle"
       identity_kind: "explicit"
-      unit_id: "normative_58285"
+      unit_id: "normative_58343"
       source_span:
         start:
-          offset: 60050
+          offset: 60108
           line: 962
           column: 1
         end:
-          offset: 60658
+          offset: 60716
           line: 962
           column: 609
     - pointer: "/allocation_rules/3"
       rule_id: "a_resale"
       identity_kind: "explicit"
-      unit_id: "normative_58285"
+      unit_id: "normative_58343"
       source_span:
         start:
-          offset: 60659
+          offset: 60717
           line: 963
           column: 1
         end:
-          offset: 60961
+          offset: 61019
           line: 963
           column: 303
     - pointer: "/validation_rules/0"
       rule_id: "v_q"
       identity_kind: "explicit"
-      unit_id: "normative_74959"
+      unit_id: "normative_75402"
       source_span:
         start:
-          offset: 75054
+          offset: 75497
           line: 1002
           column: 1
         end:
-          offset: 75248
+          offset: 75691
           line: 1002
           column: 195
     - pointer: "/validation_rules/1"
       rule_id: "v_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_74959"
+      unit_id: "normative_75402"
       source_span:
         start:
-          offset: 75249
+          offset: 75692
           line: 1003
           column: 1
         end:
-          offset: 75810
+          offset: 76253
           line: 1003
           column: 562
     - pointer: "/validation_rules/2"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_74959"
+      unit_id: "normative_75402"
       source_span:
         start:
-          offset: 75811
+          offset: 76254
           line: 1004
           column: 1
         end:
-          offset: 76385
+          offset: 76828
           line: 1004
           column: 575
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_nox_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_75402"
+      source_span:
+        start:
+          offset: 76829
+          line: 1005
+          column: 1
+        end:
+          offset: 77006
+          line: 1005
+          column: 178
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1537,26 +1555,26 @@ normative_context:
           column: 185
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_58285"
+      unit_id: "normative_58343"
       source_span:
         start:
-          offset: 58285
+          offset: 58343
           line: 956
           column: 1
         end:
-          offset: 58325
+          offset: 58383
           line: 956
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_74959"
+      unit_id: "normative_75402"
       source_span:
         start:
-          offset: 74959
+          offset: 75402
           line: 998
           column: 1
         end:
-          offset: 74981
+          offset: 75424
           line: 998
           column: 23
 projection_metadata:
@@ -1566,5 +1584,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0cebd02c6c1deb20778652ffcc54da5ff0547f256dd377b96531ce3c242261ea"
-  generated_content_sha256: "sha256:8934c28db501f501a02ac9e4ca437eb550f4dbbb4f33d436cde79329607c129b"
+    sha256: "sha256:caa98f6b916688a07e4349c673440753719cfdc616527d25399055aac063e11a"
+  generated_content_sha256: "sha256:3e846103813925a75be88b2ec5c9512469ce598b5e4db2ed8e2ec0bccc46277d"
