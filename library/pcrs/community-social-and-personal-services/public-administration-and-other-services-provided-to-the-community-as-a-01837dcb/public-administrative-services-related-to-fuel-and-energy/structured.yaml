@@ -610,9 +610,9 @@ process_inventory:
           name: "Discarded office laptop computer"
           flow_type: "waste"
           property_unit: "Count / item"
-          description: "Use documented retirement and treatment with the same asset life and compatible use share. Count this waste separately only when the asset profile does not already include the stage."
+          description: "Reconcile retirement records for Ofgem office laptops with receiving records for the same asset ID or traceable cohort of matching devices. Distinguish discarded equipment from units still in use, transferred for continued use or accepted for reuse. Use this count-based exchange only where the verified receiving treatment measures matching devices and treatment scope per item. For mass-native treatment, use a matching kg waste exchange. Use the net received kg on the receiver’s scale ticket for the same device or cohort. If the ticket records gross mass, subtract packaging and container tare. Account separately for removed accessories or components sent to a different treatment, deducting their mass from this exchange only if it was included in the received weight. A documented prospective scenario may estimate net kg using a mass specification for the matching configuration and handover scope. Label the result as estimated. Apply the existing lifetime-use driver once to the matching treatment burden. Model the treatment separately only when the acquisition or asset profile excludes it. Record the exchange as unresolved if the receiving route, unit or quantity lacks evidence."
           amount:
-            expression: "Attributable recorded or calculated quantity from cp_assets per reference flow."
+            expression: "Use verified discarded items for matched per-device treatment. Apply the existing lifetime driver and report per reference flow. For mass-native treatment, link the corresponding kg waste exchange using net received mass of the same device or cohort."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -629,7 +629,7 @@ process_inventory:
                 lower: "0"
                 upper: "1"
                 unit: "item/item"
-                basis: "For a tagged Ofgem laptop recorded as discarded outside the asset profile, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via the positive lifetime driver used for the same notebook’s fabrication share. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis: "Use only when the receiver measures matching Ofgem office laptops and treatment scope per item. Divide attributable item-equivalents by the positive discarded item count accepted by the receiver for the same asset ID or cohort. Use the existing lifetime-use driver and reconcile other uses and the residual. Exclude equipment still in use, transferred for continued use or accepted for reuse from the discarded count. Reconcile mass-native treatment on net received kg for the matched device or cohort."
                 basis_kind: "process_output"
                 evidence_kind: "method_formula"
                 source_ids:
@@ -740,14 +740,14 @@ dataset_production:
       process_id: "shared_support"
       flow_role: "Relevant administrative assets"
       record_type: "Capital and lifetime-use register"
-      raw_fields: "asset ID and unit, start and end of life, case use and total compatible users, maintenance and replacement, measured provider scope and treatment route"
-      collection_method: "Use only relevant administrative assets. Reconcile full-life shares of case use and other actual users. Separate operating loads and retirement from the asset profile only when not covered."
-      unit: "item, m² or recorded asset unit"
+      raw_fields: "asset ID and unit, start and end of life, case use and total compatible users, maintenance and replacement, measured provider scope and treatment route, device- or cohort-level retirement and discard count, continued use, reuse or transfer, receiver and treatment scope, native treatment unit, scale ticket and tare, separately treated accessories or components, and scenario mass specification"
+      collection_method: "Use only relevant administrative assets. Reconcile full-life shares of case use and other actual users. Separate operating loads and retirement from the asset profile only when not covered. Match the asset or cohort to receiving evidence and distinguish discard from transfer or reuse. Verify the receiver’s unit. For mass-native treatment obtain net received kg. Deduct tare when deriving net kg from gross weight. Adjust for separately treated accessories or components only if their mass was included in the received weight. In a documented prospective scenario, use a mass specification of matching configuration and handover scope and identify the estimate. Apply the existing life driver once and check acquisition or capital coverage. Track unsupported routes, units or quantities as unresolved."
+      unit: "item, m² or recorded asset unit, or net received kg for matching mass-native treatment"
       frequency: "Use period and retirement"
       temporal_coverage: "Full asset life linked to selected case cohorts"
       site_scope: "Authority and non-overlapping vendor or landlord assets"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Device and estate registry, asset treatment and lifetime ledger"
+      quality_evidence: "Device and estate registry, asset treatment and lifetime ledger, matching receiver ticket and native unit, net and tare weights or matched device mass specification for the documented scenario"
   calculation_rules:
     - id: unique_first_delivery
       applies_to: "first_delivered_shipper_licence"
@@ -877,7 +877,7 @@ data_sources:
     used_for: "ITU-T L.1410, edition 11/2024, §§7.2.3.5 and 7.3.3.9. ICT equipment, network and service coverage."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4ba94873495197601681baf039d6cdf05d2765acc0f4276754293b4d344e89d9"
+  source_sha256: "sha256:f7c7da10e253c7eccdb2d504dfe809634776e5c0285318a035f2754aac6695a3"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6083"
@@ -928,15 +928,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33459"
+    - unit_id: "normative_34708"
       family: "allocation"
       span:
         start:
-          offset: 33459
+          offset: 34708
           line: 490
           column: 1
         end:
-          offset: 35822
+          offset: 37071
           line: 499
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| licence_scope_split | shared or combined applications | Separate distinct licence types, legally distinct grants and separately metered work by actual record before allocating. Attribute common intake or cross-supplier support to the shipper licence only on an evidenced physical workload basis, keeping all actual users. Fees, licence pages and corporate ownership confer no default weights. Where the gas shipper portion cannot be isolated, declare the limitation and do not assert an equivalent eligible inventory. | gas-act-section-7a, ofgem-licence-guide-2026, eu-pef-2021 |\n| shared_physical_pool | office, case platforms, contracted assessment or dispatch | Allocate a resource total Q using Q × x / X for compatible actual case driver x and a positive total X covering all users of the same resource, period and unit. Subdivide before allocation. Include compatible use by other licence types and by refused, withdrawn, incomplete and other zero-output cases. Keep unassigned resource, idle capacity and any unsupported share visible. Reconcile the whole pool before taking the eligible share. | eu-pef-2021, itu-l1410-2024 |\n| capital_and_disposal | relevant equipment and premises | Attribute actual manufacture, maintenance, replacement and end-of-life profiles over a single matching asset life. Record case or cohort use and the same compatible user measure across the full life, including shared or unassigned capacity. Operating resources and disposal may be booked separately only when omitted from the corresponding supplier or capital profile. | eu-pef-2021, itu-l1410-2024 |\n| closed_cohort | different dates and non-output cases | Maintain linked opening, newly received, completed first deliveries, closed without delivery and closing open dossiers. Do not redirect direct case burden to an unrelated first delivery or to a later licence. Retain non-delivering work in a separate reconciliation and include it in a declared closed-cohort service burden only if the work belongs to that population and is not counted elsewhere. Close or carry forward work using dated evidence for the same lineage. If no eligible delivery exists, report quantities with no defined per-licence result. | ofgem-licence-guide-2026, eu-pef-2021 |\n\n"
@@ -956,11 +956,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33459
+              offset: 34708
               line: 490
               column: 1
             end:
-              offset: 33499
+              offset: 34748
               line: 490
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -976,15 +976,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44268"
+    - unit_id: "normative_46557"
       family: "validation"
       span:
         start:
-          offset: 44268
+          offset: 46557
           line: 530
           column: 1
         end:
-          offset: 45427
+          offset: 47716
           line: 538
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_lineage | reference output | Confirm one delivered original section 7A(2) shipper licence. A public grant notice is evidence of grant, and by itself does not qualify as a first applicant delivery. Retain grant and delivery dates as separate fields. | gas-act-section-7a, gas-act-section-7b, ofgem-ep-grant-2025, ofgem-grant-web-2025, ofgem-licence-guide-2026 |\n| validate_route | case stages and physical activity | Align cases to the historical procedure and correct licence family. Require traceable case-end evidence and qualifying actual process activities. Reject applicant supply, physical gas/network operation and post-grant administration from the service scope. | unsd-cpc-3-2025, ofgem-licence-guide-2026, gas-act-section-7a |\n| validate_pool | inventory and comparison | Require compatible scope, complete beneficiary set, reproducible cohort attribution and nonzero documented divisors. Resolve flow identities for validated dataset use. Report all material coverage gaps separately from confirmed absence. | eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -1004,11 +1004,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44268
+              offset: 46557
               line: 530
               column: 1
             end:
-              offset: 44290
+              offset: 46579
               line: 530
               column: 23
           text: "## 9. Validation Rules"
@@ -1080,92 +1080,92 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "licence_scope_split"
       identity_kind: "explicit"
-      unit_id: "normative_33459"
+      unit_id: "normative_34708"
       source_span:
         start:
-          offset: 33572
+          offset: 34821
           line: 494
           column: 1
         end:
-          offset: 34153
+          offset: 35402
           line: 494
           column: 582
     - pointer: "/allocation_rules/1"
       rule_id: "shared_physical_pool"
       identity_kind: "explicit"
-      unit_id: "normative_33459"
+      unit_id: "normative_34708"
       source_span:
         start:
-          offset: 34154
+          offset: 35403
           line: 495
           column: 1
         end:
-          offset: 34707
+          offset: 35956
           line: 495
           column: 554
     - pointer: "/allocation_rules/2"
       rule_id: "capital_and_disposal"
       identity_kind: "explicit"
-      unit_id: "normative_33459"
+      unit_id: "normative_34708"
       source_span:
         start:
-          offset: 34708
+          offset: 35957
           line: 496
           column: 1
         end:
-          offset: 35167
+          offset: 36416
           line: 496
           column: 460
     - pointer: "/allocation_rules/3"
       rule_id: "closed_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_33459"
+      unit_id: "normative_34708"
       source_span:
         start:
-          offset: 35168
+          offset: 36417
           line: 497
           column: 1
         end:
-          offset: 35820
+          offset: 37069
           line: 497
           column: 653
     - pointer: "/validation_rules/0"
       rule_id: "validate_lineage"
       identity_kind: "explicit"
-      unit_id: "normative_44268"
+      unit_id: "normative_46557"
       source_span:
         start:
-          offset: 44363
+          offset: 46652
           line: 534
           column: 1
         end:
-          offset: 44734
+          offset: 47023
           line: 534
           column: 372
     - pointer: "/validation_rules/1"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_44268"
+      unit_id: "normative_46557"
       source_span:
         start:
-          offset: 44735
+          offset: 47024
           line: 535
           column: 1
         end:
-          offset: 45111
+          offset: 47400
           line: 535
           column: 377
     - pointer: "/validation_rules/2"
       rule_id: "validate_pool"
       identity_kind: "explicit"
-      unit_id: "normative_44268"
+      unit_id: "normative_46557"
       source_span:
         start:
-          offset: 45112
+          offset: 47401
           line: 536
           column: 1
         end:
-          offset: 45425
+          offset: 47714
           line: 536
           column: 314
   diagnostics:
@@ -1195,26 +1195,26 @@ normative_context:
           column: 208
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33459"
+      unit_id: "normative_34708"
       source_span:
         start:
-          offset: 33459
+          offset: 34708
           line: 490
           column: 1
         end:
-          offset: 33499
+          offset: 34748
           line: 490
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44268"
+      unit_id: "normative_46557"
       source_span:
         start:
-          offset: 44268
+          offset: 46557
           line: 530
           column: 1
         end:
-          offset: 44290
+          offset: 46579
           line: 530
           column: 23
 projection_metadata:
@@ -1224,5 +1224,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4ba94873495197601681baf039d6cdf05d2765acc0f4276754293b4d344e89d9"
-  generated_content_sha256: "sha256:eea438a537383806131fb9b86213b126c7ed83f957676846d1e78213c51e12ba"
+    sha256: "sha256:f7c7da10e253c7eccdb2d504dfe809634776e5c0285318a035f2754aac6695a3"
+  generated_content_sha256: "sha256:40c5ef596008fa62dc8328d72d0cd3df26bef6d5f6870c3576b69bbd67769ac3"

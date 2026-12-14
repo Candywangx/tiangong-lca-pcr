@@ -784,9 +784,9 @@ process_inventory:
           name: "Discarded office workstation computer"
           flow_type: "waste"
           property_unit: "Count / item"
-          description: "Attribute actual treatment of equipment at its full-life share only if the capital profile excludes the same end-of-life stage. Keep the used device, discarded device and consumed power in separate reconciliations."
+          description: "Reconcile retirement records for agency analysis workstations with receiving records for the same asset ID or traceable cohort of matching devices. Distinguish discarded equipment from units still in use, transferred for continued use or accepted for reuse. Use this count-based exchange only where the verified receiving treatment measures matching devices and treatment scope per item. For mass-native treatment, use a matching kg waste exchange. Use the net received kg on the receiver’s scale ticket for the same device or cohort. If the ticket records gross mass, subtract packaging and container tare. Account separately for removed accessories or components sent to a different treatment, deducting their mass from this exchange only if it was included in the received weight. A documented prospective scenario may estimate net kg using a mass specification for the matching configuration and handover scope. Label the result as estimated. Apply the existing lifetime-use driver once to the matching treatment burden. Model the treatment separately only when the acquisition or asset profile excludes it. Record the exchange as unresolved if the receiving route, unit or quantity lacks evidence."
           amount:
-            expression: "Attributable recorded or calculated quantity from cp_assets per reference flow."
+            expression: "Use verified discarded items for matched per-device treatment. Apply the existing lifetime driver and report per reference flow. For mass-native treatment, link the corresponding kg waste exchange using net received mass of the same device or cohort."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -803,7 +803,7 @@ process_inventory:
                 lower: "0"
                 upper: "1"
                 unit: "item/item"
-                basis: "For one tagged agency analysis workstation with separable end of life, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via evidenced workstation workload and complete compatible asset life. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis: "Use only when the receiver measures matching agency analysis workstations and treatment scope per item. Divide attributable item-equivalents by the positive discarded item count accepted by the receiver for the same asset ID or cohort. Use the existing lifetime-use driver and reconcile other uses and the residual. Exclude equipment still in use, transferred for continued use or accepted for reuse from the discarded count. Reconcile mass-native treatment on net received kg for the matched device or cohort."
                 basis_kind: "process_output"
                 evidence_kind: "method_formula"
                 source_ids:
@@ -931,14 +931,14 @@ dataset_production:
       process_id: "shared_support"
       flow_role: "Administrative and review assets"
       record_type: "Capital lifetime inventory and disposal ledger"
-      raw_fields: "asset ID, type and unit, service life, case use, all life uses, basis, maintenance, replacements, disposal and existing profile stages"
-      collection_method: "Match actual relevant lifecycle activity and classify matched legacy boundaries. Reconcile case, other uses and unassigned capacity within one life. Represent included disposal and use energy once."
-      unit: "item, m² or applicable asset physical unit"
+      raw_fields: "asset ID, type and unit, service life, case use, all life uses, basis, maintenance, replacements, disposal and existing profile stages, device- or cohort-level retirement and discard count, continued use, reuse or transfer, receiver and treatment scope, native treatment unit, scale ticket and tare, separately treated accessories or components, and scenario mass specification"
+      collection_method: "Match actual relevant lifecycle activity and classify matched legacy boundaries. Reconcile case, other uses and unassigned capacity within one life. Represent included disposal and use energy once. Match the asset or cohort to receiving evidence and distinguish discard from transfer or reuse. Verify the receiver’s unit. For mass-native treatment obtain net received kg. Deduct tare when deriving net kg from gross weight. Adjust for separately treated accessories or components only if their mass was included in the received weight. In a documented prospective scenario, use a mass specification of matching configuration and handover scope and identify the estimate. Apply the existing life driver once and check acquisition or capital coverage. Track unsupported routes, units or quantities as unresolved."
+      unit: "item, m² or applicable asset physical unit, or net received kg for matching mass-native treatment"
       frequency: "Each recorded use and replacement period"
       temporal_coverage: "Asset life reconciled to docket-period activity"
       site_scope: "Authority and disjoint supplier estate, ICT and equipment"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Asset records, matched lifecycle profile, life and resource ledger and retirement record"
+      quality_evidence: "Asset records, matched lifecycle profile, life and resource ledger and retirement record, matching receiver ticket and native unit, net and tare weights or matched device mass specification for the documented scenario"
   calculation_rules:
     - id: distinct_joint_rod
       applies_to: "initial_joint_rod"
@@ -1066,7 +1066,7 @@ data_sources:
     used_for: "ITU-T L.1410, edition 11/2024. §§7.2.3.5 and 7.3.3.9. Method context for digital services, network boundaries and equipment, without case factors."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2bcda9ffe16ebf8ce48c47abc19e67276bb09a9152eddac93c30703c3390b528"
+  source_sha256: "sha256:514ade2bf6f9986879ef6c8d35d931111bf06ebeca26df0d8d0fe652e898242f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6379"
@@ -1117,15 +1117,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41444"
+    - unit_id: "normative_42691"
       family: "allocation"
       span:
         start:
-          offset: 41444
+          offset: 42691
           line: 624
           column: 1
         end:
-          offset: 44222
+          offset: 45469
           line: 634
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| subdivide_joint | authority, workshop, vendor and cooperating body | Subdivide direct and separately metered work to the actual docket and stage before sharing. Deduplicate the underlying invoice, employee trip, model job, transcript or signature across co-lead records. A contractor or coordinating agency charge does not add a second physical inventory for the same task. | joint-rod-2020, eu-pef-2021 |\n| joint_pool_share | venues, transport, processing and shared estate | For each resource pool allocate Q × x / X, where x is compatible use for this docket and X is the positive total for all matching beneficiaries in the same measured units and period. If X is zero or remains unverified, retain the measured pool and report the allocation gap. Use venue area and occupancy time, actual participant or vehicle use, machine time or matching end-use measurements as relevant. Retain unrelated, abandoned and still-open users. Reconcile idle, unassigned and shared work with all assigned shares. No division by stakeholder count, number of agencies or project cost as a default proxy. | eu-pef-2021, itu-l1410-2024 |\n| contracted_study_share | shared baseline review and incremental commissioned evidence | Tag studies and compute jobs to their documented tasks. Attribute commissioning, changes or new runs and surveys only for work actually needed by the linked docket. Split multi-docket work by measured tasks or independently supportable workload drivers. Reused observations and simulated system energy and water quantities do not enter the physical inventory. | joint-rod-2020, eu-pef-2021 |\n| assets_over_life | computers, meeting systems, office and venue infrastructure | Attribute relevant manufacture, maintenance, replacement and end-of-life exchanges using compatible shares of complete asset-life use. Include other roles, dockets and unassigned capacity in the same lifetime ledger. Reconcile operating electricity and disposal to avoid a second entry where a capital or supplier profile already contains them. | eu-pef-2021, itu-l1410-2024 |\n| cohort_bridge | first issue cohort and incomplete work | Reconcile start-of-period open dockets plus newly started cases against jointly issued, closed without issue and end-of-period open dockets. Link work spanning periods to its own case. For non-output work, retain its own ledger and include an attributable share in a closed service cohort only when it belongs to that cohort and is absent from other accounts. Output eligibility never filters a shared resource denominator. If the eligible output count is zero, report quantities and withhold a unit result. | joint-rod-2020, eu-pef-2021 |\n\n"
@@ -1145,11 +1145,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41444
+              offset: 42691
               line: 624
               column: 1
             end:
-              offset: 41484
+              offset: 42731
               line: 624
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1165,15 +1165,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54735"
+    - unit_id: "normative_57022"
       family: "validation"
       span:
         start:
-          offset: 54735
+          offset: 57022
           line: 668
           column: 1
         end:
-          offset: 55907
+          offset: 58194
           line: 676
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_first_issue | reference flow | Require one ROD for the same eligible docket and system, signatures of participating decision authorities and recorded first issuance. Do not substitute a Final EIS, press notice or later publication as the completed output. | joint-rod-2020, federal-register-2020 |\n| validate_identifiable_scope | study and consultation | Confirm actual attendance or supported remote modality, incremental field and computing activity and unique provider coverage. Refuse routine generation, water flow, unrelated restoration or estimated study inputs derived from system operation metrics. Preserve observed zero separately from unresolved. | joint-rod-2020, bpa-final-eis-vol1-2020, eu-pef-2021 |\n| validate_denominators | allocation and data usability | Check compatible resource coverage, cohort status, full shared users, reconciled assets and nonzero reference count. Resolve flow identities before validated dataset use. Document material exclusions, temporal comparison boundaries and remaining uncertainty. | eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -1193,11 +1193,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54735
+              offset: 57022
               line: 668
               column: 1
             end:
-              offset: 54757
+              offset: 57044
               line: 668
               column: 23
           text: "## 9. Validation Rules"
@@ -1269,105 +1269,105 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "subdivide_joint"
       identity_kind: "explicit"
-      unit_id: "normative_41444"
+      unit_id: "normative_42691"
       source_span:
         start:
-          offset: 41557
+          offset: 42804
           line: 628
           column: 1
         end:
-          offset: 41964
+          offset: 43211
           line: 628
           column: 408
     - pointer: "/allocation_rules/1"
       rule_id: "joint_pool_share"
       identity_kind: "explicit"
-      unit_id: "normative_41444"
+      unit_id: "normative_42691"
       source_span:
         start:
-          offset: 41965
+          offset: 43212
           line: 629
           column: 1
         end:
-          offset: 42679
+          offset: 43926
           line: 629
           column: 715
     - pointer: "/allocation_rules/2"
       rule_id: "contracted_study_share"
       identity_kind: "explicit"
-      unit_id: "normative_41444"
+      unit_id: "normative_42691"
       source_span:
         start:
-          offset: 42680
+          offset: 43927
           line: 630
           column: 1
         end:
-          offset: 43161
+          offset: 44408
           line: 630
           column: 482
     - pointer: "/allocation_rules/3"
       rule_id: "assets_over_life"
       identity_kind: "explicit"
-      unit_id: "normative_41444"
+      unit_id: "normative_42691"
       source_span:
         start:
-          offset: 43162
+          offset: 44409
           line: 631
           column: 1
         end:
-          offset: 43621
+          offset: 44868
           line: 631
           column: 460
     - pointer: "/allocation_rules/4"
       rule_id: "cohort_bridge"
       identity_kind: "explicit"
-      unit_id: "normative_41444"
+      unit_id: "normative_42691"
       source_span:
         start:
-          offset: 43622
+          offset: 44869
           line: 632
           column: 1
         end:
-          offset: 44220
+          offset: 45467
           line: 632
           column: 599
     - pointer: "/validation_rules/0"
       rule_id: "validate_first_issue"
       identity_kind: "explicit"
-      unit_id: "normative_54735"
+      unit_id: "normative_57022"
       source_span:
         start:
-          offset: 54830
+          offset: 57117
           line: 672
           column: 1
         end:
-          offset: 55138
+          offset: 57425
           line: 672
           column: 309
     - pointer: "/validation_rules/1"
       rule_id: "validate_identifiable_scope"
       identity_kind: "explicit"
-      unit_id: "normative_54735"
+      unit_id: "normative_57022"
       source_span:
         start:
-          offset: 55139
+          offset: 57426
           line: 673
           column: 1
         end:
-          offset: 55556
+          offset: 57843
           line: 673
           column: 418
     - pointer: "/validation_rules/2"
       rule_id: "validate_denominators"
       identity_kind: "explicit"
-      unit_id: "normative_54735"
+      unit_id: "normative_57022"
       source_span:
         start:
-          offset: 55557
+          offset: 57844
           line: 674
           column: 1
         end:
-          offset: 55905
+          offset: 58192
           line: 674
           column: 349
   diagnostics:
@@ -1397,26 +1397,26 @@ normative_context:
           column: 217
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41444"
+      unit_id: "normative_42691"
       source_span:
         start:
-          offset: 41444
+          offset: 42691
           line: 624
           column: 1
         end:
-          offset: 41484
+          offset: 42731
           line: 624
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54735"
+      unit_id: "normative_57022"
       source_span:
         start:
-          offset: 54735
+          offset: 57022
           line: 668
           column: 1
         end:
-          offset: 54757
+          offset: 57044
           line: 668
           column: 23
 projection_metadata:
@@ -1426,5 +1426,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2bcda9ffe16ebf8ce48c47abc19e67276bb09a9152eddac93c30703c3390b528"
-  generated_content_sha256: "sha256:8f180acd84e9ad507408d02a48e2fb8dbac1f196bb83a3b3799cd18e8d803886"
+    sha256: "sha256:514ade2bf6f9986879ef6c8d35d931111bf06ebeca26df0d8d0fe652e898242f"
+  generated_content_sha256: "sha256:631ac9885207e2af0aecba0754d2a86dbaac20c2cb97ecff0e296de3a2c04b1d"
