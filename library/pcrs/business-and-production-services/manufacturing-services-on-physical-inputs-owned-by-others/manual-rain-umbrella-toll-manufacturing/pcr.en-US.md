@@ -72,7 +72,7 @@ Keep the required qualifiers in the foreground package or a traceable controlled
 | --- | --- | --- | --- |
 | `contract` | Eligibility | Match title terms, receipt and issue ledgers, work in progress, acceptance, dispatch and a separately identifiable paid conversion fee on the same order. Exclude provider ownership of the principal inputs or output. Historical accounts of paid work do not qualify a particular lot. | `cpc3`, `susino` |
 | `whole_article` | Service classification | Require one integrated commission ending in fitted working umbrellas. The manufacturing activity follows the umbrella class. Separate textile fabrication needs its own assessment. Goods headings distinguish complete umbrellas and loose covers but cannot establish a service contract. | `cpc3`, `isic3290`, `isic1392`, `hs66` |
-| `workshop` | Foreground | Include receiving, setup, handling, marking, cutting, stitching, securing tips and canopy, installing the handle, inspection, attributable standby, failed work, recuts, packing if performed and waste handling through transfer. Exclude external transport, upstream production, off-site treatment, use and after-sales work. | `etin`, `classic`, `ilcd` |
+| `workshop` | Foreground | Include receiving, setup, handling, marking, cutting, stitching, securing tips and canopy, installing the handle, inspection, attributable standby, failed work, recuts, packing if performed and waste handling through transfer. Exclude external transport, upstream production, off-site treatment, use and after-sales work. Add each extra input, packaging material, reject, withdrawal and direct release separately with property, quantity, source or destination and evidence. Normalize each once by the lot count. Document absence and keep missing measurements open. | `etin`, `classic`, `ilcd` |
 | `profile` | Configuration | Select a plain single-layer canopy, a supplied frame with its own top fastening, sewn-on plastic tips and a threaded handle. Exclude on-site printing, coating and adhesive bonding. Record any extra trim separately. These are scope choices for this PCR. | `etin`, `classic` |
 
 ## 6. Process Inventory Structure
@@ -234,7 +234,7 @@ Weigh complete accepted articles as a custody check. Do not link this mass to a 
 
 ###### Segregated polyester cutting waste (`offcuts`)
 
-Use this identity only for polyester fabric offcuts at the plant treatment handoff confirmed suitable for recycling or energy recovery. Check the finish and receiver. Record incompatible scraps separately.
+Use this identity only for single-polymer thermoplastic polyester fabric cutting waste collected at plant. Verify the finish and receiver evidence for suitability for mechanical melt pelletizing, chemical depolymerization or incineration with energy recovery. Record incompatible or unverified waste separately without this identity.
 
 - Selected flow: Waste synthetic-fiber woven and nonwoven fabric `ad17cdd6-4610-557e-a63e-fb2f853a7702`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -285,9 +285,9 @@ Weigh separated thread ends at handoff. Never count them again in fabric offcuts
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| denominator | umbrella_service | N counts only distinct complete first-accepted handbacks on the closed lot. Require no open work, undisposed rejects or unconfirmed release. Withhold the result if N is zero. | cp_accept, cp_balance | 1 item | cpc3, classic |
+| denominator | umbrella_service | N counts only distinct complete first-accepted handbacks on the closed lot. Require no open work, undisposed rejects or unconfirmed release. Withhold the result if N is zero. | cp_accept, cp_balance | Positive lot count N of distinct accepted handbacks (items) | cpc3, classic |
 | net_issue | each input material i | Q_i = opening usable stock + receipts − unused returns out of the lot − closing usable stock. Count a reusable remnant in only one deduction. Reconcile Q_i to net issues including recuts. Keep disposed losses in Q_i. | cp_stock, cp_accept | Q_i / N in kg per reference flow | ilcd |
-| power_share | each grid supply | Within each interval, R = imports − all dedicated amounts included in that meter. Require nonnegative consumption amounts and R. If R is positive add R × job driver / total driver to the dedicated job amount. Require nonnegative drivers, positive total and shares summing to one. For zero R use only the dedicated amount. Sum attributable kWh across disjoint intervals, multiply by 3.6 once and divide by N. | cp_energy, cp_accept | MJ per reference flow | ilcd, nist |
+| power_share | each grid supply | Within each interval, R = imports − all dedicated amounts included in that meter. Require nonnegative consumption amounts and R. If R is positive add R × job driver / total driver to the dedicated job amount. Only for R > 0 require nonnegative drivers with a positive sum and shares summing to one. For R = 0 use only the dedicated amount without division. Sum attributable kWh across disjoint intervals, multiply by 3.6 once and divide by N. | cp_energy, cp_accept | MJ per reference flow | ilcd, nist |
 | custody | physical handback and waste | Divide each independently weighed total by N once. Record additional exchanges individually at their attributed lot totals divided by N. Retain the same denominator for failures and rework. | cp_accept, cp_residues, cp_balance | quantity of each exchange per reference flow | ilcd |
 | mass_check | net physical inputs | At lot level sum Q_i for mass inputs and subtract net accepted articles, outgoing packaging, non-waste rejected returns, waste and any mass releases. Use disjoint exits. Reconcile per material and in total. Never deduct unused returns twice. For accepted umbrellas handed back, verify N installed frames, N handles and N times the approved rib count in installed tips. Account separately for rejected parts and replacements during rework. | cp_stock, cp_accept, cp_residues, cp_balance | signed residual in kg and count checks | etin, classic, ilcd |
 
@@ -311,7 +311,7 @@ Weigh separated thread ends at handoff. Never count them again in fabric offcuts
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Attributional workshop service per accepted complete manual rain umbrella. |
+| dataset_role | Attributional workshop service per accepted complete manual rain umbrella. Use as a secondary_dataset only for the matching order and customer. Exclude use as a generic background_dataset. |
 | downstream_use | Link once to the matching customer's product system. Account for supplied materials, transport and treatment once at the declared interfaces. |
 | allowed_use | Verified toll work matching the full configuration, title and return conditions. |
 | excluded_use | Stand-alone umbrella footprint, detached canopy contracts, repair, fee-based estimation and extrapolation to unrelated manufacturing services. |
