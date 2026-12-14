@@ -97,9 +97,9 @@ The count unit item corresponds to the native unit label Item(s) in the referenc
 
 ###### Uncoated office copy paper for taught Passerelle lessons (`programme_paper`)
 
-Attribute actual print, class handouts, preparation and cancelled or repeated session print. Separate assessment copies and learner personal printing.
+Attribute actual print, class handouts, preparation and cancelled or repeated session print. Separate assessment copies and learner personal printing. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated office copy paper for taught Passerelle lessons
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -145,6 +145,15 @@ Use weighed or source-supported discarded stock and actual disposal route. Keep 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_teaching_stock`
 - Sources: `kme-passerelle-programme`, `kme-riesbach`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the separated outgoing mass by the independently recorded kg of Passerelle teaching paper actually issued to the associated sessions, adjusted for retained stock and unused returns on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Programmed self-organized learning and required independent study (`curricular_study`)
 
@@ -169,9 +178,9 @@ Model bought or issued books using actual title, edition and physical quantity. 
 
 ###### Uncoated copy paper used for required off-campus study (`personal_print_paper`)
 
-Count weighed or recorded paper specific to required study. Identify personal, school and commercial printing to prevent repeated attribution.
+Count weighed or recorded paper specific to required study. Identify personal, school and commercial printing to prevent repeated attribution. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated copy paper used for required off-campus study
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -230,6 +239,15 @@ Attribute discarded paper to study only where its amount and actual household, l
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_study`
 - Sources: `kme-passerelle-programme`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the separated outgoing mass by the independently recorded kg of copy paper printed for the same required study work, excluding unrelated print and separately retained papers on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Integrated KME written and oral examination (`school_assessment`)
 
@@ -239,9 +257,9 @@ Attribute discarded paper to study only where its amount and actual household, l
 
 ###### Uncoated paper for the KME internal written exam (`exam_script_paper`)
 
-Record actual exam and alternative sheets, reserve batches, unused returns and accessible copies. Keep central exam and external or independent repeat sessions separate.
+Record actual exam and alternative sheets, reserve batches, unused returns and accessible copies. Keep central exam and external or independent repeat sessions separate. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated paper for the KME internal written exam
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -285,6 +303,15 @@ Use actually removed paper and verified confidential treatment, distinguishing r
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_internal_exam`
 - Sources: `sbfi-internal-schools`, `sbfi-2023-guidelines`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the separated outgoing mass by the independently recorded kg of paper logged for disposal from the same assessment campaign or inventory vintage, adjusted for the retained closing stock on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Riesbach estate, utilities and school digital facilities (`bize_site`)
 
@@ -306,6 +333,15 @@ Meter actual main and submeter use including teaching, assessment, media and eli
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site`
 - Sources: `kme-riesbach`, `zuerich-bize-connection`, `eb-zuerich-district-plant`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide attributed Riesbach learning electricity by matching BiZE supply meter less independent district energy centre and non-learning loads recorded separately. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `zuerich-bize-contract`
 
 ###### Seefeld district heat delivered to Riesbach BiZE (`bize_seefeld_heat`)
 
@@ -321,6 +357,15 @@ Use supplied heat at the actual delivery meter and study-period supplier boundar
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site`
 - Sources: `zuerich-bize-contract`, `zuerich-bize-connection`, `eb-zuerich-district-plant`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide attributed Passerelle district heat by matched BiZE delivered heat invoice, with separately metered other uses deducted once. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `zuerich-bize-contract`
 
 ###### Potable tap water for Riesbach learning facilities (`bize_sanitary_water`)
 

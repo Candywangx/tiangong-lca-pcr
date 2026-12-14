@@ -142,10 +142,12 @@ process_inventory:
       product:
         - row_id: programme_paper
           role: "Uncoated office copy paper for taught Passerelle lessons"
-          name: "Uncoated office copy paper for taught Passerelle lessons"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Attribute actual print, class handouts, preparation and cancelled or repeated session print. Separate assessment copies and learner personal printing."
+          description: "Attribute actual print, class handouts, preparation and cancelled or repeated session print. Separate assessment copies and learner personal printing. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
           amount:
             expression: "Attributable physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -208,7 +210,16 @@ process_inventory:
               source_ids:
                 - kme-passerelle-programme
                 - kme-riesbach
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the separated outgoing mass by the independently recorded kg of Passerelle teaching paper actually issued to the associated sessions, adjusted for retained stock and unused returns on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       elementary:
         []
   - id: curricular_study
@@ -237,10 +248,12 @@ process_inventory:
             ranges: []
         - row_id: personal_print_paper
           role: "Uncoated copy paper used for required off-campus study"
-          name: "Uncoated copy paper used for required off-campus study"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Count weighed or recorded paper specific to required study. Identify personal, school and commercial printing to prevent repeated attribution."
+          description: "Count weighed or recorded paper specific to required study. Identify personal, school and commercial printing to prevent repeated attribution. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
           amount:
             expression: "Attributable physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -321,7 +334,16 @@ process_inventory:
               collection_protocol_id: collect_study
               source_ids:
                 - kme-passerelle-programme
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the separated outgoing mass by the independently recorded kg of copy paper printed for the same required study work, excluding unrelated print and separately retained papers on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       elementary:
         []
   - id: school_assessment
@@ -330,10 +352,12 @@ process_inventory:
       product:
         - row_id: exam_script_paper
           role: "Uncoated paper for the KME internal written exam"
-          name: "Uncoated paper for the KME internal written exam"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Record actual exam and alternative sheets, reserve batches, unused returns and accessible copies. Keep central exam and external or independent repeat sessions separate."
+          description: "Record actual exam and alternative sheets, reserve batches, unused returns and accessible copies. Keep central exam and external or independent repeat sessions separate. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
           amount:
             expression: "Attributable physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -395,7 +419,16 @@ process_inventory:
               source_ids:
                 - sbfi-internal-schools
                 - sbfi-2023-guidelines
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the separated outgoing mass by the independently recorded kg of paper logged for disposal from the same assessment campaign or inventory vintage, adjusted for the retained closing stock on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       elementary:
         []
   - id: bize_site
@@ -422,7 +455,16 @@ process_inventory:
                 - kme-riesbach
                 - zuerich-bize-connection
                 - eb-zuerich-district-plant
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide attributed Riesbach learning electricity by matching BiZE supply meter less independent district energy centre and non-learning loads recorded separately. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - zuerich-bize-contract
         - row_id: bize_seefeld_heat
           role: "Seefeld district heat delivered to Riesbach BiZE"
           name: "Seefeld district heat delivered to Riesbach BiZE"
@@ -443,7 +485,16 @@ process_inventory:
                 - zuerich-bize-contract
                 - zuerich-bize-connection
                 - eb-zuerich-district-plant
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide attributed Passerelle district heat by matched BiZE delivered heat invoice, with separately metered other uses deducted once. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - zuerich-bize-contract
         - row_id: bize_sanitary_water
           role: "Potable tap water for Riesbach learning facilities"
           name: "Potable tap water for Riesbach learning facilities"
@@ -950,7 +1001,7 @@ data_sources:
     used_for: "Transport, conditional capital relevance and physical allocation methodology, without numerical inputs"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0c9de7b0b1a327ab4a323e2188c2227e49ddd44932298e469f5b79e9205e8687"
+  source_sha256: "sha256:6e8874a68369822ee2c7fc1f76341b0b812a8160884d9e9ba978581989fc6b25"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6588"
@@ -1001,16 +1052,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30483"
+    - unit_id: "normative_34143"
       family: "allocation"
       span:
         start:
-          offset: 30483
-          line: 469
+          offset: 34143
+          line: 514
           column: 1
         end:
-          offset: 33925
-          line: 479
+          offset: 37585
+          line: 524
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_actual_modes` | Cohort, shared staff and learning work | Directly assign separate materials, device use and actual teaching or assessment work first. Shared preparation or feedback batches need recorded affected subjects and groups and physical use drivers. A teaching activity and an SOL activity can share delivery resources while learner time is still counted once. Allocate education staff time only as a driver of measured or corroborated resources. Fees and certificates provide no physical basis. | `kme-passerelle-programme`, `sbfi-2023-guidelines`, `eu-pef-2021` |\n| `allocate_household_and_ict` | Personal devices, paper and outside study | Use documented task, place, load and device attribution against all relevant device users and activities. Use actual incremental space energy for outside study only where supported by an observed or bounded counterfactual. Retain the normal base load separately. Distinguish charging, network access, data centre and shared platform components. If an outsourced computing or printing profile includes these operations, estimate uncovered elements only. | `kme-byod-policy`, `kme-passerelle-brochure`, `eu-pef-2021` |\n| `allocate_facilities_and_heat` | Shared room and utility loads | Separate direct submeters and end uses before splitting common heat, ventilation, electricity and water. Use the matched served-zone area-time and operating state for conditioning, equipment duty and power for end use, and observed use or occupancy for water where causal. Cover other KME and EB Zürich programmes, contract or community users where served, closures and idle or reserved load. Apportion supported common standby once and explicitly report remaining unassigned quantities. Reconcile school, network plant and outside users against the meter tree. | `kme-riesbach`, `zuerich-bize-contract`, `zuerich-bize-connection`, `eb-zuerich-district-plant`, `eu-pef-2021` |\n| `allocate_full_asset_life` | Relevant school estate, devices and infrastructure | Screen capital relevance under the declared study method. Assign each included manufacture, fit-out, service or replacement and end-of-life burden using the programme share of the entire matching lifetime driver: occupancy or availability time on served floor area, device operating or assigned capacity time, or evidenced book circulation. Reconcile historical and future actual or estimated parts including all other users, reuse, planned and unplanned waiting, non-programme duty and residual capacity. Do not assign full personal device manufacture to a programme because a notebook or tablet is required. Remove duplicated phases contained in heat, ICT or equipment profiles. | `kme-byod-policy`, `kme-riesbach`, `zuerich-bize-connection`, `zuerich-future-bize`, `eu-pef-2021` |\n| `distinguish_outputs` | Pathway, examination and ancillary activities | The integrated taught pathway is the product. Internal examinations, grades and certificates form stages or evidence. Remove services supplied independently. Allocate materially shared cases before unit calculation. Keep diagnostic counts of partial delivery, withdrawals, late attendance, attendance without completion and outcomes distinct from the one pathway reference. | `kme-2026-cohort`, `sbfi-internal-schools`, `sbfi-passerelle-routes`, `eu-pef-2021` |\n\n"
       headings:
@@ -1029,12 +1080,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30483
-              line: 469
+              offset: 34143
+              line: 514
               column: 1
             end:
-              offset: 30523
-              line: 469
+              offset: 34183
+              line: 514
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1049,16 +1100,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47408"
+    - unit_id: "normative_51068"
       family: "validation"
       span:
         start:
-          offset: 47408
-          line: 511
+          offset: 51068
+          line: 556
           column: 1
         end:
-          offset: 49652
-          line: 520
+          offset: 53312
+          line: 565
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `check_programme_boundary` | Scope and timing | Require actual provision of the complete KME ISCED-P 444 programme, both semesters, curricular independent study and the recognized internal examination. Validate the actual Riesbach venue and dates, cohort syllabus, scheduled SOL and observed study modes, and approved assessment edition. Refuse cases representing lower level or vocational teaching, university study, central examination, independent tutoring or a mixed unknown route. | `unsd-cpc-92410`, `oecd-isced-p444`, `kme-passerelle-programme`, `sbfi-internal-schools` |\n| `reject_unsupported_pathway_count` | Functional unit and population | Reject absent, zero, negative, fractional or non-finite D. Reject unresolved duplicates, eligible pathway counts based on planned or funded places, counted exams, pass or certificates, unknown assessment or missing periods. Distinguish comparably documented accommodations or deferred episodes from incomplete delivery. | `kme-2026-cohort`, `kme-passerelle-programme`, `sbfi-2023-guidelines` |\n| `check_material_and_energy_closure` | Flow integrity and allocations | Reject unexplained unclosed physical exchanges, conflicting heat and electricity scopes, repeated vehicle, study or material assignment, unsupported disposal or arbitrary home coverage. Reject nonpositive or non-finite complete drivers, incompatible driver bases and shares outside zero to one. Leave unresolved quantities explicit and use complete, declared comparable scopes for per-pathway comparisons. | `zuerich-bize-connection`, `eb-zuerich-district-plant`, `kme-byod-policy`, `eu-pef-2021` |\n| `check_comparability` | Programmes, meanings and physical boundary | Require like-for-like general ISCED-P 444 delivery, actual curriculum and internal assessment, equivalent admission and counting rules and comparable outside-study, site, heat, transport and asset coverage. Disclose course modes, scope and data differences before interpreting comparisons. A complete study pathway provides no qualification or performance ranking. | `unsd-cpc-92410`, `oecd-isced-p444`, `kme-passerelle-programme`, `sbfi-internal-schools` |\n\n"
       headings:
@@ -1077,12 +1128,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47408
-              line: 511
+              offset: 51068
+              line: 556
               column: 1
             end:
-              offset: 47430
-              line: 511
+              offset: 51090
+              line: 556
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1153,119 +1204,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_actual_modes"
       identity_kind: "explicit"
-      unit_id: "normative_30483"
+      unit_id: "normative_34143"
       source_span:
         start:
-          offset: 30596
-          line: 473
+          offset: 34256
+          line: 518
           column: 1
         end:
-          offset: 31181
-          line: 473
+          offset: 34841
+          line: 518
           column: 586
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_household_and_ict"
       identity_kind: "explicit"
-      unit_id: "normative_30483"
+      unit_id: "normative_34143"
       source_span:
         start:
-          offset: 31182
-          line: 474
+          offset: 34842
+          line: 519
           column: 1
         end:
-          offset: 31775
-          line: 474
+          offset: 35435
+          line: 519
           column: 594
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_facilities_and_heat"
       identity_kind: "explicit"
-      unit_id: "normative_30483"
+      unit_id: "normative_34143"
       source_span:
         start:
-          offset: 31776
-          line: 475
+          offset: 35436
+          line: 520
           column: 1
         end:
-          offset: 32519
-          line: 475
+          offset: 36179
+          line: 520
           column: 744
     - pointer: "/allocation_rules/3"
       rule_id: "allocate_full_asset_life"
       identity_kind: "explicit"
-      unit_id: "normative_30483"
+      unit_id: "normative_34143"
       source_span:
         start:
-          offset: 32520
-          line: 476
+          offset: 36180
+          line: 521
           column: 1
         end:
-          offset: 33387
-          line: 476
+          offset: 37047
+          line: 521
           column: 868
     - pointer: "/allocation_rules/4"
       rule_id: "distinguish_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_30483"
+      unit_id: "normative_34143"
       source_span:
         start:
-          offset: 33388
-          line: 477
+          offset: 37048
+          line: 522
           column: 1
         end:
-          offset: 33923
-          line: 477
+          offset: 37583
+          line: 522
           column: 536
     - pointer: "/validation_rules/0"
       rule_id: "check_programme_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_47408"
+      unit_id: "normative_51068"
       source_span:
         start:
-          offset: 47503
-          line: 515
+          offset: 51163
+          line: 560
           column: 1
         end:
-          offset: 48083
-          line: 515
+          offset: 51743
+          line: 560
           column: 581
     - pointer: "/validation_rules/1"
       rule_id: "reject_unsupported_pathway_count"
       identity_kind: "explicit"
-      unit_id: "normative_47408"
+      unit_id: "normative_51068"
       source_span:
         start:
-          offset: 48084
-          line: 516
+          offset: 51744
+          line: 561
           column: 1
         end:
-          offset: 48549
-          line: 516
+          offset: 52209
+          line: 561
           column: 466
     - pointer: "/validation_rules/2"
       rule_id: "check_material_and_energy_closure"
       identity_kind: "explicit"
-      unit_id: "normative_47408"
+      unit_id: "normative_51068"
       source_span:
         start:
-          offset: 48550
-          line: 517
+          offset: 52210
+          line: 562
           column: 1
         end:
-          offset: 49121
-          line: 517
+          offset: 52781
+          line: 562
           column: 572
     - pointer: "/validation_rules/3"
       rule_id: "check_comparability"
       identity_kind: "explicit"
-      unit_id: "normative_47408"
+      unit_id: "normative_51068"
       source_span:
         start:
-          offset: 49122
-          line: 518
+          offset: 52782
+          line: 563
           column: 1
         end:
-          offset: 49650
-          line: 518
+          offset: 53310
+          line: 563
           column: 529
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1294,27 +1345,27 @@ normative_context:
           column: 240
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30483"
+      unit_id: "normative_34143"
       source_span:
         start:
-          offset: 30483
-          line: 469
+          offset: 34143
+          line: 514
           column: 1
         end:
-          offset: 30523
-          line: 469
+          offset: 34183
+          line: 514
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47408"
+      unit_id: "normative_51068"
       source_span:
         start:
-          offset: 47408
-          line: 511
+          offset: 51068
+          line: 556
           column: 1
         end:
-          offset: 47430
-          line: 511
+          offset: 51090
+          line: 556
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1323,5 +1374,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0c9de7b0b1a327ab4a323e2188c2227e49ddd44932298e469f5b79e9205e8687"
-  generated_content_sha256: "sha256:e626929a4f3a0b2fab174a9052a868305efdbdf2881ca92a5ecfdb1dccef06c1"
+    sha256: "sha256:6e8874a68369822ee2c7fc1f76341b0b812a8160884d9e9ba978581989fc6b25"
+  generated_content_sha256: "sha256:c9d93d1f38684e32c8d8dff59106fd4765babc42686acec36d2dc47dde322134"
