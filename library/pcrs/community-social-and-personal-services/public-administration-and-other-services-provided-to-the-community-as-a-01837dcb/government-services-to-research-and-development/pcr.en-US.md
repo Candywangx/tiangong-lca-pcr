@@ -112,6 +112,15 @@ Record agency intake workstation electricity used for electronic receipt, comple
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_power`
 - Sources: `nsf-pappg-2024`
+- Range: Provisional endpoint-mode energy screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: .012
+  - Upper: .09
+  - Unit: kWh/h
+  - Basis: Per active device-hour for one agency intake notebook with its internal display. The screen assumes 12–90 W at the plug during receipt and completeness review. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Managed application-portal computing service (`portal_hosting`)
 
@@ -163,6 +172,15 @@ Track expert endpoint use during proposal reading and report preparation, at the
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_power`
 - Sources: `nsf-peer-panel`, `itu-l1410-2024`
+- Range: Provisional endpoint-mode energy screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: .012
+  - Upper: .11
+  - Unit: kWh/h
+  - Basis: Per active device-hour for one reviewer notebook with up to one separate display. The screen assumes 12–110 W combined depending on the screen in use. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Internet data transmission service (`reviewer_data`)
 
@@ -181,9 +199,9 @@ Record project-file transfer and review submission traffic metered or reported b
 
 ###### Uncoated office printing paper (`review_print_paper`)
 
-Use documented mass of materials printed for expert packs, including actual rejected prints. Verify paper grade and exclude generic print quantities when papers stayed digital.
+Use documented mass of materials printed for expert packs, including actual rejected prints. Verify paper grade and exclude generic print quantities when papers stayed digital. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade.
 
-- Selected flow: Uncoated office printing paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity per reference flow from `cp_material`.
 - Value mode: `foreground_record`
@@ -208,6 +226,15 @@ If used in printing review materials, attribute actual black toner consumed from
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_material`
 - Sources:
+- Range: Provisional black toner yield screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 2e-05
+  - Upper: 0.0002
+  - Unit: kg/printed side
+  - Basis: Provisional monochrome laser screen for ordinary text near the cartridge’s rated coverage, from an assumed net 60–200 g of consumed dry toner over 1,000–3,000 printed sides. Establish actual yield and consumption for the purchased device and case jobs, and include reprints. Eco mode, graphics and unverified coverage need separate calibration.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 #### Outputs
 
@@ -227,6 +254,15 @@ Weigh confidential paper transferred for secure destruction within the gate and 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_material`
 - Sources:
+- Range: Provisional sheet-mass conversion screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ### Process: Convene peer deliberation and prepare docket-level summaries (`panel`)
 
@@ -248,6 +284,15 @@ Record panel-room equipment or attributable remote endpoint loads, standby if re
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_power`
 - Sources: `nsf-peer-panel`, `itu-l1410-2024`
+- Range: Provisional endpoint-mode energy screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: .02
+  - Upper: .13
+  - Unit: kWh/h
+  - Basis: Per active device-hour for one remote participant notebook with camera and audio enabled. The screen assumes 20–130 W at the endpoint, with meeting-room equipment measured separately. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Hosted videoconferencing service (`managed_video`)
 
@@ -308,6 +353,15 @@ Where venue water is tracked separately, allocate potable panel-related sanitati
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_panel`
 - Sources: `ec-pef-2021`
+- Range: Provisional sanitary fixture water screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.0045
+  - Upper: 0.012
+  - Unit: m³/visit
+  - Basis: Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the panel venue only when that water is separately in scope. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Prepared brewed coffee (`panel_coffee`)
 
@@ -323,6 +377,15 @@ If the panel buys this beverage alone, meter quantity actually delivered, includ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_material`
 - Sources:
+- Range: Provisional serving-volume screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.12
+  - Upper: 0.3
+  - Unit: L/cup
+  - Basis: Provisional delivered volume per nominal 120–300 mL cup of brewed coffee at an in-person panel. Use actual measured serving volume, and separately record additional delivered but unserved brew to obtain total supplied litres. Apply only if coffee is supplied within the declared panel inventory.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ### Process: Move and accommodate participants for panel work (`mobility`)
 
@@ -425,6 +488,15 @@ Record workstations used for panel-summary reconciliation, program determination
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_power`
 - Sources: `nsf-pappg-2024`
+- Range: Provisional endpoint-mode energy screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: .015
+  - Upper: .13
+  - Unit: kWh/h
+  - Basis: Per active device-hour for one adjudication operator station with one display. The screen assumes 15–130 W for the station during checking and release. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Internet data transmission service (`notification_transfer`)
 
@@ -480,6 +552,16 @@ Allocate shared office or owned panel-room electricity after removing direct end
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_facility`
 - Sources: `ec-pef-2021`
+- Range: Residual meter reconciliation for the assigned electricity share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Attributed residual kWh for common grant-processing workplace energy apportioned by evidenced occupancy or use divided by independently metered parent kWh less all directly assigned kWh on the same meter, boundary and intervals. The divisor must be positive. Preserve unassigned uses and check that every allocation and remainder closes within meter uncertainty before adding separately metered loads.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `ec-pef-2021`
+
 
 ###### Purchased district heating (`district_heat`)
 

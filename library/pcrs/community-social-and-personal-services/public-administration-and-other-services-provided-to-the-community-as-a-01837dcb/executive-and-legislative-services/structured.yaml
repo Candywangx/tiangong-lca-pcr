@@ -147,13 +147,23 @@ process_inventory:
               collection_protocol_id: cp_preparation
               source_ids:
                 - uk-commons-accounts-2025
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: ".015"
+                upper: ".12"
+                unit: "kWh/h"
+                basis: "Per active device-hour for one document-preparation notebook or notebook plus one display. The screen assumes 15–120 W at the plug for the chosen setup. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: agenda_paper
           role: "Uncoated office printing paper"
-          name: "Uncoated office printing paper"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Count actual paper mass for docket and division papers, including spoiled copies. Reconcile common print runs by attributable sheets and paper grade."
+          description: "Count actual paper mass for docket and division papers, including spoiled copies. Reconcile common print runs by attributable sheets and paper grade. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade."
           amount:
             expression: "Collection-protocol attribution and positive completed-sitting denominator"
             value_mode: "calculated_value"
@@ -212,7 +222,15 @@ process_inventory:
               collection_protocol_id: cp_docket_waste
               source_ids:
                 - uk-commons-accounts-2025
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
   - id: run_chamber
@@ -237,7 +255,16 @@ process_inventory:
               collection_protocol_id: cp_chamber_energy
               source_ids:
                 - uk-commons-accounts-2025
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Attributed residual kWh for sitting preparations, reserved chamber intervals and cooldown on the common lighting and ventilation meter divided by independently metered parent kWh less all directly assigned kWh on the same meter, boundary and intervals. The divisor must be positive. Preserve unassigned uses and check that every allocation and remainder closes within meter uncertainty before adding separately metered loads."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-jrc-ilcd-2010
         - row_id: boiler_natural_gas
           role: "Natural gas"
           name: "Natural gas"
@@ -294,7 +321,15 @@ process_inventory:
               collection_protocol_id: cp_water
               source_ids:
                 - uk-commons-accounts-2025
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.0045"
+                upper: "0.012"
+                unit: "m³/visit"
+                basis: "Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the attributable plenary chamber facilities. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: chamber_cleaner
           role: "Neutral liquid surface detergent"
           name: "Neutral liquid surface detergent"
@@ -378,13 +413,24 @@ process_inventory:
               collection_protocol_id: cp_water
               source_ids:
                 - uk-commons-accounts-2025
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "Actual sewer outflow for the served chamber and auxiliary cleaning/sanitation zones divided by verified positive total liquid inflow plus measured net depletion of liquid storage, all on matched site, time and allocation scopes. Include every water source and carrier liquid. Track other exits and uncertainty. With no complete balance, use the actual discharge record and omit the ratio."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-jrc-ilcd-2010
         - row_id: chamber_residual_waste
           role: "Residual municipal solid waste"
-          name: "Residual municipal solid waste"
+          name: "Municipal solid waste"
           flow_type: "waste"
+          flow_ref:
+            uuid: "67370179-9b96-478a-b82c-51b9c10cb126"
           property_unit: "Mass / kg"
-          description: "Weigh the attributed residual stream and link its actual collection and destination. Separately sorted material or hazardous waste uses separate exchanges."
+          description: "Weigh the attributed residual stream and link its actual collection and destination. Separately sorted material or hazardous waste uses separate exchanges. Use this flow for the residual municipal stream only where the receiving process accepts the same mass-based exchange and composition class at its plant boundary. Include collection and transfer once between the facility and receiving plant."
           amount:
             expression: "Collection-protocol attribution and positive completed-sitting denominator"
             value_mode: "calculated_value"
@@ -419,13 +465,24 @@ process_inventory:
               collection_protocol_id: cp_stack
               source_ids:
                 - epa-ghg-hub-2024
-            ranges: []
+            ranges:
+              - role: uncertainty_range
+                lower: "54300"
+                upper: "58300"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
         - row_id: boiler_ch4
           role: "Fossil methane to air"
-          name: "Fossil methane to air"
+          name: "methane (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9610-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Use the applicable direct CH4 measurement or documented fuel- and plant-specific combustion factor. Where absent obtain evidence for the missing exchange."
+          description: "Use the applicable direct CH4 measurement or documented fuel- and plant-specific combustion factor. Where absent obtain evidence for the missing exchange. Use this fossil methane exchange for the portion attributable to verified fossil fuel. For blended fuels, verify and separately account for non-fossil methane using the applicable factor and flow. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment."
           amount:
             expression: "Collection-protocol attribution and positive completed-sitting denominator"
             value_mode: "calculated_value"
@@ -438,13 +495,24 @@ process_inventory:
               collection_protocol_id: cp_stack
               source_ids:
                 - uk-commons-accounts-2025
-            ranges: []
+            ranges:
+              - role: uncertainty_range
+                lower: "1.5"
+                upper: "15"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
         - row_id: boiler_n2o
           role: "Dinitrogen monoxide to air"
-          name: "Dinitrogen monoxide to air"
+          name: "nitrous oxide"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Use the applicable direct N2O measurement or documented fuel- and plant-specific combustion factor. Report substance mass rather than CO2-equivalent."
+          description: "Use the applicable direct N2O measurement or documented fuel- and plant-specific combustion factor. Report substance mass rather than CO2-equivalent. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment."
           amount:
             expression: "Collection-protocol attribution and positive completed-sitting denominator"
             value_mode: "calculated_value"
@@ -457,7 +525,16 @@ process_inventory:
               collection_protocol_id: cp_stack
               source_ids:
                 - uk-commons-accounts-2025
-            ranges: []
+            ranges:
+              - role: uncertainty_range
+                lower: "0.03"
+                upper: "0.3"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
         - row_id: boiler_nox
           role: "Nitrogen oxides to air expressed as nitrogen dioxide"
           name: "Nitrogen oxides to air expressed as nitrogen dioxide"
@@ -479,10 +556,12 @@ process_inventory:
             ranges: []
         - row_id: r134a_air
           role: "R-134a to air"
-          name: "R-134a to air"
+          name: "HFC-134a"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-a6d2-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Calculate only for an installed R-134a circuit from the circuit's charge balance plus documented adjustments. Top-up is an input and is not necessarily identical to emissions in the same period."
+          description: "Calculate only for an installed R-134a circuit from the circuit's charge balance plus documented adjustments. Top-up is an input and is not necessarily identical to emissions in the same period. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment."
           amount:
             expression: "Collection-protocol attribution and positive completed-sitting denominator"
             value_mode: "calculated_value"
@@ -981,9 +1060,13 @@ data_sources:
     type: "method_factor"
     reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
     used_for: "Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
+  - id: "ipcc-energy-2006"
+    type: "method_factor"
+    reference: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Tables 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf)"
+    used_for: "Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bf10884d69c5d6ad600c4c359d2cc158bbd50b3a9f735d4faeb42c74f0cfcd33"
+  source_sha256: "sha256:b74d1e293ccb4956fa8e651f11c291d2c253bed9453ee923be02cfb0163ae09b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6136"
@@ -1034,16 +1117,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31589"
+    - unit_id: "normative_38425"
       family: "allocation"
       span:
         start:
-          offset: 31589
-          line: 507
+          offset: 38425
+          line: 583
           column: 1
         end:
-          offset: 34857
-          line: 517
+          offset: 41693
+          line: 593
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_direct_first` | Operating inventories | Use meter or work-order subdivision first. Tag raw intervals, materials, transfers and service events by chamber and role. Deduct directly assigned quantities from each matched parent pool before splitting its remainder. Never add an attributed child load to the same parent load. Account for every balance with the meter's or record's documented uncertainty. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_variable` | Common building and digital pools | Partition by matching site, zone, period and operating regime. Allocate variable cooling and heating by measured delivered thermal energy or a calibrated load model. For common lighting or ventilation use controlled zone power or energy weighted by enabled intervals. Use person-hours of all users only for occupancy-driven water or sanitary services after checking the relationship with metering. Use measured workload energy, or calibrated resource-time and cooling for digital shared processing. Count each denominator across all beneficiary uses, including other chambers, committees and visitors where served. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_readiness` | Standing load and unsuccessful work | Keep background plant demand, protective conditioning, shutdown periods and common staging in explicitly identified pools. Assign standing load by evidenced reserved service capacity or load responsibility, with all other uses and unassigned idle capacity retained in the parent reconciliation. For dedicated readiness assigned to this service class, spread its measured load, including eligible cancellations, across the completed sittings in the covered class. Keep unrelated idle load outside the sitting numerator with a documented disposition. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_capital` | Construction, fit-out, equipment and replacement | For each distinct asset cohort and life-cycle component, use the expected full supported service life with observed elapsed use and evidenced remaining use. Follow capacity reserved over time for dedicated or shared zones and workload/capacity time for equipment; separate service classes, non-plenary uses and unassigned idle capacity. Document any allocation of idle shares to beneficiaries and keep a balancing remainder for outside uses. Reconcile all assigned shares plus that remainder to 1 over the complete useful life, including previous, current and future periods. Apply independent service lives to replacements and prevent overlap with maintenance, purchased services and waste treatment. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_no_credits` | Output and discards | Report one reference service. Agendas, records, decision notices and vote counts inside the boundary are components of that service. Keep purchased provider outputs and separately sold services distinct. Record recovered paper and other discards as routed waste with treatment once. No default revenue allocation, avoided-production credit or monetary share is allowed for the target service. | `eu-jrc-ilcd-2010`, `ca-commons-sitting-362` |\n\n"
       headings:
@@ -1062,12 +1145,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31589
-              line: 507
+              offset: 38425
+              line: 583
               column: 1
             end:
-              offset: 31629
-              line: 507
+              offset: 38465
+              line: 583
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1082,16 +1165,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_48538"
+    - unit_id: "normative_55374"
       family: "validation"
       span:
         start:
-          offset: 48538
-          line: 555
+          offset: 55374
+          line: 631
           column: 1
         end:
-          offset: 51119
-          line: 565
+          offset: 57955
+          line: 641
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_count` | Reference output and denominator | Reject zero or missing completed count, ambiguous chamber and date/time zone, unverified official record handoff under `sb_handoff`, duplicate sittings, unlinked resource periods and hybrid or other out-of-scope outputs. Detect an unresolved shared record spanning facilities before counting it. Distinguish custody of the written record from downstream distribution. | `ca-commons-sitting-362` |\n| `val_closure` | Utilities, operations and allocation | Reject material mismatches between child and parent, negative residuals or flows presented as valid without investigated correction, time-zone or meter overlap, a missing driver with a material shared pool, and allocation driven by total parliamentary budgets or annual estate totals divided solely by chamber sittings. Reconcile occupied, reserved and idle conditions across all beneficiaries, direct quantities and documented exclusions. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `val_asset` | Whole-life status | Reject a claim of complete lifecycle inventory if material components or supplier stages, expected life and utilization evidence, retirement or replacement boundary, or lifetime share reconciliation is absent. Reject non-finite, negative or above-one shares and a material overlap with other assets, supplier inventories or waste processing. Maintain a documented tolerance grounded in recorded uncertainty without leaving a material residual. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `val_flows` | Physical flow and treatment | Reject corporate impact totals as physical exchanges and unreconciled energy, water or refrigerant balances. Check the heating basis, electrical delivery geography, gas stack species, water intake and wastewater route, mass and treatment of individual waste streams, and the traceable supplier and treatment boundaries. Require disjoint sources for controlled emissions and background factors. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `val_comparison` | Comparative use | Compare only declared equivalent administrative functions, record scope, operating mode, chamber venue, duration and occupancy strata, utility seasonality and ancillary services, boundary and capital coverage. Document remaining differences and their influence. The inventory cannot establish comparative performance of policies, elected members or legislative outcomes. | `ca-commons-sitting-362`, `uk-commons-accounts-2025` |\n\n"
       headings:
@@ -1110,12 +1193,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 48538
-              line: 555
+              offset: 55374
+              line: 631
               column: 1
             end:
-              offset: 48560
-              line: 555
+              offset: 55396
+              line: 631
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1186,132 +1269,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_direct_first"
       identity_kind: "explicit"
-      unit_id: "normative_31589"
+      unit_id: "normative_38425"
       source_span:
         start:
-          offset: 31702
-          line: 511
+          offset: 38538
+          line: 587
           column: 1
         end:
-          offset: 32161
-          line: 511
+          offset: 38997
+          line: 587
           column: 460
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_variable"
       identity_kind: "explicit"
-      unit_id: "normative_31589"
+      unit_id: "normative_38425"
       source_span:
         start:
-          offset: 32162
-          line: 512
+          offset: 38998
+          line: 588
           column: 1
         end:
-          offset: 32884
-          line: 512
+          offset: 39720
+          line: 588
           column: 723
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_readiness"
       identity_kind: "explicit"
-      unit_id: "normative_31589"
+      unit_id: "normative_38425"
       source_span:
         start:
-          offset: 32885
-          line: 513
+          offset: 39721
+          line: 589
           column: 1
         end:
-          offset: 33544
-          line: 513
+          offset: 40380
+          line: 589
           column: 660
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_capital"
       identity_kind: "explicit"
-      unit_id: "normative_31589"
+      unit_id: "normative_38425"
       source_span:
         start:
-          offset: 33545
-          line: 514
+          offset: 40381
+          line: 590
           column: 1
         end:
-          offset: 34368
-          line: 514
+          offset: 41204
+          line: 590
           column: 824
     - pointer: "/allocation_rules/4"
       rule_id: "alloc_no_credits"
       identity_kind: "explicit"
-      unit_id: "normative_31589"
+      unit_id: "normative_38425"
       source_span:
         start:
-          offset: 34369
-          line: 515
+          offset: 41205
+          line: 591
           column: 1
         end:
-          offset: 34855
-          line: 515
+          offset: 41691
+          line: 591
           column: 487
     - pointer: "/validation_rules/0"
       rule_id: "val_count"
       identity_kind: "explicit"
-      unit_id: "normative_48538"
+      unit_id: "normative_55374"
       source_span:
         start:
-          offset: 48633
-          line: 559
+          offset: 55469
+          line: 635
           column: 1
         end:
-          offset: 49080
-          line: 559
+          offset: 55916
+          line: 635
           column: 448
     - pointer: "/validation_rules/1"
       rule_id: "val_closure"
       identity_kind: "explicit"
-      unit_id: "normative_48538"
+      unit_id: "normative_55374"
       source_span:
         start:
-          offset: 49081
-          line: 560
+          offset: 55917
+          line: 636
           column: 1
         end:
-          offset: 49628
-          line: 560
+          offset: 56464
+          line: 636
           column: 548
     - pointer: "/validation_rules/2"
       rule_id: "val_asset"
       identity_kind: "explicit"
-      unit_id: "normative_48538"
+      unit_id: "normative_55374"
       source_span:
         start:
-          offset: 49629
-          line: 561
+          offset: 56465
+          line: 637
           column: 1
         end:
-          offset: 50159
-          line: 561
+          offset: 56995
+          line: 637
           column: 531
     - pointer: "/validation_rules/3"
       rule_id: "val_flows"
       identity_kind: "explicit"
-      unit_id: "normative_48538"
+      unit_id: "normative_55374"
       source_span:
         start:
-          offset: 50160
-          line: 562
+          offset: 56996
+          line: 638
           column: 1
         end:
-          offset: 50650
-          line: 562
+          offset: 57486
+          line: 638
           column: 491
     - pointer: "/validation_rules/4"
       rule_id: "val_comparison"
       identity_kind: "explicit"
-      unit_id: "normative_48538"
+      unit_id: "normative_55374"
       source_span:
         start:
-          offset: 50651
-          line: 563
+          offset: 57487
+          line: 639
           column: 1
         end:
-          offset: 51117
-          line: 563
+          offset: 57953
+          line: 639
           column: 467
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1340,27 +1423,27 @@ normative_context:
           column: 233
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31589"
+      unit_id: "normative_38425"
       source_span:
         start:
-          offset: 31589
-          line: 507
+          offset: 38425
+          line: 583
           column: 1
         end:
-          offset: 31629
-          line: 507
+          offset: 38465
+          line: 583
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_48538"
+      unit_id: "normative_55374"
       source_span:
         start:
-          offset: 48538
-          line: 555
+          offset: 55374
+          line: 631
           column: 1
         end:
-          offset: 48560
-          line: 555
+          offset: 55396
+          line: 631
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1369,5 +1452,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bf10884d69c5d6ad600c4c359d2cc158bbd50b3a9f735d4faeb42c74f0cfcd33"
-  generated_content_sha256: "sha256:a8b39c28372dc861557a77ad20b162dd67967627477066266fe31f3223cba39c"
+    sha256: "sha256:b74d1e293ccb4956fa8e651f11c291d2c253bed9453ee923be02cfb0163ae09b"
+  generated_content_sha256: "sha256:5b4ecb0050a7c982f6cf9909c29d4162ea84a59afe331c59f22c6790d262a460"
