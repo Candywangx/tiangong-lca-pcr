@@ -906,7 +906,7 @@ dataset_production:
       process_id: "p_support"
       flow_role: "utilities, voice, reusable and capital rows"
       record_type: "meter/supplier/asset history"
-      raw_fields: "quantity state; meter kWh/heat/fuel, AC measurement point; DC charging bridge if relevant; gas NCV/carbon/oxidation or applicable factor/capture; voice connected seconds; sheet ID/dry kg/cohort and lifetime cycles; each asset ID/manufacture-maintenance-end-of-life scope, cohort/lifetime same-unit utilization/readiness and all-user cumulative/remaining shares; physical purchases/in-use opening stock/current retirement separate; area m2/start-end seconds/supplier-year convention/whole-life area-time; actual supplier R, native unit/function/capacity/stages"
+      raw_fields: "quantity state; meter kWh/heat/fuel, AC measurement point; DC charging bridge if relevant; gas NCV/carbon/oxidation or applicable factor/capture; voice connected seconds; sheet ID/dry kg/cohort and lifetime cycles; each asset ID/manufacture-maintenance-end-of-life scope, cohort/lifetime same-unit utilization/readiness and all-user cumulative/remaining shares; physical purchases/in-use opening stock/current retirement separate; area m2/start-end seconds/supplier-year convention/whole-life area-time; actual supplier R, native unit/function/capacity/stages; fuel grade and period, meter location, stock changes, burner or engine input, pre-combustion losses by species and destination, supporting readings and conversions"
       collection_method: "Submeter/subdivide support; preserve raw vs attributed amounts, native references and complete asset history; complete supplier module and split stages are alternatives, not added twice"
       unit: "native unit"
       frequency: "meter/stock period and each lifetime event"
@@ -918,7 +918,7 @@ dataset_production:
       process_id: "p_transfer"
       flow_role: "actual logistics and receiving stage"
       record_type: "trip and handover/receiving records"
-      raw_fields: "package and mother/newborn IDs; requested vs delivered referral/transport; pickup/arrival/handover timestamps; actual route km/passengers/load and clinical support/capacity; actual receiving supplier duties/stages/episode/native R; own fuel unused opening/receipts/closing/disjoint unused returns/transfers, density and fossil carbon/NCV or applicable factor; vehicle ID/same-unit lifetime driver/history; quantity state"
+      raw_fields: "package and mother/newborn IDs; requested vs delivered referral/transport; pickup/arrival/handover timestamps; actual route km/passengers/load and clinical support/capacity; actual receiving supplier duties/stages/episode/native R; own fuel unused opening/receipts/closing/disjoint unused returns/transfers, density and fossil carbon/NCV or applicable factor; vehicle ID/same-unit lifetime driver/history; quantity state; fuel grade and period, meter location, stock changes, burner or engine input, pre-combustion losses by species and destination, supporting readings and conversions"
       collection_method: "Join actual trip, handover and receiving evidence; count only delivered native transport/receiving units; missing receiving data inside an expanded package is incomplete; purchased complete travel excludes own fuel/vehicle for that leg"
       unit: "kg; km; Item(s)"
       frequency: "each actual visit/transfer/handover"
@@ -1028,11 +1028,13 @@ dataset_production:
         - ghg-product-2011
     - id: calc_combustion
       applies_to: "facility_co2; visit_co2"
-      rule: "Use one evidenced route per fuel. Carbon route: for a fuel measured as energy, m_fuel_kg = E_fuel_MJ / NCV_MJ_per_kg on the matching net-calorific and moisture basis; for measured fuel mass use it directly. m_CO2_kg = m_fuel_kg × c_fossil_C_kg_per_kg × oxidation_fraction × (molar_mass_CO2 / molar_mass_C). Alternatively use a verified applicable EF_kgCO2_per_MJ × E_fuel_MJ or EF_kgCO2_per_kg × m_fuel_kg with matching native basis. Do not add alternative routes. Fuel amounts/factors are finite nonnegative; NCV and molar masses finite positive; fossil-carbon and oxidation fractions lie between zero and one. Retain composition/factor provenance, technology, geography/year, capture boundary and uncertainty; no default carbon fraction or factor is supplied. For the carbon route, formed CO2 minus verified captured/exported or retained CO2 gives atmospheric release; a net-release factor already including capture must not be reduced again. Capture destinations and any negative or unexplained balance require reconciliation. Keep biogenic CO2 separate and avoid upstream supplier combustion duplication. Allocate the actual own-combustion kg pool and divide by Q once."
+      rule: "For premises heating and vehicles used for provider visits, reconcile each fuel and period separately before allocation. On a common mass basis, consumed_kg = burned_kg + noncombustion_loss_kg. Keep the full net consumption in fuel supply burdens. Use measured burner or engine input without a second deduction, or derive burned_kg by subtracting verified disjoint pre-combustion losses from net consumption. Reconcile transfers and reusable returns in stock first. Track leaks, spills and venting once by actual species and destination, separating recovery, treatment and release. Require finite nonnegative terms. Flag missing evidence or imbalance for review without assuming zero losses or inferring combustion from an unexplained residual. For both carbon and factor routes set m_fuel_kg = burned_kg and use only the corresponding burned energy for E_fuel_MJ. Use one evidenced route per fuel. Carbon route: for a fuel measured as energy, m_fuel_kg = E_fuel_MJ / NCV_MJ_per_kg on the matching net-calorific and moisture basis; for measured burned mass use it directly. m_CO2_kg = m_fuel_kg × c_fossil_C_kg_per_kg × oxidation_fraction × (molar_mass_CO2 / molar_mass_C). Alternatively use a verified applicable EF_kgCO2_per_MJ × E_fuel_MJ or EF_kgCO2_per_kg × m_fuel_kg with matching native basis. Do not add alternative routes. Fuel amounts/factors are finite nonnegative; NCV and molar masses finite positive; fossil-carbon and oxidation fractions lie between zero and one. Retain composition/factor provenance, technology, geography/year, capture boundary and uncertainty; no default carbon fraction or factor is supplied. For the carbon route, formed CO2 minus verified captured/exported or retained CO2 gives atmospheric release; a net-release factor already including capture must not be reduced again. Capture destinations and any negative or unexplained balance require reconciliation. Keep biogenic CO2 separate and avoid upstream supplier combustion duplication. Allocate the actual own-combustion kg pool and divide by Q once."
       inputs:
         - cp_support
         - cp_transfer
-        - "fuel mass or energy"
+        - "net consumption"
+        - "pre-combustion losses and destinations"
+        - "burned mass or corresponding energy"
         - NCV
         - "fossil carbon"
         - oxidation
@@ -1073,7 +1075,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_transfer
       applies_to: "petrol; vehicle; ambulance; receiving_care"
-      rule: "Own fuel consumed kg = unused batch opening + external receipts - unused closing - disjoint unused returns/transfers, with finite quantities and evidenced volume-to-kg density if needed. Attribute actual own visit routes across all beneficiaries and use the vehicle lifetime fraction once. For complete purchased ambulance service, count actual delivered transfers in the supplier-defined function/capacity and unit; scale by actual R and do not also add its fuel/vehicle/clinical support. For included receiving care, use actual supplied episode/stage quantity and matching R, not referral count; missing actual delivery is incomplete. All disjoint cohort totals normalize by Q once; already normalized inputs follow their existing state."
+      rule: "Own fuel consumed kg = unused batch opening + external receipts - unused closing - disjoint unused returns/transfers, with finite quantities and evidenced volume-to-kg density if needed. Attribute actual own visit routes across all beneficiaries and use the vehicle lifetime fraction once. For complete purchased ambulance service, count actual delivered transfers in the supplier-defined function/capacity and unit; scale by actual R and do not also add its fuel/vehicle/clinical support. For included receiving care, use actual supplied episode/stage quantity and matching R, not referral count; missing actual delivery is incomplete. All disjoint cohort totals normalize by Q once; already normalized inputs follow their existing state. Use net fuel consumption for supply only. Reconcile actual combustion separately under calc_combustion."
       inputs:
         - cp_transfer
         - "actual route/fuel/transfer/receiving evidence"
@@ -1143,7 +1145,7 @@ data_sources:
     used_for: "Segregated hazards and actual treatment context; global waste proportions/bed-day rates not used."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8a5e8510586276a505ad4cf4312566396ae10be5d3bf6f26970f9b55a720a3a6"
+  source_sha256: "sha256:e24bce5348e47464b91c1f3a73e9a5701d7d132ed858245a1ef3c379d69c8407"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6924"
@@ -1242,15 +1244,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_61036"
+    - unit_id: "normative_62410"
       family: "validation"
       span:
         start:
-          offset: 61036
+          offset: 62410
           line: 755
           column: 1
         end:
-          offset: 62224
+          offset: 63598
           line: 761
           column: 1
       markdown: "## 9. Validation Rules\n\nRequire one unique care_output and matching stage/recipient scope, all qualifiers and finite positive Q. Check complete delivery versus planned/partial/failed stages and keep actual adverse outcomes/resources. Require actual qualified role/function rather than deciding by location. Check maternal/newborn direct/shared ledgers, recipient-specific referral and actual receiving scope; unresolved included receiving care is incomplete.\n\nVerify one atomic exchange per card, actual external-batch consumption, matched formulation/gas conditions, correct raw/attributed/per-reference state, unallocated-only physical shares and one-time normalization. Native supplier R/function/unit/stages must match; complete service/lifetime modules and expanded components cannot duplicate. Check whole-life history, voice/energy, actual visits, complete gas balance and actual waste routes. All unverified identities and missing applicable data remain explicit. A mechanical pass is not clinical permission, safe-setting advice, scientific review or methodology approval. Sources: `un-cpc-2025`; `ghg-product-2011`; `who-midwifery-2024`; `who-maternal-2016`; `who-waste-2024`.\n\n"
@@ -1270,11 +1272,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 61036
+              offset: 62410
               line: 755
               column: 1
             end:
-              offset: 61058
+              offset: 62432
               line: 755
               column: 23
           text: "## 9. Validation Rules"
@@ -1437,27 +1439,27 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_61036"
+      unit_id: "normative_62410"
       source_span:
         start:
-          offset: 61060
+          offset: 62434
           line: 757
           column: 1
         end:
-          offset: 61494
+          offset: 62868
           line: 757
           column: 435
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_61036"
+      unit_id: "normative_62410"
       source_span:
         start:
-          offset: 61496
+          offset: 62870
           line: 759
           column: 1
         end:
-          offset: 62222
+          offset: 63596
           line: 759
           column: 727
   diagnostics:
@@ -1631,14 +1633,14 @@ normative_context:
           column: 260
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_61036"
+      unit_id: "normative_62410"
       source_span:
         start:
-          offset: 61036
+          offset: 62410
           line: 755
           column: 1
         end:
-          offset: 61058
+          offset: 62432
           line: 755
           column: 23
 projection_metadata:
@@ -1648,5 +1650,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8a5e8510586276a505ad4cf4312566396ae10be5d3bf6f26970f9b55a720a3a6"
-  generated_content_sha256: "sha256:0e08d132050aaaabb00d6959cfde2a9a7627c4ec9d0d363a2dc391e536c96f87"
+    sha256: "sha256:e24bce5348e47464b91c1f3a73e9a5701d7d132ed858245a1ef3c379d69c8407"
+  generated_content_sha256: "sha256:8df06cfebfd52202c290da8697ffbe5c6be0f33ceb13bda8bf110fa04227091d"

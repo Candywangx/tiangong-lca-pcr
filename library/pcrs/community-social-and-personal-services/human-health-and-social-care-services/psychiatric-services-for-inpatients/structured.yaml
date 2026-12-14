@@ -962,7 +962,7 @@ dataset_production:
       process_id: "plant"
       flow_role: "gas"
       record_type: "Measured activity and calculation bridge"
-      raw_fields: "fuel meter start/end; meter volume or mass unit; temperature/pressure reference; calorific value c and HHV/LHV basis; driver d/H; D"
+      raw_fields: "fuel meter start/end; meter volume or mass unit; temperature/pressure reference; calorific value c and HHV/LHV basis; driver d/H; D; gas grade and period, meter location, stock changes, burner input, pre-combustion losses by species and destination, supporting readings and conversions"
       collection_method: "Reconcile gas meter and supplier calorific statement; calc_fuel converts once on the same stated heating-value basis"
       unit: "MJ"
       frequency: "Each event/meter interval; monthly and W reconciliation"
@@ -974,7 +974,7 @@ dataset_production:
       process_id: "plant"
       flow_role: "co2"
       record_type: "Measured activity and calculation bridge"
-      raw_fields: "fuel batch mass m_fuel; fossil carbon mass fraction w_C; oxidation fraction f_ox; molar masses M_CO2 and M_C; driver d/H; or calibrated direct fossil-CO2 measurement; D"
+      raw_fields: "burned batch mass m_fuel; fossil carbon mass fraction w_C; oxidation fraction f_ox; molar masses M_CO2 and M_C; driver d/H; or calibrated direct fossil-CO2 measurement; D"
       collection_method: "Apply calc_co2 using matching fuel scope; direct monitored mass is a separately declared measured route, not added to calculated mass"
       unit: "kg"
       frequency: "Each event/meter interval; monthly and W reconciliation"
@@ -1107,7 +1107,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_fuel
       applies_to: "gas"
-      rule: "E_fuel=(meter_end-meter_start)*u_fuel*c; c>0 is supplier calorific value in MJ per converted mass/volume unit, with matched pressure/temperature and LHV/HHV basis. Fuel mass for carbon calculation requires a documented density/composition bridge if only volume or energy is metered. E_attr follows calc_share."
+      rule: "E_meter=(meter_end-meter_start)*u_fuel*c; c>0 is supplier calorific value in MJ per converted mass/volume unit, with matched pressure/temperature and LHV/HHV basis. Fuel mass for carbon calculation requires a documented density/composition bridge if only volume or energy is metered. For on-site gas, reconcile each fuel and period separately before allocation. On a common mass basis, consumed_kg = burned_kg + noncombustion_loss_kg. Keep the full net consumption in fuel supply burdens. Use measured burner input without a second deduction, or derive burned_kg by subtracting verified disjoint pre-combustion losses from net consumption. Reconcile transfers and reusable returns in stock first. Track leaks, spills and venting once by actual species and destination, separating recovery, treatment and release. Require finite nonnegative terms. Flag missing evidence or imbalance for review without assuming zero losses or inferring combustion from an unexplained residual. E_meter describes only the metered stream. Reconcile supply readings with stock changes and returns, or add documented upstream losses within the site boundary to burner readings once. Convert total consumed mass on the same calorific basis to E_fuel for supply allocation under calc_share to obtain E_attr."
       inputs:
         - cp_gas
       output: "E_attr MJ"
@@ -1115,10 +1115,11 @@ dataset_production:
         - ghg-product-2011
     - id: calc_co2
       applies_to: "co2"
-      rule: "m_CO2=sum_batch m_fuel*w_C*f_ox*(M_CO2/M_C); 0<=w_C<=1 and 0<=f_ox<=1; molar-mass ratio is stoichiometric. Use fossil carbon only and align fuel mass/composition/period. Direct measured fossil CO2 is an alternative route; subtract neither biogenic carbon nor offsets arbitrarily. m_attr follows calc_share; no upstream background CO2 duplication."
+      rule: "For the carbon calculation use m_fuel = burned_kg from calc_fuel for each batch. Do not substitute total gas supply. m_CO2=sum_batch m_fuel*w_C*f_ox*(M_CO2/M_C); 0<=w_C<=1 and 0<=f_ox<=1; molar-mass ratio is stoichiometric. Use fossil carbon only and align fuel mass/composition/period. Direct measured fossil CO2 is an alternative route; subtract neither biogenic carbon nor offsets arbitrarily. m_attr follows calc_share; no upstream background CO2 duplication."
       inputs:
         - cp_gas
         - cp_co2
+        - "burned_kg by batch"
       output: "m_attr kg fossil CO2"
       source_ids:
         - ghg-product-2011
@@ -1244,7 +1245,7 @@ data_sources:
     used_for: "Conditional ECT resource pathway only; no default medicine, dose, frequency or clinical efficacy factor adopted"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1f84f239a134e1168986df2e269ce806c3a0892594f0ba7e1f9e4ed3125e93bd"
+  source_sha256: "sha256:b74eb1fb5304665052d2ff793e30523235ee1fa7f45c6d96d7001681574d2622"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4978"
@@ -1343,15 +1344,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_57333"
+    - unit_id: "normative_58600"
       family: "validation"
       span:
         start:
-          offset: 57333
+          offset: 58600
           line: 597
           column: 1
         end:
-          offset: 59519
+          offset: 60786
           line: 607
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_basis | all inventory rows | Require positive D, complete admission/transfer/leave timeline, aligned numerator periods and consistent units. Still-admitted patients contribute activity but not a completed episode. Zero denominator yields no intensity, not zero impact. | `ghg-product-2011` |\n| validate_identity | all inventory rows | Check product/waste/elementary types, atomic identities, actual routes and all UUID property/unit compatibility. Missing UUIDs remain unresolved and block UUID-bound downstream handoff; property/time/count IDs cannot substitute for a service flow. | `ghg-product-2011` |\n| validate_comparison | ward | Comparisons require matched clinical function, cohort and endpoints, both patientday and complete-episode context, matched outsourcing/travel/infrastructure boundaries, allocation and uncertainty. Disclose outcomes, deaths, transfers and readmission/follow-up scope; never infer treatment success or superiority from lower activity. | `ghg-product-2011`; `unsd-cpc3-2025` |\n| validate_refrigerant_capital | refrigerant_input, refrigerant | Reconcile separate physical initial/replenishment/stock discard and manufacture ledgers; uncovered initial manufacture needs same-capital positive lifedriver, all-user/all-period cumulative<=1/fullclosure1 andhistory, not all installationW or a secondshare of attributed quantity. Coveredpackages not chargedmanufacturetwice; matchstagevector/positive R and normalize once/D; operational replenishment/discard and fullS+C emissions keepactualW and unchangedphysicalbalance; unknownlife/coverage remainsgap. | `ghg-product-2011` |\n| validate_wastewater_mass | water, wastewater | Require total mixedwastewaterkg: verify measured mass/matched-state mixture density or complete mixture/water fraction/nonwaterbridge; supplywaterbalance alone not totalmassproof. No duplicate water/finished solution/reuse/separate liquids, indicators not totalnonwatermass; missing evidence/unexplained residual remainsgap, not cleanwaterdensity orzero; same-boundary one attribution/normalization. | `ghg-product-2011` |\n\n"
@@ -1371,11 +1372,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 57333
+              offset: 58600
               line: 597
               column: 1
             end:
-              offset: 57355
+              offset: 58622
               line: 597
               column: 23
           text: "## 9. Validation Rules"
@@ -1460,66 +1461,66 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_basis"
       identity_kind: "explicit"
-      unit_id: "normative_57333"
+      unit_id: "normative_58600"
       source_span:
         start:
-          offset: 57428
+          offset: 58695
           line: 601
           column: 1
         end:
-          offset: 57730
+          offset: 58997
           line: 601
           column: 303
     - pointer: "/validation_rules/1"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_57333"
+      unit_id: "normative_58600"
       source_span:
         start:
-          offset: 57731
+          offset: 58998
           line: 602
           column: 1
         end:
-          offset: 58044
+          offset: 59311
           line: 602
           column: 314
     - pointer: "/validation_rules/2"
       rule_id: "validate_comparison"
       identity_kind: "explicit"
-      unit_id: "normative_57333"
+      unit_id: "normative_58600"
       source_span:
         start:
-          offset: 58045
+          offset: 59312
           line: 603
           column: 1
         end:
-          offset: 58449
+          offset: 59716
           line: 603
           column: 405
     - pointer: "/validation_rules/3"
       rule_id: "validate_refrigerant_capital"
       identity_kind: "explicit"
-      unit_id: "normative_57333"
+      unit_id: "normative_58600"
       source_span:
         start:
-          offset: 58450
+          offset: 59717
           line: 604
           column: 1
         end:
-          offset: 59045
+          offset: 60312
           line: 604
           column: 596
     - pointer: "/validation_rules/4"
       rule_id: "validate_wastewater_mass"
       identity_kind: "explicit"
-      unit_id: "normative_57333"
+      unit_id: "normative_58600"
       source_span:
         start:
-          offset: 59046
+          offset: 60313
           line: 605
           column: 1
         end:
-          offset: 59517
+          offset: 60784
           line: 605
           column: 472
   diagnostics:
@@ -1561,14 +1562,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_57333"
+      unit_id: "normative_58600"
       source_span:
         start:
-          offset: 57333
+          offset: 58600
           line: 597
           column: 1
         end:
-          offset: 57355
+          offset: 58622
           line: 597
           column: 23
 projection_metadata:
@@ -1578,5 +1579,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1f84f239a134e1168986df2e269ce806c3a0892594f0ba7e1f9e4ed3125e93bd"
-  generated_content_sha256: "sha256:44d09e2187dfda3b724041c7d022f090d1e83d5905402eabf645825863c92c52"
+    sha256: "sha256:b74eb1fb5304665052d2ff793e30523235ee1fa7f45c6d96d7001681574d2622"
+  generated_content_sha256: "sha256:2081a71863a3b8f8c2b5507718a91a65a75d75cec30b249f602a3f792ea697b2"

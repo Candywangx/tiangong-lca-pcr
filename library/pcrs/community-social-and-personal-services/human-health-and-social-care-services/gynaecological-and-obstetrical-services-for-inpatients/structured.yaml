@@ -1209,7 +1209,7 @@ dataset_production:
       process_id: "p_support"
       flow_role: "utilities, capital and support atomic flows"
       record_type: "meters and supplier/asset records"
-      raw_fields: "meter; time/area/load; recipients; cycle; linen mass; food mass; asset manufacture/maintenance/end-of-life; lifetime service; R; native unit; kWh and period; sheet IDs/dry mass/cohort and lifetime uses; bed/scanner IDs, in-service/retirement, same-unit cohort/lifetime driver; cumulative shares/remaining allocation; ward m2 and elapsed seconds, supplier year seconds; whole-life area-time; each supplier R/native unit/included components; fuel kg or MJ, matching NCV, fossil carbon and oxidation fractions or evidenced EF/applicability, molar masses;"
+      raw_fields: "meter; time/area/load; recipients; cycle; linen mass; food mass; asset manufacture/maintenance/end-of-life; lifetime service; R; native unit; kWh and period; sheet IDs/dry mass/cohort and lifetime uses; bed/scanner IDs, in-service/retirement, same-unit cohort/lifetime driver; cumulative shares/remaining allocation; ward m2 and elapsed seconds, supplier year seconds; whole-life area-time; each supplier R/native unit/included components; fuel kg or MJ, matching NCV, fossil carbon and oxidation fractions or evidenced EF/applicability, molar masses;; fuel grade and period, meter location, stock changes, burner or engine input, pre-combustion losses by species and destination, supporting readings and conversions"
       collection_method: "Submeter where possible; reconcile bills to own and contracted boundaries; validate physical driver and lifetime ledger. Derive each row quantity from dimensioned raw records and reconcile lifetime/period share conservation;"
       unit: "native unit"
       frequency: "meter interval and each asset/service event"
@@ -1357,10 +1357,12 @@ dataset_production:
         - ghg-product-2011
     - id: calc_combustion
       applies_to: "combustion_co2"
-      rule: "Use one evidenced route per fuel. Carbon route: for a fuel measured as energy, m_fuel_kg = E_fuel_MJ / NCV_MJ_per_kg on the matching net-calorific and moisture basis; for measured fuel mass use it directly. m_CO2_kg = m_fuel_kg × c_fossil_C_kg_per_kg × oxidation_fraction × (molar_mass_CO2 / molar_mass_C). Alternatively use a verified applicable EF_kgCO2_per_MJ × E_fuel_MJ or EF_kgCO2_per_kg × m_fuel_kg with matching native basis. Do not add alternative routes. Fuel amounts/factors are finite nonnegative; NCV and molar masses finite positive; fossil-carbon and oxidation fractions lie between zero and one. Retain composition/factor provenance, technology, geography/year, capture boundary and uncertainty; no default carbon fraction or factor is supplied. For the carbon route, formed CO2 minus verified captured/exported or retained CO2 gives atmospheric release; a net-release factor already including capture must not be reduced again. Capture destinations and any negative or unexplained balance require reconciliation. Keep biogenic CO2 separate and avoid upstream supplier combustion duplication. Allocate the actual own-combustion kg pool and divide by Q once."
+      rule: "For boiler gas and standby generator diesel, reconcile each fuel and period separately before allocation. On a common mass basis, consumed_kg = burned_kg + noncombustion_loss_kg. Keep the full net consumption in fuel supply burdens. Use measured burner or engine input without a second deduction, or derive burned_kg by subtracting verified disjoint pre-combustion losses from net consumption. Reconcile transfers and reusable returns in stock first. Track leaks, spills and venting once by actual species and destination, separating recovery, treatment and release. Require finite nonnegative terms. Flag missing evidence or imbalance for review without assuming zero losses or inferring combustion from an unexplained residual. For both carbon and factor routes set m_fuel_kg = burned_kg and use only the corresponding burned energy for E_fuel_MJ. Use one evidenced route per fuel. Carbon route: for a fuel measured as energy, m_fuel_kg = E_fuel_MJ / NCV_MJ_per_kg on the matching net-calorific and moisture basis; for measured burned mass use it directly. m_CO2_kg = m_fuel_kg × c_fossil_C_kg_per_kg × oxidation_fraction × (molar_mass_CO2 / molar_mass_C). Alternatively use a verified applicable EF_kgCO2_per_MJ × E_fuel_MJ or EF_kgCO2_per_kg × m_fuel_kg with matching native basis. Do not add alternative routes. Fuel amounts/factors are finite nonnegative; NCV and molar masses finite positive; fossil-carbon and oxidation fractions lie between zero and one. Retain composition/factor provenance, technology, geography/year, capture boundary and uncertainty; no default carbon fraction or factor is supplied. For the carbon route, formed CO2 minus verified captured/exported or retained CO2 gives atmospheric release; a net-release factor already including capture must not be reduced again. Capture destinations and any negative or unexplained balance require reconciliation. Keep biogenic CO2 separate and avoid upstream supplier combustion duplication. Allocate the actual own-combustion kg pool and divide by Q once."
       inputs:
         - cp_support
-        - "fuel mass or energy"
+        - "net consumption"
+        - "pre-combustion losses and destinations"
+        - "burned mass or corresponding energy"
         - NCV
         - "fossil carbon"
         - oxidation
@@ -1446,7 +1448,7 @@ data_sources:
     used_for: "Hazard segregation and actual treatment-route context only; global bed-day averages and waste percentages are not used as inventory defaults."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:42bedfc66376e147ea75e4cba6501fe74696181e802861d8313bfaef79493e76"
+  source_sha256: "sha256:4558571948c68ea50215639f4a34bdf8265cd2f1e7401ef45fed89241c646804"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6436"
@@ -1545,15 +1547,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_71502"
+    - unit_id: "normative_72592"
       family: "validation"
       span:
         start:
-          offset: 71502
+          offset: 72592
           line: 964
           column: 1
         end:
-          offset: 72586
+          offset: 73676
           line: 970
           column: 1
       markdown: "## 9. Validation Rules\n\nReject normalization when Q, a supplier R or an allocation W is missing, zero or negative; check unique spells, finite quantities and full episode coverage. Check all required qualifiers, service direction, atomic flow names, native dimensions and one-time allocation. Reconcile stock, mother/newborn linkage, capital lifetime shares and each waste/gas balance. Flag unresolved database identities and incomplete supplier/clinical scope explicitly; a passing syntax or measurement check is not clinical, scientific or methodology approval.\n\nVerify independent strata for no delivery, vaginal delivery, caesarean delivery and non-obstetric gynaecological pathways, with actual severity and ICU use disclosed; do not assume each stratum occurs at every facility. Declare case, bed-day, operation and childbirth denominators separately and preserve multiple births as one maternal delivery event. Treatment is modelled as delivered, not selected to reduce environmental impacts. Sources: `un-cpc-2025`; `ghg-product-2011`; `who-maternal-2016`; `who-waste-2024`.\n\n"
@@ -1573,11 +1575,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 71502
+              offset: 72592
               line: 964
               column: 1
             end:
-              offset: 71524
+              offset: 72614
               line: 964
               column: 23
           text: "## 9. Validation Rules"
@@ -1727,27 +1729,27 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71502"
+      unit_id: "normative_72592"
       source_span:
         start:
-          offset: 71526
+          offset: 72616
           line: 966
           column: 1
         end:
-          offset: 72065
+          offset: 73155
           line: 966
           column: 540
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71502"
+      unit_id: "normative_72592"
       source_span:
         start:
-          offset: 72067
+          offset: 73157
           line: 968
           column: 1
         end:
-          offset: 72584
+          offset: 73674
           line: 968
           column: 518
   diagnostics:
@@ -1909,14 +1911,14 @@ normative_context:
           column: 243
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_71502"
+      unit_id: "normative_72592"
       source_span:
         start:
-          offset: 71502
+          offset: 72592
           line: 964
           column: 1
         end:
-          offset: 71524
+          offset: 72614
           line: 964
           column: 23
 projection_metadata:
@@ -1926,5 +1928,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:42bedfc66376e147ea75e4cba6501fe74696181e802861d8313bfaef79493e76"
-  generated_content_sha256: "sha256:35a4e937a3029e6f0f2d1b8e85f18dcc9d77ccbf39dccb0fefed52864e883ea6"
+    sha256: "sha256:4558571948c68ea50215639f4a34bdf8265cd2f1e7401ef45fed89241c646804"
+  generated_content_sha256: "sha256:d4e7779e14e293059da99e21cd78f812d06351db29cca5237a3ac562e6dcb5bf"

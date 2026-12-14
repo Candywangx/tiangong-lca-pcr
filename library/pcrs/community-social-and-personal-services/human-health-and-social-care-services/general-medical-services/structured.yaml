@@ -1242,7 +1242,7 @@ dataset_production:
       process_id: "p_support"
       flow_role: "utilities, reusable items and premises"
       record_type: "meter, supplier and lifetime ledger"
-      raw_fields: "zone area/m2; start/end seconds and supplier-year convention; kWh/heat/fuel native units; stock consumption; sheet ID/dry kg/cohort and lifetime cycles; couch/BP/fridge ID and same-unit use/readiness/lifetime; manufacture/maintenance/end-of-life scope; cumulative/remaining shares; supplier R and full-life service denominator; fuel carbon/NCV or applicable factor/capture evidence"
+      raw_fields: "zone area/m2; start/end seconds and supplier-year convention; kWh/heat/fuel native units; stock consumption; sheet ID/dry kg/cohort and lifetime cycles; couch/BP/fridge ID and same-unit use/readiness/lifetime; manufacture/maintenance/end-of-life scope; cumulative/remaining shares; supplier R and full-life service denominator; fuel carbon/NCV or applicable factor/capture evidence; fuel grade and period, meter location, stock changes, burner or engine input, pre-combustion losses by species and destination, supporting readings and conversions"
       collection_method: "Submeter and reconcile responsibility; derive each dimensioned row and native supplier scaling; preserve whole-life conservation and unused stock"
       unit: "native unit"
       frequency: "meter/stock period and each asset event"
@@ -1254,7 +1254,7 @@ dataset_production:
       process_id: "p_mobility"
       flow_role: "visit/access/specimen transport and combustion"
       record_type: "trip, fuel, supplier and vehicle records"
-      raw_fields: "event/route/leg IDs; actual km; purpose and passengers; payload kg; shared recipients; fuel opening/receipts/closing/unused returns/transfers; volume/density; vehicle ID/lifetime same-unit driver/readiness; purchased-service native R/scope; fossil carbon/NCV/oxidation or applicable factor and capture proof"
+      raw_fields: "event/route/leg IDs; actual km; purpose and passengers; payload kg; shared recipients; fuel opening/receipts/closing/unused returns/transfers; volume/density; vehicle ID/lifetime same-unit driver/readiness; purchased-service native R/scope; fossil carbon/NCV/oxidation or applicable factor and capture proof; fuel grade and period, meter location, stock changes, burner or engine input, pre-combustion losses by species and destination, supporting readings and conversions"
       collection_method: "Reconcile actual legs/odometer, consumption and recipient allocation; purchased complete transport excludes own fuel/vehicle burdens for the same leg; preserve physical and supplier dimensions"
       unit: "kg; km; passenger km; t km; Item(s)"
       frequency: "each route and stock/asset period"
@@ -1402,11 +1402,13 @@ dataset_production:
         - ghg-product-2011
     - id: calc_combustion
       applies_to: "clinic_combustion_co2; travel_combustion_co2"
-      rule: "Use one evidenced route per fuel. Carbon route: for a fuel measured as energy, m_fuel_kg = E_fuel_MJ / NCV_MJ_per_kg on the matching net-calorific and moisture basis; for measured fuel mass use it directly. m_CO2_kg = m_fuel_kg × c_fossil_C_kg_per_kg × oxidation_fraction × (molar_mass_CO2 / molar_mass_C). Alternatively use a verified applicable EF_kgCO2_per_MJ × E_fuel_MJ or EF_kgCO2_per_kg × m_fuel_kg with matching native basis. Do not add alternative routes. Fuel amounts/factors are finite nonnegative; NCV and molar masses finite positive; fossil-carbon and oxidation fractions lie between zero and one. Retain composition/factor provenance, technology, geography/year, capture boundary and uncertainty; no default carbon fraction or factor is supplied. For the carbon route, formed CO2 minus verified captured/exported or retained CO2 gives atmospheric release; a net-release factor already including capture must not be reduced again. Capture destinations and any negative or unexplained balance require reconciliation. Keep biogenic CO2 separate and avoid upstream supplier combustion duplication. Allocate the actual own-combustion kg pool and divide by Q once."
+      rule: "For clinic heating and each self-operated transport route, reconcile each fuel and period separately before allocation. On a common mass basis, consumed_kg = burned_kg + noncombustion_loss_kg. Keep the full net consumption in fuel supply burdens. Use measured burner or engine input without a second deduction, or derive burned_kg by subtracting verified disjoint pre-combustion losses from net consumption. Reconcile transfers and reusable returns in stock first. Track leaks, spills and venting once by actual species and destination, separating recovery, treatment and release. Require finite nonnegative terms. Flag missing evidence or imbalance for review without assuming zero losses or inferring combustion from an unexplained residual. For both carbon and factor routes set m_fuel_kg = burned_kg and use only the corresponding burned energy for E_fuel_MJ. Use one evidenced route per fuel. Carbon route: for a fuel measured as energy, m_fuel_kg = E_fuel_MJ / NCV_MJ_per_kg on the matching net-calorific and moisture basis; for measured burned mass use it directly. m_CO2_kg = m_fuel_kg × c_fossil_C_kg_per_kg × oxidation_fraction × (molar_mass_CO2 / molar_mass_C). Alternatively use a verified applicable EF_kgCO2_per_MJ × E_fuel_MJ or EF_kgCO2_per_kg × m_fuel_kg with matching native basis. Do not add alternative routes. Fuel amounts/factors are finite nonnegative; NCV and molar masses finite positive; fossil-carbon and oxidation fractions lie between zero and one. Retain composition/factor provenance, technology, geography/year, capture boundary and uncertainty; no default carbon fraction or factor is supplied. For the carbon route, formed CO2 minus verified captured/exported or retained CO2 gives atmospheric release; a net-release factor already including capture must not be reduced again. Capture destinations and any negative or unexplained balance require reconciliation. Keep biogenic CO2 separate and avoid upstream supplier combustion duplication. Allocate the actual own-combustion kg pool and divide by Q once."
       inputs:
         - cp_support
         - cp_transport
-        - "fuel mass or energy"
+        - "net consumption"
+        - "pre-combustion losses and destinations"
+        - "burned mass or corresponding energy"
         - NCV
         - "fossil carbon"
         - oxidation
@@ -1451,7 +1453,7 @@ dataset_production:
         - who-telemedicine-2022
     - id: calc_transport
       applies_to: "petrol; diesel; patient_transport; specimen_transport; vehicle"
-      rule: "Fuel consumed_kg = opening_external_batch_kg + receipts_kg - closing_unused_batch_kg - disjoint unused_returns_or_transfers_kg; volume converts with same-product finite positive density. Passenger km = sum(actual_leg_km × actual attributed passengers); t km = sum(actual_leg_km × attributed payload_kg / 1000). Allocate shared legs once across all recipients using an evidenced physical driver, not assumed equal stops. Own vehicle fraction uses same-unit cohort/lifetime driver under the asset rule; a complete purchased service instead uses actual native quantity / finite positive supplier R and excludes own fuel/capital for that same leg. Record zero only for evidenced absence, never assumed travel avoidance. Normalize by Q once."
+      rule: "Fuel consumed_kg = opening_external_batch_kg + receipts_kg - closing_unused_batch_kg - disjoint unused_returns_or_transfers_kg; volume converts with same-product finite positive density. Passenger km = sum(actual_leg_km × actual attributed passengers); t km = sum(actual_leg_km × attributed payload_kg / 1000). Allocate shared legs once across all recipients using an evidenced physical driver, not assumed equal stops. Own vehicle fraction uses same-unit cohort/lifetime driver under the asset rule; a complete purchased service instead uses actual native quantity / finite positive supplier R and excludes own fuel/capital for that same leg. Record zero only for evidenced absence, never assumed travel avoidance. Normalize by Q once. Use net fuel consumption for supply only. Reconcile actual combustion separately under calc_combustion."
       inputs:
         - cp_transport
         - "route/leg km"
@@ -1525,7 +1527,7 @@ data_sources:
     used_for: "Hazard segregation and actual treatment context; global proportions and bed-day averages are not used as primary-care defaults."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f0dec04cd76fbc752b7913b962d6e6475709636583f6489a908356f52330325e"
+  source_sha256: "sha256:6e30d2c973a1fcb086d4eded337a9c28a181ebba3b7d6f947a58dfe52e8446e0"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6633"
@@ -1624,15 +1626,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_79661"
+    - unit_id: "normative_81034"
       family: "validation"
       span:
         start:
-          offset: 79661
+          offset: 81034
           line: 1022
           column: 1
         end:
-          offset: 80977
+          offset: 82350
           line: 1028
           column: 1
       markdown: "## 9. Validation Rules\n\nReject normalization when Q or any applicable supplier R, density, lifetime or total driver is missing/nonfinite/nonpositive. Verify one unique service_output, complete event grouping, required qualifiers and EN/ZH denominator agreement. Check every card is one atomic exchange; retain unresolved identities explicitly. Reconcile batch consumption, all beneficiaries, whole-life capital history, actual digital native dimensions, travel legs and complete stored/installed refrigerant balance. Unused procurement belongs to future consumption; internal recovery is not new supply. Clinical products, tests and referred care require actual fulfilment/scope evidence rather than inference from a prescription or referral.\n\nKeep prevention/check-up, assessment/diagnosis, general treatment and follow-up functions, physical/mental needs, complexity and face-to-face/home/telephone/video/asynchronous channels visible. A case-mix-weighted composition may describe the declared population only with its weights and component inventories; it does not establish equal clinical function or replace stratified reporting. No mechanical pass is clinical, scientific or methodology approval. Sources: `un-cpc-2025`; `ghg-product-2011`; `who-primary-care-2026`; `who-telemedicine-2022`; `who-waste-2024`.\n\n"
@@ -1652,11 +1654,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 79661
+              offset: 81034
               line: 1022
               column: 1
             end:
-              offset: 79683
+              offset: 81056
               line: 1022
               column: 23
           text: "## 9. Validation Rules"
@@ -1819,27 +1821,27 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_79661"
+      unit_id: "normative_81034"
       source_span:
         start:
-          offset: 79685
+          offset: 81058
           line: 1024
           column: 1
         end:
-          offset: 80403
+          offset: 81776
           line: 1024
           column: 719
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_79661"
+      unit_id: "normative_81034"
       source_span:
         start:
-          offset: 80405
+          offset: 81778
           line: 1026
           column: 1
         end:
-          offset: 80975
+          offset: 82348
           line: 1026
           column: 571
   diagnostics:
@@ -2013,14 +2015,14 @@ normative_context:
           column: 258
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_79661"
+      unit_id: "normative_81034"
       source_span:
         start:
-          offset: 79661
+          offset: 81034
           line: 1022
           column: 1
         end:
-          offset: 79683
+          offset: 81056
           line: 1022
           column: 23
 projection_metadata:
@@ -2030,5 +2032,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f0dec04cd76fbc752b7913b962d6e6475709636583f6489a908356f52330325e"
-  generated_content_sha256: "sha256:1bee7fd0e2cd124bed76bfa55a0d2b68f3caccf6d3f6bdafe85f5afc2f51f7d0"
+    sha256: "sha256:6e30d2c973a1fcb086d4eded337a9c28a181ebba3b7d6f947a58dfe52e8446e0"
+  generated_content_sha256: "sha256:351d95407fd6efa342f3409309c4c2166fd0565119c985310b7bc2385bae99f3"

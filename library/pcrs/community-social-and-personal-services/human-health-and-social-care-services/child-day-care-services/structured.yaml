@@ -753,7 +753,7 @@ dataset_production:
       process_id: "p_food_p_facility"
       flow_role: "actual fuel/combustion releases"
       record_type: "stock/meter/composition records"
-      raw_fields: "each fuel phase/composition/moisture, all storage/use-system unused opening/receipts/closing/disjoint unused returns/transfers; liquid L/kg-L density, gas reported-state m3/same-state kg-m3 density/absolute P/T; energy MJ/matching NCV_MJ-kg; fossil C mass fraction/oxidation, same-unit CO2/C molar masses or applicable factor/native unit/capture destinations; all users/stages/quantity state"
+      raw_fields: "each fuel phase/composition/moisture, all storage/use-system unused opening/receipts/closing/disjoint unused returns/transfers; liquid L/kg-L density, gas reported-state m3/same-state kg-m3 density/absolute P/T; energy MJ/matching NCV_MJ-kg; fossil C mass fraction/oxidation, same-unit CO2/C molar masses or applicable factor/native unit/capture destinations; all users/stages/quantity state; fuel grade and period, meter location, stock changes, burner or engine input, pre-combustion losses by species and destination, supporting readings and conversions"
       collection_method: "Reconcile all stock/meter states, internal filling not purchase; derive actual release from composition/applicable factors without default NCV/efficiency/leakage"
       unit: "kg; L; m3; MJ"
       frequency: "each batch/closed combustion period"
@@ -919,7 +919,7 @@ dataset_production:
         - epa-fugitive-2020
     - id: calc_carriers
       applies_to: "natural_gas"
-      rule: "For each fuel consumed_kg = unused_open_kg + external_receipts_kg - unused_close_kg - disjoint_unused_returns_or_transfers_kg, including all unused storage/use-system stock; internal filling is not purchase. Liquid kg = measured_L × same_state_density_kg_per_L; gas kg = volume_m3_at_reported_state × density_kg_per_m3_at_same_state. Retain actual/standard reported-volume T/absolute P/composition/moisture and density evidence rather than mixing standard and actual quantities. For energy measurement kg = measured_MJ / matching_NCV_MJ_per_kg with finite positive NCV on the matching net-calorific/moisture basis; routes are exclusive. Density is finite positive, no default NCV/efficiency; apply quantity-state controls to actual consumption."
+      rule: "For each fuel consumed_kg = unused_open_kg + external_receipts_kg - unused_close_kg - disjoint_unused_returns_or_transfers_kg, including all unused storage/use-system stock; internal filling is not purchase. Liquid kg = measured_L × same_state_density_kg_per_L; gas kg = volume_m3_at_reported_state × density_kg_per_m3_at_same_state. Retain actual/standard reported-volume T/absolute P/composition/moisture and density evidence rather than mixing standard and actual quantities. For energy measurement kg = measured_MJ / matching_NCV_MJ_per_kg with finite positive NCV on the matching net-calorific/moisture basis; routes are exclusive. Density is finite positive, no default NCV/efficiency; apply quantity-state controls to actual consumption. Use net fuel consumption for supply only. Reconcile actual combustion separately under calc_combustion."
       inputs:
         - cp_carriers
         - stocks
@@ -931,10 +931,12 @@ dataset_production:
         - ghg-product-2011
     - id: calc_combustion
       applies_to: "combustion_co2"
-      rule: "Use one evidenced route per fuel. Carbon route: for a fuel measured as energy, m_fuel_kg = E_fuel_MJ / NCV_MJ_per_kg on the matching net-calorific and moisture basis; for measured fuel mass use it directly. m_CO2_kg = m_fuel_kg × c_fossil_C_kg_per_kg × oxidation_fraction × (molar_mass_CO2 / molar_mass_C). Alternatively use a verified applicable EF_kgCO2_per_MJ × E_fuel_MJ or EF_kgCO2_per_kg × m_fuel_kg with matching native basis. Do not add alternative routes. Fuel amounts/factors are finite nonnegative; NCV and molar masses finite positive, with both molar masses in the same mass-per-mole unit; fossil-carbon and oxidation fractions lie between zero and one. Retain composition/factor provenance, technology, geography/year, capture boundary and uncertainty; no default carbon fraction or factor is supplied. For the carbon route, formed CO2 minus verified captured/exported or retained CO2 gives atmospheric release; a net-release factor already including capture must not be reduced again. Capture destinations and any negative or unexplained balance require reconciliation. Keep biogenic CO2 separate and avoid upstream supplier combustion duplication. Allocate the actual own-combustion kg pool and divide by Q once."
+      rule: "For each on-site gas use, reconcile each fuel and period separately before allocation. On a common mass basis, consumed_kg = burned_kg + noncombustion_loss_kg. Keep the full net consumption in fuel supply burdens. Use measured burner or engine input without a second deduction, or derive burned_kg by subtracting verified disjoint pre-combustion losses from net consumption. Reconcile transfers and reusable returns in stock first. Track leaks, spills and venting once by actual species and destination, separating recovery, treatment and release. Require finite nonnegative terms. Flag missing evidence or imbalance for review without assuming zero losses or inferring combustion from an unexplained residual. For both carbon and factor routes set m_fuel_kg = burned_kg and use only the corresponding burned energy for E_fuel_MJ. Use one evidenced route per fuel. Carbon route: for a fuel measured as energy, m_fuel_kg = E_fuel_MJ / NCV_MJ_per_kg on the matching net-calorific and moisture basis; for measured burned mass use it directly. m_CO2_kg = m_fuel_kg × c_fossil_C_kg_per_kg × oxidation_fraction × (molar_mass_CO2 / molar_mass_C). Alternatively use a verified applicable EF_kgCO2_per_MJ × E_fuel_MJ or EF_kgCO2_per_kg × m_fuel_kg with matching native basis. Do not add alternative routes. Fuel amounts/factors are finite nonnegative; NCV and molar masses finite positive, with both molar masses in the same mass-per-mole unit; fossil-carbon and oxidation fractions lie between zero and one. Retain composition/factor provenance, technology, geography/year, capture boundary and uncertainty; no default carbon fraction or factor is supplied. For the carbon route, formed CO2 minus verified captured/exported or retained CO2 gives atmospheric release; a net-release factor already including capture must not be reduced again. Capture destinations and any negative or unexplained balance require reconciliation. Keep biogenic CO2 separate and avoid upstream supplier combustion duplication. Allocate the actual own-combustion kg pool and divide by Q once."
       inputs:
         - cp_carriers
-        - "fuel mass or energy"
+        - "net consumption"
+        - "pre-combustion losses and destinations"
+        - "burned mass or corresponding energy"
         - NCV
         - "fossil carbon"
         - oxidation
@@ -1056,7 +1058,7 @@ data_sources:
     used_for: "Stored/acquired/disbursed refrigerant and nominal-capacity balance context; actual charge and external-origin unused-batch consumption controls separately authored. No default leakage/GWP or purchased-gas shortcut."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f19fd2d7d2a797413143cfae29bf2d6e7ed66512c6d1dcbe8d590047e4b6f193"
+  source_sha256: "sha256:7e7cd692e50338141ad3f69e38c6df27b71c0c0934fb074ed9f8876c9b466304"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8415"
@@ -1155,15 +1157,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_73729"
+    - unit_id: "normative_74904"
       family: "validation"
       span:
         start:
-          offset: 73729
+          offset: 74904
           line: 596
           column: 1
         end:
-          offset: 76135
+          offset: 77310
           line: 604
           column: 1
       markdown: "## 9. Validation Rules\n\nRequire one care_output for a defined child-hour, finite positive actual matching-function Q and consistent handover/state/time evidence. Check actual small-child eligibility, primary function/needs/quality and jurisdiction rather than infer classification from age, diagnosis or nursery/kindergarten branding alone. Review education/disability-specialized/residential/clinical/counselling/camp interfaces. Continuous care, partial arrival/departure, sleep/outdoor/meal/play, takeover, preparation/no-show/cancellation and retained capacity remain distinct; adult task or booked-place counts do not replace child-seconds. No duplicate complete output for one child/function/time across providers and no referral-as-delivery assumption.\n\nClose mixed-age children, guardians/companions, staff/visitors/other programmes and preparation/closed-period/standby capacity responsibility. Verify gross issues/internal returns versus net consumed unused stocks, future stock and disjoint WIP/finished-food input-equivalent bridge; do not charge future goods or deduct an internal return twice. Confirm actual meal quality/native R, physical linen/dry-laundry conventions, all-owner borrowed/cot/toy/laptop history and remaining lifetime. Split terminal disposal uses the same manufacture share times evidenced terminal dry-net mass/composition/fate, then native q/R and sole/Q; independent current physical retirement is not an added full service-lifecycle burden. Full/rental end-of-life and split routes are exclusive and zero-usable-life loss retains evidenced direct responsibility without invented mass/life.\n\nMatch device-specific architecture and actual AC/DC/charging-loss stocks, native building area-time, transport legs/load, fuel phase/NCV/fossil carbon/capture and full stored-plus-installed refrigerant balance plus external-batch consumption; negative/unexplained residuals need review, not zero-clamping. Confirm q/R uses actual finite positive R with matching unit/function/quality/stages; only raw unassigned pools receive one all-user share and cohort quantities divide by Q once. Add every actual omitted atomic resource/waste/release, retain unverified identities and missing applicable data explicitly. Environmental checks do not approve safety/clinical/legal practice or establish development success. Sources: `un-cpc-2025`; `ghg-product-2011`; `epa-fugitive-2020`.\n\n"
@@ -1183,11 +1185,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 73729
+              offset: 74904
               line: 596
               column: 1
             end:
-              offset: 73751
+              offset: 74926
               line: 596
               column: 23
           text: "## 9. Validation Rules"
@@ -1285,40 +1287,40 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_73729"
+      unit_id: "normative_74904"
       source_span:
         start:
-          offset: 73753
+          offset: 74928
           line: 598
           column: 1
         end:
-          offset: 74488
+          offset: 75663
           line: 598
           column: 736
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_73729"
+      unit_id: "normative_74904"
       source_span:
         start:
-          offset: 74490
+          offset: 75665
           line: 600
           column: 1
         end:
-          offset: 75356
+          offset: 76531
           line: 600
           column: 867
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_73729"
+      unit_id: "normative_74904"
       source_span:
         start:
-          offset: 75358
+          offset: 76533
           line: 602
           column: 1
         end:
-          offset: 76133
+          offset: 77308
           line: 602
           column: 776
   diagnostics:
@@ -1360,14 +1362,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_73729"
+      unit_id: "normative_74904"
       source_span:
         start:
-          offset: 73729
+          offset: 74904
           line: 596
           column: 1
         end:
-          offset: 73751
+          offset: 74926
           line: 596
           column: 23
 projection_metadata:
@@ -1377,5 +1379,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f19fd2d7d2a797413143cfae29bf2d6e7ed66512c6d1dcbe8d590047e4b6f193"
-  generated_content_sha256: "sha256:e83bf76d6286a906b2377e37a1a1f266e9b4c5afb8f397894f18fe3a208d32b1"
+    sha256: "sha256:7e7cd692e50338141ad3f69e38c6df27b71c0c0934fb074ed9f8876c9b466304"
+  generated_content_sha256: "sha256:1fb38ec850d8b6bfc68708c5961e2b9c400664f5e1105907d04e488b4539646f"
