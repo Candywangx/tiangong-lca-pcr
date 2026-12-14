@@ -41,7 +41,7 @@ system_boundary:
 boundary_abstraction:
   declared_starting_condition: "Plant receipts and opening stocks of inputs and work in progress with their associated inventories"
   starting_condition_role: "Gate-to-gate foreground from receipt through first transfer to saleable stock"
-  product_classification_scope: "One externally classified 44730 family of own-account finished goods with documented release and net mass"
+  product_classification_scope: "Require independent CPC 3.0 44730 documentation for one family of new, complete own-account goods, first released at one plant in one period with measured net mass. Exclude other classes including 44720, separate parts, ammunition or energetic contents, mixed bundles, unfinished, used or reconditioned goods, resale, repacking and processing services."
   recursive_input_rule: "Segregate finished purchases, returns and transfers from new output. Do not link this mix to itself. Trace outside work once at the supplier boundary and cancel matched internal transfers."
   upstream_dataset_requirement: "For an extended system match each actual purchase, utility, transport leg, contracted service and waste destination to a reviewed provider inventory with compatible scope, place, period and units. Reconcile overlaps before linking."
   disclosure: "Report gate, period cut-offs, inventory coverage, excluded stages, confidential evidence available for review, gaps and sensitivity to uncertain shares."
@@ -351,7 +351,7 @@ process_inventory:
 allocation_rules:
   - rule_id: split_first
     applies_to: "shared accounts"
-    rule: "Separate directly metered activity first. For each residual pool R, assign R × dᵢ / Σd to user i using a documented physical driver such as metered service demand across all users, including excluded lines. Require nonnegative drivers, a positive sum, reconciliation to R and a sensitivity check. With no defensible driver leave the split unresolved."
+    rule: "Subtract each disjoint dedicated reading once from the same total. Reject a negative residual R. At R = 0 keep dedicated amounts only, without division. For R > 0 allocate R × dᵢ / Σd using documented nonnegative physical drivers for every user, including excluded lines. Require a positive sum, shares summing to one, reconciliation to R and a sensitivity check. Keep unsupported splits unresolved."
     source_ids:
       - ilcd
   - rule_id: rejects
@@ -386,7 +386,7 @@ dataset_production:
       collection_method: "Reconcile physical ledgers and supplier inventories to monitoring and transfer records. Track each exchange separately."
       unit: "native unit of each exchange"
       frequency: "each receipt, issue or release and period close"
-      temporal_coverage: "all activity attributable to the released lots"
+      temporal_coverage: "all current-period activity for the same family, including closing work in progress, with separate opening and closing carry records"
       site_scope: "producer and contracted interfaces"
       aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "audited register, provider boundaries, waste tickets and monitoring coverage"
@@ -438,7 +438,7 @@ dataset_production:
         - ilcd
     - id: period_match
       applies_to: "plant register"
-      rule: "For each exchange use burdens carried by eligible opening work plus attributed current activity less burdens deferred with closing work. Trace rejected lots to the affected production and reconcile all periods."
+      rule: "Choose one basis per exchange. On the period ledger take opening carry + all current family activity including work still open − closing carry. With a fully matched lot ledger use released-lot totals already including the relevant opening carry and excluding closing work directly. Never apply the bridge twice. Trace rejects to affected production and reconcile successive periods."
       inputs:
         - cp_register
         - cp_release
@@ -508,7 +508,7 @@ validation_rules:
       - ilcd
   - rule_id: check_register
     applies_to: "plant and packing"
-    rule: "Verify complete atomic inputs, outputs, losses, waste receivers and direct emissions against site records. Check packaging outside net weight, water and material closure, meter overlap, allocation totals and carryover. An unsupported zero, unresolved discrepancy or inaccessible required inventory blocks a complete result."
+    rule: "Verify complete atomic inputs, outputs, losses, waste receivers and direct emissions against site records. Check packaging outside net weight, water and material closure, meter overlap, allocation totals and carryover. An unsupported zero, unresolved discrepancy or inaccessible required inventory blocks a complete result. Reject negative residuals even if allocations sum to the meter total. Verify dedicated amounts alone at zero residual and driver coverage for positive residuals."
     source_ids:
       - ilcd
   - rule_id: check_links
@@ -544,7 +544,7 @@ data_sources:
     used_for: "Exact energy conversion only."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:79eeaa69ba15dfac77a71aebfbef949c81383aadd6d6817a7296b174165a50fd"
+  source_sha256: "sha256:b3274c86366ffcbc01b20f1389e51fff194dc878ff3e1205cbfec2faf77e543d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4940"
@@ -555,10 +555,10 @@ normative_context:
           line: 57
           column: 1
         end:
-          offset: 7398
+          offset: 7645
           line: 77
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Plant receipts and opening stocks of inputs and work in progress with their associated inventories |\n| starting_condition_role | Gate-to-gate foreground from receipt through first transfer to saleable stock |\n| product_classification_scope | One externally classified 44730 family of own-account finished goods with documented release and net mass |\n| recursive_input_rule | Segregate finished purchases, returns and transfers from new output. Do not link this mix to itself. Trace outside work once at the supplier boundary and cancel matched internal transfers. |\n| upstream_dataset_requirement | For an extended system match each actual purchase, utility, transport leg, contracted service and waste destination to a reviewed provider inventory with compatible scope, place, period and units. Reconcile overlaps before linking. |\n| disclosure | Report gate, period cut-offs, inventory coverage, excluded stages, confidential evidence available for review, gaps and sensitivity to uncertain shares. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `eligible_lots` | production account | Match each coded lot to proof of ownership, declared delivery state and signed first release. Resolve incompatible headings or mixed sales records before inclusion. Separate current output, sales, returns and subcontract fees. | `unsd-cpc`, `prodcom` |\n| `plant_scope` | site inventory | Include actual input consumption, production losses, rejects, rework, direct releases, on-site treatment, attributable shared services and packaging applied before first release. Carry opening work into the matched lots and defer closing work with its burdens. | `ilcd` |\n| `external_scope` | outside the gate | Disclose capital goods, upstream supply, external treatment, post-release storage, subsequent packing, distribution, use and end of life outside this foreground. Preserve the exchanges crossing the gate. No cradle-to-gate claim follows from the foreground alone. | `ilcd` |\n| `complete_register` | inventory coverage | Populate a separate exchange for every actual material, fuel, utility, service, waste and emitted substance by medium, including exchanges absent from the cards below. Keep independently reviewable source inventories where public data must be aggregated. Withheld and unverified flows remain gaps. | `ilcd` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Plant receipts and opening stocks of inputs and work in progress with their associated inventories |\n| starting_condition_role | Gate-to-gate foreground from receipt through first transfer to saleable stock |\n| product_classification_scope | Require independent CPC 3.0 44730 documentation for one family of new, complete own-account goods, first released at one plant in one period with measured net mass. Exclude other classes including 44720, separate parts, ammunition or energetic contents, mixed bundles, unfinished, used or reconditioned goods, resale, repacking and processing services. |\n| recursive_input_rule | Segregate finished purchases, returns and transfers from new output. Do not link this mix to itself. Trace outside work once at the supplier boundary and cancel matched internal transfers. |\n| upstream_dataset_requirement | For an extended system match each actual purchase, utility, transport leg, contracted service and waste destination to a reviewed provider inventory with compatible scope, place, period and units. Reconcile overlaps before linking. |\n| disclosure | Report gate, period cut-offs, inventory coverage, excluded stages, confidential evidence available for review, gaps and sensitivity to uncertain shares. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `eligible_lots` | production account | Match each coded lot to proof of ownership, declared delivery state and signed first release. Resolve incompatible headings or mixed sales records before inclusion. Separate current output, sales, returns and subcontract fees. | `unsd-cpc`, `prodcom` |\n| `plant_scope` | site inventory | Include actual input consumption, production losses, rejects, rework, direct releases, on-site treatment, attributable shared services and packaging applied before first release. Carry opening work into the matched lots and defer closing work with its burdens. | `ilcd` |\n| `external_scope` | outside the gate | Disclose capital goods, upstream supply, external treatment, post-release storage, subsequent packing, distribution, use and end of life outside this foreground. Preserve the exchanges crossing the gate. No cradle-to-gate claim follows from the foreground alone. | `ilcd` |\n| `complete_register` | inventory coverage | Populate a separate exchange for every actual material, fuel, utility, service, waste and emitted substance by medium, including exchanges absent from the cards below. Keep independently reviewable source inventories where public data must be aggregated. Withheld and unverified flows remain gaps. | `ilcd` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -595,18 +595,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_14860"
+    - unit_id: "normative_15107"
       family: "allocation"
       span:
         start:
-          offset: 14860
+          offset: 15107
           line: 252
           column: 1
         end:
-          offset: 16012
+          offset: 16308
           line: 260
           column: 1
-      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `split_first` | shared accounts | Separate directly metered activity first. For each residual pool R, assign R × dᵢ / Σd to user i using a documented physical driver such as metered service demand across all users, including excluded lines. Require nonnegative drivers, a positive sum, reconciliation to R and a sensitivity check. With no defensible driver leave the split unresolved. | `ilcd` |\n| `rejects` | rejects and recirculation | Retain attributable loss and rework burdens with the eligible production. Cancel internal loops in the external balance while retaining their resource use. A returned or re-entered lot generates no new output. | `ilcd` |\n| `joint_outputs` | residual materials | Keep waste handling separate from co-product allocation. Require receiver evidence and a documented product function for co-product status. Subdivide first, justify remaining physical causality by exchange and test sensitivity. No automatic credit for recovery or resale. Allocation shares never replace physical quantities. | `ilcd` |\n\n"
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `split_first` | shared accounts | Subtract each disjoint dedicated reading once from the same total. Reject a negative residual R. At R = 0 keep dedicated amounts only, without division. For R > 0 allocate R × dᵢ / Σd using documented nonnegative physical drivers for every user, including excluded lines. Require a positive sum, shares summing to one, reconciliation to R and a sensitivity check. Keep unsupported splits unresolved. | `ilcd` |\n| `rejects` | rejects and recirculation | Retain attributable loss and rework burdens with the eligible production. Cancel internal loops in the external balance while retaining their resource use. A returned or re-entered lot generates no new output. | `ilcd` |\n| `joint_outputs` | residual materials | Keep waste handling separate from co-product allocation. Require receiver evidence and a documented product function for co-product status. Subdivide first, justify remaining physical causality by exchange and test sensitivity. No automatic credit for recovery or resale. Allocation shares never replace physical quantities. | `ilcd` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -623,11 +623,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 14860
+              offset: 15107
               line: 252
               column: 1
             end:
-              offset: 14900
+              offset: 15147
               line: 252
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -643,18 +643,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22243"
+    - unit_id: "normative_22797"
       family: "validation"
       span:
         start:
-          offset: 22243
+          offset: 22797
           line: 291
           column: 1
         end:
-          offset: 23567
+          offset: 24283
           line: 300
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `check_scope` | eligibility | Reject an unclassified, mixed-heading, service-only or unverified delivery population. Check that eligible unsold lots are included and dispatches from prior production, external purchases and returns do not increase D. | `unsd-cpc`, `prodcom` |\n| `check_mass` | finished_mix | Require a unique output link, positive measured D, documented tare or verified direct net weight, stock reconciliation and exactly 1 kg after normalization. Reject duplicate releases, nonfinite amounts and division by counts. | `ilcd` |\n| `check_register` | plant and packing | Verify complete atomic inputs, outputs, losses, waste receivers and direct emissions against site records. Check packaging outside net weight, water and material closure, meter overlap, allocation totals and carryover. An unsupported zero, unresolved discrepancy or inaccessible required inventory blocks a complete result. | `ilcd` |\n| `check_links` | exchange records | Verify each flow's actual state, property, unit, destination and protocol. Check kWh conversion once and ensure a waste transfer is never repeated as a direct emission. Report excluded external stages and prevent double counting linked services. | `nist-si`, `ilcd` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `check_scope` | eligibility | Reject an unclassified, mixed-heading, service-only or unverified delivery population. Check that eligible unsold lots are included and dispatches from prior production, external purchases and returns do not increase D. | `unsd-cpc`, `prodcom` |\n| `check_mass` | finished_mix | Require a unique output link, positive measured D, documented tare or verified direct net weight, stock reconciliation and exactly 1 kg after normalization. Reject duplicate releases, nonfinite amounts and division by counts. | `ilcd` |\n| `check_register` | plant and packing | Verify complete atomic inputs, outputs, losses, waste receivers and direct emissions against site records. Check packaging outside net weight, water and material closure, meter overlap, allocation totals and carryover. An unsupported zero, unresolved discrepancy or inaccessible required inventory blocks a complete result. Reject negative residuals even if allocations sum to the meter total. Verify dedicated amounts alone at zero residual and driver coverage for positive residuals. | `ilcd` |\n| `check_links` | exchange records | Verify each flow's actual state, property, unit, destination and protocol. Check kWh conversion once and ensure a waste transfer is never repeated as a direct emission. Report excluded external stages and prevent double counting linked services. | `nist-si`, `ilcd` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -671,11 +671,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22243
+              offset: 22797
               line: 291
               column: 1
             end:
-              offset: 22265
+              offset: 22819
               line: 291
               column: 23
           text: "## 9. Validation Rules"
@@ -698,11 +698,11 @@ normative_context:
       unit_id: "normative_4940"
       source_span:
         start:
-          offset: 6128
+          offset: 6375
           line: 72
           column: 1
         end:
-          offset: 6421
+          offset: 6668
           line: 72
           column: 294
     - pointer: "/system_boundary/rules/1"
@@ -711,11 +711,11 @@ normative_context:
       unit_id: "normative_4940"
       source_span:
         start:
-          offset: 6422
+          offset: 6669
           line: 73
           column: 1
         end:
-          offset: 6728
+          offset: 6975
           line: 73
           column: 307
     - pointer: "/system_boundary/rules/2"
@@ -724,11 +724,11 @@ normative_context:
       unit_id: "normative_4940"
       source_span:
         start:
-          offset: 6729
+          offset: 6976
           line: 74
           column: 1
         end:
-          offset: 7042
+          offset: 7289
           line: 74
           column: 314
     - pointer: "/system_boundary/rules/3"
@@ -737,102 +737,102 @@ normative_context:
       unit_id: "normative_4940"
       source_span:
         start:
-          offset: 7043
+          offset: 7290
           line: 75
           column: 1
         end:
-          offset: 7396
+          offset: 7643
           line: 75
           column: 354
     - pointer: "/allocation_rules/0"
       rule_id: "split_first"
       identity_kind: "explicit"
-      unit_id: "normative_14860"
+      unit_id: "normative_15107"
       source_span:
         start:
-          offset: 14973
+          offset: 15220
           line: 256
           column: 1
         end:
-          offset: 15370
+          offset: 15666
           line: 256
-          column: 398
+          column: 447
     - pointer: "/allocation_rules/1"
       rule_id: "rejects"
       identity_kind: "explicit"
-      unit_id: "normative_14860"
+      unit_id: "normative_15107"
       source_span:
         start:
-          offset: 15371
+          offset: 15667
           line: 257
           column: 1
         end:
-          offset: 15633
+          offset: 15929
           line: 257
           column: 263
     - pointer: "/allocation_rules/2"
       rule_id: "joint_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_14860"
+      unit_id: "normative_15107"
       source_span:
         start:
-          offset: 15634
+          offset: 15930
           line: 258
           column: 1
         end:
-          offset: 16010
+          offset: 16306
           line: 258
           column: 377
     - pointer: "/validation_rules/0"
       rule_id: "check_scope"
       identity_kind: "explicit"
-      unit_id: "normative_22243"
+      unit_id: "normative_22797"
       source_span:
         start:
-          offset: 22338
+          offset: 22892
           line: 295
           column: 1
         end:
-          offset: 22615
+          offset: 23169
           line: 295
           column: 278
     - pointer: "/validation_rules/1"
       rule_id: "check_mass"
       identity_kind: "explicit"
-      unit_id: "normative_22243"
+      unit_id: "normative_22797"
       source_span:
         start:
-          offset: 22616
+          offset: 23170
           line: 296
           column: 1
         end:
-          offset: 22884
+          offset: 23438
           line: 296
           column: 269
     - pointer: "/validation_rules/2"
       rule_id: "check_register"
       identity_kind: "explicit"
-      unit_id: "normative_22243"
+      unit_id: "normative_22797"
       source_span:
         start:
-          offset: 22885
+          offset: 23439
           line: 297
           column: 1
         end:
-          offset: 23260
+          offset: 23976
           line: 297
-          column: 376
+          column: 538
     - pointer: "/validation_rules/3"
       rule_id: "check_links"
       identity_kind: "explicit"
-      unit_id: "normative_22243"
+      unit_id: "normative_22797"
       source_span:
         start:
-          offset: 23261
+          offset: 23977
           line: 298
           column: 1
         end:
-          offset: 23565
+          offset: 24281
           line: 298
           column: 305
   diagnostics:
@@ -857,31 +857,31 @@ normative_context:
           line: 61
           column: 1
         end:
-          offset: 6055
+          offset: 6302
           line: 68
           column: 170
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_14860"
+      unit_id: "normative_15107"
       source_span:
         start:
-          offset: 14860
+          offset: 15107
           line: 252
           column: 1
         end:
-          offset: 14900
+          offset: 15147
           line: 252
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22243"
+      unit_id: "normative_22797"
       source_span:
         start:
-          offset: 22243
+          offset: 22797
           line: 291
           column: 1
         end:
-          offset: 22265
+          offset: 22819
           line: 291
           column: 23
 projection_metadata:
@@ -891,5 +891,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:79eeaa69ba15dfac77a71aebfbef949c81383aadd6d6817a7296b174165a50fd"
-  generated_content_sha256: "sha256:9cd1244911351393d56d273dc53c2c5192e56c11485f29503264ccb40b5d6a7e"
+    sha256: "sha256:b3274c86366ffcbc01b20f1389e51fff194dc878ff3e1205cbfec2faf77e543d"
+  generated_content_sha256: "sha256:6346d38c1b4d1a7ae0156e7295a4e1f355f1e3ed4da67e7fd1eb9dd54f63faaf"
