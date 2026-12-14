@@ -98,9 +98,9 @@ The count unit item corresponds to the native unit label Item(s) in the referenc
 
 ###### Uncoated office copy paper (`cef_printed_paper`)
 
-Count sheets issued for lessons, placement records and practical assessment and convert using measured or specified sheet mass.
+Count sheets issued for lessons, placement records and practical assessment and convert using measured or specified sheet mass. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated office copy paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributed physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -153,9 +153,9 @@ Count a complete learner pathway only after reconciling school, workshop, placem
 
 ###### Wheat flour (`workshop_wheat_flour`)
 
-Record net wheat flour issued and used by batch, including measured flour used on benches.
+Record net wheat flour issued and used by batch, including measured flour used on benches. Use this flow for conventionally milled wheat flour at plant gate. Confirm the flour specification and add the unaccounted delivery leg to the actual workshop.
 
-- Selected flow: Wheat flour
+- Selected flow: Wheat flour `f87532de-91ec-4971-8cde-7cb05b236b0f`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributed physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -183,9 +183,9 @@ Use this row for fresh yeast only when specified by the recipe and purchase reco
 
 ###### Food-grade sodium chloride (`workshop_salt`)
 
-Count recipe salt separately as issued net mass.
+Count recipe salt separately as issued net mass. Use this plant-gate flow for edible solid sodium chloride of the confirmed supplier grade. Identify source, additives and delivery when they affect the study.
 
-- Selected flow: Food-grade sodium chloride
+- Selected flow: Edible salt `ecd146c1-be6d-4521-bf71-9c0b7fdcc0ca`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributed physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -255,6 +255,14 @@ Keep batch water going into dough separate from equipment wash-down and closing 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
 - Sources: `bakery-lca-italy`
+- Range: Provisional lean wheat-bread dough hydration screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00045
+  - Upper: 0.00090
+  - Unit: m3/kg
+  - Basis: For basic straight wheat-bread training batches with flour and added potable water as the main hydration carriers, compare metered dough water with weighed wheat flour. Approximate 1 kg water per litre and screen 45–90 kg added water per 100 kg flour. Replace with the actual recipe and measured water. Exclude enriched pastry, water in other ingredients, preferment or carry-over, and any washing water.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Grid electricity at the school workshop meter (`workshop_grid_power`)
 
@@ -270,12 +278,21 @@ Integrate actual appliance load for preheat, bake, proofing, chilling, extractio
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_energy`
 - Sources: `bakery-lca-food`, `bakery-lca-italy`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide subdivided school bakery grid draw by matched gross workshop grid meter before separately metered non-training draw is allocated elsewhere. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Pipeline natural gas at the school workshop appliance (`workshop_ng`)
 
-Use only where the event and appliance records show measured supplied pipeline gas. Retain the applicable billing conditions.
+Use only where the event and appliance records show measured supplied pipeline gas. Retain the applicable billing conditions. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion.
 
-- Selected flow: Pipeline natural gas at the school workshop appliance
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Attributed physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -419,6 +436,15 @@ Record weighed discarded raw dough under the actual organic collection or dispos
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_food_destination`
 - Sources: `bakery-lca-italy`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For each attributable school batch, divide weighed reject mass by independently weighed kg of unbaked dough actually formed at the same production stage. Keep rework, transfers, remaining stock and losses in distinct fates. Where authority or ownership changes, use only the documented training batch.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `bakery-lca-italy`, `eu-pef-2021`
 
 ###### Discarded baked wheat bread (`school_rejected_bread`)
 
@@ -434,6 +460,15 @@ Record baked bread rejected after training, assessment or expiry and verify its 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_food_destination`
 - Sources: `bakery-lca-italy`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For each attributable school batch, divide weighed reject mass by independently weighed kg of baked bread after cooling at the same production stage. Keep rework, transfers, remaining stock and losses in distinct fates. Where authority or ownership changes, use only the documented training batch.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `bakery-lca-italy`, `eu-pef-2021`
 
 ###### Discarded sweet wheat pastry (`school_rejected_pastry`)
 
@@ -449,6 +484,15 @@ Record weighed discarded pastries separately from edible transfers or internal u
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_food_destination`
 - Sources: `bakery-lca-italy`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For each attributable school batch, divide weighed reject mass by independently weighed kg of baked pastry after cooling at the same production stage. Keep rework, transfers, remaining stock and losses in distinct fates. Where authority or ownership changes, use only the documented training batch.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `bakery-lca-italy`, `eu-pef-2021`
 
 ###### Food grease trap residue (`school_trap_residue`)
 
@@ -473,9 +517,9 @@ Use actual removal tickets or weighed receipts where a grease trap serves the wo
 
 ###### Wheat flour used in the supervised host bakery (`host_wheat_flour`)
 
-Record flour for segregated practice or the documented training share of shared host batches.
+Record flour for segregated practice or the documented training share of shared host batches. Use this flow for conventionally milled wheat flour at plant gate. Confirm the flour specification and add the unaccounted delivery leg to the actual workshop.
 
-- Selected flow: Wheat flour used in the supervised host bakery
+- Selected flow: Wheat flour `f87532de-91ec-4971-8cde-7cb05b236b0f`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributed physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -503,9 +547,9 @@ Use host device/submeter data with actual training times, equipment and batch se
 
 ###### Pipeline natural gas at placement host equipment (`host_ng`)
 
-Record attributable natural gas at the distinct host supply or appliance boundary, if used.
+Record attributable natural gas at the distinct host supply or appliance boundary, if used. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion.
 
-- Selected flow: Pipeline natural gas at placement host equipment
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Attributed physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -596,6 +640,15 @@ Trace training-related host dough to a separate documented disposal route.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_host_food`
 - Sources: `pt-cef-framework`, `bakery-lca-italy`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For each attributable placement bakery batch, divide weighed reject mass by independently weighed kg of unbaked dough actually formed at the same production stage. Keep rework, transfers, remaining stock and losses in distinct fates. Where authority or ownership changes, use only the documented training batch.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `bakery-lca-italy`, `eu-pef-2021`
 
 ###### Discarded baked wheat bread at placement (`host_rejected_bread`)
 
@@ -611,6 +664,15 @@ Record the rejected baked portion from attributable host work, preserving batch 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_host_food`
 - Sources: `pt-cef-framework`, `bakery-lca-italy`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For each attributable placement bakery batch, divide weighed reject mass by independently weighed kg of baked bread after cooling at the same production stage. Keep rework, transfers, remaining stock and losses in distinct fates. Where authority or ownership changes, use only the documented training batch.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `bakery-lca-italy`, `eu-pef-2021`
 
 ### Process: Shared school and workshop operation (`site_service`)
 
@@ -632,6 +694,15 @@ Assign common lighting, classroom ICT, ventilation and utility baseline after re
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site`
 - Sources: `eu-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide attributed common electricity by matching school grid import less bakery and other directly assigned child meters. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Tap water for general school service (`shared_site_water`)
 
@@ -647,6 +718,15 @@ Use the programme share of metered common supply after subtracting all separatel
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site`
 - Sources: `eu-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m3/m3
+  - Basis: Divide attributed ordinary school water by matching site intake less dough, wash-up and other separately metered uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 #### Outputs
 
@@ -683,6 +763,15 @@ Collect direct on-site fossil CO₂ when fuel is combusted. Keep upstream fuel p
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel`
 - Sources: `bakery-lca-italy`
+- Range: IPCC stationary natural gas factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ### Process: School and host building and equipment service (`durable_assets`)
 
@@ -899,3 +988,4 @@ Select each actual ingredient from the cohort recipe and procurement records. Ad
 | `valongo-self-evaluation` | official_guidance | [Agrupamento de Escolas de Valongo, Relatório Final de Autoavaliação 2016/17](https://aevalongo.dyndns.org/portal/pluginfile.php/131/mod_folder/content/0/Doc.%20de%20Referencia/RelatorioAutoavaliacaoAgrupamento2016-17.pdf), PDF p. 6 / printed p. 5 | Provider distinction between the Level 2 baker/pastry CEF and other culinary teaching |
 | `valongo-expoval` | official_guidance | [Municipality of Valongo, Expoval 2017 final report](https://www.cm-valongo.pt/uploads/document/file/2857/02_Relat_rio_Expoval_2017.pdf), PDF and printed p. 23, §4.1.3 | Actual school baking for a public exhibition project. The specific programme, food transfer and sales are unreported. |
 | `valongo-actual-report` | official_guidance | [Agrupamento de Escolas de Valongo, Relatório final PA 2024/2025](https://aevalongo.dyndns.org/portal/pluginfile.php/131/mod_folder/content/0/Doc.%20de%20Referencia/PARF.pdf), PDF pp. 17 and 20 / printed pp. 16 and 19 | Actual CEF vocational guidance and assessed results reported in aggregate |
+| `ipcc-energy-combustion-2006` | method_factor | [IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf), Table 2.4, printed pp. 2.20–2.21 | Published lower and upper factors on the net calorific basis for the explicitly specified fuel and combustion category. |

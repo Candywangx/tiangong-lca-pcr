@@ -98,9 +98,9 @@ sync_with: pcr.en-US.md
 
 ###### 未涂布办公复印纸（`cef_printed_paper`）
 
-记录用于教学、实习记录和实践考核的纸张张数，并依据实测或有规格数据的单张质量换算。
+记录用于教学、实习记录和实践考核的纸张张数，并依据实测或有规格数据的单张质量换算。该质量流适用于纸厂出厂的非涂布打印纸或复印纸。若所选数据集止于纸厂且其他环节尚未计入配送，另计实际场址配送。
 
-- 选定流：未涂布办公复印纸
+- 选定流：复印纸 `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - 流属性/单位：Mass / kg
 - 数量规则：每参考流的可归属实物交换量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -153,9 +153,9 @@ sync_with: pcr.en-US.md
 
 ###### 小麦面粉（`workshop_wheat_flour`）
 
-按批次记录领用和使用的小麦面粉净重，纳入称量的台面撒粉。
+按批次记录领用和使用的小麦面粉净重，纳入称量的台面撒粉。仅对常规碾磨的小麦粉使用该工厂出厂流。核实面粉规格，并补计尚未核算的至实际工场配送。
 
-- 选定流：小麦面粉
+- 选定流：面粉 `f87532de-91ec-4971-8cde-7cb05b236b0f`
 - 流属性/单位：Mass / kg
 - 数量规则：每参考流的可归属实物交换量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -183,9 +183,9 @@ sync_with: pcr.en-US.md
 
 ###### 食用氯化钠（`workshop_salt`）
 
-单独记录配方食盐领用净重。
+单独记录配方食盐领用净重。对供应商等级已核实的食用固态氯化钠使用该工厂出厂流。若影响研究，辨明盐的来源、添加剂和配送。
 
-- 选定流：食用氯化钠
+- 选定流：食盐 `ecd146c1-be6d-4521-bf71-9c0b7fdcc0ca`
 - 流属性/单位：Mass / kg
 - 数量规则：每参考流的可归属实物交换量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -255,6 +255,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_water`
 - 来源：`bakery-lca-italy`
+- 数量范围：普通小麦面包面团暂定加水筛选
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：0.00045
+  - 上限：0.00090
+  - 单位：m3/kg
+  - 基准：仅适用于主要由小麦粉和另加饮用水建立含水率的普通小麦面包直接制团实训批次。将计量制团水与实称小麦粉比对，按水约每升 1 千克，以每 100 千克粉另加 45–90 千克水作筛选。实际核算用核实的配方及实测用水，排除糕点、其他组分中的水、预发酵面种或上批返用及清洗水。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ###### 学校工场表计的电网电力（`workshop_grid_power`）
 
@@ -270,12 +278,21 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_energy`
 - 来源：`bakery-lca-food`, `bakery-lca-italy`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：将分列后的学校面包房电网用电除以剔除非实训分表用量之前的相应面包房电网总计量。统一期间、场址、能源和计量基准。要求可分配总量为正，并在声明的测量不确定度内核对分列用量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 学校工场设备的管网天然气（`workshop_ng`）
 
-仅在活动和设备记录表明使用了有计量的管网天然气时填报，保留适用计费条件。
+仅在活动和设备记录表明使用了有计量的管网天然气时填报，保留适用计费条件。按供应过程声明的条件使用管道交接体积。在作体积、质量或能量换算前，记录一致的温度、压力、组分、热值和密度。
 
-- 选定流：学校工场设备的管网天然气
+- 选定流：天然气，气态 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume / m3
 - 数量规则：每参考流的可归属实物交换量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -419,6 +436,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_food_destination`
 - 来源：`bakery-lca-italy`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：对学校每个可归属批次，将实称废弃量除以同一生产阶段独立实称的实际成形的生面团千克数。区分返工、转出、期末存量及其他损失。管理或权属变化时限于有记录的实训批次。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`bakery-lca-italy`, `eu-pef-2021`
 
 ###### 废弃的烘焙小麦面包（`school_rejected_bread`）
 
@@ -434,6 +460,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_food_destination`
 - 来源：`bakery-lca-italy`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：对学校每个可归属批次，将实称废弃量除以同一生产阶段独立实称的冷却后的面包成品千克数。区分返工、转出、期末存量及其他损失。管理或权属变化时限于有记录的实训批次。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`bakery-lca-italy`, `eu-pef-2021`
 
 ###### 废弃的甜味小麦糕点（`school_rejected_pastry`）
 
@@ -449,6 +484,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_food_destination`
 - 来源：`bakery-lca-italy`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：对学校每个可归属批次，将实称废弃量除以同一生产阶段独立实称的冷却后的糕点成品千克数。区分返工、转出、期末存量及其他损失。管理或权属变化时限于有记录的实训批次。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`bakery-lca-italy`, `eu-pef-2021`
 
 ###### 食品工场隔油池残渣（`school_trap_residue`）
 
@@ -473,9 +517,9 @@ sync_with: pcr.en-US.md
 
 ###### 实习单位受监督烘焙使用的小麦面粉（`host_wheat_flour`）
 
-记录独立实训使用的面粉，或按凭证分得的接收单位共享批次培训份额。
+记录独立实训使用的面粉，或按凭证分得的接收单位共享批次培训份额。仅对常规碾磨的小麦粉使用该工厂出厂流。核实面粉规格，并补计尚未核算的至实际工场配送。
 
-- 选定流：实习单位受监督烘焙使用的小麦面粉
+- 选定流：面粉 `f87532de-91ec-4971-8cde-7cb05b236b0f`
 - 流属性/单位：Mass / kg
 - 数量规则：每参考流的可归属实物交换量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -503,9 +547,9 @@ sync_with: pcr.en-US.md
 
 ###### 实习单位设备的管网天然气（`host_ng`）
 
-如有使用，按独立的实习单位供气或设备边界记录可归属的管网天然气。
+如有使用，按独立的实习单位供气或设备边界记录可归属的管网天然气。按供应过程声明的条件使用管道交接体积。在作体积、质量或能量换算前，记录一致的温度、压力、组分、热值和密度。
 
-- 选定流：实习单位设备的管网天然气
+- 选定流：天然气，气态 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume / m3
 - 数量规则：每参考流的可归属实物交换量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -596,6 +640,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_host_food`
 - 来源：`pt-cef-framework`, `bakery-lca-italy`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：对实训接收面包房每个可归属批次，将实称废弃量除以同一生产阶段独立实称的实际成形的生面团千克数。区分返工、转出、期末存量及其他损失。管理或权属变化时限于有记录的实训批次。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`bakery-lca-italy`, `eu-pef-2021`
 
 ###### 实习场所废弃的烘焙小麦面包（`host_rejected_bread`）
 
@@ -611,6 +664,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_host_food`
 - 来源：`pt-cef-framework`, `bakery-lca-italy`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：对实训接收面包房每个可归属批次，将实称废弃量除以同一生产阶段独立实称的冷却后的面包成品千克数。区分返工、转出、期末存量及其他损失。管理或权属变化时限于有记录的实训批次。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`bakery-lca-italy`, `eu-pef-2021`
 
 ### 过程：学校与工场共享运营（`site_service`）
 
@@ -632,6 +694,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site`
 - 来源：`eu-pef-2021`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：将公共电力归属量除以学校购电扣除面包房及其他直接归属分表用量后的电量。统一期间、场址、能源和计量基准。要求可分配总量为正，并在声明的测量不确定度内核对分列用量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 学校通用服务的自来水（`shared_site_water`）
 
@@ -647,6 +718,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site`
 - 来源：`eu-pef-2021`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：m3/m3
+  - 基准：将归属普通校务的用水除以校区进水总量扣除制团、清洗及其他独立计量用水后的数量。统一期间、场址、能源和计量基准。要求可分配总量为正，并在声明的测量不确定度内核对分列用量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 #### 输出
 
@@ -683,6 +763,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel`
 - 来源：`bakery-lca-italy`
+- 数量范围：IPCC 固定源天然气排放因子筛选
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：54300
+  - 上限：58300
+  - 单位：kg/TJ
+  - 基准：每 TJ 归属的化石天然气实际在商业或机构固定燃烧设备中燃烧时的 CO2 千克数，按低位热值计。按同一参比条件下供应商低位热值换算匹配的结算体积。限于本设备和燃料路线，有核实的当地因子或实测时优先使用。
+  - 基准类型：燃料清单（`fuel_inventory`）
+  - 证据类型：外部来源（`external_source`）
+  - 来源：`ipcc-energy-combustion-2006`
 
 ### 过程：学校及实习单位建筑和设备服务（`durable_assets`）
 
@@ -899,3 +988,4 @@ sync_with: pcr.en-US.md
 | `valongo-self-evaluation` | official_guidance | [瓦隆古学校集团，2016/17 校方最终自评](https://aevalongo.dyndns.org/portal/pluginfile.php/131/mod_folder/content/0/Doc.%20de%20Referencia/RelatorioAutoavaliacaoAgrupamento2016-17.pdf), PDF 第 6 页，印刷第 5 页 | 区分二级糕点与面包 CEF 及其他烹饪教学 |
 | `valongo-expoval` | official_guidance | [瓦隆古市政府，2017 年 Expoval 结项报告](https://www.cm-valongo.pt/uploads/document/file/2857/02_Relat_rio_Expoval_2017.pdf), PDF 及印刷第 23 页，第 4.1.3 节 | 为公共展览项目实际制作烘焙食品。具体课程、食品交付与销售情况未报告。 |
 | `valongo-actual-report` | official_guidance | [瓦隆古学校集团，2024/25 学年活动最终报告](https://aevalongo.dyndns.org/portal/pluginfile.php/131/mod_folder/content/0/Doc.%20de%20Referencia/PARF.pdf), PDF 第 17 和 20 页，印刷第 16 和 19 页 | 实际 CEF 职业辅导与考核结果，按 CEF 课程汇总 |
+| `ipcc-energy-combustion-2006` | method_factor | [IPCC《2006 年国家温室气体清单指南》第 2 卷《能源》](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf)，表 2.4，印刷页 2.20–2.21 | 为明确指定的燃料及燃烧类别提供按低位热值计算的公开因子上下限。 |
