@@ -72,7 +72,7 @@ Keep the required qualifiers in the foreground package or a traceable controlled
 | --- | --- | --- | --- |
 | `contract` | Eligibility | Match title terms, receipt and issue ledgers, work in progress, acceptance, dispatch and a separately identifiable paid conversion fee on the same order. Exclude provider ownership of the principal inputs or output. Historical accounts of paid work do not qualify a particular lot. | `cpc3`, `susino` |
 | `whole_article` | Service classification | Require one integrated commission ending in fitted working umbrellas. The manufacturing activity follows the umbrella class. Separate textile fabrication needs its own assessment. Goods headings distinguish complete umbrellas and loose covers but cannot establish a service contract. | `cpc3`, `isic3290`, `isic1392`, `hs66` |
-| `workshop` | Foreground | Include receiving, setup, handling, marking, cutting, stitching, securing tips and canopy, installing the handle, inspection, attributable standby, failed work, recuts, packing if performed and waste handling through transfer. Exclude external transport, upstream production, off-site treatment, use and after-sales work. Add each extra input, packaging material, reject, withdrawal and direct release separately with property, quantity, source or destination and evidence. Normalize each once by the lot count. Document absence and keep missing measurements open. | `etin`, `classic`, `ilcd` |
+| `workshop` | Foreground | Include receiving, setup, handling, marking, cutting, stitching, securing tips and canopy, installing the handle, inspection, attributable standby, failed work, recuts, packing if performed and waste handling through transfer. Exclude external transport, upstream production, off-site treatment, use and after-sales work. Add each extra input, packaging material, reject (including non-waste returns), withdrawal and direct release separately with property, quantity, source or destination and evidence. Normalize each once by the lot count. Document absence and keep missing measurements open. | `etin`, `classic`, `ilcd` |
 | `profile` | Configuration | Select a plain single-layer canopy, a supplied frame with its own top fastening, sewn-on plastic tips and a threaded handle. Exclude on-site printing, coating and adhesive bonding. Record any extra trim separately. These are scope choices for this PCR. | `etin`, `classic` |
 
 ## 6. Process Inventory Structure
@@ -85,7 +85,7 @@ Keep the required qualifiers in the foreground package or a traceable controlled
 
 ### Process: Manual umbrella manufacture and handback (`umbrella_job`)
 
-Track cutting, sewing and final fitting within the same account. Keep owner stock and physical handback as custody records, separate from service purchases and sales. Add each actual extra input, packaging material, rejected stream and direct release individually with its property, quantity, destination and evidence. Apply the lot normalization to every extra row. Document non-applicability and leave missing observations open.
+Track cutting, sewing and final fitting within the same account. Keep owner stock and physical handback as custody records, separate from service purchases and sales. Add each actual extra input, packaging material, rejected stream (including non-waste returns) and direct release individually with its property, quantity, destination and evidence. Apply the lot normalization to every extra row. Document non-applicability and leave missing observations open.
 
 #### Inputs
 
