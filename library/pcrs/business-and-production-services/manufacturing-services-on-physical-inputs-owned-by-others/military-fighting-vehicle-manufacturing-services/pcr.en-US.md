@@ -66,7 +66,7 @@ Keep all qualifiers in the controlled data package or its linked restricted anne
 | --- | --- |
 | declared_starting_condition | First receipt in custody of the principal's physical inputs for the declared new service lot. |
 | starting_condition_role | Opens the lot ledger. Require complete preceding records when the first reporting extract begins later. |
-| product_classification_scope | One independently attested complete service within the declared subclass. The principal retains ownership through handback. |
+| product_classification_scope | One independently attested CPC 3.0 88825 lot of complete service for new output at one site under one agreement. One principal retains title to all principal inputs, work in progress and output through first accepted handback by one provider. Require separate fee settlement. Exclude goods sales, partial services, stand-alone inspections, subsequent support, existing goods, uncertain ownership and inseparable bundles. |
 | recursive_input_rule | Cancel internal transfers in matched pairs. Keep their environmental burdens. Exclude overlapping external stages and prevent a link back to this same service. |
 | upstream_dataset_requirement | Preserve separate links for provider purchases, customer supply, transport and downstream treatment. The customer's model accounts for supplied inputs including losses once, outside this service. Avoid any overlapping finished-goods inventory. |
 | disclosure | Retain records with the authorized holder. Disclose only separately cleared aggregates and limitations. Omit party identities, order details, physical counts and technical information from public outputs. |
@@ -75,7 +75,7 @@ Keep all qualifiers in the controlled data package or its linked restricted anne
 | --- | --- | --- | --- |
 | `eligibility` | Evidence chain | Within the protected records, match the same lot across classification, title, custody, first acceptance, physical handback and settlement. Require a reconciled split of bundled payments. Reject any provider ownership of the principal inputs, work in progress or finished output. | `unsd-cpc3`, `ilcd-2010` |
 | `activity_window` | Gate-to-gate account | Include attributable site activity from receipt through handback and disposition, including shared utilities, losses, failed work, corrections, standby and on-site waste handling. Separate external transport, upstream supply, off-site treatment, later services and use. Financial close adds no further physical activity. | `ilcd-2010` |
-| `coverage` | Completeness | Reconcile environmental registers to the covered periods. Require one distinct entry for every actual external exchange with identity, direction, property, quantity, evidence and destination or source. Keep ownership movements in a separate custody ledger. | `ilcd-2010` |
+| `coverage` | Completeness | Reconcile environmental registers to the covered periods. Require one distinct entry for every actual external exchange with identity, direction, property, quantity, evidence and destination or source. Keep ownership movements in a separate custody ledger. Only the service output is unconditional. Use each of the four environmental rows only for a matching exchange. Distinguish documented absence, measured zero and missing data. Add all other purchases, withdrawals, waste and releases individually under the same period attribution, accrual and lot closure rules. Unsupported shares block closure. | `ilcd-2010` |
 
 ## 6. Process Inventory Structure
 
@@ -228,7 +228,7 @@ Use verified current direct fossil emissions to unspecified outdoor air only. Re
 
 | Field | Value |
 | --- | --- |
-| dataset_role | Restricted attributional inventory of one complete settled service lot. |
+| dataset_role | Restricted attributional inventory of one complete settled service lot. Use as a restricted secondary_dataset only for that lot. Exclude use as a generic background_dataset. |
 | downstream_use | Link once to the same principal's matching account with separate customer supply and treatment links. |
 | allowed_use | Authorized retrospective environmental accounting for the exact declared scope. |
 | excluded_use | Per-vehicle results, scaling between lots, comparisons of unlike services, price proxies and claims about a complete product footprint. |

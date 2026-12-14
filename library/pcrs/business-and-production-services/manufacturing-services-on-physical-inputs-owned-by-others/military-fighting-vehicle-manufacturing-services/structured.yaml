@@ -30,13 +30,13 @@ system_boundary:
         - ilcd-2010
     - rule_id: coverage
       applies_to: "Completeness"
-      rule: "Reconcile environmental registers to the covered periods. Require one distinct entry for every actual external exchange with identity, direction, property, quantity, evidence and destination or source. Keep ownership movements in a separate custody ledger."
+      rule: "Reconcile environmental registers to the covered periods. Require one distinct entry for every actual external exchange with identity, direction, property, quantity, evidence and destination or source. Keep ownership movements in a separate custody ledger. Only the service output is unconditional. Use each of the four environmental rows only for a matching exchange. Distinguish documented absence, measured zero and missing data. Add all other purchases, withdrawals, waste and releases individually under the same period attribution, accrual and lot closure rules. Unsupported shares block closure."
       source_ids:
         - ilcd-2010
 boundary_abstraction:
   declared_starting_condition: "First receipt in custody of the principal's physical inputs for the declared new service lot."
   starting_condition_role: "Opens the lot ledger. Require complete preceding records when the first reporting extract begins later."
-  product_classification_scope: "One independently attested complete service within the declared subclass. The principal retains ownership through handback."
+  product_classification_scope: "One independently attested CPC 3.0 88825 lot of complete service for new output at one site under one agreement. One principal retains title to all principal inputs, work in progress and output through first accepted handback by one provider. Require separate fee settlement. Exclude goods sales, partial services, stand-alone inspections, subsequent support, existing goods, uncertain ownership and inseparable bundles."
   recursive_input_rule: "Cancel internal transfers in matched pairs. Keep their environmental burdens. Exclude overlapping external stages and prevent a link back to this same service."
   upstream_dataset_requirement: "Preserve separate links for provider purchases, customer supply, transport and downstream treatment. The customer's model accounts for supplied inputs including losses once, outside this service. Avoid any overlapping finished-goods inventory."
   disclosure: "Retain records with the authorized holder. Disclose only separately cleared aggregates and limitations. Omit party identities, order details, physical counts and technical information from public outputs."
@@ -394,7 +394,7 @@ validation_rules:
     source_ids:
       - ilcd-2010
 published_dataset_profile:
-  dataset_role: "Restricted attributional inventory of one complete settled service lot."
+  dataset_role: "Restricted attributional inventory of one complete settled service lot. Use as a restricted secondary_dataset only for that lot. Exclude use as a generic background_dataset."
   downstream_use: "Link once to the same principal's matching account with separate customer supply and treatment links."
   allowed_use: "Authorized retrospective environmental accounting for the exact declared scope."
   excluded_use: "Per-vehicle results, scaling between lots, comparisons of unlike services, price proxies and claims about a complete product footprint."
@@ -416,7 +416,7 @@ data_sources:
     used_for: "Unit conversion only."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:833099f6c741cee3dba6b3b865582328f6c140fc077a1394cff7a15c91b6c5fc"
+  source_sha256: "sha256:de9d45ac37dce61d8a288a5908fbecab95bd272676258e4f15ac9dcc15862dae"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5139"
@@ -427,10 +427,10 @@ normative_context:
           line: 61
           column: 1
         end:
-          offset: 7431
+          offset: 8074
           line: 80
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First receipt in custody of the principal's physical inputs for the declared new service lot. |\n| starting_condition_role | Opens the lot ledger. Require complete preceding records when the first reporting extract begins later. |\n| product_classification_scope | One independently attested complete service within the declared subclass. The principal retains ownership through handback. |\n| recursive_input_rule | Cancel internal transfers in matched pairs. Keep their environmental burdens. Exclude overlapping external stages and prevent a link back to this same service. |\n| upstream_dataset_requirement | Preserve separate links for provider purchases, customer supply, transport and downstream treatment. The customer's model accounts for supplied inputs including losses once, outside this service. Avoid any overlapping finished-goods inventory. |\n| disclosure | Retain records with the authorized holder. Disclose only separately cleared aggregates and limitations. Omit party identities, order details, physical counts and technical information from public outputs. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `eligibility` | Evidence chain | Within the protected records, match the same lot across classification, title, custody, first acceptance, physical handback and settlement. Require a reconciled split of bundled payments. Reject any provider ownership of the principal inputs, work in progress or finished output. | `unsd-cpc3`, `ilcd-2010` |\n| `activity_window` | Gate-to-gate account | Include attributable site activity from receipt through handback and disposition, including shared utilities, losses, failed work, corrections, standby and on-site waste handling. Separate external transport, upstream supply, off-site treatment, later services and use. Financial close adds no further physical activity. | `ilcd-2010` |\n| `coverage` | Completeness | Reconcile environmental registers to the covered periods. Require one distinct entry for every actual external exchange with identity, direction, property, quantity, evidence and destination or source. Keep ownership movements in a separate custody ledger. | `ilcd-2010` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First receipt in custody of the principal's physical inputs for the declared new service lot. |\n| starting_condition_role | Opens the lot ledger. Require complete preceding records when the first reporting extract begins later. |\n| product_classification_scope | One independently attested CPC 3.0 88825 lot of complete service for new output at one site under one agreement. One principal retains title to all principal inputs, work in progress and output through first accepted handback by one provider. Require separate fee settlement. Exclude goods sales, partial services, stand-alone inspections, subsequent support, existing goods, uncertain ownership and inseparable bundles. |\n| recursive_input_rule | Cancel internal transfers in matched pairs. Keep their environmental burdens. Exclude overlapping external stages and prevent a link back to this same service. |\n| upstream_dataset_requirement | Preserve separate links for provider purchases, customer supply, transport and downstream treatment. The customer's model accounts for supplied inputs including losses once, outside this service. Avoid any overlapping finished-goods inventory. |\n| disclosure | Retain records with the authorized holder. Disclose only separately cleared aggregates and limitations. Omit party identities, order details, physical counts and technical information from public outputs. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `eligibility` | Evidence chain | Within the protected records, match the same lot across classification, title, custody, first acceptance, physical handback and settlement. Require a reconciled split of bundled payments. Reject any provider ownership of the principal inputs, work in progress or finished output. | `unsd-cpc3`, `ilcd-2010` |\n| `activity_window` | Gate-to-gate account | Include attributable site activity from receipt through handback and disposition, including shared utilities, losses, failed work, corrections, standby and on-site waste handling. Separate external transport, upstream supply, off-site treatment, later services and use. Financial close adds no further physical activity. | `ilcd-2010` |\n| `coverage` | Completeness | Reconcile environmental registers to the covered periods. Require one distinct entry for every actual external exchange with identity, direction, property, quantity, evidence and destination or source. Keep ownership movements in a separate custody ledger. Only the service output is unconditional. Use each of the four environmental rows only for a matching exchange. Distinguish documented absence, measured zero and missing data. Add all other purchases, withdrawals, waste and releases individually under the same period attribution, accrual and lot closure rules. Unsupported shares block closure. | `ilcd-2010` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -467,15 +467,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_11806"
+    - unit_id: "normative_12449"
       family: "allocation"
       span:
         start:
-          offset: 11806
+          offset: 12449
           line: 179
           column: 1
         end:
-          offset: 12759
+          offset: 13402
           line: 187
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_first` | Shared records | Subdivide by exchange and period. Assign dedicated readings first. For each remaining shared pool use a verified physical driver that explains that exchange, such as independent metered demand over the same interval. Cover every recipient including unrelated activity. | `ilcd-2010` |\n| `no_proxy` | Missing drivers | Reject unsupported shares. Fees, payment timing and physical output counts cannot substitute for causal records. Never use a burden share as a physical yield. | `ilcd-2010` |\n| `sole_function` | Other outputs | The service is the only function. Goods returned to their owner have no separate sales allocation. Keep waste handoffs and losses without automatic credits. An independent co-product or inseparable second function requires a different method. | `unsd-cpc3`, `ilcd-2010` |\n\n"
@@ -495,11 +495,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 11806
+              offset: 12449
               line: 179
               column: 1
             end:
-              offset: 11846
+              offset: 12489
               line: 179
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -515,15 +515,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18523"
+    - unit_id: "normative_19166"
       family: "validation"
       span:
         start:
-          offset: 18523
+          offset: 19166
           line: 219
           column: 1
         end:
-          offset: 19372
+          offset: 20015
           line: 227
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `one_lot` | Reference | Reject duplicate, open, retrospectively regrouped or partly settled lots. Require one valid scope revision and all qualifiers tied to the same evidence chain. | `unsd-cpc3`, `ilcd-2010` |\n| `no_double_count` | Reconciliation | Reject omitted periods, duplicate records, negative pools or balances, unsupported drivers, unexplained differences and multiple releases. Verify each cumulative amount against its original records and the final release. | `ilcd-2010` |\n| `usable_record` | Application | Reject incomplete inventories, missing assurance or unverifiable substitutions. Resolve each applicable native flow before exchange-linked use. Require separate clearance for any disclosure, including aggregates. | `ilcd-2010` |\n\n"
@@ -543,11 +543,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18523
+              offset: 19166
               line: 219
               column: 1
             end:
-              offset: 18545
+              offset: 19188
               line: 219
               column: 23
           text: "## 9. Validation Rules"
@@ -570,11 +570,11 @@ normative_context:
       unit_id: "normative_5139"
       source_span:
         start:
-          offset: 6401
+          offset: 6698
           line: 76
           column: 1
         end:
-          offset: 6744
+          offset: 7041
           line: 76
           column: 344
     - pointer: "/system_boundary/rules/1"
@@ -583,11 +583,11 @@ normative_context:
       unit_id: "normative_5139"
       source_span:
         start:
-          offset: 6745
+          offset: 7042
           line: 77
           column: 1
         end:
-          offset: 7126
+          offset: 7423
           line: 77
           column: 382
     - pointer: "/system_boundary/rules/2"
@@ -596,89 +596,89 @@ normative_context:
       unit_id: "normative_5139"
       source_span:
         start:
-          offset: 7127
+          offset: 7424
           line: 78
           column: 1
         end:
-          offset: 7429
+          offset: 8072
           line: 78
-          column: 303
+          column: 649
     - pointer: "/allocation_rules/0"
       rule_id: "separate_first"
       identity_kind: "explicit"
-      unit_id: "normative_11806"
+      unit_id: "normative_12449"
       source_span:
         start:
-          offset: 11919
+          offset: 12562
           line: 183
           column: 1
         end:
-          offset: 12241
+          offset: 12884
           line: 183
           column: 323
     - pointer: "/allocation_rules/1"
       rule_id: "no_proxy"
       identity_kind: "explicit"
-      unit_id: "normative_11806"
+      unit_id: "normative_12449"
       source_span:
         start:
-          offset: 12242
+          offset: 12885
           line: 184
           column: 1
         end:
-          offset: 12449
+          offset: 13092
           line: 184
           column: 208
     - pointer: "/allocation_rules/2"
       rule_id: "sole_function"
       identity_kind: "explicit"
-      unit_id: "normative_11806"
+      unit_id: "normative_12449"
       source_span:
         start:
-          offset: 12450
+          offset: 13093
           line: 185
           column: 1
         end:
-          offset: 12757
+          offset: 13400
           line: 185
           column: 308
     - pointer: "/validation_rules/0"
       rule_id: "one_lot"
       identity_kind: "explicit"
-      unit_id: "normative_18523"
+      unit_id: "normative_19166"
       source_span:
         start:
-          offset: 18618
+          offset: 19261
           line: 223
           column: 1
         end:
-          offset: 18831
+          offset: 19474
           line: 223
           column: 214
     - pointer: "/validation_rules/1"
       rule_id: "no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_18523"
+      unit_id: "normative_19166"
       source_span:
         start:
-          offset: 18832
+          offset: 19475
           line: 224
           column: 1
         end:
-          offset: 19107
+          offset: 19750
           line: 224
           column: 276
     - pointer: "/validation_rules/2"
       rule_id: "usable_record"
       identity_kind: "explicit"
-      unit_id: "normative_18523"
+      unit_id: "normative_19166"
       source_span:
         start:
-          offset: 19108
+          offset: 19751
           line: 225
           column: 1
         end:
-          offset: 19370
+          offset: 20013
           line: 225
           column: 263
   diagnostics:
@@ -703,31 +703,31 @@ normative_context:
           line: 65
           column: 1
         end:
-          offset: 6328
+          offset: 6625
           line: 72
           column: 222
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_11806"
+      unit_id: "normative_12449"
       source_span:
         start:
-          offset: 11806
+          offset: 12449
           line: 179
           column: 1
         end:
-          offset: 11846
+          offset: 12489
           line: 179
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18523"
+      unit_id: "normative_19166"
       source_span:
         start:
-          offset: 18523
+          offset: 19166
           line: 219
           column: 1
         end:
-          offset: 18545
+          offset: 19188
           line: 219
           column: 23
 projection_metadata:
@@ -737,5 +737,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:833099f6c741cee3dba6b3b865582328f6c140fc077a1394cff7a15c91b6c5fc"
-  generated_content_sha256: "sha256:22bfd7ad61ba08bdd1df4bec3e348feeb7bc4626038cddabd6de6e1305612752"
+    sha256: "sha256:de9d45ac37dce61d8a288a5908fbecab95bd272676258e4f15ac9dcc15862dae"
+  generated_content_sha256: "sha256:052494add0f607cdcb762615a6506d83fe3f077ec0588865195206b615eca0e4"
