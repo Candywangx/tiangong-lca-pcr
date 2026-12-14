@@ -104,6 +104,15 @@ For externally printed stock, use the reconciled event-assigned mass, including 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_staging`
 - Sources: `eac-emg-2023`
+- Range: Provisional sheet-mass conversion screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.005
+  - Upper: 0.01183
+  - Unit: kg/sheet
+  - Basis: Per counted dry single-sheet US letter-size paper ballot (8.5 × 11 in). This conditional screen assumes paper of 83–196 g/m². The counted number includes delivered unused stock attributable to the declared compliant printing route. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Uncoated ballot stock paper (`ballot_stock`)
 
@@ -119,6 +128,15 @@ For internal printing on this stock, use the mass issued to the print run, inclu
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_staging`
 - Sources: `eac-emg-2023`
+- Range: Provisional sheet-mass conversion screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.005
+  - Upper: 0.01183
+  - Unit: kg/sheet
+  - Basis: Per counted dry US letter-size ballot-stock sheet (8.5 × 11 in) fed to in-house printing. The provisional paper grade span is 83–196 g/m² over the stated area. Include attributable spoilage and track any print offcuts separately. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Printed paper check-in form (`printed_forms`)
 
@@ -251,6 +269,16 @@ Measure attributable electricity for devices, lighting and conditioning from set
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_venue`
 - Sources: `eu-pef-2021`
+- Range: Residual meter reconciliation for the assigned electricity share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Attributed residual kWh for site electricity for the polling setup, voting and restoration window divided by independently metered parent kWh less all directly assigned kWh on the same meter, boundary and intervals. The divisor must be positive. Preserve unassigned uses and check that every allocation and remainder closes within meter uncertainty before adding separately metered loads.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
+
 
 ###### District heat (`district_heat`)
 
@@ -296,6 +324,15 @@ Meter or allocate mains water for relevant sanitation and cleanup with documente
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_venue`
 - Sources: `eu-pef-2021`
+- Range: Provisional sanitary fixture water screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.0045
+  - Upper: 0.012
+  - Unit: m³/visit
+  - Basis: Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in an Election Day staffed venue with a plumbed washroom. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Aqueous sodium hypochlorite cleaning solution (`cleaner`)
 
@@ -330,6 +367,16 @@ Use discharge measurement or a documented sanitation balance. Record the actual 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_venue`
 - Sources: `eu-pef-2021`
+- Range: Single-outlet measured water balance QA
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: Actual sewer outflow for polling site sanitation and cleanup divided by verified positive total liquid inflow plus measured net depletion of liquid storage, all on matched site, time and allocation scopes. Include every water source and carrier liquid. Track other exits and uncertainty. With no complete balance, use the actual discharge record and omit the ratio.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
+
 
 ##### Elementary flows
 
@@ -347,12 +394,22 @@ For onsite gas combustion, measure direct fossil carbon dioxide or use the exact
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_venue`
 - Sources: `epa-ghg-hub-2024`
+- Range: IPCC Tier 1 CO₂ factor uncertainty for natural gas
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
 
-###### Methane to air (`natural_gas_ch4`)
 
-For onsite gas combustion, derive direct methane from exhaust measurement or applicable fuel and equipment evidence.
+###### Fossil methane to air (`natural_gas_ch4`)
 
-- Selected flow: Methane to air
+For onsite gas combustion, derive direct methane from exhaust measurement or applicable fuel and equipment evidence. Use this fossil methane exchange for the portion attributable to verified fossil fuel. For blended fuels, verify and separately account for non-fossil methane using the applicable factor and flow. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.
+
+- Selected flow: methane (fossil) `08a91e70-3ddc-11dd-9610-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from the collection protocol per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -362,12 +419,22 @@ For onsite gas combustion, derive direct methane from exhaust measurement or app
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_venue`
 - Sources: `eu-pef-2021`
+- Range: IPCC Tier 1 CH₄ factor uncertainty for natural gas
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 1.5
+  - Upper: 15
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
+
 
 ###### Nitrous oxide to air (`natural_gas_n2o`)
 
-For onsite gas combustion, derive direct nitrous oxide from the same measured or evidenced combustion scope.
+For onsite gas combustion, derive direct nitrous oxide from the same measured or evidenced combustion scope. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.
 
-- Selected flow: Nitrous oxide to air
+- Selected flow: nitrous oxide `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from the collection protocol per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -377,6 +444,16 @@ For onsite gas combustion, derive direct nitrous oxide from the same measured or
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_venue`
 - Sources: `eu-pef-2021`
+- Range: IPCC Tier 1 N₂O factor uncertainty for natural gas
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 0.03
+  - Upper: 0.3
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
+
 
 ### Process: Site closure and accepted handover (`close`)
 
@@ -415,6 +492,15 @@ If disposed in scope, use measured paper mass at treatment handoff. Exclude ball
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_close`
 - Sources: `eu-pef-2021`
+- Range: Provisional sheet-mass conversion screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Discarded corrugated cardboard (`corrugated_waste`)
 
@@ -615,3 +701,4 @@ Where separate retirement treatment is used, apply the verified mass and reconci
 | duval-precinct-2024 | official_guidance | Duval County Supervisor of Elections, Handbook for Precinct Managers, 2024, Appendix A of ESC-0353-24, ch. 1 and Election Day sequence, handbook p. 6, PDF p. 62. https://www.eac.gov/sites/default/files/2025-04/PWT_LMS_Duval_FL_2024.pdf | Prescribed local procedures for site setup, staffing, equipment provisioning, closing reconciliation and first handover |
 | eu-pef-2021 | official_guidance | European Commission, Recommendation (EU) 2021/2279 corrected Annex I, §§3.2.1, 4.4.3–4.4.4 and 4.5. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | Functional unit description, explicit capital relevance and assumptions, priority of subdivision and physical allocation |
 | epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |
+| `ipcc-energy-2006` | method_factor | IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Tables 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf) | Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy. |

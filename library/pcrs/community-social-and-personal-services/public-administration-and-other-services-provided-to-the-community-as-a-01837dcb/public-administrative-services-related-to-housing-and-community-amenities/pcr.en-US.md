@@ -173,9 +173,9 @@ Link the internal decision record to its signed output. Intermediate review and 
 
 ###### Uncoated office printing paper (`office_paper`)
 
-Where paper accompanies the authorized issue or its pre-issue review, use net stock movement or actual sheets and exact format mass. Keep incoming documents and retained archives out of waste unless actually discarded in scope.
+Where paper accompanies the authorized issue or its pre-issue review, use net stock movement or actual sheets and exact format mass. Keep incoming documents and retained archives out of waste unless actually discarded in scope. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade.
 
-- Selected flow: Uncoated office printing paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from `cp_media` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -185,6 +185,15 @@ Where paper accompanies the authorized issue or its pre-issue review, use net st
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `spu-development-2019`, `eu-pef-2021`
+- Range: Provisional sheet-mass conversion screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Black printer toner (`print_toner`)
 
@@ -251,6 +260,15 @@ Where pre-issue or issue activity creates this waste, obtain the attributable ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `eu-pef-2021`
+- Range: Provisional sheet-mass conversion screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ### Process: Case support and shared resources (`case_support`)
 
@@ -272,6 +290,15 @@ Measure or physically allocate office electricity covering attributable intake, 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `spu-ghg-2022`, `eu-pef-2021`, `itu-l1410-2024`
+- Range: Provisional endpoint-mode energy screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: .015
+  - Upper: .15
+  - Unit: kWh/h
+  - Basis: Per active device-hour for one casework desk endpoint with a single display. The screen assumes 15–150 W for the assumed notebook or desktop configuration. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Natural gas (`facility_gas`)
 
@@ -317,6 +344,15 @@ Use water actually consumed by the in-scope office or apportioned from a qualifi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `eu-pef-2021`
+- Range: Provisional sanitary fixture water screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.0045
+  - Upper: 0.012
+  - Unit: m³/visit
+  - Basis: Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the case-processing office, separate from the proposed development site. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Hosted virtual compute service (`virtual_compute`)
 
@@ -441,6 +477,16 @@ Use the attributable office discharge and actual treatment route if material and
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `eu-pef-2021`
+- Range: Single-outlet measured water balance QA
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: Actual sewer outflow for casework office occupation holding building-system coverage constant divided by verified positive total liquid inflow plus measured net depletion of liquid storage, all on matched site, time and allocation scopes. Include every water source and carrier liquid. Track other exits and uncertainty. With no complete balance, use the actual discharge record and omit the ratio.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
+
 
 ###### Discarded office laptop computer (`retired_laptop`)
 
@@ -473,12 +519,22 @@ Include measured or supported separately calculated emissions if gas combustion 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `epa-ghg-hub-2024`
+- Range: IPCC Tier 1 CO₂ factor uncertainty for natural gas
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
 
-###### Methane to air (`facility_ch4`)
 
-Account for documented office fuel combustion methane using constituent-specific evidence where applicable.
+###### Fossil methane to air (`facility_ch4`)
 
-- Selected flow: Methane to air
+Account for documented office fuel combustion methane using constituent-specific evidence where applicable. Use this fossil methane exchange for the portion attributable to verified fossil fuel. For blended fuels, verify and separately account for non-fossil methane using the applicable factor and flow. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.
+
+- Selected flow: methane (fossil) `08a91e70-3ddc-11dd-9610-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from `cp_site` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -488,12 +544,22 @@ Account for documented office fuel combustion methane using constituent-specific
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `spu-ghg-2022`, `eu-pef-2021`
+- Range: IPCC Tier 1 CH₄ factor uncertainty for natural gas
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 1.5
+  - Upper: 15
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
+
 
 ###### Nitrous oxide to air (`facility_n2o`)
 
-Account for documented office fuel combustion nitrous oxide using constituent-specific evidence where applicable.
+Account for documented office fuel combustion nitrous oxide using constituent-specific evidence where applicable. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.
 
-- Selected flow: Nitrous oxide to air
+- Selected flow: nitrous oxide `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from `cp_site` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -503,6 +569,16 @@ Account for documented office fuel combustion nitrous oxide using constituent-sp
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `spu-ghg-2022`, `eu-pef-2021`
+- Range: IPCC Tier 1 N₂O factor uncertainty for natural gas
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 0.03
+  - Upper: 0.3
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
+
 
 ## 7. Allocation and Co-product Handling
 
@@ -579,3 +655,4 @@ Account for documented office fuel combustion nitrous oxide using constituent-sp
 | eu-pef-2021 | official_guidance | European Commission Recommendation (EU) 2021/2279 corrected Annex I, §§3.2.1 and 4.5. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | Functional unit and physical allocation hierarchy, with local case and lifetime driver evidence required. |
 | itu-l1410-2024 | standard | ITU-T L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9, PDF pp. 45 and 59. https://www.itu.int/rec/T-REC-L.1410-202411-I/en | ICT service delivery and separate host, provider and equipment boundary categories. No quantitative provider defaults adopted. |
 | epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |
+| `ipcc-energy-2006` | method_factor | IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Tables 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf) | Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy. |

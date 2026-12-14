@@ -133,7 +133,15 @@ process_inventory:
               collection_protocol_id: cp_staging
               source_ids:
                 - eac-emg-2023
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.005"
+                upper: "0.01183"
+                unit: "kg/sheet"
+                basis: "Per counted dry single-sheet US letter-size paper ballot (8.5 × 11 in). This conditional screen assumes paper of 83–196 g/m². The counted number includes delivered unused stock attributable to the declared compliant printing route. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: ballot_stock
           role: "Uncoated ballot stock paper"
           name: "Uncoated ballot stock paper"
@@ -152,7 +160,15 @@ process_inventory:
               collection_protocol_id: cp_staging
               source_ids:
                 - eac-emg-2023
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.005"
+                upper: "0.01183"
+                unit: "kg/sheet"
+                basis: "Per counted dry US letter-size ballot-stock sheet (8.5 × 11 in) fed to in-house printing. The provisional paper grade span is 83–196 g/m² over the stated area. Include attributable spoilage and track any print offcuts separately. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: printed_forms
           role: "Printed paper check-in form"
           name: "Printed paper check-in form"
@@ -334,7 +350,16 @@ process_inventory:
               collection_protocol_id: cp_venue
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Attributed residual kWh for site electricity for the polling setup, voting and restoration window divided by independently metered parent kWh less all directly assigned kWh on the same meter, boundary and intervals. The divisor must be positive. Preserve unassigned uses and check that every allocation and remainder closes within meter uncertainty before adding separately metered loads."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: district_heat
           role: "District heat"
           name: "District heat"
@@ -391,7 +416,15 @@ process_inventory:
               collection_protocol_id: cp_venue
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.0045"
+                upper: "0.012"
+                unit: "m³/visit"
+                basis: "Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in an Election Day staffed venue with a plumbed washroom. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: cleaner
           role: "Aqueous sodium hypochlorite cleaning solution"
           name: "Aqueous sodium hypochlorite cleaning solution"
@@ -437,7 +470,16 @@ process_inventory:
               collection_protocol_id: cp_venue
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "Actual sewer outflow for polling site sanitation and cleanup divided by verified positive total liquid inflow plus measured net depletion of liquid storage, all on matched site, time and allocation scopes. Include every water source and carrier liquid. Track other exits and uncertainty. With no complete balance, use the actual discharge record and omit the ratio."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       elementary:
         - row_id: natural_gas_co2
           role: "Fossil carbon dioxide to air"
@@ -459,13 +501,24 @@ process_inventory:
               collection_protocol_id: cp_venue
               source_ids:
                 - epa-ghg-hub-2024
-            ranges: []
+            ranges:
+              - role: uncertainty_range
+                lower: "54300"
+                upper: "58300"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
         - row_id: natural_gas_ch4
-          role: "Methane to air"
-          name: "Methane to air"
+          role: "Fossil methane to air"
+          name: "methane (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9610-0050c2490048"
           property_unit: "Mass / kg"
-          description: "For onsite gas combustion, derive direct methane from exhaust measurement or applicable fuel and equipment evidence."
+          description: "For onsite gas combustion, derive direct methane from exhaust measurement or applicable fuel and equipment evidence. Use this fossil methane exchange for the portion attributable to verified fossil fuel. For blended fuels, verify and separately account for non-fossil methane using the applicable factor and flow. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment."
           amount:
             expression: "Attributable quantity from the collection protocol per reference flow."
             value_mode: "calculated_value"
@@ -478,13 +531,24 @@ process_inventory:
               collection_protocol_id: cp_venue
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: uncertainty_range
+                lower: "1.5"
+                upper: "15"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
         - row_id: natural_gas_n2o
           role: "Nitrous oxide to air"
-          name: "Nitrous oxide to air"
+          name: "nitrous oxide"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
           property_unit: "Mass / kg"
-          description: "For onsite gas combustion, derive direct nitrous oxide from the same measured or evidenced combustion scope."
+          description: "For onsite gas combustion, derive direct nitrous oxide from the same measured or evidenced combustion scope. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment."
           amount:
             expression: "Attributable quantity from the collection protocol per reference flow."
             value_mode: "calculated_value"
@@ -497,7 +561,16 @@ process_inventory:
               collection_protocol_id: cp_venue
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: uncertainty_range
+                lower: "0.03"
+                upper: "0.3"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
   - id: close
     label: "Site closure and accepted handover"
     inputs:
@@ -547,7 +620,15 @@ process_inventory:
               collection_protocol_id: cp_close
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: corrugated_waste
           role: "Discarded corrugated cardboard"
           name: "Discarded corrugated cardboard"
@@ -924,9 +1005,13 @@ data_sources:
     type: "method_factor"
     reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
     used_for: "Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
+  - id: "ipcc-energy-2006"
+    type: "method_factor"
+    reference: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Tables 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf)"
+    used_for: "Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1dc7d5a543ff55bf71f21b3330b7c9112149f453037c1bf9c0c18d389e15222e"
+  source_sha256: "sha256:7953ca0045de5f2d9606d03ea6fc3bf14eb896ce9278d16208a652060440114e"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5685"
@@ -977,16 +1062,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32086"
+    - unit_id: "normative_38800"
       family: "allocation"
       span:
         start:
-          offset: 32086
-          line: 549
+          offset: 38800
+          line: 635
           column: 1
         end:
-          offset: 34881
-          line: 558
+          offset: 41595
+          line: 644
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| one_session | services and records | The reference product is the completed polling-place session. Multiple races, voters, ballots, scanner counts and closing records are activity or reconciliation quantities. Reserve material dedicated to the session remains in its inventory when unusable elsewhere, even if unopened. Transfer reusable stock only where receiving stock records establish another destination and keep a single charge for its production; local handling and freight remain attributable to their respective use. | eac-emg-2023, duval-precinct-2024, eu-pef-2021 |\n| operate_split | utilities, venue and staff support | Use direct metering or traced records before physical allocation. Assign room and equipment time to polling, other concurrent services and idle support. Prefer metered circuit and conditioned-zone energy, or justified equipment runtime for assigned loads. For residual zone HVAC use measured conditioned area-hours with zone or temperature adjustment if required to represent load. Use measured volume or attributable occupancy and use for sanitation. Allocate shared training by actual staff-hours supporting all covered assignments. Assign reserved support to the beneficiary requiring reservation. | eu-pef-2021, duval-precinct-2024 |\n| freight_split | inbound and return transport | For a dedicated trip assign all loaded and causally connected empty legs. Within each shared leg use measured payload mass, occupied volume or capacity slots according to the documented limiting constraint. Charge shared stops and attributable deadhead across the shipments they serve, with actual return journeys recorded. Do not combine a tonne-kilometre background with the same fleet fuel, vehicle and emissions. Assign passenger duties separately unless already represented in the same recorded vehicle trip. | eu-pef-2021, eac-emg-2023 |\n| asset_split | reusable goods and facilities | For each device, container, booth or facility pool, reconcile asset inventory and a consistent driver to the entire modeled service life. Include setup/test use, genuine availability reserved for the election, operation, cleaning, idle periods and any documented redeployment, using asset-appropriate capacity-hours, assigned deployment time or attributable occupied area-hours. Allocate shared storage by occupied volume-days to the assets it holds and then to their service recipients. Document expected future placements and alternative life scenarios. Track operations separately from asset production, installed equipment maintenance and retirement, and reconcile replacement or retirement once across original and subsequent users. | eu-pef-2021, eac-emg-2023 |\n\n"
       headings:
@@ -1005,12 +1090,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32086
-              line: 549
+              offset: 38800
+              line: 635
               column: 1
             end:
-              offset: 32126
-              line: 549
+              offset: 38840
+              line: 635
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1025,16 +1110,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45571"
+    - unit_id: "normative_52285"
       family: "validation"
       span:
         start:
-          offset: 45571
-          line: 588
+          offset: 52285
+          line: 674
           column: 1
         end:
-          offset: 47159
-          line: 597
+          offset: 53873
+          line: 683
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| reject_wrong_service | reference flow | Reject an uncommissioned service, missing closeout acceptance, incomplete assigned service window or unaccounted interruption, or a different technology/route. Reject counting a ballot, voter, contest, day of preparation, shared desk or reassigned venue as a distinct complete session. | unsd-cpc3-2025, eac-emg-2023, duval-precinct-2024 |\n| reject_missing_mass | supplies and movements | Reject unexplained inventory deficits, stock mass conversions using unsupported formats, missing dedicated stock or committed logistics, package and equipment overlap with supplier datasets, disputed treatment scope, or records in lawful custody classified as disposed. | eac-emg-2023, eu-pef-2021 |\n| reject_incomplete_alloc | allocation and service group | Reject positive residual pools with an unsupported or zero causal denominator, unreconciled loaded/empty vehicle legs, unassigned material standby or lifetime shares, modelled quantities lacking evidence, and N ≤ 0. Do not compare groups with incompatible authority service scope, route, scheduled hours, access provision or resource coverage. | eu-pef-2021 |\n| reject_individual_records | published evidence | Reject data packages containing voter-identifying, individual ballot or choice-linked records. Treat turnout, raw ballot supplies and station deployment as operational context, independent of vote content, election integrity determinations or outcomes. | eac-emg-2023, duval-precinct-2024 |\n\n"
       headings:
@@ -1053,12 +1138,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45571
-              line: 588
+              offset: 52285
+              line: 674
               column: 1
             end:
-              offset: 45593
-              line: 588
+              offset: 52307
+              line: 674
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1116,106 +1201,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "one_session"
       identity_kind: "explicit"
-      unit_id: "normative_32086"
+      unit_id: "normative_38800"
       source_span:
         start:
-          offset: 32199
-          line: 553
+          offset: 38913
+          line: 639
           column: 1
         end:
-          offset: 32777
-          line: 553
+          offset: 39491
+          line: 639
           column: 579
     - pointer: "/allocation_rules/1"
       rule_id: "operate_split"
       identity_kind: "explicit"
-      unit_id: "normative_32086"
+      unit_id: "normative_38800"
       source_span:
         start:
-          offset: 32778
-          line: 554
+          offset: 39492
+          line: 640
           column: 1
         end:
-          offset: 33470
-          line: 554
+          offset: 40184
+          line: 640
           column: 693
     - pointer: "/allocation_rules/2"
       rule_id: "freight_split"
       identity_kind: "explicit"
-      unit_id: "normative_32086"
+      unit_id: "normative_38800"
       source_span:
         start:
-          offset: 33471
-          line: 555
+          offset: 40185
+          line: 641
           column: 1
         end:
-          offset: 34063
-          line: 555
+          offset: 40777
+          line: 641
           column: 593
     - pointer: "/allocation_rules/3"
       rule_id: "asset_split"
       identity_kind: "explicit"
-      unit_id: "normative_32086"
+      unit_id: "normative_38800"
       source_span:
         start:
-          offset: 34064
-          line: 556
+          offset: 40778
+          line: 642
           column: 1
         end:
-          offset: 34879
-          line: 556
+          offset: 41593
+          line: 642
           column: 816
     - pointer: "/validation_rules/0"
       rule_id: "reject_wrong_service"
       identity_kind: "explicit"
-      unit_id: "normative_45571"
+      unit_id: "normative_52285"
       source_span:
         start:
-          offset: 45666
-          line: 592
+          offset: 52380
+          line: 678
           column: 1
         end:
-          offset: 46047
-          line: 592
+          offset: 52761
+          line: 678
           column: 382
     - pointer: "/validation_rules/1"
       rule_id: "reject_missing_mass"
       identity_kind: "explicit"
-      unit_id: "normative_45571"
+      unit_id: "normative_52285"
       source_span:
         start:
-          offset: 46048
-          line: 593
+          offset: 52762
+          line: 679
           column: 1
         end:
-          offset: 46396
-          line: 593
+          offset: 53110
+          line: 679
           column: 349
     - pointer: "/validation_rules/2"
       rule_id: "reject_incomplete_alloc"
       identity_kind: "explicit"
-      unit_id: "normative_45571"
+      unit_id: "normative_52285"
       source_span:
         start:
-          offset: 46397
-          line: 594
+          offset: 53111
+          line: 680
           column: 1
         end:
-          offset: 46815
-          line: 594
+          offset: 53529
+          line: 680
           column: 419
     - pointer: "/validation_rules/3"
       rule_id: "reject_individual_records"
       identity_kind: "explicit"
-      unit_id: "normative_45571"
+      unit_id: "normative_52285"
       source_span:
         start:
-          offset: 46816
-          line: 595
+          offset: 53530
+          line: 681
           column: 1
         end:
-          offset: 47157
-          line: 595
+          offset: 53871
+          line: 681
           column: 342
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1244,27 +1329,27 @@ normative_context:
           column: 277
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32086"
+      unit_id: "normative_38800"
       source_span:
         start:
-          offset: 32086
-          line: 549
+          offset: 38800
+          line: 635
           column: 1
         end:
-          offset: 32126
-          line: 549
+          offset: 38840
+          line: 635
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45571"
+      unit_id: "normative_52285"
       source_span:
         start:
-          offset: 45571
-          line: 588
+          offset: 52285
+          line: 674
           column: 1
         end:
-          offset: 45593
-          line: 588
+          offset: 52307
+          line: 674
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1273,5 +1358,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1dc7d5a543ff55bf71f21b3330b7c9112149f453037c1bf9c0c18d389e15222e"
-  generated_content_sha256: "sha256:890011a71b30a2606240ec73e29cae1304c1b18dd48730e650a116fc13acf01d"
+    sha256: "sha256:7953ca0045de5f2d9606d03ea6fc3bf14eb896ce9278d16208a652060440114e"
+  generated_content_sha256: "sha256:fe653f42768191171af9e0dff4ddf40787803ea93b400842f73f205b66eab763"

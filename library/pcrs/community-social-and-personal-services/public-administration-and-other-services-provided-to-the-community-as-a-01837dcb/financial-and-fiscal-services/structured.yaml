@@ -203,7 +203,15 @@ process_inventory:
               collection_protocol_id: cp_site
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "1.15"
+                upper: "2.5"
+                unit: "kWh/kWh"
+                basis: "Provisional facility/IT power-use effectiveness screen for an all-electric grid-supplied host with all local generation off during the sampling interval. Assume 0.15–1.50 kWh of harmonised cooling, power-train and other overhead per measured kWh of IT electricity. Compute once from the two metered quantities using aligned facility and IT periods. Mixed generation or unavailable meters require their own energy reconciliation."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: host_diesel
           role: "Diesel fuel"
           name: "Diesel fuel"
@@ -306,7 +314,15 @@ process_inventory:
               collection_protocol_id: cp_site
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.14"
+                upper: "0.5"
+                unit: "m³/m³"
+                basis: "Per measured positive m³ of makeup for an evaporative cooling tower where concentration cycles C are provisionally 2–7 and drift and storage change are negligible over the matched meter period. The steady volume and solute balance gives B/M ≈ 1/C. Recalculate using measured conductivity, drift, storage and all makeup sources; never apply this as a cap for a different cooling system."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: host_refrigerant_recovery
           role: "Recovered HFC-134a sent for treatment"
           name: "Recovered HFC-134a sent for treatment"
@@ -347,13 +363,24 @@ process_inventory:
               collection_protocol_id: cp_site
               source_ids:
                 - epa-ghg-hub-2024
-            ranges: []
+            ranges:
+              - role: uncertainty_range
+                lower: "72600"
+                upper: "74800"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (gas/diesel oil, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
         - row_id: host_diesel_ch4
-          role: "Methane to air"
-          name: "Methane to air"
+          role: "Fossil methane to air"
+          name: "methane (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9610-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Diesel combustion can release methane from the generator exhaust."
+          description: "Diesel combustion can release methane from the generator exhaust. Use this fossil methane exchange for the portion attributable to verified fossil fuel. For blended fuels, verify and separately account for non-fossil methane using the applicable factor and flow. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment."
           amount:
             expression: "If diesel is burned onsite, use measured methane or estimate from allocated fuel burned and a documented factor for that equipment."
             value_mode: "calculated_value"
@@ -366,13 +393,24 @@ process_inventory:
               collection_protocol_id: cp_site
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: uncertainty_range
+                lower: "3"
+                upper: "30"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (gas/diesel oil, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
         - row_id: host_diesel_n2o
           role: "Nitrous oxide to air"
-          name: "Nitrous oxide to air"
+          name: "nitrous oxide"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Diesel combustion can release nitrous oxide from the generator exhaust."
+          description: "Diesel combustion can release nitrous oxide from the generator exhaust. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment."
           amount:
             expression: "If diesel is burned onsite, use measured nitrous oxide or estimate from allocated fuel burned and a documented factor for that equipment."
             value_mode: "calculated_value"
@@ -385,13 +423,24 @@ process_inventory:
               collection_protocol_id: cp_site
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: uncertainty_range
+                lower: "0.2"
+                upper: "2"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (gas/diesel oil, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
         - row_id: host_hfc134a_air
           role: "HFC-134a to air"
-          name: "HFC-134a to air"
+          name: "HFC-134a"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-a6d2-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Loss from the specified refrigerant circuit is a direct atmospheric release."
+          description: "Loss from the specified refrigerant circuit is a direct atmospheric release. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment."
           amount:
             expression: "If this refrigerant is present, use documented losses during in-scope cooling operation and service. Reconcile original charge, additions, recovery and retained mass for the same equipment."
             value_mode: "calculated_value"
@@ -427,7 +476,16 @@ process_inventory:
               collection_protocol_id: cp_support
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Attributed residual kWh for shared staffed fiscal support workspaces for filing operations and software development divided by independently metered parent kWh less all directly assigned kWh on the same meter, boundary and intervals. The divisor must be positive. Preserve unassigned uses and check that every allocation and remainder closes within meter uncertainty before adding separately metered loads."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
         - row_id: support_district_heat
           role: "District heat"
           name: "District heat"
@@ -465,13 +523,23 @@ process_inventory:
               collection_protocol_id: cp_support
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.0045"
+                upper: "0.012"
+                unit: "m³/visit"
+                basis: "Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the staffed fiscal-service facilities. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: support_office_paper
           role: "Uncoated office printing paper"
-          name: "Uncoated office printing paper"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Route operators may consume uncoated office paper before the modeled endpoint."
+          description: "Route operators may consume uncoated office paper before the modeled endpoint. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade."
           amount:
             expression: "When used for the covered route, calculate mass consumed from store issue and stock records with a documented sheet mass if needed."
             value_mode: "calculated_value"
@@ -530,7 +598,16 @@ process_inventory:
               collection_protocol_id: cp_support
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "Actual sewer outflow for the staffed support facility excluding cooling-system wastewater divided by verified positive total liquid inflow plus measured net depletion of liquid storage, all on matched site, time and allocation scopes. Include every water source and carrier liquid. Track other exits and uncertainty. With no complete balance, use the actual discharge record and omit the ratio."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
         - row_id: support_waste_paper
           role: "Discarded office printing paper"
           name: "Discarded office printing paper"
@@ -549,7 +626,15 @@ process_inventory:
               collection_protocol_id: cp_support
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
   - id: capital
@@ -994,9 +1079,13 @@ data_sources:
     type: "method_factor"
     reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
     used_for: "Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
+  - id: "ipcc-energy-2006"
+    type: "method_factor"
+    reference: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Tables 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf)"
+    used_for: "Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0f516fecabcdc556d9aff222577075d12440741dc115e5cc34b4dff5bb6d2181"
+  source_sha256: "sha256:54b848525c0f2ee41bf78b2b477e8052496c9a46643f2511293bdb8c4eb1ccfb"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5532"
@@ -1047,16 +1136,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35826"
+    - unit_id: "normative_43152"
       family: "allocation"
       span:
         start:
-          offset: 35826
-          line: 594
+          offset: 43152
+          line: 680
           column: 1
         end:
-          offset: 38911
-          line: 603
+          offset: 46237
+          line: 689
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| attempt_allocation | intake, validation and acknowledgment | Assign directly tagged activity to its route whenever traceable. Include attributable in-route resubmissions, rejected attempts and duplicate traffic, including attempts that never yield an accepted return. Keep rejected and retransmitted attempts in the same original-return lineage when supported by records, and track amended filings in their separate route. For traffic with unknown route identity, retain an explicit unresolved pool. Allocate shared pre-routing traffic only with a documented causal activity split and uncertainty, and reject a material unresolvable share. Route specialized exception adjudication separately when it begins. A negative or exception result produces no reference output. | irs-mef-4164-2025, itu-l1410-2024 |\n| pool_allocation | shared operational resources | Submeter or subdivide first. For each residual interval and meter boundary subtract directly assigned quantities before allocating. For variable loads prefer measured workload energy, metered compute or storage use, and measured packet traffic or verified access time for networks as applicable. Use committed capacity-time or identified reservation for baseline and standby loads, including idle intervals. Allocate cooling or UPS losses against synchronized IT load when the relationship is verified, with a separate baseline driver if needed. For shared offices use occupied area-hours or staff-hours tied to the relevant activity. Use transaction count for a shared workload pool only after showing comparable transactions and load relation. | itu-l1410-2024 |\n| asset_allocation | facilities and equipment | Allocate the physical life-cycle quantity of each asset or homogeneous asset cohort across all users and its entire service life. Use a demand-relevant lifetime driver such as reserved equipment-capacity-hours or occupied area-hours, with observed history and a documented estimate of future use. Include transferred second-life service if it is included in the asset lifetime model. Account for dedicated reserves and assign unreserved idle periods to their documented beneficiaries or expose a separate residual with a defensible disposition. Reconcile in-window, other-period and other-service shares to the lifetime total. Treat replacement assets and decommissioning once, and keep operating exchanges and separately modeled maintenance out of duplicated asset datasets. | itu-l1410-2024 |\n| separate_products | filing route and shared pools | The completed service is the single product. Receipts, acknowledgments already counted, rejected results, taxes owed or received, and refunds are not additional product outputs or allocation drivers. Treat distinct public services as other recipients of shared physical burdens. Route discarded assets and materials to actual treatment, and document any reuse accounting consistently with the linked inventory. | irs-mef-4164-2025, itu-l1410-2024 |\n\n"
       headings:
@@ -1075,12 +1164,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35826
-              line: 594
+              offset: 43152
+              line: 680
               column: 1
             end:
-              offset: 35866
-              line: 594
+              offset: 43192
+              line: 680
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1095,16 +1184,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50030"
+    - unit_id: "normative_57356"
       family: "validation"
       span:
         start:
-          offset: 50030
-          line: 634
+          offset: 57356
+          line: 720
           column: 1
         end:
-          offset: 51715
-          line: 643
+          offset: 59041
+          line: 729
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| reject_wrong_output | reference flow | Reject when the service is not assigned to a public revenue authority or authorized operator, lacks proof of an equivalent original individual e-file route, or counts unvalidated transmissions, duplicate or later downloads, rejected or exception outcomes, amended returns, or other forms as the reference output. | irs-mef-4164-2025, unsd-cpc3-2025 |\n| reject_inconsistent_window | service records | Reject N ≤ 0, mixed or missing windows, unaligned stage records, unresolved material unknown-route workload, missing peak or standby coverage for the claimed period, and materially unreconciled boundary work. Check dates, status and returns against the authority's authoritative definitions. | irs-mef-4164-2025, itu-l1410-2024 |\n| reject_bad_inventory | physical exchanges | Reject missing material direct or supplier exchanges, unspecified unit conversions, unverified absent flows, negative quantities without an explained balance or an explicitly documented treatment credit, or meter and service inventory overlap. Reject positive residual pools with no defensible driver and any asset ledger with nonpositive lifetime denominator or shares unmatched to the entire asset total. | itu-l1410-2024 |\n| reject_false_comparison | downstream claims | Compare datasets only with equivalent acceptance endpoint, rule and form scope, geography/time representation, and documented treatment of attempts, standby, providers and capital. Reject interpretation as whole return completion or avoided taxpayer activity. | irs-mef-4164-2025, itu-l1410-2024 |\n\n"
       headings:
@@ -1123,12 +1212,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50030
-              line: 634
+              offset: 57356
+              line: 720
               column: 1
             end:
-              offset: 50052
-              line: 634
+              offset: 57378
+              line: 720
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1186,106 +1275,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "attempt_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_35826"
+      unit_id: "normative_43152"
       source_span:
         start:
-          offset: 35939
-          line: 598
+          offset: 43265
+          line: 684
           column: 1
         end:
-          offset: 36747
-          line: 598
+          offset: 44073
+          line: 684
           column: 809
     - pointer: "/allocation_rules/1"
       rule_id: "pool_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_35826"
+      unit_id: "normative_43152"
       source_span:
         start:
-          offset: 36748
-          line: 599
+          offset: 44074
+          line: 685
           column: 1
         end:
-          offset: 37563
-          line: 599
+          offset: 44889
+          line: 685
           column: 816
     - pointer: "/allocation_rules/2"
       rule_id: "asset_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_35826"
+      unit_id: "normative_43152"
       source_span:
         start:
-          offset: 37564
-          line: 600
+          offset: 44890
+          line: 686
           column: 1
         end:
-          offset: 38406
-          line: 600
+          offset: 45732
+          line: 686
           column: 843
     - pointer: "/allocation_rules/3"
       rule_id: "separate_products"
       identity_kind: "explicit"
-      unit_id: "normative_35826"
+      unit_id: "normative_43152"
       source_span:
         start:
-          offset: 38407
-          line: 601
+          offset: 45733
+          line: 687
           column: 1
         end:
-          offset: 38909
-          line: 601
+          offset: 46235
+          line: 687
           column: 503
     - pointer: "/validation_rules/0"
       rule_id: "reject_wrong_output"
       identity_kind: "explicit"
-      unit_id: "normative_50030"
+      unit_id: "normative_57356"
       source_span:
         start:
-          offset: 50125
-          line: 638
+          offset: 57451
+          line: 724
           column: 1
         end:
-          offset: 50516
-          line: 638
+          offset: 57842
+          line: 724
           column: 392
     - pointer: "/validation_rules/1"
       rule_id: "reject_inconsistent_window"
       identity_kind: "explicit"
-      unit_id: "normative_50030"
+      unit_id: "normative_57356"
       source_span:
         start:
-          offset: 50517
-          line: 639
+          offset: 57843
+          line: 725
           column: 1
         end:
-          offset: 50895
-          line: 639
+          offset: 58221
+          line: 725
           column: 379
     - pointer: "/validation_rules/2"
       rule_id: "reject_bad_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_50030"
+      unit_id: "normative_57356"
       source_span:
         start:
-          offset: 50896
-          line: 640
+          offset: 58222
+          line: 726
           column: 1
         end:
-          offset: 51367
-          line: 640
+          offset: 58693
+          line: 726
           column: 472
     - pointer: "/validation_rules/3"
       rule_id: "reject_false_comparison"
       identity_kind: "explicit"
-      unit_id: "normative_50030"
+      unit_id: "normative_57356"
       source_span:
         start:
-          offset: 51368
-          line: 641
+          offset: 58694
+          line: 727
           column: 1
         end:
-          offset: 51713
-          line: 641
+          offset: 59039
+          line: 727
           column: 346
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1314,27 +1403,27 @@ normative_context:
           column: 264
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35826"
+      unit_id: "normative_43152"
       source_span:
         start:
-          offset: 35826
-          line: 594
+          offset: 43152
+          line: 680
           column: 1
         end:
-          offset: 35866
-          line: 594
+          offset: 43192
+          line: 680
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50030"
+      unit_id: "normative_57356"
       source_span:
         start:
-          offset: 50030
-          line: 634
+          offset: 57356
+          line: 720
           column: 1
         end:
-          offset: 50052
-          line: 634
+          offset: 57378
+          line: 720
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1343,5 +1432,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0f516fecabcdc556d9aff222577075d12440741dc115e5cc34b4dff5bb6d2181"
-  generated_content_sha256: "sha256:7bcca6744444574f6121833ac85f6b8ad759baee41c4b0b7abdd8e6df5840269"
+    sha256: "sha256:54b848525c0f2ee41bf78b2b477e8052496c9a46643f2511293bdb8c4eb1ccfb"
+  generated_content_sha256: "sha256:fdb4b049b1e244a68df9110f80f3a5bf05cad88ac3a05bbcbb53fe6d86860d0d"

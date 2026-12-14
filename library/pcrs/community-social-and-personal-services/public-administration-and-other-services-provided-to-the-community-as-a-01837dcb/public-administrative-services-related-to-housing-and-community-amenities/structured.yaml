@@ -236,10 +236,12 @@ process_inventory:
             ranges: []
         - row_id: office_paper
           role: "Uncoated office printing paper"
-          name: "Uncoated office printing paper"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Where paper accompanies the authorized issue or its pre-issue review, use net stock movement or actual sheets and exact format mass. Keep incoming documents and retained archives out of waste unless actually discarded in scope."
+          description: "Where paper accompanies the authorized issue or its pre-issue review, use net stock movement or actual sheets and exact format mass. Keep incoming documents and retained archives out of waste unless actually discarded in scope. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade."
           amount:
             expression: "Attributable quantity from cp_media per reference flow."
             value_mode: "calculated_value"
@@ -253,7 +255,15 @@ process_inventory:
               source_ids:
                 - spu-development-2019
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: print_toner
           role: "Black printer toner"
           name: "Black printer toner"
@@ -338,7 +348,15 @@ process_inventory:
               collection_protocol_id: cp_media
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
   - id: case_support
@@ -365,7 +383,15 @@ process_inventory:
                 - spu-ghg-2022
                 - eu-pef-2021
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: ".015"
+                upper: ".15"
+                unit: "kWh/h"
+                basis: "Per active device-hour for one casework desk endpoint with a single display. The screen assumes 15–150 W for the assumed notebook or desktop configuration. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: facility_gas
           role: "Natural gas"
           name: "Natural gas"
@@ -423,7 +449,15 @@ process_inventory:
               collection_protocol_id: cp_site
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.0045"
+                upper: "0.012"
+                unit: "m³/visit"
+                basis: "Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the case-processing office, separate from the proposed development site. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: virtual_compute
           role: "Hosted virtual compute service"
           name: "Hosted virtual compute service"
@@ -587,7 +621,16 @@ process_inventory:
               collection_protocol_id: cp_site
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "Actual sewer outflow for casework office occupation holding building-system coverage constant divided by verified positive total liquid inflow plus measured net depletion of liquid storage, all on matched site, time and allocation scopes. Include every water source and carrier liquid. Track other exits and uncertainty. With no complete balance, use the actual discharge record and omit the ratio."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: retired_laptop
           role: "Discarded office laptop computer"
           name: "Discarded office laptop computer"
@@ -629,13 +672,24 @@ process_inventory:
               collection_protocol_id: cp_site
               source_ids:
                 - epa-ghg-hub-2024
-            ranges: []
+            ranges:
+              - role: uncertainty_range
+                lower: "54300"
+                upper: "58300"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
         - row_id: facility_ch4
-          role: "Methane to air"
-          name: "Methane to air"
+          role: "Fossil methane to air"
+          name: "methane (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9610-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Account for documented office fuel combustion methane using constituent-specific evidence where applicable."
+          description: "Account for documented office fuel combustion methane using constituent-specific evidence where applicable. Use this fossil methane exchange for the portion attributable to verified fossil fuel. For blended fuels, verify and separately account for non-fossil methane using the applicable factor and flow. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment."
           amount:
             expression: "Attributable quantity from cp_site per reference flow."
             value_mode: "calculated_value"
@@ -649,13 +703,24 @@ process_inventory:
               source_ids:
                 - spu-ghg-2022
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: uncertainty_range
+                lower: "1.5"
+                upper: "15"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
         - row_id: facility_n2o
           role: "Nitrous oxide to air"
-          name: "Nitrous oxide to air"
+          name: "nitrous oxide"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Account for documented office fuel combustion nitrous oxide using constituent-specific evidence where applicable."
+          description: "Account for documented office fuel combustion nitrous oxide using constituent-specific evidence where applicable. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment."
           amount:
             expression: "Attributable quantity from cp_site per reference flow."
             value_mode: "calculated_value"
@@ -669,7 +734,16 @@ process_inventory:
               source_ids:
                 - spu-ghg-2022
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: uncertainty_range
+                lower: "0.03"
+                upper: "0.3"
+                unit: "kg/TJ"
+                basis: "Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
 allocation_rules:
   - rule_id: direct_shared
     applies_to: "case operations and co-delivery"
@@ -943,9 +1017,13 @@ data_sources:
     type: "method_factor"
     reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
     used_for: "Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
+  - id: "ipcc-energy-2006"
+    type: "method_factor"
+    reference: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Tables 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf)"
+    used_for: "Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:44e288d4ae4b38ce96b9341516ed4af26337c20cfcb89d4866f6df87e95d6e05"
+  source_sha256: "sha256:49713d09c9402ad8cffbf0edfcc9c35f3e96a054d29cdc80204557785ad4deed"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7043"
@@ -996,16 +1074,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32419"
+    - unit_id: "normative_38656"
       family: "allocation"
       span:
         start:
-          offset: 32419
-          line: 507
+          offset: 38656
+          line: 583
           column: 1
         end:
-          offset: 34589
-          line: 515
+          offset: 40826
+          line: 591
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_shared | case operations and co-delivery | Assign direct measurements to eligible actions and stage lineage first. From each well-defined shared period pool remove directly assigned quantities, divide the remaining quantity by physical driver totals across all beneficiaries and apply the eligible share. Document each split or exclusion for concurrent drainage, wastewater, building, fire or construction decisions and other work. Where a material shared quantity cannot be separated, the combined case or pool is unavailable for this narrow unit. | spu-wtr440-2026, eu-pef-2021 |\n| lifecycle_shares | shared assets and purchased platforms | Use a consistent physical lifetime driver by asset and phase and multiply relevant per-asset manufacture, replacement, maintenance and retirement inventories by the eligible share. Match device-hours for workstation or assigned equipment, comparable capacity-time for hosting, and occupied or assigned zone area-time for office space. Document service dates, replacement, shared use, attributable reserve/idle capacity and expected remaining life. Reconcile period case / other uses / assigned idle to total covered use and reconcile the full lifetime ledger including past, study and forecast use. Remove embedded capital and operating stages supplied elsewhere before adding separate quantities. | eu-pef-2021, itu-l1410-2024 |\n| nonoutput_work | declined, incomplete and carried cases | Keep negative, existing-only, contract, still-open, canceled, repeated and inseparable combined case work visible in the receipt and resource ledger. Link and include pre-issue work and corrections of the same case that later delivers the eligible outcome. Do not charge directly traceable work of another outcome to a positive case. Allocate genuinely shared administration across all beneficiaries, track carry-in and carry-out explicitly, and reconcile unassigned residuals. Preserve one output even if internally rerouted or reissued for unchanged scope. | spu-development-2019, spu-wtr440-2026, eu-pef-2021 |\n\n"
       headings:
@@ -1024,12 +1102,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32419
-              line: 507
+              offset: 38656
+              line: 583
               column: 1
             end:
-              offset: 32459
-              line: 507
+              offset: 38696
+              line: 583
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1044,16 +1122,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_48337"
+    - unit_id: "normative_54574"
       family: "validation"
       span:
         start:
-          offset: 48337
-          line: 549
+          offset: 54574
+          line: 625
           column: 1
         end:
-          offset: 49863
-          line: 557
+          offset: 56100
+          line: 633
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| valid_first_issue | reference product | Reject a dataset unless there is evidence of competent authority and an eligible first released standard approval for new residential domestic service on existing mains without a system change. Reject a generic request, an unissued favorable recommendation, unchanged existing-service or no-service approval, expired reissue, contract or refusal. Reject a mixed case without separately traceable water decision and resource shares. | spu-development-2019, spu-wac-2018, spu-wtr440-2026 |\n| valid_case_count | case and normalization | Require nonzero reconciled N from deduplicated first issues and matching activity records across periods. Reject page, dwelling, parcel, fee, contracted volume or case activity as a substitute count. Reject the same authority case in two cohorts and cases without traceable linkage to the issue event. | spu-development-2019, spu-wac-2018, eu-pef-2021 |\n| valid_scope_and_shares | inventory and allocations | Reject material unassigned quantities, time/asset scope gaps and duplicated authority-supplier burdens. Require same-scope shared and lifetime denominators, tracked negative/outside/carryover uses, embedded stage reconciliation and disclosed unknowns and positive absence evidence. Do not include residential consumption, mains operations or independent construction in this administrative product. | spu-ghg-2022, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -1072,12 +1150,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 48337
-              line: 549
+              offset: 54574
+              line: 625
               column: 1
             end:
-              offset: 48359
-              line: 549
+              offset: 54596
+              line: 625
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1148,80 +1226,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_shared"
       identity_kind: "explicit"
-      unit_id: "normative_32419"
+      unit_id: "normative_38656"
       source_span:
         start:
-          offset: 32532
-          line: 511
+          offset: 38769
+          line: 587
           column: 1
         end:
-          offset: 33122
-          line: 511
+          offset: 39359
+          line: 587
           column: 591
     - pointer: "/allocation_rules/1"
       rule_id: "lifecycle_shares"
       identity_kind: "explicit"
-      unit_id: "normative_32419"
+      unit_id: "normative_38656"
       source_span:
         start:
-          offset: 33123
-          line: 512
+          offset: 39360
+          line: 588
           column: 1
         end:
-          offset: 33913
-          line: 512
+          offset: 40150
+          line: 588
           column: 791
     - pointer: "/allocation_rules/2"
       rule_id: "nonoutput_work"
       identity_kind: "explicit"
-      unit_id: "normative_32419"
+      unit_id: "normative_38656"
       source_span:
         start:
-          offset: 33914
-          line: 513
+          offset: 40151
+          line: 589
           column: 1
         end:
-          offset: 34587
-          line: 513
+          offset: 40824
+          line: 589
           column: 674
     - pointer: "/validation_rules/0"
       rule_id: "valid_first_issue"
       identity_kind: "explicit"
-      unit_id: "normative_48337"
+      unit_id: "normative_54574"
       source_span:
         start:
-          offset: 48432
-          line: 553
+          offset: 54669
+          line: 629
           column: 1
         end:
-          offset: 48961
-          line: 553
+          offset: 55198
+          line: 629
           column: 530
     - pointer: "/validation_rules/1"
       rule_id: "valid_case_count"
       identity_kind: "explicit"
-      unit_id: "normative_48337"
+      unit_id: "normative_54574"
       source_span:
         start:
-          offset: 48962
-          line: 554
+          offset: 55199
+          line: 630
           column: 1
         end:
-          offset: 49361
-          line: 554
+          offset: 55598
+          line: 630
           column: 400
     - pointer: "/validation_rules/2"
       rule_id: "valid_scope_and_shares"
       identity_kind: "explicit"
-      unit_id: "normative_48337"
+      unit_id: "normative_54574"
       source_span:
         start:
-          offset: 49362
-          line: 555
+          offset: 55599
+          line: 631
           column: 1
         end:
-          offset: 49861
-          line: 555
+          offset: 56098
+          line: 631
           column: 500
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1250,27 +1328,27 @@ normative_context:
           column: 272
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32419"
+      unit_id: "normative_38656"
       source_span:
         start:
-          offset: 32419
-          line: 507
+          offset: 38656
+          line: 583
           column: 1
         end:
-          offset: 32459
-          line: 507
+          offset: 38696
+          line: 583
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_48337"
+      unit_id: "normative_54574"
       source_span:
         start:
-          offset: 48337
-          line: 549
+          offset: 54574
+          line: 625
           column: 1
         end:
-          offset: 48359
-          line: 549
+          offset: 54596
+          line: 625
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1279,5 +1357,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:44e288d4ae4b38ce96b9341516ed4af26337c20cfcb89d4866f6df87e95d6e05"
-  generated_content_sha256: "sha256:69105bdf4ba6c6dbba3f50d9412f32e63ed6e8c2da8477e25f7893ebb9102221"
+    sha256: "sha256:49713d09c9402ad8cffbf0edfcc9c35f3e96a054d29cdc80204557785ad4deed"
+  generated_content_sha256: "sha256:9cf6e75b03f03701f3a419ac034113697df4a1306953f8723cc4f57ba426a632"
