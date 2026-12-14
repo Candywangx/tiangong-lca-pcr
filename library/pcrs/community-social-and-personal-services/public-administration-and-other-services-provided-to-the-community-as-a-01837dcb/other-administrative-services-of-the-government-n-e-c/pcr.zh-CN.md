@@ -180,6 +180,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_samples`
 - 来源：`ccs-office-solutions-award`, `eu-pef-2021`
+- 数量范围：已核实样品退回份额
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：sheet/sheet
+  - 基准：退回的未用 A4 张数除以该招标由独立验收台账核定且为正的样品批张数。在同批核对试用、留存及处置。日常办公纸和补供批次除外。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`ccs-office-solutions-award`, `eu-pef-2021`
 
 ##### 废物流
 
@@ -197,6 +206,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_samples`
 - 来源：`ccs-office-solutions-award`, `ccs-annual-report-2023-24`, `eu-pef-2021`
+- 数量范围：有凭证的废纸平衡
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：将独立台账记录的 A4 评估样品批中经本交换所列且有凭证的处理路径废弃的实测质量（kg），除以独立核对且为正的同一工作对应领用纸张质量（kg）。两项均按干纸基材质量计，批次和时段须一致。计入实际使用的期初库存，扣除退回用纸，分别核对存档件、寄发件及其他处理路径。去除或校正碳粉、水分、装订材料及混杂物。仅在去向台账确认本交换所列路径的废弃质量为零时记零。其他有凭证路径的废纸按实际路径另行记录。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`ccs-office-solutions-award`, `eu-pef-2021`
 
 ### 过程：框架授予批准及首批供应商委任（`approve_award`）
 
@@ -358,6 +376,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_site`
 - 来源：`ccs-annual-report-2023-24`, `eu-pef-2021`
+- 数量范围：已核对的剩余资源池份额
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：将分配的共享中央采购案件办公千瓦时，排除供应方检测、会议室和信息通信服务除以同口径独立记录的剩余总量。先从资源量和分配动因中扣除直接归属用途。核实余额为正，场址或供应方、时期、阶段及单位相容，且核对非案件及未分配用量。单列不重叠的直接用量。零表示有记录的零份额。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 中央框架办公室使用的计量市政自来水（`lot_office_tap_water`）
 
@@ -373,6 +400,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_site`
 - 来源：`ccs-annual-report-2023-24`, `eu-pef-2021`
+- 数量范围：已核对的剩余资源池份额
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：m³/m³
+  - 基准：将分配的共享框架办公室表计的市政水体积，排除外部供应会场用水除以同口径独立记录的剩余总量。先从资源量和分配动因中扣除直接归属用途。核实余额为正，场址或供应方、时期、阶段及单位相容，且核对非案件及未分配用量。单列不重叠的直接用量。零表示有记录的零份额。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 中央授予复核协调使用的外供会议室服务（`lot_meeting_room`）
 
@@ -497,6 +533,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_media`
 - 来源：`ccs-annual-report-2023-24`, `eu-pef-2021`
+- 数量范围：有凭证的废纸平衡
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：将样品试验流之外的日常招标工作用纸中经本交换所列且有凭证的处理路径废弃的实测质量（kg），除以独立核对且为正的同一工作对应领用纸张质量（kg）。两项均按干纸基材质量计，批次和时段须一致。计入实际使用的期初库存，扣除退回用纸，分别核对存档件、寄发件及其他处理路径。去除或校正碳粉、水分、装订材料及混杂物。仅在去向台账确认本交换所列路径的废弃质量为零时记零。其他有凭证路径的废纸按实际路径另行记录。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`ccs-office-solutions-award`, `eu-pef-2021`
 
 ###### 交付有据电气设备处理的废笔记本电脑（`case_laptop_e_waste`）
 
@@ -512,6 +557,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ccs-annual-report-2023-24`, `eu-pef-2021`, `itu-l1410-2024`
+- 数量范围：裸机办公笔记本质量暂估筛查
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：1
+  - 上限：3.5
+  - 单位：kg/item
+  - 基准：每台带内置电池的完整采购经办办公笔记本，不含附件、运输包装及其他电子设备。普通办公便携设备筛查假定电池 0.2–0.6 kg，屏幕、机壳、电路板及其他内部件合计 0.8–2.9 kg。以实际型号或接收称重替代。其他设备类别及单独拆除的电池采用实际记录。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ## 7. 分配与共产品处理
 

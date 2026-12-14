@@ -179,6 +179,15 @@ Combine the eligibility determination, applicable route category and conditioned
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_eligibility`
 - Sources: `ircc-document-types`, `gac-consular-2024-25`, `gac-consular-2025-26`
+- Range: Final dossier handoff completeness
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/case
+  - Basis: One final validated authorization per matched handoff for first issue. Keep eligibility rework and spoiled booklets separate. Test per candidate case lineage at the handoff cutoff. Count zero only where the ledger confirms no completed final handoff by that cutoff. The range applies to the linked case state before normalization.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `ircc-document-types`
 
 ### Process: Mission authorization, document preparation and first official availability (`etd_issue`)
 
@@ -218,9 +227,9 @@ Use inventory and supplier evidence for the actual delivered stock class and con
 
 ###### Uncoated A4 office paper for actual case working prints (`working_office_paper`)
 
-Record A4 working paper only when actually consumed in case preparation. Keep its quantity and treatment separate from supplied travel-document stock and measured other paper formats.
+Record A4 working paper only when actually consumed in case preparation. Keep its quantity and treatment separate from supplied travel-document stock and measured other paper formats. Link this mass flow only for actual uncoated copy stock procured for the case. Check the supplier paper grade and use the plant production boundary. Include delivery separately when outside the linked dataset.
 
-- Selected flow: Uncoated A4 office paper for actual case working prints
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from `cp_media` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -230,6 +239,14 @@ Record A4 working paper only when actually consumed in case preparation. Keep it
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `gac-consular-2024-25`, `eu-pef-2021`
+- Range: Provisional ordinary uncoated office sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.004366
+  - Upper: 0.006237
+  - Unit: kg/sheet
+  - Basis: Per blank A4 office sheet, assuming ordinary copy stock of 70–100 g/m² and using sheet area times grammage divided by 1,000. Verify actual area and stock grammage or weigh sheets. Count physical sheets regardless of printed sides.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Black laser-printer toner for observed case printing (`working_black_toner`)
 
@@ -296,6 +313,15 @@ Use measured mass or an observed unit-mass conversion for spoiled units actually
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `ircc-document-types`, `gac-2026-mission-sustainability`, `eu-pef-2021`
+- Range: Controlled booklet spoilage balance
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Discarded booklet mass divided by positive independently reconciled mass of the same issued stock lot available to the case process. Use matching stock masses before damage or weigh and report added water, labels or attached materials separately. Reconcile opening stock, newly issued stock, accepted documents, retained and returned booklets.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Discarded uncoated case working paper sent to documented paper treatment (`case_working_paper_waste`)
 
@@ -311,6 +337,15 @@ Record only the separate office-paper stream. Reconcile spoilage and dispatch or
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `gac-2026-mission-sustainability`, `eu-pef-2021`
+- Range: Documented paper discard balance
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the measured mass in kg of consular case working paper outside booklet stock discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Mission utilities, logistics, digital and equipment support (`etd_support`)
 
@@ -347,6 +382,15 @@ Identify which mission, shared property or authorized government support office 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `gac-results-2025-26`, `gac-2026-mission-sustainability`, `eu-pef-2021`
+- Range: Reconciled residual-pool share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide the allocated shared mission grid import kWh reconciled separately from PV self-use and export by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### On-site solar photovoltaic electricity consumed by case-serving facilities (`mission_solar_self_use`)
 
@@ -362,6 +406,15 @@ Record only a site with verified photovoltaic self-use supporting the included a
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `gac-results-2025-26`, `gac-2026-mission-sustainability`, `eu-pef-2021`
+- Range: Photovoltaic electricity balance
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Attributed direct PV self-use divided by positive metered AC PV generation for the same installation and interval, with export, direct allocations and matched loads reconciled. Apply only where there is no net storage drawdown, imported charging or independently supplied electricity in the denominator. Trace stored generation by charge provenance and compatible periods if present.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Metered municipal drinking water delivered to an in-scope mission office (`mission_potable_water`)
 
@@ -377,6 +430,15 @@ Account for material on-site delivered water if supported by facility scope and 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `gac-results-2025-26`, `gac-2026-mission-sustainability`, `eu-pef-2021`
+- Range: Reconciled residual-pool share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: Divide the allocated shared mission office potable volume for case-serving premises, excluding separate supplies or documented non-case direct uses by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Fixed-network voice call service used for mission case handling (`authority_fixed_voice_service`)
 
@@ -437,6 +499,15 @@ Use actual authority or instructed provider hardware and attribute a fractional 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `gac-results-2025-26`, `gac-2026-mission-sustainability`, `itu-l1410-2024`
+- Range: Single asset-stage allocation limit
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: Attributed items per verified consular laptop for this separate stage. Use actual cohort device-service hours divided by positive, compatible full-life all-user device-service hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`, `itu-l1410-2024`
 
 ###### Office laser printer used for observed consular case media work (`case_office_printer`)
 
@@ -486,6 +557,14 @@ Assign separately measured retired equipment waste using the same full-life serv
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `gac-2026-mission-sustainability`, `eu-pef-2021`, `itu-l1410-2024`
+- Range: Provisional bare office laptop mass screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 1
+  - Upper: 3.5
+  - Unit: kg/item
+  - Basis: Per complete mission casework office laptop with its integral battery and no accessories, shipment packaging or other electronics. Screening assumes a 0.2–0.6 kg battery plus 0.8–2.9 kg of display, enclosure, boards and other internals for ordinary office portables. Replace with the exact model or receiving weight. Use actual records for other device classes and separately removed batteries.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ## 7. Allocation and Co-product Handling
 

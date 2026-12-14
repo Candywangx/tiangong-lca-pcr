@@ -160,7 +160,16 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_survey`
-- 来源：`jica-ta-khmau-survey-final`, `eu-pef-2021`
+- 来源：`jica-ta-khmau-survey-final`, `eu-pef-2021`, `ipcc-energy-2006`
+- 数量范围：轻质柴油低位热值范围
+  - 范围角色：不确定性范围（`uncertainty_range`）
+  - 下限：41.4
+  - 上限：43.3
+  - 单位：MJ/kg
+  - 基准：对石油来源轻质柴油的记录或供应方低位热值 MJ/kg，使用 IPCC 表 1.2 作备用比对。按匹配参考温度的供应批次密度将实耗 L 换算。核实燃料种类，掺混及其他燃料单独记录换算。用量 L 仍由钻机燃料台账确定。
+  - 基准类型：燃料清单（`fuel_inventory`）
+  - 证据类型：外部来源（`external_source`）
+  - 来源：`ipcc-energy-2006`
 
 #### 输出
 
@@ -185,7 +194,7 @@ sync_with: pcr.en-US.md
 
 ###### 排放至空气的化石二氧化碳（`survey_rig_fossil_co2`）
 
-本交换记录调查钻机界内实际燃烧排入空气的化石 CO₂。采用实测排放，或采用实际耗用燃料与有据相容因子计算。对其他每项适用燃烧排放，核对所选完整过程是否已覆盖、是否须另列基本流交换，或是否有凭证表明不适用。至少核对 CH₄ 和 N₂O，并按研究范围评估其他相关燃烧排放。区分上游燃料供应与直接燃烧。采用阶段覆盖已有记录的完整供应过程时，只计一次。排放证据缺失不能按零处理。 清单依据支持将释放归为排入空气且空气分区未细分时，使用所列天工流。个案记录支持更具体的空气分区时，为实际数据集选择并记录经核实的对应天工流。
+本交换记录调查钻机界内实际燃烧排入空气的化石 CO₂。采用实测排放，或采用实际耗用燃料与有据相容因子计算。对其他每项适用燃烧排放，核对所选完整过程是否已覆盖、是否须另列基本流交换，或是否有凭证表明不适用。至少核对 CH₄ 和 N₂O，并按研究范围评估其他相关燃烧排放。区分上游燃料供应与直接燃烧。采用阶段覆盖已有记录的完整供应过程时，只计一次。排放证据缺失不能按零处理。 清单依据支持将释放归为排入空气且空气分区未细分时，使用所列天工流。个案记录支持更具体的空气分区时，为实际数据集选择并记录经核实的对应天工流。所选基本流涵盖以 kg 计直接排入未细分空气的化石 CO₂（ILCD 类别 1.3.4）。生物源组分及已核实的更细受纳区分别核算。
 
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量 / kg
@@ -196,7 +205,16 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_survey`
-- 来源：`jica-ta-khmau-survey-final`, `epa-ghg-hub-2024`
+- 来源：`jica-ta-khmau-survey-final`, `epa-ghg-hub-2024`, `ipcc-energy-2006`
+- 数量范围：IPCC 低位热值基准化石 CO₂ 因子范围
+  - 范围角色：不确定性范围（`uncertainty_range`）
+  - 下限：72600
+  - 上限：74800
+  - 单位：kg CO₂/TJ
+  - 基准：仅对已确认燃烧石油柴油的非道路移动调查钻机，在相容的备用方法下使用表 3.3.1 工业柴油行。实耗 L 乘以实测密度 kg/L 和低位热值 MJ/kg，再乘以适用 kg/TJ 并除以 1,000,000。掺混燃料按碳源拆分。优先采用相容的本地实测或因子。单独核查 CH₄、N₂O、适用时尿素来源 CO₂ 及其他相关排放。
+  - 基准类型：燃料清单（`fuel_inventory`）
+  - 证据类型：外部来源（`external_source`）
+  - 来源：`ipcc-energy-2006`
 
 ### 过程：项目赠款评估、批准及双方核对（`grant_appraisal`）
 
@@ -252,6 +270,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_appraisal`
 - 来源：`jica-project-grant-cycle`, `jica-mef-ta-khmau-execution`
+- 数量范围：最终案卷交接完整性
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：item/case
+  - 基准：每次交接给签署环节计一件匹配的最终获批案卷。按版本核对交出与接收记录。另行跟踪更新或未成功的评估工作。 按案卷交接截止点的候选案件谱系逐件校验。台账确认截至该时点尚未完成最终交接时才记零。此范围用于归一化前的案件状态。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`jica-project-grant-cycle`
 
 ### 过程：首次经授权双方协议签署（`grant_execution`）
 
@@ -273,6 +300,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_appraisal`
 - 来源：`jica-project-grant-cycle`, `jica-mef-ta-khmau-execution`
+- 数量范围：最终案卷交接完整性
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：item/case
+  - 基准：每次交接给签署环节计一件匹配的最终获批案卷。按版本核对交出与接收记录。另行跟踪更新或未成功的评估工作。 按案卷交接截止点的候选案件谱系逐件校验。台账确认截至该时点尚未完成最终交接时才记零。此范围用于归一化前的案件状态。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`jica-project-grant-cycle`
 
 #### 输出
 
@@ -403,6 +439,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_site`
 - 来源：`jica-organization-environment`, `eu-pef-2021`
+- 数量范围：已核对的剩余资源池份额
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：将分配的共享各拨款案件办公室独立表计的电力千瓦时除以同口径独立记录的剩余总量。先从资源量和分配动因中扣除直接归属用途。核实余额为正，场址或供应方、时期、阶段及单位相容，且核对非案件及未分配用量。单列不重叠的直接用量。零表示有记录的零份额。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`jica-organization-environment`, `eu-pef-2021`
 
 ###### 赠款办理外供会议室占用服务（`grant_meeting_room`）
 
@@ -448,6 +493,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_ict`
 - 来源：`itu-l1410-2024`
+- 数量范围：已核对的剩余资源池份额
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：GB·h/GB·h
+  - 基准：将分配的共享同一供给服务及计量口径下截至首次签署的案件存储容量时间，分列副本及保留容量除以同口径独立记录的剩余总量。先从资源量和分配动因中扣除直接归属用途。核实余额为正，场址或供应方、时期、阶段及单位相容，且核对非案件及未分配用量。单列不重叠的直接用量。零表示有记录的零份额。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`itu-l1410-2024`
 
 ###### 赠款办理人员使用的笔记本电脑（`grant_case_laptop`）
 
@@ -463,6 +517,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`, `eu-pef-2021`
+- 数量范围：单台资产阶段分配上限
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：item/item
+  - 基准：每台核实的拨款案件笔记本电脑在该独立寿命阶段的归属台数。用队列实际设备使用小时除以同口径且为正的全寿命所有用户设备使用小时。每次拆分资产或阶段均核对所有用户总量。逐台计算后再合计案件用量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`, `itu-l1410-2024`
 
 ###### 受托地形调查使用的 GNSS 测量接收机（`grant_survey_gnss`）
 
@@ -497,6 +560,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_media`
 - 来源：`jica-organization-environment`, `eu-pef-2021`
+- 数量范围：有凭证的废纸平衡
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：将行政拨款工作用纸中经本交换所列且有凭证的处理路径废弃的实测质量（kg），除以独立核对且为正的同一工作对应领用纸张质量（kg）。两项均按干纸基材质量计，批次和时段须一致。计入实际使用的期初库存，扣除退回用纸，分别核对存档件、寄发件及其他处理路径。去除或校正碳粉、水分、装订材料及混杂物。仅在去向台账确认本交换所列路径的废弃质量为零时记零。其他有凭证路径的废纸按实际路径另行记录。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`jica-organization-environment`, `eu-pef-2021`
 
 ###### 交付有据处理的废旧笔记本电脑（`grant_laptop_waste`）
 
@@ -512,6 +584,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`, `eu-pef-2021`
+- 数量范围：裸机办公笔记本质量暂估筛查
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：1
+  - 上限：3.5
+  - 单位：kg/item
+  - 基准：每台带内置电池的完整拨款行政办公笔记本，不含附件、运输包装及其他电子设备。普通办公便携设备筛查假定电池 0.2–0.6 kg，屏幕、机壳、电路板及其他内部件合计 0.8–2.9 kg。以实际型号或接收称重替代。其他设备类别及单独拆除的电池采用实际记录。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ## 7. 分配与共产品处理
 
@@ -545,7 +625,7 @@ sync_with: pcr.en-US.md
 | calc_first_signing | 参考产出 | N = 声明组中首次完成 G/A 双方签署的不同合格案件键数。换文、重复件、后续行为及未结案对 N 贡献为零。 | 案件登记、首次双方签署凭证和初始协议各版本 | 首次签署赠款协议件数 | jica-mef-ta-khmau-execution, jica-project-grant-cycle |
 | calc_pool_share | 各共享资源阶段及供应方 | 分配给案件的量 = 资源池总量 × 案件物理活动量 / 全部用途物理活动量。期间、供应方、阶段及单位保持一致。核对所有份额及另记余额与资源池总量。 | 实际调查及审查工时、匹配场地和出行活动、其他受益用途及供应方作业 | 各资源类型分配后实物量 | eu-pef-2021, jica-ta-khmau-survey-final, itu-l1410-2024 |
 | calc_work_bridge | 各案件关联资源台账 | 相容物理单位内，确认结案系列量 = 期初合格在办量 + 实测新发生量 − 有据期末在办量；另核排除和调整。完成组跨期依据完全相同案件谱系及明确支持份额，同一资源仅结转一次。 | 期间活动及案件启办、完成、撤回、驳回和未结核对 | 按实耗时间及归属案组的合格资源量，含无产出分支 | jica-project-grant-cycle, eu-pef-2021 |
-| calc_route_quantities | 实地出行、调查耗油、用纸及资源单位 | 人公里 = 按方式或舱等求和实际路程公里 × 实测人数。间夜 = 实际房间数 × 晚数。用纸换算时 kg = 张数 × 单张面积 m² × 定量 g/m² / 1000。钻机直接 CO₂ 用可归属耗油 L × kg CO₂/L 因子或有据单位链。每种投入和产出独立按可追踪记录和界内供应字段换算。 | 实录路段及载客量、纸张规格和燃料实耗及方法相容因子 | 人公里、间夜、纸的 kg、CO₂ 的 kg 及各交换相容量 | epa-ghg-hub-2024, eu-pef-2021, jica-ta-khmau-survey-final, jica-organization-environment |
+| calc_route_quantities | 实地出行、调查耗油、用纸及资源单位 | 人公里 = 按方式或舱等求和实际路程公里 × 实测人数。间夜 = 实际房间数 × 晚数。用纸换算时 kg = 张数 × 单张面积 m² × 定量 g/m² / 1000。非道路移动钻机采用石油柴油及能量基准因子时，直接化石 CO₂ 为归属实耗 L × 实际密度 kg/L × 相容低位热值 MJ/kg × 适用 kg CO₂/TJ ÷ 1,000,000。有可用的相容本地因子或经核实的实测值时采用。必须先将交付升数台账核对到实耗量。单独核查其他适用钻机排放。每种投入和产出独立按可追踪记录和界内供应字段换算。 | 实录路段及载客量、纸张规格和燃料实耗及方法相容因子 | 人公里、间夜、纸的 kg、CO₂ 的 kg 及各交换相容量 | epa-ghg-hub-2024, eu-pef-2021, jica-ta-khmau-survey-final, jica-organization-environment, ipcc-energy-2006 |
 | calc_stage_life | 有据设备或会场阶段 | 案件阶段量 = 互斥阶段总量 × 界内案件物理使用 / 完整寿命物理使用。匹配资产、单位、寿命阶段、所有用户及实证或有据预计完整寿命。不能用一年替代完整有效寿命。 | 资产或会场阶段量、有据寿命和完整作业量及案件使用量 | 按案件和阶段分配的制造或服务或替换或处理量 | itu-l1410-2024, eu-pef-2021 |
 | calc_normalized_inventory | 除固定参考产出外的各清单交换 | 每份协议结果 =（封闭服务系列直接量加互斥分配量）/ N。纳入已明确核对的结案无产出作业。要求 N 为正且重大资源池足够完整；参考产出为 1 件。 | 各匹配供应方直接及分配总量、无产出台账和首次赠款协议 N | 一项具有实物单位的每份协议交换量 | eu-pef-2021, jica-mef-ta-khmau-execution |
 
@@ -592,3 +672,4 @@ sync_with: pcr.en-US.md
 | eu-pef-2021 | standard | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | 经勘误的建议 (EU) 2021/2279，附件 I §§3.2.1、4.4.2–4.4.4 及 4.5。用于功能单位、用电、运输、资本品及实物分配方法。不引用数值。 |
 | epa-ghg-hub-2024 | method_factor | https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf | 美国 EPA 温室气体清单排放因子，2024 年 6 月 5 日，PDF 第 2–3 页表 2 和表 5。说明化石 CO₂ 与非道路 CH₄、N₂O 的不同因子基准。按实际钻机类别、燃料、单位、地理和时期选用适用证据。该美国资料不提供境外调查的默认因子。 |
 | itu-l1410-2024 | standard | https://www.itu.int/rec/T-REC-L.1410-202411-I/en | ITU-T L.1410（2024 年 11 月）§§7.2.3.5 与 7.3.3.9。ICT 设备和供应方活动的明确生命周期边界。 |
+| ipcc-energy-2006 | method_factor | IPCC《2006 年国家温室气体清单指南》第 2 卷能源，第 1 章表 1.2 及第 3 章第 3.3 节、表 3.3.1（印刷页 3.36）。 [保留的全卷副本](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf) | 轻质柴油低位热值备用区间和工业非道路移动柴油 CO₂ 因子区间。非道路默认值基于欧洲机械。用案件相关证据核实本地适用性，并核实钻机类别、燃料及全部适用直接排放的覆盖。 |

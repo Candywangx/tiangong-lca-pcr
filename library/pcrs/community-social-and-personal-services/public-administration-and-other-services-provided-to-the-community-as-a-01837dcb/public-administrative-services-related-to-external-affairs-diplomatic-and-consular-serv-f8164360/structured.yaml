@@ -256,7 +256,16 @@ process_inventory:
                 - ircc-document-types
                 - gac-consular-2024-25
                 - gac-consular-2025-26
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/case"
+                basis: "One final validated authorization per matched handoff for first issue. Keep eligibility rework and spoiled booklets separate. Test per candidate case lineage at the handoff cutoff. Count zero only where the ledger confirms no completed final handoff by that cutoff. The range applies to the linked case state before normalization."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - ircc-document-types
       waste:
         []
       elementary:
@@ -307,10 +316,12 @@ process_inventory:
             ranges: []
         - row_id: working_office_paper
           role: "Uncoated A4 office paper for actual case working prints"
-          name: "Uncoated A4 office paper for actual case working prints"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Record A4 working paper only when actually consumed in case preparation. Keep its quantity and treatment separate from supplied travel-document stock and measured other paper formats."
+          description: "Record A4 working paper only when actually consumed in case preparation. Keep its quantity and treatment separate from supplied travel-document stock and measured other paper formats. Link this mass flow only for actual uncoated copy stock procured for the case. Check the supplier paper grade and use the plant production boundary. Include delivery separately when outside the linked dataset."
           amount:
             expression: "Attributable quantity from cp_media per reference flow."
             value_mode: "calculated_value"
@@ -324,7 +335,15 @@ process_inventory:
               source_ids:
                 - gac-consular-2024-25
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.004366"
+                upper: "0.006237"
+                unit: "kg/sheet"
+                basis: "Per blank A4 office sheet, assuming ordinary copy stock of 70–100 g/m² and using sheet area times grammage divided by 1,000. Verify actual area and stock grammage or weigh sheets. Count physical sheets regardless of printed sides."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: working_black_toner
           role: "Black laser-printer toner for observed case printing"
           name: "Black laser-printer toner for observed case printing"
@@ -413,7 +432,16 @@ process_inventory:
                 - ircc-document-types
                 - gac-2026-mission-sustainability
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Discarded booklet mass divided by positive independently reconciled mass of the same issued stock lot available to the case process. Use matching stock masses before damage or weigh and report added water, labels or attached materials separately. Reconcile opening stock, newly issued stock, accepted documents, retained and returned booklets."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: case_working_paper_waste
           role: "Discarded uncoated case working paper sent to documented paper treatment"
           name: "Discarded uncoated case working paper sent to documented paper treatment"
@@ -433,7 +461,16 @@ process_inventory:
               source_ids:
                 - gac-2026-mission-sustainability
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the measured mass in kg of consular case working paper outside booklet stock discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       elementary:
         []
   - id: etd_support
@@ -481,7 +518,16 @@ process_inventory:
                 - gac-results-2025-26
                 - gac-2026-mission-sustainability
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide the allocated shared mission grid import kWh reconciled separately from PV self-use and export by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: mission_solar_self_use
           role: "On-site solar photovoltaic electricity consumed by case-serving facilities"
           name: "On-site solar photovoltaic electricity consumed by case-serving facilities"
@@ -502,7 +548,16 @@ process_inventory:
                 - gac-results-2025-26
                 - gac-2026-mission-sustainability
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Attributed direct PV self-use divided by positive metered AC PV generation for the same installation and interval, with export, direct allocations and matched loads reconciled. Apply only where there is no net storage drawdown, imported charging or independently supplied electricity in the denominator. Trace stored generation by charge provenance and compatible periods if present."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: mission_potable_water
           role: "Metered municipal drinking water delivered to an in-scope mission office"
           name: "Metered municipal drinking water delivered to an in-scope mission office"
@@ -523,7 +578,16 @@ process_inventory:
                 - gac-results-2025-26
                 - gac-2026-mission-sustainability
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "Divide the allocated shared mission office potable volume for case-serving premises, excluding separate supplies or documented non-case direct uses by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: authority_fixed_voice_service
           role: "Fixed-network voice call service used for mission case handling"
           name: "Fixed-network voice call service used for mission case handling"
@@ -605,7 +669,17 @@ process_inventory:
                 - gac-results-2025-26
                 - gac-2026-mission-sustainability
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "Attributed items per verified consular laptop for this separate stage. Use actual cohort device-service hours divided by positive, compatible full-life all-user device-service hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+                  - itu-l1410-2024
         - row_id: case_office_printer
           role: "Office laser printer used for observed consular case media work"
           name: "Office laser printer used for observed consular case media work"
@@ -675,7 +749,15 @@ process_inventory:
                 - gac-2026-mission-sustainability
                 - eu-pef-2021
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "1"
+                upper: "3.5"
+                unit: "kg/item"
+                basis: "Per complete mission casework office laptop with its integral battery and no accessories, shipment packaging or other electronics. Screening assumes a 0.2–0.6 kg battery plus 0.8–2.9 kg of display, enclosure, boards and other internals for ordinary office portables. Replace with the exact model or receiving weight. Use actual records for other device classes and separately removed batteries."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
 allocation_rules:
@@ -1008,7 +1090,7 @@ data_sources:
     used_for: "End device, data centre, communications/network and other supplier stages, physical operations and life-stage sharing with no overlaps."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:be95a2d36f47fcffaf91c324dbaf95d5aefd96e0530bb81848bdfe7be91eabd6"
+  source_sha256: "sha256:c4c6afc1daf3cd4a78a8bf2ffc39cc143dcb7ac6325902b8414f34e9699aaa60"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7498"
@@ -1059,16 +1141,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36824"
+    - unit_id: "normative_43090"
       family: "allocation"
       span:
         start:
-          offset: 36824
-          line: 490
+          offset: 43090
+          line: 569
           column: 1
         end:
-          offset: 39879
-          line: 499
+          offset: 46145
+          line: 578
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| case_partition | direct case tasks and services delivered jointly | Assign actual mission and instructed supplier activities directly to the qualifying document case. Subdivide overlapping consular assistance, ordinary or temporary passport applications, family coordination, on-call response and shared document referrals. Allocate the remaining common workload only with a physically traceable driver and full coverage of other services. When a materially inseparable document and welfare or travel activity remains, withhold a qualifying case inventory and disclose the boundary gap. | gac-consular-2024-25, canada-consular-charter, eu-pef-2021 |\n| no_output_and_retry | failed, withdrawn, pending and multi-person cases | Track work and stock retained or spoiled for refused, withdrawn, cancelled or uncompleted cases, and take zero qualifying outputs from these branches. Include their work in shared resource denominators. Where a verified pre-availability retry completes the same eligible case, carry the linked work and consumed media into its first-availability cohort once. Do not move a later duplicate or replacement into the original period. Subdivide distinct authorized family-member cases before assigning shared contacts, handling and dispatch. | ircc-document-types, gac-consular-2024-25, gac-consular-2025-26, eu-pef-2021 |\n| shared_mission_load | all mission, referral and provider users and periods | Resolve dedicated work and meters first. Use observed active task or time for common officer work, delivered translation workload and interpretation time for actual language support, route leg and attributable payload/stop workload for document transport, and metered load or service area-time for facilities. Use measured CPU, storage, voice or traffic load for the distinct digital service. Preserve all other tenant, service, failed case and reserve/standby shares or a documented residual. A mission network headcount or total fees cannot allocate energy or devices. Use supplier totals only subject to verified complete stage and denominator coverage. | gac-results-2025-26, gac-2026-mission-sustainability, pspc-language-services, eu-pef-2021, itu-l1410-2024 |\n| complete_life | owned, leased and provider assets across their useful life | For each relevant device, printer, facility, logistics or ICT infrastructure stage use the cohort’s matching service share of all users across the full justified useful life. Use case device time, measured print or asset work, whole-life route distance, service area-time or appropriately matched provider capacity-time, as applicable. Track in-use and idle or reserved use, observed and defensibly predicted service, and stages for manufacture, replacement, upkeep and retirement separately. Prevent overlap with an already covered supplier production/treatment or office operation. | gac-results-2025-26, gac-2026-mission-sustainability, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -1087,12 +1169,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36824
-              line: 490
+              offset: 43090
+              line: 569
               column: 1
             end:
-              offset: 36864
-              line: 490
+              offset: 43130
+              line: 569
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1107,16 +1189,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55106"
+    - unit_id: "normative_61372"
       family: "validation"
       span:
         start:
-          offset: 55106
-          line: 535
+          offset: 61372
+          line: 614
           column: 1
         end:
-          offset: 57487
-          line: 544
+          offset: 63753
+          line: 623
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_issued_case | end-qualified reference flow | Require actual overseas Canadian mission issue, verified urgent specific eligibility as a Canadian citizen abroad unable to obtain a temporary passport, limited-use status, and first official availability to the authorized recipient. Reject copies, stock, only paid/received cases, other documents and actual travel service. Reconcile separate valid first outputs when a shared intake concerns several applicants. | ircc-document-types, ca-travel-doc-services-fees, gac-consular-2024-25, gac-consular-2025-26 |\n| validate_linked_route | actual roles and case stage coverage | Verify two internal matched handovers, issuer and referral roles, qualifying decision work and relevant resource activity through first availability with supporting time, modality and evidence. Keep family/welfare support, border work, travel assistance, another authority's decision and independent language procurement outside the issuer service except for directly attributable actual prerequisite work by the issuer or instructed provider. | ircc-document-types, canada-consular-charter, gac-consular-2024-25, pspc-language-services |\n| validate_physical_balance | physical flow direction, units and stage non-overlap | Check atomic flows, unit conversions, original and spoiled stock balances, observed site/courier/language and provider quantities, and non-overlapping production and treatment. Material unmeasured support is a coverage problem. Do not silently assign zero or derive intensive quantities from a booklet shape, fees, mission averages or public annual volumes. | ircc-document-types, gac-results-2025-26, gac-2026-mission-sustainability, eu-pef-2021, itu-l1410-2024 |\n| validate_pool_and_privacy | cohort, shared pools, full life and disclosure | Reconcile activities with no issue, shared user groups including other consular and non-consular work, cross-period routing, distinct provider scopes and full-life allocation. Confirm output N and physically compatible denominators. Retain no personal attributes or travel details in the public inventory beyond anonymized evidence necessary to define the categorical service. | gac-consular-2024-25, gac-results-2025-26, gac-2026-mission-sustainability, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -1135,12 +1217,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55106
-              line: 535
+              offset: 61372
+              line: 614
               column: 1
             end:
-              offset: 55128
-              line: 535
+              offset: 61394
+              line: 614
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1211,106 +1293,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "case_partition"
       identity_kind: "explicit"
-      unit_id: "normative_36824"
+      unit_id: "normative_43090"
       source_span:
         start:
-          offset: 36937
-          line: 494
+          offset: 43203
+          line: 573
           column: 1
         end:
-          offset: 37588
-          line: 494
+          offset: 43854
+          line: 573
           column: 652
     - pointer: "/allocation_rules/1"
       rule_id: "no_output_and_retry"
       identity_kind: "explicit"
-      unit_id: "normative_36824"
+      unit_id: "normative_43090"
       source_span:
         start:
-          offset: 37589
-          line: 495
+          offset: 43855
+          line: 574
           column: 1
         end:
-          offset: 38282
-          line: 495
+          offset: 44548
+          line: 574
           column: 694
     - pointer: "/allocation_rules/2"
       rule_id: "shared_mission_load"
       identity_kind: "explicit"
-      unit_id: "normative_36824"
+      unit_id: "normative_43090"
       source_span:
         start:
-          offset: 38283
-          line: 496
+          offset: 44549
+          line: 575
           column: 1
         end:
-          offset: 39128
-          line: 496
+          offset: 45394
+          line: 575
           column: 846
     - pointer: "/allocation_rules/3"
       rule_id: "complete_life"
       identity_kind: "explicit"
-      unit_id: "normative_36824"
+      unit_id: "normative_43090"
       source_span:
         start:
-          offset: 39129
-          line: 497
+          offset: 45395
+          line: 576
           column: 1
         end:
-          offset: 39877
-          line: 497
+          offset: 46143
+          line: 576
           column: 749
     - pointer: "/validation_rules/0"
       rule_id: "validate_issued_case"
       identity_kind: "explicit"
-      unit_id: "normative_55106"
+      unit_id: "normative_61372"
       source_span:
         start:
-          offset: 55201
-          line: 539
+          offset: 61467
+          line: 618
           column: 1
         end:
-          offset: 55767
-          line: 539
+          offset: 62033
+          line: 618
           column: 567
     - pointer: "/validation_rules/1"
       rule_id: "validate_linked_route"
       identity_kind: "explicit"
-      unit_id: "normative_55106"
+      unit_id: "normative_61372"
       source_span:
         start:
-          offset: 55768
-          line: 540
+          offset: 62034
+          line: 619
           column: 1
         end:
-          offset: 56371
-          line: 540
+          offset: 62637
+          line: 619
           column: 604
     - pointer: "/validation_rules/2"
       rule_id: "validate_physical_balance"
       identity_kind: "explicit"
-      unit_id: "normative_55106"
+      unit_id: "normative_61372"
       source_span:
         start:
-          offset: 56372
-          line: 541
+          offset: 62638
+          line: 620
           column: 1
         end:
-          offset: 56921
-          line: 541
+          offset: 63187
+          line: 620
           column: 550
     - pointer: "/validation_rules/3"
       rule_id: "validate_pool_and_privacy"
       identity_kind: "explicit"
-      unit_id: "normative_55106"
+      unit_id: "normative_61372"
       source_span:
         start:
-          offset: 56922
-          line: 542
+          offset: 63188
+          line: 621
           column: 1
         end:
-          offset: 57485
-          line: 542
+          offset: 63751
+          line: 621
           column: 564
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1339,27 +1421,27 @@ normative_context:
           column: 385
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36824"
+      unit_id: "normative_43090"
       source_span:
         start:
-          offset: 36824
-          line: 490
+          offset: 43090
+          line: 569
           column: 1
         end:
-          offset: 36864
-          line: 490
+          offset: 43130
+          line: 569
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55106"
+      unit_id: "normative_61372"
       source_span:
         start:
-          offset: 55106
-          line: 535
+          offset: 61372
+          line: 614
           column: 1
         end:
-          offset: 55128
-          line: 535
+          offset: 61394
+          line: 614
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1368,5 +1450,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:be95a2d36f47fcffaf91c324dbaf95d5aefd96e0530bb81848bdfe7be91eabd6"
-  generated_content_sha256: "sha256:3d0c5e05ad9b3f671dc14eeca349a040d650824ac061f1a96c78b5dad42c879c"
+    sha256: "sha256:c4c6afc1daf3cd4a78a8bf2ffc39cc143dcb7ac6325902b8414f34e9699aaa60"
+  generated_content_sha256: "sha256:6e291cc42c099de4670eb7e2fe6df7bdbaa350fabe6d1ee60208a89e52915d38"
