@@ -354,7 +354,7 @@ process_inventory:
           name: "Potable water for dough preparation"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Keep batch water going into dough separate from equipment wash-down and closing stocks."
+          description: "Measure the potable water actually added to each training batch and match it to the weighed flour and actual recipe. Record added water used in each stage, water carried in preferments and other ingredients, and separately metered washing water. Use measured volume or convert measured water mass on its documented density basis."
           amount:
             expression: "Attributed physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -367,15 +367,7 @@ process_inventory:
               collection_protocol_id: cp_process_water
               source_ids:
                 - bakery-lca-italy
-            ranges:
-              - role: default_estimate
-                lower: "0.00045"
-                upper: "0.00090"
-                unit: "m3/kg"
-                basis: "For basic straight wheat-bread training batches with flour and added potable water as the main hydration carriers, compare metered dough water with weighed wheat flour. Approximate 1 kg water per litre and screen 45–90 kg added water per 100 kg flour. Replace with the actual recipe and measured water. Exclude enriched pastry, water in other ingredients, preferment or carry-over, and any washing water."
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+            ranges: []
         - row_id: workshop_grid_power
           role: "Grid electricity at the school workshop meter"
           name: "Grid electricity at the school workshop meter"
@@ -610,7 +602,7 @@ process_inventory:
                 lower: "0"
                 upper: "1"
                 unit: "kg/kg"
-                basis: "For each attributable school batch, divide weighed reject mass by independently weighed kg of unbaked dough actually formed at the same production stage. Keep rework, transfers, remaining stock and losses in distinct fates. Where authority or ownership changes, use only the documented training batch."
+                basis: "For each attributable school workshop training batch, divide weighed kg of rejected formed unbaked wheat dough by independently weighed gross kg of all formed unbaked wheat dough at the end of forming, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates."
                 basis_kind: "process_output"
                 evidence_kind: "method_formula"
                 source_ids:
@@ -639,7 +631,7 @@ process_inventory:
                 lower: "0"
                 upper: "1"
                 unit: "kg/kg"
-                basis: "For each attributable school batch, divide weighed reject mass by independently weighed kg of baked bread after cooling at the same production stage. Keep rework, transfers, remaining stock and losses in distinct fates. Where authority or ownership changes, use only the documented training batch."
+                basis: "For each attributable school workshop training batch, divide weighed kg of rejected baked wheat bread by independently weighed gross kg of all baked wheat bread at the same cooling stage, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates."
                 basis_kind: "process_output"
                 evidence_kind: "method_formula"
                 source_ids:
@@ -668,7 +660,7 @@ process_inventory:
                 lower: "0"
                 upper: "1"
                 unit: "kg/kg"
-                basis: "For each attributable school batch, divide weighed reject mass by independently weighed kg of baked pastry after cooling at the same production stage. Keep rework, transfers, remaining stock and losses in distinct fates. Where authority or ownership changes, use only the documented training batch."
+                basis: "For each attributable school workshop training batch, divide weighed kg of rejected baked sweet wheat pastry by independently weighed gross kg of all baked sweet wheat pastry at the same cooling stage, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates."
                 basis_kind: "process_output"
                 evidence_kind: "method_formula"
                 source_ids:
@@ -874,7 +866,7 @@ process_inventory:
                 lower: "0"
                 upper: "1"
                 unit: "kg/kg"
-                basis: "For each attributable placement bakery batch, divide weighed reject mass by independently weighed kg of unbaked dough actually formed at the same production stage. Keep rework, transfers, remaining stock and losses in distinct fates. Where authority or ownership changes, use only the documented training batch."
+                basis: "For each attributable placement bakery training batch, divide weighed kg of rejected formed unbaked wheat dough by independently weighed gross kg of all formed unbaked wheat dough at the end of forming, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates."
                 basis_kind: "process_output"
                 evidence_kind: "method_formula"
                 source_ids:
@@ -904,7 +896,7 @@ process_inventory:
                 lower: "0"
                 upper: "1"
                 unit: "kg/kg"
-                basis: "For each attributable placement bakery batch, divide weighed reject mass by independently weighed kg of baked bread after cooling at the same production stage. Keep rework, transfers, remaining stock and losses in distinct fates. Where authority or ownership changes, use only the documented training batch."
+                basis: "For each attributable placement bakery training batch, divide weighed kg of rejected baked wheat bread by independently weighed gross kg of all baked wheat bread at the same cooling stage, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates."
                 basis_kind: "process_output"
                 evidence_kind: "method_formula"
                 source_ids:
@@ -1126,7 +1118,7 @@ process_inventory:
           name: "Decommissioned electric training oven"
           flow_type: "waste"
           property_unit: "Number of items / Item(s)"
-          description: "Trace decommissioned equipment to an actual reuse, repair or treatment inventory and cover the exit stage once across its life."
+          description: "Reconcile discarded devices in the training oven cohort to retirement, continued use, repair, reuse and transfers. Use this count exchange only when the verified receiving treatment is specified per matching device. For a receiving treatment specified by mass, use a matching waste exchange in kg in place of the count exchange for those units. Obtain net received kg by matching the cohort to receiver scale tickets, excluding tare and components or accessories treated separately. For a documented prospective route, use evidence for the same device specification and received configuration. Apply the existing lifetime training-cohort use share to the matched quantity and include treatment once, only where the acquisition or asset profile excludes it. Keep the exchange unresolved when the quantity or receiving route lacks support."
           amount:
             expression: "Attributed physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -1324,8 +1316,8 @@ dataset_production:
       process_id: "school_batches"
       flow_role: "School edible outputs and discarded food"
       record_type: "Batch mass ledger and custody/treatment tickets"
-      raw_fields: "food identity, assessed batch, weighed wet mass, rework, internal use, transfer, sale or donation, rejects, inedible fraction, custody, receiver and disposal"
-      collection_method: "Match weighing and product/stock issue to first final external destination or internal reuse. Reconcile paired transfers, moisture and after-use residues. Record status at transfer and actual treatment."
+      raw_fields: "food identity, assessed batch, weighed wet mass, rework, internal use, transfer, sale or donation, rejects, inedible fraction, custody, receiver and disposal. Record the school training lot, the pre-disposition gross mass independently weighed by material and stage including rejects, and the same-stage reject mass, moisture differences and each final destination."
+      collection_method: "Match weighing and product/stock issue to first final external destination or internal reuse. Reconcile paired transfers, moisture and after-use residues. Record status at transfer and actual treatment. Close gross pre-disposition kg against rejected, retained, transferred, used and reworked fates. For later reject weighings reconcile withdrawals and moisture to the matched stage and retain unsupported ratios as unresolved."
       unit: "kg by food/state and destination"
       frequency: "At batch completion, use or transfer"
       temporal_coverage: "Whole cycle, including documented outputs after final class"
@@ -1348,8 +1340,8 @@ dataset_production:
       process_id: "host_practice"
       flow_role: "Host food and wash stream custody"
       record_type: "Host batch, output, transfer and discharge record"
-      raw_fields: "training-linked batch, measured or authorized estimate, marketed/donated or consumed quantity, reject, reuse, discharge and receiving process"
-      collection_method: "Inspect throughput and output custody with host. Match batch and disposal or stocking documents. Apply the same segregation to host cleaning, waste water and rejected material as to school records."
+      raw_fields: "training-linked batch, measured or authorized estimate, marketed/donated or consumed quantity, reject, reuse, discharge and receiving process. Record the host training lot, the pre-disposition gross mass independently weighed by material and stage including rejects, and the same-stage reject mass, moisture differences and each final destination."
+      collection_method: "Inspect throughput and output custody with host. Match batch and disposal or stocking documents. Apply the same segregation to host cleaning, waste water and rejected material as to school records. Close gross pre-disposition kg against rejected, retained, transferred, used and reworked fates. For later reject weighings reconcile withdrawals and moisture to the matched stage and retain unsupported ratios as unresolved."
       unit: "kg by material and m3 by discharge"
       frequency: "During each evidenced shift and transfer"
       temporal_coverage: "Complete contingent placement and relevant onward transfers"
@@ -1372,14 +1364,14 @@ dataset_production:
       process_id: "durable_assets"
       flow_role: "Complete asset lifetime goods and treatment"
       record_type: "Asset register, bills of quantity and lifetime use ledger"
-      raw_fields: "asset and material, manufacture and installation scope, dates, expected service life and usage at each period, maintenance, replace/transfer, each beneficiary and idle/reserved capacity, retirement"
-      collection_method: "Verify physical quantities and durability basis, reconcile actual lifetime past and projected remaining use across each beneficiary. Use compatible equipment inventories and trace retirement and ownership transitions."
-      unit: "Item(s), kg, m3 and documented physical drivers"
+      raw_fields: "asset and material, manufacture and installation scope, dates, expected service life and usage at each period, maintenance, replace/transfer, each beneficiary and idle/reserved capacity, retirement. Record for the training oven cohort: device or lot identity, discarded versus reused or transferred state, receiving process, native treatment unit, net received kg, tare, separately handled components and any documented prospective configuration."
+      collection_method: "Verify physical quantities and durability basis, reconcile actual lifetime past and projected remaining use across each beneficiary. Use compatible equipment inventories and trace retirement and ownership transitions. Reconcile retirements and destinations. Use count for verified per-device treatment and match net kg to receiver scale tickets or a supported prospective specification for mass-based treatment. Use the existing lifetime training-cohort use share and check acquisition or asset profile overlaps. Leave unsupported quantity or route unresolved."
+      unit: "Item(s), kg, m3 and documented physical drivers. Retirement uses matching item count or net received kg according to the actual receiver."
       frequency: "Asset commissioning, annual review, transactions and retirement"
       temporal_coverage: "Lifetime history and projection covering all overlapping cohort cycles"
       site_scope: "School and host sites and maintenance and retirement routes"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Asset identity, usage and lifetime model, split total and supplier coverage check"
+      quality_evidence: "Asset identity, usage and lifetime model, split total and supplier coverage check. Retain scale and tare records or a compatible prospective device specification and treatment record."
     - protocol_id: cp_journeys
       process_id: "managed_journeys"
       flow_role: "Attributable arranged transport"
@@ -1572,7 +1564,7 @@ data_sources:
     used_for: "Published lower and upper factors on the net calorific basis for the explicitly specified fuel and combustion category."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c5bfb8697cd36538c2f3b4913e72d186936183ce98e64d3e1ed1dfd757574a9c"
+  source_sha256: "sha256:b36f28257390172ea7eb013dc497e69a3d041984660489a48555b751cc9f06c9"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6859"
@@ -1623,16 +1615,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49843"
+    - unit_id: "normative_51806"
       family: "allocation"
       span:
         start:
-          offset: 49843
-          line: 901
+          offset: 51806
+          line: 893
           column: 1
         end:
-          offset: 54179
-          line: 912
+          offset: 56142
+          line: 904
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_before_shared` | All education and commercial processes | Directly assign dedicated ingredients, supervisor resources, event loads and packaging to the actual activity. Split commercial-only recipes, batches and work shifts first. Assign training-only demonstration, preparation, idle reservation, spoilage and remedial practice to the cohort where caused by its service, even if it yields no edible food or learner output. Follow physically separable transfers between school and host once. | `pt-cef-framework`, `eu-pef-2021` |\n| `divide_mixed_loads` | Oven, proofing, lighting, cold store and wash sessions | Track the actual energy draw, firing state and timing across preheat, productive load and idle windows. Use segregated metering or equipment event data where available. For a verified simultaneous mixed batch, use measured energy or a justified physical relation such as rack-space-time with settings and loading, energy-demand evidence or actual cleanup work by batch. For shared chilled storage use occupied or reserved volume-time by temperature regime and record baseline loads. Identify startup, changeover and committed idle for beneficiaries, and reconcile all training, commercial and other shares to the meter. A simple count of trainee hours does not by itself explain oven load. | `bakery-lca-italy`, `bakery-lca-food`, `eu-pef-2021` |\n| `classify_food_benefit` | Output of workshop and real host batches | Track edible mass through internal tasting or assessment, reuse, independent donation or external provision, sale and rejection. An internal teaching sample remains part of educational consumption. Confirm an independently usable output from acceptance and destination records before separately assigning co-product burdens. A transfer for disposal remains a waste route. A side stream's price, no-price status or safety classification alone does not establish its function or a credit. | `bakery-lca-italy`, `eu-pef-2021` |\n| `partition_independent_outputs` | Joint educational and independent food production | Subdivide distinct tasks and end uses before assigning any joint pool. For the irreducible pool document a physical relation supported by records for each beneficiary and assign each input and waste once. On a commercial host line, an independently transferred batch can carry its demonstrated production share while the attributable training increment and support remain with education. If physical attribution is infeasible, disclose a sensitivity based on a justified alternative with documented measurable evidence. Where the relation or either beneficiary's share is unverified, flag the joint inventory as incomplete. Do not divide teaching overhead by food mass or use fees, market credits or substitution by default. | `eu-pef-2021`, `bakery-lca-italy` |\n| `allocate_site_baseload` | Buildings, electrical loads and common services | For common utilities after direct workshop and host assignment, use measured zone activity or a documented physically causal driver such as occupied or reserved area-time, operating hours and served airflow. Reconcile baseline operation, breaks and idle periods to the complete facility meter period and all programmes, hosts and commercial uses. Disclose any separately evidenced residual or missing share. | `eu-pef-2021` |\n| `allocate_lifetime_benefit` | School and host buildings, refrigeration, ovens and durable equipment | Identify included manufacture, installation, maintenance, replacement and retirement stages for each actual asset and its service life. For every shared asset use the cohort's attributable physical driver divided by the same driver accumulated over all users and all periods of the complete life. Include predecessor and later cohorts, non-education operation and committed idle or reserved capacity when these cause the burden. Reconcile lifetime shares to the full asset quantity, including accounted residual or idle shares. Use a documented asset life and future-use scenario if observed lifetime is incomplete. At transfer, carry forward only the unassigned lifetime burden and avoid duplicate manufacture, replacement or treatment in supplier profiles. | `bakery-lca-italy`, `eu-pef-2021` |\n\n"
       headings:
@@ -1651,12 +1643,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49843
-              line: 901
+              offset: 51806
+              line: 893
               column: 1
             end:
-              offset: 49883
-              line: 901
+              offset: 51846
+              line: 893
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1671,16 +1663,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_69407"
+    - unit_id: "normative_73018"
       family: "validation"
       span:
         start:
-          offset: 69407
-          line: 951
+          offset: 73018
+          line: 943
           column: 1
         end:
-          offset: 71744
-          line: 961
+          offset: 75355
+          line: 953
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_programme_classification` | Route qualification | Require confirmed authorised CEF Tipo 2 for the declared occupational qualification, a verified ISCED 254-level curriculum, practical instruction, documented workplace training and assessment. Identify other programmes and independent production even if the same facility, employee or age group is involved. | `un-cpc3-2025`, `pt-cef-level`, `pt-cef-framework`, `valongo-provider`, `pt-cef-call`, `valongo-operations-2026`, `valongo-actual-report` |\n| `reject_invalid_pathways` | Reference flow and comparison | Reject unavailable, zero, negative, fractional or non-finite D, unexplained overlaps, incomplete phases or unsupported substitutions. Capacity, funding or fees, enrollment, grades or number of qualifications awarded cannot stand in for complete delivery. Retain incomplete, cancelled and repeat activity in the attributable ledger, alongside otherwise eligible complete pathways. | `pt-cef-framework`, `eu-pef-2021` |\n| `verify_meters_and_batches` | Physical inventory | Check dated start and closing reconciliation against material and utility records, and prevent duplicated invoices, meters, event exchanges or casual mixing of network energy and onsite production. Reject incompatible units, unverified typical batch or plant values, unsupported nonuse, and untraceable wastewater destination when material. | `bakery-lca-food`, `bakery-lca-italy`, `eu-pef-2021` |\n| `reject_bad_shared_shares` | Co-products and shared assets | Reject zero or non-finite driver totals, negative drivers, inconsistent time or physical scope, omitted beneficiaries, shares outside zero to one, and unresolved co-product demand or asset-life partition. Do not assume a material flow is zero when school or host records are missing. | `eu-pef-2021`, `bakery-lca-italy` |\n| `check_upstream_coverage` | Comparison and geographic transfer | Confirm material, transport, electricity or fuel and treatment datasets match collected activities. Compare only with equivalent curricula, learning and host mix, completion criteria and resource scope. Record site and period, metered and estimated coverage, surviving gaps and sensitivity. | `pt-cef-framework`, `eu-pef-2021`, `bakery-lca-food` |\n\n"
       headings:
@@ -1699,12 +1691,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 69407
-              line: 951
+              offset: 73018
+              line: 943
               column: 1
             end:
-              offset: 69429
-              line: 951
+              offset: 73040
+              line: 943
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1788,145 +1780,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_before_shared"
       identity_kind: "explicit"
-      unit_id: "normative_49843"
+      unit_id: "normative_51806"
       source_span:
         start:
-          offset: 49956
-          line: 905
+          offset: 51919
+          line: 897
           column: 1
         end:
-          offset: 50495
-          line: 905
+          offset: 52458
+          line: 897
           column: 540
     - pointer: "/allocation_rules/1"
       rule_id: "divide_mixed_loads"
       identity_kind: "explicit"
-      unit_id: "normative_49843"
+      unit_id: "normative_51806"
       source_span:
         start:
-          offset: 50496
-          line: 906
+          offset: 52459
+          line: 898
           column: 1
         end:
-          offset: 51324
-          line: 906
+          offset: 53287
+          line: 898
           column: 829
     - pointer: "/allocation_rules/2"
       rule_id: "classify_food_benefit"
       identity_kind: "explicit"
-      unit_id: "normative_49843"
+      unit_id: "normative_51806"
       source_span:
         start:
-          offset: 51325
-          line: 907
+          offset: 53288
+          line: 899
           column: 1
         end:
-          offset: 51920
-          line: 907
+          offset: 53883
+          line: 899
           column: 596
     - pointer: "/allocation_rules/3"
       rule_id: "partition_independent_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_49843"
+      unit_id: "normative_51806"
       source_span:
         start:
-          offset: 51921
-          line: 908
+          offset: 53884
+          line: 900
           column: 1
         end:
-          offset: 52771
-          line: 908
+          offset: 54734
+          line: 900
           column: 851
     - pointer: "/allocation_rules/4"
       rule_id: "allocate_site_baseload"
       identity_kind: "explicit"
-      unit_id: "normative_49843"
+      unit_id: "normative_51806"
       source_span:
         start:
-          offset: 52772
-          line: 909
+          offset: 54735
+          line: 901
           column: 1
         end:
-          offset: 53276
-          line: 909
+          offset: 55239
+          line: 901
           column: 505
     - pointer: "/allocation_rules/5"
       rule_id: "allocate_lifetime_benefit"
       identity_kind: "explicit"
-      unit_id: "normative_49843"
+      unit_id: "normative_51806"
       source_span:
         start:
-          offset: 53277
-          line: 910
+          offset: 55240
+          line: 902
           column: 1
         end:
-          offset: 54177
-          line: 910
+          offset: 56140
+          line: 902
           column: 901
     - pointer: "/validation_rules/0"
       rule_id: "verify_programme_classification"
       identity_kind: "explicit"
-      unit_id: "normative_69407"
+      unit_id: "normative_73018"
       source_span:
         start:
-          offset: 69502
-          line: 955
+          offset: 73113
+          line: 947
           column: 1
         end:
-          offset: 70011
-          line: 955
+          offset: 73622
+          line: 947
           column: 510
     - pointer: "/validation_rules/1"
       rule_id: "reject_invalid_pathways"
       identity_kind: "explicit"
-      unit_id: "normative_69407"
+      unit_id: "normative_73018"
       source_span:
         start:
-          offset: 70012
-          line: 956
+          offset: 73623
+          line: 948
           column: 1
         end:
-          offset: 70491
-          line: 956
+          offset: 74102
+          line: 948
           column: 480
     - pointer: "/validation_rules/2"
       rule_id: "verify_meters_and_batches"
       identity_kind: "explicit"
-      unit_id: "normative_69407"
+      unit_id: "normative_73018"
       source_span:
         start:
-          offset: 70492
-          line: 957
+          offset: 74103
+          line: 949
           column: 1
         end:
-          offset: 70942
-          line: 957
+          offset: 74553
+          line: 949
           column: 451
     - pointer: "/validation_rules/3"
       rule_id: "reject_bad_shared_shares"
       identity_kind: "explicit"
-      unit_id: "normative_69407"
+      unit_id: "normative_73018"
       source_span:
         start:
-          offset: 70943
-          line: 958
+          offset: 74554
+          line: 950
           column: 1
         end:
-          offset: 71327
-          line: 958
+          offset: 74938
+          line: 950
           column: 385
     - pointer: "/validation_rules/4"
       rule_id: "check_upstream_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_69407"
+      unit_id: "normative_73018"
       source_span:
         start:
-          offset: 71328
-          line: 959
+          offset: 74939
+          line: 951
           column: 1
         end:
-          offset: 71742
-          line: 959
+          offset: 75353
+          line: 951
           column: 415
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1955,27 +1947,27 @@ normative_context:
           column: 257
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49843"
+      unit_id: "normative_51806"
       source_span:
         start:
-          offset: 49843
-          line: 901
+          offset: 51806
+          line: 893
           column: 1
         end:
-          offset: 49883
-          line: 901
+          offset: 51846
+          line: 893
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_69407"
+      unit_id: "normative_73018"
       source_span:
         start:
-          offset: 69407
-          line: 951
+          offset: 73018
+          line: 943
           column: 1
         end:
-          offset: 69429
-          line: 951
+          offset: 73040
+          line: 943
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1984,5 +1976,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c5bfb8697cd36538c2f3b4913e72d186936183ce98e64d3e1ed1dfd757574a9c"
-  generated_content_sha256: "sha256:074d4781b8332339576769d10731ba12f2c065f20fbd543ca62633e5420b87f5"
+    sha256: "sha256:b36f28257390172ea7eb013dc497e69a3d041984660489a48555b751cc9f06c9"
+  generated_content_sha256: "sha256:e59df36d9228fb1ba07eb6be2821e3ab5d85017468dd24a6805c958cbcf18473"
