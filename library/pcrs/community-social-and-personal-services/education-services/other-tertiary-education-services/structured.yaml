@@ -19,13 +19,13 @@ system_boundary:
   rules:
     - rule_id: decision
       applies_to: "Classification"
-      rule: "Verify issuer, date, version, product description, decision and reasons. Check short cycles, first, second and doctoral programmes, other training and support. Follow same-level specificity and essential character rules where applicable. Neither unknown level, mixed attendance nor the last number justifies the residual. Refer conflicts for review."
+      rule: "Require the competent statistical authority’s written determination of CPC 3.0 92590 for this exact independent teaching supply. Verify issuer, date, version, description and reasons distinguishing it from 92520, 92530 and 92540. Also check short cycles, other training and support. Apply same-level specificity and essential character where relevant. Unknown level, mixed attendance and code order cannot justify the residual. Refer conflicts for review."
       source_ids:
         - cpc3
         - other
     - rule_id: supply
       applies_to: "Educational function"
-      rule: "Match the commission and acceptance to an independent non-awarding provider, common syllabus, approved credit pathways at both levels and eligible registrations. Require evidence of teaching. A test, an exchange arrangement or room hire alone fails."
+      rule: "Match the commission and acceptance to an independent non-awarding provider, common syllabus, approved credit pathways at both levels and eligible registrations. Require evidence of teaching. A test, an exchange arrangement or room hire alone fails. Before delivery, home universities must confirm both credit pathways for the same in-person class, covering master’s and doctoral programmes (ISCED 7 and 8). Exclude two independently delivered courses."
       source_ids:
         - centre
         - study
@@ -34,7 +34,7 @@ system_boundary:
         - stats
     - rule_id: operations
       applies_to: "Provider"
-      rule: "Include attributable planning, room preparation, lighting, ventilation, heating, teaching equipment, printing, sanitation, in-class feedback, attendance administration, cleanup and transfer of wastes. Retain actual standby, interruptions, cancellations and repeat work within the run."
+      rule: "Include attributable planning, room preparation, lighting, ventilation, heating, teaching equipment, printing, sanitation, in-class feedback, attendance administration, cleanup and transfer of wastes. Retain actual standby, interruptions, cancellations and repeat work within the run. Record each additional exchange separately under cp_extra with identity, property, native unit, amount, direction and evidence. Document absence and keep missing measurements open."
       source_ids:
         - campus
         - green
@@ -111,7 +111,7 @@ measurement_rules:
       name: "Volume"
       uuid: ""
     required_unit: "m3"
-    rule: "Measure each stream separately at the relevant delivery or transfer point."
+    rule: "Measure tap water at delivery and sanitary discharge at handoff separately. Prefer a discharge meter. Only if unavailable, derive discharge from measured balance components with independent closure evidence."
   - id: mass_basis
     applies_to: "Paper"
     required_property_ref:
@@ -355,7 +355,7 @@ dataset_production:
       process_id: "joint_teaching"
       flow_role: "paper"
       record_type: "stock record"
-      raw_fields: "lot, opening, receipts, returns, closing, takeaways, archives, spoilage"
+      raw_fields: "lot, opening, receipts, unused returns outside the account, closing including internal returns still on hand, takeaways, archives, spoilage"
       collection_method: "Weigh stock movements and track disposition"
       unit: "kg"
       frequency: "each issue and return"
@@ -380,7 +380,7 @@ dataset_production:
       flow_role: "effluent"
       record_type: "discharge log"
       raw_fields: "outflow, other sources, storage change, losses, sewer connection"
-      collection_method: "Meter discharge or use a verified site balance with measured components"
+      collection_method: "Prefer direct discharge metering. Only if unavailable, derive discharge from all other measured balance components for the same interval and verify independently against separate evidence such as receiver records. Substitution back into the same equation cannot verify closure."
       unit: "m3"
       frequency: "each matched interval"
       temporal_coverage: "water balance periods"
@@ -417,7 +417,7 @@ dataset_production:
       rule: "Intersect actual common instruction with verified presence of at least one distinct eligible participant from each pathway at the same time. Remove breaks, setup, tests, cancellations and uncovered time. Union duplicate intervals within each event, reconcile conflicting overlaps across events and sum the disjoint minutes. H = joint minutes / 60. Require H positive."
       inputs:
         - cp_time
-      output: "1 h"
+      output: "Verified joint teaching duration H for the run (hours)"
       source_ids:
         - masters
         - doctoral
@@ -439,7 +439,7 @@ dataset_production:
         - ilcd
     - id: paper_check
       applies_to: "paper stock"
-      rule: "Net issue = opening usable stock + receipts − unused returns − closing usable stock. Match net issue to handouts removed, archived copies, discarded paper and documented other dispositions. Trace waste storage and later transfer once."
+      rule: "Net issue = opening usable stock + receipts − unused returns leaving this stock account − closing usable stock. Include internal returns still on hand only in closing stock. Match net issue to handouts removed, archived copies, discarded paper and documented other dispositions. Trace waste storage and later transfer once."
       inputs:
         - cp_paper
         - cp_waste
@@ -493,7 +493,7 @@ dataset_production:
 validation_rules:
   - rule_id: scope_check
     applies_to: "Eligibility"
-    rule: "Withhold the classified profile if the exact decision, external supply, dual degree links, common delivery or acceptance is missing or inconsistent. Course pages and statistics alone cannot pass."
+    rule: "Require a written determination by the competent statistical authority assigning CPC 3.0 92590 to this exact external teaching supply and explaining why 92520, 92530 and 92540 do not apply. School records, course pages or statistics alone cannot qualify. Withhold the classified profile for missing or conflicting evidence of the decision, independent supply, both credit pathways approved in advance by home universities, common delivery or acceptance."
     source_ids:
       - other
       - cpc3
@@ -514,7 +514,7 @@ validation_rules:
       - ilcd
       - nist
 published_dataset_profile:
-  dataset_role: "Provider operations per hour of one combined class."
+  dataset_role: "Provider operations per hour of one combined class. Use as a secondary_dataset only for that verified run. Exclude use as a generic background_dataset."
   downstream_use: "Multiply by the verified hours used once in a teaching model. Add missing life cycle stages explicitly."
   allowed_use: "Compare provider operations only for equivalent common learning outcomes, level mix, class size, delivery format, sites, periods and boundaries."
   excluded_use: "Whole degrees, individual attainment, credit conversion, programme rankings, campus averages or assignment of a statistical code."
@@ -568,21 +568,21 @@ data_sources:
     used_for: "Energy conversion only."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2842d6e035c7fe8a2ed608ffc9dea87dee378a145d4c8d5050a41d3030ab3a9a"
+  source_sha256: "sha256:f51650608c20bbad5b8ba743caa40f46738f1d33f1bb3539b73bbd2aafeebd5a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5216"
+    - unit_id: "normative_5349"
       family: "system_boundary"
       span:
         start:
-          offset: 5216
+          offset: 5349
           line: 60
           column: 1
         end:
-          offset: 8034
+          offset: 8657
           line: 80
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A confirmed common teaching brief, approved pathways and an existing serviced classroom are available to the provider. |\n| starting_condition_role | Start with run-specific preparation, including attributable use of offices and digital systems. Exclude development of the home degrees. |\n| product_classification_scope | The centre supplies common instruction. Identify the product independently of the home programme, its level and the number of course codes. |\n| recursive_input_rule | Consolidate internal bookings, printing and room services. Disaggregate internal supply before linking external purchases. Never add the same utility through both a room package and a meter. |\n| upstream_dataset_requirement | Link delivered utilities, materials and purchased services once at compatible gates. Link waste and effluent treatment once beyond transfer. Record upstream geography, technology, period and cut-offs separately. |\n| disclosure | Report a provider operations inventory with a site and period. Screen travel, accommodation, capital equipment and building construction separately and disclose their exclusion and likely effect before use in a wider model. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `decision` | Classification | Verify issuer, date, version, product description, decision and reasons. Check short cycles, first, second and doctoral programmes, other training and support. Follow same-level specificity and essential character rules where applicable. Neither unknown level, mixed attendance nor the last number justifies the residual. Refer conflicts for review. | `cpc3`, `other` |\n| `supply` | Educational function | Match the commission and acceptance to an independent non-awarding provider, common syllabus, approved credit pathways at both levels and eligible registrations. Require evidence of teaching. A test, an exchange arrangement or room hire alone fails. | `centre`, `study`, `masters`, `doctoral`, `stats` |\n| `operations` | Provider | Include attributable planning, room preparation, lighting, ventilation, heating, teaching equipment, printing, sanitation, in-class feedback, attendance administration, cleanup and transfer of wastes. Retain actual standby, interruptions, cancellations and repeat work within the run. | `campus`, `green`, `ilcd` |\n| `route` | Site profile | Use a grid-supplied, district-heated teaching site with municipal water and sewer. Exclude on-site generation, boilers and direct discharge. Separate independent examinations, fieldwork, other courses, research and degree administration from both time and burdens. Reject inseparable out-of-scope delivery. | `masters`, `doctoral`, `campus`, `ilcd` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A confirmed common teaching brief, approved pathways and an existing serviced classroom are available to the provider. |\n| starting_condition_role | Start with run-specific preparation, including attributable use of offices and digital systems. Exclude development of the home degrees. |\n| product_classification_scope | The centre supplies common instruction. Identify the product independently of the home programme, its level and the number of course codes. |\n| recursive_input_rule | Consolidate internal bookings, printing and room services. Disaggregate internal supply before linking external purchases. Never add the same utility through both a room package and a meter. |\n| upstream_dataset_requirement | Link delivered utilities, materials and purchased services once at compatible gates. Link waste and effluent treatment once beyond transfer. Record upstream geography, technology, period and cut-offs separately. |\n| disclosure | Report a provider operations inventory with a site and period. Screen travel, accommodation, capital equipment and building construction separately and disclose their exclusion and likely effect before use in a wider model. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `decision` | Classification | Require the competent statistical authority’s written determination of CPC 3.0 92590 for this exact independent teaching supply. Verify issuer, date, version, description and reasons distinguishing it from 92520, 92530 and 92540. Also check short cycles, other training and support. Apply same-level specificity and essential character where relevant. Unknown level, mixed attendance and code order cannot justify the residual. Refer conflicts for review. | `cpc3`, `other` |\n| `supply` | Educational function | Match the commission and acceptance to an independent non-awarding provider, common syllabus, approved credit pathways at both levels and eligible registrations. Require evidence of teaching. A test, an exchange arrangement or room hire alone fails. Before delivery, home universities must confirm both credit pathways for the same in-person class, covering master’s and doctoral programmes (ISCED 7 and 8). Exclude two independently delivered courses. | `centre`, `study`, `masters`, `doctoral`, `stats` |\n| `operations` | Provider | Include attributable planning, room preparation, lighting, ventilation, heating, teaching equipment, printing, sanitation, in-class feedback, attendance administration, cleanup and transfer of wastes. Retain actual standby, interruptions, cancellations and repeat work within the run. Record each additional exchange separately under cp_extra with identity, property, native unit, amount, direction and evidence. Document absence and keep missing measurements open. | `campus`, `green`, `ilcd` |\n| `route` | Site profile | Use a grid-supplied, district-heated teaching site with municipal water and sewer. Exclude on-site generation, boilers and direct discharge. Separate independent examinations, fieldwork, other courses, research and degree administration from both time and burdens. Reject inseparable out-of-scope delivery. | `masters`, `doctoral`, `campus`, `ilcd` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -599,11 +599,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5216
+              offset: 5349
               line: 60
               column: 1
             end:
-              offset: 5237
+              offset: 5370
               line: 60
               column: 22
           text: "## 5. System Boundary"
@@ -619,15 +619,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_13095"
+    - unit_id: "normative_13718"
       family: "allocation"
       span:
         start:
-          offset: 13095
+          offset: 13718
           line: 207
           column: 1
         end:
-          offset: 14078
+          offset: 14701
           line: 214
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `common` | Service | One common class has one output. Carry the full run burden including failed delivery into successful joint hours. Do not split by course code or grant recycling credits. If home programmes later divide a common supply, require causal evidence, shares summing to one and a common event key. Block duplicate full claims. | `masters`, `doctoral`, `ilcd` |\n| `utilities` | Site pools | Subdivide by meter, circuit, zone and time before allocation. Separate base, occupied and standby loads. For comparable equipment use measured power and runtime, for heat use validated zone heat demand including weather and ventilation, for sanitation use measured fixture volumes and use counts. Include corridors, vacant periods and all other beneficiaries in the reconciliation. Reject untested floor area, enrolment, credit or fee shares. | `campus`, `ilcd` |\n\n"
@@ -647,11 +647,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 13095
+              offset: 13718
               line: 207
               column: 1
             end:
-              offset: 13135
+              offset: 13758
               line: 207
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -667,18 +667,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20423"
+    - unit_id: "normative_21460"
       family: "validation"
       span:
         start:
-          offset: 20423
+          offset: 21460
           line: 248
           column: 1
         end:
-          offset: 21325
+          offset: 22620
           line: 256
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_check` | Eligibility | Withhold the classified profile if the exact decision, external supply, dual degree links, common delivery or acceptance is missing or inconsistent. Course pages and statistics alone cannot pass. | `other`, `cpc3`, `study`, `stats` |\n| `time_check` | Denominator | Reject missing logs, unresolved overlaps, duplicated course or instructor time, nonpositive H or credit-based estimates. Trace each counted minute to joint attendance. | `masters`, `doctoral`, `ilcd` |\n| `balance_check` | All exchanges | Require finite nonnegative amounts by direction, complete pools, shares within zero and one summing to one for positive residuals, compatible identities and units, traceable transfers and reconciled balances. Withhold incomplete inventories. | `campus`, `ilcd`, `nist` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_check` | Eligibility | Require a written determination by the competent statistical authority assigning CPC 3.0 92590 to this exact external teaching supply and explaining why 92520, 92530 and 92540 do not apply. School records, course pages or statistics alone cannot qualify. Withhold the classified profile for missing or conflicting evidence of the decision, independent supply, both credit pathways approved in advance by home universities, common delivery or acceptance. | `other`, `cpc3`, `study`, `stats` |\n| `time_check` | Denominator | Reject missing logs, unresolved overlaps, duplicated course or instructor time, nonpositive H or credit-based estimates. Trace each counted minute to joint attendance. | `masters`, `doctoral`, `ilcd` |\n| `balance_check` | All exchanges | Require finite nonnegative amounts by direction, complete pools, shares within zero and one summing to one for positive residuals, compatible identities and units, traceable transfers and reconciled balances. Withhold incomplete inventories. | `campus`, `ilcd`, `nist` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -695,11 +695,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20423
+              offset: 21460
               line: 248
               column: 1
             end:
-              offset: 20445
+              offset: 21482
               line: 248
               column: 23
           text: "## 9. Validation Rules"
@@ -719,167 +719,167 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "decision"
       identity_kind: "explicit"
-      unit_id: "normative_5216"
+      unit_id: "normative_5349"
       source_span:
         start:
-          offset: 6570
+          offset: 6703
           line: 75
           column: 1
         end:
-          offset: 6971
+          offset: 7210
           line: 75
-          column: 402
+          column: 508
     - pointer: "/system_boundary/rules/1"
       rule_id: "supply"
       identity_kind: "explicit"
-      unit_id: "normative_5216"
+      unit_id: "normative_5349"
       source_span:
         start:
-          offset: 6972
+          offset: 7211
           line: 76
           column: 1
         end:
-          offset: 7311
+          offset: 7753
           line: 76
-          column: 340
+          column: 543
     - pointer: "/system_boundary/rules/2"
       rule_id: "operations"
       identity_kind: "explicit"
-      unit_id: "normative_5216"
+      unit_id: "normative_5349"
       source_span:
         start:
-          offset: 7312
+          offset: 7754
           line: 77
           column: 1
         end:
-          offset: 7654
+          offset: 8277
           line: 77
-          column: 343
+          column: 524
     - pointer: "/system_boundary/rules/3"
       rule_id: "route"
       identity_kind: "explicit"
-      unit_id: "normative_5216"
+      unit_id: "normative_5349"
       source_span:
         start:
-          offset: 7655
+          offset: 8278
           line: 78
           column: 1
         end:
-          offset: 8032
+          offset: 8655
           line: 78
           column: 378
     - pointer: "/allocation_rules/0"
       rule_id: "common"
       identity_kind: "explicit"
-      unit_id: "normative_13095"
+      unit_id: "normative_13718"
       source_span:
         start:
-          offset: 13208
+          offset: 13831
           line: 211
           column: 1
         end:
-          offset: 13583
+          offset: 14206
           line: 211
           column: 376
     - pointer: "/allocation_rules/1"
       rule_id: "utilities"
       identity_kind: "explicit"
-      unit_id: "normative_13095"
+      unit_id: "normative_13718"
       source_span:
         start:
-          offset: 13584
+          offset: 14207
           line: 212
           column: 1
         end:
-          offset: 14076
+          offset: 14699
           line: 212
           column: 493
     - pointer: "/validation_rules/0"
       rule_id: "scope_check"
       identity_kind: "explicit"
-      unit_id: "normative_20423"
+      unit_id: "normative_21460"
       source_span:
         start:
-          offset: 20518
+          offset: 21555
           line: 252
           column: 1
         end:
-          offset: 20783
+          offset: 22078
           line: 252
-          column: 266
+          column: 524
     - pointer: "/validation_rules/1"
       rule_id: "time_check"
       identity_kind: "explicit"
-      unit_id: "normative_20423"
+      unit_id: "normative_21460"
       source_span:
         start:
-          offset: 20784
+          offset: 22079
           line: 253
           column: 1
         end:
-          offset: 21016
+          offset: 22311
           line: 253
           column: 233
     - pointer: "/validation_rules/2"
       rule_id: "balance_check"
       identity_kind: "explicit"
-      unit_id: "normative_20423"
+      unit_id: "normative_21460"
       source_span:
         start:
-          offset: 21017
+          offset: 22312
           line: 254
           column: 1
         end:
-          offset: 21323
+          offset: 22618
           line: 254
           column: 307
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5216"
+      unit_id: "normative_5349"
       source_span:
         start:
-          offset: 5216
+          offset: 5349
           line: 60
           column: 1
         end:
-          offset: 5237
+          offset: 5370
           line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5216"
+      unit_id: "normative_5349"
       source_span:
         start:
-          offset: 5265
+          offset: 5398
           line: 64
           column: 1
         end:
-          offset: 6497
+          offset: 6630
           line: 71
           column: 241
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_13095"
+      unit_id: "normative_13718"
       source_span:
         start:
-          offset: 13095
+          offset: 13718
           line: 207
           column: 1
         end:
-          offset: 13135
+          offset: 13758
           line: 207
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20423"
+      unit_id: "normative_21460"
       source_span:
         start:
-          offset: 20423
+          offset: 21460
           line: 248
           column: 1
         end:
-          offset: 20445
+          offset: 21482
           line: 248
           column: 23
 projection_metadata:
@@ -889,5 +889,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2842d6e035c7fe8a2ed608ffc9dea87dee378a145d4c8d5050a41d3030ab3a9a"
-  generated_content_sha256: "sha256:da1ddddd075bc8688c5c48f4183b79b28802baf2ef86e01f5c1806133379d0cd"
+    sha256: "sha256:f51650608c20bbad5b8ba743caa40f46738f1d33f1bb3539b73bbd2aafeebd5a"
+  generated_content_sha256: "sha256:ea1b2ede4d86d368349163d9c273cc35100c1b98ec699fa796b15b6f5951f82c"
