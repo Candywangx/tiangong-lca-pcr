@@ -660,7 +660,7 @@ process_inventory:
           name: "Discarded stage sound mixing desk"
           flow_type: "waste"
           property_unit: "Number of items / Item(s)"
-          description: "Use an actual verified electronic waste destination or documented lifetime scenario. An existing console transferred for further use is a custody transfer. Keep the matched treatment profile and its covered stages separate from service life."
+          description: "Reconcile the identified discarded console and its device cohort with the actual e-waste receiver. Record further use or transfer as a custody change. Use the count on this card only with a verified treatment inventory referenced per compatible device. If the receiving process is referenced in kg, retain the physical count for custody and use the separately evidenced net received mass of the matching device or reconciled cohort for the treatment calculation. Obtain scale or receiver records with tare deducted, separating removed accessories where treated separately. For a documented prospective scenario, use a matching model and configuration specification with the same included components and treatment boundary. Keep quantity or treatment route unresolved if either lacks evidence. Allocate the matched treatment burden once using the existing full-life physical driver and add separate treatment only if it is outside the acquisition, hire or asset profile."
           amount:
             expression: "Attributable physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -793,14 +793,14 @@ dataset_production:
       process_id: "production_asset_life"
       flow_role: "Verified equipment and scenic component lifetime exchanges"
       record_type: "Asset and storage records, ownership or hire, usage and retirement data"
-      raw_fields: "asset and phase, documented age, actual provisions and ownership, time and use by all roles, manufacture and repair profile, replacements and available or inactive periods, possible transfer and care or end-of-life"
-      collection_method: "Determine full-life physical driver and documented phase effects. Link usage and justified future allocation to owned, hired or retained equipment, building components or props. Prevent overlap from procured services or reused build material."
+      raw_fields: "asset and phase, documented age, actual provisions and ownership, time and use by all roles, manufacture and repair profile, replacements and available or inactive periods, possible transfer and care or end-of-life. For a retired sound desk, record its device or cohort ID, model, configuration, count, custody or disposal fate, receiver, treatment unit and stage coverage. For a mass-native receiving process, retain matching net received kg, tare and separately treated accessories. Retain the exact equipment specification and covered components when used for a documented prospective treatment scenario."
+      collection_method: "Determine full-life physical driver and documented phase effects. Link usage and justified future allocation to owned, hired or retained equipment, building components or props. Prevent overlap from procured services or reused build material. Reconcile discarded counts against reused or transferred units. Use per-device treatment only where the receiver inventory has a verified matching device basis. Otherwise use evidenced kg of the matching received device or cohort. Verify the route, use the same full-life allocation driver for applicable treatment, and exclude stages already covered by the asset, acquisition or hire profile. Record quantity or receiving-route gaps as unresolved."
       unit: "Item(s), kg, equipment-hours or area-time"
       frequency: "Per asset change, actual period and inventory closure"
       temporal_coverage: "All actual elapsed and justified projected remaining useful life"
       site_scope: "Actual owned, hired and borrowed workshop, stage and facility components"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Asset registry, technical scope, consumption reconciliation and verified or planned treatment evidence"
+      quality_evidence: "Asset registry, technical scope, consumption reconciliation, verified custody and receiving route, matched treatment unit and net quantity, and life-stage coverage"
   calculation_rules:
     - id: derive_hnd_delivery_count
       applies_to: "Verified cohort and reference count D"
@@ -946,7 +946,7 @@ data_sources:
     used_for: "Transport, conditional capital relevance and physical allocation. No technical theatre coefficients."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d652cba2ca5027e5916bd6d465119f996441219c6fd33443ae56dd9c358b6042"
+  source_sha256: "sha256:1fde896ef788d74eb3efe6b5e067ffcfca16c3453bef4ef8709e3f82c7899ff1"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6712"
@@ -997,15 +997,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34330"
+    - unit_id: "normative_35058"
       family: "allocation"
       span:
         start:
-          offset: 34330
+          offset: 35058
           line: 504
           column: 1
         end:
-          offset: 38152
+          offset: 38880
           line: 514
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `partition_technical_events` | Shared crew, stage tasks and learners | Identify task purpose and actual provider before allocation. Assign directly traced studio work, material issue, supervision and stage cues to the appropriate service. Keep one physical lighting or sound event across all learner and artistic groups and assign individual participation separately. Document all production roles, accessible technical assignments, supporting departments and host operators. Allocate residual shared tasks only on a causal physical basis matched to actual contribution or supported capacity. | `edinburgh-technical-arts-hnd`, `edinburgh-pass-dance-festival`, `eu-pef-2021` |\n| `partition_stage_and_market` | Training practice, public production and independently sold service | Separate stand-alone rental, performing work, host employment and other externally supplied work orders. Only record a joint market output when the actual run or delivered technical service, the supplying party and contractual acceptance, transaction or venue handover are verified. Keep the output quantity on its own actual show or service basis. Where unavoidable shared events remain, split measured setup, rehearsal, performance, close and standby by metered equipment duty, specific stock, circuit runtime or a documented served zone basis appropriate to that exchange. Reconcile every partner and audience-serving use. A public presentation alone does not prove a sale. Material unsplit burdens block a complete education inventory. | `edinburgh-pass-venue`, `edinburgh-pass-dance-festival`, `theatre-green-book-v2`, `eu-pef-2021` |\n| `allocate_scene_returns` | Sets, scenic stock, held props and waste | Specify the physical material source and route of each set, prop and panel after strike. Separate return, continued reuse, storage for another event, actual external supply and documented waste. Trace acquisition and manufacture as one burden over actual and defensible forecast uses when the long-lived item is retained. Keep original cohort-only fabrication or practice consumables separately. Do not treat lending or return as new production or automatically award substitution credits. | `edinburgh-technical-arts-hnd`, `theatre-green-book-v2`, `eu-pef-2021` |\n| `allocate_common_room_loads` | Common venue utilities and reserve time | Deduct all directly assigned meter children from matched parent totals before allocation. Use actual served area-time for shared room ventilation or heat, documented electric load state for technical supply and end-use or applicable occupancy for water. Separate campus and external actual supply and include all production partners, hire users, actors, technicians, class groups, applicable seat-area uses and justified blank or idle periods. Report common standby once and residual unallocated load independently. | `edinburgh-pass-venue`, `theatre-green-book-v2`, `eu-pef-2021` |\n| `allocate_complete_use_life` | Owned and hired technical and venue assets | Screen material capital under the declared study method, then match assigned shares to the complete useful life of verified workshop, lighting, sound, IT or scenic and room assets. Include historical and appropriately documented future work by all operators, distinct training and commercial shows, hires, idle or reserve and continued uses. Record actual or supported lifetime, supplier coverage, maintenance, replacements and final treatment. Apply the same lifetime scope to direct and shared use. Separate the useful life from the ownership or rental period and avoid double counting with capital already covered by an actual service profile. | `edinburgh-pass-venue`, `theatre-green-book-v2`, `eu-pef-2021` |\n\n"
@@ -1025,11 +1025,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34330
+              offset: 35058
               line: 504
               column: 1
             end:
-              offset: 34370
+              offset: 35098
               line: 504
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1045,15 +1045,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51423"
+    - unit_id: "normative_53054"
       family: "validation"
       span:
         start:
-          offset: 51423
+          offset: 53054
           line: 546
           column: 1
         end:
-          offset: 53560
+          offset: 55191
           line: 555
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `check_hnd_route` | Education and market boundary | Require Edinburgh College full Year 1–2 Technical Theatre and Production Arts HND, SCQF 8 and ISCED 5, with actual programme delivery, placement and assessment. Reject HNC-only, top-up, bachelor's level, independent assessment, recreational art instruction and commercially supplied stage production or venue hire substituted as the education product. | `unsd-cpc-92512`, `scotland-hnd-isced5`, `edinburgh-technical-arts-hnd` |\n| `reject_ineligible_pathway_count` | Denominator D and course pathway | Reject missing, zero, negative, fractional or non-finite D, unresolved duplicate learners, missing required actual participation, incomplete linked placement or unknown assessment scope. Registered students, entry or exit awards, signed offers, performance dates and student or audience tickets cannot replace a verified full delivery. | `edinburgh-technical-arts-hnd`, `edinburgh-class-2026` |\n| `reject_incomplete_resource_scope` | Stocks, physical assignments and roles | Reject incompatible units or bases, nonpositive or non-finite divisors, shares outside zero to one, duplicated power charges or asset stages, unexplained inventory discrepancy, and unverifiable independent product claims or treatment. Where the relevant educational, commercial or venue-hire share is materially unclear, disclose the verified partial inventory and withhold the complete result. | `edinburgh-pass-venue`, `theatre-green-book-v2`, `eu-pef-2021` |\n| `check_equivalent_hnd_delivery` | Comparability of pathway and venue delivery | Compare only complete and demonstrably equivalent HND occupation scope, actual taught and supervised practical delivery, placement and portfolio or practical assessments and matched stock, venue, asset and market activity boundaries. Identify stage configuration, site, energy and programme differences. Do not rank student or event performance from an environmental result. | `unsd-cpc-92512`, `edinburgh-technical-arts-hnd`, `edinburgh-pass-venue`, `eu-pef-2021` |\n\n"
@@ -1073,11 +1073,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51423
+              offset: 53054
               line: 546
               column: 1
             end:
-              offset: 51445
+              offset: 53076
               line: 546
               column: 23
           text: "## 9. Validation Rules"
@@ -1149,118 +1149,118 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "partition_technical_events"
       identity_kind: "explicit"
-      unit_id: "normative_34330"
+      unit_id: "normative_35058"
       source_span:
         start:
-          offset: 34443
+          offset: 35171
           line: 508
           column: 1
         end:
-          offset: 35120
+          offset: 35848
           line: 508
           column: 678
     - pointer: "/allocation_rules/1"
       rule_id: "partition_stage_and_market"
       identity_kind: "explicit"
-      unit_id: "normative_34330"
+      unit_id: "normative_35058"
       source_span:
         start:
-          offset: 35121
+          offset: 35849
           line: 509
           column: 1
         end:
-          offset: 36063
+          offset: 36791
           line: 509
           column: 943
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_scene_returns"
       identity_kind: "explicit"
-      unit_id: "normative_34330"
+      unit_id: "normative_35058"
       source_span:
         start:
-          offset: 36064
+          offset: 36792
           line: 510
           column: 1
         end:
-          offset: 36700
+          offset: 37428
           line: 510
           column: 637
     - pointer: "/allocation_rules/3"
       rule_id: "allocate_common_room_loads"
       identity_kind: "explicit"
-      unit_id: "normative_34330"
+      unit_id: "normative_35058"
       source_span:
         start:
-          offset: 36701
+          offset: 37429
           line: 511
           column: 1
         end:
-          offset: 37358
+          offset: 38086
           line: 511
           column: 658
     - pointer: "/allocation_rules/4"
       rule_id: "allocate_complete_use_life"
       identity_kind: "explicit"
-      unit_id: "normative_34330"
+      unit_id: "normative_35058"
       source_span:
         start:
-          offset: 37359
+          offset: 38087
           line: 512
           column: 1
         end:
-          offset: 38150
+          offset: 38878
           line: 512
           column: 792
     - pointer: "/validation_rules/0"
       rule_id: "check_hnd_route"
       identity_kind: "explicit"
-      unit_id: "normative_51423"
+      unit_id: "normative_53054"
       source_span:
         start:
-          offset: 51518
+          offset: 53149
           line: 550
           column: 1
         end:
-          offset: 51999
+          offset: 53630
           line: 550
           column: 482
     - pointer: "/validation_rules/1"
       rule_id: "reject_ineligible_pathway_count"
       identity_kind: "explicit"
-      unit_id: "normative_51423"
+      unit_id: "normative_53054"
       source_span:
         start:
-          offset: 52000
+          offset: 53631
           line: 551
           column: 1
         end:
-          offset: 52467
+          offset: 54098
           line: 551
           column: 468
     - pointer: "/validation_rules/2"
       rule_id: "reject_incomplete_resource_scope"
       identity_kind: "explicit"
-      unit_id: "normative_51423"
+      unit_id: "normative_53054"
       source_span:
         start:
-          offset: 52468
+          offset: 54099
           line: 552
           column: 1
         end:
-          offset: 53009
+          offset: 54640
           line: 552
           column: 542
     - pointer: "/validation_rules/3"
       rule_id: "check_equivalent_hnd_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_51423"
+      unit_id: "normative_53054"
       source_span:
         start:
-          offset: 53010
+          offset: 54641
           line: 553
           column: 1
         end:
-          offset: 53558
+          offset: 55189
           line: 553
           column: 549
   diagnostics:
@@ -1290,26 +1290,26 @@ normative_context:
           column: 248
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34330"
+      unit_id: "normative_35058"
       source_span:
         start:
-          offset: 34330
+          offset: 35058
           line: 504
           column: 1
         end:
-          offset: 34370
+          offset: 35098
           line: 504
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51423"
+      unit_id: "normative_53054"
       source_span:
         start:
-          offset: 51423
+          offset: 53054
           line: 546
           column: 1
         end:
-          offset: 51445
+          offset: 53076
           line: 546
           column: 23
 projection_metadata:
@@ -1319,5 +1319,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d652cba2ca5027e5916bd6d465119f996441219c6fd33443ae56dd9c358b6042"
-  generated_content_sha256: "sha256:f030d891a936e85ecf18a2da4f4a9b7c4d6f9d04643e84a5998ba6498b1b44ed"
+    sha256: "sha256:1fde896ef788d74eb3efe6b5e067ffcfca16c3453bef4ef8709e3f82c7899ff1"
+  generated_content_sha256: "sha256:3d797eb1be43d125f0582216161071da1116edce52c7e9e52558dad6e6f9328f"
