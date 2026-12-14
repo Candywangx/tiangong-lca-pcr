@@ -177,10 +177,12 @@ process_inventory:
             ranges: []
         - row_id: assessment_paper
           role: "Uncoated office copy paper"
-          name: "Uncoated office copy paper"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Grade-assigned copy stock for worksheets and formal assessments, corrected for net paper stock and unused sheets."
+          description: "Grade-assigned copy stock for worksheets and formal assessments, corrected for net paper stock and unused sheets. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
           amount:
             expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
             value_mode: "foreground_record"
@@ -289,10 +291,12 @@ process_inventory:
             ranges: []
         - row_id: heating_gas
           role: "Pipeline natural gas"
-          name: "Pipeline natural gas"
+          name: "Natural gas, gaseous"
           flow_type: "product"
+          flow_ref:
+            uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Metered gas at stated standard conditions for school boilers or other applicable stationary equipment; separate any kitchen feeds."
+          description: "Metered gas at stated standard conditions for school boilers or other applicable stationary equipment; separate any kitchen feeds. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion."
           amount:
             expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
             value_mode: "foreground_record"
@@ -346,10 +350,12 @@ process_inventory:
             ranges: []
         - row_id: hfc134a_supply
           role: "R-134a refrigerant"
-          name: "R-134a refrigerant"
+          name: "refrigerant, R134a (tetrafluoroethane)"
           flow_type: "product"
+          flow_ref:
+            uuid: "210b4222-adda-4097-9e79-f2c9a6c172e4"
           property_unit: "Mass / kg"
-          description: "Charged R-134a during servicing where confirmed by equipment register and tickets. Identify initial charge and recoveries separately."
+          description: "Charged R-134a during servicing where confirmed by equipment register and tickets. Identify initial charge and recoveries separately. Use the plant-gate product only for kilograms of separately supplied R-134a, as verified against the equipment and service record. Account for unbundled delivery and keep actual atmospheric losses in the separate elementary exchange."
           amount:
             expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
             value_mode: "foreground_record"
@@ -413,13 +419,24 @@ process_inventory:
               collection_protocol_id: cp_stationary_release
               source_ids:
                 - ec-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "54300"
+                upper: "58300"
+                unit: "kg/TJ"
+                basis: "kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-combustion-2006
         - row_id: stationary_ch4
           role: "Fossil methane to air"
-          name: "Fossil methane to air"
+          name: "methane (fossil)"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9610-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Calculate or measure the elementary methane exchange for the actual stationary fuel and equipment."
+          description: "Calculate or measure the elementary methane exchange for the actual stationary fuel and equipment. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment."
           amount:
             expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
             value_mode: "foreground_record"
@@ -432,13 +449,24 @@ process_inventory:
               collection_protocol_id: cp_stationary_release
               source_ids:
                 - ec-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "1.5"
+                upper: "15"
+                unit: "kg/TJ"
+                basis: "kg CH4 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-combustion-2006
         - row_id: stationary_n2o
           role: "Nitrous oxide to air"
-          name: "Nitrous oxide to air"
+          name: "nitrous oxide"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Quantify nitrous oxide based on the installed equipment and operation-specific fuel or emissions evidence."
+          description: "Quantify nitrous oxide based on the installed equipment and operation-specific fuel or emissions evidence. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment."
           amount:
             expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
             value_mode: "foreground_record"
@@ -451,13 +479,24 @@ process_inventory:
               collection_protocol_id: cp_stationary_release
               source_ids:
                 - ec-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0.03"
+                upper: "0.3"
+                unit: "kg/TJ"
+                basis: "kg N2O per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-combustion-2006
         - row_id: hfc134a_air
           role: "1,1,1,2-Tetrafluoroethane to air"
-          name: "1,1,1,2-Tetrafluoroethane to air"
+          name: "HFC-134a"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-a6d2-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Direct loss of identified R-134a unrecovered from installed systems, calculated separately from background production."
+          description: "Direct loss of identified R-134a unrecovered from installed systems, calculated separately from background production. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment."
           amount:
             expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
             value_mode: "foreground_record"
@@ -471,7 +510,16 @@ process_inventory:
               source_ids:
                 - epa-school-health
                 - ec-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "For active R-134a equipment, divide kg released by measured kg of the same species available in the same equipment boundary and period: opening installed charge plus all additions and transfers in. Reconcile closing charge and documented transfers out including recovery. Apply only with a positive denominator and test zero release against the records."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - epa-refrigerant-balance-2023
   - id: school_meals
     label: "School food service and meal cleanup"
     inputs:
@@ -581,10 +629,12 @@ process_inventory:
       waste:
         - row_id: kitchen_organic_waste
           role: "Source-separated food waste"
-          name: "Source-separated food waste"
+          name: "Food Debris"
           flow_type: "waste"
+          flow_ref:
+            uuid: "55feef47-26fa-48d1-bcf5-1eb581143bd7"
           property_unit: "Mass / kg"
-          description: "As-collected wet mass from preparation, serving and plate residues when separately collected for confirmed treatment."
+          description: "As-collected wet mass from preparation, serving and plate residues when separately collected for confirmed treatment. Use this UUID for separately collected discarded food intended for human consumption at the handoff before treatment. Keep packaging, nonfood components and the receiving treatment distinct."
           amount:
             expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
             value_mode: "foreground_record"
@@ -932,13 +982,24 @@ process_inventory:
               collection_protocol_id: cp_school_routes
               source_ids:
                 - ec-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "72600"
+                upper: "74800"
+                unit: "kg/TJ"
+                basis: "kg CO2 per TJ of verified road-diesel fuel use on a net calorific basis. Reconcile actual matched fuel with run records and the appropriate supplier energy basis. Use only for the pure fossil road diesel component actually combusted in the operated vehicle. Separate renewable components and account for their factors once."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-combustion-2006
         - row_id: bus_tailpipe_n2o
           role: "Nitrous oxide to air"
-          name: "Nitrous oxide to air"
+          name: "nitrous oxide"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct nitrous oxide from the operated diesel bus when measured or derived from a verified emission factor matched to the vehicle and fuel. Each listed material, utility, emission and waste stream is conditional on the documented physical route. Build the site inventory from verified identities, covering each additional ingredient, packaging component, fuel, refrigerant, combustion species and destination separately. For example, an alternative fleet drive or boiler fuel needs a corresponding exchange and emission profile, rather than quantities entered under an example fuel. Where classroom devices are loaned home, include the attributable device life-cycle share, identify any documented charged electricity modeled at school and disclose independent domestic electricity excluded from the scope. No illustrative product identifies a default amount."
+          description: "Record direct nitrous oxide from the operated diesel bus when measured or derived from a verified emission factor matched to the vehicle and fuel. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment. Each listed material, utility, emission and waste stream is conditional on the documented physical route. Build the site inventory from verified identities, covering each additional ingredient, packaging component, fuel, refrigerant, combustion species and destination separately. For example, an alternative fleet drive or boiler fuel needs a corresponding exchange and emission profile, rather than quantities entered under an example fuel. Where classroom devices are loaned home, include the attributable device life-cycle share, identify any documented charged electricity modeled at school and disclose independent domestic electricity excluded from the scope. No illustrative product identifies a default amount."
           amount:
             expression: "Annual grade-attributed quantity per delivered pupil-grade-year equivalent."
             value_mode: "foreground_record"
@@ -951,7 +1012,16 @@ process_inventory:
               collection_protocol_id: cp_school_routes
               source_ids:
                 - ec-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "1.3"
+                upper: "12"
+                unit: "kg/TJ"
+                basis: "kg N2O per TJ of verified road-diesel fuel use on a net calorific basis. Reconcile actual matched fuel with run records and the appropriate supplier energy basis. Table 3.2.2 derives this reference from a European heavy-duty diesel truck. Use the interval as a fallback screen only when evidence supports comparability of the actual bus technology and duty; prefer the vehicle-specific factor or measurement and use it whenever this comparison fails."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-combustion-2006
 allocation_rules:
   - rule_id: direct_grade_assign
     applies_to: "classrooms, teaching materials, district support"
@@ -1294,9 +1364,17 @@ data_sources:
     type: "official_guidance"
     reference: "[Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), PEF Method sections 3.2.1, 4.4.4 and 4.5"
     used_for: "Function/reference formulation, relevance of capital and causal subdivision/allocation. The grade-year normalization and asset capacity matrix are this PCR's choices."
+  - id: "epa-refrigerant-balance-2023"
+    type: "official_guidance"
+    reference: "[US EPA, Direct Fugitive Emissions from Refrigeration, Air Conditioning, Fire Suppression, and Industrial Gases, December 2023](https://www.epa.gov/sites/default/files/2020-12/documents/fugitiveemissions.pdf), §2.3, equations 4–5"
+    used_for: "Species-specific mass conservation across the refrigerant charge boundary. Use actual charge records for the equipment-level balance where available."
+  - id: "ipcc-energy-combustion-2006"
+    type: "method_factor"
+    reference: "[IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf), Table 2.4, printed pp. 2.20–2.21 and road diesel tables 3.2.1–3.2.2, printed pp. 3.16 and 3.21"
+    used_for: "Published lower and upper factors on the net calorific basis for the explicitly specified fuel and combustion category."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e0d09e3c0c137559cc5f57e8df2d9dad2f9e344e02bce7d53682804814676026"
+  source_sha256: "sha256:037f9bce1370bb052f304c5875ee5819a2a1eaefbc6eb7cd12c18de337872953"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6514"
@@ -1347,16 +1425,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40317"
+    - unit_id: "normative_46141"
       family: "allocation"
       span:
         start:
-          offset: 40317
-          line: 711
+          offset: 46141
+          line: 765
           column: 1
         end:
-          offset: 43680
-          line: 721
+          offset: 49504
+          line: 775
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_grade_assign` | classrooms, teaching materials, district support | Use dedicated metering, room responsibility, grade-labelled material issues and verified use by grade to split services before allocation. For genuinely shared curriculum development or assessment printing, trace copied sheets, device minutes or documented grade-specific support time with equivalent physical workload. Do not allocate common inputs using test results, fees or grade promotion rates. | `flynn-curriculum`, `sfusd-assessment`, `ec-pef-2021` |\n| `conditioned_space` | time-varying campus uses | For variable loads, use grade and other use schedules combined with zone submetering or a model reconciled to the meter. For residual heating or cooling consider zone served area, operating hours and temperature conditions; for ventilation consider outdoor-air rates and time; for lighting use verified fixture demand and on-time. Treat closure, summer storage, server operation and seasonal retention as separate base-load pools. Assign base-load shares to reserved zones and capacity or to programmes that cause the load, including unrelated campus services in the reconciliation. | `flynn-schedule`, `flynn-aftercare`, `schwartz-primary-energy-2021`, `epa-school-health`, `ec-pef-2021` |\n| `actual_service_drivers` | cafeteria, water, cleaning and pupil travel | Use weighted batch quantities or comparable meals actually served across all programmes for the shared kitchen; use verified fixture events, cleaned floor area and frequency for shared sanitation and custodial inputs. Segment shared trips by stops and assign attributable empty travel to the linked service; use measured segment-level fuel or charge where available and attributable passenger-distance among the beneficiaries for a shared loaded segment. Treat all service-mode shifts as new measured portions. | `sfusd-meals`, `epa-school-health`, `sfusd-transport`, `ec-pef-2021` |\n| `asset_lifetime_matrix` | building, furniture and equipment cohorts | Assign each cohort once using grade and other beneficiary shares across every interval of its usable life. Assign building provision by reserved room capacity expressed with consistent area-time and assign mobile assets by verified or projected capacity-use measures, such as grade-specific device-days including registered loan periods. Capture idle reservation for continuity as an assigned asset driver, even when pupils are absent. Retain transfers and re-use in the lifetime matrix with the receiving beneficiaries. Split each separately inventoried replacement or refurbishment into its own cohort with distinct lifecycle coverage. | `mitchell-lca-2024`, `schwartz-primary-energy-2021`, `ec-pef-2021` |\n| `exports_and_recovery` | export generation and recovery | Retain physical export quantities and do not offset gross school imports. Subdivide onsite generation by self-used and exported supply or apportion shared generation infrastructure by verified lifetime delivered-electricity shares. Count transfers and residues by actual route, including durability effects where reuse extends asset lifetime. Do not count a disposal process or grant a recovery credit a second time. | `mitchell-lca-2024`, `sfusd-meals`, `ec-pef-2021` |\n\n"
       headings:
@@ -1375,12 +1453,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40317
-              line: 711
+              offset: 46141
+              line: 765
               column: 1
             end:
-              offset: 40357
-              line: 711
+              offset: 46181
+              line: 765
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1395,16 +1473,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_58544"
+    - unit_id: "normative_64368"
       family: "validation"
       span:
         start:
-          offset: 58544
-          line: 758
+          offset: 64368
+          line: 812
           column: 1
         end:
-          offset: 61183
-          line: 768
+          offset: 67007
+          line: 822
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_grade_route` | declared product and included programmes | Require an actual institution-based ISCED 1 grade offering with systematic initial reading, writing and mathematics teaching, an instructional calendar, and appropriate grade assessment evidence. A blended scope with pre-primary, secondary, after-school or other programmes is incomplete when assignment and time separation cannot be supported. | `un-cpc3-2025`, `flynn-curriculum`, `flynn-aftercare`, `sfusd-assessment` |\n| `reject_invalid_delivery` | instructional duration and denominator | Require finite positive R and D and plausible, deduplicated actual attendance aligned to delivered blocks. Reject a denominator derived only from enrollment headcounts, ordinary school-day length, school capacity, staffing, expenditure or examinations passed. Reject negative durations, unresolved overlaps and totals with insufficient evidence of actual coverage. Track recovered or excluded records and verify that transfers and simultaneous subject periods do not produce extra pupil minutes. | `flynn-schedule`, `sfusd-assessment`, `ec-pef-2021` |\n| `verify_allocator` | grade partition and asset shares | Reject mixed unit or overlapping or negative driver components, nonpositive or non-finite totals, allocated shares outside zero to one, unresolved omitted users, double-counted contributions and area-based estimates that cannot explain the observed loads. Reject undocumented or unreconciled lifespan and replacement coverage. Treat a documented operational zero separately from missing data. | `ec-pef-2021`, `mitchell-lca-2024`, `schwartz-primary-energy-2021` |\n| `verify_physical_route` | inventory and disclosures | Require physical flow identity, a consistent unit and boundary, supplier coverage and a verified treating route or explicit coverage gap. Prevent duplicate counting between main meter and charging, contracted and operated school rides, purchased lunches and their ingredients, or outgoing recovered items and facility treatment. | `sfusd-meals`, `sfusd-transport`, `epa-school-health`, `ec-pef-2021` |\n| `verify_comparable_mix` | aggregation and interpretation | Disclose the grade and curriculum mix, academic calendar, climate, building mix and included supports. Treat radically different full-year durations, service levels or transportation and meal scope as separately declared variants. Environmental results per delivered grade-year alone do not measure learning or educational quality. | `flynn-schedule`, `sfusd-assessment`, `ec-pef-2021` |\n\n"
       headings:
@@ -1423,12 +1501,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 58544
-              line: 758
+              offset: 64368
+              line: 812
               column: 1
             end:
-              offset: 58566
-              line: 758
+              offset: 64390
+              line: 812
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1525,132 +1603,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_grade_assign"
       identity_kind: "explicit"
-      unit_id: "normative_40317"
+      unit_id: "normative_46141"
       source_span:
         start:
-          offset: 40430
-          line: 715
+          offset: 46254
+          line: 769
           column: 1
         end:
-          offset: 40965
-          line: 715
+          offset: 46789
+          line: 769
           column: 536
     - pointer: "/allocation_rules/1"
       rule_id: "conditioned_space"
       identity_kind: "explicit"
-      unit_id: "normative_40317"
+      unit_id: "normative_46141"
       source_span:
         start:
-          offset: 40966
-          line: 716
+          offset: 46790
+          line: 770
           column: 1
         end:
-          offset: 41707
-          line: 716
+          offset: 47531
+          line: 770
           column: 742
     - pointer: "/allocation_rules/2"
       rule_id: "actual_service_drivers"
       identity_kind: "explicit"
-      unit_id: "normative_40317"
+      unit_id: "normative_46141"
       source_span:
         start:
-          offset: 41708
-          line: 717
+          offset: 47532
+          line: 771
           column: 1
         end:
-          offset: 42366
-          line: 717
+          offset: 48190
+          line: 771
           column: 659
     - pointer: "/allocation_rules/3"
       rule_id: "asset_lifetime_matrix"
       identity_kind: "explicit"
-      unit_id: "normative_40317"
+      unit_id: "normative_46141"
       source_span:
         start:
-          offset: 42367
-          line: 718
+          offset: 48191
+          line: 772
           column: 1
         end:
-          offset: 43147
-          line: 718
+          offset: 48971
+          line: 772
           column: 781
     - pointer: "/allocation_rules/4"
       rule_id: "exports_and_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_40317"
+      unit_id: "normative_46141"
       source_span:
         start:
-          offset: 43148
-          line: 719
+          offset: 48972
+          line: 773
           column: 1
         end:
-          offset: 43678
-          line: 719
+          offset: 49502
+          line: 773
           column: 531
     - pointer: "/validation_rules/0"
       rule_id: "verify_grade_route"
       identity_kind: "explicit"
-      unit_id: "normative_58544"
+      unit_id: "normative_64368"
       source_span:
         start:
-          offset: 58639
-          line: 762
+          offset: 64463
+          line: 816
           column: 1
         end:
-          offset: 59129
-          line: 762
+          offset: 64953
+          line: 816
           column: 491
     - pointer: "/validation_rules/1"
       rule_id: "reject_invalid_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_58544"
+      unit_id: "normative_64368"
       source_span:
         start:
-          offset: 59130
-          line: 763
+          offset: 64954
+          line: 817
           column: 1
         end:
-          offset: 59752
-          line: 763
+          offset: 65576
+          line: 817
           column: 623
     - pointer: "/validation_rules/2"
       rule_id: "verify_allocator"
       identity_kind: "explicit"
-      unit_id: "normative_58544"
+      unit_id: "normative_64368"
       source_span:
         start:
-          offset: 59753
-          line: 764
+          offset: 65577
+          line: 818
           column: 1
         end:
-          offset: 60274
-          line: 764
+          offset: 66098
+          line: 818
           column: 522
     - pointer: "/validation_rules/3"
       rule_id: "verify_physical_route"
       identity_kind: "explicit"
-      unit_id: "normative_58544"
+      unit_id: "normative_64368"
       source_span:
         start:
-          offset: 60275
-          line: 765
+          offset: 66099
+          line: 819
           column: 1
         end:
-          offset: 60732
-          line: 765
+          offset: 66556
+          line: 819
           column: 458
     - pointer: "/validation_rules/4"
       rule_id: "verify_comparable_mix"
       identity_kind: "explicit"
-      unit_id: "normative_58544"
+      unit_id: "normative_64368"
       source_span:
         start:
-          offset: 60733
-          line: 766
+          offset: 66557
+          line: 820
           column: 1
         end:
-          offset: 61181
-          line: 766
+          offset: 67005
+          line: 820
           column: 449
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1679,27 +1757,27 @@ normative_context:
           column: 266
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40317"
+      unit_id: "normative_46141"
       source_span:
         start:
-          offset: 40317
-          line: 711
+          offset: 46141
+          line: 765
           column: 1
         end:
-          offset: 40357
-          line: 711
+          offset: 46181
+          line: 765
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_58544"
+      unit_id: "normative_64368"
       source_span:
         start:
-          offset: 58544
-          line: 758
+          offset: 64368
+          line: 812
           column: 1
         end:
-          offset: 58566
-          line: 758
+          offset: 64390
+          line: 812
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1708,5 +1786,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e0d09e3c0c137559cc5f57e8df2d9dad2f9e344e02bce7d53682804814676026"
-  generated_content_sha256: "sha256:f9addd1cc82efa7810afda763be4a3cf9d1768a099bbb00f6f57e1f68bfe0db5"
+    sha256: "sha256:037f9bce1370bb052f304c5875ee5819a2a1eaefbc6eb7cd12c18de337872953"
+  generated_content_sha256: "sha256:e4f9469bc14b3d3193961325dfe7b41b7885f0d82c20e4730b9a95047dd0e7b6"
