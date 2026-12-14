@@ -104,7 +104,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `ghg-product-2011`
@@ -119,7 +119,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `ghg-product-2011`
@@ -134,7 +134,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `ghg-product-2011`
@@ -149,7 +149,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `ghg-product-2011`
@@ -164,7 +164,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `ghg-product-2011`
@@ -179,7 +179,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `ghg-product-2011`
@@ -194,7 +194,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `ghg-product-2011`
@@ -209,7 +209,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `ghg-product-2011`
@@ -224,7 +224,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `ghg-product-2011`
@@ -239,7 +239,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `ghg-product-2011`
@@ -272,7 +272,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rental`
 - Sources: `ghg-product-2011`
@@ -287,7 +287,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rental`
 - Sources: `ghg-product-2011`
@@ -302,7 +302,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rental`
 - Sources: `ghg-product-2011`
@@ -317,7 +317,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rental`
 - Sources: `ghg-product-2011`
@@ -340,7 +340,7 @@ One evidenced compatible vehicle for one elapsed hour of maintained contractual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rental`
 - Sources: `ghg-product-2011`
@@ -365,7 +365,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use`
 - Sources: `ghg-product-2011`
@@ -380,7 +380,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use`
 - Sources: `ghg-product-2011`
@@ -395,7 +395,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use`
 - Sources: `ghg-product-2011`
@@ -410,7 +410,7 @@ Unpowered freight stock when traction is supplied as this service; never duplica
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use`
 - Sources: `ghg-product-2011`
@@ -437,7 +437,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use`
 - Sources: `ghg-product-2011`
@@ -452,7 +452,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use`
 - Sources: `ghg-product-2011`
@@ -467,7 +467,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use`
 - Sources: `ghg-product-2011`
@@ -482,7 +482,7 @@ When this exact configuration occurs; otherwise document absence. Use one report
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use`
 - Sources: `ghg-product-2011`
@@ -497,7 +497,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use`
 - Sources: `ghg-product-2011`
@@ -512,7 +512,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use`
 - Sources: `ghg-product-2011`
@@ -533,7 +533,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -548,7 +548,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -563,7 +563,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -578,7 +578,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -593,7 +593,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -608,7 +608,7 @@ When this exact configuration occurs; otherwise document absence. For R134a only
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -623,7 +623,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -638,7 +638,7 @@ Only a LiFePO4 cathode/graphite-anode traction battery in the evidenced pack con
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -653,7 +653,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -668,7 +668,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -693,7 +693,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -708,7 +708,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -723,7 +723,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -738,7 +738,7 @@ Measured discarded LiFePO4 cathode/graphite-anode traction battery pack only, ma
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -753,7 +753,7 @@ When this exact configuration occurs; otherwise document absence. D_U, D_I and D
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -768,7 +768,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -785,7 +785,7 @@ When this exact configuration occurs; otherwise document absence. Record separat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maint`
 - Sources: `ghg-product-2011`
@@ -806,7 +806,7 @@ Conditional actual route: identified steel railway wheelset scrap, after documen
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eol`
 - Sources: `ghg-product-2011`; `unife-rolling-stock-eol-2025`
@@ -821,7 +821,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eol`
 - Sources: `ghg-product-2011`; `unife-rolling-stock-eol-2025`
@@ -836,7 +836,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eol`
 - Sources: `ghg-product-2011`; `unife-rolling-stock-eol-2025`
@@ -851,7 +851,7 @@ Conditional actual route: a documented lead-acid rail auxiliary battery is mecha
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eol`
 - Sources: `ghg-product-2011`; `unife-rolling-stock-eol-2025`
@@ -866,7 +866,7 @@ Conditional actual route: the matching LiFePO4/graphite traction pack is safely 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eol`
 - Sources: `ghg-product-2011`; `unife-rolling-stock-eol-2025`
@@ -881,7 +881,7 @@ When this exact configuration occurs; otherwise document absence. Only actual R1
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eol`
 - Sources: `ghg-product-2011`; `unife-rolling-stock-eol-2025`
@@ -896,7 +896,7 @@ When this exact configuration occurs; otherwise document absence. Only actual th
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eol`
 - Sources: `ghg-product-2011`; `unife-rolling-stock-eol-2025`
@@ -911,7 +911,7 @@ Conditional actual route: measured sodium-hydroxide rail-vehicle wash wastewater
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eol`
 - Sources: `ghg-product-2011`; `unife-rolling-stock-eol-2025`
@@ -926,7 +926,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eol`
 - Sources: `ghg-product-2011`; `unife-rolling-stock-eol-2025`
@@ -941,7 +941,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eol`
 - Sources: `ghg-product-2011`; `unife-rolling-stock-eol-2025`
@@ -966,7 +966,7 @@ When this exact configuration occurs; otherwise document absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eol`
 - Sources: `ghg-product-2011`; `unife-rolling-stock-eol-2025`

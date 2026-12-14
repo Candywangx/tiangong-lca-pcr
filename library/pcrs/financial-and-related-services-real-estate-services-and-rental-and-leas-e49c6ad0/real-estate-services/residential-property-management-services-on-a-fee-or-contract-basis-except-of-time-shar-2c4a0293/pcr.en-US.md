@@ -111,7 +111,7 @@ Metered office/equipment electricity after disjoint attribution; exclude supplie
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
@@ -131,7 +131,7 @@ Actual occupied/reserved office capacity service with original supplier basis; s
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
@@ -151,7 +151,7 @@ Capital item fraction from original manufacture and end-of-life vector, conservi
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
@@ -171,7 +171,7 @@ Actual reservation integral, including attributed idle reserved capacity; one co
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
@@ -191,7 +191,7 @@ Actual bytes over calendar billing interval divided by 10^9; GiB=2^30 bytes. Use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
@@ -211,7 +211,7 @@ Actual attributable staff/necessary participant bus journeys; vehicle km require
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
@@ -231,7 +231,7 @@ Consumed paper mass including failed/reprinted administration; opening lot prior
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
@@ -259,7 +259,7 @@ Original collection and normalization context: per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_service
 - Sources: un-cpc3-2025
@@ -281,7 +281,7 @@ Measured attributable dispatched paper waste; generation and temporary stock rec
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
@@ -309,7 +309,7 @@ Metered actual provider-operated common lighting/pump electricity; separate tena
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_physical
 - Sources: rics-wlc-2024
@@ -329,7 +329,7 @@ Actual supplied common-operation water, excluding tenant independent use and wat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_physical
 - Sources: rics-wlc-2024
@@ -349,7 +349,7 @@ Completed actual cleaning area times passes; supplier vector must cover specifie
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_physical
 - Sources: rics-wlc-2024
@@ -369,7 +369,7 @@ Conditional apartment/joint-estate physical scope: attributed original structure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_physical
 - Sources: rics-wlc-2024
@@ -389,7 +389,7 @@ Conditional site-operation scope: attributable original road fraction with actua
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_physical
 - Sources: rics-wlc-2024
@@ -409,7 +409,7 @@ Conditional owned/common pump operation: capital fraction and actual maintenance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_physical
 - Sources: rics-wlc-2024
@@ -439,7 +439,7 @@ Measured wastewater dispatch to treatment; not equal to all purchased water, and
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_physical
 - Sources: rics-wlc-2024
@@ -467,7 +467,7 @@ Actual confirmed recovered waste paper; match waste_paper IDs and provider scope
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_treatment
 - Sources: ghg-product-2011
@@ -487,7 +487,7 @@ Actual confirmed wastewater treatment matched to common_wastewater; choose purch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_treatment
 - Sources: ghg-product-2011

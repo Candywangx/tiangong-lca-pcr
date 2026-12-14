@@ -113,7 +113,7 @@ Only actual CN user-side grid supply below 1 kV. Meter attributable project elec
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-sna2008-exploration`
@@ -134,7 +134,7 @@ Only actual CN user-side grid supply below 1 kV. Meter attributable project elec
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-sna2008-exploration`
@@ -149,7 +149,7 @@ Conditional purchased report of a specified survey method, area, line spacing an
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_services`
 - Sources: `un-sna2008-exploration`
@@ -170,7 +170,7 @@ Only actual CN user-side grid supply below 1 kV. Meter attributable project elec
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-sna2008-exploration`
@@ -185,7 +185,7 @@ Only actual petroleum diesel in project-owned rigs, generators or transport; mai
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material`
 - Sources: `un-sna2008-exploration`
@@ -200,7 +200,7 @@ Only purchased test-drilling work with identified holes, depth, diameter, techni
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_services`
 - Sources: `un-sna2008-exploration`
@@ -215,7 +215,7 @@ Only supplied treated tap water actually used in drilling or sample cutting; no 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material`
 - Sources: `un-sna2008-exploration`
@@ -230,7 +230,7 @@ Only purchased water-based drilling fluid matching the declared formulation and 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material`
 - Sources: `un-sna2008-exploration`
@@ -247,7 +247,7 @@ Conditional direct withdrawal from an identified river basin, not purchased wate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
 - Sources: `un-sna2008-exploration`
@@ -266,7 +266,7 @@ Only cuttings from water-based drilling actually exported for treatment; declare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
 - Sources: `un-sna2008-exploration`
@@ -281,7 +281,7 @@ Separate fluid exported as waste after solids separation, only when present; dec
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
 - Sources: `un-sna2008-exploration`
@@ -298,7 +298,7 @@ Only demonstrated direct fossil combustion emissions to unspecified outdoor air 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emission`
 - Sources: `un-sna2008-exploration`
@@ -313,7 +313,7 @@ Only independently quantified molecular NO2 emitted to unspecified outdoor air a
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emission`
 - Sources: `un-sna2008-exploration`
@@ -334,7 +334,7 @@ Only actual CN user-side grid supply below 1 kV. Meter attributable project elec
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `jorc2012-reporting`
@@ -349,7 +349,7 @@ One purchased report for an identified sample batch and named analytical methods
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_services`
 - Sources: `jorc2012-reporting`
@@ -370,7 +370,7 @@ Only actual CN user-side grid supply below 1 kV. Meter attributable project elec
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-sna2008-exploration`
@@ -391,7 +391,7 @@ Only actual CN user-side grid supply below 1 kV. Meter attributable project elec
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-sna2008-exploration`
@@ -410,7 +410,7 @@ One complete versioned original covering the declared project, evidence and eval
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_original`
 - Sources: `un-cpc3-exploration`
@@ -431,7 +431,7 @@ Conditional share of actual workstation manufacture and end-of-life, using confi
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equipment`
 - Sources: `un-sna2008-exploration`
@@ -446,7 +446,7 @@ Conditional allocated embodied inventory of the actual rig configuration, with m
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equipment`
 - Sources: `un-sna2008-exploration`
@@ -461,7 +461,7 @@ Conditional actual contracted exploration closure for named holes and pads. Scop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_services`
 - Sources: `un-sna2008-exploration`

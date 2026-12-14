@@ -110,7 +110,7 @@ Only metered research, design, synthesis, prototyping, testing or cultivation ca
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_original_electricity`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -125,7 +125,7 @@ Only actual identified ethanol synthesis, extraction or cleaning reagent in a ma
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ethanol`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -140,7 +140,7 @@ Only weighed 304 sheet actually consumed or irreversibly lost in mechanical prot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -155,7 +155,7 @@ Only actual circuit/device research using an unprocessed wafer; retain measured 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_silicon`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -170,7 +170,7 @@ Only measured glucose in the recorded cultivation or biological pharmaceutical r
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glucose`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -185,7 +185,7 @@ Only weighed agar actually used in recorded artificial-variety culture; other sa
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_agar`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -200,7 +200,7 @@ Only measured laboratory make-up water; distinguish recirculation, discharge, re
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -215,7 +215,7 @@ Only weighed liquid nitrogen for actual preservation of artificially developed v
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_nitrogen`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -234,7 +234,7 @@ Only weighed research solvent waste; retain ethanol/water/contaminant compositio
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ethanol_waste`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -249,7 +249,7 @@ Only actual cultivar research waste, retaining moisture, biomass, agar and biolo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_culture_waste`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -270,7 +270,7 @@ Only actual entitlement, documentation transfer and acceptance jobs; count unsuc
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grant_electricity`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -285,7 +285,7 @@ Only measured printed technical documentation furnished under the grant; electro
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -304,7 +304,7 @@ Output Q counts accepted comparable licensing packages for the declared inventio
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_right_output`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -325,7 +325,7 @@ Only actual contract-owned training, test assistance, documentation updates, new
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_electricity`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -340,7 +340,7 @@ Only actual staff journeys for included technology training/support, using passe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rail`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -361,7 +361,7 @@ Only measured shared laboratory, office, preservation-room or IT electricity; su
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_infra_electricity`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -376,7 +376,7 @@ Only actual reusable configured workstation supporting design, documentation or 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_workstation`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -391,7 +391,7 @@ Only actual reusable centrifuge supporting formulation/cultivation research or a
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_centrifuge`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -406,7 +406,7 @@ Only an actual independently acquired reusable replacement rotor, with separate 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rotor`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -425,7 +425,7 @@ Only a verified R134a-containing preservation unit with evidenced species-specif
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_r134a`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -446,7 +446,7 @@ Conditional named operator rectification stage for characterized compatible solv
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ethanol_recovery`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -461,7 +461,7 @@ Conditional validated operator steam deactivation stage for a characterized comp
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_culture_deactivation`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -476,7 +476,7 @@ Only a separately acquired durable fixed capacity obligation with its own native
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dedicated_capacity`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`

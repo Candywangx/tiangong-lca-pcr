@@ -109,7 +109,7 @@ The physical accommodation carrier enables the transferred right. Collect origin
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_property
 - Sources: ghg-product-2011, rics-wlc-2024
@@ -129,7 +129,7 @@ A distinct repainting event prepares or maintains the property when documented. 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_works
 - Sources: ghg-product-2011, rics-wlc-2024
@@ -149,7 +149,7 @@ The property meter supplies holding or explicitly modeled fulfilment operations.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_operation
 - Sources: ghg-product-2011, rics-wlc-2024
@@ -169,7 +169,7 @@ Potable water crosses the property supply boundary when actually consumed. cp_op
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_operation
 - Sources: ghg-product-2011, rics-wlc-2024
@@ -189,7 +189,7 @@ Delivered district heat is an optional specific heating input. cp_operation reta
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_operation
 - Sources: ghg-product-2011, rics-wlc-2024
@@ -219,7 +219,7 @@ Domestic wastewater leaves the identified property for its actual downstream rou
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_operation
 - Sources: ghg-product-2011, rics-wlc-2024
@@ -247,7 +247,7 @@ A desktop computer supports the seller’s preparation and completion work. cp_c
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_capital
 - Sources: ghg-product-2011
@@ -267,7 +267,7 @@ The seller’s trade office consumes electricity separately from the accommodati
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_trade
 - Sources: ghg-product-2011
@@ -287,7 +287,7 @@ Paper is consumed for actual documents or sales material on a paper-using route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_paper
 - Sources: ghg-product-2011
@@ -307,7 +307,7 @@ A separately procured virtual CPU reservation hosts identified trade processing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_trade
 - Sources: ghg-product-2011
@@ -327,7 +327,7 @@ Separately purchased block storage holds trade data when not bundled in CPU supp
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_trade
 - Sources: ghg-product-2011
@@ -347,7 +347,7 @@ Necessary car journeys support actual inspection, sales or closing, including un
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_trade
 - Sources: ghg-product-2011
@@ -375,7 +375,7 @@ This is the unique accepted completed own-account transfer output. cp_transfer v
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_transfer
 - Sources: ghg-product-2011
@@ -397,7 +397,7 @@ Discarded copy paper leaves office storage for a recorded waste route. cp_waste 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_waste
 - Sources: ghg-product-2011

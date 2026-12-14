@@ -106,7 +106,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_electricity`
 - Sources: `ghg-product-2011`
@@ -125,7 +125,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_schedule_support`
 - Sources: `ghg-product-2011`
@@ -144,7 +144,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_cloud_compute`
 - Sources: `ghg-product-2011`
@@ -163,7 +163,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
@@ -182,7 +182,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_toner`
 - Sources: `ghg-product-2011`
@@ -199,7 +199,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_laptop_manufacture`
 - Sources: `ghg-product-2011`
@@ -218,7 +218,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_rail_travel`
 - Sources: `ghg-product-2011`
@@ -235,7 +235,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_tap_water`
 - Sources: `ghg-product-2011`
@@ -252,7 +252,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_district_heat`
 - Sources: `ghg-product-2011`
@@ -279,7 +279,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `fixed_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_managed_service`
 - Sources: `ghg-product-2011`
@@ -298,7 +298,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
@@ -315,7 +315,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_toner_waste`
 - Sources: `ghg-product-2011`
@@ -340,7 +340,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_follow_electricity`
 - Sources: `ghg-product-2011`
@@ -377,7 +377,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_pulping`
 - Sources: `ghg-product-2011`
@@ -414,7 +414,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_laptop_dismantling`
 - Sources: `ghg-product-2011`
@@ -441,7 +441,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_laptop_waste`
 - Sources: `ghg-product-2011`

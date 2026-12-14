@@ -107,7 +107,7 @@ Car stratum; whole original vehicle manufacture only; includes original battery 
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_asset`
 - Sources: `ec-vehicle-lca-2020`
@@ -127,7 +127,7 @@ Light-van stratum; classification/design evidence required; original manufacture
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_asset`
 - Sources: `ec-vehicle-lca-2020`
@@ -147,7 +147,7 @@ Owned or separately modelled depot; original whole-building vector and original 
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_asset`
 - Sources: `ec-vehicle-lca-2020`
@@ -167,7 +167,7 @@ Separately owned/modelled charging equipment not in a supplier service.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_asset`
 - Sources: `ec-vehicle-lca-2020`
@@ -187,7 +187,7 @@ Rental administration equipment not contained in another supplier vector.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_asset`
 - Sources: `ec-vehicle-lca-2020`
@@ -215,7 +215,7 @@ Metered depot, vehicle charging, maintenance or administration electricity; tag 
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -235,7 +235,7 @@ Gasoline vehicle route and actual supply; fuel purchase is not burned quantity.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -255,7 +255,7 @@ Diesel vehicle route and actual supply.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -275,7 +275,7 @@ CNG vehicle route and actual supply.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -295,7 +295,7 @@ LPG vehicle route and actual supply.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -315,7 +315,7 @@ Fuel-cell vehicle route and actual supply.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -335,7 +335,7 @@ Only evidenced incremental customer pickup/return travel caused by this rental a
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -354,7 +354,7 @@ Reference output; exactly one usable vehicle made available for one elapsed hour
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -371,7 +371,7 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -386,7 +386,7 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -401,7 +401,7 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -416,7 +416,7 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -431,7 +431,7 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -446,7 +446,7 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -461,7 +461,7 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -476,7 +476,7 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -502,7 +502,7 @@ Actual vehicle/depot cleaning water.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -522,7 +522,7 @@ Only when actual formulation matches; other chemicals need new specific cards.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -542,7 +542,7 @@ Actual replacement tyre matched to vehicle; do not reuse for incompatible van ty
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -562,7 +562,7 @@ Actual compatible replacement van tyre.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -582,7 +582,7 @@ Actual replacement oil for applicable engine.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -602,7 +602,7 @@ Replacement only, identified chemistry/capacity; no repeat of original vehicle b
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -622,7 +622,7 @@ Actual external R134a gas supply; stock and installed equipment separate.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -642,7 +642,7 @@ Actual external R1234yf gas supply.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -661,7 +661,7 @@ Actual dispatch of identified waste stream; generation/storage/dispatch/treatmen
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -676,7 +676,7 @@ Actual dispatch of identified waste stream; generation/storage/dispatch/treatmen
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -691,7 +691,7 @@ Actual dispatch of identified waste stream; generation/storage/dispatch/treatmen
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -706,7 +706,7 @@ Actual dispatch of identified waste stream; generation/storage/dispatch/treatmen
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -721,7 +721,7 @@ Actual dispatch of identified waste stream; generation/storage/dispatch/treatmen
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -736,7 +736,7 @@ Actual dispatch of identified waste stream; generation/storage/dispatch/treatmen
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -753,7 +753,7 @@ Actual evidenced species-specific air release across the installed-equipment, un
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -768,7 +768,7 @@ Actual evidenced species-specific air release across the installed-equipment, un
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -791,7 +791,7 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
@@ -808,7 +808,7 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
@@ -825,7 +825,7 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
@@ -842,7 +842,7 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
@@ -859,7 +859,7 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
@@ -876,7 +876,7 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
@@ -893,7 +893,7 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
@@ -910,7 +910,7 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
@@ -931,7 +931,7 @@ Record actual vehicle waste dispatch using the identified vehicle, retirement de
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
@@ -948,7 +948,7 @@ Record actual vehicle waste dispatch using the identified vehicle, retirement de
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`

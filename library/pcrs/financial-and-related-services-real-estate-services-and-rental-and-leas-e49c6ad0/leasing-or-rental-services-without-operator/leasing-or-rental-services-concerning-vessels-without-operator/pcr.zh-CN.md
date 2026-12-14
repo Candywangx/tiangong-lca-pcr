@@ -107,7 +107,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_asset`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -127,7 +127,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_asset`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -147,7 +147,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_asset`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -167,7 +167,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_asset`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -195,7 +195,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -215,7 +215,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -235,7 +235,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -255,7 +255,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -275,7 +275,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -295,7 +295,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -315,7 +315,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -335,7 +335,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -355,7 +355,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -379,7 +379,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -399,7 +399,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -419,7 +419,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -441,7 +441,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -461,7 +461,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -481,7 +481,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -501,7 +501,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -521,7 +521,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -541,7 +541,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -561,7 +561,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -581,7 +581,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -607,7 +607,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -627,7 +627,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -647,7 +647,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -667,7 +667,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -687,7 +687,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -711,7 +711,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -731,7 +731,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -753,7 +753,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -779,7 +779,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -799,7 +799,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -819,7 +819,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -839,7 +839,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -859,7 +859,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -879,7 +879,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -899,7 +899,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -919,7 +919,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -939,7 +939,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -963,7 +963,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -983,7 +983,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -1003,7 +1003,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -1031,7 +1031,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `fixed_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_rental`
 - 来源: `un-cpc3-2025`; `ghg-product-2011`
