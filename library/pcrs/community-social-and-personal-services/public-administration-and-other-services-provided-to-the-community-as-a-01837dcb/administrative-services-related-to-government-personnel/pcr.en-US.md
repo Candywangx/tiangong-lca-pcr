@@ -170,6 +170,15 @@ Accept the same consented case package with recorded proposed first effective st
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_register`
 - Sources: `psc-priority-administration-2025`, `psc-surplus-priority-guide`, `psc-priority-portal-manual`
+- Range: Final dossier handoff completeness
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/case
+  - Basis: One consented dossier per matched final handoff to activation validation. Revisions and repeated contacts are case work, with no additional final transfer. Test per candidate case lineage at the handoff cutoff. Count zero only where the ledger confirms no completed final handoff by that cutoff. The range applies to the linked case state before normalization.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `psc-surplus-priority-guide`
 
 #### Outputs
 
@@ -315,6 +324,15 @@ Measure actual site energy and attribute the observed share for priority registr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `psc-sustainability-2024-25`, `eu-pef-2021`
+- Range: Reconciled residual-pool share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide the allocated shared priority-case office grid kWh before PIMS activation by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `psc-sustainability-2024-25`, `eu-pef-2021`
 
 ###### Metered municipal drinking water supplied to the priority administration office (`priority_admin_tap_water`)
 
@@ -330,6 +348,15 @@ Use observed attributable volume if PIMS serving staff occupy shared office spac
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `psc-sustainability-2024-25`, `eu-pef-2021`
+- Range: Reconciled residual-pool share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: Divide the allocated shared potable water volume for priority office activity before first activation by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Hosted virtual compute for pre-activation PIMS and portal case processing (`pims_case_compute`)
 
@@ -345,6 +372,15 @@ Use provider telemetry for scoped active and shared case work only if actually h
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_platform`
 - Sources: `psc-priority-portal-manual`, `itu-l1410-2024`
+- Range: Reconciled residual-pool share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: vCPU·h/vCPU·h
+  - Basis: Divide the allocated shared pre-activation compute on the same verified virtual instance class and billing interval, excluding direct jobs and reconciling idle and unassigned usage by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
 
 ###### Hosted record storage for pre-activation PIMS case materials (`pims_case_record_storage`)
 
@@ -405,6 +441,15 @@ Use actual print impressions or physical duty time and full life for production/
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `psc-sustainability-2024-25`, `eu-pef-2021`, `itu-l1410-2024`
+- Range: Single asset-stage allocation limit
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: Attributed items per verified priority case printer for this separate stage. Use actual cohort printer impressions or compatible operating hours divided by positive, compatible full-life all-user printer impressions or compatible operating hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`, `itu-l1410-2024`
 
 ###### Administrative office fit-out used by priority file staff (`priority_admin_fitout`)
 
@@ -439,6 +484,15 @@ Distinguish retained evidence and discarded paper, include only confirmed recycl
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `psc-sustainability-2024-25`, `eu-pef-2021`
+- Range: Documented paper discard balance
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the verified discarded fraction of priority registration working paper by independently reconciled matching paper issued to the same work, on a common dry paper substrate basis. Include opening paper actually used, exclude returns and reconcile retained and sent records. Weigh or adjust separately for added toner, moisture, binding or contamination. Numeric zero requires a confirmed non-discard disposition.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `psc-sustainability-2024-25`, `eu-pef-2021`
 
 ###### Waste office laptop sent to documented electronics treatment (`priority_case_laptop_waste`)
 
@@ -454,6 +508,14 @@ Assign measured asset treatment or a traceable relevant life-end scenario when t
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `psc-sustainability-2024-25`, `eu-pef-2021`, `itu-l1410-2024`
+- Range: Provisional bare office laptop mass screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 1
+  - Upper: 3.5
+  - Unit: kg/item
+  - Basis: Per complete priority casework office laptop with its integral battery and no accessories, shipment packaging or other electronics. Screening assumes a 0.2–0.6 kg battery plus 0.8–2.9 kg of display, enclosure, boards and other internals for ordinary office portables. Replace with the exact model or receiving weight. Use actual records for other device classes and separately removed batteries.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ## 7. Allocation and Co-product Handling
 

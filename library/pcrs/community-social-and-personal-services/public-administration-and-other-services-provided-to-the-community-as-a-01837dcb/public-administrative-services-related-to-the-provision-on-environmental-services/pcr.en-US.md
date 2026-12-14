@@ -188,9 +188,9 @@ Use the same linked decision dossier at issue preparation and retain separate at
 
 ###### Uncoated office copy paper (`office_copy_paper`)
 
-Apply where activity records actually show this paper is used in preparing and issuing the signed instrument. Record measured consumption, including spoiled sheets, no later than the issue gate.
+Apply where activity records actually show this paper is used in preparing and issuing the signed instrument. Record measured consumption, including spoiled sheets, no later than the issue gate. Link this mass flow only for actual uncoated copy stock procured for the case. Check the supplier paper grade and use the plant production boundary. Include delivery separately when outside the linked dataset.
 
-- Selected flow: Uncoated office copy paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity calculated from `cp_dispatch` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -200,6 +200,14 @@ Apply where activity records actually show this paper is used in preparing and i
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dispatch`
 - Sources: `eu-pef-2021`, `epa-award-documentation`
+- Range: Provisional ordinary uncoated office sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.004223
+  - Upper: 0.006237
+  - Unit: kg/sheet
+  - Basis: Per blank A4 or US Letter office sheet, assuming ordinary copy stock of 70–100 g/m² and using sheet area times grammage divided by 1,000. Verify actual area and stock grammage or weigh sheets. Count physical sheets regardless of printed sides.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Letter postal delivery service (`official_letter_dispatch`)
 
@@ -255,6 +263,15 @@ Use metered activity electricity or a matched occupancy share of building grid s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_premises`
 - Sources: `eu-pef-2021`
+- Range: Reconciled residual-pool share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide the allocated shared case-support tenancy grid kWh reconciled to the office meter by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Potable tap water (`office_tap_water`)
 
@@ -270,6 +287,15 @@ Include metered office use or the matched occupancy-related share of the potable
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_premises`
 - Sources: `eu-pef-2021`
+- Range: Reconciled residual-pool share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: Divide the allocated shared potable water volume within the grant office tenancy meter and actual occupancy period by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Data centre grid electricity (`data_centre_grid_electricity`)
 
@@ -285,6 +311,15 @@ When a case system uses an included hosting service, measure its attributed elec
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_digital`
 - Sources: `itu-l1410-2024`, `eu-pef-2021`
+- Range: Reconciled residual-pool share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide the allocated shared provider electricity kWh after separating electricity already included in an external hosting bundle by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`, `eu-pef-2021`
 
 ###### Packet data transmission service (`administrative_packet_data`)
 
@@ -315,6 +350,15 @@ Model the applicable asset life-cycle inventory times the verified share of attr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`, `eu-pef-2021`
+- Range: Single asset-stage allocation limit
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: Attributed items per verified grant-office notebook for this separate stage. Use actual cohort device-service hours divided by positive, compatible full-life all-user device-service hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`, `itu-l1410-2024`
 
 ###### Office building (`office_building_capital`)
 
@@ -364,6 +408,15 @@ Attribute actual segregated waste paper to the relevant administrative activity 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
 - Sources: `eu-pef-2021`
+- Range: Documented paper discard balance
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the verified discarded fraction of actual award dispatch and office paper by independently reconciled matching paper issued to the same work, on a common dry paper substrate basis. Include opening paper actually used, exclude returns and reconcile retained and sent records. Weigh or adjust separately for added toner, moisture, binding or contamination. Numeric zero requires a confirmed non-discard disposition.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ## 7. Allocation and Co-product Handling
 

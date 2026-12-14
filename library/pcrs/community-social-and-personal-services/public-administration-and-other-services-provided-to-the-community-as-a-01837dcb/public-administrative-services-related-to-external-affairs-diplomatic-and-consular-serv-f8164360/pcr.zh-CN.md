@@ -179,6 +179,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_eligibility`
 - 来源：`ircc-document-types`, `gac-consular-2024-25`, `gac-consular-2025-26`
+- 数量范围：最终案卷交接完整性
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：item/case
+  - 基准：每次匹配的首次签发移交计一件最终核验授权。资格核验返工及报废证件册另计。 按案卷交接截止点的候选案件谱系逐件校验。台账确认截至该时点尚未完成最终交接时才记零。此范围用于归一化前的案件状态。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`ircc-document-types`
 
 ### 过程：驻外授权、文件制发及首次正式可取得（`etd_issue`）
 
@@ -218,9 +227,9 @@ sync_with: pcr.en-US.md
 
 ###### 实际案件工作印件用 A4 非涂布办公纸（`working_office_paper`）
 
-仅在办案准备确实消耗 A4 工作纸时记录。其数量及处理与供应旅行文件库存及其他已计量纸规格分开。
+仅在办案准备确实消耗 A4 工作纸时记录。其数量及处理与供应旅行文件库存及其他已计量纸规格分开。仅对案件实际采购的未涂布复印纸按质量关联此流。核实供应商纸种并采用工厂生产边界。关联数据集未覆盖的送达环节单独计入。
 
-- 选定流：实际案件工作印件用 A4 非涂布办公纸
+- 选定流：复印纸 `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - 流属性/单位：质量 / kg
 - 数量规则：按 `cp_media` 取得每参考流可归属量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -230,6 +239,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_media`
 - 来源：`gac-consular-2024-25`, `eu-pef-2021`
+- 数量范围：常规未涂布办公纸单张质量暂估
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：0.004366
+  - 上限：0.006237
+  - 单位：kg/sheet
+  - 基准：每张空白 A4 办公纸，假定常规复印纸定量为 70–100 g/m²，由单张面积乘定量并除以 1,000。核实实用规格和纸张定量，或直接称量。计实际纸张，不按印面计量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ###### 实际案件打印用黑色激光打印碳粉（`working_black_toner`）
 
@@ -296,6 +313,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_media`
 - 来源：`ircc-document-types`, `gac-2026-mission-sustainability`, `eu-pef-2021`
+- 数量范围：受控证件册报废平衡
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：报废证件册质量除以案件环节同一领用库存批次独立核定且为正的质量。统一用损坏前库存质量口径，或将新增水分、标签及附着物单列称量。核对期初库存、新领用、已签发、留存及退回册。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 进入有据废纸处理的废弃案件用非涂布纸（`case_working_paper_waste`）
 
@@ -311,6 +337,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_media`
 - 来源：`gac-2026-mission-sustainability`, `eu-pef-2021`
+- 数量范围：有凭证的废纸平衡
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：用已核实的专用证件册之外的领事案件工作用纸废弃分量除以同一工作独立核对的用纸量，统一为干纸基材。计入实际使用的期初用纸，扣除退回量，核对存档件及寄发件。新增碳粉、水分、装订或混杂物另称量或校正。只有证实未废弃去向时方可记零。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ### 过程：驻外公用资源、物流、数字和设备支持（`etd_support`）
 
@@ -347,6 +382,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_site`
 - 来源：`gac-results-2025-26`, `gac-2026-mission-sustainability`, `eu-pef-2021`
+- 数量范围：已核对的剩余资源池份额
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：将分配的共享使团电网购入千瓦时，与光伏自用及外送分开核对除以同口径独立记录的剩余总量。先从资源量和分配动因中扣除直接归属用途。核实余额为正，场址或供应方、时期、阶段及单位相容，且核对非案件及未分配用量。单列不重叠的直接用量。零表示有记录的零份额。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 办案设施使用的场址光伏自用电力（`mission_solar_self_use`）
 
@@ -362,6 +406,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_site`
 - 来源：`gac-results-2025-26`, `gac-2026-mission-sustainability`, `eu-pef-2021`
+- 数量范围：光伏电量平衡
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：归属直接光伏自用电量除以同装置同时段实测且为正的交流光伏发电量，核对外送、直接归属及相容负荷。仅在无期初储能净释放、电网充电或分母混入其他电源时应用。存在储能时按充电来源和相容时段追踪光伏电量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 交付界内驻外办公室的实测市政饮用水（`mission_potable_water`）
 
@@ -377,6 +430,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_site`
 - 来源：`gac-results-2025-26`, `gac-2026-mission-sustainability`, `eu-pef-2021`
+- 数量范围：已核对的剩余资源池份额
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：m³/m³
+  - 基准：将分配的共享案件服务使团办公区域饮用水体积，排除独立供水或有记录的非案件直接用途除以同口径独立记录的剩余总量。先从资源量和分配动因中扣除直接归属用途。核实余额为正，场址或供应方、时期、阶段及单位相容，且核对非案件及未分配用量。单列不重叠的直接用量。零表示有记录的零份额。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 驻外办案使用的固定网络语音通话服务（`authority_fixed_voice_service`）
 
@@ -437,6 +499,15 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`gac-results-2025-26`, `gac-2026-mission-sustainability`, `itu-l1410-2024`
+- 数量范围：单台资产阶段分配上限
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：item/item
+  - 基准：每台核实的领事笔记本电脑在该独立寿命阶段的归属台数。用队列实际设备服务小时除以同口径且为正的全寿命所有用户设备服务小时。每次拆分资产或阶段均核对所有用户总量。逐台计算后再合计案件用量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`, `itu-l1410-2024`
 
 ###### 实际领事案件介质处理使用的办公激光打印机（`case_office_printer`）
 
@@ -486,6 +557,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`gac-2026-mission-sustainability`, `eu-pef-2021`, `itu-l1410-2024`
+- 数量范围：裸机办公笔记本质量暂估筛查
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：1
+  - 上限：3.5
+  - 单位：kg/item
+  - 基准：每台带内置电池的完整使团经办办公笔记本，不含附件、运输包装及其他电子设备。普通办公便携设备筛查假定电池 0.2–0.6 kg，屏幕、机壳、电路板及其他内部件合计 0.8–2.9 kg。以实际型号或接收称重替代。其他设备类别及单独拆除的电池采用实际记录。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ## 7. 分配与共产品处理
 

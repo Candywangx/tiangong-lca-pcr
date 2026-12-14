@@ -160,7 +160,16 @@ Include only confirmed fuel supplied for physical pre-grant investigation. Resol
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_survey`
-- Sources: `jica-ta-khmau-survey-final`, `eu-pef-2021`
+- Sources: `jica-ta-khmau-survey-final`, `eu-pef-2021`, `ipcc-energy-2006`
+- Range: Gas/diesel oil net calorific value interval
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 41.4
+  - Upper: 43.3
+  - Unit: MJ/kg
+  - Basis: Compare the recorded or supplier-certified net calorific value per kg of petroleum gas/diesel oil using IPCC Table 1.2 as a fallback. Convert consumed litres with supplier batch density at the matched reference temperature. Confirm fuel type and keep blended and other fuels in separate conversion records. Derive the litre quantity from the rig fuel ledger.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
 
 #### Outputs
 
@@ -185,7 +194,7 @@ Transfer the used attributable report with the survey record and version. Combin
 
 ###### Carbon dioxide, fossil, to air (`survey_rig_fossil_co2`)
 
-This exchange records fossil CO₂ to air from actual in-scope survey rig combustion. Use measured emissions or actual consumed fuel and a documented compatible factor. For every other applicable combustion emission, check whether it is already covered by the selected full process, requires a separate elementary exchange, or is inapplicable with documented evidence. Check at least CH₄ and N₂O and assess other relevant combustion emissions against the study scope. Keep upstream fuel supply separate from direct combustion, and use a complete supplier process once when its coverage is documented. Never use missing emissions evidence as a zero. Use the selected Tiangong flow when the inventory supports classifying the release as emissions to air, unspecified. Where the case records substantiate a more specific air compartment, select and document the corresponding verified Tiangong flow for the produced dataset.
+This exchange records fossil CO₂ to air from actual in-scope survey rig combustion. Use measured emissions or actual consumed fuel and a documented compatible factor. For every other applicable combustion emission, check whether it is already covered by the selected full process, requires a separate elementary exchange, or is inapplicable with documented evidence. Check at least CH₄ and N₂O and assess other relevant combustion emissions against the study scope. Keep upstream fuel supply separate from direct combustion, and use a complete supplier process once when its coverage is documented. Never use missing emissions evidence as a zero. Use the selected Tiangong flow when the inventory supports classifying the release as emissions to air, unspecified. Where the case records substantiate a more specific air compartment, select and document the corresponding verified Tiangong flow for the produced dataset. The selected elementary flow covers directly emitted fossil CO₂ in kg to unspecified air (ILCD category 1.3.4). Keep any biogenic contribution and verified more specific compartments separate.
 
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
@@ -196,7 +205,16 @@ This exchange records fossil CO₂ to air from actual in-scope survey rig combus
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_survey`
-- Sources: `jica-ta-khmau-survey-final`, `epa-ghg-hub-2024`
+- Sources: `jica-ta-khmau-survey-final`, `epa-ghg-hub-2024`, `ipcc-energy-2006`
+- Range: IPCC fossil CO₂ factor interval on an NCV basis
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 72600
+  - Upper: 74800
+  - Unit: kg CO₂/TJ
+  - Basis: Use Table 3.3.1 Industry Diesel only for a confirmed off-road mobile survey rig burning petroleum diesel under a compatible fallback method. Multiply consumed L by observed density kg/L and net calorific MJ/kg, then by the applicable kg/TJ divided by 1,000,000. Subdivide blends by carbon source. Prefer compatible local measurements or factors. Check CH₄, N₂O, any urea-derived CO₂ and other relevant emissions separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
 
 ### Process: Project grant appraisal, approvals and bilateral alignment (`grant_appraisal`)
 
@@ -252,6 +270,15 @@ Pass the reviewed final project identity and linked approvals to agreement execu
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_appraisal`
 - Sources: `jica-project-grant-cycle`, `jica-mef-ta-khmau-execution`
+- Range: Final dossier handoff completeness
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/case
+  - Basis: One matching final approved dossier per handoff to execution. Reconcile the sender and recipient records by version. Track updated or unsuccessful appraisal work separately. Test per candidate case lineage at the handoff cutoff. Count zero only where the ledger confirms no completed final handoff by that cutoff. The range applies to the linked case state before normalization.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `jica-project-grant-cycle`
 
 ### Process: First authorized bilateral agreement execution (`grant_execution`)
 
@@ -273,6 +300,15 @@ Receive the same approved execution file at its recorded version. Preserve linke
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_appraisal`
 - Sources: `jica-project-grant-cycle`, `jica-mef-ta-khmau-execution`
+- Range: Final dossier handoff completeness
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/case
+  - Basis: One matching final approved dossier per handoff to execution. Reconcile the sender and recipient records by version. Track updated or unsuccessful appraisal work separately. Test per candidate case lineage at the handoff cutoff. Count zero only where the ledger confirms no completed final handoff by that cutoff. The range applies to the linked case state before normalization.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `jica-project-grant-cycle`
 
 #### Outputs
 
@@ -403,6 +439,15 @@ Distinguish each JICA, recipient or commissioned-provider site and electricity m
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `jica-organization-environment`, `eu-pef-2021`
+- Range: Reconciled residual-pool share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide the allocated shared electricity kWh from each separate grant case office meter by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `jica-organization-environment`, `eu-pef-2021`
 
 ###### Externally supplied meeting-room occupancy for grant casework (`grant_meeting_room`)
 
@@ -448,6 +493,15 @@ Measure attributable stored data size and retention time through the boundary, i
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ict`
 - Sources: `itu-l1410-2024`
+- Range: Reconciled residual-pool share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: GB·h/GB·h
+  - Basis: Divide the allocated shared case storage capacity-time through initial execution on the same delivered storage service and accounting basis, separating replica and reserve coverage by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
 
 ###### Laptop computer used by grant caseworkers (`grant_case_laptop`)
 
@@ -463,6 +517,15 @@ Assign production and other documented life-stage shares from the asset’s full
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`, `eu-pef-2021`
+- Range: Single asset-stage allocation limit
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: Attributed items per verified grant casework laptop for this separate stage. Use actual cohort device-use hours divided by positive, compatible full-life all-user device-use hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`, `itu-l1410-2024`
 
 ###### GNSS survey receiver used in commissioned topographic work (`grant_survey_gnss`)
 
@@ -497,6 +560,15 @@ Include attributable collected grant paper sent for the documented recycling rou
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `jica-organization-environment`, `eu-pef-2021`
+- Range: Documented paper discard balance
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the verified discarded fraction of administrative grant working paper by independently reconciled matching paper issued to the same work, on a common dry paper substrate basis. Include opening paper actually used, exclude returns and reconcile retained and sent records. Weigh or adjust separately for added toner, moisture, binding or contamination. Numeric zero requires a confirmed non-discard disposition.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `jica-organization-environment`, `eu-pef-2021`
 
 ###### Waste laptop computer delivered for documented treatment (`grant_laptop_waste`)
 
@@ -512,6 +584,14 @@ Allocate only the disjoint treatment stage, once, from verified physical waste o
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`, `eu-pef-2021`
+- Range: Provisional bare office laptop mass screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 1
+  - Upper: 3.5
+  - Unit: kg/item
+  - Basis: Per complete grant administration laptop with its integral battery and no accessories, shipment packaging or other electronics. Screening assumes a 0.2–0.6 kg battery plus 0.8–2.9 kg of display, enclosure, boards and other internals for ordinary office portables. Replace with the exact model or receiving weight. Use actual records for other device classes and separately removed batteries.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -545,7 +625,7 @@ Allocate only the disjoint treatment stage, once, from verified physical waste o
 | calc_first_signing | Reference output | N = count of distinct eligible case keys with first completed bilateral G/A execution in the declared cohort. E/N, duplicates, later actions and unresolved cases contribute zero to N. | Case registry, first bilateral execution evidence and initial agreement versions | items of first executed G/A | jica-mef-ta-khmau-execution, jica-project-grant-cycle |
 | calc_pool_share | Each shared resource stage and provider | Case-allocated quantity = total pool quantity × case physical activity / all-use physical activity. Match period, provider, stage and unit. Reconcile all allocations and separately documented residual with pool total. | Actual field/review hours, matched site and trip activity, other beneficiaries and provider workloads | Physical allocated quantity per resource type | eu-pef-2021, jica-ta-khmau-survey-final, itu-l1410-2024 |
 | calc_work_bridge | Each case-linked resource ledger | Within matching physical units, recognized closed-family work = opening eligible unfinished work + observed newly accrued work − documented closing unfinished work, with exclusions and corrections separately reconciled. For completed cohort use exact same case lineage across periods and explicit support share; bridge a resource only once. | Period activity and case open, completed, withdrawn, declined and pending reconciliations | Eligible resources by consumption time and attributed outcome cohort, with no-output branches | jica-project-grant-cycle, eu-pef-2021 |
-| calc_route_quantities | Observed travel, sampled fuel, paper and resource units | Passenger-km = sum of occupied distance in km × observed travelers by mode/class. Room-nights = consumed rooms × nights. For paper conversion kg = sheets × sheet area in m² × grammage in g/m² / 1000. For direct rig CO₂ use attributable fuel liters × factor in kg CO₂/L or a documented unit chain. Convert each separate input and output with a traced record and in-scope supplier field. | Observed trip legs/actual occupancy, paper specification, and consumed fuel amount and method-compatible factors | Passenger-km, room-night, kg of paper, kg CO₂, compatible quantities per exchange | epa-ghg-hub-2024, eu-pef-2021, jica-ta-khmau-survey-final, jica-organization-environment |
+| calc_route_quantities | Observed travel, sampled fuel, paper and resource units | Passenger-km = sum of occupied distance in km × observed travelers by mode/class. Room-nights = consumed rooms × nights. For paper conversion kg = sheets × sheet area in m² × grammage in g/m² / 1000. For direct off-road mobile rig fossil CO₂, use attributed consumed L × actual density kg/L × compatible net calorific value MJ/kg × applicable kg CO₂/TJ ÷ 1,000,000 when modelling petroleum diesel with an energy-based factor. Use applicable local factors or verified measurements if available. A delivered-liter ledger must first be reconciled to consumption. Check other applicable rig emissions separately. Convert each separate input and output with a traced record and in-scope supplier field. | Observed trip legs/actual occupancy, paper specification, and consumed fuel amount and method-compatible factors | Passenger-km, room-night, kg of paper, kg CO₂, compatible quantities per exchange | epa-ghg-hub-2024, eu-pef-2021, jica-ta-khmau-survey-final, jica-organization-environment, ipcc-energy-2006 |
 | calc_stage_life | Documented equipment or venue stage | Case stage quantity = disjoint stage total quantity × in-boundary case physical use / complete-life physical use. Match asset, unit, lifecycle stage, all users and actual or justified expected complete life. Do not substitute a year for full useful life. | Asset/venue stage quantity, documented lifetime and complete workload, and case usage | Allocated production/service/replacement/treatment amount per case and stage | itu-l1410-2024, eu-pef-2021 |
 | calc_normalized_inventory | Every inventory exchange except fixed reference output | Result per agreement = (closed service-family direct plus nonoverlapping allocated quantity) / N. Include explicitly reconciled closed no-output work. Positive N and material pools sufficiently complete are required; the reference output is one item. | Direct and allocated totals from all matched providers, no-output ledger, first G/A N | One exchange quantity with physical unit per G/A | eu-pef-2021, jica-mef-ta-khmau-execution |
 
@@ -592,3 +672,4 @@ Allocate only the disjoint treatment stage, once, from verified physical waste o
 | eu-pef-2021 | standard | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | Corrected Recommendation (EU) 2021/2279, Annex I §§3.2.1, 4.4.2–4.4.4 and 4.5. Functional unit, electricity, transport, capital goods and physical allocation methods. No numerical data reuse. |
 | epa-ghg-hub-2024 | method_factor | https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf | US EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024, PDF pp. 2–3, Tables 2 and 5. Illustrates separate fossil CO₂ and non-road CH₄ and N₂O factor bases. Match the actual rig category, fuel, units, geography and period using applicable evidence. This US source supplies no default factor for overseas survey work. |
 | itu-l1410-2024 | standard | https://www.itu.int/rec/T-REC-L.1410-202411-I/en | ITU-T L.1410 (November 2024), §§7.2.3.5 and 7.3.3.9. ICT equipment and provider activities in stated lifecycle boundaries. |
+| ipcc-energy-2006 | method_factor | IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1 Table 1.2 and Chapter 3 §3.3 and Table 3.3.1, printed p. 3.36. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf) | Fallback gas/diesel oil NCV range and industrial off-road mobile diesel CO₂ factor interval. The off-road defaults are based on European machinery. Use case-relevant evidence for local applicability, and verify the rig class, fuel and coverage of all applicable direct emissions. |

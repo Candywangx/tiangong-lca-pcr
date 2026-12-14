@@ -133,9 +133,9 @@ Match the authority intake dossier to the original application lineage, includin
 
 ###### US Letter uncoated paper for examiner working prints (`exam_office_paper`)
 
-Include agency paper for actually logged examination prints or in-gate notices. Keep paper filed or printed by applicants outside the authority purchase inventory. Document any matter-specific government digitization of received submissions separately.
+Include agency paper for actually logged examination prints or in-gate notices. Keep paper filed or printed by applicants outside the authority purchase inventory. Document any matter-specific government digitization of received submissions separately. Link this mass flow only for actual uncoated copy stock procured for the case. Check the supplier paper grade and use the plant production boundary. Include delivery separately when outside the linked dataset.
 
-- Selected flow: US Letter uncoated paper for examiner working prints
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from `cp_media` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -145,6 +145,14 @@ Include agency paper for actually logged examination prints or in-gate notices. 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `uspto-design-guide`, `uspto-egrant-rule`, `eu-pef-2021`
+- Range: Provisional ordinary uncoated office sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.004223
+  - Upper: 0.006032
+  - Unit: kg/sheet
+  - Basis: Per blank US Letter office sheet, assuming ordinary copy stock of 70–100 g/m² and using sheet area times grammage divided by 1,000. Verify actual area and stock grammage or weigh sheets. Count physical sheets regardless of printed sides.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Black laser-printer toner for examination prints (`exam_black_toner`)
 
@@ -160,6 +168,15 @@ Attribute actual toner depletion to tagged print jobs using device, cartridge an
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `uspto-design-guide`, `uspto-egrant-rule`, `eu-pef-2021`
+- Range: Cartridge depletion reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Attributed examination-job toner kg divided by positive independently established toner depleted from the same cartridge or matched cartridge pool during the same interval. Separate packaging, untransferred toner and test prints. Reconcile all other jobs and unattributed loss. Use same-basis empty/full cartridge measurements or recorded gross depletion adjusted for remaining toner.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Paper envelope used for a pre-issue Office action (`action_envelope`)
 
@@ -194,6 +211,15 @@ The claim text and drawings used for allowance, recorded examination and allowed
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_exam`
 - Sources: `uspto-mpep-1500`, `us-code-title35`, `uspto-designvision`
+- Range: Final dossier handoff completeness
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/case
+  - Basis: One final allowed dossier per matched transfer to issue. Link the same case and version to the receipt. Track corrections and never-issued work separately. Test per candidate case lineage at the handoff cutoff. Count zero only where the ledger confirms no completed final handoff by that cutoff. The range applies to the linked case state before normalization.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `uspto-mpep-1500`
 
 ##### Waste flows
 
@@ -211,6 +237,15 @@ Account for waste from actual in-gate print rework using measured mass or an evi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `uspto-egrant-rule`, `uspto-par2021`, `eu-pef-2021`
+- Range: Documented paper discard balance
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the verified discarded fraction of examiner working prints by independently reconciled matching paper issued to the same work, on a common dry paper substrate basis. Include opening paper actually used, exclude returns and reconcile retained and sent records. Weigh or adjust separately for added toner, moisture, binding or contamination. Numeric zero requires a confirmed non-discard disposition.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `uspto-egrant-rule`, `eu-pef-2021`
 
 ### Process: Electronic grant compilation and first authorized availability (`design_issue`)
 
@@ -272,6 +307,15 @@ Reconcile site purchase and landlord submeter scope. Assign relevant office end-
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_office`
 - Sources: `uspto-par2021`, `eu-pef-2021`
+- Range: Reconciled residual-pool share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide the allocated shared USPTO examination office grid kWh reconciled to the landlord or site meter by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`, `uspto-par2021`
 
 ###### Natural gas consumed by an in-boundary office heating boiler (`office_gas_heat_input`)
 
@@ -287,6 +331,15 @@ Record only when the actual location’s heating gas and boiler are in scope. At
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_office`
 - Sources: `uspto-par2021`, `eu-pef-2021`
+- Range: Reconciled residual-pool share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: MJ/MJ
+  - Basis: Divide the allocated shared office boiler gas input in MJ net calorific value reconciled against the boiler gas supply meter, with other gas appliances and losses separated by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `uspto-par2021`, `eu-pef-2021`
 
 ###### Hosted virtual CPU time for design prior-art search processing (`design_search_vcpu`)
 
@@ -377,6 +430,15 @@ Assign the actual examiner equipment's manufacturing and upkeep over full useful
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `uspto-afr2025`, `uspto-par2021`, `itu-l1410-2024`
+- Range: Single asset-stage allocation limit
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: Attributed items per verified examiner laptop for this separate stage. Use actual cohort active assigned-work hours divided by positive, compatible full-life all-user active assigned-work hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`, `itu-l1410-2024`
 
 ###### Physical rack server providing in-scope patent platform service (`docket_server_asset`)
 
@@ -426,12 +488,20 @@ If not embedded in the selected device dataset, allocate documented end-of-life 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `uspto-par2021`, `eu-pef-2021`, `itu-l1410-2024`
+- Range: Provisional bare office laptop mass screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 1
+  - Upper: 3.5
+  - Unit: kg/item
+  - Basis: Per complete examiner office laptop with its integral battery and no accessories, shipment packaging or other electronics. Screening assumes a 0.2–0.6 kg battery plus 0.8–2.9 kg of display, enclosure, boards and other internals for ordinary office portables. Replace with the exact model or receiving weight. Use actual records for other device classes and separately removed batteries.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ##### Elementary flows
 
 ###### Carbon dioxide, fossil, emitted to air by office boiler combustion (`office_gas_co2`)
 
-For independently modeled in-boundary gas combustion, use documented attributed fuel consumption and technology or fuel specific factors for fossil CO₂. Other material emitted constituents require separate rows. Use this elementary flow in kg for fossil CO₂ emitted to unspecified air. When the release compartment is documented more specifically, use a verified flow for that compartment. Check the separately modelled activity for other material combustion emissions and account for each in a distinct exchange or in the complete process that covers it.
+For independently modeled in-boundary gas combustion, use documented attributed fuel consumption and technology or fuel specific factors for fossil CO₂. Other material emitted constituents require separate rows. Use this elementary flow in kg for fossil CO₂ emitted to unspecified air. When the release compartment is documented more specifically, use a verified flow for that compartment. Check the separately modelled activity for other material combustion emissions and account for each in a distinct exchange or in the complete process that covers it. The selected elementary flow covers directly emitted fossil CO₂ in kg to unspecified air (ILCD category 1.3.4). Keep any biogenic contribution and verified more specific compartments separate.
 
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
@@ -442,7 +512,16 @@ For independently modeled in-boundary gas combustion, use documented attributed 
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_office`
-- Sources: `uspto-par2021`, `eu-pef-2021`
+- Sources: `uspto-par2021`, `eu-pef-2021`, `ipcc-energy-2006`
+- Range: IPCC fossil CO₂ factor interval on an NCV basis
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg CO₂/TJ
+  - Basis: Use the Natural Gas line in Table 2.4 only for the independently modelled commercial/institutional stationary boiler burning fossil natural gas. Multiply the actual attributed MJ of gas on a net calorific basis by the applicable kg/TJ and divide by 1,000,000. Use site- and fuel-specific factors if documented. Check CH₄, N₂O and other material species independently.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
 
 ## 7. Allocation and Co-product Handling
 
@@ -475,7 +554,7 @@ For independently modeled in-boundary gas combustion, use documented attributed 
 | original_grant_count | reference flow denominator | N = count of distinct original U.S. Chapter 16 design patent eGrants first actually issued and officially available in the selected completion cohort by patent number and original case lineage. N = 0 gives no per-grant inventory result. | Issuer case and official release ledger, distinct authorization and first availability events | N in item | us-code-title35, uspto-egrant-rule, uspto-case-d1143471 |
 | period_reconcile | cross-period authority and provider work | Reconcile each physical exchange by opening linked activity + period new activity = activity assigned to the eligible completed cohort + closed non-output/ineligible activity + closing still-open linked activity. Identify unrelated or unresolved quantities separately against total resources. Assign case-specific prior correction work at first qualifying completion without changing the original observation intervals. | Period and application-level quantities, status transitions and first official release | Physical quantities in matched periods classified to disposition | uspto-design-guide, uspto-mpep-1500, eu-pef-2021 |
 | shared_scope_quantity | common case and provider workload | For each pool and compatible interval, attributable quantity = observed pool quantity × physically relevant cohort driver / complete matched user driver. Link multipurpose searches and update/caching work to all physically served groups. Subdivide when duty, technology or measured unit differs. Keep compatible units and reconcile independently measured share, allocated share and reported residual to the total. | Case and non-case activity, workload and physical meter/provider logs | Physical exchange quantity attributable to issued case cohort | uspto-designvision, uspto-afr2025, eu-pef-2021, itu-l1410-2024 |
-| measure_exchanges | digital, paper and energy flows | Obtain hours from metered duration and documented instance/service class, storage use from capacity integrated over its recorded service window, and transmitted GB from measured traffic within a defined segment. Convert paper sheets using documented area and grammage or direct mass and fuel using compatible billing or heat basis. When gas combustion is direct, multiply attributed gas by the compatible emission factor and avoid double counting in upstream gas supply. | Resource class, usage intervals, bytes, grades, physical source units and documented factors | Converted vCPU·h/GPU·h/GB·h/GB or relevant energy/mass exchange | uspto-par2021, eu-pef-2021, itu-l1410-2024 |
+| measure_exchanges | digital, paper and energy flows | Obtain hours from metered duration and documented instance/service class, storage use from capacity integrated over its recorded service window, and transmitted GB from measured traffic within a defined segment. Convert paper sheets using documented area and grammage or direct mass and fuel using compatible billing or heat basis. When separately modelling direct fossil natural gas combustion in an office boiler, multiply attributed fuel input in MJ on a net calorific basis by the compatible kg CO₂/TJ factor and divide by 1,000,000. Align the supplier heat basis and account for upstream gas and all applicable direct emissions once. | Resource class, usage intervals, bytes, grades, physical source units and documented factors | Converted vCPU·h/GPU·h/GB·h/GB or relevant energy/mass exchange | uspto-par2021, eu-pef-2021, itu-l1410-2024, ipcc-energy-2006 |
 | capital_stage | asset quantity and device retirement | Attributed asset or treatment stage quantity = relevant per-asset stage inventory × cohort use / total compatible all-user full-life use. Match stage and unit of numerator and denominator as physical device time, server delivered capacity-time or fit-out area-time. Reconcile full service with documented projection assumptions, and partition stages and drivers where different equipment ages or coverage require it. | Device, premises and supplier lifetime logs and disjoint stage inventory | Fractional capital item, area or directly associated stage quantity | uspto-par2021, eu-pef-2021, itu-l1410-2024 |
 | output_normalization | one atomic resource at a time | Quantity per reference flow = (case-dedicated quantity + physically allocated shared quantity + allocated relevant asset-stage quantity) / N for each non-overlapping exchange. Use matched case cohorts and units. Keep the authorization at one item and the two internal dossier transfers balanced. | Reconciled quantities, case-linked allocation ledger and unique anchor count | Per-issued-grant atomic exchanges | eu-pef-2021, itu-l1410-2024 |
 
@@ -525,3 +604,4 @@ For independently modeled in-boundary gas combustion, use documented attributed 
 | uspto-par2021 | official_guidance | USPTO Performance and Accountability Report FY 2021, PDF p. 196 (printed p. 192), Facility and lease enhancements and Energy and environmental impact. https://www.uspto.gov/sites/default/files/documents/USPTOFY21PAR.pdf | Historical agency site metering, power and gas, landlord and independent data-center infrastructure. The case-specific location, service technology and allocation require period-matched evidence. |
 | eu-pef-2021 | official_guidance | European Commission Recommendation (EU) 2021/2279, corrected Annex I, §§3.2.1, 4.4.4 and 4.5. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | Functional unit, capital relevance, subdivision and causal physical allocation. Use case-relevant physical quantities. |
 | itu-l1410-2024 | standard | ITU-T Recommendation L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en | Provider, data centre, delivery network and device lifecycle and allocation boundaries that avoid overlapping stages. |
+| ipcc-energy-2006 | method_factor | IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 2 Table 2.4 continued, printed p. 2.21. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf) | Published default factor interval for fossil natural gas in commercial/institutional stationary combustion, in kg CO₂/TJ of net calorific fuel input. |

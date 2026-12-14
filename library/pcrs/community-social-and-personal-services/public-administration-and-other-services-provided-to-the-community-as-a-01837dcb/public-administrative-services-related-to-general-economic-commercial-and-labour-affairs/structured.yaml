@@ -188,10 +188,12 @@ process_inventory:
             ranges: []
         - row_id: exam_office_paper
           role: "US Letter uncoated paper for examiner working prints"
-          name: "US Letter uncoated paper for examiner working prints"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Include agency paper for actually logged examination prints or in-gate notices. Keep paper filed or printed by applicants outside the authority purchase inventory. Document any matter-specific government digitization of received submissions separately."
+          description: "Include agency paper for actually logged examination prints or in-gate notices. Keep paper filed or printed by applicants outside the authority purchase inventory. Document any matter-specific government digitization of received submissions separately. Link this mass flow only for actual uncoated copy stock procured for the case. Check the supplier paper grade and use the plant production boundary. Include delivery separately when outside the linked dataset."
           amount:
             expression: "Attributable quantity from cp_media per reference flow."
             value_mode: "calculated_value"
@@ -206,7 +208,15 @@ process_inventory:
                 - uspto-design-guide
                 - uspto-egrant-rule
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.004223"
+                upper: "0.006032"
+                unit: "kg/sheet"
+                basis: "Per blank US Letter office sheet, assuming ordinary copy stock of 70–100 g/m² and using sheet area times grammage divided by 1,000. Verify actual area and stock grammage or weigh sheets. Count physical sheets regardless of printed sides."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: exam_black_toner
           role: "Black laser-printer toner for examination prints"
           name: "Black laser-printer toner for examination prints"
@@ -227,7 +237,16 @@ process_inventory:
                 - uspto-design-guide
                 - uspto-egrant-rule
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Attributed examination-job toner kg divided by positive independently established toner depleted from the same cartridge or matched cartridge pool during the same interval. Separate packaging, untransferred toner and test prints. Reconcile all other jobs and unattributed loss. Use same-basis empty/full cartridge measurements or recorded gross depletion adjusted for remaining toner."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: action_envelope
           role: "Paper envelope used for a pre-issue Office action"
           name: "Paper envelope used for a pre-issue Office action"
@@ -275,7 +294,16 @@ process_inventory:
                 - uspto-mpep-1500
                 - us-code-title35
                 - uspto-designvision
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/case"
+                basis: "One final allowed dossier per matched transfer to issue. Link the same case and version to the receipt. Track corrections and never-issued work separately. Test per candidate case lineage at the handoff cutoff. Count zero only where the ledger confirms no completed final handoff by that cutoff. The range applies to the linked case state before normalization."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - uspto-mpep-1500
       waste:
         - row_id: exam_print_waste
           role: "Discarded examiner working paper sent to documented paper treatment"
@@ -297,7 +325,17 @@ process_inventory:
                 - uspto-egrant-rule
                 - uspto-par2021
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the verified discarded fraction of examiner working prints by independently reconciled matching paper issued to the same work, on a common dry paper substrate basis. Include opening paper actually used, exclude returns and reconcile retained and sent records. Weigh or adjust separately for added toner, moisture, binding or contamination. Numeric zero requires a confirmed non-discard disposition."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - uspto-egrant-rule
+                  - eu-pef-2021
       elementary:
         []
   - id: design_issue
@@ -378,7 +416,17 @@ process_inventory:
               source_ids:
                 - uspto-par2021
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide the allocated shared USPTO examination office grid kWh reconciled to the landlord or site meter by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+                  - uspto-par2021
         - row_id: office_gas_heat_input
           role: "Natural gas consumed by an in-boundary office heating boiler"
           name: "Natural gas consumed by an in-boundary office heating boiler"
@@ -398,7 +446,17 @@ process_inventory:
               source_ids:
                 - uspto-par2021
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "MJ/MJ"
+                basis: "Divide the allocated shared office boiler gas input in MJ net calorific value reconciled against the boiler gas supply meter, with other gas appliances and losses separated by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - uspto-par2021
+                  - eu-pef-2021
         - row_id: design_search_vcpu
           role: "Hosted virtual CPU time for design prior-art search processing"
           name: "Hosted virtual CPU time for design prior-art search processing"
@@ -524,7 +582,17 @@ process_inventory:
                 - uspto-afr2025
                 - uspto-par2021
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "Attributed items per verified examiner laptop for this separate stage. Use actual cohort active assigned-work hours divided by positive, compatible full-life all-user active assigned-work hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+                  - itu-l1410-2024
         - row_id: docket_server_asset
           role: "Physical rack server providing in-scope patent platform service"
           name: "Physical rack server providing in-scope patent platform service"
@@ -594,7 +662,15 @@ process_inventory:
                 - uspto-par2021
                 - eu-pef-2021
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "1"
+                upper: "3.5"
+                unit: "kg/item"
+                basis: "Per complete examiner office laptop with its integral battery and no accessories, shipment packaging or other electronics. Screening assumes a 0.2–0.6 kg battery plus 0.8–2.9 kg of display, enclosure, boards and other internals for ordinary office portables. Replace with the exact model or receiving weight. Use actual records for other device classes and separately removed batteries."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         - row_id: office_gas_co2
           role: "Carbon dioxide, fossil, emitted to air by office boiler combustion"
@@ -603,7 +679,7 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "For independently modeled in-boundary gas combustion, use documented attributed fuel consumption and technology or fuel specific factors for fossil CO₂. Other material emitted constituents require separate rows. Use this elementary flow in kg for fossil CO₂ emitted to unspecified air. When the release compartment is documented more specifically, use a verified flow for that compartment. Check the separately modelled activity for other material combustion emissions and account for each in a distinct exchange or in the complete process that covers it."
+          description: "For independently modeled in-boundary gas combustion, use documented attributed fuel consumption and technology or fuel specific factors for fossil CO₂. Other material emitted constituents require separate rows. Use this elementary flow in kg for fossil CO₂ emitted to unspecified air. When the release compartment is documented more specifically, use a verified flow for that compartment. Check the separately modelled activity for other material combustion emissions and account for each in a distinct exchange or in the complete process that covers it. The selected elementary flow covers directly emitted fossil CO₂ in kg to unspecified air (ILCD category 1.3.4). Keep any biogenic contribution and verified more specific compartments separate."
           amount:
             expression: "Attributable quantity from cp_office per reference flow."
             value_mode: "calculated_value"
@@ -617,7 +693,17 @@ process_inventory:
               source_ids:
                 - uspto-par2021
                 - eu-pef-2021
-            ranges: []
+                - ipcc-energy-2006
+            ranges:
+              - role: uncertainty_range
+                lower: "54300"
+                upper: "58300"
+                unit: "kg CO₂/TJ"
+                basis: "Use the Natural Gas line in Table 2.4 only for the independently modelled commercial/institutional stationary boiler burning fossil natural gas. Multiply the actual attributed MJ of gas on a net calorific basis by the applicable kg/TJ and divide by 1,000,000. Use site- and fuel-specific factors if documented. Check CH₄, N₂O and other material species independently."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
 allocation_rules:
   - rule_id: design_case_driver
     applies_to: "direct national design application work"
@@ -785,7 +871,7 @@ dataset_production:
         - itu-l1410-2024
     - id: measure_exchanges
       applies_to: "digital, paper and energy flows"
-      rule: "Obtain hours from metered duration and documented instance/service class, storage use from capacity integrated over its recorded service window, and transmitted GB from measured traffic within a defined segment. Convert paper sheets using documented area and grammage or direct mass and fuel using compatible billing or heat basis. When gas combustion is direct, multiply attributed gas by the compatible emission factor and avoid double counting in upstream gas supply."
+      rule: "Obtain hours from metered duration and documented instance/service class, storage use from capacity integrated over its recorded service window, and transmitted GB from measured traffic within a defined segment. Convert paper sheets using documented area and grammage or direct mass and fuel using compatible billing or heat basis. When separately modelling direct fossil natural gas combustion in an office boiler, multiply attributed fuel input in MJ on a net calorific basis by the compatible kg CO₂/TJ factor and divide by 1,000,000. Align the supplier heat basis and account for upstream gas and all applicable direct emissions once."
       inputs:
         - "Resource class"
         - "usage intervals"
@@ -797,6 +883,7 @@ dataset_production:
         - uspto-par2021
         - eu-pef-2021
         - itu-l1410-2024
+        - ipcc-energy-2006
     - id: capital_stage
       applies_to: "asset quantity and device retirement"
       rule: "Attributed asset or treatment stage quantity = relevant per-asset stage inventory × cohort use / total compatible all-user full-life use. Match stage and unit of numerator and denominator as physical device time, server delivered capacity-time or fit-out area-time. Reconcile full service with documented projection assumptions, and partition stages and drivers where different equipment ages or coverage require it."
@@ -926,9 +1013,13 @@ data_sources:
     type: "standard"
     reference: "ITU-T Recommendation L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
     used_for: "Provider, data centre, delivery network and device lifecycle and allocation boundaries that avoid overlapping stages."
+  - id: "ipcc-energy-2006"
+    type: "method_factor"
+    reference: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 2 Table 2.4 continued, printed p. 2.21. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf)"
+    used_for: "Published default factor interval for fossil natural gas in commercial/institutional stationary combustion, in kg CO₂/TJ of net calorific fuel input."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4be9ebc6e2fd7348a8849c7cf4500edce85c99f2464845f86a91bcfdab9823e6"
+  source_sha256: "sha256:bc5b8eb06b685590296087af80f3cc763b412594d34eb9618aac669d1fb67309"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7200"
@@ -979,16 +1070,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33059"
+    - unit_id: "normative_39450"
       family: "allocation"
       span:
         start:
-          offset: 33059
-          line: 447
+          offset: 39450
+          line: 526
           column: 1
         end:
-          offset: 36046
-          line: 456
+          offset: 42437
+          line: 535
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| design_case_driver | direct national design application work | Assign measured staff, equipment, paper, search or release resources directly to the linked case stage when possible. Subdivide resource use shared with utility, plant, trademark, foreign-priority acquisition and other work, including a related continuation or divisional. Preserve attribution of authority work verifying the eligible domestic priority or terminal disclaimer input, without transferring the separate application’s stages. When a material common work package cannot be separated by relevant drivers, disclose the limitation and withhold a qualified case result. | us-code-title35, uspto-mpep-1500, eu-pef-2021 |\n| failed_and_pending | negative branches, rework and period boundaries | Each office and provider ledger retains work for pending, finally rejected, abandoned, withdrawn, duplicate and other non-issuing applications. Final non-grants have zero reference output and keep their share of all shared denominators. A refusal or objection in a case that eventually issues can add linked pre-issue work only once. Reconcile case activity through opening and closing balances, shifting evidenced linked activity to the completion cohort and retaining independent family applications and issues in their own buckets. | us-code-title35, uspto-design-guide, uspto-mpep-1500, eu-pef-2021 |\n| shared_platform_and_office | office, PE2E or related platforms and shared issue work | For each resource pool use scope- and time-matched physical measures, including active staff/equipment time, metered office load, area-time or documented workload by case and entity. Subdivide shared image searches and docket or publication jobs by measured execution or case-attributable image processing. Allocate shared query, cache, updates, reserved or idle functions with documented relevance and full all-user coverage across application outcomes, other agencies or departments as applicable. Prefer measured compute, capacity-time, transmitted data or physical site drivers over counts, fees, days or agency aggregates. Reconcile any residual and disclose effect if meaningful. | uspto-designvision, uspto-afr2025, uspto-par2021, eu-pef-2021, itu-l1410-2024 |\n| capital_complete_life | capital and supplier stages across useful life | Use the case share of the full useful-life service provided by each relevant device, server/network asset and fit-out. Separate manufacture, office operation, repair and replacement, end of life, and hosting service stages. Include documented observed and prospective use for all users and reserve or idle capacity where relevant. Identify actual stage scope at the operating meter, facility owner and provider. Use either supplier whole-stage evidence or independently quantified resource stages with no material overlap. | uspto-par2021, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -1007,12 +1098,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33059
-              line: 447
+              offset: 39450
+              line: 526
               column: 1
             end:
-              offset: 33099
-              line: 447
+              offset: 39490
+              line: 526
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1027,16 +1118,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49816"
+    - unit_id: "normative_56393"
       family: "validation"
       span:
         start:
-          offset: 49816
-          line: 491
+          offset: 56393
+          line: 570
           column: 1
         end:
-          offset: 51804
-          line: 500
+          offset: 58381
+          line: 579
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_grant | scope and authentic first grant | Confirm the original domestic design application and unique issued patent plus coupled first official availability of the authenticated complete grant. Reject non-authorizing application notices, granted claims from other procedures, separate continuation/divisional issues, ceremonial or electronic copies and duplicates in the denominator. | us-code-title35, uspto-egrant-rule, uspto-egrants, uspto-case-d1143471 |\n| validate_gate | actual stage boundaries and case file handovers | Match the process units, docket and operative drawing/claim, search history and outgoing official decisions. Confirm case-specific authorized issue functions. Remove independent appeal, foreign authority, application production and post-issue record use. Retain the physical workload of observed in-gate rework and case-linked rejection handling. | uspto-mpep-1500, uspto-design-guide, uspto-designvision, uspto-egrant-rule |\n| validate_balance | atomic exchanges, stages and computation | Confirm exchange direction, physical units and conversions, actual office/provider support and covered usage stages, compatible asset-life quantities, paper/waste balances and emission-factor basis. Verify no shared provider and local charges duplicate the same process or asset stage. | uspto-designvision, uspto-par2021, eu-pef-2021, itu-l1410-2024 |\n| validate_user_coverage | case cohort, shared capacity and lifetime allocation | Verify all cases incl. failed/pending work and non-case users appear in physical pool and lifetime drivers. Reconcile period bridges and completed issue counts without using raw filing volume, Gazette pages, claim length, design term or agency statistics as intensity. Require traceable disjoint supply for each declared materially relevant route. | us-code-title35, uspto-mpep-1500, uspto-par2021, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -1055,12 +1146,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49816
-              line: 491
+              offset: 56393
+              line: 570
               column: 1
             end:
-              offset: 49838
-              line: 491
+              offset: 56415
+              line: 570
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1131,106 +1222,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "design_case_driver"
       identity_kind: "explicit"
-      unit_id: "normative_33059"
+      unit_id: "normative_39450"
       source_span:
         start:
-          offset: 33172
-          line: 451
+          offset: 39563
+          line: 530
           column: 1
         end:
-          offset: 33864
-          line: 451
+          offset: 40255
+          line: 530
           column: 693
     - pointer: "/allocation_rules/1"
       rule_id: "failed_and_pending"
       identity_kind: "explicit"
-      unit_id: "normative_33059"
+      unit_id: "normative_39450"
       source_span:
         start:
-          offset: 33865
-          line: 452
+          offset: 40256
+          line: 531
           column: 1
         end:
-          offset: 34542
-          line: 452
+          offset: 40933
+          line: 531
           column: 678
     - pointer: "/allocation_rules/2"
       rule_id: "shared_platform_and_office"
       identity_kind: "explicit"
-      unit_id: "normative_33059"
+      unit_id: "normative_39450"
       source_span:
         start:
-          offset: 34543
-          line: 453
+          offset: 40934
+          line: 532
           column: 1
         end:
-          offset: 35399
-          line: 453
+          offset: 41790
+          line: 532
           column: 857
     - pointer: "/allocation_rules/3"
       rule_id: "capital_complete_life"
       identity_kind: "explicit"
-      unit_id: "normative_33059"
+      unit_id: "normative_39450"
       source_span:
         start:
-          offset: 35400
-          line: 454
+          offset: 41791
+          line: 533
           column: 1
         end:
-          offset: 36044
-          line: 454
+          offset: 42435
+          line: 533
           column: 645
     - pointer: "/validation_rules/0"
       rule_id: "validate_grant"
       identity_kind: "explicit"
-      unit_id: "normative_49816"
+      unit_id: "normative_56393"
       source_span:
         start:
-          offset: 49911
-          line: 495
+          offset: 56488
+          line: 574
           column: 1
         end:
-          offset: 50380
-          line: 495
+          offset: 56957
+          line: 574
           column: 470
     - pointer: "/validation_rules/1"
       rule_id: "validate_gate"
       identity_kind: "explicit"
-      unit_id: "normative_49816"
+      unit_id: "normative_56393"
       source_span:
         start:
-          offset: 50381
-          line: 496
+          offset: 56958
+          line: 575
           column: 1
         end:
-          offset: 50874
-          line: 496
+          offset: 57451
+          line: 575
           column: 494
     - pointer: "/validation_rules/2"
       rule_id: "validate_balance"
       identity_kind: "explicit"
-      unit_id: "normative_49816"
+      unit_id: "normative_56393"
       source_span:
         start:
-          offset: 50875
-          line: 497
+          offset: 57452
+          line: 576
           column: 1
         end:
-          offset: 51291
-          line: 497
+          offset: 57868
+          line: 576
           column: 417
     - pointer: "/validation_rules/3"
       rule_id: "validate_user_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_49816"
+      unit_id: "normative_56393"
       source_span:
         start:
-          offset: 51292
-          line: 498
+          offset: 57869
+          line: 577
           column: 1
         end:
-          offset: 51802
-          line: 498
+          offset: 58379
+          line: 577
           column: 511
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1259,27 +1350,27 @@ normative_context:
           column: 284
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33059"
+      unit_id: "normative_39450"
       source_span:
         start:
-          offset: 33059
-          line: 447
+          offset: 39450
+          line: 526
           column: 1
         end:
-          offset: 33099
-          line: 447
+          offset: 39490
+          line: 526
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49816"
+      unit_id: "normative_56393"
       source_span:
         start:
-          offset: 49816
-          line: 491
+          offset: 56393
+          line: 570
           column: 1
         end:
-          offset: 49838
-          line: 491
+          offset: 56415
+          line: 570
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1288,5 +1379,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4be9ebc6e2fd7348a8849c7cf4500edce85c99f2464845f86a91bcfdab9823e6"
-  generated_content_sha256: "sha256:07279e746b3caa18b846b9a33aa60b1c6636117411882be0c07ca75c491079b8"
+    sha256: "sha256:bc5b8eb06b685590296087af80f3cc763b412594d34eb9618aac669d1fb67309"
+  generated_content_sha256: "sha256:91281d4f49aedc8254156e4800e163be4a3f5feb52ecc0183a70ceb5a94b05fb"

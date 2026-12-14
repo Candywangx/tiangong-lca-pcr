@@ -170,6 +170,15 @@ PSC 的 CFPPSC_PIMS01 公开 CSV 在 2023–24 财年的员额冗余员工类别
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_register`
 - 来源：`psc-priority-administration-2025`, `psc-surplus-priority-guide`, `psc-priority-portal-manual`
+- 数量范围：最终案卷交接完整性
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：item/case
+  - 基准：每次为生效核验匹配交接计一件已获同意的最终案卷。修订与重复联系属于案件工作，不增加最终交接件数。 按案卷交接截止点的候选案件谱系逐件校验。台账确认截至该时点尚未完成最终交接时才记零。此范围用于归一化前的案件状态。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`psc-surplus-priority-guide`
 
 #### 输出
 
@@ -315,6 +324,15 @@ PSC 的 CFPPSC_PIMS01 公开 CSV 在 2023–24 财年的员额冗余员工类别
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_site`
 - 来源：`psc-sustainability-2024-25`, `eu-pef-2021`
+- 数量范围：已核对的剩余资源池份额
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：将分配的共享PIMS 生效前优先案件办公电网千瓦时除以同口径独立记录的剩余总量。先从资源量和分配动因中扣除直接归属用途。核实余额为正，场址或供应方、时期、阶段及单位相容，且核对非案件及未分配用量。单列不重叠的直接用量。零表示有记录的零份额。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`psc-sustainability-2024-25`, `eu-pef-2021`
 
 ###### 优先权办事办公室使用的表计市政饮用水（`priority_admin_tap_water`）
 
@@ -330,6 +348,15 @@ PSC 的 CFPPSC_PIMS01 公开 CSV 在 2023–24 财年的员额冗余员工类别
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_site`
 - 来源：`psc-sustainability-2024-25`, `eu-pef-2021`
+- 数量范围：已核对的剩余资源池份额
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：m³/m³
+  - 基准：将分配的共享首次生效前优先权办公室活动的饮用水体积除以同口径独立记录的剩余总量。先从资源量和分配动因中扣除直接归属用途。核实余额为正，场址或供应方、时期、阶段及单位相容，且核对非案件及未分配用量。单列不重叠的直接用量。零表示有记录的零份额。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 激活前 PIMS 及门户个案处理的虚拟算力托管服务（`pims_case_compute`）
 
@@ -345,6 +372,15 @@ PSC 的 CFPPSC_PIMS01 公开 CSV 在 2023–24 财年的员额冗余员工类别
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_platform`
 - 来源：`psc-priority-portal-manual`, `itu-l1410-2024`
+- 数量范围：已核对的剩余资源池份额
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：vCPU·h/vCPU·h
+  - 基准：将分配的共享同一已核实虚拟实例类型及账单期间的生效前算力，扣除直接任务，并核对闲置与未分配用量除以同口径独立记录的剩余总量。先从资源量和分配动因中扣除直接归属用途。核实余额为正，场址或供应方、时期、阶段及单位相容，且核对非案件及未分配用量。单列不重叠的直接用量。零表示有记录的零份额。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`itu-l1410-2024`
 
 ###### PIMS 激活前案卷资料的存储托管服务（`pims_case_record_storage`）
 
@@ -405,6 +441,15 @@ PSC 的 CFPPSC_PIMS01 公开 CSV 在 2023–24 财年的员额冗余员工类别
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`psc-sustainability-2024-25`, `eu-pef-2021`, `itu-l1410-2024`
+- 数量范围：单台资产阶段分配上限
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：item/item
+  - 基准：每台核实的优先案件打印机在该独立寿命阶段的归属台数。用队列实际打印印面数或相容运行小时除以同口径且为正的全寿命所有用户打印印面数或相容运行小时。每次拆分资产或阶段均核对所有用户总量。逐台计算后再合计案件用量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`, `itu-l1410-2024`
 
 ###### 优先权办理人员所用行政办公装修（`priority_admin_fitout`）
 
@@ -439,6 +484,15 @@ PSC 的 CFPPSC_PIMS01 公开 CSV 在 2023–24 财年的员额冗余员工类别
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_media`
 - 来源：`psc-sustainability-2024-25`, `eu-pef-2021`
+- 数量范围：有凭证的废纸平衡
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：用已核实的优先登记工作用纸废弃分量除以同一工作独立核对的用纸量，统一为干纸基材。计入实际使用的期初用纸，扣除退回量，核对存档件及寄发件。新增碳粉、水分、装订或混杂物另称量或校正。只有证实未废弃去向时方可记零。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`psc-sustainability-2024-25`, `eu-pef-2021`
 
 ###### 送有据电子设备处理的废办公笔记本电脑（`priority_case_laptop_waste`）
 
@@ -454,6 +508,14 @@ PSC 的 CFPPSC_PIMS01 公开 CSV 在 2023–24 财年的员额冗余员工类别
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`psc-sustainability-2024-25`, `eu-pef-2021`, `itu-l1410-2024`
+- 数量范围：裸机办公笔记本质量暂估筛查
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：1
+  - 上限：3.5
+  - 单位：kg/item
+  - 基准：每台带内置电池的完整优先案件办公笔记本，不含附件、运输包装及其他电子设备。普通办公便携设备筛查假定电池 0.2–0.6 kg，屏幕、机壳、电路板及其他内部件合计 0.8–2.9 kg。以实际型号或接收称重替代。其他设备类别及单独拆除的电池采用实际记录。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ## 7. 分配与共产品处理
 
