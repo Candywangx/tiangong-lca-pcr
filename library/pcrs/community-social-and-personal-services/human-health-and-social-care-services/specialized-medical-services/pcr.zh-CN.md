@@ -40,7 +40,7 @@ sync_with: pcr.en-US.md
 | 参考流属性 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | 参考单位 | Item(s) |
-| 必需限定信息 | 分层F；专科/适应证/病例组合；咨询/单次/疗程/报告终点；实际渠道/地点；时长；治疗剂型/剂量/质量；计划与实际疗程/分次；采集与解释边界；转介/部分供应方阶段图；W/N_F；失败/部分工作；供应阶段；资产/分配；出行；不确定性/结局 |
+| 必需限定信息 | 分层F; 专科/适应证/病例组合; 咨询/单次/疗程/报告终点; 实际渠道/地点; 时长; 治疗剂型/剂量/质量; 计划与实际疗程/分次; 采集与解释边界; 转介/部分供应方阶段图; W/N_F; 失败/部分工作; 供应阶段; 资产/分配; 出行; 不确定性/结局 |
 
 每份数据包须携带全部适用必需限定。服务产品UUID未解决。已核验数量属性/单位组仅计明确定义服务单位，绝不替代产品流身份。咨询、透析单次、输液单次、放疗分次、完整疗程及签署解释报告须分别作为F数据集/结果，不得相加为等价次数或推定跨分层换算。
 
@@ -825,7 +825,7 @@ sync_with: pcr.en-US.md
 | calc_remote | remote_link | Q_remote=按服务键去重后的合格连接会话分钟和；记录多方/端点及实际传输模块单位/质量。网络、服务器/存储及终端生命周期采用有界供应商模块或活动量匹配的独立原子资源；不假定所有互联网渠道有相同资源基准。实际终端/设备闲置份额遵循物理分配账。 | cp_remote_link | Q_remote session*min | `ghg-product-2011` |
 | calc_wastewater | support_wastewater | 本行为支持生活污水混合物总kg，不是仅供水或水组分kg。先声明实际排水表/平衡边界与W以及已扣项。混合物质量采用直接称量，或各实际流V_mix_m3*rho_mix_kg_per_m3，rho_mix>0且匹配该流组成/温度/状态，不用净水密度。替代路径为完整同边界混合物平衡M_mix=sum进混合物质量-储量增加-sum非入网出口质量，实际水和非水项完整且互斥。若先作水平衡，仅得M_water，须含全部实际含水进量（制剂内水一次）、储水及非入网水；再用同混合物有据0<w_H2O<=1计算M_mix=M_water/w_H2O，或完整非水证据M_mix=M_water+M_nonwater。供水表独量不证明全部进量完整。两种互斥边界路径：(A)全场总排水表或完整同边界平衡确含单列透析流时，M_support=M_site_mix-sum实际已包含且互斥透析流的M_dialysis_mix，同W先逐流转匹配混合kg再扣一次，不假定不同液体体积可加；(B)已隔离非透析分表/平衡，M_support=M_non_dialysis_mix，绝不再扣透析。calc_water已剔除透析进水的支持水账属已隔离水组分基础，不再减透析排流；它仍须上述水至混合物桥接。水平衡若需扣透析，只可扣同边界确已包含的水组分，不能从水kg减混合排液kg；缺组成/范围证据须留gap或实测。保留既有calc_dialysis_water含患者净超滤的各流质量平衡及现场/外购互斥，不用供水替代该排液平衡。制剂及其水/非水组分、回用和独立收集废液不重复；COD/污染物/元素指标不是总非水质量。按quantity_state仅作一次calc_share及normalize_service，已归属/per_F不重复分配/归一。保留范围、密度/组成、残差及不确定性，未知损失/缺桥接非零或not_applicable，负残差不截零；基本污染物排放仍须物质特定归趋/介质及独立原子行。 | cp_support_wastewater | 生活污水kg | `ghg-product-2011` |
 | calc_waste | sharps, cardboard, doxorubicin_waste, cytotoxic_tube | Waste_i=毛重_i-容器皮重_i-非选定组分_i，或独立有据数量乘单件质量路径；各项有限、原生质量非负且污染/含水与处理数据集匹配。污染管路按一份有据质量组成记录干聚合物及残留多柔比星一次，不再将该残液加入废弃注射液。每种实际药品、聚合物、感染性、放射性及普通废物单独识别，不用医疗废物集合选择器或通用排放因子。 滤器实体报废称量仅为calc_filter的证据输入；used_dialyzer库存卡的寿命归属质量由calc_filter给出，不在本规则另加实体M_ret。 | 各明确废物协议 | 具体废物kg | `ghg-product-2011` |
-| supplier_scale | all inventory rows | 每个实际供应商清单向量B_R须记录原生参考量R、原生单位U、具体功能/分层、质量/容量、边界/覆盖阶段、分配历史及输入量为原始队列或已per_F。R有限且>0。活动量须匹配U/功能/质量/容量/阶段；跨量纲转换须有实际证据，否则保持待审。原始队列路径：multiplier=X_attr/R，B_cohort=B_R*multiplier，B_perF=B_cohort/N_F，仅一次。已每F路径：x_perF=X_attr/N_F或经核验已归一量，multiplier=x_perF/R，B_perF=B_R*multiplier，不再除N_F。同一供应阶段的两条路径互斥，不相加。设备/建筑采用原生服务缩放或替代展开寿命B_attr，不并用。废物处理供应商采用其准确原生废物量及组成，不用任意服务次数。缩放前记录阶段重叠排除。 | 各实际供应商协议；quantity_state；N_F | B_perF | `ghg-product-2011` |
+| supplier_scale | all inventory rows | 每个实际供应商清单向量B_R须记录原生参考量R、原生单位U、具体功能/分层、质量/容量、边界/覆盖阶段、分配历史及输入量为原始队列或已per_F。R有限且>0。活动量须匹配U/功能/质量/容量/阶段；跨量纲转换须有实际证据，否则保持待审。原始队列路径：multiplier=X_attr/R，B_cohort=B_R*multiplier，B_perF=B_cohort/N_F，仅一次。已每F路径：x_perF=X_attr/N_F或经核验已归一量，multiplier=x_perF/R，B_perF=B_R*multiplier，不再除N_F。同一供应阶段的两条路径互斥，不相加。设备/建筑采用原生服务缩放或替代展开寿命B_attr，不并用。废物处理供应商采用其准确原生废物量及组成，不用任意服务次数。缩放前记录阶段重叠排除。 | 各实际供应商协议; quantity_state; N_F | B_perF | `ghg-product-2011` |
 | normalize_service | all inventory rows | 声明F下，N_F=唯一已完成服务终点数且N_F>0。非参考交换i，intensity_i=X_attr_i/N_F。参考原始产出=N_F Item(s)，归一化=N_F/N_F=1 Item(s)，不对字面量1再除。W内完成服务强度包括另行披露可归属失败/部分工作负担；除非纳入全部关联疗程资源，否则不是完整疗程队列足迹。完整疗程分层仅计明确定义已完成疗程，并跨窗口追踪每单次/供应方/资源；终止疗程有单独定义分层/结果。 所有生产者先声明quantity_state。pool_unallocated量先仅分配一次成为cohort_attributed，再除N_F一次；已经cohort_attributed量不再乘s；per_F量不得再除N_F。供应商向量按supplier_scale两条互斥路径进入每F结果。 | cp_service; 交换专属协议 | 每参考流原生交换；仅同质F | `ghg-product-2011` |
 
 ### 数据质量要求

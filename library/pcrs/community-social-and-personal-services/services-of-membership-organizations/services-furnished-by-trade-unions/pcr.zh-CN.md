@@ -392,8 +392,8 @@ sync_with: pcr.en-US.md
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_membership | union_service_output | Q = 去重有效会员日总和 / 365；365为明确等效服务包定义；加入、退出及闰日均按实际日期 | cp_membership | Q item | |
-| calc_attribution | 所有清单行 | 各资源池先将直接数量分配到对应服务，共享数量乘以有依据的份额；归一化前核对全部产出份额之和为1 | cp_allocation；资源记录 | 各行归属数量 | |
-| calc_normalize | 所有清单行 | 非参考行数量 = 该原子交换期间归属数量总和 / Q；参考输出 = 1 item。保留各行分子单位 | cp_membership；对应行协议；cp_allocation | 各行单位，每参考流 | |
+| calc_attribution | 所有清单行 | 各资源池先将直接数量分配到对应服务，共享数量乘以有依据的份额；归一化前核对全部产出份额之和为1 | cp_allocation; 资源记录 | 各行归属数量 | |
+| calc_normalize | 所有清单行 | 非参考行数量 = 该原子交换期间归属数量总和 / Q；参考输出 = 1 item。保留各行分子单位 | cp_membership; 对应行协议; cp_allocation | 各行单位，每参考流 | |
 | calc_emission | boiler_co2; boiler_ch4; boiler_n2o | 各污染物质量 = 实测燃料质量×适用且有记录的该污染物因子，或实测烟气总量；各污染物仅选一条路径，先归属再除以Q；碳分析须披露碳分数及氧化基准 | cp_combustion; cp_allocation | 各污染物千克，每参考流 | |
 | calc_paper | office_paper | C_raw = U0 + R_raw - U1 - X_raw；对未归属原纸批次负荷，C_service = C_raw + P0 - P1 - X_print；内部调拨抵销，各项互斥。核对发放使用、废品/损失及在制品/成品结转；先归属C_service再除以Q一次 | cp_materials; cp_allocation | 纸千克，每参考流 | |
 | calc_r134a_supply | r134a_supply | 对实际耗用的外来来源游离散装料，S_consumed = U_ext_open + R_ext - U_ext_close - X_ext_unused；排除重复设备充注和现场回收再用，再归属并除以Q一次 | cp_r134a_supply; cp_allocation | R134a供应千克，每参考流 | |

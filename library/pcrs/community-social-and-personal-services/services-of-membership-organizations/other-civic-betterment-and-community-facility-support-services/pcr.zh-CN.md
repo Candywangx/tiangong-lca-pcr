@@ -339,8 +339,8 @@ sync_with: pcr.en-US.md
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_service | civic_support_output | S = 各独立物理服务实例截取并扣除中断后的同配置实际支持不重叠区间时长之和；Q = S / 86400。等效单位由作者定义；不能替换为历日、员工配备、公众人数或受支持会堂开放 | cp_service | Q item | |
-| calc_attribution | 所有清单行 | 将直接数量和有依据共同池份额归给全部实际受益产出，核对份额之和为1，保留准备/失败/闲置/历史及未来尾部责任而不生成Q | cp_allocation；行记录 | 归属物理/原生服务量 | |
-| calc_normalize | 所有清单行 | 非参考量 = 归属原始期间量 / 匹配支持配置Q，仅一次；参考输出 = 1 Item(s)。已归一的供应商原生量只乘B_R/R；保留各分子单位 | cp_service；行协议；cp_allocation | 各行单位，每参考流 | |
+| calc_attribution | 所有清单行 | 将直接数量和有依据共同池份额归给全部实际受益产出，核对份额之和为1，保留准备/失败/闲置/历史及未来尾部责任而不生成Q | cp_allocation; 行记录 | 归属物理/原生服务量 | |
+| calc_normalize | 所有清单行 | 非参考量 = 归属原始期间量 / 匹配支持配置Q，仅一次；参考输出 = 1 Item(s)。已归一的供应商原生量只乘B_R/R；保留各分子单位 | cp_service; 行协议; cp_allocation | 各行单位，每参考流 | |
 | calc_paper | office_paper | C_raw = U0 + R_raw - U1 - X_raw；对未归属原纸批次负荷，C_service = C_raw + P0 - P1 - X_print；内部调拨抵销，各项互斥。核对发放使用、废品/损失及在制品/成品结转；先归属C_service再除以Q一次 | cp_materials; cp_allocation | 纸千克，每参考流 | |
 
 ### 数据质量要求

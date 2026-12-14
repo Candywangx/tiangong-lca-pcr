@@ -415,8 +415,8 @@ NAFAS与Wilton u3a第一方说明展示组织化兴趣聚会、共同兴趣、�
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_activity | association_activity_output | S = 各物理实例截取/中断/重叠控制后的真实同配置协会供给区间时长之和；Q = S / 3600。等效item由作者定义，会员人时、计划、私人兴趣时间或费用均不能替代真实服务 | cp_service | Q item | |
-| calc_attribution | 所有清单行 | 真实直接量和完整有依据共同池份额归给全部真实协会/私人/独立用户，核对份额之和为1；保留原物料/资产、失败/闲置及未来尾部责任，不生成Q | cp_allocation；行记录 | 归属物理/原生量 | |
-| calc_normalize | 所有清单行 | 非参考量 = 真实归属原始期间量 / 匹配配置Q，仅一次；参考输出 = 1 Item(s)。已归一供应商原生量仅乘B_R/R，并保持兼容单位/功能/配置/阶段 | cp_service；行协议；cp_allocation | 各行单位，每参考流 | |
+| calc_attribution | 所有清单行 | 真实直接量和完整有依据共同池份额归给全部真实协会/私人/独立用户，核对份额之和为1；保留原物料/资产、失败/闲置及未来尾部责任，不生成Q | cp_allocation; 行记录 | 归属物理/原生量 | |
+| calc_normalize | 所有清单行 | 非参考量 = 真实归属原始期间量 / 匹配配置Q，仅一次；参考输出 = 1 Item(s)。已归一供应商原生量仅乘B_R/R，并保持兼容单位/功能/配置/阶段 | cp_service; 行协议; cp_allocation | 各行单位，每参考流 | |
 | calc_hobby_material | rose_stems; cotton_fabric | 各物料原料减少量 = 未用期初+全部外来流入-未用期末-互斥未用外部退货/调出。处理未归属在制/成品结转及互斥未归属转移后归属实际活动耗用，纳入真实损失/发放并保持一个原负荷所有者，再除以Q一次 | cp_hobby_materials; cp_allocation | kg，每参考流 | |
 | calc_paper | office_paper | C_raw = U0 + R_raw - U1 - X_raw；对未归属原纸批次负荷，C_service = C_raw + P0 - P1 - X_print；内部调拨抵销，各项互斥。核对发放使用、废品/损失及在制品/成品结转；先归属C_service再除以Q一次 | cp_materials; cp_allocation | 纸千克，每参考流 | |
 

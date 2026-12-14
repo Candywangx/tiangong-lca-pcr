@@ -442,8 +442,8 @@ sync_with: pcr.en-US.md
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_service | advocacy_service_output | 对同一明确配置，S = 每个独立服务实例截取及扣除中断后的实际供给区间并集时长之和；Q = S / 86400。86400秒是作者定义等效量；不得替换为历日/人时/公众触达 | cp_service | Q item | |
-| calc_attribution | 所有清单行 | 直接资源归属配置，跨全部实际受益产出论证共同池份额并核对之和为1；保留失败/闲置/准备及未来尾部责任，但不生成Q | cp_allocation；资源记录 | 归属资源量 | |
-| calc_normalize | 所有清单行 | 非参考量 = 归属原始期间数量 / 匹配配置Q，仅一次；参考输出 = 1 Item(s)。若供应商原生数量已归一，仅乘其B_R/R；保留分子单位 | cp_service；对应行协议；cp_allocation | 各行单位，每参考流 | |
+| calc_attribution | 所有清单行 | 直接资源归属配置，跨全部实际受益产出论证共同池份额并核对之和为1；保留失败/闲置/准备及未来尾部责任，但不生成Q | cp_allocation; 资源记录 | 归属资源量 | |
+| calc_normalize | 所有清单行 | 非参考量 = 归属原始期间数量 / 匹配配置Q，仅一次；参考输出 = 1 Item(s)。若供应商原生数量已归一，仅乘其B_R/R；保留分子单位 | cp_service; 对应行协议; cp_allocation | 各行单位，每参考流 | |
 | calc_emission | boiler_co2; boiler_ch4; boiler_n2o | 各污染物质量 = 实测燃料质量×适用且有记录的该污染物因子，或实测烟气总量；各污染物仅选一条路径，先归属再除以Q；碳分析须披露碳分数及氧化基准 | cp_combustion; cp_allocation | 各污染物千克，每参考流 | |
 | calc_paper | office_paper | C_raw = U0 + R_raw - U1 - X_raw；对未归属原纸批次负荷，C_service = C_raw + P0 - P1 - X_print；内部调拨抵销，各项互斥。核对发放使用、废品/损失及在制品/成品结转；先归属C_service再除以Q一次 | cp_materials; cp_allocation | 纸千克，每参考流 | |
 | calc_r134a_supply | r134a_supply | 对实际耗用的外来来源游离散装料，S_consumed = U_ext_open + R_ext - U_ext_close - X_ext_unused；排除重复设备充注和现场回收再用，再归属并除以Q一次 | cp_r134a_supply; cp_allocation | R134a供应千克，每参考流 | |
