@@ -135,7 +135,7 @@ process_inventory:
       product:
         - row_id: admin_electricity
           role: "Alternating current"
-          name: "Alternating current"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
@@ -348,7 +348,7 @@ process_inventory:
       product:
         - row_id: onsite_electricity
           role: "Alternating current"
-          name: "Alternating current"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
@@ -977,7 +977,7 @@ data_sources:
     used_for: "Limited public-estate FM role, responsibility and delivered-service examples. Section3.2 excludes property held purely for commercial return. Not universal commercial/agricultural/forestry management coverage, current-law assertion, LCA boundary or numerical factor."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:aa82c7079d57ea4546fd6b6cad07bf8c6c941f9ab59b0d32ca55984b00af1e14"
+  source_sha256: "sha256:09e98372af4eeaeabb2347d0f2aa61c3510fc9187790820423d3dbf738e27b14"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5419"
@@ -1028,15 +1028,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35205"
+    - unit_id: "normative_35231"
       family: "allocation"
       span:
         start:
-          offset: 35205
+          offset: 35231
           line: 564
           column: 1
         end:
-          offset: 38390
+          offset: 38416
           line: 573
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `native_attribution` | all processes | Stage owners are raw record -> native unit conversion -> disjoint attribution -> native B -> B/Q once. Tag direct/already-attributed records to bypass another share. Shared resources use separately measured activity drivers and denominators containing all beneficiaries, failed/rework tasks and idle capacity. Driver units must match; no fees, rents, property values or collected rent as universal physical allocation. Subdivide services first; justify residual causal or other relationship and disclose sensitivity. Sources: ghg-product-2011. Before division, require known finite nonnegative direct and shared quantities. If shared_j=0, B_j=direct_j and do not evaluate d/D (D may be zero or absent). If shared_j>0, require finite nonnegative target and complete beneficiary/failed/idle drivers, finite D_all=sum(all drivers)>0 and 0<=d_target<=D_all; then B_j=direct_j+shared_j*d_target/D_all. Unknown or invalid shared quantity/driver pool blocks attribution and is not zero. Native conversion precedes this branch; direct/already-attributed quantities bypass another share. | ghg-product-2011 |\n| `capital_phase` | all processes | Use original asset-equivalent fractions, not assumed mass/life. Each phase freezes the remaining original burden fraction F and evidenced remaining capacity C together. Allocate F*d/C to disjoint finite nonnegative drivers d, each capped by capacity and sum d <= C, retaining idle, other services and failed work. Phase closure residual Fnext = F - sum(all phase postings), including current-phase allocations. A life revision either restates every affected prior posting consistently or opens a new phase with conserved residual and revised remaining capacity; never reset full original burden. Original whole-asset supplier vectors use original size R, not attributed floor area. Refurbishment is a separate dated addition, with prior/phase ledgers and final residual retirement reconciliation. Sources: rics-wlc-2024; ghg-product-2011. | rics-wlc-2024, ghg-product-2011 |\n| `supplier_expansion` | all processes | Keep native B_j and expanded vector I distinct. Choose post-Q expansion: q_j=B_j/Q and expand each disjoint purchased-product supplier vector V_j as (q_j/R_j)*V_j, R_j positive and unit compatible. Treatment owner expands only actually treated native T_k/Q with its own positive R_k. Add directly collected elementary E_e/Q without supplier expansion, and inherited already-expanded vector H/Q without expansion again. Thus I = sum_j(B_j/(Q*R_j))*V_j + sum_k(T_k/(Q*R_k))*W_k + E/Q + H/Q; sets are disjoint, reference output excluded. Never feed I back into B or divide twice. Pending dispatch without treatment remains explicit gap or tagged scenario, replaced when actual treatment arrives. Sources: ghg-product-2011. The three explicit route-specific treatment product cards belong solely to set k, excluded from j; dispatch waste rows themselves trigger no expansion. Unmatched/unknown route or missing downstream supplier coverage remains unresolved. | ghg-product-2011 |\n\n\n"
@@ -1056,11 +1056,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35205
+              offset: 35231
               line: 564
               column: 1
             end:
-              offset: 35245
+              offset: 35271
               line: 564
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1076,15 +1076,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_72755"
+    - unit_id: "normative_72781"
       family: "validation"
       span:
         start:
-          offset: 72755
+          offset: 72781
           line: 630
           column: 1
         end:
-          offset: 74829
+          offset: 74855
           line: 640
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_and_identity` | all processes | Verify eligible CPC stratum and exclusions, original PCR identity, all reference qualifiers and exact output row. Reference service UUID remains unresolved; count support is not service identity. Missing identity blocks approved downstream matching. |  |\n| `reference_and_time` | all processes | Check interval union, window clipping, acceptance and scope changes. Q must be positive and known; failed/idle preparation burdens remain. Compare only functionally equivalent property scope, duration, component quality and responsibility; hectares, m2, property counts, rent and completed tasks do not become equivalent by arithmetic. |  |\n| `stage_conservation` | all processes | Check every raw/native/attribution/B/Q owner, every protocol process binding and every supplier R. Reconcile shared totals including failed and idle, conserved capital phase residuals, lot prior-postings, waste dispatch versus treated records, and supplier overlaps; prohibit double Q and duplicate expansion. Check zero-shared bypass, reject positive-shared zero/unknown/negative/nonfinite/incomplete D or drivers, and require d<=D. Reconcile unposted used+irreversible unused loss with remainder/returns and inherited postings. Each treatment card is exclusively k, is receipt/route matched and disjoint from dispatch, pending and existing supplier end-of-life. Check residual_assignment: all failed/idle/retirement transfers remove the original residual posting and enter final compatible service B/H once; unresolved nonzero remainder blocks completeness. |  |\n| `coverage_and_uncertainty` | all processes | Report checks performed/skipped, missing pathways, source scope, UUID gaps, uncertainty and pending treatment distinctly. These rules specify LCI collection, not all-impact or scientific approval. Complex time/capital algebra can exceed finite checker coverage and needs human review; a structural pass does not validate empirical activity. |  |\n\n\n"
@@ -1104,11 +1104,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 72755
+              offset: 72781
               line: 630
               column: 1
             end:
-              offset: 72777
+              offset: 72803
               line: 630
               column: 23
           text: "## 9. Validation Rules"
@@ -1193,92 +1193,92 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "native_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_35205"
+      unit_id: "normative_35231"
       source_span:
         start:
-          offset: 35318
+          offset: 35344
           line: 568
           column: 1
         end:
-          offset: 36458
+          offset: 36484
           line: 568
           column: 1141
     - pointer: "/allocation_rules/1"
       rule_id: "capital_phase"
       identity_kind: "explicit"
-      unit_id: "normative_35205"
+      unit_id: "normative_35231"
       source_span:
         start:
-          offset: 36459
+          offset: 36485
           line: 569
           column: 1
         end:
-          offset: 37369
+          offset: 37395
           line: 569
           column: 911
     - pointer: "/allocation_rules/2"
       rule_id: "supplier_expansion"
       identity_kind: "explicit"
-      unit_id: "normative_35205"
+      unit_id: "normative_35231"
       source_span:
         start:
-          offset: 37370
+          offset: 37396
           line: 570
           column: 1
         end:
-          offset: 38387
+          offset: 38413
           line: 570
           column: 1018
     - pointer: "/validation_rules/0"
       rule_id: "scope_and_identity"
       identity_kind: "explicit"
-      unit_id: "normative_72755"
+      unit_id: "normative_72781"
       source_span:
         start:
-          offset: 72850
+          offset: 72876
           line: 634
           column: 1
         end:
-          offset: 73145
+          offset: 73171
           line: 634
           column: 296
     - pointer: "/validation_rules/1"
       rule_id: "reference_and_time"
       identity_kind: "explicit"
-      unit_id: "normative_72755"
+      unit_id: "normative_72781"
       source_span:
         start:
-          offset: 73146
+          offset: 73172
           line: 635
           column: 1
         end:
-          offset: 73527
+          offset: 73553
           line: 635
           column: 382
     - pointer: "/validation_rules/2"
       rule_id: "stage_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_72755"
+      unit_id: "normative_72781"
       source_span:
         start:
-          offset: 73528
+          offset: 73554
           line: 636
           column: 1
         end:
-          offset: 74433
+          offset: 74459
           line: 636
           column: 906
     - pointer: "/validation_rules/3"
       rule_id: "coverage_and_uncertainty"
       identity_kind: "explicit"
-      unit_id: "normative_72755"
+      unit_id: "normative_72781"
       source_span:
         start:
-          offset: 74434
+          offset: 74460
           line: 637
           column: 1
         end:
-          offset: 74826
+          offset: 74852
           line: 637
           column: 393
   diagnostics:
@@ -1308,26 +1308,26 @@ normative_context:
           column: 210
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35205"
+      unit_id: "normative_35231"
       source_span:
         start:
-          offset: 35205
+          offset: 35231
           line: 564
           column: 1
         end:
-          offset: 35245
+          offset: 35271
           line: 564
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_72755"
+      unit_id: "normative_72781"
       source_span:
         start:
-          offset: 72755
+          offset: 72781
           line: 630
           column: 1
         end:
-          offset: 72777
+          offset: 72803
           line: 630
           column: 23
 projection_metadata:
@@ -1337,5 +1337,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:aa82c7079d57ea4546fd6b6cad07bf8c6c941f9ab59b0d32ca55984b00af1e14"
-  generated_content_sha256: "sha256:6a74bd71c97842db6725648ff9c13adee6db4a7d5e49f8f01617ee5447e2e46f"
+    sha256: "sha256:09e98372af4eeaeabb2347d0f2aa61c3510fc9187790820423d3dbf738e27b14"
+  generated_content_sha256: "sha256:bbe491c02e2f79bcfd2d285ecf6f15d3cea2f22617166d671c6e9477cf9abd94"

@@ -107,7 +107,7 @@ Conditional cards describe specific exchanges, not a universal drilling or assay
 
 Only actual CN user-side grid supply below 1 kV. Meter attributable project electricity for this stage; a different region, voltage or provider needs a separately compatible identity. Exclude electricity embedded in purchased complete services.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual attributable exchange amount from cp_energy; sum attributable records per declared reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -128,7 +128,7 @@ Only actual CN user-side grid supply below 1 kV. Meter attributable project elec
 
 Only actual CN user-side grid supply below 1 kV. Meter attributable project electricity for this stage; a different region, voltage or provider needs a separately compatible identity. Exclude electricity embedded in purchased complete services.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual attributable exchange amount from cp_energy; sum attributable records per declared reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -164,7 +164,7 @@ Conditional purchased report of a specified survey method, area, line spacing an
 
 Only actual CN user-side grid supply below 1 kV. Meter attributable project electricity for this stage; a different region, voltage or provider needs a separately compatible identity. Exclude electricity embedded in purchased complete services.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual attributable exchange amount from cp_energy; sum attributable records per declared reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -260,7 +260,7 @@ Conditional direct withdrawal from an identified river basin, not purchased wate
 
 Only cuttings from water-based drilling actually exported for treatment; declare rock composition, moisture, mud contamination and treatment receiver. Exclude retained core samples and oil-based cuttings. Backfilled cuttings need a separate fate record.
 
-- Selected flow: Water-based drilling cutting `a813d7ec-7db6-4922-be7e-130d41033c6c`
+- Selected flow: Water-based drilling cuttings `a813d7ec-7db6-4922-be7e-130d41033c6c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Actual attributable exchange amount from cp_waste; sum attributable records per declared reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -328,7 +328,7 @@ Only independently quantified molecular NO2 emitted to unspecified outdoor air a
 
 Only actual CN user-side grid supply below 1 kV. Meter attributable project electricity for this stage; a different region, voltage or provider needs a separately compatible identity. Exclude electricity embedded in purchased complete services.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual attributable exchange amount from cp_energy; sum attributable records per declared reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -364,7 +364,7 @@ One purchased report for an identified sample batch and named analytical methods
 
 Only actual CN user-side grid supply below 1 kV. Meter attributable project electricity for this stage; a different region, voltage or provider needs a separately compatible identity. Exclude electricity embedded in purchased complete services.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual attributable exchange amount from cp_energy; sum attributable records per declared reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -385,7 +385,7 @@ Only actual CN user-side grid supply below 1 kV. Meter attributable project elec
 
 Only actual CN user-side grid supply below 1 kV. Meter attributable project electricity for this stage; a different region, voltage or provider needs a separately compatible identity. Exclude electricity embedded in purchased complete services.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual attributable exchange amount from cp_energy; sum attributable records per declared reference flow.
 - Value mode: Foreground record (`foreground_record`)

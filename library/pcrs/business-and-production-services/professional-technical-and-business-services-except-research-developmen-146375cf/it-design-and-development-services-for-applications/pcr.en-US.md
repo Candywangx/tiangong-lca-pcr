@@ -96,7 +96,7 @@ Count support verifies countable units only; it does not establish service-produ
 
 Attributed office/dev-device kWh × 3.6 / Q; exclude separately posted compute/follow-up electricity.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Attributed office/dev-device kWh × 3.6 / Q; exclude separately posted compute/follow-up electricity
 - Value mode: calculated_value
@@ -189,7 +189,7 @@ Q accepted qualified service items / Q = 1 Item(s); do not count failed builds o
 
 On-premise attributed compute/facility electricity kWh × 3.6 / Q; only uncovered boundary; no energy addition over all-inclusive purchased compute.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: On-premise attributed compute/facility electricity kWh × 3.6 / Q; only uncovered boundary; no energy addition over all-inclusive purchased compute
 - Value mode: calculated_value
@@ -375,7 +375,7 @@ Native-eligible manufacture draw only: n_draw / Q; physical laptop movement is n
 
 Actual internally performed finite correction/test electricity kWh × 3.6 / original Q; event register is nonexchange and no extra output.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Actual internally performed finite correction/test electricity kWh × 3.6 / original Q; event register is nonexchange and no extra output
 - Value mode: calculated_value

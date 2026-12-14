@@ -96,7 +96,7 @@ All cards are per one declared reference service after allocation. Conditional c
 
 Reconcile submeter interval to facility meter; integrate logged W × h / 1000 only if calibrated direct kWh is unavailable; assign every event to original cohort. Actual engineering electricity, including attributed reserve and failed work; 3.6 × attributable kWh / original Q. Exclude energy already inside purchased compute or network supplier.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual engineering electricity, including attributed reserve and failed work; 3.6 × attributable kWh / original Q. Exclude energy already inside purchased compute or network supplier.
 - Value mode: Calculated value (`calculated_value`)
@@ -207,7 +207,7 @@ Weigh reams or convert sheets × area × measured grammage; reconcile stock, ret
 
 Reconcile submeter interval to facility meter; integrate logged W × h / 1000 only if calibrated direct kWh is unavailable; assign every event to original cohort. Actual installation electricity, including attributed reserve and failed work; 3.6 × attributable kWh / original Q. Exclude energy already inside purchased compute or network supplier.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual installation electricity, including attributed reserve and failed work; 3.6 × attributable kWh / original Q. Exclude energy already inside purchased compute or network supplier.
 - Value mode: Calculated value (`calculated_value`)
@@ -491,7 +491,7 @@ Close species balance with direct sampling or validated solvent-use evaporation 
 
 Reconcile submeter interval to facility meter; integrate logged W × h / 1000 only if calibrated direct kWh is unavailable; assign every event to original cohort. Actual acceptance testing electricity, including attributed reserve and failed work; 3.6 × attributable kWh / original Q. Exclude energy already inside purchased compute or network supplier.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual acceptance testing electricity, including attributed reserve and failed work; 3.6 × attributable kWh / original Q. Exclude energy already inside purchased compute or network supplier.
 - Value mode: Calculated value (`calculated_value`)
@@ -546,7 +546,7 @@ Match signed acceptance and tested configuration to functional specification; co
 
 Reconcile submeter interval to facility meter; integrate logged W × h / 1000 only if calibrated direct kWh is unavailable; assign every event to original cohort. Actual finite internal corrective work electricity, including attributed reserve and failed work; 3.6 × attributable kWh / original Q. Exclude energy already inside purchased compute or network supplier.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual finite internal corrective work electricity, including attributed reserve and failed work; 3.6 × attributable kWh / original Q. Exclude energy already inside purchased compute or network supplier.
 - Value mode: Calculated value (`calculated_value`)

@@ -176,7 +176,7 @@ No generic exchange prescribed; add actual atomic exchanges where responsibility
 
 Apply only when this specific exchange occurs within the declared responsibility; retain native activity and supplier coverage separately.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Allocated measured kWh × 3.6 / Q; exclude supplier-covered cloud electricity
 - Value mode: `calculated_value`

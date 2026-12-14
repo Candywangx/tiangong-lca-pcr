@@ -205,7 +205,7 @@ process_inventory:
       product:
         - row_id: p02_electricity
           role: "Alternating current"
-          name: "Alternating current"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
@@ -901,7 +901,7 @@ data_sources:
     used_for: "General service function, boundary/exclusion and allocation hierarchy. Candidate detailed protocols are author designs; no BPM factor, universal cut-off or full LCA certification."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a6836104acb34b42b79f8807554a918d73062d902c3b698f4ff1486723fed73d"
+  source_sha256: "sha256:bff887aee0b3a4903e4050d2f8546bc3ee574bfd7e2eba93e97d9fe112eef833"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5472"
@@ -952,15 +952,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37637"
+    - unit_id: "normative_37650"
       family: "allocation"
       span:
         start:
-          offset: 37637
+          offset: 37650
           line: 543
           column: 1
         end:
-          offset: 41855
+          offset: 41868
           line: 555
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `a_driver` | all inventory rows | Subdivide metered and contracted duties first. Allocate remaining shared resources with measured causal service drivers (IT resource-time, staff task-time, site area-time, actual equipment duty); cover all served clients, failed/idle reservations and nonselected services. Shares sum to one for each source/interval; do not silently discard failed work or allocate by money without justified sensitivity. | ghg-product-2011 |\n| `a_supplier` | all inventory rows | For ordinary compatible purchased input i, after attribution n_i, supplier vector V_s is per R_s native units: burden=(n_i/R_s)*V_s; final result is burden/Q. For historical stocks/assets, retain physical n_i separately and expand only unposted manufacture-equivalent u_i or an already carried vector under a_asset/a_stock. Native card n_i/Q is not an environmental vector or multiplier. Direct emissions, waste custody and accepted output have no supplier expansion. Use supplier-covered boundaries once. | ghg-product-2011 |\n| `a_asset` | all inventory rows | For each actual reusable source/component retain N0, R_s, V_s and B0=(N0/R_s)*V_s. Scalar source share starts F0=1, independent of vector components, including zeros. Final prior assignments total F_post; carried-but-unassigned remainder F_rem=1-F_post, native equivalent U_rem=N0*F_rem and vector B_rem=F_rem*B0. In a phase with positive evidenced remaining capacity C_rem, beneficiary b uses x_b capacity units and receives f_b=F_rem*x_b/C_rem, u_b=N0*f_b and B_b=f_b*B0. Include all served, failed and idle-reservation beneficiaries. Closing F_rem_new=F_rem-sum(f_b), U_rem_new=N0*F_rem_new, B_rem_new=F_rem_new*B0 and C_rem_new=C_rem-sum(x_b). Prospective capacity revision changes only future C_rem, preserving scalar/native/vector remainder and all final postings. At retirement assign remaining source share once using evidenced original-beneficiary weights g_b summing to one: f_ret_b=F_rem*g_b, u_ret_b=N0*f_ret_b and B_ret_b=f_ret_b*B0, then close all remainders to zero. Original receipt/recipient and original accepted Q accompany every final assignment/correction; missing or zero recipient Q leaves an explicit unnormalized review ledger, never division by zero or transfer to present customers. Already-final-posted means assigned to a named original recipient with posting ID and no remaining manufacture burden; carried-but-unassigned means still held by the identified source ledger, not a new receipt. Product cards p03_server/p03_ups carry only new attributable manufacture-equivalents u_i/Q; physical equipment counts remain nonexpandable memo fields. Either expand u_i using the original R_s/V_s OR allocate B_b from carried vector; do not expand both. A new battery/replacement/maintenance source has its own N0, F/C history and posting recipients; never inherit server history. No invented asset or lifetime. | ghg-product-2011 |\n| `a_stock` | all inventory rows | Keep physical withdrawals/losses visible even if their manufacture was previously posted. Use the complete lot-level transfer balance in c_conservation. Separate previously posted manufacture from unposted manufacture equivalents and carried vectors; attribute unposted consumed and irreversibly lost stock once. Do not repeatedly manufacture carried stock or erase unused loss. | ghg-product-2011 |\n| `a_event` | all inventory rows | Only actual finite contractual event duties may carry later support/retention/closure scenarios. Bind event, responsible owner, original cohort/Q, interval, quantity/route, status, scenario version, prior posting and remaining duty. On actual completion replace the matched scenario or post its versioned delta once; no lifetime fractions or invented general durable waste exception. | ghg-product-2011 |\n\nThese detailed conservation/stock/event protocols are candidate author designs informed by general completeness/allocation principles, not claimed quotations or specific prescriptions of the GHG source. No financial flows, client productivity gains or recyclate substitution credits are environmental exchanges.\n\n"
@@ -980,11 +980,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37637
+              offset: 37650
               line: 543
               column: 1
             end:
-              offset: 37677
+              offset: 37690
               line: 543
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1000,15 +1000,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_67722"
+    - unit_id: "normative_67735"
       family: "validation"
       span:
         start:
-          offset: 67722
+          offset: 67735
           line: 603
           column: 1
         end:
-          offset: 69149
+          offset: 69162
           line: 613
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `v_function` | all inventory rows | Reject missing bundled operational responsibility, workload/SLA/period/acceptance or unmatched Q. Advice-only and standalone specialist service cannot silently enter this reference. | unsd-cpc3-2025; ghg-product-2011 |\n| `v_inventory` | all inventory rows | Reject mixed exchange labels, unsupported UUIDs, unowned rows, incompatible R_s units or duplicated supplier coverage. Missing species/field duties are unresolved, not zero. | unsd-cpc3-2025; ghg-product-2011 |\n| `v_ledger` | all inventory rows | Require all source/stock/custody/transformation balances, all beneficiaries and prior postings. Keep original Q, event version and unique settlement for historical corrections, finite duties and retirement; dispatch/receipt cannot close treatment. | unsd-cpc3-2025; ghg-product-2011 |\n| `v_review` | all inventory rows | Disclose unavailable identity/supplier/foreground evidence and methodological uncertainty; unsupported selected-check relationships remain manual_review. Authored candidate and aligned translation imply no scientific approval or publication. | unsd-cpc3-2025; ghg-product-2011 |\n| verify_fossil_origin | p03_co2_air | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | unsd-cpc3-2025; ghg-product-2011 |\n\n"
@@ -1028,11 +1028,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 67722
+              offset: 67735
               line: 603
               column: 1
             end:
-              offset: 67744
+              offset: 67757
               line: 603
               column: 23
           text: "## 9. Validation Rules"
@@ -1104,144 +1104,144 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_driver"
       identity_kind: "explicit"
-      unit_id: "normative_37637"
+      unit_id: "normative_37650"
       source_span:
         start:
-          offset: 37750
+          offset: 37763
           line: 547
           column: 1
         end:
-          offset: 38211
+          offset: 38224
           line: 547
           column: 462
     - pointer: "/allocation_rules/1"
       rule_id: "a_supplier"
       identity_kind: "explicit"
-      unit_id: "normative_37637"
+      unit_id: "normative_37650"
       source_span:
         start:
-          offset: 38212
+          offset: 38225
           line: 548
           column: 1
         end:
-          offset: 38776
+          offset: 38789
           line: 548
           column: 565
     - pointer: "/allocation_rules/2"
       rule_id: "a_asset"
       identity_kind: "explicit"
-      unit_id: "normative_37637"
+      unit_id: "normative_37650"
       source_span:
         start:
-          offset: 38777
+          offset: 38790
           line: 549
           column: 1
         end:
-          offset: 40665
+          offset: 40678
           line: 549
           column: 1889
     - pointer: "/allocation_rules/3"
       rule_id: "a_stock"
       identity_kind: "explicit"
-      unit_id: "normative_37637"
+      unit_id: "normative_37650"
       source_span:
         start:
-          offset: 40666
+          offset: 40679
           line: 550
           column: 1
         end:
-          offset: 41100
+          offset: 41113
           line: 550
           column: 435
     - pointer: "/allocation_rules/4"
       rule_id: "a_event"
       identity_kind: "explicit"
-      unit_id: "normative_37637"
+      unit_id: "normative_37650"
       source_span:
         start:
-          offset: 41101
+          offset: 41114
           line: 551
           column: 1
         end:
-          offset: 41540
+          offset: 41553
           line: 551
           column: 440
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_37637"
+      unit_id: "normative_37650"
       source_span:
         start:
-          offset: 41542
+          offset: 41555
           line: 553
           column: 1
         end:
-          offset: 41853
+          offset: 41866
           line: 553
           column: 312
     - pointer: "/validation_rules/0"
       rule_id: "v_function"
       identity_kind: "explicit"
-      unit_id: "normative_67722"
+      unit_id: "normative_67735"
       source_span:
         start:
-          offset: 67817
+          offset: 67830
           line: 607
           column: 1
         end:
-          offset: 68073
+          offset: 68086
           line: 607
           column: 257
     - pointer: "/validation_rules/1"
       rule_id: "v_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_67722"
+      unit_id: "normative_67735"
       source_span:
         start:
-          offset: 68074
+          offset: 68087
           line: 608
           column: 1
         end:
-          offset: 68323
+          offset: 68336
           line: 608
           column: 250
     - pointer: "/validation_rules/2"
       rule_id: "v_ledger"
       identity_kind: "explicit"
-      unit_id: "normative_67722"
+      unit_id: "normative_67735"
       source_span:
         start:
-          offset: 68324
+          offset: 68337
           line: 609
           column: 1
         end:
-          offset: 68644
+          offset: 68657
           line: 609
           column: 321
     - pointer: "/validation_rules/3"
       rule_id: "v_review"
       identity_kind: "explicit"
-      unit_id: "normative_67722"
+      unit_id: "normative_67735"
       source_span:
         start:
-          offset: 68645
+          offset: 68658
           line: 610
           column: 1
         end:
-          offset: 68959
+          offset: 68972
           line: 610
           column: 315
     - pointer: "/validation_rules/4"
       rule_id: "verify_fossil_origin"
       identity_kind: "explicit"
-      unit_id: "normative_67722"
+      unit_id: "normative_67735"
       source_span:
         start:
-          offset: 68960
+          offset: 68973
           line: 611
           column: 1
         end:
-          offset: 69147
+          offset: 69160
           line: 611
           column: 188
   diagnostics:
@@ -1271,26 +1271,26 @@ normative_context:
           column: 183
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37637"
+      unit_id: "normative_37650"
       source_span:
         start:
-          offset: 37637
+          offset: 37650
           line: 543
           column: 1
         end:
-          offset: 37677
+          offset: 37690
           line: 543
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_67722"
+      unit_id: "normative_67735"
       source_span:
         start:
-          offset: 67722
+          offset: 67735
           line: 603
           column: 1
         end:
-          offset: 67744
+          offset: 67757
           line: 603
           column: 23
 projection_metadata:
@@ -1300,5 +1300,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a6836104acb34b42b79f8807554a918d73062d902c3b698f4ff1486723fed73d"
-  generated_content_sha256: "sha256:a9f8df9f201c460d872ebf8dec5c46bbb116cf15a7d87eefa14efc4dd0ff5b09"
+    sha256: "sha256:bff887aee0b3a4903e4050d2f8546bc3ee574bfd7e2eba93e97d9fe112eef833"
+  generated_content_sha256: "sha256:e7c1e8c322f4b8af41b851a08bdd034b24174032093fba1a050d42f55c59ce8e"

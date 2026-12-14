@@ -105,7 +105,7 @@ Meter or measured device-load integration for lawful HR record extraction, inter
 
 Complete collection and normalization conditions: per 1 Item(s) accepted HR consulting assignment from original cohort Q
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × allocated native kWh / Q; cp_electricity_evidence records disjoint meter/period/driver and supplier-covered exclusions
 - Value mode: Calculated value (`calculated_value`)
@@ -145,7 +145,7 @@ Meter or measured device-load integration for analysis, policy modelling and spe
 
 Complete collection and normalization conditions: per 1 Item(s) accepted HR consulting assignment from original cohort Q
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × allocated native kWh / Q; cp_electricity_design records disjoint meter/period/driver and supplier-covered exclusions
 - Value mode: Calculated value (`calculated_value`)
@@ -185,7 +185,7 @@ Meter or measured device-load integration for actual consultation/workshop venue
 
 Complete collection and normalization conditions: per 1 Item(s) accepted HR consulting assignment from original cohort Q
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × allocated native kWh / Q; cp_electricity_dialogue records disjoint meter/period/driver and supplier-covered exclusions
 - Value mode: Calculated value (`calculated_value`)
@@ -269,7 +269,7 @@ Meter or measured device-load integration for shared network, lighting, cooling 
 
 Complete collection and normalization conditions: per 1 Item(s) accepted HR consulting assignment from original cohort Q
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × allocated native kWh / Q; cp_electricity_support records disjoint meter/period/driver and supplier-covered exclusions
 - Value mode: Calculated value (`calculated_value`)
@@ -364,7 +364,7 @@ Meter or measured device-load integration for delivery, acceptance, corrections 
 
 Complete collection and normalization conditions: per 1 Item(s) accepted HR consulting assignment from original cohort Q
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × allocated native kWh / Q; cp_electricity_delivery records disjoint meter/period/driver and supplier-covered exclusions
 - Value mode: Calculated value (`calculated_value`)

@@ -104,7 +104,7 @@ Mass `93a60a56-a3c8-11da-a746-0800200b9a66` references kg unit group `93a60a57-a
 
 Only for measured CN grid-average user supply below 1 kV supporting project definition; other geography/voltage requires its own verified row.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable electricity using cp_energy.
 - Value mode: Foreground record (`foreground_record`)
@@ -137,7 +137,7 @@ Only for measured CN grid-average user supply below 1 kV supporting project defi
 
 CN below 1 kV only; actual sketching, CAD, graphic editing, rendering and iterative development, including rejected alternatives.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable electricity using cp_energy.
 - Value mode: Foreground record (`foreground_record`)
@@ -215,7 +215,7 @@ Conditional on actual PLA filament mockup printing. Record polymer origin, grade
 
 Only actual CN below 1 kV mockup production supply; metering includes machine startup and idle attributable to this job.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable electricity using cp_energy.
 - Value mode: Foreground record (`foreground_record`)
@@ -278,7 +278,7 @@ Only actual UV-curing ink for in-house proof creation; specify formulation, colo
 
 Only actual CN grid-average user supply below 1 kV for proof printing and UV curing; no presumed energy factor.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable electricity using cp_energy.
 - Value mode: Foreground record (`foreground_record`)
@@ -376,7 +376,7 @@ Conditional on purchased dimensional verification; one scoped report with object
 
 Only CN below 1 kV electricity for actual finalization, integrity checks, version archive and initial handoff through declared completion cutoff.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable electricity using cp_energy.
 - Value mode: Foreground record (`foreground_record`)
@@ -424,7 +424,7 @@ A complete original concept asset, not each document, licensing transaction, pri
 
 Conditional on actual configured unpackaged system units used for this project. Preserve Mass: weigh the identified unit; attribute its embodied inventory by observed reservation and evidenced device life. Displays and peripherals are separate; a matching hardware inventory is required.
 
-- Selected flow: Assembled ADP system unit `65153264-5c6b-406f-b113-7d5ad591591b`
+- Selected flow: Assembled automatic data-processing system unit `65153264-5c6b-406f-b113-7d5ad591591b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Attributable measured hardware mass using cp_device; record allocation evidence and no assumed lifetime.
 - Value mode: Foreground record (`foreground_record`)

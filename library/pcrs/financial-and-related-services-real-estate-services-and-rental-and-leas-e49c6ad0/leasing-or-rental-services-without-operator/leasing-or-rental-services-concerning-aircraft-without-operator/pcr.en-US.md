@@ -188,7 +188,7 @@ Original collection and normalization context: Per 1 Item(s) of explicitly quali
 
 Office and rental-control electricity only; excludes separately metered ground, maintenance and charging electricity.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected.
 - Value mode: Foreground record (`foreground_record`)
@@ -354,7 +354,7 @@ Original collection and normalization context: Per 1 Item(s) of explicitly quali
 
 Aircraft charging and separately metered ground equipment only; actual source and charging loss boundary.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected.
 - Value mode: Foreground record (`foreground_record`)
@@ -800,7 +800,7 @@ Original collection and normalization context: Per 1 Item(s) of explicitly quali
 
 Metered hangar and maintenance equipment consumption not included in purchased maintenance datasets.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected.
 - Value mode: Foreground record (`foreground_record`)

@@ -153,7 +153,7 @@ Only this identified original/version, acquired or internally produced; no dupli
 
 Actual premises/computation/support electricity not already in cloud or original inputs.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Meter kWh × 3.6, allocated actual grant/support share divided by Q; exclude provider-covered power.
 - Value mode: Calculated value (`calculated_value`)
@@ -278,7 +278,7 @@ Only conforming accepted grants with all required qualifiers; no fictitious supp
 
 Actual owned retention, secure deletion or return work; supplier-covered electricity excluded.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual event kWh × 3.6 attributed to original generating cohort/Q; keep future scenario separate and settle once.
 - Value mode: Calculated value (`calculated_value`)

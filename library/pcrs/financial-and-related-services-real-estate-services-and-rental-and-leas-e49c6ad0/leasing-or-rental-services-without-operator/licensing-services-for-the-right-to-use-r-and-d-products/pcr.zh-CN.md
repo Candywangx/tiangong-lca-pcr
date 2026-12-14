@@ -104,7 +104,7 @@ sync_with: pcr.en-US.md
 
 仅计量属于指定研发原件版本的研究、设计、合成、样机、测试或培养用电；原件创建与当期约定开发分开。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：cp_original_electricity保留实测原生采购x及相容供应商R，先路由x_kr=x beta_kr再仅作一次B_kr=(x_kr/R)V展开；原件路线只入J_v并按a_original从剩余提现，当期义务只入自身账；互斥最终责任贡献仅按自身Q归一一次。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -264,7 +264,7 @@ sync_with: pcr.en-US.md
 
 仅实际授权、文档移交及验收作业用电；失败移交耗电留在分子，失败许可不增加Q。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：cp_grant_electricity保留实测原生采购x及相容供应商R，先路由x_kr=x beta_kr再仅作一次B_kr=(x_kr/R)V展开；原件路线只入J_v并按a_original从剩余提现，当期义务只入自身账；互斥最终责任贡献仅按自身Q归一一次。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -319,7 +319,7 @@ sync_with: pcr.en-US.md
 
 仅合同责任内的培训、试验协助、文档更新、新版本交付或保存监控用电；未来所含义务至duty_end仍分别记情景或待完成。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：cp_support_electricity保留实测原生采购x及相容供应商R，先路由x_kr=x beta_kr再仅作一次B_kr=(x_kr/R)V展开；原件路线只入J_v并按a_original从剩余提现，当期义务只入自身账；互斥最终责任贡献仅按自身Q归一一次。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -355,7 +355,7 @@ sync_with: pcr.en-US.md
 
 仅实测共享实验室、办公室、保存室或IT用电；分配前扣除分表范围重叠，不能把部门全部用电归许可。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：cp_infra_electricity保留实测原生采购x及相容供应商R，先路由x_kr=x beta_kr再仅作一次B_kr=(x_kr/R)V展开；原件路线只入J_v并按a_original从剩余提现，当期义务只入自身账；互斥最终责任贡献仅按自身Q归一一次。
 - 数值来源模式：前景记录（`foreground_record`）

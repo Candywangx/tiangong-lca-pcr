@@ -205,7 +205,7 @@ Only when this charger is supplied/used; separate sharing history across all com
 
 Meter depot lighting, diagnostics and standby separately from customer charging and operation.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: 3.6 * attributable depot kWh / Q; upstream generation dataset and supply geography remain explicit.
 - Value mode: Calculated value (`calculated_value`)
@@ -310,7 +310,7 @@ Only when the replacement_mower_blade route actually retires a matched old blade
 
 Actual plug/charger input including charging loss, idle, failed jobs and extraction; do not use nameplate Ah/V or hired time as metered energy. User-paid electricity remains physical use burden.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: 3.6 * attributable measured kWh / Q; charge energy balances must account for opening/closing battery state and cross-rental charging.
 - Value mode: Calculated value (`calculated_value`)

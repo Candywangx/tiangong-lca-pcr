@@ -101,7 +101,7 @@ Each row represents one exchange. Process electricity pools are disjoint. Empty 
 
 Electricity attributable to planning work, including allocated reserved idle/cooling/storage/network within its measured boundary. Use this UUID only for actual CN grid-average user supply below1 kV. Outside that supply condition keep a separate matching identity unresolved until verified. Meter work and retries with cp_energy; apply calculate_energy; do not duplicate provider-inclusive electricity.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable amount per declared reference flow; cp_energy.
 - Value mode: Foreground record (`foreground_record`)
@@ -134,7 +134,7 @@ Electricity attributable to planning work, including allocated reserved idle/coo
 
 Electricity attributable to observation work, including allocated reserved idle/cooling/storage/network within its measured boundary. Use this UUID only for actual CN grid-average user supply below1 kV. Outside that supply condition keep a separate matching identity unresolved until verified. Meter work and retries with cp_energy_observation; apply calculate_energy; do not duplicate provider-inclusive electricity.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable amount per declared reference flow; cp_energy_observation.
 - Value mode: Foreground record (`foreground_record`)
@@ -182,7 +182,7 @@ Conditional: one identified existing observation-data version is acquired, recei
 
 Electricity attributable to organization work, including allocated reserved idle/cooling/storage/network within its measured boundary. Use this UUID only for actual CN grid-average user supply below1 kV. Outside that supply condition keep a separate matching identity unresolved until verified. Meter work and retries with cp_energy_organization; apply calculate_energy; do not duplicate provider-inclusive electricity.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable amount per declared reference flow; cp_energy_organization.
 - Value mode: Foreground record (`foreground_record`)
@@ -230,7 +230,7 @@ Conditional: an external provider delivers one completed, uniquely scoped compil
 
 Electricity attributable to validation work, including allocated reserved idle/cooling/storage/network within its measured boundary. Use this UUID only for actual CN grid-average user supply below1 kV. Outside that supply condition keep a separate matching identity unresolved until verified. Meter work and retries with cp_energy_validation; apply calculate_energy; do not duplicate provider-inclusive electricity.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable amount per declared reference flow; cp_energy_validation.
 - Value mode: Foreground record (`foreground_record`)
@@ -263,7 +263,7 @@ Electricity attributable to validation work, including allocated reserved idle/c
 
 Electricity attributable to sealing work, including allocated reserved idle/cooling/storage/network within its measured boundary. Use this UUID only for actual CN grid-average user supply below1 kV. Outside that supply condition keep a separate matching identity unresolved until verified. Meter work and retries with cp_energy_sealing; apply calculate_energy; do not duplicate provider-inclusive electricity.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable amount per declared reference flow; cp_energy_sealing.
 - Value mode: Foreground record (`foreground_record`)

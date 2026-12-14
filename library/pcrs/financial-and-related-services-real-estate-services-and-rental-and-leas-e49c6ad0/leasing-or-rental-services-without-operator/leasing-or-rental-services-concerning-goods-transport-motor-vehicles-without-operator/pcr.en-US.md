@@ -270,7 +270,7 @@ Original collection and normalization context: per reference flow
 
 This exchange is recorded only for its actual process boundary and disjoint posting owner.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
@@ -642,7 +642,7 @@ Original collection and normalization context: per reference flow
 
 This exchange is recorded only for its actual process boundary and disjoint posting owner.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)

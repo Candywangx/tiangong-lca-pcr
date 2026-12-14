@@ -97,7 +97,7 @@ The service flow UUID remains unresolved. The verified item property/unit group 
 
 For actual data acquisition, scanning, cleaning, deduplication, verification, schema/metadata preparation and curation. Human hours identify activity; human metabolism is not an exchange.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Record collected kWh and disjoint meter scope; convert E_MJ=3.6×E_kWh once. Use source route_id and native stage1 share before expansion: original_vintage→B_v→actual license beneficiaries; current_duty→specified duty cohort/Q; other→its ledger. Reconcile supplier overlaps. Cooling overhead is added only for verified IT-only scope; include failed/idle reservations and preserve future/unposted history.
 - Value mode: `calculated_value`
@@ -155,7 +155,7 @@ No default exchange in this group; add an actual specific applicable exchange an
 
 Actual rights checking, preparation of licensed content snapshot/export, entitlement administration, checksum verification and contractually included updates/support.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Record collected kWh and disjoint meter scope; convert E_MJ=3.6×E_kWh once. Use source route_id and native stage1 share before expansion: original_vintage→B_v→actual license beneficiaries; current_duty→specified duty cohort/Q; other→its ledger. Reconcile supplier overlaps. Cooling overhead is added only for verified IT-only scope; include failed/idle reservations and preserve future/unposted history.
 - Value mode: `calculated_value`
@@ -216,7 +216,7 @@ No default exchange in this group; add an actual specific applicable exchange an
 
 Owned/shared hardware energy, cooling and supporting infrastructure not already included in content/grant meters or supplier inventory. Include backup, redundancy, failed and idle reservations.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Record collected kWh and disjoint meter scope; convert E_MJ=3.6×E_kWh once. Use source route_id and native stage1 share before expansion: original_vintage→B_v→actual license beneficiaries; current_duty→specified duty cohort/Q; other→its ledger. Reconcile supplier overlaps. Cooling overhead is added only for verified IT-only scope; include failed/idle reservations and preserve future/unposted history.
 - Value mode: `calculated_value`

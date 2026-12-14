@@ -108,7 +108,7 @@ Original collection and normalization context: per reference flow; native attrib
 
 One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
@@ -546,7 +546,7 @@ Original collection and normalization context: per reference flow; native attrib
 
 One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
@@ -651,7 +651,7 @@ Original collection and normalization context: per reference flow; native attrib
 
 One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)

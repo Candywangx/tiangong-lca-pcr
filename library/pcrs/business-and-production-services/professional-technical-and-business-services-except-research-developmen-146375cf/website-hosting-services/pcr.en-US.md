@@ -97,7 +97,7 @@ Declare all qualifiers in the foreground package. Count support establishes only
 
 Include only the actual attributable exchange on the specified route. Read calibrated submeters; reconcile CPU, memory, storage and I/O attribution against power and reservation records
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × attributed IT kWh / Q
 - Value mode: `calculated_value`
@@ -112,7 +112,7 @@ Include only the actual attributable exchange on the specified route. Read calib
 
 Include only the actual attributable exchange on the specified route. Reconcile whole-site purchased electricity to IT and non-IT with disjoint meters; never multiply whole-site by PUE
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × attributed non-IT facility kWh / Q
 - Value mode: `calculated_value`
@@ -381,7 +381,7 @@ Include only the actual attributable exchange on the specified route. Reconcile 
 
 Include only the actual attributable exchange on the specified route. Meter build/test environment and developer workspace; include e-commerce integration and all failed work responsibility
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × deployment/development/test electricity attributed / original Q
 - Value mode: `calculated_value`
@@ -417,7 +417,7 @@ Include only the actual attributable exchange on the specified route. Read subco
 
 Include only the actual attributable exchange on the specified route. Link internal monitoring, restore/security fixes and finite contractual follow-up to actual performing devices and meters; measure internal resource work directly
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × actual support/office electricity attributed / original Q
 - Value mode: `calculated_value`

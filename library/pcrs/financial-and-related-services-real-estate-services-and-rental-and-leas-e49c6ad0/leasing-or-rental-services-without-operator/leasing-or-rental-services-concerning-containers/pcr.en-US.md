@@ -481,7 +481,7 @@ only evidenced mineral-oil previous cargo; customer cargo product is outside, ac
 
 actual refrigeration, heating, tests or auxiliary electric consumption; customer-supplied electricity remains included when attributable.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Collect actual native quantity; convert, then assign directly or allocate one disjoint shared pool to native B. Expand matching supplier vector once as(B/R)*V, then divide Q once.
 - Value mode: `foreground_record`
@@ -756,7 +756,7 @@ actual owned depot building original complete size and matching supplier scope; 
 
 actual depot/administration electricity excluding p_use meters.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Collect actual native quantity; convert, then assign directly or allocate one disjoint shared pool to native B. Expand matching supplier vector once as(B/R)*V, then divide Q once.
 - Value mode: `foreground_record`

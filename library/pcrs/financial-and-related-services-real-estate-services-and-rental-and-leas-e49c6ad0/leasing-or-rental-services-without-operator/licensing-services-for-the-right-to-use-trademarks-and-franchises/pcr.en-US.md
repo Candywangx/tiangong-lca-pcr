@@ -102,7 +102,7 @@ Cards are route-specific candidate exchanges, not exhaustive recipes. Unknown pr
 
 For actual design, pilots, failed trials and manual preparation. A franchisee production pilot is included only to the extent causally assigned to developing the licensed format; retail output remains a separately identified beneficiary.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered original/pilot/update kWh × 3.6; route by vintage then allocate and divide by Q.
 - Value mode: Calculated value (`calculated_value`)
@@ -168,7 +168,7 @@ Conditional specified outsourced manual development. Collect physical accepted m
 
 Actual verification, authorization and document delivery operations; rights value is not an energy measure.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered rights issuance/delivery kWh × 3.6; direct or shared duty routing then divide by Q.
 - Value mode: Calculated value (`calculated_value`)
@@ -255,7 +255,7 @@ Output from printing or expiry; keep generation date, storage, dispatch, receive
 
 Only included support obligations; actual classroom or online support meters and associated supporting systems. Future duty estimates are scenario quantities, not historical electricity.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual training/quality/update kWh × 3.6, duty routing and resource allocation then divide by Q.
 - Value mode: Calculated value (`calculated_value`)
@@ -361,7 +361,7 @@ Separate battery casing and other chemistries before applying the NMC route. Ret
 
 Use direct route only; a whole-service supplier dataset replaces its included electricity and water.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Stage meter kWh × 3.6 for actually completed repulping; attributable amount / historical Q.
 - Value mode: Calculated value (`calculated_value`)
@@ -480,7 +480,7 @@ Conditional contacted wastewater actually discharged or dispatched; water-compon
 
 Only operator-specific actual route; identify discharge, dismantling, crushing, leaching and further recovery as separate completion stages.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured pretreatment and sulfuric-leach stage kWh × 3.6; compatible completed batch share / historical Q.
 - Value mode: Calculated value (`calculated_value`)

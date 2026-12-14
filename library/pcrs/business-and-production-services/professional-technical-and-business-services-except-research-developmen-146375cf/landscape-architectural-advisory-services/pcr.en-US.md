@@ -96,7 +96,7 @@ Count support does not establish a service-flow UUID. The service identity remai
 
 Desk studies, ecological records analysis, modelling, report preparation or testimony preparation uses electricity.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 times metered attributable kWh divided by Q
 - Value mode: Foreground record (`foreground_record`)
@@ -321,7 +321,7 @@ Actually occupied accommodation for commissioned sitework or expert testimony.
 
 Finite contracted corrections, hearing follow-up or actual evidence retention uses electricity.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual event metered kWh times 3.6 divided by original engagement Q, replacing matched scenario once
 - Value mode: Foreground record (`foreground_record`)

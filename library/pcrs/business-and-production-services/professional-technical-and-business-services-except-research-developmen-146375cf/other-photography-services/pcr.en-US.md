@@ -98,7 +98,7 @@ Mandatory original cohort-native amount, formula and guard instruction for row c
 
 Mandatory native accounting linkage for this row: `calc_pool`, `calc_energy`, `calc_expand`, `calc_total`. The per-reference display below does not replace this linkage or any of its conditions. The finite measurement check establishes display-denominator consistency only; it does not automatically validate complex formulas, conditions, original data or methodology.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Reference-flow display a_display = a_cohort/Q; a_cohort is this row's eligible unexpanded native cohort input quantity before supplier expansion, determined by its mandatory native instructions. a_display is a derived display only and must never re-enter as a native quantity or be divided by Q again; carried and prior-posted vectors do not create a new physical input.
 - Value mode: Foreground record (`foreground_record`)
@@ -213,7 +213,7 @@ Mandatory original cohort-native amount, formula and guard instruction for row w
 
 Mandatory native accounting linkage for this row: `calc_pool`, `calc_energy`, `calc_expand`, `calc_total`. The per-reference display below does not replace this linkage or any of its conditions. The finite measurement check establishes display-denominator consistency only; it does not automatically validate complex formulas, conditions, original data or methodology.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Reference-flow display a_display = a_cohort/Q; a_cohort is this row's eligible unexpanded native cohort input quantity before supplier expansion, determined by its mandatory native instructions. a_display is a derived display only and must never re-enter as a native quantity or be divided by Q again; carried and prior-posted vectors do not create a new physical input.
 - Value mode: Foreground record (`foreground_record`)
@@ -429,7 +429,7 @@ Mandatory original cohort-native amount, formula and guard instruction for row d
 
 Mandatory native accounting linkage for this row: `calc_pool`, `calc_energy`, `calc_expand`, `calc_total`. The per-reference display below does not replace this linkage or any of its conditions. The finite measurement check establishes display-denominator consistency only; it does not automatically validate complex formulas, conditions, original data or methodology.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Reference-flow display a_display = a_cohort/Q; a_cohort is this row's eligible unexpanded native cohort input quantity before supplier expansion, determined by its mandatory native instructions. a_display is a derived display only and must never re-enter as a native quantity or be divided by Q again; carried and prior-posted vectors do not create a new physical input.
 - Value mode: Foreground record (`foreground_record`)

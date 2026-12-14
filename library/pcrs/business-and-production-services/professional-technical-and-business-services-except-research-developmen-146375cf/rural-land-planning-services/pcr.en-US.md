@@ -90,7 +90,7 @@ Count support does not verify service identity. Never add heterogeneous engageme
 
 Conditional on documented occurrence in this process; absence requires evidence, not inference.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 times allocated metered kWh; equipment power-time uses W*h/1000 kWh before multiplying 3.6
 - Value mode: `foreground_record`
@@ -334,7 +334,7 @@ Include only on actual retirement and this route occurrence; original manufactur
 
 Conditional on documented occurrence in this process; absence requires evidence, not inference.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual finite internal correction/retention electricity, 3.6*allocated kWh, linked once to original cohort Q
 - Value mode: `foreground_record`

@@ -514,7 +514,7 @@ Electric preparation actually occurs.
 
 Source role: GHG is cited only for general functional/reference-unit, lifecycle and allocation principles. The specific configuration, material/chemical, recipe, emission, supplier cut and collection/stock method in this card are authored conditional requirements, not source-verified empirical data or technologies. Actual occurrence, compatibility and quantities require the stated foreground and supplier evidence.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: `foreground_record`
@@ -744,7 +744,7 @@ Electricity-using appliance/furniture configuration.
 
 Source role: JRC appliances PDF19,24-25 supports function-related energy/water use for the appliances actually covered by its sample only, with no reuse of numerical profiles or inference for every other household product. GHG supports lifecycle attribution principles. This card applies to other evidenced configurations by the authored collection requirement, not by claiming JRC coverage; actual quantities and supplier cuts require foreground evidence.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: `foreground_record`
@@ -1361,7 +1361,7 @@ Actual support electricity.
 
 Source role: GHG is cited only for general functional/reference-unit, lifecycle and allocation principles. The specific configuration, material/chemical, recipe, emission, supplier cut and collection/stock method in this card are authored conditional requirements, not source-verified empirical data or technologies. Actual occurrence, compatibility and quantities require the stated foreground and supplier evidence.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: `foreground_record`

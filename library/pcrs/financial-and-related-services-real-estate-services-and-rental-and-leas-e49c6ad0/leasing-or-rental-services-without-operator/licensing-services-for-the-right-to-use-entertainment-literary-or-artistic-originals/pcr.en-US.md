@@ -103,7 +103,7 @@ The required qualifiers belong in dataset metadata, process notes, reference-flo
 
 Only actual study-owned creation or master preparation; split supplier-covered power.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Original source E0=creation meter kWh × 3.6 is retained in cp_original_vintage; current attributable native amount is sum b×t divided by Q, where t is the documented actual interval withdrawal, not the full E0. Select native exchange OR its compatible expanded vector once.
 - Value mode: Calculated value (`calculated_value`)
@@ -188,7 +188,7 @@ Only actual segregated waste of this grade; contamination/composition determines
 
 Actual negotiations, verification and licensed delivery; shared baseload retains all beneficiaries.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual grant-fulfilment native kWh × 3.6, separated from original creation/archive power, beneficiary share / Q
 - Value mode: Calculated value (`calculated_value`)
@@ -228,7 +228,7 @@ Only accepted grants meeting all required qualifiers; actual future delivery is 
 
 Only contractually owned archive/support; distinguish current actual from future scenario.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual retention/support interval native kWh × 3.6; current-duties and original-cohort old-Q settlements separately allocated
 - Value mode: Calculated value (`calculated_value`)
@@ -283,7 +283,7 @@ Only actual magnetic disk retirement; batteries and unrelated electronics exclud
 
 Actual pulping batch; no electricity implied by dispatch alone.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Completed-batch meter kWh × 3.6, allocated to that native W and original generating Q; native MJ divided by matching supplier reference if expanded
 - Value mode: Calculated value (`calculated_value`)
@@ -372,7 +372,7 @@ Only actual effluent with characterized composition; not an elementary discharge
 
 Actual mechanical destruction electricity only; separate downstream refining and receipt-only batches.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Completed shred-batch raw kWh × 3.6; assign actual completed feed Wd and original generating responsibility, then divide matching historical Q once
 - Value mode: Calculated value (`calculated_value`)

@@ -95,7 +95,7 @@ Use only when the named exchange actually crosses this process boundary; absence
 
 Verified support unit group: Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; reference MJ; kWh factor3.6.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 times allocated metered kWh; include survey charging, design, site records and actual finite follow-up under cp_heritage_electricity.
 - Value mode: `calculated_value`

@@ -96,7 +96,7 @@ A data package must declare these qualifiers. Count property/unit support establ
 
 Include accepted and failed builds, test environments, deployment, data migration and attributable reserved capacity.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Complete attributed eligible native quantity / Q; carried history posts separately once under applicable rule
 - Value mode: Foreground record (`foreground_record`)
@@ -132,7 +132,7 @@ Record only the unposted manufacture share drawn by asset_phase, or post its car
 
 Include execution, encoding/transcoding production, storage, memory, logging, moderation-platform tooling, backup, failover, cooling and allocated idle power; exclude separately covered supplier parts.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Complete attributed eligible native quantity / Q; carried history posts separately once under applicable rule
 - Value mode: Foreground record (`foreground_record`)
@@ -302,7 +302,7 @@ Only purchased network segment not covered by application/cloud supplier; keep t
 
 Link actual performing resources to dated contractual duty events for the original service cohort, not to future asset-lifetime fractions or a purchased support session.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Complete attributed eligible native quantity / Q; carried history posts separately once under applicable rule
 - Value mode: Foreground record (`foreground_record`)

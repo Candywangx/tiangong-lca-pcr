@@ -109,7 +109,7 @@ Mass references kg unit group `93a60a57-a4c8-11da-a746-0800200c9a66`; Net calori
 
 Only for actual CN grid-average user supply below 1 kV for this stage. Meter workstation, initial storage/transfer and attributable cooling as applicable; prevent duplicate shared-meter entries. Other location or voltage needs a different verified exchange.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable electricity converted from kWh to MJ per declared reference flow; cp_energy.
 - Value mode: Foreground record (`foreground_record`)
@@ -157,7 +157,7 @@ Conditional purchased report for the declared sign, goods/services classes and t
 
 Only for actual CN grid-average user supply below 1 kV for this stage. Meter workstation, initial storage/transfer and attributable cooling as applicable; prevent duplicate shared-meter entries. Other location or voltage needs a different verified exchange.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable electricity converted from kWh to MJ per declared reference flow; cp_energy.
 - Value mode: Foreground record (`foreground_record`)
@@ -235,7 +235,7 @@ Conditional outsourced preparation of the identified versioned operating manual 
 
 Only for actual CN grid-average user supply below 1 kV for this stage. Meter workstation, initial storage/transfer and attributable cooling as applicable; prevent duplicate shared-meter entries. Other location or voltage needs a different verified exchange.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable electricity converted from kWh to MJ per declared reference flow; cp_energy.
 - Value mode: Foreground record (`foreground_record`)
@@ -313,7 +313,7 @@ Conditional offcuts from actual paper preparation, with no ink, adhesive or conf
 
 Only for actual CN grid-average user supply below 1 kV for this stage. Meter workstation, initial storage/transfer and attributable cooling as applicable; prevent duplicate shared-meter entries. Other location or voltage needs a different verified exchange.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable electricity converted from kWh to MJ per declared reference flow; cp_energy.
 - Value mode: Foreground record (`foreground_record`)

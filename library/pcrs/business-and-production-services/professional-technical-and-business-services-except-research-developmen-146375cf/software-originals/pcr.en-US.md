@@ -115,7 +115,7 @@ Applies when the actual user-side supply location or voltage does not match eith
 
 Only for measured CN user-side grid supply below 1 kV. Separate meters and intervals; this is not a global/default electricity identity.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable kWh × 3.6 MJ/kWh for this activity; collect through cp_energy. Disclose shared-meter attribution and provider overhead.
 - Value mode: Foreground record (`foreground_record`)
@@ -130,7 +130,7 @@ Only for measured CN user-side grid supply below 1 kV. Separate meters and inter
 
 Only for measured CN user-side grid supply at 1–35 kV. Do not also count the same delivery at low voltage.
 
-- Selected flow: Alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable kWh × 3.6 MJ/kWh for this activity; collect through cp_energy. Disclose shared-meter attribution and provider overhead.
 - Value mode: Foreground record (`foreground_record`)
@@ -190,7 +190,7 @@ Applies when the actual user-side supply location or voltage does not match eith
 
 Only for measured CN user-side grid supply below 1 kV. Separate meters and intervals; this is not a global/default electricity identity.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable kWh × 3.6 MJ/kWh for this activity; collect through cp_energy. Disclose shared-meter attribution and provider overhead.
 - Value mode: Foreground record (`foreground_record`)
@@ -205,7 +205,7 @@ Only for measured CN user-side grid supply below 1 kV. Separate meters and inter
 
 Only for measured CN user-side grid supply at 1–35 kV. Do not also count the same delivery at low voltage.
 
-- Selected flow: Alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable kWh × 3.6 MJ/kWh for this activity; collect through cp_energy. Disclose shared-meter attribution and provider overhead.
 - Value mode: Foreground record (`foreground_record`)
@@ -280,7 +280,7 @@ Applies when the actual user-side supply location or voltage does not match eith
 
 Only for measured CN user-side grid supply below 1 kV. Separate meters and intervals; this is not a global/default electricity identity.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable kWh × 3.6 MJ/kWh for this activity; collect through cp_energy. Disclose shared-meter attribution and provider overhead.
 - Value mode: Foreground record (`foreground_record`)
@@ -295,7 +295,7 @@ Only for measured CN user-side grid supply below 1 kV. Separate meters and inter
 
 Only for measured CN user-side grid supply at 1–35 kV. Do not also count the same delivery at low voltage.
 
-- Selected flow: Alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable kWh × 3.6 MJ/kWh for this activity; collect through cp_energy. Disclose shared-meter attribution and provider overhead.
 - Value mode: Foreground record (`foreground_record`)
@@ -370,7 +370,7 @@ Applies when the actual user-side supply location or voltage does not match eith
 
 Only for measured CN user-side grid supply below 1 kV. Separate meters and intervals; this is not a global/default electricity identity.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable kWh × 3.6 MJ/kWh for this activity; collect through cp_energy. Disclose shared-meter attribution and provider overhead.
 - Value mode: Foreground record (`foreground_record`)
@@ -385,7 +385,7 @@ Only for measured CN user-side grid supply below 1 kV. Separate meters and inter
 
 Only for measured CN user-side grid supply at 1–35 kV. Do not also count the same delivery at low voltage.
 
-- Selected flow: Alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable kWh × 3.6 MJ/kWh for this activity; collect through cp_energy. Disclose shared-meter attribution and provider overhead.
 - Value mode: Foreground record (`foreground_record`)

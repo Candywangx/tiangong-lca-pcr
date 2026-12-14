@@ -116,7 +116,7 @@ Each card below is an atomic candidate exchange and is active only for the state
 
 Allocated metered office electricity × 3.6 from kWh, divided by Q.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Allocated metered office electricity × 3.6 from kWh, divided by Q.
 - Value mode: Foreground record (`foreground_record`)
@@ -423,7 +423,7 @@ Actual released ethanol/Q from measured capture/recovery and solvent balance; no
 
 Actual prototype fabrication/test, commissioning and hands-on training electricity per original Q, converted from kWh × 3.6; exclude amounts already in office_electricity or a supplier vector.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual prototype fabrication/test, commissioning and hands-on training electricity per original Q, converted from kWh × 3.6; exclude amounts already in office_electricity or a supplier vector.
 - Value mode: Foreground record (`foreground_record`)

@@ -115,7 +115,7 @@ Original collection and normalization context: per declared reference flow
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 
 - Flow property / unit: Net calorific value / MJ
 
@@ -799,7 +799,7 @@ Original collection and normalization context: per declared reference flow
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 
 - Flow property / unit: Net calorific value / MJ
 

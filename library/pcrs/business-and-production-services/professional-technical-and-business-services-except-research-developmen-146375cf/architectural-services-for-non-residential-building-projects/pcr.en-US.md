@@ -106,7 +106,7 @@ The data package must declare every required qualifier. Count property and unit-
 
 Record only when this specific exchange actually occurs with a compatible boundary; quantity comes from the row-owned protocol and unknowns remain gaps.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Allocated measured AC energy E divided by Q. Meter local computing, lighting, HVAC and internal follow-up; exclude purchased cloud electricity already inside its supplier.
 - Value mode: `calculated_value`

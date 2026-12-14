@@ -477,7 +477,7 @@ Conditional on actual equipment power/charging, transmitter cooling or configura
 
 The JRC source supports only historical smartphone component/use/system-boundary distinctions when this card concerns smartphones; it does not verify actual NMC chemistry, current quantities, other equipment strata or actual treatment acceptance.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Meter kWh by actual on/standby/off modes, convert 3.6 MJ/kWh; isolate supplier-contained and independently user-owned activity. Disjoint attribution yields native B MJ, B/Q then one electricity-supply expansion; no default charging or traffic factor.
 - Value mode: `calculated_value`
@@ -870,7 +870,7 @@ Original collection and normalization context: per 1 Item(s) reference service; 
 
 Actual rental administration, warehouse and testing support power outside other supplier boundaries.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Meter kWh to MJ by 3.6, exclude operation/supplier-contained electricity; complete shared driver population includes failed orders, nonrental functions and idle capacity. One attribution gives B, then B/Q and one electricity expansion.
 - Value mode: `calculated_value`
@@ -948,7 +948,7 @@ Original collection and normalization context: per 1 Item(s) reference service; 
 
 Actual generator-side electricity for battery removal BEFORE the equipment/component custody cut, separate from operating/testing and downstream mechanical-sorting supplier electricity. Manual work with no electricity requires records; actual dismantling tools, consumables and other conditioning burdens require specific added cards or explicit gaps, not assumed zero.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: cp_endoflife records removal-job ID and before/after meter kWh, converts by3.6 to MJ; only unallocated shared quantities receive one attribution to B. B/Q then one matching energy-reference supplier expansion; exclude removal/sorting power already included by any supplier.
 - Value mode: `calculated_value`

@@ -566,7 +566,7 @@ process_inventory:
       product:
         - row_id: op_electricity
           role: "Alternating current"
-          name: "Alternating current"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
@@ -1736,7 +1736,7 @@ data_sources:
     used_for: "Historical display repairable components, polymers/additives compatibility, dismantling and residue concerns; not audio/media routes, actual current fates, regulatory thresholds, lifetime/guarantee defaults, recovery rates or credits. Conditional route cards require independent actual operator evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0df4c1419971aeb522af68351631190f862a8993490bc3e7dae3a0cfc6647e46"
+  source_sha256: "sha256:d4ddd17d880e62ad953b711dd94a73f5a3879dabf56c0bc4769415bfad75fb05"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6640"
@@ -1787,15 +1787,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_90504"
+    - unit_id: "normative_90517"
       family: "allocation"
       span:
         start:
-          offset: 90504
+          offset: 90517
           line: 1450
           column: 1
         end:
-          offset: 95370
+          offset: 95383
           line: 1464
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_stage | all inventory rows | Each quantity has one typed owner: raw record -> native conversion -> disjoint attribution -> attributable native B -> B/Q -> optional supplier expansion. Direct/already-attributed quantities bypass shared attribution. Expanded environmental vectors I are not native B and cannot be fed back into capital or divided by Q again. | ghg-product-2011 |\n| a_shared | shared pools | First subdivide by direct records. For a positive shared pool T use B=T*d_target/sum(d_all), with finite nonnegative complete drivers including all products, unsuccessful work and idle capacity; denominator positive and target bounded. Zero pool bypasses division; unknown positive pool remains unresolved. Do not allocate a second time after trip allocation or supplier allocation. Rent/revenue is not a universal physical driver. | ghg-product-2011 |\n| a_capital | capital | For each original native asset quantity N0, phase p freezes both opening residual fraction f_p and remaining capacity C_p; allocate B_p,t=N0*f_p*d_p,t/C_p. Require finite N0>0, C_p>0, 0<=f_p<=1 and complete disjoint nonnegative beneficiary/idle drivers with sum(d)<=C_p. Idle is retained, not silently reassigned to fulfilled hours. Life revision uses a full versioned restatement or a conserved remaining phase, never re-amortizes the original total after previous postings. Retirement residual is N0*f_p minus ALL current-phase postings, including idle. Whole-history allocations plus residual equal N0. | ghg-product-2011 |\n| a_services | service | Purchased subrental hours and repair events are independently collected native services with their own supplier R and scope. Do not run owned-capital residual allocation on purchased services. Split owned versus subrental duty slices before attribution; one fulfilled duty never receives both complete supply routes. | ghg-product-2011 |\n| a_material | operation; repair | Materials use lot opening/receipt/return/closing ledgers AND child prior-posting state. Newly post upstream supply only for previously unposted consumed mass plus attributable irreversible loss/discard; partly consumed parent lots post only consumed/lost child quantity. Unused unposted remainder retains burden on transfer; previously posted internal recovery/return is not new supply. Net supply deducting unused returns cannot also grant a return output credit. Reusable cloth/carton manufacture follows a_reusable rather than this consumable path; a replacement opens a separate original-mass lot. | ghg-product-2011 |\n| a_vector | all inventory rows | After native attribution use I_ref=sum_purchased[(B_i/Q)/R_i*V_i]+sum_actual_treatment[(B_j/Q)/R_j*V_j]+sum_direct[E_k/Q]+sum_inherited[H_l/Q or H_l_ref]. Purchased and treatment sets are disjoint; V is already expanded supplier inventory at declared positive R; direct elementary quantities have no supplier expansion. H_l is an unnormalized attributable expanded total; H_l_ref is already normalized at exactly compatible Q and is retained unchanged. Unknown inherited basis is unresolved. Exclude reference output and waste-dispatch ledgers from these sums. Pending treatment remains a gap or tagged scenario later replaced, never treated mass inferred from dispatch. | ghg-product-2011 |\n| a_reusable | cloth; carton | Keep reusable supplies separate from consumed/lost materials. For weighed original mass M0_kg on the compatible supplier dry/conditioned basis, phase r freezes BOTH residual manufacture-burden fraction f_r and evidenced remaining service capacity C_r; B_kg=M0_kg*f_r*d_r/C_r. All inputs finite, M0_kg>0, C_r>0, f_r in [0,1]; target/other beneficiaries, failed and idle drivers are complete, disjoint, nonnegative and sum<=C_r. Native output remains manufacture-burden-equivalent kg, not physically consumed kg and not the item-capital rule. Prior-period postings plus ALL current-phase allocations and residual conserve original mass; life revision updates residual and remaining capacity together. Unallocated obligations at early loss/retirement use a conserved versioned restatement across responsible lifetime beneficiaries/idle accounts or remain an explicit attribution gap, never disappear. Repeated issue is not repurchase/reallocation; replacement opens a separate original-mass lot. No second shared fraction after this allocation. | ghg-product-2011 |\n\nThe equations are authored accounting implementations of the stated boundary and conservation logic; the cited method supports unit/boundary/allocation principles, not these exact formulae. Reuse, resale proceeds, recoverability or recovered mass alone create no avoided-primary-production credit. Any separate co-product allocation requires documented physical relation and consistent boundary.\n\n"
@@ -1815,11 +1815,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 90504
+              offset: 90517
               line: 1450
               column: 1
             end:
-              offset: 90544
+              offset: 90557
               line: 1450
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1835,15 +1835,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_120653"
+    - unit_id: "normative_120666"
       family: "validation"
       span:
         start:
-          offset: 120653
+          offset: 120666
           line: 1516
           column: 1
         end:
-          offset: 122699
+          offset: 122712
           line: 1527
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | reference product | Verify functional stratum, technology/content and all qualifiers; do not pool non-equivalent function-hour outputs without a justified functional basket. | ghg-product-2011 |\n| v_q | rental_output | Reconstruct Q from unioned clipped qualified duty intervals and actual physical resources. Replacements/accessories cannot create extra output; simultaneous incompatible commitments fail. Unknown/nonpositive Q blocks normalized results while raw/idle/failed burdens remain. | ghg-product-2011 |\n| v_types | all inventory rows | Check raw/native/B/Q/R/vector dimensions, source boundary and once-only attribution/expansion. Preserve unexpanded dispatch ledgers and direct elementary emissions; validate inherited vector basis. Do not interpret a finite checker manual_review as methodological approval. | ghg-product-2011 |\n| v_capacity | capital | Reconcile prior and current phase beneficiary/idle postings, residual and capacity with actual raw interval evidence; all inputs finite, fraction bounded, capacity positive. Future obligations and actual replacements/fates use versioned replacement, not duplication. | ghg-product-2011 |\n| v_evidence | all inventory rows | Every conditional row has occurrence/absence evidence. Unlisted actual technologies, consumables, fuels, support, alternative battery chemistry, repairs, emissions and waste require new atomic rows/protocols and exact identity gaps. No invented empirical defaults. All UUID-bearing names and support chains require official evidence; count support alone does not establish rental identity. | ghg-product-2011 |\n| v_fate | retirement | Reconcile custody, actual feed technology/composition and supplier-contained residues. Positive dispatch without actual treatment is pending; preserve an explicit gap or tagged scenario. A route candidate, recyclability label or historical study cannot prove actual fate, release or credit. | ghg-product-2011 |\n\n"
@@ -1863,11 +1863,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 120653
+              offset: 120666
               line: 1516
               column: 1
             end:
-              offset: 120675
+              offset: 120688
               line: 1516
               column: 23
           text: "## 9. Validation Rules"
@@ -1952,183 +1952,183 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_stage"
       identity_kind: "explicit"
-      unit_id: "normative_90504"
+      unit_id: "normative_90517"
       source_span:
         start:
-          offset: 90617
+          offset: 90630
           line: 1454
           column: 1
         end:
-          offset: 90998
+          offset: 91011
           line: 1454
           column: 382
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_90504"
+      unit_id: "normative_90517"
       source_span:
         start:
-          offset: 90999
+          offset: 91012
           line: 1455
           column: 1
         end:
-          offset: 91479
+          offset: 91492
           line: 1455
           column: 481
     - pointer: "/allocation_rules/2"
       rule_id: "a_capital"
       identity_kind: "explicit"
-      unit_id: "normative_90504"
+      unit_id: "normative_90517"
       source_span:
         start:
-          offset: 91480
+          offset: 91493
           line: 1456
           column: 1
         end:
-          offset: 92130
+          offset: 92143
           line: 1456
           column: 651
     - pointer: "/allocation_rules/3"
       rule_id: "a_services"
       identity_kind: "explicit"
-      unit_id: "normative_90504"
+      unit_id: "normative_90517"
       source_span:
         start:
-          offset: 92131
+          offset: 92144
           line: 1457
           column: 1
         end:
-          offset: 92493
+          offset: 92506
           line: 1457
           column: 363
     - pointer: "/allocation_rules/4"
       rule_id: "a_material"
       identity_kind: "explicit"
-      unit_id: "normative_90504"
+      unit_id: "normative_90517"
       source_span:
         start:
-          offset: 92494
+          offset: 92507
           line: 1458
           column: 1
         end:
-          offset: 93151
+          offset: 93164
           line: 1458
           column: 658
     - pointer: "/allocation_rules/5"
       rule_id: "a_vector"
       identity_kind: "explicit"
-      unit_id: "normative_90504"
+      unit_id: "normative_90517"
       source_span:
         start:
-          offset: 93152
+          offset: 93165
           line: 1459
           column: 1
         end:
-          offset: 93877
+          offset: 93890
           line: 1459
           column: 726
     - pointer: "/allocation_rules/6"
       rule_id: "a_reusable"
       identity_kind: "explicit"
-      unit_id: "normative_90504"
+      unit_id: "normative_90517"
       source_span:
         start:
-          offset: 93878
+          offset: 93891
           line: 1460
           column: 1
         end:
-          offset: 94971
+          offset: 94984
           line: 1460
           column: 1094
     - pointer: "/allocation_rules/7"
       rule_id: "allocation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_90504"
+      unit_id: "normative_90517"
       source_span:
         start:
-          offset: 94973
+          offset: 94986
           line: 1462
           column: 1
         end:
-          offset: 95368
+          offset: 95381
           line: 1462
           column: 396
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_120653"
+      unit_id: "normative_120666"
       source_span:
         start:
-          offset: 120748
+          offset: 120761
           line: 1520
           column: 1
         end:
-          offset: 120954
+          offset: 120967
           line: 1520
           column: 207
     - pointer: "/validation_rules/1"
       rule_id: "v_q"
       identity_kind: "explicit"
-      unit_id: "normative_120653"
+      unit_id: "normative_120666"
       source_span:
         start:
-          offset: 120955
+          offset: 120968
           line: 1521
           column: 1
         end:
-          offset: 121273
+          offset: 121286
           line: 1521
           column: 319
     - pointer: "/validation_rules/2"
       rule_id: "v_types"
       identity_kind: "explicit"
-      unit_id: "normative_120653"
+      unit_id: "normative_120666"
       source_span:
         start:
-          offset: 121274
+          offset: 121287
           line: 1522
           column: 1
         end:
-          offset: 121601
+          offset: 121614
           line: 1522
           column: 328
     - pointer: "/validation_rules/3"
       rule_id: "v_capacity"
       identity_kind: "explicit"
-      unit_id: "normative_120653"
+      unit_id: "normative_120666"
       source_span:
         start:
-          offset: 121602
+          offset: 121615
           line: 1523
           column: 1
         end:
-          offset: 121914
+          offset: 121927
           line: 1523
           column: 313
     - pointer: "/validation_rules/4"
       rule_id: "v_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_120653"
+      unit_id: "normative_120666"
       source_span:
         start:
-          offset: 121915
+          offset: 121928
           line: 1524
           column: 1
         end:
-          offset: 122361
+          offset: 122374
           line: 1524
           column: 447
     - pointer: "/validation_rules/5"
       rule_id: "v_fate"
       identity_kind: "explicit"
-      unit_id: "normative_120653"
+      unit_id: "normative_120666"
       source_span:
         start:
-          offset: 122362
+          offset: 122375
           line: 1525
           column: 1
         end:
-          offset: 122697
+          offset: 122710
           line: 1525
           column: 336
   diagnostics:
@@ -2158,26 +2158,26 @@ normative_context:
           column: 190
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_90504"
+      unit_id: "normative_90517"
       source_span:
         start:
-          offset: 90504
+          offset: 90517
           line: 1450
           column: 1
         end:
-          offset: 90544
+          offset: 90557
           line: 1450
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_120653"
+      unit_id: "normative_120666"
       source_span:
         start:
-          offset: 120653
+          offset: 120666
           line: 1516
           column: 1
         end:
-          offset: 120675
+          offset: 120688
           line: 1516
           column: 23
 projection_metadata:
@@ -2187,5 +2187,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0df4c1419971aeb522af68351631190f862a8993490bc3e7dae3a0cfc6647e46"
-  generated_content_sha256: "sha256:bed16a95688b3cd6250e75a835c1075f0c17550e0ce10a920eaaccb2c405d974"
+    sha256: "sha256:d4ddd17d880e62ad953b711dd94a73f5a3879dabf56c0bc4769415bfad75fb05"
+  generated_content_sha256: "sha256:e4a27fe3afb7587e5c013092421e9da1dc58a5b0a3b1a11d892ec8bb9baa74d9"
