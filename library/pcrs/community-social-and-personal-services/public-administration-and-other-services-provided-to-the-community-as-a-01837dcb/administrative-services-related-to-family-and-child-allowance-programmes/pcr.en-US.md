@@ -426,7 +426,7 @@ Use actual office or print meter coverage. Reconcile it with the hosting and bun
   - Lower: 0
   - Upper: 1
   - Unit: kWh/kWh
-  - Basis: Facility electricity assigned to covered CCB cases and distinct print operations kWh divided by the positive residual kWh of the office or print meter serving evidenced benefit processing with all compatible users. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis: Divide residual electricity (kWh) allocated to covered CCB casework and non-overlapping printing work by the positive residual kWh of the office or print meter serving the documented work and all compatible users. First subtract every directly assigned draw from that same parent meter and period. Use observed area-hours or machine activity to allocate shared meter loads, including printing work without a dedicated meter. Preserve other compatible shares and unassigned electricity, and reconcile the residual within measurement uncertainty.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `eu-pef-2021`

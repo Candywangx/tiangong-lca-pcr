@@ -692,7 +692,7 @@ process_inventory:
           name: "Waste laptop computer delivered for documented electronics treatment"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Only attribute an electronics waste treatment stage when the equipment and disposal path are observed or traceably specified. Exclude life stages already included in the device or provider dataset."
+          description: "Link each retired laptop or counted homogeneous batch to the verified electronics treatment route. Record net kg of the hardware delivered to the receiving treatment boundary, with packaging tare deducted. Include installed parts as delivered and record separately routed accessories or components separately. Allocate the compatible net mass once using the documented case share of asset use. If a separately declared prospective scenario is used, substantiate net mass for the same device configuration and match the evidenced receiving route. Keep unresolved mass or route explicit."
           amount:
             expression: "Attributable quantity from cp_assets per reference flow."
             value_mode: "calculated_value"
@@ -707,15 +707,7 @@ process_inventory:
                 - csc-sustainable-development-report
                 - eu-pef-2021
                 - itu-l1410-2024
-            ranges:
-              - role: default_estimate
-                lower: "0.8"
-                upper: "3.5"
-                unit: "kg/item"
-                basis: "Per whole, retired, portable clamshell office laptop, with its installed battery and without separately collected accessories or packaging. The provisional screen assumes 0.8–3.5 kg assembled hardware. Weigh the actual retired package net of tare, count items, and record a distinct evidenced treatment path."
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+            ranges: []
       elementary:
         []
 allocation_rules:
@@ -852,7 +844,7 @@ dataset_production:
       flow_role: "Complete-life office equipment and premises purposes"
       record_type: "Asset register with use and treatment records"
       raw_fields: "Asset type and owner, manufacture, useful life, case/all use and idle, other operations, replacement and upkeep, disposal treatment and mass with stage limits"
-      collection_method: "Use traced actual device workload or appropriate occupancy/space across all users and full life. Reconcile ownership and membership of purchased ICT or venue stages. Attribute manufacture, in-use stages, replacement, upkeep and treatment once, using observed or justified expected asset life and disposal assumptions."
+      collection_method: "Use traced actual device workload or appropriate occupancy/space across all users and full life. Reconcile ownership and membership of purchased ICT or venue stages. Attribute manufacture, in-use stages, replacement, upkeep and treatment once, using observed or justified expected asset life and disposal assumptions. For retired laptops, record device configuration or batch and item count, net kg with the tare measurement, and the corresponding treatment receipt or traceable configuration and receiving-route evidence for a declared scenario."
       unit: "item; m²; m²·h; use-hour; kg"
       frequency: "Each observed in-scope event or reconciled reporting interval"
       temporal_coverage: "Actual gate usage in numerator and documented complete useful life in denominator"
@@ -1016,7 +1008,7 @@ data_sources:
     used_for: "ITU-T L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9, ICT goods and supplier service allocation, without specific CSC systems or unit assumptions."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7018f755e6724427d853d4dbbd7786e1073874e010d6ce9733598fcdb39e0626"
+  source_sha256: "sha256:d5b5a642b7bae8a376d90d3d17d72c688ef64475effc1bf306bd4f426a878045"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7547"
@@ -1067,16 +1059,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38609"
+    - unit_id: "normative_38408"
       family: "allocation"
       span:
         start:
-          offset: 38609
-          line: 529
+          offset: 38408
+          line: 521
           column: 1
         end:
-          offset: 41667
-          line: 538
+          offset: 41466
+          line: 530
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_scope_work | Distinct CSC administrative and directed provider tasks | Directly assign actual case-gate reception, plan preparation, consultation and approval workload to the relevant participant and provider once. Exclude creation of source legal or clinical/educational records and actual program or housing operation. Where an authorized official or contracted service contributes to multiple purposes, count distinct task segments using verified participant hours, measured provider load or delivered service quantities. Keep supplier-reported gross quantities and underlying scopes disjoint. | canada-ccra-section-15-1, csc-directive-705-6, csc-case-management-evaluation, eu-pef-2021 |\n| alloc_joint_physical | Whole site and shared workload | Split dedicated meters or activities before assigning common pools. In each shared facility, service and ICT pool use the measured relevant area-time, device/CPU workload, clocks, metered volume or similarly documented full physical driver. Include all occupants, units and active and idle duty uses in the reconciled denominator; subtract dedicated nonplan work or carry it as a distinct allocation share, without counting these resources as plan burdens. Facility overall bed occupancy, persons admitted and registry case counts do not provide adequate common-resource denominators. | csc-case-management-evaluation, csc-sustainable-development-report, eu-pef-2021, itu-l1410-2024 |\n| alloc_no_output | Work across plan cohorts, periods and no-output groups | Measure resources consumed by all applicable outcomes: approved and filed, still pending, initial work superseded before completion, refused or cancelled. No-output work adds no units to the first-availability count, and its matching shared load remains with the relevant administrative service family. With a declared complete first-availability cohort trace earlier linked case and allocated stages. For bounded periods reconcile carry-in and carry-out pending work without double use. Do not discard missing or partly observed quantities or silently label them zero. A zero-output or materially unreconciled period totals physical amounts and gaps without reporting a per-plan result. | csc-case-management-evaluation, canada-ccra-section-15-1, eu-pef-2021 |\n| alloc_lifetime | Disjoint full-life equipment, fit-out and ICT stages | Apply each asset's matching physical driver within the CSC plan boundary and over the complete actual or defensibly justified useful life in the denominator. Include other office, case, service and occupants' workloads, and keep active/idle or replacement assumptions explicit. Preserve disjoint manufacturing, replacement, maintenance and measured operational or end-of-life boundaries. Where bundled provider inventory includes an equipment, hosting or treatment stage, avoid repeating the stage in internal activity. | csc-sustainable-development-report, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -1095,12 +1087,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38609
-              line: 529
+              offset: 38408
+              line: 521
               column: 1
             end:
-              offset: 38649
-              line: 529
+              offset: 38448
+              line: 521
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1115,16 +1107,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56098"
+    - unit_id: "normative_56126"
       family: "validation"
       span:
         start:
-          offset: 56098
-          line: 573
+          offset: 56126
+          line: 565
           column: 1
         end:
-          offset: 58213
-          line: 582
+          offset: 58241
+          line: 574
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_initial_output | Identity and endpoint evidence | Verify a distinct CSC federal reception and first approved and filed initial Correctional Plan. Match actual operative version and initial authorized availability. Exclude review-only re-admission, custody transfers without qualifying initial plan, care, decisions after initial planning and judicial orders as outputs. | unsd-cpc3-2025, canada-ccra-section-15-1, csc-directive-705-6, csc-directive-705-5 |\n| validate_planning_and_route | Actual case preparation, approval and authorized administrative use | Verify three paired dossier handoffs, actual consultation and any supplementary evidence use for the same case, role distinctions, linked approval and initial filing under applicable policy versions. Exclude independent assessments and program delivery as standalone foreground activity. Report observed quantities with all material source and unit limits. | canada-ccra-section-15-1, csc-directive-705-6, csc-directive-705-5, csc-case-management-evaluation |\n| validate_actual_exchanges | Measured physical rows, site boundary and provider accounting | Check atomically stated quantities, material balance and treatment destination, scoped administration-site resource, actual route technology and distinct suppliers. Hold unresolved UUID matches or physical range gaps for study qualification; no unmeasured volume or case identity can be fabricated. | csc-sustainable-development-report, eu-pef-2021, itu-l1410-2024 |\n| validate_alloc_and_data | Temporal cohort, whole-life use and public evidence | Verify included incomplete and no-output work and temporal continuity, all-user physical pools and lifecycle activities with compatible units. If physical coverage is incomplete, treat normalized burden as unresolved. Disclose only deidentified or aggregate evidence relevant to the LCA without any residents' data or operational custody detail. | csc-case-management-evaluation, csc-sustainable-development-report, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -1143,12 +1135,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56098
-              line: 573
+              offset: 56126
+              line: 565
               column: 1
             end:
-              offset: 56120
-              line: 573
+              offset: 56148
+              line: 565
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1219,106 +1211,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_scope_work"
       identity_kind: "explicit"
-      unit_id: "normative_38609"
+      unit_id: "normative_38408"
       source_span:
         start:
-          offset: 38722
-          line: 533
+          offset: 38521
+          line: 525
           column: 1
         end:
-          offset: 39421
-          line: 533
+          offset: 39220
+          line: 525
           column: 700
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_joint_physical"
       identity_kind: "explicit"
-      unit_id: "normative_38609"
+      unit_id: "normative_38408"
       source_span:
         start:
-          offset: 39422
-          line: 534
+          offset: 39221
+          line: 526
           column: 1
         end:
-          offset: 40164
-          line: 534
+          offset: 39963
+          line: 526
           column: 743
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_no_output"
       identity_kind: "explicit"
-      unit_id: "normative_38609"
+      unit_id: "normative_38408"
       source_span:
         start:
-          offset: 40165
-          line: 535
+          offset: 39964
+          line: 527
           column: 1
         end:
-          offset: 41003
-          line: 535
+          offset: 40802
+          line: 527
           column: 839
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_lifetime"
       identity_kind: "explicit"
-      unit_id: "normative_38609"
+      unit_id: "normative_38408"
       source_span:
         start:
-          offset: 41004
-          line: 536
+          offset: 40803
+          line: 528
           column: 1
         end:
-          offset: 41665
-          line: 536
+          offset: 41464
+          line: 528
           column: 662
     - pointer: "/validation_rules/0"
       rule_id: "validate_initial_output"
       identity_kind: "explicit"
-      unit_id: "normative_56098"
+      unit_id: "normative_56126"
       source_span:
         start:
-          offset: 56193
-          line: 577
+          offset: 56221
+          line: 569
           column: 1
         end:
-          offset: 56660
-          line: 577
+          offset: 56688
+          line: 569
           column: 468
     - pointer: "/validation_rules/1"
       rule_id: "validate_planning_and_route"
       identity_kind: "explicit"
-      unit_id: "normative_56098"
+      unit_id: "normative_56126"
       source_span:
         start:
-          offset: 56661
-          line: 578
+          offset: 56689
+          line: 570
           column: 1
         end:
-          offset: 57222
-          line: 578
+          offset: 57250
+          line: 570
           column: 562
     - pointer: "/validation_rules/2"
       rule_id: "validate_actual_exchanges"
       identity_kind: "explicit"
-      unit_id: "normative_56098"
+      unit_id: "normative_56126"
       source_span:
         start:
-          offset: 57223
-          line: 579
+          offset: 57251
+          line: 571
           column: 1
         end:
-          offset: 57683
-          line: 579
+          offset: 57711
+          line: 571
           column: 461
     - pointer: "/validation_rules/3"
       rule_id: "validate_alloc_and_data"
       identity_kind: "explicit"
-      unit_id: "normative_56098"
+      unit_id: "normative_56126"
       source_span:
         start:
-          offset: 57684
-          line: 580
+          offset: 57712
+          line: 572
           column: 1
         end:
-          offset: 58211
-          line: 580
+          offset: 58239
+          line: 572
           column: 528
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1347,27 +1339,27 @@ normative_context:
           column: 341
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38609"
+      unit_id: "normative_38408"
       source_span:
         start:
-          offset: 38609
-          line: 529
+          offset: 38408
+          line: 521
           column: 1
         end:
-          offset: 38649
-          line: 529
+          offset: 38448
+          line: 521
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56098"
+      unit_id: "normative_56126"
       source_span:
         start:
-          offset: 56098
-          line: 573
+          offset: 56126
+          line: 565
           column: 1
         end:
-          offset: 56120
-          line: 573
+          offset: 56148
+          line: 565
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1376,5 +1368,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7018f755e6724427d853d4dbbd7786e1073874e010d6ce9733598fcdb39e0626"
-  generated_content_sha256: "sha256:265dc812b1ea4c65219f64ba5cf60ec6d01436e1600456e7f3a1b53fa22a54c0"
+    sha256: "sha256:d5b5a642b7bae8a376d90d3d17d72c688ef64475effc1bf306bd4f426a878045"
+  generated_content_sha256: "sha256:56424365af6528228160e7e5156b71766a1a506633b3ba6c7cbfd8a68b2f025a"

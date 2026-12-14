@@ -696,7 +696,7 @@ process_inventory:
           name: "Waste office laptop delivered for evidenced electronics treatment"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Allocate applicable disjoint end-of-life quantity with actual treatment record or a traceably applicable life-use scenario. Keep production and treatment scopes separate from purchased services."
+          description: "Link each retired laptop or counted homogeneous batch to the verified electronics treatment route. Record net kg of the hardware delivered to the receiving treatment boundary, with packaging tare deducted. Include installed parts as delivered and record separately routed accessories or components separately. Allocate the compatible net mass once using the documented case share of asset use. If a separately declared prospective scenario is used, substantiate net mass for the same device configuration and match the evidenced receiving route. Keep unresolved mass or route explicit."
           amount:
             expression: "Attributable quantity from cp_assets per reference flow."
             value_mode: "calculated_value"
@@ -711,15 +711,7 @@ process_inventory:
                 - edd-document-management-2024
                 - eu-pef-2021
                 - itu-l1410-2024
-            ranges:
-              - role: default_estimate
-                lower: "0.8"
-                upper: "3.5"
-                unit: "kg/item"
-                basis: "Per whole, retired, portable clamshell office laptop, with its installed battery and without separately collected accessories or packaging. The provisional screen assumes 0.8–3.5 kg assembled hardware. Weigh the actual retired package net of tare, count items, and record a distinct evidenced treatment path."
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+            ranges: []
       elementary:
         []
 allocation_rules:
@@ -859,7 +851,7 @@ dataset_production:
       flow_role: "Disjoint whole-life office, document equipment and treatment"
       record_type: "Equipment operation, maintenance, ownership and treatment records"
       raw_fields: "Asset identification by type, observed utilization, service life and complete use, other-purpose usage and idle share, manufacturer/owner and actual treatment stage or applicable scenario"
-      collection_method: "Allocate actual evidence-backed equipment activity for each separate life stage across all users and relevant life. Match physical unit and stage coverage for operator, facility and supplier procurement. A first-paid claim count does not replace physical full-life data. Do not include an asset already within a purchased provider inventory."
+      collection_method: "Allocate actual evidence-backed equipment activity for each separate life stage across all users and relevant life. Match physical unit and stage coverage for operator, facility and supplier procurement. A first-paid claim count does not replace physical full-life data. Do not include an asset already within a purchased provider inventory. For retired laptops, record device configuration or batch and item count, net kg with the tare measurement, and the corresponding treatment receipt or traceable configuration and receiving-route evidence for a declared scenario."
       unit: "item; use-hour; kg"
       frequency: "Each observed case event or reconciled interval"
       temporal_coverage: "Actual linked use; full documented lifetime for capital attribution"
@@ -1035,7 +1027,7 @@ data_sources:
     used_for: "ITU-T L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9, appropriate disjoint use and supplier stages for ICT equipment and services without assuming DI uses a particular configuration."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b671bc03a22c7bfeb190853f7e7166db304f405586d5d58b084059a07e54d5bf"
+  source_sha256: "sha256:caaea571efad27722b8cf7d77007feb1c3d3bb9aa510e65f335e42ea55cbc909"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7400"
@@ -1086,16 +1078,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38556"
+    - unit_id: "normative_38358"
       family: "allocation"
       span:
         start:
-          offset: 38556
-          line: 530
+          offset: 38358
+          line: 522
           column: 1
         end:
-          offset: 41568
-          line: 539
+          offset: 41370
+          line: 531
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| assign_operator_work | Direct and supplier casework | Attribute measured EDD and instructed payment, print, delivery or ICT work to qualifying case purposes and discrete stages. Deduplicate an agency activity recorded by both the EDD and partner. Use actual contracted payment execution inventory or its nonoverlapping physical stages. Exclude benefit dollars, personal accounts and downstream using benefits. Include certified-document administrative receipt and review only; no independently supplied diagnosis and treatment burden. | edd-di-benefits-and-payments, edd-di-claim-process, edd-benefit-payment-options, eu-pef-2021, itu-l1410-2024 |\n| whole_shared_resources | Office, document management and payment shared resources | Resolve directly attributable tasks, actual meters and known service outputs first. Partition remaining shared loads using measured staff workload, occupied area-time, observed scanning pages or throughput where workloads are compatible, tracked mail payload or operator processing workload and actual provider service telemetry. Match periods, provider scope and all users including other programmes, no-output branches, continued payment and standby use or measurable idle shares. Keep non-DI and post-gate shares outside the final sum. Total statistics, fund value, waiting time and total benefit filings alone do not supply a compatible physical denominator. | edd-di-fund-forecast-may2026, edd-di-claim-process, edd-document-management-2024, eu-pef-2021, itu-l1410-2024 |\n| cohort_and_carryover | Inactive, denied and payment retry cases across periods | Trace actual EDD administration in the eligible service family even for denied, withdrawn and cancelled cases and failed attempts. No completed first executed payments means zero outputs for those branches. For the first-execution cohort carry in linked earlier actual work and attributed physical share. If using an observation interval instead, reconcile opening and closing pending work, failed pre-execution and nonoutput outcomes under consistent units and retain attributable no-output work in the closed family only once. Material unobserved resources or no positive first-payment count prohibit deriving a normalized outcome. | edd-di-fund-forecast-may2026, edd-di-claim-process, edd-direct-deposit, eu-pef-2021 |\n| allocated_lifecycle | Lifetime assets and distinctly scoped operator services | Use actual physical equipment hours or recorded compatible scanner/print throughput for relevant whole-life stage burdens, with complete useful-life denominator and all shared programmes/users. Use documented comparable whole-life capacity or occupancy-time for provider infrastructure and spaces if their stage is needed. Split manufacture, replacement, upkeep, energy and end-of-life and explicitly reconcile supplier stage coverage. | edd-document-management-2024, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -1114,12 +1106,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38556
-              line: 530
+              offset: 38358
+              line: 522
               column: 1
             end:
-              offset: 38596
-              line: 530
+              offset: 38398
+              line: 522
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1134,16 +1126,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56708"
+    - unit_id: "normative_56739"
       family: "validation"
       span:
         start:
-          offset: 56708
-          line: 574
+          offset: 56739
+          line: 566
           column: 1
         end:
-          offset: 59296
-          line: 583
+          offset: 59327
+          line: 575
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference_execution | Original qualifying State Plan DI payment event | Require State Plan and qualifying temporary non-occupational scope, original linked positive eligibility state and actual first executed payment. Exclude separately denominated reissues or automatic continuation, PFL, permanent disability, unemployment benefits, workers’ compensation and treatment. Only the administrative event is counted; private grant value and wage replacement amounts are out of the inventory. | unsd-cpc3-2025, edd-di-fund-forecast-may2026, edd-di-claim-process, edd-de2501-2024 |\n| validate_claim_and_route | Internal handoffs, medical evidence and delivery roles | Check the two linked internal case dossiers and match the issuer’s ledger or check dispatch evidence to the original claim and first verified positive execution. EDD identifies direct deposit, debit card and mailed check as routes and describes a switch to card or check if a deposit fails. Reconcile unsuccessful instructions, fallback attempts and replacements against the same claim. Reject a second count after the first verified effective issue. Use medical evidence only to verify the covered administrative scope and evidence state. | edd-di-claim-process, edd-benefit-payment-options, edd-direct-deposit |\n| validate_physical_accounting | Matched atoms, full-life resources and actual closed-case pool | Check actual media types and route capacities, complete shared physical pool and separable stock/treatment, and resource continuity across actual pending, rejected/replaced and closed first payments. Any materially unmeasured physical basis prevents claiming qualified per-case results. Preserve unresolved rows and ranges rather than insert typical defaults. | edd-document-management-2024, edd-di-fund-forecast-may2026, eu-pef-2021, itu-l1410-2024 |\n| validate_period_and_privacy | Evidence edition, cohort and confidentiality | Use the applicable rule period and verify actual payment channel and provider roles for the DI claim cohort. Require that N is reconciled to eligible original-claim keys and authoritative evidence of the first positive execution over the observed channels. Use Table 2 actuals and forecasts as programme context. Keep beneficiary records, condition narratives, wage or bank account data and access or transaction credentials outside the published inventory. | edd-di-fund-forecast-may2026, edd-di-benefits-and-payments, edd-benefit-payment-options, edd-deposit-launch-2024 |\n\n"
       headings:
@@ -1162,12 +1154,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56708
-              line: 574
+              offset: 56739
+              line: 566
               column: 1
             end:
-              offset: 56730
-              line: 574
+              offset: 56761
+              line: 566
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1238,106 +1230,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "assign_operator_work"
       identity_kind: "explicit"
-      unit_id: "normative_38556"
+      unit_id: "normative_38358"
       source_span:
         start:
-          offset: 38669
-          line: 534
+          offset: 38471
+          line: 526
           column: 1
         end:
-          offset: 39318
-          line: 534
+          offset: 39120
+          line: 526
           column: 650
     - pointer: "/allocation_rules/1"
       rule_id: "whole_shared_resources"
       identity_kind: "explicit"
-      unit_id: "normative_38556"
+      unit_id: "normative_38358"
       source_span:
         start:
-          offset: 39319
-          line: 535
+          offset: 39121
+          line: 527
           column: 1
         end:
-          offset: 40181
-          line: 535
+          offset: 39983
+          line: 527
           column: 863
     - pointer: "/allocation_rules/2"
       rule_id: "cohort_and_carryover"
       identity_kind: "explicit"
-      unit_id: "normative_38556"
+      unit_id: "normative_38358"
       source_span:
         start:
-          offset: 40182
-          line: 536
+          offset: 39984
+          line: 528
           column: 1
         end:
-          offset: 40986
-          line: 536
+          offset: 40788
+          line: 528
           column: 805
     - pointer: "/allocation_rules/3"
       rule_id: "allocated_lifecycle"
       identity_kind: "explicit"
-      unit_id: "normative_38556"
+      unit_id: "normative_38358"
       source_span:
         start:
-          offset: 40987
-          line: 537
+          offset: 40789
+          line: 529
           column: 1
         end:
-          offset: 41566
-          line: 537
+          offset: 41368
+          line: 529
           column: 580
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_execution"
       identity_kind: "explicit"
-      unit_id: "normative_56708"
+      unit_id: "normative_56739"
       source_span:
         start:
-          offset: 56803
-          line: 578
+          offset: 56834
+          line: 570
           column: 1
         end:
-          offset: 57390
-          line: 578
+          offset: 57421
+          line: 570
           column: 588
     - pointer: "/validation_rules/1"
       rule_id: "validate_claim_and_route"
       identity_kind: "explicit"
-      unit_id: "normative_56708"
+      unit_id: "normative_56739"
       source_span:
         start:
-          offset: 57391
-          line: 579
+          offset: 57422
+          line: 571
           column: 1
         end:
-          offset: 58090
-          line: 579
+          offset: 58121
+          line: 571
           column: 700
     - pointer: "/validation_rules/2"
       rule_id: "validate_physical_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_56708"
+      unit_id: "normative_56739"
       source_span:
         start:
-          offset: 58091
-          line: 580
+          offset: 58122
+          line: 572
           column: 1
         end:
-          offset: 58640
-          line: 580
+          offset: 58671
+          line: 572
           column: 550
     - pointer: "/validation_rules/3"
       rule_id: "validate_period_and_privacy"
       identity_kind: "explicit"
-      unit_id: "normative_56708"
+      unit_id: "normative_56739"
       source_span:
         start:
-          offset: 58641
-          line: 581
+          offset: 58672
+          line: 573
           column: 1
         end:
-          offset: 59294
-          line: 581
+          offset: 59325
+          line: 573
           column: 654
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1366,27 +1358,27 @@ normative_context:
           column: 292
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38556"
+      unit_id: "normative_38358"
       source_span:
         start:
-          offset: 38556
-          line: 530
+          offset: 38358
+          line: 522
           column: 1
         end:
-          offset: 38596
-          line: 530
+          offset: 38398
+          line: 522
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56708"
+      unit_id: "normative_56739"
       source_span:
         start:
-          offset: 56708
-          line: 574
+          offset: 56739
+          line: 566
           column: 1
         end:
-          offset: 56730
-          line: 574
+          offset: 56761
+          line: 566
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1395,5 +1387,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b671bc03a22c7bfeb190853f7e7166db304f405586d5d58b084059a07e54d5bf"
-  generated_content_sha256: "sha256:d024189360fd750645c82bf93d29e81e59f32b50046d7d075a9c147fe17f5311"
+    sha256: "sha256:caaea571efad27722b8cf7d77007feb1c3d3bb9aa510e65f335e42ea55cbc909"
+  generated_content_sha256: "sha256:1f597927873fa1d63698433c83ddd96530256acab84bd1f19de8e80d88e4e4c3"

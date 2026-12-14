@@ -550,7 +550,7 @@ process_inventory:
                 lower: "0"
                 upper: "1"
                 unit: "kWh/kWh"
-                basis: "Facility electricity assigned to covered CCB cases and distinct print operations kWh divided by the positive residual kWh of the office or print meter serving evidenced benefit processing with all compatible users. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis: "Divide residual electricity (kWh) allocated to covered CCB casework and non-overlapping printing work by the positive residual kWh of the office or print meter serving the documented work and all compatible users. First subtract every directly assigned draw from that same parent meter and period. Use observed area-hours or machine activity to allocate shared meter loads, including printing work without a dedicated meter. Preserve other compatible shares and unassigned electricity, and reconcile the residual within measurement uncertainty."
                 basis_kind: "process_output"
                 evidence_kind: "method_formula"
                 source_ids:
@@ -929,7 +929,7 @@ data_sources:
     used_for: "ITU-T L.1410 §§7.1.5, 7.2.3.5 and 7.3.3.9, scoped ICT service, meter and user support."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:dbd2daa0f9cb28db7d0da3d6d88dc1667f40884aabf8d76198d179c3ce7c9265"
+  source_sha256: "sha256:2ad418a798b038081b5bfe7f0b55897b7f47a9b0fd58b7e2615337ae97ed616a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7115"
@@ -980,15 +980,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32112"
+    - unit_id: "normative_32231"
       family: "allocation"
       span:
         start:
-          offset: 32112
+          offset: 32231
           line: 503
           column: 1
         end:
-          offset: 33885
+          offset: 34004
           line: 512
           column: 1
       markdown: "## 7. Allocation and Co-product Treatment\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| case_before_batch_sharing | actual intake, approval and corrections | Assign dedicated exchanges by case key first. Record partner data transfer, online intake and paper handling separately from payment channel. Include actual repeat efforts in the linked case. Keep identifiable unsuccessful or open application workloads in their own accounts rather than shifting them into the eligible numerator. | oag-ccb-report-4, cra-ccb-service-standards, eu-pef-2021 |\n| all_issuer_batch_uses | CRA to issuer batches and physical dispatch | Allocate shared production against complete compatible physical activity at the same provider and time window. Use comparable print units or measured machine time for print batches. Include recurring payments, other represented benefits, rejects and actual replacement, incomplete or invalid uses. Neither funds, incompatible item counts nor calendar days allocate resources. | oag-ccb-report-4, eu-pef-2021 |\n| shared_accommodation_and_ict | provider operations and facilities | Use direct actual workload or occupied area-hours for matching office space, measured compute or transmitted usage for hosts and actual print activity for production. Reconcile all users, across programmes and unresolved work as applicable, and reconcile electricity and bundled supplier boundaries. | eu-pef-2021, itu-l1410-2024 |\n| capex_multi_provider | shared office, processing and print capital | Use total measured or evidenced full-life comparable utilisation as basis, across users. Distinguish CRA, PSPC and external assets. Assign each profile once and report useful life, repair treatment and gaps. | eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -1008,11 +1008,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32112
+              offset: 32231
               line: 503
               column: 1
             end:
-              offset: 32153
+              offset: 32272
               line: 503
               column: 42
           text: "## 7. Allocation and Co-product Treatment"
@@ -1028,15 +1028,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44960"
+    - unit_id: "normative_45079"
       family: "validation"
       span:
         start:
-          offset: 44960
+          offset: 45079
           line: 546
           column: 1
         end:
-          offset: 46362
+          offset: 46481
           line: 554
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| eligible_first_release_only | reference product | Reject an output without a verifiable eligible recipient and newly approved CCB entitlement pair, dated approval and issuer evidence of the first valid release. In shared custody, reconcile each recipient’s entitlement separately. Reject child-only or household-only keys and counts based on existing-entitlement updates, programme aggregates, later instalments, duplicates, failed issues or notices without effective release. | canada-income-tax-act-eligible-individual, canada-income-tax-act-shared-custody-payment, oag-ccb-report-4, cra-ccb-payment |\n| physical_cf_reconciliation | all-use physical inventory and supplier boundary | Reject per-item results without a positive N, a compatible all-use denominator or distinct provider records. Reject overlapping inventory and supplier stages, and reject dollars or elapsed days used as physical exchange quantities. | eu-pef-2021, itu-l1410-2024 |\n| scope_and_privacy | programme, period and case evidence | Reject an initial-administration inventory that includes post-issue risk validation, lacks de-identified cohort or actual route evidence, or publishes personal case details. Use aggregate application service statistics only as programme context. | oag-ccb-report-4, cra-ccb-service-standards |\n\n"
@@ -1056,11 +1056,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44960
+              offset: 45079
               line: 546
               column: 1
             end:
-              offset: 44982
+              offset: 45101
               line: 546
               column: 23
           text: "## 9. Validation Rules"
@@ -1132,92 +1132,92 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "case_before_batch_sharing"
       identity_kind: "explicit"
-      unit_id: "normative_32112"
+      unit_id: "normative_32231"
       source_span:
         start:
-          offset: 32226
+          offset: 32345
           line: 507
           column: 1
         end:
-          offset: 32688
+          offset: 32807
           line: 507
           column: 463
     - pointer: "/allocation_rules/1"
       rule_id: "all_issuer_batch_uses"
       identity_kind: "explicit"
-      unit_id: "normative_32112"
+      unit_id: "normative_32231"
       source_span:
         start:
-          offset: 32689
+          offset: 32808
           line: 508
           column: 1
         end:
-          offset: 33170
+          offset: 33289
           line: 508
           column: 482
     - pointer: "/allocation_rules/2"
       rule_id: "shared_accommodation_and_ict"
       identity_kind: "explicit"
-      unit_id: "normative_32112"
+      unit_id: "normative_32231"
       source_span:
         start:
-          offset: 33171
+          offset: 33290
           line: 509
           column: 1
         end:
-          offset: 33572
+          offset: 33691
           line: 509
           column: 402
     - pointer: "/allocation_rules/3"
       rule_id: "capex_multi_provider"
       identity_kind: "explicit"
-      unit_id: "normative_32112"
+      unit_id: "normative_32231"
       source_span:
         start:
-          offset: 33573
+          offset: 33692
           line: 510
           column: 1
         end:
-          offset: 33883
+          offset: 34002
           line: 510
           column: 311
     - pointer: "/validation_rules/0"
       rule_id: "eligible_first_release_only"
       identity_kind: "explicit"
-      unit_id: "normative_44960"
+      unit_id: "normative_45079"
       source_span:
         start:
-          offset: 45055
+          offset: 45174
           line: 550
           column: 1
         end:
-          offset: 45660
+          offset: 45779
           line: 550
           column: 606
     - pointer: "/validation_rules/1"
       rule_id: "physical_cf_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_44960"
+      unit_id: "normative_45079"
       source_span:
         start:
-          offset: 45661
+          offset: 45780
           line: 551
           column: 1
         end:
-          offset: 46006
+          offset: 46125
           line: 551
           column: 346
     - pointer: "/validation_rules/2"
       rule_id: "scope_and_privacy"
       identity_kind: "explicit"
-      unit_id: "normative_44960"
+      unit_id: "normative_45079"
       source_span:
         start:
-          offset: 46007
+          offset: 46126
           line: 552
           column: 1
         end:
-          offset: 46360
+          offset: 46479
           line: 552
           column: 354
   diagnostics:
@@ -1247,26 +1247,26 @@ normative_context:
           column: 203
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32112"
+      unit_id: "normative_32231"
       source_span:
         start:
-          offset: 32112
+          offset: 32231
           line: 503
           column: 1
         end:
-          offset: 32153
+          offset: 32272
           line: 503
           column: 42
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44960"
+      unit_id: "normative_45079"
       source_span:
         start:
-          offset: 44960
+          offset: 45079
           line: 546
           column: 1
         end:
-          offset: 44982
+          offset: 45101
           line: 546
           column: 23
 projection_metadata:
@@ -1276,5 +1276,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:dbd2daa0f9cb28db7d0da3d6d88dc1667f40884aabf8d76198d179c3ce7c9265"
-  generated_content_sha256: "sha256:06d01406112d241efe423566ec14c634a5bb9859af6f766260b13a8400b657e6"
+    sha256: "sha256:2ad418a798b038081b5bfe7f0b55897b7f47a9b0fd58b7e2615337ae97ed616a"
+  generated_content_sha256: "sha256:e57a8c37daf6e09cc3a309b3d0cce35574476da0e545962d70859d0323237e6d"
