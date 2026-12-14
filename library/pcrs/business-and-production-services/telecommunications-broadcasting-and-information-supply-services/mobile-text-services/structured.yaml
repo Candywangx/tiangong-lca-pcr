@@ -155,12 +155,12 @@ process_inventory:
       product:
         - row_id: network_electricity_lv
           role: "Low-voltage network electricity"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66) / MJ"
-          description: "Calculation rules: normalize_sms. Use only purchased end-use supply below 1 kV with compatible geography, year and consumption mix. The identity includes MV-LV transformer and terminal distribution losses; do not add them again. Include SMS radio/control/SMSC/storage, cooling, UPS and standby in disjoint meter pools."
+          description: "Calculation rules: normalize_sms. Use only purchased end-use supply below 1 kV with compatible geography, year and consumption mix. The identity includes MV-LV transformer and terminal distribution losses; do not add them again. Include SMS radio/control/SMSC/storage, cooling, UPS and standby in disjoint meter pools. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
           amount:
             expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
             value_mode: "calculated_value"
@@ -944,12 +944,12 @@ process_inventory:
             ranges: []
         - row_id: terminal_electricity
           role: "Endpoint charging electricity"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66) / MJ"
-          description: "Calculation rules: normalize_sms. Use wall-socket charging measurements with device/charger losses counted once. Split SMS active and standby/availability contributions; keep both endpoints and all other functions in the allocation register without duplicating supplier-included endpoints."
+          description: "Calculation rules: normalize_sms. Use wall-socket charging measurements with device/charger losses counted once. Split SMS active and standby/availability contributions; keep both endpoints and all other functions in the allocation register without duplicating supplier-included endpoints. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
           amount:
             expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
             value_mode: "calculated_value"
@@ -1131,12 +1131,12 @@ process_inventory:
       product:
         - row_id: support_electricity
           role: "Support electricity"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66) / MJ"
-          description: "Calculation rules: normalize_sms. Include separately metered low-voltage billing, provisioning, software and office work, excluding all network and endpoint meter pools and purchased cloud electricity."
+          description: "Calculation rules: normalize_sms. Include separately metered low-voltage billing, provisioning, software and office work, excluding all network and endpoint meter pools and purchased cloud electricity. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
           amount:
             expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
             value_mode: "calculated_value"
@@ -1531,7 +1531,7 @@ data_sources:
     used_for: "Conditional satellite supply boundary and space/launch/ground lifecycle coverage; method/impact coverage limitations remain disclosed"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5a1553271090c6a1e4f4ed64d43b229cbd9077555e8232e8bdf7a70fa01cce74"
+  source_sha256: "sha256:5b0f18dcf5cfc85a9c3388a02359f76e43f23bea43eace54080306a06a91f0bd"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8833"
@@ -1582,15 +1582,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_57883"
+    - unit_id: "normative_58612"
       family: "allocation"
       span:
         start:
-          offset: 57883
+          offset: 58612
           line: 1019
           column: 1
         end:
-          offset: 61201
+          offset: 61930
           line: 1030
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_pools | Directly assign dedicated meters, assets and purchased segments first. Define disjoint annual pools with all sharing voice, SMS, data, other services and users in each denominator. Keep radio, core, SMSC/storage, endpoints, cooling and support pools separate where their drivers differ. A price, purchased message allowance or billed text count alone does not establish physical resource use. | itu-l1410-2024 |\n| allocation_access | Preserve load-independent availability/standby burdens. Allocate shared access/control resources using measured use time or another evidenced physical driver where load dependence is material; separate measured traffic-dependent demand. Dedicated SMS capacity and active access remain burden-bearing at zero delivered messages. Do not apply a total-network byte factor blindly to small control-plane SMS transactions. Any transaction/time/capacity model must be validated against measured resource demand. | itu-l1410-2024 |\n| allocation_sms_centres | For SMSC, relay and storage pools, use measured processing occupancy, store-and-forward byte-hours or validated transaction workload that includes failed attempts, retries and reports; record why the driver represents each pool. Shared transmission uses actual carried traffic where appropriate. State the complete denominator and test alternative load/availability drivers when uncertain. | itu-l1410-2024 |\n| allocation_terminal | Allocate end-user devices to SMS by observed active use time, separating SMS composing, transmit/receive and known reading/display from other applications. Split standby/availability only with a defensible disclosed model across all supported functions; do not allocate the whole standby device independently to every service. Keep sender/recipient device-event registries disjoint and deduplicate physical device inventory when both ends occur within the study population. | itu-l1410-2024 |\n| allocation_once | Convert unallocated physical records into annual energy, asset equivalents and each pollutant first. Apply the target SMS share and divide by equivalent account-years once, at the final normalization stage. Purchased supplier services already allocated to the studied SMS segment use target share 1; do not repeat supplier allocation. Avoid double counting shared support, included chargers/SIMs, provider cloud assets or upstream energy/EOL. For purchased reserved availability, use either one complete bundled supplier model or an explicitly disjoint availability-hour baseline plus variable-transfer model. At zero transfers a per-delivered-unit factor alone cannot represent contracted available supply; obtain its availability inventory rather than declaring zero. | itu-l1410-2024 |\n| allocation_recycling_support | Record recycled-content, treatment allocation and included credits from supplier datasets; do not add avoided-production credit already included upstream. Allocate support by measured work/transactions or a justified compatible physical driver. If physical allocation cannot be established, retain manual review or disclose and sensitivity-test an economic fallback for the same complete pool; never use money as service output. | itu-l1410-2024 |\n\n"
@@ -1610,11 +1610,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 57883
+              offset: 58612
               line: 1019
               column: 1
             end:
-              offset: 57923
+              offset: 58652
               line: 1019
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1630,15 +1630,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_81112"
+    - unit_id: "normative_81841"
       family: "validation"
       span:
         start:
-          offset: 81112
+          offset: 81841
           line: 1070
           column: 1
         end:
-          offset: 83651
+          offset: 84380
           line: 1082
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validation_scope | Require the SMS service boundary and all reference qualifiers. Reject incorporation of MMS attachments, OTT/RCS/general data, bank/advertising application service or fixed-location access into the SMS reference output. Require complete relevant network and endpoint coverage or explicitly mark a partial slice. | unsd-cpc30-mobile-text; itu-l1410-2024 |\n| validation_counts | Reconcile logical/segment/attempt/hop counters and submission-cohort statuses with encoding, concatenation, deduplication and the actual receipt endpoint. Never equate SC acceptance with destination delivery, all segment receipts with proven reassembly, or receipt with human reading. Separate billing conversions and resource-year events. | etsi-sms-23040 |\n| validation_numeric | All measured/modelled quantities, drivers, factors, densities, lives, fractions and intensities must be finite; counts/quantities and weights are nonnegative. H, A, U, useful lives, applicable stream densities and allocation-driver totals are strictly positive. Every density used in volume-to-mass conversion must be finite and strictly positive; every water mass fraction must be finite and within [0,1]. In-service, allocation, retrieval and treatment fractions lie within 0–1 and reconcile. Require positive denominators for each optional intensity. Unknown status, negative release, missing driver or unit conflict triggers error or manual review; no invented zero or division by zero. | itu-l1410-2024 |\n| validation_balance | Reconcile meter hierarchy, water/fuel/refrigerant balances, asset mass/life/destination conversions and all physical allocation pools. Confirm one final allocation/normalization, no repeated supplier/device/charger/EOL burdens and retained idle, failed, retry, expiry and zero-use supply burdens. | itu-l1410-2024 |\n| validation_identity | Verify reference-product/flow/property/group identity, unit compatibility and bilingual official names before identity-complete release. Candidate mechanical checks do not establish scientific approval, complete identity or publication authority. | itu-l1410-2024 |\n| verify_fossil_origin | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | itu-l1410-2024 |\n| verify_fuel_draw | Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved. | itu-l1410-2024 |\n\n"
@@ -1658,11 +1658,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 81112
+              offset: 81841
               line: 1070
               column: 1
             end:
-              offset: 81134
+              offset: 81863
               line: 1070
               column: 23
           text: "## 9. Validation Rules"
@@ -1734,170 +1734,170 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_pools"
       identity_kind: "explicit"
-      unit_id: "normative_57883"
+      unit_id: "normative_58612"
       source_span:
         start:
-          offset: 57977
+          offset: 58706
           line: 1023
           column: 1
         end:
-          offset: 58409
+          offset: 59138
           line: 1023
           column: 433
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_access"
       identity_kind: "explicit"
-      unit_id: "normative_57883"
+      unit_id: "normative_58612"
       source_span:
         start:
-          offset: 58410
+          offset: 59139
           line: 1024
           column: 1
         end:
-          offset: 58956
+          offset: 59685
           line: 1024
           column: 547
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_sms_centres"
       identity_kind: "explicit"
-      unit_id: "normative_57883"
+      unit_id: "normative_58612"
       source_span:
         start:
-          offset: 58957
+          offset: 59686
           line: 1025
           column: 1
         end:
-          offset: 59392
+          offset: 60121
           line: 1025
           column: 436
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_terminal"
       identity_kind: "explicit"
-      unit_id: "normative_57883"
+      unit_id: "normative_58612"
       source_span:
         start:
-          offset: 59393
+          offset: 60122
           line: 1026
           column: 1
         end:
-          offset: 59909
+          offset: 60638
           line: 1026
           column: 517
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_once"
       identity_kind: "explicit"
-      unit_id: "normative_57883"
+      unit_id: "normative_58612"
       source_span:
         start:
-          offset: 59910
+          offset: 60639
           line: 1027
           column: 1
         end:
-          offset: 60718
+          offset: 61447
           line: 1027
           column: 809
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_recycling_support"
       identity_kind: "explicit"
-      unit_id: "normative_57883"
+      unit_id: "normative_58612"
       source_span:
         start:
-          offset: 60719
+          offset: 61448
           line: 1028
           column: 1
         end:
-          offset: 61199
+          offset: 61928
           line: 1028
           column: 481
     - pointer: "/validation_rules/0"
       rule_id: "validation_scope"
       identity_kind: "explicit"
-      unit_id: "normative_81112"
+      unit_id: "normative_81841"
       source_span:
         start:
-          offset: 81188
+          offset: 81917
           line: 1074
           column: 1
         end:
-          offset: 81562
+          offset: 82291
           line: 1074
           column: 375
     - pointer: "/validation_rules/1"
       rule_id: "validation_counts"
       identity_kind: "explicit"
-      unit_id: "normative_81112"
+      unit_id: "normative_81841"
       source_span:
         start:
-          offset: 81563
+          offset: 82292
           line: 1075
           column: 1
         end:
-          offset: 81943
+          offset: 82672
           line: 1075
           column: 381
     - pointer: "/validation_rules/2"
       rule_id: "validation_numeric"
       identity_kind: "explicit"
-      unit_id: "normative_81112"
+      unit_id: "normative_81841"
       source_span:
         start:
-          offset: 81944
+          offset: 82673
           line: 1076
           column: 1
         end:
-          offset: 82676
+          offset: 83405
           line: 1076
           column: 733
     - pointer: "/validation_rules/3"
       rule_id: "validation_balance"
       identity_kind: "explicit"
-      unit_id: "normative_81112"
+      unit_id: "normative_81841"
       source_span:
         start:
-          offset: 82677
+          offset: 83406
           line: 1077
           column: 1
         end:
-          offset: 83015
+          offset: 83744
           line: 1077
           column: 339
     - pointer: "/validation_rules/4"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_81112"
+      unit_id: "normative_81841"
       source_span:
         start:
-          offset: 83016
+          offset: 83745
           line: 1078
           column: 1
         end:
-          offset: 83305
+          offset: 84034
           line: 1078
           column: 290
     - pointer: "/validation_rules/5"
       rule_id: "verify_fossil_origin"
       identity_kind: "explicit"
-      unit_id: "normative_81112"
+      unit_id: "normative_81841"
       source_span:
         start:
-          offset: 83306
+          offset: 84035
           line: 1079
           column: 1
         end:
-          offset: 83461
+          offset: 84190
           line: 1079
           column: 156
     - pointer: "/validation_rules/6"
       rule_id: "verify_fuel_draw"
       identity_kind: "explicit"
-      unit_id: "normative_81112"
+      unit_id: "normative_81841"
       source_span:
         start:
-          offset: 83462
+          offset: 84191
           line: 1080
           column: 1
         end:
-          offset: 83649
+          offset: 84378
           line: 1080
           column: 188
   diagnostics:
@@ -1927,26 +1927,26 @@ normative_context:
           column: 271
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_57883"
+      unit_id: "normative_58612"
       source_span:
         start:
-          offset: 57883
+          offset: 58612
           line: 1019
           column: 1
         end:
-          offset: 57923
+          offset: 58652
           line: 1019
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_81112"
+      unit_id: "normative_81841"
       source_span:
         start:
-          offset: 81112
+          offset: 81841
           line: 1070
           column: 1
         end:
-          offset: 81134
+          offset: 81863
           line: 1070
           column: 23
 projection_metadata:
@@ -1956,5 +1956,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5a1553271090c6a1e4f4ed64d43b229cbd9077555e8232e8bdf7a70fa01cce74"
-  generated_content_sha256: "sha256:480d6c473b965e95b57d618015a0062d32e166cd99acd4d4ce2dc7c5688287d9"
+    sha256: "sha256:5b0f18dcf5cfc85a9c3388a02359f76e43f23bea43eace54080306a06a91f0bd"
+  generated_content_sha256: "sha256:ca4f257f83ae6e79897d4179f5525e36392d1772c59fd550e4d96e72ab6b41bd"

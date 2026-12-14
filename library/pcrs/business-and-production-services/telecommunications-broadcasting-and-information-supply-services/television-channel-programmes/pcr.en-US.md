@@ -102,9 +102,9 @@ Each card is one atomic exchange only when actually present; absence needs evide
 
 ###### Ingest and assembly low-voltage electricity (`ingest_power`)
 
-Actual programme/ad/live/continuity ingest, reconciliation, file/metadata preparation and assembly energy in true work windows. Retain failed/unused jobs and pre-day idle/reservation. Only actual compatible<1kV end-use supply; provider and included delivery losses once.
+Actual programme/ad/live/continuity ingest, reconciliation, file/metadata preparation and assembly energy in true work windows. Retain failed/unused jobs and pre-day idle/reservation. Only actual compatible<1kV end-use supply; provider and included delivery losses once. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ
 - Amount rule: Actual native resources from linked protocol and calculation rules; complete attribution then divide D once. Same asset/stage model EOL versus actual disposal exclusive; do not add supplier-covered scope.
 - Value mode: `foreground_record`
@@ -222,9 +222,9 @@ Actual distinct equipment used by this channel-assembly stage, not a device per 
 
 ###### Scheduling and pre-handoff playout low-voltage electricity (`schedule_power`)
 
-Actual daily scheduling, preview/assembly, pre-handoff playout/automation/continuity and live integration energy. Only actual configured work/states; a pass-through route does not imply transcoding. Keep real idle/reserve/failover/tests, no media-minute/byte-to-power factor; compatible actual<1kV supply only.
+Actual daily scheduling, preview/assembly, pre-handoff playout/automation/continuity and live integration energy. Only actual configured work/states; a pass-through route does not imply transcoding. Keep real idle/reserve/failover/tests, no media-minute/byte-to-power factor; compatible actual<1kV supply only. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ
 - Amount rule: Actual native resources from linked protocol and calculation rules; complete attribution then divide D once. Same asset/stage model EOL versus actual disposal exclusive; do not add supplier-covered scope.
 - Value mode: `foreground_record`
@@ -465,9 +465,9 @@ Matching physical device/configuration only. Modelled lifecycle EOL uses measure
 
 ###### Picture/sound QC and handoff low-voltage electricity (`quality_power`)
 
-Actual picture/sound/sync/caption/metadata/compliance checks, actual needed adaptation and recipient-handoff support, including failed/reworked versions and full readiness pools. Not viewer television power. Only compatible actual<1kV supply, no duplicate provider/facility/charging/loss scope.
+Actual picture/sound/sync/caption/metadata/compliance checks, actual needed adaptation and recipient-handoff support, including failed/reworked versions and full readiness pools. Not viewer television power. Only compatible actual<1kV supply, no duplicate provider/facility/charging/loss scope. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ
 - Amount rule: Actual native resources from linked protocol and calculation rules; complete attribution then divide D once. Same asset/stage model EOL versus actual disposal exclusive; do not add supplier-covered scope.
 - Value mode: `foreground_record`
@@ -843,9 +843,9 @@ Same physical configuration; modelled EOL uses measured kg/Item(s) and matched h
 
 ###### Channel-assembly support low-voltage electricity (`support_power`)
 
-Actual channel-assembly office/IT/storage/acceptance support outside preceding meters, with all no-day/request-free reservation/idle and other functions reconciled. Only actual compatible<1kV end-use supply; no repeated included losses/PUE.
+Actual channel-assembly office/IT/storage/acceptance support outside preceding meters, with all no-day/request-free reservation/idle and other functions reconciled. Only actual compatible<1kV end-use supply; no repeated included losses/PUE. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ
 - Amount rule: Actual native resources from linked protocol and calculation rules; complete attribution then divide D once. Same asset/stage model EOL versus actual disposal exclusive; do not add supplier-covered scope.
 - Value mode: `foreground_record`

@@ -103,9 +103,9 @@ The SDU definition is fixed at the declared customer-facing service access point
 
 ###### Low-voltage network power (`network_electricity_lv`)
 
-Calculation rules: `normalize_delivery`. Only end-use supply below1kV with actual geographic/year/consumption mix matching. Included MV-LV and terminal distribution losses are not added again. Keep transmission, access/control, cooling/UPS and idle meter pools disjoint.
+Calculation rules: `normalize_delivery`. Only end-use supply below1kV with actual geographic/year/consumption mix matching. Included MV-LV and terminal distribution losses are not added again. Keep transmission, access/control, cooling/UPS and idle meter pools disjoint. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` (Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`) / MJ
 - Amount rule: Calculated attributable quantity per reference flow from the linked collection protocol.
 - Value mode: Calculated value (`calculated_value`)
@@ -817,9 +817,9 @@ Calculation rules: `asset_equivalents`; `normalize_delivery`. Include actual fix
 
 ###### Fixed CPE electricity (`cpe_electricity`)
 
-Calculation rules: `normalize_delivery`. Use complete socket/input-power measurements at both handovers, including modem/terminal idle and power-supply losses once; disjoint from provider-included ground/CPE power.
+Calculation rules: `normalize_delivery`. Use complete socket/input-power measurements at both handovers, including modem/terminal idle and power-supply losses once; disjoint from provider-included ground/CPE power. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` (Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`) / MJ
 - Amount rule: Calculated attributable quantity per reference flow from the linked collection protocol.
 - Value mode: Calculated value (`calculated_value`)
@@ -932,9 +932,9 @@ Calculation rules: `asset_equivalents`; `normalize_delivery`. Use prospective EO
 
 ###### Support electricity (`support_electricity`)
 
-Calculation rules: `normalize_delivery`. Only separate low-voltage office/software/provisioning/billing power outside network/CPE and purchased compute pools.
+Calculation rules: `normalize_delivery`. Only separate low-voltage office/software/provisioning/billing power outside network/CPE and purchased compute pools. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` (Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`) / MJ
 - Amount rule: Calculated attributable quantity per reference flow from the linked collection protocol.
 - Value mode: Calculated value (`calculated_value`)

@@ -108,9 +108,9 @@ Include actual full original production, failures, all pre/between-project calen
 
 ###### Preparation low-voltage electricity (`prepare_power`)
 
-Actual brief/research/script/composition/casting/production-management and rehearsal preparation energy in its true project windows, including unused drafts and idle reservation. Only actual compatible<1kV end-use electricity; included delivery losses counted once.
+Actual brief/research/script/composition/casting/production-management and rehearsal preparation energy in its true project windows, including unused drafts and idle reservation. Only actual compatible<1kV end-use electricity; included delivery losses counted once. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributed native quantity per reference flow from actual collection and the declared original/frame lifecycle model.
 - Value mode: `calculated_value`
@@ -268,9 +268,9 @@ Matching physical device/configuration only. Modelled lifecycle EOL uses measure
 
 ###### Recording and live-creation low-voltage electricity (`record_power`)
 
-Actual studio/field/remote performance, microphones/mix/recording and rehearsal/failed takes/live production, active/idle/reserved energy in original creation windows. Supplier-covered power excluded; no conversion of media seconds or crew count into power. Only compatible actual<1kV supply.
+Actual studio/field/remote performance, microphones/mix/recording and rehearsal/failed takes/live production, active/idle/reserved energy in original creation windows. Supplier-covered power excluded; no conversion of media seconds or crew count into power. Only compatible actual<1kV supply. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributed native quantity per reference flow from actual collection and the declared original/frame lifecycle model.
 - Value mode: `calculated_value`
@@ -563,9 +563,9 @@ Matching physical device/configuration only. Modelled lifecycle EOL uses measure
 
 ###### Edit, mix and acceptance low-voltage electricity (`finish_power`)
 
-Actual editing/mixing/mastering/accessibility/cue metadata/version/QC and acceptance-support energy, with true active/idle/failed work and full shared drivers. Only actual compatible<1kV end-use flow; no repeated provider/charging/delivery loss.
+Actual editing/mixing/mastering/accessibility/cue metadata/version/QC and acceptance-support energy, with true active/idle/failed work and full shared drivers. Only actual compatible<1kV end-use flow; no repeated provider/charging/delivery loss. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributed native quantity per reference flow from actual collection and the declared original/frame lifecycle model.
 - Value mode: `calculated_value`
@@ -755,9 +755,9 @@ Actual same audio interface, measured matching kg/Item(s), same held/life/share;
 
 ###### Production-support low-voltage electricity (`support_power`)
 
-Actual attributable production administration/office/storage/acceptance-transfer support electricity outside preceding meters, including no-project idle/reservation. Only actual compatible<1kV; meter hierarchy/provider stages prevent overlap.
+Actual attributable production administration/office/storage/acceptance-transfer support electricity outside preceding meters, including no-project idle/reservation. Only actual compatible<1kV; meter hierarchy/provider stages prevent overlap. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributed native quantity per reference flow from actual collection and the declared original/frame lifecycle model.
 - Value mode: `calculated_value`
