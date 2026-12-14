@@ -101,7 +101,7 @@ measurement_rules:
       name: "Distance or matched service unit"
       uuid: ""
     required_unit: "vehicle-km or passenger-km"
-    rule: "Keep the actual travel basis by mode. Use vehicle distance for measured vehicle fuel or travel by vehicle, and passenger distance for purchased passenger service. Match return/shared legs to the corresponding dataset and avoid representing the same trip twice."
+    rule: "Retain the actual travel basis by mode and dataset. Use vehicle-km or observed fuel for vehicle operations as appropriate. For purchased transport, match the supplier exchange: vehicle-km for whole-vehicle service and passenger-km for service measured by rider. Record actual occupancy and the driver-counting convention. Match return, empty repositioning and shared legs to the corresponding dataset and count each leg once."
   - id: m_pool
     applies_to: "Decision cohort and grouped venue dossier"
     required_property_ref:
@@ -407,7 +407,7 @@ process_inventory:
           name: "Passenger car transport service"
           flow_type: "product"
           property_unit: "Vehicle distance / vehicle-km"
-          description: "Use for travel already represented by a matched vehicle-km transport dataset covering the relevant vehicle and boundary. Do not duplicate that travel with a direct fuel model."
+          description: "Use this row for purchased whole-vehicle service with a matched vehicle category, route boundary and vehicle-km dataset. For purchased services measured by rider, match a separate passenger-km exchange. Reconcile actual return and repositioning legs with the same vehicle service boundary. Choose one model for each leg, using the direct fuel route separately where applicable."
           amount:
             expression: "Use attributable quantity per reference flow from cp_visit."
             value_mode: "foreground_record"
@@ -426,7 +426,7 @@ process_inventory:
                 lower: "0.25"
                 upper: "1"
                 unit: "vehicle-km/passenger-km"
-                basis: "For a matched occupied vehicle leg with one to four actual passenger seats used throughout the leg, divide vehicle-km by passenger-km of those same riders: 1/n, where n is the evidenced travelling party count on that segment. Treat the driver consistently with the selected profile. Keep any empty return or repositioning separate from this occupied-leg ratio."
+                basis: "Use only for a matched conventional occupied leg with one to four documented actual passengers riding the full segment and a passenger-km convention that excludes the driver. Let d be positive vehicle-km for that leg and n the count of those actual passengers. Passenger-km equals n × d and d ÷ (n × d) = 1/n. If the supplier counts the driver or occupancy changes, reconcile actual measurements by segment using the supplier’s basis. Account for actual empty travel and repositioning separately from this occupied-leg ratio."
                 basis_kind: "process_output"
                 evidence_kind: "method_formula"
                 source_ids:
@@ -924,9 +924,9 @@ process_inventory:
           name: "Office building usable floor-space service"
           flow_type: "product"
           property_unit: "Floor area-time / m²·year"
-          description: "For material own or leased office space, multiply usable floor area by the attributable occupied time and sum the resulting m²·years. When office space is represented as an area-time service, record the observed area-time directly. The service already uses m²·years as its reference unit. If the available profile represents whole-building capital instead, use the capital route and report m²-equivalents or the apportioned lifecycle exchanges in their original units. Choose one representation and reconcile its coverage with utilities, rental and hosting services."
+          description: "Use this row when owned or leased office space is material to the study and a matched area-time service profile is used. Sum usable floor area by zone times attributable occupied time in years to obtain the cohort’s m²·years. Use this observed amount directly for the area-time service and normalize it once through close_and_count. For an office capital stock or lifecycle inventory representation, use the distinct matching exchanges and native units specified in estate_capital_reconcile. Choose one representation for the same floor space and reconcile utility, rental and hosting coverage."
           amount:
-            expression: "Use cp_assets to sum attributable usable floor area times occupied years and divide by the positive cohort reference count. Report the area-time per reference flow."
+            expression: "Use attributable area-time per reference flow from cp_assets zone and occupancy records."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -1097,8 +1097,8 @@ dataset_production:
       process_id: "p_visit"
       flow_role: "Verification at the venue and mobilization evidence"
       record_type: "Dated visit checklist, journey and visit activity record"
-      raw_fields: "Venue key, reason, date, actual cancellation or completion, uptake of document review, exhibition and storage tour and catalogue retrieval, actual assessor/travel mode, departure and return legs, passenger occupancy or vehicle and fuel data, observed extra host load"
-      collection_method: "Reconcile assessor log against venue visit record and travel evidence. Link actual incomplete legs and combine any sites on one shared journey before attributing them. Document absence or substitution of a physical visit using the assessor record. Use route and conditional exchanges by physical basis and allocate shared travel to actual purposes once, normalized per reference flow."
+      raw_fields: "Venue key, reason, date, actual cancellation or completion, uptake of document review, exhibition and storage tour and catalogue retrieval, actual assessor/travel mode, departure and return legs, actual passenger count and driver convention by segment, purchase basis by vehicle or passenger, vehicle and fuel data, observed extra host load"
+      collection_method: "Reconcile venue visit evidence with the assessor log, including cancellations or substitutions. Attribute actual legs, including aborted or shared travel, once. Distinguish purchased whole-vehicle service, purchased passenger service measured by rider and fuel for scheme-controlled vehicles. Record the relevant physical unit, actual passenger count and driver-counting convention. Identify empty or repositioning legs and send attributed quantities to close_and_count for normalization."
       unit: "visit occasions, vehicle-km, passenger-km, L, kWh and kg"
       frequency: "Each trip, attempted trip, visit or documented variation"
       temporal_coverage: "Case interval from intake to official outcome or administrative closure"
@@ -1122,7 +1122,7 @@ dataset_production:
       flow_role: "First Full Accreditation outcome and formal notification"
       record_type: "Panel determination and secure notification event ledger"
       raw_fields: "Stable venue key including prior key history, official status, final decision identifier and award scope, notice recipient, actual first communication timestamp and channel, confirmations and retries, retention clock, complete route version, notice consumed resources"
-      collection_method: "Use the venue key to link the panel’s final award scope to the dated record of the first authorized notice sent or made available for that venue. Reconcile duplicate transmissions, corrections and resubmissions for the same venue. In group dossiers, record the match for each venue counted. Maintain closed no-output, pending and carry-forward registers. Apply the Decision panel and Award letter stages in the first-application guide. Record the public register's review date separately from the first notification timestamp established by the sent letter or portal notice. Count one item per unique venue at first delivered Full Accreditation under this route. Normalize all attributable closed cohort activities per reference flow after resolving carry-forward and confirming a positive output count."
+      collection_method: "Use the venue key to link the panel’s final award scope to the dated record of the first authorized notice sent or made available for that venue. Reconcile duplicate transmissions, corrections and resubmissions for the same venue. In group dossiers, record the match for each venue counted. Maintain closed no-output, pending and carry-forward registers. Apply the Decision panel and Award letter stages in the first-application guide. Record the public register's review date separately from the first notification timestamp established by the sent letter or portal notice. Count one item per unique venue at first delivered Full Accreditation under this route. Send the closed cohort reference count to close_and_count after resolving carry-forward."
       unit: "item, kWh and GB"
       frequency: "Each dissent, deferral, closure, qualifying notification and reissue, plus cohort closing reconciliation"
       temporal_coverage: "Trace across reporting intervals from entry through first delivery or documented final closure"
@@ -1134,7 +1134,7 @@ dataset_production:
       flow_role: "Shared estate, devices and final treatment"
       record_type: "Asset, billing, utilization and waste registers"
       raw_fields: "Meter/zone and asset keys, direct consumption and building shared totals, floor-area times, device/runtime, capacity and asset ownership, maintenance and retirement, tenant use, future use and closing residual, transfer waste routing and embedded supplier scope"
-      collection_method: "Use estate meter and occupancy logs for central and delegated offices. Join device and hosted service information to user and asset inventories. Record usable floor area, zones and occupancy intervals. For area-time services reconcile occupied and unoccupied use over the recorded period. For capital stock and lifecycle inventories verify compatible lifetime driver amounts and treatment receipts. Check supplier coverage so each office service or capital contribution and its included operating inputs are accounted for once. Normalize to the cohort reference flow after closing the applicable ledger."
+      collection_method: "Use estate meter and occupancy logs for central and delegated offices. Join device and hosted service information to user and asset inventories. Record usable floor area, zones and occupancy intervals. For area-time services reconcile occupied and unoccupied use over the recorded period. For capital stock and lifecycle inventories verify compatible lifetime driver amounts and treatment receipts. Check supplier coverage so each office service or capital contribution and its included operating inputs are accounted for once. After closing the ledger, provide cohort numerators to close_and_count for normalization."
       unit: "kWh, m3, kg, item, m², m²·year and device activity-time"
       frequency: "Each bill, inventory period and asset activation, transfer or retirement"
       temporal_coverage: "Full meter interval and full supported service life for asset allocations"
@@ -1144,7 +1144,7 @@ dataset_production:
   calculation_rules:
     - id: close_and_count
       applies_to: "All inventory rows"
-      rule: "Close the intake cohort only after each entrant has either a verified first result or a documented terminal state. Preserve open work in its case ledger across calendar windows until closure and reconcile opening work plus new activity to closed work and remaining work. Add direct and causally allocated amounts of supported closed first-entry work, including unsuccessful entries. Divide each physical numerator by the positive number of distinct first Full Accreditation notices. If the count is zero report only the cohort burden."
+      rule: "Close the intake cohort only after each entrant has either a verified first result or a documented terminal state. Preserve open work in its case ledger across calendar windows until closure and reconcile opening work plus new activity to closed work and remaining work. Sum direct and causally allocated physical quantities of supported closed first-entry work, including unsuccessful entries. Divide each unnormalized cohort numerator in its native exchange unit by the positive count N of distinct first Full Accreditation notices. Apply N once, at this step. Match capital and area-time service quantities to distinct exchange units and count each floor-space contribution once. If N is zero, report only the cohort burden."
       inputs:
         - cp_docket
         - cp_assess
@@ -1181,10 +1181,18 @@ dataset_production:
         - pef-physical-causality
     - id: asset_reconcile
       applies_to: "asset_laptop, asset_server, asset_office, asset_e_waste"
-      rule: "For the asset_office area-time service, sum attributable usable floor area times occupied years by zone and divide by the positive cohort reference count. Apply no second lifetime apportionment. For a capital representation, multiply the building stock in m² or each full lifecycle inventory exchange in its native unit by the attributable share of a positive compatible lifetime area-time total. This yields m²-equivalents or apportioned exchanges in their original units. Allocate the other assets and separate treatment by their compatible life driver shares. Verify assigned quantities and residuals close to each ledger total. Book the original stock once when the ledger is updated."
+      rule: "Sum attributable usable floor area times occupied years by zone to form the asset_office cohort numerator in m²·years. Reconcile occupied and unoccupied use against available area-time during the recorded period. Allocate the other assets and separate treatment using compatible lifetime-use shares. Verify assigned amounts and residuals against each ledger total. Send the cohort numerators to close_and_count in their native units."
       inputs:
         - cp_assets
-      output: "m²·years of office-space service per reference flow, or apportioned m²-equivalents of capital stock and physical lifecycle exchanges"
+      output: "Cohort m²·years of office-space service and other device or treatment exchanges in their native units"
+      source_ids:
+        - pef-physical-causality
+    - id: estate_capital_reconcile
+      applies_to: "Alternative office capital representation"
+      rule: "Use separate matched exchanges for office capital stock in m²-equivalents or for each full lifecycle inventory exchange in its native unit. Multiply each stock or lifecycle quantity by its attributable area-time share of a positive compatible lifetime area-time total. Reconcile assigned shares and residual against the capital ledger and book original stock once. Exclude asset_office area-time service for the same building contribution. Submit attributable cohort numerators to close_and_count in their native units."
+      inputs:
+        - cp_assets
+      output: "Cohort m²-equivalents of capital stock or lifecycle exchanges in their original units"
       source_ids:
         - pef-physical-causality
   data_quality_requirements:
@@ -1292,18 +1300,18 @@ data_sources:
     used_for: "CO₂ factor uncertainty for matched fuel and combustion categories on a net calorific value basis."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:47705a638aed93199d7fc3e7463b2a1cdf9021854d17ed1b7206b070f52d5749"
+  source_sha256: "sha256:6e51b86ea4854a693a64378fa8ae34773a0ba79aefcff2570d59ac376ce72a95"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6179"
+    - unit_id: "normative_6344"
       family: "system_boundary"
       span:
         start:
-          offset: 6179
+          offset: 6344
           line: 57
           column: 1
         end:
-          offset: 11080
+          offset: 11245
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The assessor's logged receipt of the first submitted full venue application after confirmed eligibility under the 2018 Standard. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | CPC 3.0 91124 cultural facility support administration; first complete museum venue recognition route under the 2018 Standard only. |\n| recursive_input_rule | Trace direct operational and attributable upstream goods and services from the public provider, contracted assessment support and authorized partner panel, once per exchange, through the first delivered notice. |\n| upstream_dataset_requirement | Match geography, year, meeting mode, fuel, logistics and asset service life to primary data or disclose a documented substitute with uncertainty. Use both entrant and shared-resource ledgers. |\n| disclosure | State the version, completion gate, shared dossier and panel arrangements, primary-data gaps, unsuccessful cases and reconciled work in process. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_scope | 2018 standard and licensed route | Select cases assessed by the Welsh Government or a delegate serving the Welsh public route, with the UK partnership's documented panel recommendation-to-decision chain. Verify the route during the 2026–2027 transition using the actual docket version. A voluntary or externally supported route may qualify if the government still supplies the administrative recognition service. | uk-first-application, uk-2018-standard, uk-2026-transition-announcement |\n| b_gate | Per-venue entry and delivery | Start on documented receipt of a first submitted full application for an eligible physical venue. Include checking and follow-up of evidence, the site visit when undertaken, moderation, committee deliberation and authorized notice. End at the documented date when the first formal notice of the final Full Accreditation decision covering the venue is sent or made available for that venue. Later acceptance of terms, certificates, returns, renewals and status monitoring are separate. A group profile, lead venue, or shared corporate policy does not change the venue as the assessment object. | uk-first-application, uk-2018-legacy-outcomes |\n| b_public | Service provider and actual auxiliary resources | Include the attributable activity of the authority, formally delegated assessor, public panel members and its secretariat, plus supplier resources used for that public function. During venue verification screen only incremental host inputs directly used to supply the assessment. Exclude applicant preparation outside the service window, independently purchased applicant advice, curatorial operation, sample testing, production of museum exhibits, preservation work and construction or corrective investment. | unsd-frozen-cpc-3, uk-site-visit-protocol, welsh-assessment-procurement |\n| b_status | Results and route classes | Place initial screening and Working Towards Accreditation before the declared start. After start, retain evidence of cases closed without Full Accreditation and keep open deferred cases in work in process. Formal refusal, provisional status or a partial recognition has zero reference outputs under this positive deliverable scope. Existing participants' provisional reviews or renewal assessments remain different workloads. Areas for Development attached to a Full Accreditation notice retain Full status and do not add a second output. | uk-first-application, uk-2018-legacy-outcomes |\n| b_classification | Adjacent products | Place accreditation under cultural facility support administration in 91124. Exclude water/housing/community amenity administration (91123), environmental programme administration (91140), cross-sector economic licensing or market regulation (91138), building standards/occupation (91133), construction (54), museum operation and historical site preservation (96411, 96412) and execution of scientific work or testing (81, 8344). Distinguish collecting museum-object evidence from actually appraising an object or administering a research grant. | unsd-frozen-cpc-3, uk-2018-standard, uk-site-visit-protocol |\n| b_inventory | Recursion of foreground materials and services | Check goods production and replacement, fuels and purchased electricity, purchased room, travel and digital services and actual waste treatment. Add a material observed exchange not represented by the illustrative cards as its own named physical flow, with evidence and the same output denominator. Match the provider boundary for electricity, cooling, transport, hardware and waste before modelling disaggregated resources. Model mail or paper provision where it actually enters first-notice delivery. | pef-physical-causality, wales-environmental-data-guide |\n\n"
@@ -1323,11 +1331,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6179
+              offset: 6344
               line: 57
               column: 1
             end:
-              offset: 6200
+              offset: 6365
               line: 57
               column: 22
           text: "## 5. System Boundary"
@@ -1343,15 +1351,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50210"
+    - unit_id: "normative_50693"
       family: "allocation"
       span:
         start:
-          offset: 50210
+          offset: 50693
           line: 791
           column: 1
         end:
-          offset: 53648
+          offset: 54131
           line: 801
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_cohort | Cohort denominator and traceable application history | Group entrants by a declared intake window, authority and declared route. Include all same-service initial entries after receipt, including entries ultimately closed without an eligible delivered notice. Let their attributable qualifying work or unsuccessful pursuit remain in that cohort. Trace repeat submissions to the same venue using prior case keys and dates. No duplicate output for revised submissions, corrected letters, duplicated channels, deferred panel reappearances or a subsequently issued certificate. A later genuinely different venue is assessed separately. | uk-first-application, pef-physical-causality |\n| a_group | One group file and multiple venues | When group policy or a national operator's service-wide evidence is reviewed centrally, identify the activity once, link each venue actually receiving it and allocate the common part by documented compatible record review or support workload. Keep each venue's site visit and specific review direct. Retain both in-scope and other actual beneficiaries in the driver denominator. For each counted venue, match the group decision’s award scope and the dated first-notice evidence to that venue. | uk-first-application, pef-physical-causality |\n| a_panel | Committee and supporting shared resources | Assign logged venue-specific reading, moderation and discussion directly where possible. Subdivide fixed meeting time, room demand and platform use wherever supported. Allocate the remaining common activity by compatible minutes or other documented physical demand across every actual case and purpose in that pool, including deferrals, unsuccessful cases, later returns, provisional reviews and cases from other jurisdictions if present. Allocate one shared leg or trip once to its actual purposes before allocating to cases. Pay, grant amounts or count of favorable decisions are unsuitable driver substitutes. | uk-first-application, welsh-assessment-procurement, pef-physical-causality |\n| a_relation | Utility, device and supplier pools | Where direct measurements are absent, connect the pool to its underlying use. Use occupied area-time for HVAC or office allocations where supported, device usage for terminals, and measurable compute/storage/network drivers for hosted work. Treat an outsourced package as the reporting basis or subdivide by supplier records. Shared resource denominator covers its full measuring window and all physical uses, without output eligibility restriction. Reconcile direct allocations, residual shares and any measured idle/unassigned residual to the original total. | wales-environmental-data-guide, pef-physical-causality |\n| a_assets | Asset life and office area-time | For an office area-time service, use one usable floor-area and period definition and reconcile studied, other and unoccupied uses to the available area-time during that period. For capital stock or full asset lifecycle inventory, define a positive compatible total useful-life driver and reconcile cohort, other uses, supported future use and explicit residual. Register replacement, maintenance, renovation, transfer, retirement and collection once when observed. Disclose unsupported service life or material residuals and review completeness. | pef-physical-causality |\n\n"
@@ -1371,11 +1379,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50210
+              offset: 50693
               line: 791
               column: 1
             end:
-              offset: 50250
+              offset: 50733
               line: 791
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1391,16 +1399,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_66073"
+    - unit_id: "normative_67323"
       family: "validation"
       span:
         start:
-          offset: 66073
-          line: 831
+          offset: 67323
+          line: 832
           column: 1
         end:
-          offset: 68325
-          line: 840
+          offset: 69575
+          line: 841
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_identity | Output gate | Verify one venue identifier, eligibility link, dated application receipt and documented completion against the applicable 2018 Standard. Match that venue to the scope of the final Full Accreditation decision and dated dispatch or portal evidence of its first official notification. If documentary evidence conflicts, hold the output count until reconciled. Use the public register and recipient announcements as corroboration of accreditation status. | uk-first-application, wales-accreditation-register |\n| v_counts | Cohort closure | Reject duplicate venue-level outputs, or a numerator compiled from a different intake cohort or route. Count exactly zero for unsuccessful or unresolved outcomes. Reconcile closure or carry-forward for every initial application, including activities before and after a pending year boundary. A cohort with no positive outputs can report burdens only and must not report a per-reference inventory. | uk-first-application, pef-physical-causality |\n| v_resource | Physical closure | Reject negative residuals, nonpositive shared driver totals for allocated activities, duplicated supplier inputs, mismatched driver units and unsupported zero trip or supplier values. Reconcile office space service on the recorded area-time basis and verify that the capital route closes on its compatible lifetime driver and native inventory units. Reject conversion of m²-equivalents to m²·years by relabelling and simultaneous booking of the same office service and capital stock. Record material unresolved allocations. A negative or unknown amount remains unresolved rather than being substituted by zero. | wales-environmental-data-guide, pef-physical-causality |\n| v_modes | Casework comparability | Verify report and data marking the assessment and panel modes as actually delivered. Report evidence for a desk/onsite mix if applicable and disclose strata, hours, trip coverage and providers separately. Reassess applicability if the case follows a revised procedure, is a return, or offers an unverified partial or positive status surrogate. | uk-site-visit-protocol, uk-2026-transition-announcement |\n\n"
       headings:
@@ -1419,12 +1427,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 66073
-              line: 831
+              offset: 67323
+              line: 832
               column: 1
             end:
-              offset: 66095
-              line: 831
+              offset: 67345
+              line: 832
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1443,246 +1451,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "b_scope"
       identity_kind: "explicit"
-      unit_id: "normative_6179"
+      unit_id: "normative_6344"
       source_span:
         start:
-          offset: 7336
+          offset: 7501
           line: 72
           column: 1
         end:
-          offset: 7836
+          offset: 8001
           line: 72
           column: 501
     - pointer: "/system_boundary/rules/1"
       rule_id: "b_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6179"
+      unit_id: "normative_6344"
       source_span:
         start:
-          offset: 7837
+          offset: 8002
           line: 73
           column: 1
         end:
-          offset: 8521
+          offset: 8686
           line: 73
           column: 685
     - pointer: "/system_boundary/rules/2"
       rule_id: "b_public"
       identity_kind: "explicit"
-      unit_id: "normative_6179"
+      unit_id: "normative_6344"
       source_span:
         start:
-          offset: 8522
+          offset: 8687
           line: 74
           column: 1
         end:
-          offset: 9170
+          offset: 9335
           line: 74
           column: 649
     - pointer: "/system_boundary/rules/3"
       rule_id: "b_status"
       identity_kind: "explicit"
-      unit_id: "normative_6179"
+      unit_id: "normative_6344"
       source_span:
         start:
-          offset: 9171
+          offset: 9336
           line: 75
           column: 1
         end:
-          offset: 9800
+          offset: 9965
           line: 75
           column: 630
     - pointer: "/system_boundary/rules/4"
       rule_id: "b_classification"
       identity_kind: "explicit"
-      unit_id: "normative_6179"
+      unit_id: "normative_6344"
       source_span:
         start:
-          offset: 9801
+          offset: 9966
           line: 76
           column: 1
         end:
-          offset: 10451
+          offset: 10616
           line: 76
           column: 651
     - pointer: "/system_boundary/rules/5"
       rule_id: "b_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_6179"
+      unit_id: "normative_6344"
       source_span:
         start:
-          offset: 10452
+          offset: 10617
           line: 77
           column: 1
         end:
-          offset: 11078
+          offset: 11243
           line: 77
           column: 627
     - pointer: "/allocation_rules/0"
       rule_id: "a_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_50210"
+      unit_id: "normative_50693"
       source_span:
         start:
-          offset: 50323
+          offset: 50806
           line: 795
           column: 1
         end:
-          offset: 51015
+          offset: 51498
           line: 795
           column: 693
     - pointer: "/allocation_rules/1"
       rule_id: "a_group"
       identity_kind: "explicit"
-      unit_id: "normative_50210"
+      unit_id: "normative_50693"
       source_span:
         start:
-          offset: 51016
+          offset: 51499
           line: 796
           column: 1
         end:
-          offset: 51606
+          offset: 52089
           line: 796
           column: 591
     - pointer: "/allocation_rules/2"
       rule_id: "a_panel"
       identity_kind: "explicit"
-      unit_id: "normative_50210"
+      unit_id: "normative_50693"
       source_span:
         start:
-          offset: 51607
+          offset: 52090
           line: 797
           column: 1
         end:
-          offset: 52354
+          offset: 52837
           line: 797
           column: 748
     - pointer: "/allocation_rules/3"
       rule_id: "a_relation"
       identity_kind: "explicit"
-      unit_id: "normative_50210"
+      unit_id: "normative_50693"
       source_span:
         start:
-          offset: 52355
+          offset: 52838
           line: 798
           column: 1
         end:
-          offset: 53026
+          offset: 53509
           line: 798
           column: 672
     - pointer: "/allocation_rules/4"
       rule_id: "a_assets"
       identity_kind: "explicit"
-      unit_id: "normative_50210"
+      unit_id: "normative_50693"
       source_span:
         start:
-          offset: 53027
+          offset: 53510
           line: 799
           column: 1
         end:
-          offset: 53646
+          offset: 54129
           line: 799
           column: 620
     - pointer: "/validation_rules/0"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_66073"
+      unit_id: "normative_67323"
       source_span:
         start:
-          offset: 66168
-          line: 835
+          offset: 67418
+          line: 836
           column: 1
         end:
-          offset: 66702
-          line: 835
+          offset: 67952
+          line: 836
           column: 535
     - pointer: "/validation_rules/1"
       rule_id: "v_counts"
       identity_kind: "explicit"
-      unit_id: "normative_66073"
+      unit_id: "normative_67323"
       source_span:
         start:
-          offset: 66703
-          line: 836
+          offset: 67953
+          line: 837
           column: 1
         end:
-          offset: 67178
-          line: 836
+          offset: 68428
+          line: 837
           column: 476
     - pointer: "/validation_rules/2"
       rule_id: "v_resource"
       identity_kind: "explicit"
-      unit_id: "normative_66073"
+      unit_id: "normative_67323"
       source_span:
         start:
-          offset: 67179
-          line: 837
+          offset: 68429
+          line: 838
           column: 1
         end:
-          offset: 67882
-          line: 837
+          offset: 69132
+          line: 838
           column: 704
     - pointer: "/validation_rules/3"
       rule_id: "v_modes"
       identity_kind: "explicit"
-      unit_id: "normative_66073"
+      unit_id: "normative_67323"
       source_span:
         start:
-          offset: 67883
-          line: 838
+          offset: 69133
+          line: 839
           column: 1
         end:
-          offset: 68323
-          line: 838
+          offset: 69573
+          line: 839
           column: 441
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6179"
+      unit_id: "normative_6344"
       source_span:
         start:
-          offset: 6179
+          offset: 6344
           line: 57
           column: 1
         end:
-          offset: 6200
+          offset: 6365
           line: 57
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6179"
+      unit_id: "normative_6344"
       source_span:
         start:
-          offset: 6228
+          offset: 6393
           line: 61
           column: 1
         end:
-          offset: 7263
+          offset: 7428
           line: 68
           column: 162
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50210"
+      unit_id: "normative_50693"
       source_span:
         start:
-          offset: 50210
+          offset: 50693
           line: 791
           column: 1
         end:
-          offset: 50250
+          offset: 50733
           line: 791
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_66073"
+      unit_id: "normative_67323"
       source_span:
         start:
-          offset: 66073
-          line: 831
+          offset: 67323
+          line: 832
           column: 1
         end:
-          offset: 66095
-          line: 831
+          offset: 67345
+          line: 832
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1691,5 +1699,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:47705a638aed93199d7fc3e7463b2a1cdf9021854d17ed1b7206b070f52d5749"
-  generated_content_sha256: "sha256:d96c807d0c3d40faebe9a817e6b7ec73b9f7021906bf7ca8799d4d2f96bf6e4d"
+    sha256: "sha256:6e51b86ea4854a693a64378fa8ae34773a0ba79aefcff2570d59ac376ce72a95"
+  generated_content_sha256: "sha256:eeceb17a089dd380814b3a46ff7579c649caeea628ee39f65829fc3b2371053a"

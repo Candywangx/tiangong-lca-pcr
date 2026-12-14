@@ -394,7 +394,7 @@ process_inventory:
           name: "Effluent from an incremental licensing water check to sanitary sewer"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Model a sewered flow only when the actual check water entered that route, net of evidenced other fates. Record discharge destination and any quality differences requiring separate treatment."
+          description: "Record only the incremental licensing check batch discharge that enters the sanitary sewer. Define the batch’s physical boundary, start and end times and receiving outlet. Retain measured outlet volume, other liquid destinations and any quality differences requiring separate treatment. Reconcile external inflows and opening and closing liquid stock inside the same boundary."
           amount:
             expression: "Attributable physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -412,7 +412,7 @@ process_inventory:
                 lower: "0"
                 upper: "1"
                 unit: "m³/m³"
-                basis: "Use the observed licensing test as a distinct batch. Divide the measured or reconciled sanitary-sewer outflow by positive total liquid added plus measured net depletion of batch liquid storage. Include reagent carrier liquid and any pre-existing water taken from storage. Trace disposal by every other route and expected evaporation. With missing sources or discharge observations, use verified disposal measurements instead."
+                basis: "For the licensing check batch, match the physical boundary, time window and volume conditions. Divide measured or reconciled sanitary-sewer outflow at the matching outlet by positive available liquid volume. The divisor is all external liquid inflow crossing the batch boundary (including reagent carrier liquid) plus opening stock minus closing stock for liquid held inside that boundary. Retain the sign of the storage change so a stock increase reduces the available volume. Water drawn from inside stock is represented once by the stock change. Water brought in from outside is recorded once as inflow. Reconcile other outlets, evaporation and measurement uncertainty. Apply the stock change only once in the divisor. With an incomplete balance, omit the ratio and keep the verified outlet measurement."
                 basis_kind: "process_output"
                 evidence_kind: "method_formula"
                 source_ids:
@@ -901,14 +901,14 @@ dataset_production:
       process_id: "field_inspection"
       flow_role: "Direct workload and resources of required site checks"
       record_type: "CDPH assignment, result, equipment log, stock and measured draw or waste record"
-      raw_fields: "visit ID, case link and purpose, dates, time by task, dispositions, stock components and actual issued and returned quantity, qualified product identity, measurement conditions, observed incremental water use and discharge, calibration and waste custody"
-      collection_method: "Observe or collate task records. Remove ordinary operator activity and reconcile actual single-case or joint support activity. Record evidence for measured zero and flag unknown separately."
+      raw_fields: "visit ID, case link and purpose, dates, time by task, dispositions, stock components and actual issued and returned quantity, qualified product identity, measurement conditions, observed incremental water use and discharge, calibration and waste custody, check batch ID, physical boundary and opening and closing times, externally sourced liquid crossing the boundary in m³ by source including reagent carriers, opening and closing liquid stock inside the boundary, measured sewer outlet volume and destination, other fates and compatible volume conditions"
+      collection_method: "Observe or collate task records. Remove ordinary operator activity and reconcile actual single-case or joint support activity. Record evidence for measured zero and flag unknown separately. Define the liquid balance boundary and window for each licensing check batch. Measure external inflows by source, opening and closing liquid stock inside the same boundary, and actual discharge at the identified outlet. Distinguish internal transfers from external inflows and book each contribution once. Reconcile other outlets, evaporation, stock change and measurement uncertainty. Use verified outlet measurements if the balance is incomplete and disclose unknowns."
       unit: "min, kg, Item(s) and m3"
       frequency: "Per planned and actual field event and associated rework"
       temporal_coverage: "From linked preparation to licensing disposition handed to BACP"
       site_scope: "CDPH office and exact visited premises"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Case linkage, exact task and asset boundaries, metered records and waste custody"
+      quality_evidence: "Case linkage, exact task and asset boundaries, metered records and waste custody, batch boundary and times, measured source inflows, opening and closing liquid stock records, identified receiving outlet and volume, other fate records"
     - protocol_id: collect_route
       process_id: "inspection_mobility"
       flow_role: "Agency and purchased travel"
@@ -1117,7 +1117,7 @@ data_sources:
     used_for: "CO₂ factor uncertainty for matched fuel and combustion categories on a net calorific value basis."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9b9d51565f61b8c2f540f3d9f0a3aa4b5764e52ab24e494c163b4589ab379970"
+  source_sha256: "sha256:961436bd9471a1efa91bab72c8d34f203968096234bdee9ba52f8686afdce664"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6765"
@@ -1168,15 +1168,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47091"
+    - unit_id: "normative_47658"
       family: "allocation"
       span:
         start:
-          offset: 47091
+          offset: 47658
           line: 660
           column: 1
         end:
-          offset: 50401
+          offset: 50968
           line: 670
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `trace_docket_and_visits` | Direct assignment and staged joint work | Tag supplies, licensing staff work and each field event to the linked initial case wherever records permit. For one visit covering several purposes, subdivide tasks and attributable equipment use first. For each residual joint pool, name all cases and non-licence purposes and use verified resource-related time, stops or another validated physical driver. Keep unsuccessful, pending and unrelated cases in the shared denominator when they use the pool. | `chi-case-inspections-3035897`, `eu-pef-2021` |\n| `share_circuits` | Vehicle and purchased passenger services | Use recorded route legs including depot starts, return and empty legs. Assign dedicated legs to their service. Allocate common legs by the beneficiary visits or the passenger physical service actually supported by those legs, with a justified route driver and all beneficiaries present. Reconcile allocated distance, fuel and charging to the same vehicle and period. Keep a supplier's bundled vehicle operation separate from municipal fuel, power, tailpipe and asset exchanges. | `chi-oig-fleet-data-2022`, `eu-pef-2021` |\n| `share_public_office` | Utilities, idle load and digital systems | Match physical meters to site and end uses. Subtract separately metered loads before sharing. Allocate lighting and space conditioning by relevant served or occupied area-time and measured loads, staff-support facilities by documented applicable occupancy, and digital load by comparable measured computing, storage or network activity. Record idle and reserve by assignment, then divide supported idle common loads among all beneficiaries by defensible use or committed capacity. Record the residual share and justify its treatment. Do not use fees, permits granted or crude transaction counts to allocate materially different workloads. | `chi-fleet-facility-management`, `eu-pef-2021` |\n| `share_full_service_life` | Material shared capital | Screen for capital relevance under the declared study method. For included vehicle, device, document or host infrastructure and building components, assign each acquisition, material service, replacement and retirement phase on a documented full-life basis. Use vehicle distance, equipment activity time, host workload or served area-time matched to the cause for each asset. Include other public and contracted uses, downtime, unassigned capacity and disposition. Document full-lifetime actual and forecast portions and avoid overlap with bundled operations or purchased capital profiles. | `chi-fleet-facility-management`, `eu-pef-2021` |\n| `keep_outputs_distinct` | Permits, notices and inspection evidence | The full first licence issued and made available is the sole qualifying output. Internal inspection dispositions, payment confirmations, prerequisite acknowledgements and duplicate copies are administrative evidence. Drop separable direct work for independently authorized products and allocate genuinely shared burdens before normalizing. A discarded material flow is assigned to its documented receiving route. | `chi-inspection-existing-license-status`, `chi-business-license-metadata`, `eu-pef-2021` |\n\n"
@@ -1196,11 +1196,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47091
+              offset: 47658
               line: 660
               column: 1
             end:
-              offset: 47131
+              offset: 47698
               line: 660
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1216,15 +1216,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_63861"
+    - unit_id: "normative_65355"
       family: "validation"
       span:
         start:
-          offset: 63861
+          offset: 65355
           line: 702
           column: 1
         end:
-          offset: 65889
+          offset: 67383
           line: 711
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `check_route_and_output` | Eligible legal service | Require evidence for first non-conditional full municipal issuance and first availability for an eligible fixed-site seated restaurant. Reject candidate licence numbers with only payment, conditional approval, inspections, unreleased decisions, conflicting purposes or other place or operator identity. Exclude later canvass from initial work. | `chi-retail-food-license`, `chi-case-license-3035897`, `chi-case-inspections-3035897` |\n| `reject_invalid_issue_count` | Reference denominator and cohort | Reject missing, zero, negative, fractional or non-finite N. Reject duplicated first grants, direct workloads of unrelated or unsuccessful cases assigned as eligible activity, unmatched movement between opening and closing case statuses and material missing eligible prior-period work. | `chi-business-license-metadata`, `chi-case-license-3035897` |\n| `reject_driver_and_inventory_mismatch` | Physical quantities, shared pools and lifecycle | Reject nonpositive or non-finite division bases, incompatible denominators and units, shares outside zero to one, double-counted utilities, routes or coupled assets and unexplained materially incomplete pools. Reject unsupported substitute quantities and unverified treatment where material. Record unknowns separately from actual zero use. | `chi-oig-fleet-data-2022`, `eu-pef-2021` |\n| `check_comparability` | Comparisons and downstream application | Compare only verified equivalent initial statutory scope, restaurant route, delivery and application statuses, geographically relevant providers, observed workload and supported attribution rules. Document differences in repeat visits, review structures, intake and release modes, travel, utilities and shared capital. Do not infer compliance risk or staffing performance from environmental exchanges. | `unsd-cpc-3-0-explanatory-notes`, `chi-retail-food-license`, `eu-pef-2021` |\n\n"
@@ -1244,11 +1244,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 63861
+              offset: 65355
               line: 702
               column: 1
             end:
-              offset: 63883
+              offset: 65377
               line: 702
               column: 23
           text: "## 9. Validation Rules"
@@ -1320,118 +1320,118 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "trace_docket_and_visits"
       identity_kind: "explicit"
-      unit_id: "normative_47091"
+      unit_id: "normative_47658"
       source_span:
         start:
-          offset: 47204
+          offset: 47771
           line: 664
           column: 1
         end:
-          offset: 47779
+          offset: 48346
           line: 664
           column: 576
     - pointer: "/allocation_rules/1"
       rule_id: "share_circuits"
       identity_kind: "explicit"
-      unit_id: "normative_47091"
+      unit_id: "normative_47658"
       source_span:
         start:
-          offset: 47780
+          offset: 48347
           line: 665
           column: 1
         end:
-          offset: 48366
+          offset: 48933
           line: 665
           column: 587
     - pointer: "/allocation_rules/2"
       rule_id: "share_public_office"
       identity_kind: "explicit"
-      unit_id: "normative_47091"
+      unit_id: "normative_47658"
       source_span:
         start:
-          offset: 48367
+          offset: 48934
           line: 666
           column: 1
         end:
-          offset: 49125
+          offset: 49692
           line: 666
           column: 759
     - pointer: "/allocation_rules/3"
       rule_id: "share_full_service_life"
       identity_kind: "explicit"
-      unit_id: "normative_47091"
+      unit_id: "normative_47658"
       source_span:
         start:
-          offset: 49126
+          offset: 49693
           line: 667
           column: 1
         end:
-          offset: 49822
+          offset: 50389
           line: 667
           column: 697
     - pointer: "/allocation_rules/4"
       rule_id: "keep_outputs_distinct"
       identity_kind: "explicit"
-      unit_id: "normative_47091"
+      unit_id: "normative_47658"
       source_span:
         start:
-          offset: 49823
+          offset: 50390
           line: 668
           column: 1
         end:
-          offset: 50399
+          offset: 50966
           line: 668
           column: 577
     - pointer: "/validation_rules/0"
       rule_id: "check_route_and_output"
       identity_kind: "explicit"
-      unit_id: "normative_63861"
+      unit_id: "normative_65355"
       source_span:
         start:
-          offset: 63956
+          offset: 65450
           line: 706
           column: 1
         end:
-          offset: 64443
+          offset: 65937
           line: 706
           column: 488
     - pointer: "/validation_rules/1"
       rule_id: "reject_invalid_issue_count"
       identity_kind: "explicit"
-      unit_id: "normative_63861"
+      unit_id: "normative_65355"
       source_span:
         start:
-          offset: 64444
+          offset: 65938
           line: 707
           column: 1
         end:
-          offset: 64860
+          offset: 66354
           line: 707
           column: 417
     - pointer: "/validation_rules/2"
       rule_id: "reject_driver_and_inventory_mismatch"
       identity_kind: "explicit"
-      unit_id: "normative_63861"
+      unit_id: "normative_65355"
       source_span:
         start:
-          offset: 64861
+          offset: 66355
           line: 708
           column: 1
         end:
-          offset: 65339
+          offset: 66833
           line: 708
           column: 479
     - pointer: "/validation_rules/3"
       rule_id: "check_comparability"
       identity_kind: "explicit"
-      unit_id: "normative_63861"
+      unit_id: "normative_65355"
       source_span:
         start:
-          offset: 65340
+          offset: 66834
           line: 709
           column: 1
         end:
-          offset: 65887
+          offset: 67381
           line: 709
           column: 548
   diagnostics:
@@ -1461,26 +1461,26 @@ normative_context:
           column: 256
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47091"
+      unit_id: "normative_47658"
       source_span:
         start:
-          offset: 47091
+          offset: 47658
           line: 660
           column: 1
         end:
-          offset: 47131
+          offset: 47698
           line: 660
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_63861"
+      unit_id: "normative_65355"
       source_span:
         start:
-          offset: 63861
+          offset: 65355
           line: 702
           column: 1
         end:
-          offset: 63883
+          offset: 65377
           line: 702
           column: 23
 projection_metadata:
@@ -1490,5 +1490,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9b9d51565f61b8c2f540f3d9f0a3aa4b5764e52ab24e494c163b4589ab379970"
-  generated_content_sha256: "sha256:05635742dfee34a86822d9d565d3444bb4422950ea80c1e48f362962ff3ae85a"
+    sha256: "sha256:961436bd9471a1efa91bab72c8d34f203968096234bdee9ba52f8686afdce664"
+  generated_content_sha256: "sha256:9ffeca65945b1100c3cd479b4406c752813aab2a0f6a608aa03df9ccfe3ac665"
