@@ -636,9 +636,9 @@ process_inventory:
           name: "Discarded office laptop computer"
           flow_type: "waste"
           property_unit: "Count / item"
-          description: "Use a separately allocated end-of-life exchange only where the foreground or its traced supplier holds responsibility and the workstation profile excludes that stage. Record observed destination or the supported prospective route."
+          description: "Use this count-based exchange only if the verified receiving treatment accepts one discarded device as its reference unit. Reconcile retired devices against treatment receipts and devices sent for reuse or transfer. For a mass-based treatment, retain the count in the asset ledger and use a compatible waste exchange in kg for the same treatment instead. Use net mass actually received for the matching devices or cohort from a scale receipt with tare removed and separately treated accessories excluded. A documented prospective scenario may use the matching device specification for the same discarded configuration and a supported route. Do not assume a generic device mass. If the receiving route or treatment quantity is unsupported, record an unresolved gap. Include the allocated treatment once, only when it falls within the foreground or traced supplier scope and the acquisition or asset profile excludes that stage."
           amount:
-            expression: "Attributable quantity from cp_assets per reference flow."
+            expression: "Attributable discarded device count from cp_assets per reference flow, for verified per-device treatment."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -753,7 +753,7 @@ allocation_rules:
       - eu-pef-2021
   - rule_id: lifecycle_shares
     applies_to: "shared assets and purchased platforms"
-    rule: "Use a consistent physical lifetime driver by asset and phase and multiply relevant per-asset manufacture, replacement, maintenance and retirement inventories by the eligible share. Match device-hours for workstation or assigned equipment, comparable capacity-time for hosting, and occupied or assigned zone area-time for office space. Document service dates, replacement, shared use, attributable reserve/idle capacity and expected remaining life. Reconcile period case / other uses / assigned idle to total covered use and reconcile the full lifetime ledger including past, study and forecast use. Remove embedded capital and operating stages supplied elsewhere before adding separate quantities."
+    rule: "Use a consistent physical lifetime driver by asset and phase and multiply relevant per-asset manufacture, replacement, maintenance and retirement inventories by the eligible share. Match device-hours for workstation or assigned equipment, comparable capacity-time for hosting, and occupied or assigned zone area-time for office space. Document service dates, replacement, shared use, attributable reserve/idle capacity and expected remaining life. Reconcile period case / other uses / assigned idle to total covered use and reconcile the full lifetime ledger including past, study and forecast use. Remove embedded capital and operating stages supplied elsewhere before adding separate quantities. For discarded laptops, apply the existing device-hour share to the matched treatment quantity on the receiving process basis and include treatment only where the acquisition or asset profile excludes it. A count recorded for stock reconciliation does not create an additional treatment burden."
     source_ids:
       - eu-pef-2021
       - itu-l1410-2024
@@ -854,14 +854,14 @@ dataset_production:
       process_id: "case_support"
       flow_role: "Asset and supplier lifecycle"
       record_type: "asset registers, supplier inventories, maintenance and retirement records"
-      raw_fields: "asset type and count or area, site, life start and end or expected interval, repair and replacement, use/availability by beneficiary and time, idle/reserve, supplier stage coverage and retirement destination"
-      collection_method: "Follow administrative equipment, facility, ICT and contracted resource use across all users and lifetime intervals. Obtain per-unit inventory or documented supplier profile. Reconcile allocated and residual capacity with observed or explicitly estimated lifetime denominator, avoiding overlapping energy, repair, capital and treatment."
-      unit: "item, m², h, capacity·h, m²·h"
+      raw_fields: "asset type and count or area, site, life start and end or expected interval, repair and replacement, use/availability by beneficiary and time, idle/reserve, supplier stage coverage and retirement destination, retired device or matched cohort identifiers, disposition counts for treatment, reuse and transfer, receiving process and reference unit, weighing receipt with gross weight, tare, separately treated removals and net received weight, matching device configuration and specification for a documented prospective scenario"
+      collection_method: "Follow administrative equipment, facility, ICT and contracted resource use across all users and lifetime intervals. Obtain per-unit inventory or documented supplier profile. Reconcile allocated and residual capacity with observed or explicitly estimated lifetime denominator, avoiding overlapping energy, repair, capital and treatment. Match the retirement ledger and consignment. Confirm the receiving process and use its applicable count or net mass basis. Allocate the same retirement burden once using the matched lifetime driver, after checking acquisition, asset and supplier coverage. Report unknown route or quantity as an unresolved gap."
+      unit: "item, kg, m², h, capacity·h, m²·h"
       frequency: "Per deployment, service interval, repair and disposal, plus regular inventory"
       temporal_coverage: "Entire modeled life with an isolated study-period share"
       site_scope: "Agency, landlord and service or ICT provider with disjoint boundaries"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Asset count balance, life evidence, complete measured plus forecast shares, and stage coverage audit"
+      quality_evidence: "Asset count balance, life evidence, complete measured plus forecast shares, and stage coverage audit. Retirement count reconciliation, receiving process and unit confirmation, net weighing receipt or configuration-specific prospective evidence, and no-overlap check"
   calculation_rules:
     - id: count_first_issue
       applies_to: "issued_water_determination"
@@ -972,6 +972,12 @@ validation_rules:
       - spu-ghg-2022
       - eu-pef-2021
       - itu-l1410-2024
+  - rule_id: valid_laptop_retirement
+    applies_to: "Discarded office laptops"
+    rule: "Require a reconciled retirement ledger that separates units actually sent for treatment from reuse or other transfers, plus evidence of the receiving route and reference unit. Accept count only for a matching per-device treatment. For mass-based treatment, require matched net kg supported by a receipt or by a configuration-specific mass and supported route for a documented prospective scenario. Reject duplicate treatment across count, mass, acquisition, asset or supplier profiles. Report an unsupported route or quantity as an unresolved gap."
+    source_ids:
+      - eu-pef-2021
+      - itu-l1410-2024
 published_dataset_profile:
   dataset_role: "secondary_dataset"
   downstream_use: "Provider-side inventory of one first-issued standard residential potable-water availability decision"
@@ -1023,7 +1029,7 @@ data_sources:
     used_for: "Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:49713d09c9402ad8cffbf0edfcc9c35f3e96a054d29cdc80204557785ad4deed"
+  source_sha256: "sha256:0eef2cf61fa23bf2e5c1ef68f7a0cd19c61bd7ae331a62ca37ed0e03f61d0fbb"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7043"
@@ -1074,18 +1080,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38656"
+    - unit_id: "normative_39401"
       family: "allocation"
       span:
         start:
-          offset: 38656
+          offset: 39401
           line: 583
           column: 1
         end:
-          offset: 40826
+          offset: 41865
           line: 591
           column: 1
-      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_shared | case operations and co-delivery | Assign direct measurements to eligible actions and stage lineage first. From each well-defined shared period pool remove directly assigned quantities, divide the remaining quantity by physical driver totals across all beneficiaries and apply the eligible share. Document each split or exclusion for concurrent drainage, wastewater, building, fire or construction decisions and other work. Where a material shared quantity cannot be separated, the combined case or pool is unavailable for this narrow unit. | spu-wtr440-2026, eu-pef-2021 |\n| lifecycle_shares | shared assets and purchased platforms | Use a consistent physical lifetime driver by asset and phase and multiply relevant per-asset manufacture, replacement, maintenance and retirement inventories by the eligible share. Match device-hours for workstation or assigned equipment, comparable capacity-time for hosting, and occupied or assigned zone area-time for office space. Document service dates, replacement, shared use, attributable reserve/idle capacity and expected remaining life. Reconcile period case / other uses / assigned idle to total covered use and reconcile the full lifetime ledger including past, study and forecast use. Remove embedded capital and operating stages supplied elsewhere before adding separate quantities. | eu-pef-2021, itu-l1410-2024 |\n| nonoutput_work | declined, incomplete and carried cases | Keep negative, existing-only, contract, still-open, canceled, repeated and inseparable combined case work visible in the receipt and resource ledger. Link and include pre-issue work and corrections of the same case that later delivers the eligible outcome. Do not charge directly traceable work of another outcome to a positive case. Allocate genuinely shared administration across all beneficiaries, track carry-in and carry-out explicitly, and reconcile unassigned residuals. Preserve one output even if internally rerouted or reissued for unchanged scope. | spu-development-2019, spu-wtr440-2026, eu-pef-2021 |\n\n"
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_shared | case operations and co-delivery | Assign direct measurements to eligible actions and stage lineage first. From each well-defined shared period pool remove directly assigned quantities, divide the remaining quantity by physical driver totals across all beneficiaries and apply the eligible share. Document each split or exclusion for concurrent drainage, wastewater, building, fire or construction decisions and other work. Where a material shared quantity cannot be separated, the combined case or pool is unavailable for this narrow unit. | spu-wtr440-2026, eu-pef-2021 |\n| lifecycle_shares | shared assets and purchased platforms | Use a consistent physical lifetime driver by asset and phase and multiply relevant per-asset manufacture, replacement, maintenance and retirement inventories by the eligible share. Match device-hours for workstation or assigned equipment, comparable capacity-time for hosting, and occupied or assigned zone area-time for office space. Document service dates, replacement, shared use, attributable reserve/idle capacity and expected remaining life. Reconcile period case / other uses / assigned idle to total covered use and reconcile the full lifetime ledger including past, study and forecast use. Remove embedded capital and operating stages supplied elsewhere before adding separate quantities. For discarded laptops, apply the existing device-hour share to the matched treatment quantity on the receiving process basis and include treatment only where the acquisition or asset profile excludes it. A count recorded for stock reconciliation does not create an additional treatment burden. | eu-pef-2021, itu-l1410-2024 |\n| nonoutput_work | declined, incomplete and carried cases | Keep negative, existing-only, contract, still-open, canceled, repeated and inseparable combined case work visible in the receipt and resource ledger. Link and include pre-issue work and corrections of the same case that later delivers the eligible outcome. Do not charge directly traceable work of another outcome to a positive case. Allocate genuinely shared administration across all beneficiaries, track carry-in and carry-out explicitly, and reconcile unassigned residuals. Preserve one output even if internally rerouted or reissued for unchanged scope. | spu-development-2019, spu-wtr440-2026, eu-pef-2021 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1102,11 +1108,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38656
+              offset: 39401
               line: 583
               column: 1
             end:
-              offset: 38696
+              offset: 39441
               line: 583
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1122,18 +1128,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54574"
+    - unit_id: "normative_56413"
       family: "validation"
       span:
         start:
-          offset: 54574
+          offset: 56413
           line: 625
           column: 1
         end:
-          offset: 56100
-          line: 633
+          offset: 58574
+          line: 634
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| valid_first_issue | reference product | Reject a dataset unless there is evidence of competent authority and an eligible first released standard approval for new residential domestic service on existing mains without a system change. Reject a generic request, an unissued favorable recommendation, unchanged existing-service or no-service approval, expired reissue, contract or refusal. Reject a mixed case without separately traceable water decision and resource shares. | spu-development-2019, spu-wac-2018, spu-wtr440-2026 |\n| valid_case_count | case and normalization | Require nonzero reconciled N from deduplicated first issues and matching activity records across periods. Reject page, dwelling, parcel, fee, contracted volume or case activity as a substitute count. Reject the same authority case in two cohorts and cases without traceable linkage to the issue event. | spu-development-2019, spu-wac-2018, eu-pef-2021 |\n| valid_scope_and_shares | inventory and allocations | Reject material unassigned quantities, time/asset scope gaps and duplicated authority-supplier burdens. Require same-scope shared and lifetime denominators, tracked negative/outside/carryover uses, embedded stage reconciliation and disclosed unknowns and positive absence evidence. Do not include residential consumption, mains operations or independent construction in this administrative product. | spu-ghg-2022, eu-pef-2021, itu-l1410-2024 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| valid_first_issue | reference product | Reject a dataset unless there is evidence of competent authority and an eligible first released standard approval for new residential domestic service on existing mains without a system change. Reject a generic request, an unissued favorable recommendation, unchanged existing-service or no-service approval, expired reissue, contract or refusal. Reject a mixed case without separately traceable water decision and resource shares. | spu-development-2019, spu-wac-2018, spu-wtr440-2026 |\n| valid_case_count | case and normalization | Require nonzero reconciled N from deduplicated first issues and matching activity records across periods. Reject page, dwelling, parcel, fee, contracted volume or case activity as a substitute count. Reject the same authority case in two cohorts and cases without traceable linkage to the issue event. | spu-development-2019, spu-wac-2018, eu-pef-2021 |\n| valid_scope_and_shares | inventory and allocations | Reject material unassigned quantities, time/asset scope gaps and duplicated authority-supplier burdens. Require same-scope shared and lifetime denominators, tracked negative/outside/carryover uses, embedded stage reconciliation and disclosed unknowns and positive absence evidence. Do not include residential consumption, mains operations or independent construction in this administrative product. | spu-ghg-2022, eu-pef-2021, itu-l1410-2024 |\n| valid_laptop_retirement | Discarded office laptops | Require a reconciled retirement ledger that separates units actually sent for treatment from reuse or other transfers, plus evidence of the receiving route and reference unit. Accept count only for a matching per-device treatment. For mass-based treatment, require matched net kg supported by a receipt or by a configuration-specific mass and supported route for a documented prospective scenario. Reject duplicate treatment across count, mass, acquisition, asset or supplier profiles. Report an unsupported route or quantity as an unresolved gap. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1150,11 +1156,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54574
+              offset: 56413
               line: 625
               column: 1
             end:
-              offset: 54596
+              offset: 56435
               line: 625
               column: 23
           text: "## 9. Validation Rules"
@@ -1226,81 +1232,94 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_shared"
       identity_kind: "explicit"
-      unit_id: "normative_38656"
+      unit_id: "normative_39401"
       source_span:
         start:
-          offset: 38769
+          offset: 39514
           line: 587
           column: 1
         end:
-          offset: 39359
+          offset: 40104
           line: 587
           column: 591
     - pointer: "/allocation_rules/1"
       rule_id: "lifecycle_shares"
       identity_kind: "explicit"
-      unit_id: "normative_38656"
+      unit_id: "normative_39401"
       source_span:
         start:
-          offset: 39360
+          offset: 40105
           line: 588
           column: 1
         end:
-          offset: 40150
+          offset: 41189
           line: 588
-          column: 791
+          column: 1085
     - pointer: "/allocation_rules/2"
       rule_id: "nonoutput_work"
       identity_kind: "explicit"
-      unit_id: "normative_38656"
+      unit_id: "normative_39401"
       source_span:
         start:
-          offset: 40151
+          offset: 41190
           line: 589
           column: 1
         end:
-          offset: 40824
+          offset: 41863
           line: 589
           column: 674
     - pointer: "/validation_rules/0"
       rule_id: "valid_first_issue"
       identity_kind: "explicit"
-      unit_id: "normative_54574"
+      unit_id: "normative_56413"
       source_span:
         start:
-          offset: 54669
+          offset: 56508
           line: 629
           column: 1
         end:
-          offset: 55198
+          offset: 57037
           line: 629
           column: 530
     - pointer: "/validation_rules/1"
       rule_id: "valid_case_count"
       identity_kind: "explicit"
-      unit_id: "normative_54574"
+      unit_id: "normative_56413"
       source_span:
         start:
-          offset: 55199
+          offset: 57038
           line: 630
           column: 1
         end:
-          offset: 55598
+          offset: 57437
           line: 630
           column: 400
     - pointer: "/validation_rules/2"
       rule_id: "valid_scope_and_shares"
       identity_kind: "explicit"
-      unit_id: "normative_54574"
+      unit_id: "normative_56413"
       source_span:
         start:
-          offset: 55599
+          offset: 57438
           line: 631
           column: 1
         end:
-          offset: 56098
+          offset: 57937
           line: 631
           column: 500
+    - pointer: "/validation_rules/3"
+      rule_id: "valid_laptop_retirement"
+      identity_kind: "explicit"
+      unit_id: "normative_56413"
+      source_span:
+        start:
+          offset: 57938
+          line: 632
+          column: 1
+        end:
+          offset: 58572
+          line: 632
+          column: 635
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1328,26 +1347,26 @@ normative_context:
           column: 272
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38656"
+      unit_id: "normative_39401"
       source_span:
         start:
-          offset: 38656
+          offset: 39401
           line: 583
           column: 1
         end:
-          offset: 38696
+          offset: 39441
           line: 583
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54574"
+      unit_id: "normative_56413"
       source_span:
         start:
-          offset: 54574
+          offset: 56413
           line: 625
           column: 1
         end:
-          offset: 54596
+          offset: 56435
           line: 625
           column: 23
 projection_metadata:
@@ -1357,5 +1376,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:49713d09c9402ad8cffbf0edfcc9c35f3e96a054d29cdc80204557785ad4deed"
-  generated_content_sha256: "sha256:9cf6e75b03f03701f3a419ac034113697df4a1306953f8723cc4f57ba426a632"
+    sha256: "sha256:0eef2cf61fa23bf2e5c1ef68f7a0cd19c61bd7ae331a62ca37ed0e03f61d0fbb"
+  generated_content_sha256: "sha256:435681e3fded0d9a1bee0572f975e793bf24c2255de414e86ea5efc237d263e8"
