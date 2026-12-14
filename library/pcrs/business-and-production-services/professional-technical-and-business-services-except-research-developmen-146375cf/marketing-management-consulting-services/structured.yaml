@@ -584,7 +584,7 @@ allocation_rules:
       - ghg-product-2011
   - rule_id: a_stock
     applies_to: "foreground_burden_allocation"
-    rule: "For board and paper, retain source-event opening stock, receipts, consumption, irreversible loss, returns and closing stock. Native stock opening + receipts = consumption + loss + returns + closing; keep the previously posted portion and carried manufacturing vector separately. Consumption/loss draws only unposted carried burdens, and unavoidable unused losses require one disposition. Recovered sales and advice do not automatically create avoided-production credits. [ghg-product-2011]"
+    rule: "For board and paper, retain source-event opening stock, receipts, intact transfers in and out, consumption, irreversible loss, returns and closing stock. Native stock opening + receipts +unused transfers in=unused transfers out+ consumption + loss + returns + closing; keep the previously posted portion and carried manufacturing vector separately. Consumption/loss draws only unposted carried burdens, and unavoidable unused losses require one disposition. Recovered sales and advice do not automatically create avoided-production credits. [ghg-product-2011] Apply c_stock by lot. Keep intact transfers separate from receipts, returns, use and loss. Cancel internal movements and pass posting history and remaining manufacturing burden to the recipient once."
     source_ids:
       - ghg-product-2011
   - rule_id: a_waste
@@ -953,7 +953,7 @@ data_sources:
     used_for: "Functional unit, service magnitude/duration/quality, boundary disclosure and allocation principles. No marketing-specific factors or universal capital lifetime; detailed candidate collection/temporal formulas are authored method designs, not verbatim source prescriptions"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bc2f806bae950e76f59b2a00bc4986b23f05ac9ebf9cbb2ab7d511ddb61ffb83"
+  source_sha256: "sha256:7e8d376abd57afae1d05364e6c59aa45cd6748e728f43a1ec4d4d9d9d1c34135"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4534"
@@ -1012,10 +1012,10 @@ normative_context:
           line: 533
           column: 1
         end:
-          offset: 35195
+          offset: 35465
           line: 542
           column: 1
-      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `a_direct` | Subdivide dedicated project activities first. Shared electricity uses measured equipment/site activity, facility use uses occupied area-time or a demonstrated causal driver, and shared studies use documented attributable research scope/use. Preserve all beneficiaries, nonmarketing work, failed work and idle periods in the reconciliation; justify disposition of residual overhead. Fees and consultant hours are not physical exchanges; hours may be a demonstrated allocation driver. [ghg-product-2011] | `ghg-product-2011` |\n| `a_asset` | Only actual reusable hardware/research resources invoke a ledger; ordinary consulting advice has no automatic IP-original amortization. For each original source event distinguish native N0 (Item(s)), compatible supplier reference R_s (Item(s)), and supplier vector V_s per R_s: complete event B0 = (N0 / R_s) × V_s. Capacity C0/C_rem in evidenced hours is a separate allocation driver, never a supplier reference. Preserve previously posted native/vector H and each original beneficiary/cohort/Q, source/event IDs, phase history and remaining native/vector. For a revised phase use s = attributed actual hours / C_rem and allocate s × native remainder and s × vector remainder separately; conserve H and never expand B0 again. New batteries/repairs are separate source events. At retirement allocate the entire unused residual exactly once to evidenced original beneficiaries using a documented causal residual rule, including other clients and owned failed/idle activity; retain each original Q for settlement. Zero-output failed/idle pools retain an explicit responsible owner and unresolved/overhead burden without division by zero or reassignment to new successful projects. Record the retirement settlement ID/prior posts, recipient weights and original-Q native/vector results. Physical device custody remains one actual device until transfer/disposal; fractional production shares are not physical waste quantities. [ghg-product-2011] | `ghg-product-2011` |\n| `a_stock` | For board and paper, retain source-event opening stock, receipts, consumption, irreversible loss, returns and closing stock. Native stock opening + receipts = consumption + loss + returns + closing; keep the previously posted portion and carried manufacturing vector separately. Consumption/loss draws only unposted carried burdens, and unavoidable unused losses require one disposition. Recovered sales and advice do not automatically create avoided-production credits. [ghg-product-2011] | `ghg-product-2011` |\n| `a_waste` | Operational waste treatment is recorded as a finite duty/event, without durable lifetime amortization. Stored waste retains its original generating assignment/Q. Match chemistry, route, interval and cohort before actual completion replaces a scenario or posts one versioned actual-minus-previous delta; never add a second full entry. Include real pending contractual and waste duties in cp_p06_events with their own native quantities and suppliers, not laptop capacity denominators. [ghg-product-2011] | `ghg-product-2011` |\n\n"
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `a_direct` | Subdivide dedicated project activities first. Shared electricity uses measured equipment/site activity, facility use uses occupied area-time or a demonstrated causal driver, and shared studies use documented attributable research scope/use. Preserve all beneficiaries, nonmarketing work, failed work and idle periods in the reconciliation; justify disposition of residual overhead. Fees and consultant hours are not physical exchanges; hours may be a demonstrated allocation driver. [ghg-product-2011] | `ghg-product-2011` |\n| `a_asset` | Only actual reusable hardware/research resources invoke a ledger; ordinary consulting advice has no automatic IP-original amortization. For each original source event distinguish native N0 (Item(s)), compatible supplier reference R_s (Item(s)), and supplier vector V_s per R_s: complete event B0 = (N0 / R_s) × V_s. Capacity C0/C_rem in evidenced hours is a separate allocation driver, never a supplier reference. Preserve previously posted native/vector H and each original beneficiary/cohort/Q, source/event IDs, phase history and remaining native/vector. For a revised phase use s = attributed actual hours / C_rem and allocate s × native remainder and s × vector remainder separately; conserve H and never expand B0 again. New batteries/repairs are separate source events. At retirement allocate the entire unused residual exactly once to evidenced original beneficiaries using a documented causal residual rule, including other clients and owned failed/idle activity; retain each original Q for settlement. Zero-output failed/idle pools retain an explicit responsible owner and unresolved/overhead burden without division by zero or reassignment to new successful projects. Record the retirement settlement ID/prior posts, recipient weights and original-Q native/vector results. Physical device custody remains one actual device until transfer/disposal; fractional production shares are not physical waste quantities. [ghg-product-2011] | `ghg-product-2011` |\n| `a_stock` | For board and paper, retain source-event opening stock, receipts, intact transfers in and out, consumption, irreversible loss, returns and closing stock. Native stock opening + receipts +unused transfers in=unused transfers out+ consumption + loss + returns + closing; keep the previously posted portion and carried manufacturing vector separately. Consumption/loss draws only unposted carried burdens, and unavoidable unused losses require one disposition. Recovered sales and advice do not automatically create avoided-production credits. [ghg-product-2011] Apply c_stock by lot. Keep intact transfers separate from receipts, returns, use and loss. Cancel internal movements and pass posting history and remaining manufacturing burden to the recipient once. | `ghg-product-2011` |\n| `a_waste` | Operational waste treatment is recorded as a finite duty/event, without durable lifetime amortization. Stored waste retains its original generating assignment/Q. Match chemistry, route, interval and cohort before actual completion replaces a scenario or posts one versioned actual-minus-previous delta; never add a second full entry. Include real pending contractual and waste duties in cp_p06_events with their own native quantities and suppliers, not laptop capacity denominators. [ghg-product-2011] | `ghg-product-2011` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1052,15 +1052,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_73175"
+    - unit_id: "normative_73445"
       family: "validation"
       span:
         start:
-          offset: 73175
+          offset: 73445
           line: 610
           column: 1
         end:
-          offset: 75337
+          offset: 75607
           line: 620
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `v_identity` | Require a real accepted function, its functional strata, client population/channel/product scope, quality/acceptance criteria and interval. Check advice versus PR/advertising execution and independent client implementation. A count property does not verify the service flow UUID. | `ghg-product-2011` |\n| `v_measure` | Check Q > 0, homogeneous reference assignments, output link p06_output, compatible supplier R, units/conversions, all actual process cards and one normalization. A zero accepted-output cohort retains failed-work burden for explicit reconciliation, never division by zero. | `ghg-product-2011` |\n| `v_balance` | Reconcile supplier R_s/V_s and original-event B0 separately from capacity C0/C_rem; preserve native/vector histories, residual recipient weights, original beneficiary Q and unique retirement settlement, with physical custody separate. Check finite future duty/event IDs, scenario/prior-posted/actual/pending intervals and unique replacement/delta receipts. Reconcile material stocks and producer/transit/untreated-operator custody. For treatment separately reconcile process opening stock + feed + all auxiliary inputs = dispatched recovered outputs + dispatched residues + species/compartment releases + process closing stock on matched composition/moisture/species bases. Confirm certified completion separately from receipt, feed transfer and unfinished work; retain downstream residue duties and avoid duplicate supplier-covered releases or double subtraction of internal outputs. | `ghg-product-2011` |\n| `v_quality` | Report performed/skipped checks, unresolved identities, missing quantities, actual/scenario coverage, responsibility gaps, exclusions and sensitivity. Blank UUIDs, missing relevant rows and unsupported quantitative factors prevent a claim of a complete verified study; no source/translation or scientific approval is inferred. | `ghg-product-2011` |\n| verify_stock_transfers | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. | `ghg-product-2011` |\n\n"
@@ -1080,11 +1080,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 73175
+              offset: 73445
               line: 610
               column: 1
             end:
-              offset: 73197
+              offset: 73467
               line: 610
               column: 23
           text: "## 9. Validation Rules"
@@ -1202,85 +1202,85 @@ normative_context:
           line: 539
           column: 1
         end:
-          offset: 34654
+          offset: 34924
           line: 539
-          column: 527
+          column: 797
     - pointer: "/allocation_rules/3"
       rule_id: "a_waste"
       identity_kind: "explicit"
       unit_id: "normative_32015"
       source_span:
         start:
-          offset: 34655
+          offset: 34925
           line: 540
           column: 1
         end:
-          offset: 35193
+          offset: 35463
           line: 540
           column: 539
     - pointer: "/validation_rules/0"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_73175"
+      unit_id: "normative_73445"
       source_span:
         start:
-          offset: 73251
+          offset: 73521
           line: 614
           column: 1
         end:
-          offset: 73570
+          offset: 73840
           line: 614
           column: 320
     - pointer: "/validation_rules/1"
       rule_id: "v_measure"
       identity_kind: "explicit"
-      unit_id: "normative_73175"
+      unit_id: "normative_73445"
       source_span:
         start:
-          offset: 73571
+          offset: 73841
           line: 615
           column: 1
         end:
-          offset: 73881
+          offset: 74151
           line: 615
           column: 311
     - pointer: "/validation_rules/2"
       rule_id: "v_balance"
       identity_kind: "explicit"
-      unit_id: "normative_73175"
+      unit_id: "normative_73445"
       source_span:
         start:
-          offset: 73882
+          offset: 74152
           line: 616
           column: 1
         end:
-          offset: 74805
+          offset: 75075
           line: 616
           column: 924
     - pointer: "/validation_rules/3"
       rule_id: "v_quality"
       identity_kind: "explicit"
-      unit_id: "normative_73175"
+      unit_id: "normative_73445"
       source_span:
         start:
-          offset: 74806
+          offset: 75076
           line: 617
           column: 1
         end:
-          offset: 75171
+          offset: 75441
           line: 617
           column: 366
     - pointer: "/validation_rules/4"
       rule_id: "verify_stock_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_73175"
+      unit_id: "normative_73445"
       source_span:
         start:
-          offset: 75172
+          offset: 75442
           line: 618
           column: 1
         end:
-          offset: 75335
+          offset: 75605
           line: 618
           column: 164
   diagnostics:
@@ -1322,14 +1322,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_73175"
+      unit_id: "normative_73445"
       source_span:
         start:
-          offset: 73175
+          offset: 73445
           line: 610
           column: 1
         end:
-          offset: 73197
+          offset: 73467
           line: 610
           column: 23
 projection_metadata:
@@ -1339,5 +1339,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bc2f806bae950e76f59b2a00bc4986b23f05ac9ebf9cbb2ab7d511ddb61ffb83"
-  generated_content_sha256: "sha256:bf6fe124a4fd12cd6e0d4d1968d80dab07f7b88d5363ae8dc14300ab96a9ee21"
+    sha256: "sha256:7e8d376abd57afae1d05364e6c59aa45cd6748e728f43a1ec4d4d9d9d1c34135"
+  generated_content_sha256: "sha256:e1253d6ae5a0625e93ed62cbed869ed94e6573ae4b2bced0a6a313ead8838ab6"
