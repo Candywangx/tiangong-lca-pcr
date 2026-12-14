@@ -3332,7 +3332,7 @@ dataset_production:
       process_id: "facilities"
       flow_role: "fuels, heat and combustion"
       record_type: "supplier heat, fuel stock and emissions records"
-      raw_fields: "carrier/site/interface; opening/purchase/closing fuel; own vehicle/generator/boiler use; original volume/temperature/pressure/composition/density; heat MJ; carbon/oxidation/retention; measured pollutants/media and all shares Opening and closing stock by fuel lot, external movements, metered burner feed, measured pre-combustion leakage and discard by destination, prior supply postings."
+      raw_fields: "carrier/site/interface; opening/purchase/closing fuel; own vehicle/generator/boiler use; original volume/temperature/pressure/composition/density; heat MJ; carbon/oxidation/retention; measured pollutants/media and all shares Opening and closing stock by fuel lot, external movements, metered burner feed, measured pre-combustion leakage and discard by destination, prior supply postings.  Record carbon origin per fuel lot, capture by source, net stack CO2 and the evidenced fossil share of net emissions for the same interval."
       collection_method: "Retain actual fuels/heat and disjoint routes, no fixed diesel/production-minute or generator efficiency. Convert actual volume to mass once with evidenced finite positive density. Direct emissions measured or evidenced species-specific carbon/oxidation balance, not all purchases as combustion; additional pollutants require separate actual cards and medium. Actual household PPV context and disjoint basic/discretionary/PPV full calendar pools. calc_utilities."
       unit: "kg; m3; MJ"
       frequency: "each stock/use and period balance"
@@ -3453,7 +3453,7 @@ dataset_production:
         - itu-l1410-2024
     - id: calc_utilities
       applies_to: "heat; natural gas; diesel; combustion_co2"
-      rule: "Consumed fuel=opening+actual external receipts-closing-other evidenced transfers - pre-combustion leakage and discard, matched to generator/vehicle/boiler actual scope; q_fuel=(feed kg + pre-combustion loss kg)×share/D, q_heat=actual MJ×share/D. Original fuel volume→kg once using evidenced actual density>0. Fossil CO2 from actual measured release or fuel kg×evidenced fossil-carbon fraction×actual oxidised fraction×44/12, accounting retained carbon/other species;44/12 is chemical mass stoichiometry not EBU/ITU factor. Other actual gases/particles need separate emission/medium cards; unknown not zero. Exclude fuel/heat embedded in complete providers, no generic generator efficiency. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission."
+      rule: "Consumed fuel=opening+actual external receipts-closing-other evidenced transfers - pre-combustion leakage and discard, matched to generator/vehicle/boiler actual scope; q_fuel=(attributed feed kg + attributed pre-combustion loss kg)/D, q_heat=actual MJ×share/D. Original fuel volume→kg once using evidenced actual density>0. For combustion_co2 use net fossil CO2 measured directly, or multiply mixed net stack CO2 by its evidenced net fossil share in [0,1]. Never use a fuel blend ratio as a proxy. Alternatively multiply the kg of fossil carbon actually oxidized to CO2 in burner feed by 44/12, excluding retained carbon and other carbon species, then subtract corresponding captured CO2 once. Do not deduct capture from net readings. Report biogenic CO2 separately. Assign each net release once and divide the attributed sum by D once. 44/12 is chemical mass stoichiometry not EBU/ITU factor. Other actual gases/particles need separate emission/medium cards; unknown not zero. Exclude fuel/heat embedded in complete providers, no generic generator efficiency. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission."
       inputs:
         - cp_utilities
         - cp_function
@@ -3538,11 +3538,13 @@ validation_rules:
       - itu-l1410-2024
       - epa-refrigerant-2020
   - rule_id: verify_fuel_draw
-    applies_to: "production_diesel"
-    rule: "Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved."
-    source_ids:
-      - itu-l1410-2024
-      - epa-refrigerant-2020
+    applies_to: "natural_gas; production_diesel"
+    rule: "PCR-defined check. For natural gas and diesel separately, reconcile stock movements, supply, burner feed and pre-combustion losses on a common mass basis. Reject cross-fuel offsets and leave unexplained differences unresolved."
+    source_ids: []
+  - rule_id: verify_fossil_origin
+    applies_to: "combustion_co2"
+    rule: "PCR check under calc_utilities. Reject unpartitioned mixed CO2 as fossil. Missing origin evidence leaves the fossil amount unresolved."
+    source_ids: []
 published_dataset_profile:
   dataset_role: "Attributional actual household specific-programme PPV capability, one declared homogeneous scheduled or finite-window profile"
   downstream_use: "secondary_dataset; background_dataset"
@@ -3574,7 +3576,7 @@ data_sources:
     used_for: "Chemical stock/acquisition/disposition record context only; contained precharge/export/recovery and water-component formulas authored, default leakage/GWP not adopted"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:00e65852e1893e5d430e57e5ed87e79e71ffb62f1b655721da7fcca468112e04"
+  source_sha256: "sha256:e8d8f2bb26c25c63dc8b09b5050337fd2b934ec78006d4c127bdb12f42984bb7"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8195"
@@ -3673,18 +3675,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_182653"
+    - unit_id: "normative_183165"
       family: "validation"
       span:
         start:
-          offset: 182653
+          offset: 183165
           line: 2713
           column: 1
         end:
-          offset: 185904
-          line: 2723
+          offset: 186650
+          line: 2724
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | fixed PPV service and actual capability | Require fixed1Item(s) with one specified homogeneous actual scheduled-programme or finite-window home capability profile, extra-fee/rights/programme/version/quality/endpoint/term and mandatory duties. D fulfilled capabilities, not payments/future rights/orders/metadata/GB/channel or household counts alone or actual completed viewing. Distinct profiles/terms/native functions not unconditionally converted. Actual unused but fully supplied capability allowed with evidence; failed/partial/refund-only not success. | `unsd-cpc3-2025`; `etsi-en300468-2025` |\n| `validate_history` | all-member life, full calendar and source inventory | Full C all true member terminals/mandatory actual support closed and full-life N with own D, or labelled partial same-W N/D with in-progress/historical/later support bridge. Cutoff/forecast/LCI not fulfilled fact. True historical creation Y_c/B and physical source assets precede finite real reuse, not recreated per PPV. Complete pre/inter-request holding/idle/reserved pools conserved across basic/discretionary/PPV/all other/residual before D once; no imagined future outputs. | `itu-l1410-2024` |\n| `validate_finite` | every quantity, share and denominator | All actual raw N/resource/stock quantities finite nonnegative; all shares/f_water/fates/carbon fractions finite[0,1] and full totals conserve. Every actually used positive normalization/collection count N_c, D, useful life L, allocation total, density rho, conversion divisor, kg/item/kg/m factor and actual window/calendar duration divisor finite strictly positive. Empty stock/window intersection T may be0; it is never a positive divisor. Zero output retains inventory, no zero intensity. Missing/nonfinite/negative/unclosed balance, zero/negative divisor or unsupported unit/function bridge blocks relevant complete claims and requires review, no invented defaults. | `itu-l1410-2024` |\n| `validate_physical` | providers, calendar assets and actual releases | Native quantity/card/protocol/calculation concordance; whole provider versus own lifecycle stages once, including satellite manufacture/launch/space end/ground/energy or explicit gaps. Observed stock/life/native mass bridge and same-asset model EOL versus actual disposal never add. Common water-component kg for every balance term via native kg×f_water or m3×rho×f_water once, native wastewater external output full solution kg; materials/food/products/waste/stock carry water as transfer, only actual vapour to air evaporation. Whole R134a embedded precharge stock not duplicate purchase, contained equipment export not separate recovered product/waste; internal transfers cancel. Include actual accidental/unauthorized releases, unknown medium/quantity/residual not freshwater/zero/vapour; negative/unclosed balance fails relevant completeness. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n| verify_fuel_draw | production_diesel | Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | fixed PPV service and actual capability | Require fixed1Item(s) with one specified homogeneous actual scheduled-programme or finite-window home capability profile, extra-fee/rights/programme/version/quality/endpoint/term and mandatory duties. D fulfilled capabilities, not payments/future rights/orders/metadata/GB/channel or household counts alone or actual completed viewing. Distinct profiles/terms/native functions not unconditionally converted. Actual unused but fully supplied capability allowed with evidence; failed/partial/refund-only not success. | `unsd-cpc3-2025`; `etsi-en300468-2025` |\n| `validate_history` | all-member life, full calendar and source inventory | Full C all true member terminals/mandatory actual support closed and full-life N with own D, or labelled partial same-W N/D with in-progress/historical/later support bridge. Cutoff/forecast/LCI not fulfilled fact. True historical creation Y_c/B and physical source assets precede finite real reuse, not recreated per PPV. Complete pre/inter-request holding/idle/reserved pools conserved across basic/discretionary/PPV/all other/residual before D once; no imagined future outputs. | `itu-l1410-2024` |\n| `validate_finite` | every quantity, share and denominator | All actual raw N/resource/stock quantities finite nonnegative; all shares/f_water/fates/carbon fractions finite[0,1] and full totals conserve. Every actually used positive normalization/collection count N_c, D, useful life L, allocation total, density rho, conversion divisor, kg/item/kg/m factor and actual window/calendar duration divisor finite strictly positive. Empty stock/window intersection T may be0; it is never a positive divisor. Zero output retains inventory, no zero intensity. Missing/nonfinite/negative/unclosed balance, zero/negative divisor or unsupported unit/function bridge blocks relevant complete claims and requires review, no invented defaults. | `itu-l1410-2024` |\n| `validate_physical` | providers, calendar assets and actual releases | Native quantity/card/protocol/calculation concordance; whole provider versus own lifecycle stages once, including satellite manufacture/launch/space end/ground/energy or explicit gaps. Observed stock/life/native mass bridge and same-asset model EOL versus actual disposal never add. Common water-component kg for every balance term via native kg×f_water or m3×rho×f_water once, native wastewater external output full solution kg; materials/food/products/waste/stock carry water as transfer, only actual vapour to air evaporation. Whole R134a embedded precharge stock not duplicate purchase, contained equipment export not separate recovered product/waste; internal transfers cancel. Include actual accidental/unauthorized releases, unknown medium/quantity/residual not freshwater/zero/vapour; negative/unclosed balance fails relevant completeness. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n| verify_fuel_draw | natural_gas; production_diesel | PCR-defined check. For natural gas and diesel separately, reconcile stock movements, supply, burner feed and pre-combustion losses on a common mass basis. Reject cross-fuel offsets and leave unexplained differences unresolved. |  |\n| verify_fossil_origin | combustion_co2 | PCR check under calc_utilities. Reject unpartitioned mixed CO2 as fossil. Missing origin evidence leaves the fossil amount unresolved. |  |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -3701,11 +3703,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 182653
+              offset: 183165
               line: 2713
               column: 1
             end:
-              offset: 182675
+              offset: 183187
               line: 2713
               column: 23
           text: "## 9. Validation Rules"
@@ -3842,68 +3844,81 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_function"
       identity_kind: "explicit"
-      unit_id: "normative_182653"
+      unit_id: "normative_183165"
       source_span:
         start:
-          offset: 182748
+          offset: 183260
           line: 2717
           column: 1
         end:
-          offset: 183371
+          offset: 183883
           line: 2717
           column: 624
     - pointer: "/validation_rules/1"
       rule_id: "validate_history"
       identity_kind: "explicit"
-      unit_id: "normative_182653"
+      unit_id: "normative_183165"
       source_span:
         start:
-          offset: 183372
+          offset: 183884
           line: 2718
           column: 1
         end:
-          offset: 183949
+          offset: 184461
           line: 2718
           column: 578
     - pointer: "/validation_rules/2"
       rule_id: "validate_finite"
       identity_kind: "explicit"
-      unit_id: "normative_182653"
+      unit_id: "normative_183165"
       source_span:
         start:
-          offset: 183950
+          offset: 184462
           line: 2719
           column: 1
         end:
-          offset: 184702
+          offset: 185214
           line: 2719
           column: 753
     - pointer: "/validation_rules/3"
       rule_id: "validate_physical"
       identity_kind: "explicit"
-      unit_id: "normative_182653"
+      unit_id: "normative_183165"
       source_span:
         start:
-          offset: 184703
+          offset: 185215
           line: 2720
           column: 1
         end:
-          offset: 185668
+          offset: 186180
           line: 2720
           column: 966
     - pointer: "/validation_rules/4"
       rule_id: "verify_fuel_draw"
       identity_kind: "explicit"
-      unit_id: "normative_182653"
+      unit_id: "normative_183165"
       source_span:
         start:
-          offset: 185669
+          offset: 186181
           line: 2721
           column: 1
         end:
-          offset: 185902
+          offset: 186466
           line: 2721
-          column: 234
+          column: 286
+    - pointer: "/validation_rules/5"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_183165"
+      source_span:
+        start:
+          offset: 186467
+          line: 2722
+          column: 1
+        end:
+          offset: 186648
+          line: 2722
+          column: 182
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -3943,14 +3958,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_182653"
+      unit_id: "normative_183165"
       source_span:
         start:
-          offset: 182653
+          offset: 183165
           line: 2713
           column: 1
         end:
-          offset: 182675
+          offset: 183187
           line: 2713
           column: 23
 projection_metadata:
@@ -3960,5 +3975,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:00e65852e1893e5d430e57e5ed87e79e71ffb62f1b655721da7fcca468112e04"
-  generated_content_sha256: "sha256:072e3a05a8fde22b38b2e5bc7b298edc2bdb3ad321a682cf44b5b2aaaa853a41"
+    sha256: "sha256:e8d8f2bb26c25c63dc8b09b5050337fd2b934ec78006d4c127bdb12f42984bb7"
+  generated_content_sha256: "sha256:4428057d2a00dfddeccac5e6c3ec5b0f91f7478570729288ae6a2f76d30c4253"

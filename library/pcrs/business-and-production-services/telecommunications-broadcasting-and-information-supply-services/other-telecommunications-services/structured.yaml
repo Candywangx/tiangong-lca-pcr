@@ -1143,7 +1143,7 @@ process_inventory:
           name: "Diesel fuel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only actual diesel backup generation: measured fuel consumed, not simply purchased; reconcile beginning/receipts/ending/transfers; calc_maintenance."
+          description: "For sites with diesel backup, record the supply attributable to actual generator feed plus pre-combustion losses under calc_maintenance. Reconcile stock movements and prior postings. Only metered or reconciled feed enters combustion calculations."
           amount:
             expression: "Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8."
             value_mode: "calculated_value"
@@ -2135,7 +2135,7 @@ dataset_production:
       flow_role: "transport, diesel and combustion"
       record_type: "work orders, stock and emissions records"
       raw_fields: "job/route; vehicle-km; diesel opening/receipts/closing/transfers; fossil carbon/oxidation; measured stack CO2; share Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence. Opening and closing stock by fuel lot, external movements, metered burner feed, measured pre-combustion leakage and discard by destination, prior supply postings."
-      collection_method: "Reconcile odometers, installation/repair/calibration work and generator fuel balance; fuel carbon/oxidation requires actual evidence, not a PCR numeric default Reconcile source-specific releases with the net total on the same boundary."
+      collection_method: "Reconcile odometers, installation/repair/calibration work and generator fuel balance; fuel carbon/oxidation requires actual evidence, not a PCR numeric default Reconcile source-specific releases with the net total on the same boundary.  Reconcile feed and losses by lot, assigning each to its responsible service before normalization."
       unit: "vehicle-km; kg"
       frequency: "each event and annual balance"
       temporal_coverage: "complete declared observation year and disclosed representative sampling"
@@ -2234,7 +2234,7 @@ dataset_production:
         - unsd-cpc3-2025
     - id: calc_maintenance
       applies_to: "maintenance_transport; diesel_backup"
-      rule: "Each physical exchange per reference flow = actual matched annual quantity × attributable share / D. Diesel used = opening stock + receipts - closing stock - documented transfers - pre-combustion leakage and discard; retain calibration/travel and backup readiness even when service activity is zero. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission."
+      rule: "Each physical exchange per reference flow = actual matched annual quantity × attributable share / D. Diesel used = opening stock + receipts - closing stock - documented transfers - pre-combustion leakage and discard; retain calibration/travel and backup readiness even when service activity is zero. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission.  For diesel_backup, sum attributed feed and attributed pre-combustion losses before dividing by D once. Exclude losses from the combustion base."
       inputs:
         - cp_maintenance
         - cp_service
@@ -2263,7 +2263,7 @@ dataset_production:
         - itu-l1410-2024
     - id: calc_carbon
       applies_to: "fossil_co2"
-      rule: "Fossil CO2 per reference flow = diesel consumed × evidenced fossil carbon mass fraction × evidenced oxidation fraction ×44/12 × attributable share / D, or measured attributable stack CO2 / D. 44/12 is the PCR carbon mass-balance derivation from nominal CO2/C molar masses, not a fuel emission factor supplied by ITU. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
+      rule: "Fossil CO2 per reference flow = diesel feed kg × evidenced fossil carbon mass fraction × evidenced oxidation fraction ×44/12 × attributable share / D, or attributable measured net fossil CO2 / D. 44/12 is the PCR carbon mass-balance derivation from nominal CO2/C molar masses, not a fuel emission factor supplied by ITU. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
       inputs:
         - cp_maintenance
         - cp_service
@@ -2378,7 +2378,7 @@ data_sources:
     used_for: "Refrigerant inventory/stock/transfer principles; no default leak or GWP factors. Water balance is authored conservation, not an EPA equation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9144b531755050739147fe6f210d9be6dfb6bb5e7d160b65af5afb8b7fde87ab"
+  source_sha256: "sha256:262a0cffd39bb3dc1f20b3ae97bcfcf2c9413ca6faa4e2d3df262b3cdd3fa794"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8597"
@@ -2429,15 +2429,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_101618"
+    - unit_id: "normative_101716"
       family: "allocation"
       span:
         start:
-          offset: 101618
+          offset: 101716
           line: 1697
           column: 1
         end:
-          offset: 103684
+          offset: 103782
           line: 1706
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_profile` | heterogeneous functions | Choose one functional profile first. Use dedicated meters/jobs/contracts/assets before allocation. If a site/platform jointly delivers different profiles, allocate by evidenced causal reservation/active resource time, traffic or specific processing workload and keep each output separately named. Never divide their sum by mixed entity counts, card money or generic revenue without justified method and sensitivity; unresolvable joint outputs remain review. | `itu-l1410-2024` |\n| `allocation_idle` | network and station baseline | Allocate standby/coverage, reservations, backup readiness and failed attempts to the service that requires them, including zero-traffic or unredeemed periods. Separate baseline and variable usage only with measured/traceable scope. Use whole-provider service OR explicitly disjoint duration-baseline and variable bearer components; never add two whole inventories. Apply one attributable share then divide by D once. | `itu-l1410-2024` |\n| `allocation_assets` | assets, targets and physical cards | Annualize actual installed capital by evidenced in-service calendar time/life including powered-off, sleep and idle, not active hours. Active/reserved use may be a separate service share. Avoid full assembly/constituent, shared antenna/server and provider/owned duplication. Keep purchased cards, unused card stock and customer retirement scenarios consistent; neither prepaid face value nor observed targets create co-product credit. | `itu-l1410-2024` |\n| `allocation_retirement` | end-of-life and emissions | Use a documented calendar-life or matched-cohort retirement basis consistent with production, and one service share. Never count the same actual plus annualized retirement twice. Recovery inside a cooling boundary is not an external credit; no automatic recycling, launch-avoidance, orbital-debris or avoided-banking/advertising burden. | `itu-l1410-2024` |\n\n"
@@ -2457,11 +2457,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 101618
+              offset: 101716
               line: 1697
               column: 1
             end:
-              offset: 101658
+              offset: 101756
               line: 1697
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -2477,15 +2477,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_126111"
+    - unit_id: "normative_126457"
       family: "validation"
       span:
         start:
-          offset: 126111
+          offset: 126457
           line: 1749
           column: 1
         end:
-          offset: 128650
+          offset: 128996
           line: 1759
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | other_telecom_service | Require exactly one profile/entity definition, all qualifiers and one1 serviceyear reference output. Reject mixed profile denominators, unexplained agency/resale role or absent specialised-station/application route. D, actual year days, every calendar life, all allocation-weight totals, conversion densities and every other divisor must be finite and strictly positive; missing/nonfinite/zero or negative values fail or remain explicitly pending review, never default/pass. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `validate_accounting` | physical, supplier and utility accounting | Raw physical quantities must be finite/nonnegative; shares, carbon/oxidation fractions and each liquid water mass fraction finite in[0,1], with reconciled service shares summing to one for each resource. Preserve reserved zero-use inputs, single share/normalization, non-overlapping provider/owned assets, kg water/chemical balances and measured item-to-kg retirement. Unclosed/negative balances and missing measurements do not pass. No duplicate internal refrigerant recovery or waste-versus-elementary discharge typing. Distinguish usable refrigerant product returns from waste batches, solution mass from water-component mass, liquid drift from vapour, and hosted-provider from embedded owned energy/capital. D requires same-entity same-quality interval unions and must retain contract-valid idle/outage without duplicate parallel sessions. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n| `validate_claims` | delivery and reuse claims | Notification success needs evidenced state, not just submitted/accepted count. Supplementary per-activity denominators must be positive finite and functional-profile consistent; zero-activity annual services have no per-activity average. Missing upstream space/network stages, identities and scientific decisions remain disclosed. A PCR check is not TIDAS schema approval or proof that different profile-years are comparable. | `ietf-rfc5438`; `itu-l1410-2024` |\n| verify_fossil_origin | fossil_co2 | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | `ietf-rfc5438`; `itu-l1410-2024` |\n| verify_fuel_draw | diesel_backup | Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved. | `ietf-rfc5438`; `itu-l1410-2024` |\n\n"
@@ -2505,11 +2505,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 126111
+              offset: 126457
               line: 1749
               column: 1
             end:
-              offset: 126133
+              offset: 126479
               line: 1749
               column: 23
           text: "## 9. Validation Rules"
@@ -2659,118 +2659,118 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_profile"
       identity_kind: "explicit"
-      unit_id: "normative_101618"
+      unit_id: "normative_101716"
       source_span:
         start:
-          offset: 101731
+          offset: 101829
           line: 1701
           column: 1
         end:
-          offset: 102260
+          offset: 102358
           line: 1701
           column: 530
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_idle"
       identity_kind: "explicit"
-      unit_id: "normative_101618"
+      unit_id: "normative_101716"
       source_span:
         start:
-          offset: 102261
+          offset: 102359
           line: 1702
           column: 1
         end:
-          offset: 102751
+          offset: 102849
           line: 1702
           column: 491
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_assets"
       identity_kind: "explicit"
-      unit_id: "normative_101618"
+      unit_id: "normative_101716"
       source_span:
         start:
-          offset: 102752
+          offset: 102850
           line: 1703
           column: 1
         end:
-          offset: 103268
+          offset: 103366
           line: 1703
           column: 517
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_retirement"
       identity_kind: "explicit"
-      unit_id: "normative_101618"
+      unit_id: "normative_101716"
       source_span:
         start:
-          offset: 103269
+          offset: 103367
           line: 1704
           column: 1
         end:
-          offset: 103682
+          offset: 103780
           line: 1704
           column: 414
     - pointer: "/validation_rules/0"
       rule_id: "validate_function"
       identity_kind: "explicit"
-      unit_id: "normative_126111"
+      unit_id: "normative_126457"
       source_span:
         start:
-          offset: 126206
+          offset: 126552
           line: 1753
           column: 1
         end:
-          offset: 126767
+          offset: 127113
           line: 1753
           column: 562
     - pointer: "/validation_rules/1"
       rule_id: "validate_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_126111"
+      unit_id: "normative_126457"
       source_span:
         start:
-          offset: 126768
+          offset: 127114
           line: 1754
           column: 1
         end:
-          offset: 127726
+          offset: 128072
           line: 1754
           column: 959
     - pointer: "/validation_rules/2"
       rule_id: "validate_claims"
       identity_kind: "explicit"
-      unit_id: "normative_126111"
+      unit_id: "normative_126457"
       source_span:
         start:
-          offset: 127727
+          offset: 128073
           line: 1755
           column: 1
         end:
-          offset: 128239
+          offset: 128585
           line: 1755
           column: 513
     - pointer: "/validation_rules/3"
       rule_id: "verify_fossil_origin"
       identity_kind: "explicit"
-      unit_id: "normative_126111"
+      unit_id: "normative_126457"
       source_span:
         start:
-          offset: 128240
+          offset: 128586
           line: 1756
           column: 1
         end:
-          offset: 128426
+          offset: 128772
           line: 1756
           column: 187
     - pointer: "/validation_rules/4"
       rule_id: "verify_fuel_draw"
       identity_kind: "explicit"
-      unit_id: "normative_126111"
+      unit_id: "normative_126457"
       source_span:
         start:
-          offset: 128427
+          offset: 128773
           line: 1757
           column: 1
         end:
-          offset: 128648
+          offset: 128994
           line: 1757
           column: 222
   diagnostics:
@@ -2800,26 +2800,26 @@ normative_context:
           column: 171
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_101618"
+      unit_id: "normative_101716"
       source_span:
         start:
-          offset: 101618
+          offset: 101716
           line: 1697
           column: 1
         end:
-          offset: 101658
+          offset: 101756
           line: 1697
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_126111"
+      unit_id: "normative_126457"
       source_span:
         start:
-          offset: 126111
+          offset: 126457
           line: 1749
           column: 1
         end:
-          offset: 126133
+          offset: 126479
           line: 1749
           column: 23
 projection_metadata:
@@ -2829,5 +2829,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9144b531755050739147fe6f210d9be6dfb6bb5e7d160b65af5afb8b7fde87ab"
-  generated_content_sha256: "sha256:20c90d560a84394bb359a53fdb4ed5b24be8edf80a002ad3e76816e548f9385a"
+    sha256: "sha256:262a0cffd39bb3dc1f20b3ae97bcfcf2c9413ca6faa4e2d3df262b3cdd3fa794"
+  generated_content_sha256: "sha256:a3a5d8385128b4e668fd31f296043f25e334f40d86cbb9e2043f0ad2ff641b03"
