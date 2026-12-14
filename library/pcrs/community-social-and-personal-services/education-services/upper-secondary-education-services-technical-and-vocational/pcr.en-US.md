@@ -97,9 +97,9 @@ The count unit item corresponds to the native unit label Item(s) in the referenc
 
 ###### Uncoated copy paper for delivered school subjects (`school_module_copy_paper`)
 
-Count the actual prepared and used paper for the declared subjects. Separate other programmes, training checklists and PAP print where tracked independently.
+Count the actual prepared and used paper for the declared subjects. Separate other programmes, training checklists and PAP print where tracked independently. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated copy paper for delivered school subjects
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -149,6 +149,15 @@ Use actual active workshop duty and separately attributable start-up, ventilatio
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_school_shop`
 - Sources: `poiares-2022-pap`, `eu-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide metered electricity attributed to cars and workshop equipment by same-period total grid electricity on the serving workshop circuits including distinct end uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Engine lubricating oil issued for school workshop training (`school_training_engine_oil`)
 
@@ -200,6 +209,15 @@ Collect metered or reconciled host electricity by actual training place and shif
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_fct`
 - Sources: `pt-portaria-235a`, `poiares-jep35`, `eu-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide attributed FCT bay electricity by same shift and carrier at the parent bay or workshop meter after removing independently metered standalone commercial loads. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Engine lubricating oil issued by an FCT host for verified training work (`host_training_engine_oil`)
 
@@ -239,9 +257,9 @@ Record the actual gasket type and retained, fitted or discarded quantity based o
 
 ###### Uncoated paper for the PAP project report and defence (`pap_defence_report_paper`)
 
-Measure actual report and assessment print by paper class and consignment where used. Count shared print once and separate photos or electronic submission where no paper exchange occurs.
+Measure actual report and assessment print by paper class and consignment where used. Count shared print once and separate photos or electronic submission where no paper exchange occurs. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated paper for the PAP project report and defence
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -272,6 +290,15 @@ Record weighed separated quantity, applicable classification and actual receiver
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_waste`
 - Sources: `poiares-2022-pap`, `apa-used-oils`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the separated outgoing mass by the independently recorded kg of matched training engines’ measured opening oil charge plus additions before drain on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `apa-used-oils`
 
 ###### Discarded oil-contaminated automotive engine oil filter (`spent_oil_filter`)
 
@@ -287,6 +314,15 @@ Record actual discarded assembly and its weighed mass with relevant contents and
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_waste`
 - Sources: `poiares-2022-pap`, `apa-waste-streams`, `apa-used-oils`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the separated outgoing mass by the independently recorded kg of same removed filters before draining, weighed as assemblies and excluding other debris on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `apa-used-oils`
 
 ### Process: Shared site utilities and long-lived workshop assets (`facilities_and_assets`)
 
@@ -308,6 +344,15 @@ Allocate actual classroom electricity to the served rooms from matching end-use 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site`
 - Sources: `poiares-vet-operations`, `eu-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide shared teaching room grid electricity after programme attribution by same-period main grid import less the distinct metered workshop and other separately inventoried grid uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Potable tap water used by the school workshop (`school_workshop_tap_water`)
 

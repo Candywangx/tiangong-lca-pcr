@@ -97,9 +97,9 @@ sync_with: pcr.en-US.md
 
 ###### 已交付校内学科用非涂布复印纸（`school_module_copy_paper`）
 
-计量用于声明学科的实际准备和耗用纸张。其他课程、实训检查表及独立追踪的 PAP 打印分开。
+计量用于声明学科的实际准备和耗用纸张。其他课程、实训检查表及独立追踪的 PAP 打印分开。该质量流适用于纸厂出厂的非涂布打印纸或复印纸。若所选数据集止于纸厂且其他环节尚未计入配送，另计实际场址配送。
 
-- 选定流：已交付校内学科用非涂布复印纸
+- 选定流：复印纸 `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - 流属性/单位：质量 / kg
 - 数量规则：每参考流所归属的实物量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -149,6 +149,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_school_shop`
 - 来源：`poiares-2022-pap`, `eu-pef-2021`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：将归属于汽车训练和车间设备的计量电量除以同期服务于车间的各电网电路总量，涵盖各独立末端用途。统一期间、场址、能源和计量基准。要求可分配总量为正，并在声明的测量不确定度内核对分列用量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 校方车间实训领用的发动机润滑油（`school_training_engine_oil`）
 
@@ -200,6 +209,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_fct`
 - 来源：`pt-portaria-235a`, `poiares-jep35`, `eu-pef-2021`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：将归属 FCT 工位的电量除以同班次同能源的上级工位或车间电表总量扣除独立计量商业负荷后的电量。统一期间、场址、能源和计量基准。要求可分配总量为正，并在声明的测量不确定度内核对分列用量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### FCT 接收方为经核实实训工作领用的发动机润滑油（`host_training_engine_oil`）
 
@@ -239,9 +257,9 @@ sync_with: pcr.en-US.md
 
 ###### PAP 项目报告与答辩用非涂布纸（`pap_defence_report_paper`）
 
-使用纸张时按纸种和印发批次计量实际报告及考核打印。共享印刷只计一次，照片或电子提交未发生用纸交换时分开。
+使用纸张时按纸种和印发批次计量实际报告及考核打印。共享印刷只计一次，照片或电子提交未发生用纸交换时分开。该质量流适用于纸厂出厂的非涂布打印纸或复印纸。若所选数据集止于纸厂且其他环节尚未计入配送，另计实际场址配送。
 
-- 选定流：PAP 项目报告与答辩用非涂布纸
+- 选定流：复印纸 `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - 流属性/单位：质量 / kg
 - 数量规则：每参考流所归属的实物量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -272,6 +290,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_waste`
 - 来源：`poiares-2022-pap`, `apa-used-oils`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：将单独收集的输出质量除以相同物理基准下独立记录的相应教学发动机放油前实测期初机油及补加量千克数。检查分母为正，核对其他去向和相关库存变动。剔除外来物，适用时按相同含水状态比较。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`apa-used-oils`
 
 ###### 废弃含油污染车用发动机机油滤清器（`spent_oil_filter`）
 
@@ -287,6 +314,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_waste`
 - 来源：`poiares-2022-pap`, `apa-waste-streams`, `apa-used-oils`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：将单独收集的输出质量除以相同物理基准下独立记录的同批滤清器放油前实称的组件质量，剔除其他杂物千克数。检查分母为正，核对其他去向和相关库存变动。剔除外来物，适用时按相同含水状态比较。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`apa-used-oils`
 
 ### 过程：共享场所公用设施及长寿命车间资产（`facilities_and_assets`）
 
@@ -308,6 +344,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_site`
 - 来源：`poiares-vet-operations`, `eu-pef-2021`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：将课程分配后的共用教室电网用电除以同期学校电网购入量扣除车间分表用电和其他独立清单电网用量后的数量。统一期间、场址、能源和计量基准。要求可分配总量为正，并在声明的测量不确定度内核对分列用量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 校方车间使用的自来水（`school_workshop_tap_water`）
 
