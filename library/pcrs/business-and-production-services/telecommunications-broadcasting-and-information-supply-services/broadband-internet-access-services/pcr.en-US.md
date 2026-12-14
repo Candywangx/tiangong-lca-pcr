@@ -115,6 +115,14 @@ Actual low-voltage supply only; use non-overlapping meter/device records for act
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_provisioning_electricity)
+  - Upper: max(H_provisioning_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for provisioning_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### ISP subscriber provisioning server (`provisioning_server`)
 
@@ -178,6 +186,14 @@ Actual low-voltage supply only; use non-overlapping meter/device records for act
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_access_electricity)
+  - Upper: max(H_access_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for access_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Twisted-pair copper telecommunications cable (`dsl_copper`)
 
@@ -391,6 +407,14 @@ Actual low-voltage supply only; use non-overlapping meter/device records for act
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cpe_electricity)
+  - Upper: max(H_cpe_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for cpe_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### DSL customer modem (`dsl_modem`)
 
@@ -466,6 +490,14 @@ Actual fixed-location satellite terminal with specified dish/antenna, modem and 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_satellite_cpe)
+  - Upper: max(H_satellite_cpe)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for satellite_cpe
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fixed broadband customer router (`home_router`)
 
@@ -496,6 +528,14 @@ Actual separately supplied/used cable length not embedded in the chosen CPE pack
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_customer_ethernet)
+  - Upper: max(H_customer_ethernet)
+  - Unit: m
+  - Basis: Per reference flow, independently screened by qa_matched_records for customer_ethernet
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Laptop Internet receiving terminal (`customer_laptop`)
 
@@ -589,6 +629,14 @@ Specified fixed satellite Internet supply, band/capacity/coverage and ground/spa
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_suppliers`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_purchased_satellite)
+  - Upper: max(H_purchased_satellite)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for purchased_satellite
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Internet transit capacity reservation service (`transit_reservation`)
 
@@ -619,6 +667,14 @@ Only actual measured native GB transport at the supplier interface/layer. Variab
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_suppliers`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_transit_traffic)
+  - Upper: max(H_transit_traffic)
+  - Unit: GB
+  - Basis: Per reference flow, independently screened by qa_matched_records for transit_traffic
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -652,6 +708,14 @@ Actual low-voltage supply only; use non-overlapping meter/device records for act
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_core_electricity)
+  - Upper: max(H_core_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for core_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Internet edge core router (`core_router`)
 
@@ -745,6 +809,14 @@ Actual low-voltage supply only; use non-overlapping meter/device records for act
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_gateway_electricity)
+  - Upper: max(H_gateway_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for gateway_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fixed satellite gateway antenna (`gateway_antenna`)
 
@@ -775,6 +847,14 @@ Actual owned gateway communication hardware; no duplicate terminal package const
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_gateway_modem)
+  - Upper: max(H_gateway_modem)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for gateway_modem
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fixed broadband communications spacecraft (`spacecraft`)
 
@@ -790,6 +870,14 @@ Owned spacecraft/payload only, actual production and solar/power/payload assembl
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spacecraft)
+  - Upper: max(H_spacecraft)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for spacecraft
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Orbital payload delivery service (`orbital_launch`)
 
@@ -820,6 +908,14 @@ Actual or clearly modelled evidenced orbital retirement/propulsion plan. Do not 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_space`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_space_retirement)
+  - Upper: max(H_space_retirement)
+  - Unit: event
+  - Basis: Per reference flow, independently screened by qa_matched_records for space_retirement
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -853,6 +949,14 @@ Actual low-voltage supply only; use non-overlapping meter/device records for act
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_bundle_electricity)
+  - Upper: max(H_bundle_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for bundle_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### ISP email mailbox server (`mail_server`)
 
@@ -913,6 +1017,14 @@ Actual virus/spyware protection/firewall hardware; endpoint software work uses a
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_security_appliance)
+  - Upper: max(H_security_appliance)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for security_appliance
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hosted ISP email mailbox service (`hosted_email`)
 
@@ -928,6 +1040,14 @@ Only a native mailbox-month provider dataset with specified mailbox/storage/avai
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bundle_supply`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hosted_email)
+  - Upper: max(H_hosted_email)
+  - Unit: mailbox-month
+  - Basis: Per reference flow, independently screened by qa_matched_records for hosted_email
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hosted customer webpage storage service (`hosted_webspace`)
 
@@ -1051,6 +1171,14 @@ Only actual diesel generator consumption from stock balance, not just fuel purch
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_backup_diesel)
+  - Upper: max(H_backup_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for backup_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling system make-up water (`cooling_water`)
 
@@ -1066,6 +1194,14 @@ Actual water cooling only. Flow amount is as-received solution kg; conservation 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_water)
+  - Upper: max(H_cooling_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane (R134a) refrigerant (`r134a_input`)
 
@@ -1104,6 +1240,14 @@ Only external recovered R134a accepted as a usable product with quality/specific
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `epa-refrigerant-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_product_return)
+  - Upper: max(H_r134a_product_return)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_product_return
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -1121,6 +1265,14 @@ Actual waste solution transfer to an identified external treatment provider only
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_blowdown)
+  - Upper: max(H_cooling_blowdown)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_blowdown
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste R134a refrigerant for external recovery (`r134a_waste`)
 
@@ -1136,6 +1288,14 @@ Actual externally transferred waste R134a only; internal recovery and usable-pro
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `epa-refrigerant-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_waste)
+  - Upper: max(H_r134a_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded ISP subscriber provisioning server (`waste_provisioning_server`)
 
@@ -1151,6 +1311,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_provisioning_server)
+  - Upper: max(H_waste_provisioning_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_provisioning_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded twisted-pair copper telecommunications cable (`waste_dsl_copper`)
 
@@ -1166,6 +1334,14 @@ For this cable, use measured physical cable metres × evidenced model/constructi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_dsl_copper)
+  - Upper: max(H_waste_dsl_copper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_dsl_copper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded digital subscriber line access multiplexer (`waste_dslam`)
 
@@ -1181,6 +1357,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_dslam)
+  - Upper: max(H_waste_dslam)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_dslam
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded coaxial telecommunications cable (`waste_coax_cable`)
 
@@ -1196,6 +1380,14 @@ For this cable, use measured physical cable metres × evidenced model/constructi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_coax_cable)
+  - Upper: max(H_waste_coax_cable)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_coax_cable
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded cable modem termination system (`waste_cmts`)
 
@@ -1211,6 +1403,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_cmts)
+  - Upper: max(H_waste_cmts)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_cmts
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded HFC optical access node (`waste_hfc_node`)
 
@@ -1226,6 +1426,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_hfc_node)
+  - Upper: max(H_waste_hfc_node)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_hfc_node
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded coaxial cable network RF amplifier (`waste_coax_amplifier`)
 
@@ -1241,6 +1449,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_coax_amplifier)
+  - Upper: max(H_waste_coax_amplifier)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_coax_amplifier
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded optical fibre access cable (`waste_access_fibre`)
 
@@ -1256,6 +1472,14 @@ For this cable, use measured physical cable metres × evidenced model/constructi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_access_fibre)
+  - Upper: max(H_waste_access_fibre)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_access_fibre
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded optical line terminal (`waste_olt`)
 
@@ -1271,6 +1495,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_olt)
+  - Upper: max(H_waste_olt)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_olt
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded passive optical splitter (`waste_optical_splitter`)
 
@@ -1286,6 +1518,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_optical_splitter)
+  - Upper: max(H_waste_optical_splitter)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_optical_splitter
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded fixed wireless access base station (`waste_fixed_radio_base`)
 
@@ -1301,6 +1541,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_fixed_radio_base)
+  - Upper: max(H_waste_fixed_radio_base)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_fixed_radio_base
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded fixed wireless access sector antenna (`waste_fixed_radio_antenna`)
 
@@ -1316,6 +1564,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_fixed_radio_antenna)
+  - Upper: max(H_waste_fixed_radio_antenna)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_fixed_radio_antenna
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded Ethernet access switch (`waste_ethernet_access_switch`)
 
@@ -1331,6 +1587,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_ethernet_access_switch)
+  - Upper: max(H_waste_ethernet_access_switch)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_ethernet_access_switch
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded DSL customer modem (`waste_dsl_modem`)
 
@@ -1346,6 +1610,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_dsl_modem)
+  - Upper: max(H_waste_dsl_modem)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_dsl_modem
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded DOCSIS cable modem (`waste_cable_modem`)
 
@@ -1361,6 +1633,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_cable_modem)
+  - Upper: max(H_waste_cable_modem)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_cable_modem
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded optical network terminal (`waste_ont`)
 
@@ -1376,6 +1656,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_ont)
+  - Upper: max(H_waste_ont)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_ont
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded fixed wireless subscriber terminal (`waste_fixed_radio_terminal`)
 
@@ -1391,6 +1679,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_fixed_radio_terminal)
+  - Upper: max(H_waste_fixed_radio_terminal)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_fixed_radio_terminal
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded fixed satellite broadband customer terminal (`waste_satellite_cpe`)
 
@@ -1406,6 +1702,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_satellite_cpe)
+  - Upper: max(H_waste_satellite_cpe)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_satellite_cpe
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded fixed broadband customer router (`waste_home_router`)
 
@@ -1421,6 +1725,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_home_router)
+  - Upper: max(H_waste_home_router)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_home_router
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded customer Ethernet cable (`waste_customer_ethernet`)
 
@@ -1436,6 +1748,14 @@ For this cable, use measured physical cable metres × evidenced model/constructi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_customer_ethernet)
+  - Upper: max(H_waste_customer_ethernet)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_customer_ethernet
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded laptop Internet receiving terminal (`waste_customer_laptop`)
 
@@ -1451,6 +1771,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_customer_laptop)
+  - Upper: max(H_waste_customer_laptop)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_customer_laptop
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded smartphone fixed Internet receiving terminal (`waste_customer_smartphone`)
 
@@ -1466,6 +1794,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_customer_smartphone)
+  - Upper: max(H_waste_customer_smartphone)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_customer_smartphone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded Internet edge core router (`waste_core_router`)
 
@@ -1481,6 +1817,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_core_router)
+  - Upper: max(H_waste_core_router)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_core_router
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded broadband network gateway server (`waste_bng_server`)
 
@@ -1496,6 +1840,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_bng_server)
+  - Upper: max(H_waste_bng_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_bng_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded ISP DNS caching server (`waste_dns_server`)
 
@@ -1511,6 +1863,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_dns_server)
+  - Upper: max(H_waste_dns_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_dns_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded optical fibre backhaul cable (`waste_core_fibre`)
 
@@ -1526,6 +1886,14 @@ For this cable, use measured physical cable metres × evidenced model/constructi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_core_fibre)
+  - Upper: max(H_waste_core_fibre)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_core_fibre
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded fixed satellite gateway antenna (`waste_gateway_antenna`)
 
@@ -1541,6 +1909,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_gateway_antenna)
+  - Upper: max(H_waste_gateway_antenna)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_gateway_antenna
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded fixed satellite gateway modem (`waste_gateway_modem`)
 
@@ -1556,6 +1932,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_gateway_modem)
+  - Upper: max(H_waste_gateway_modem)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_gateway_modem
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded ISP email mailbox server (`waste_mail_server`)
 
@@ -1571,6 +1955,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_mail_server)
+  - Upper: max(H_waste_mail_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_mail_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded ISP customer webpage hosting server (`waste_webspace_server`)
 
@@ -1586,6 +1978,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_webspace_server)
+  - Upper: max(H_waste_webspace_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_webspace_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded ISP bundled chat server (`waste_chat_server`)
 
@@ -1601,6 +2001,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_chat_server)
+  - Upper: max(H_waste_chat_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_chat_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded ISP network security appliance (`waste_security_appliance`)
 
@@ -1616,6 +2024,14 @@ For this native-item equipment, use documented item count × measured/traceable 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_security_appliance)
+  - Upper: max(H_waste_security_appliance)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_security_appliance
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Steel scrap from fixed network structures (`waste_station_steel`)
 
@@ -1631,6 +2047,14 @@ For this native-kg material/battery stock, use directly measured net kg (or a se
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_station_steel)
+  - Upper: max(H_waste_station_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_station_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Concrete rubble from fixed network foundations (`waste_station_concrete`)
 
@@ -1646,6 +2070,14 @@ For this native-kg material/battery stock, use directly measured net kg (or a se
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_station_concrete)
+  - Upper: max(H_waste_station_concrete)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_station_concrete
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste lead-acid battery (`waste_backup_battery`)
 
@@ -1661,6 +2093,14 @@ For this native-kg material/battery stock, use directly measured net kg (or a se
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_backup_battery)
+  - Upper: max(H_waste_backup_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_backup_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1678,6 +2118,14 @@ Actual evaporative cooling only; water-component mass from measured/reconciled b
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_vapour)
+  - Upper: max(H_water_vapour)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_vapour
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Water, liquid, to air (`water_drift`)
 
@@ -1693,6 +2141,14 @@ Actual cooling drift droplets to the specified air compartment. Report water-com
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_drift)
+  - Upper: max(H_water_drift)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_drift
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane (R134a), to air (`r134a_leak`)
 
@@ -1722,6 +2178,14 @@ Actual fossil generator CO2 measured or derived from evidenced carbon/oxidation;
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fossil_co2)
+  - Upper: max(H_fossil_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fossil_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -1765,6 +2229,7 @@ Actual fossil generator CO2 measured or derived from evidenced carbon/oxidation;
 | `calc_carbon` | fossil_co2 | Fossil CO2=diesel consumed×evidenced fossil carbon fraction×evidenced oxidation×44/12×one share/D, or measured attributable stack CO2/D. The44/12 term is authored CO2/C nominal molar-mass conservation, not an ITU default fuel emission factor. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation. | cp_maintenance; cp_service | kg fossil CO2 per reference flow |  |
 | `calc_optional_intensity` | optional observed traffic average | Observed access GB=(verified same-interface upstream bytes+downstream bytes)/10^9 with counter layer, headers/retries, resets and excluded traffic disclosed. Do not add copies from core/transit or local-LAN traffic. Only if that same-year matched-population traffic is credible, complete for its declared scope and finite positive: average exchange/GB=the same attributable annual exchange/observed annual access GB. Report scope and uncertainty; it is an average including idle baseline, not marginal or universal. If traffic is absent/zero/unreliable, retain annual service inventory and omit the per-GB claim. Handbook fixed-Internet statistics are a narrower open-Internet subset, not a rule excluding actual bundled/managed activity from service inventory. | cp_service; cp_suppliers | optional clearly labelled average only | `itu-admin-handbook-2020`; `itu-l1410-2024` |
 | `calc_transport_stages` | maintenance_transport | For each linked project/asset/cohort, separate: (1) initial capital deployment transport, allocate full actual project vehicle-km by evidenced physical keys, then multiply only its matching observation-year T/L; (2) genuine dated observation-year maintenance/repair transport, use actual Y vehicle-km directly with no second T/L; (3) retirement/recovery transport, use evidenced lifetime-scenario vehicle-km×T/L in annual-equivalent EOL mode, OR dated actual Y recovery vehicle-km without T/L in actual-event mode. Lifetime recovery scenario includes collection/treatment fate and routing fractions once, not twice. Distinguish capital replacement deployment from repair. Include applicable loaded/return/mobilization legs once, preserve native vehicle-km and each stage/cohort label, exclude supplier-contained journeys, then apply one service share and divide by D once. Never add actual and equivalent recovery for the same cohort. | cp_transport; cp_assets; cp_retirement; cp_service | stage-resolved vehicle-km per reference flow | `itu-l1410-2024` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

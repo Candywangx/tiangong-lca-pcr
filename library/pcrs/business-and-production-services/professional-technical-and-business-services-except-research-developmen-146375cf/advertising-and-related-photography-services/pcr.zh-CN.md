@@ -116,6 +116,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_brief_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_brief_power)
+  - 上限：max(H_brief_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 brief_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -149,6 +157,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_capture_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_capture_power)
+  - 上限：max(H_capture_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 capture_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 数字可换镜头相机机身（`camera`）
 
@@ -194,6 +210,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backdrop`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backdrop)
+  - 上限：max(H_backdrop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backdrop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 摄影影棚场地占用服务（`studio`）
 
@@ -257,6 +281,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edit_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_edit_power)
+  - 上限：max(H_edit_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 edit_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式编辑工作站（`computer`）
 
@@ -320,6 +352,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_delivery_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_delivery_power)
+  - 上限：max(H_delivery_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 delivery_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定网络数字数据传输服务（`network`）
 
@@ -335,6 +375,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_network`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_network)
+  - 上限：max(H_network)
+  - 单位：GB
+  - 基准：每参考流，按 qa_matched_records 独立核对 network
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 树脂涂层纸颜料喷墨照片打印服务（`print`）
 
@@ -350,6 +398,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_print`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_print)
+  - 上限：max(H_print)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 print
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 瓦楞纸板箱（`box`）
 
@@ -413,6 +469,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_treatment)
+  - 上限：max(H_paper_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -438,6 +502,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -490,6 +562,7 @@ sync_with: pcr.en-US.md
 | calc_custody | 纸废物及处理 | 逐原产生群组：场内期末=场内期初+新产生-发出+场内带符号调整；在途期末=在途期初+发出-接收+在途带符号调整；运营方期末=运营方期初+接收-完成+运营方带符号调整。内部借贷按父 ID、分段 ID、方向及时间配对，整体抵消但逐分区校验非负。外部测量边界调整保留去向或未知去向。后续完成时不得再次发出已接收废物。 | 原产生群组 ID 及 Q; 三个期初; 新产生; 发出; 接收; 实际完成; 成对带符号调整 | 三个期末分区; 已完成处理投入; 待处理或缺口 |  |
 | calc_duty | 有限内部事件登记 | 使用原群组 ID/Q；负担由实际执行资源行承载，登记本身不交换。实际 A 及剩余预测 F 保留版本。仅用增量实际替换匹配剩余量，或记一次版本差额；不重复累计实际。区分硬件或网络或托管实际不存在、供应方已含或已记账、已结算或零剩余及未知状态。 | 事件 ID; 原群组 ID 及 Q; 实际时段; 实际资源行及 C/d 历史; 匹配剩余预测; 增量完成; 唯一结算键 | 实际贡献及单列待履行预测 |  |
 | calc_expand | 仅可展开上游投入 | 先分配群组原生投入。只有可展开且尚未展开的上游产品或服务输入数量 q_native，可按相同属性及单位以 q_native/S 调用边界兼容供应方一次，S 须有限且大于零。S 是供应方参考数量，绝不是结转向量 V。加入直接基本流及结转群组向量，并将属于同一原始群组的既往记账保留一次，再以有限原始 Q>0 归一化一次。参考输出固定为 1 Item(s)。实体转移、参考输出、废物产生、直接基本流排放及已记账制造不调用供应方。实际处理为独立路线投入。部分已表示小计不得宣称完整足迹。 | 群组 q_native; 兼容供应方 S 及范围; 直接群组向量; 结转 V; 原群组既往记账; Q | 每个限定信息完整委托的已表示向量 |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 
 ### 合成核算示例

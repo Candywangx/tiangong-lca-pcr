@@ -115,6 +115,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_development_electricity)
+  - 上限：max(H_development_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 development_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 软件开发便携式电脑 (`developer_laptop`)
 
@@ -220,6 +228,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_suppliers`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_contract_development)
+  - 上限：max(H_contract_development)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 contract_development
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铁路旅客运输业务 (`development_rail`)
 
@@ -250,6 +266,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transport`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_development_road)
+  - 上限：max(H_development_road)
+  - 单位：vehicle-km
+  - 基准：每参考流，按 qa_matched_records 独立核对 development_road
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -283,6 +307,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_build_electricity)
+  - 上限：max(H_build_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 build_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 软件构建及测试服务器 (`build_server`)
 
@@ -373,6 +405,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_signing_module)
+  - 上限：max(H_signing_module)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 signing_module
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -406,6 +446,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_distribution_electricity)
+  - 上限：max(H_distribution_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 distribution_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 软件分发源站服务器 (`origin_server`)
 
@@ -436,6 +484,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cache_server)
+  - 上限：max(H_cache_server)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 cache_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 软件发布存储设备 (`release_storage`)
 
@@ -541,6 +597,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_suppliers`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_build_execution)
+  - 上限：max(H_build_execution)
+  - 单位：execution
+  - 基准：每参考流，按 qa_matched_records 独立核对 build_execution
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 预留软件交付及支撑平台业务 (`reserved_platform`)
 
@@ -634,6 +698,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_receiving_electricity)
+  - 上限：max(H_receiving_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 receiving_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 系统软件客户端台式电脑 (`client_desktop`)
 
@@ -754,6 +826,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_suppliers`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fixed_access)
+  - 上限：max(H_fixed_access)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 fixed_access
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 软件移动数据传输业务 (`mobile_access`)
 
@@ -769,6 +849,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_suppliers`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_mobile_access)
+  - 上限：max(H_mobile_access)
+  - 单位：GB
+  - 基准：每参考流，按 qa_matched_records 独立核对 mobile_access
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 软件移动接入预留业务 (`mobile_reservation`)
 
@@ -877,6 +965,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 软件冷却自来水 (`cooling_water`)
 
@@ -892,6 +988,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷制冷剂（R134a） (`r134a_input`)
 
@@ -930,6 +1034,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`epa-refrigerant-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_product)
+  - 上限：max(H_r134a_product)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_product
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -947,6 +1059,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送回收的废R134a制冷剂 (`r134a_waste`)
 
@@ -962,6 +1082,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`epa-refrigerant-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_waste)
+  - 上限：max(H_r134a_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -979,6 +1107,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_combustion_co2)
+  - 上限：max(H_combustion_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 combustion_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却向空气排放的水蒸气 (`water_vapour`)
 
@@ -994,6 +1130,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_vapour)
+  - 上限：max(H_water_vapour)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_vapour
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却飘水向空气排放的液态水 (`water_drift`)
 
@@ -1009,6 +1153,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_drift)
+  - 上限：max(H_water_drift)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_drift
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却向地表淡水排放的液态水 (`water_discharge`)
 
@@ -1024,6 +1176,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_discharge)
+  - 上限：max(H_water_discharge)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_discharge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 向空气排放的1,1,1,2-四氟乙烷（R134a） (`r134a_air`)
 
@@ -1070,6 +1230,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_developer_laptop)
+  - 上限：max(H_retired_developer_laptop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_developer_laptop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役软件开发台式电脑 (`retired_developer_desktop`)
 
@@ -1085,6 +1253,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_developer_desktop)
+  - 上限：max(H_retired_developer_desktop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_developer_desktop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役软件构建及测试服务器 (`retired_build_server`)
 
@@ -1100,6 +1276,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_build_server)
+  - 上限：max(H_retired_build_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_build_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役系统软件网络测试交换机 (`retired_test_switch`)
 
@@ -1115,6 +1299,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_test_switch)
+  - 上限：max(H_retired_test_switch)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_test_switch
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役数据库及系统软件测试存储设备 (`retired_test_storage`)
 
@@ -1130,6 +1322,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_test_storage)
+  - 上限：max(H_retired_test_storage)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_test_storage
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役嵌入式系统软件测试板 (`retired_test_board`)
 
@@ -1145,6 +1345,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_test_board)
+  - 上限：max(H_retired_test_board)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_test_board
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役系统软件测试智能手机 (`retired_test_phone`)
 
@@ -1160,6 +1368,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_test_phone)
+  - 上限：max(H_retired_test_phone)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_test_phone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役软件代码签名硬件安全模块 (`retired_signing_module`)
 
@@ -1175,6 +1391,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_signing_module)
+  - 上限：max(H_retired_signing_module)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_signing_module
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役软件分发源站服务器 (`retired_origin_server`)
 
@@ -1190,6 +1414,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_origin_server)
+  - 上限：max(H_retired_origin_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_origin_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役软件分发缓存服务器 (`retired_cache_server`)
 
@@ -1205,6 +1437,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_cache_server)
+  - 上限：max(H_retired_cache_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_cache_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役软件发布存储设备 (`retired_release_storage`)
 
@@ -1220,6 +1460,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_release_storage)
+  - 上限：max(H_retired_release_storage)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_release_storage
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役软件分发站点路由器 (`retired_distribution_router`)
 
@@ -1235,6 +1483,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_distribution_router)
+  - 上限：max(H_retired_distribution_router)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_distribution_router
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役软件分发站点以太网电缆 (`retired_site_cable`)
 
@@ -1250,6 +1506,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_site_cable)
+  - 上限：max(H_retired_site_cable)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_site_cable
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役系统软件客户端台式电脑 (`retired_client_desktop`)
 
@@ -1265,6 +1529,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_client_desktop)
+  - 上限：max(H_retired_client_desktop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_client_desktop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役系统软件客户端便携式电脑 (`retired_client_laptop`)
 
@@ -1280,6 +1552,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_client_laptop)
+  - 上限：max(H_retired_client_laptop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_client_laptop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役系统软件客户端服务器 (`retired_client_server`)
 
@@ -1295,6 +1575,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_client_server)
+  - 上限：max(H_retired_client_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_client_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役系统软件客户端智能手机 (`retired_client_phone`)
 
@@ -1310,6 +1598,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_client_phone)
+  - 上限：max(H_retired_client_phone)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_client_phone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役系统软件嵌入式客户端计算机 (`retired_client_embedded`)
 
@@ -1325,6 +1621,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_client_embedded)
+  - 上限：max(H_retired_client_embedded)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_client_embedded
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役软件下载外置固态存储盘 (`retired_external_drive`)
 
@@ -1340,6 +1644,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_external_drive)
+  - 上限：max(H_retired_external_drive)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_external_drive
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役软件接收场所路由器 (`retired_client_router`)
 
@@ -1355,6 +1667,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_client_router)
+  - 上限：max(H_retired_client_router)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_client_router
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役软件设施结构钢 (`retired_site_steel`)
 
@@ -1370,6 +1690,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_site_steel)
+  - 上限：max(H_retired_site_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_site_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役软件基础混凝土 (`retired_site_concrete`)
 
@@ -1385,6 +1713,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_site_concrete)
+  - 上限：max(H_retired_site_concrete)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_site_concrete
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役固定式铅酸备用蓄电池 (`retired_backup_battery`)
 
@@ -1400,6 +1736,14 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_backup_battery)
+  - 上限：max(H_retired_backup_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_backup_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1442,6 +1786,7 @@ CPC3.0 84341覆盖包含系统软件、可下载并储存于本地设备供以�
 | `calc_utilities` | backup_diesel; combustion_co2 | 燃料使用=期初+外部收入-期末-外部转出减燃前泄漏和报废量，核对实际发电机使用。柴油投入=(燃料使用+燃前损失)×一次份额/D。化石二氧化碳=(实测烟气千克或燃料千克×有据化石碳质量分数×有据氧化分数×44/12)×一次份额/D；择一方法。44/12由CO2/C分子质量平衡推导，不是有来源ITU默认排放因子。其他实际燃烧污染物须独立卡片/证据。不重复燃料加采购发电电力。 化石 CO2 行仅接收化石源净排放。按来源核算实际氧化为 CO2 的化石碳，折算后仅扣一次同源捕集量。实测量或因子已限定化石净排放时直接采用。对混合净烟气，以净 CO2 总质量乘有证据的净排放化石份额（0 至 1），生物源另列。不得直接套用燃料混配比、再次扣除捕集或重复分配。 各项按同一批次和质量基准互斥记录。燃烧因子仅适用于实际进入燃烧设备的燃料，按仪表核对。供应量含进料及燃前损失，已记供应负担不再计入。按实际去向另记泄漏或废物。实测排放与因子法择一。 | cp_utilities; cp_package | 每参考流千克 | `itu-l1410-2024` |
 | `calc_cooling` | all cooling cards | 对全部水入口/出口/库存，实测立方米按实际有据温度/组成密度>0转溶液千克一次，再按水组分千克=溶液千克×有据水分数[0,1]转换。水平衡：组分期初+全部组分投入=组分期末+蒸气+液态飘水+送处理排污所含水+直接水排放+其他有据水出口；全部项为千克。废溶液产品/废物数量保留全溶液千克而非仅水。记录全部实际水/污染物释放，不论许可/合规状态，含未获准或意外释放；合规另作元数据，不得移除物理平衡项。未知数量/介质保持明确未解决释放/平衡缺口，绝不视零或假定淡水去向。污染物/溶质输出及实际其他受纳水体须独立基本流卡，外送处理废水是废物转移，不是直接淡水排放。R134a释放=设备加钢瓶期初库存+全部外部收入/预充带入-期末库存-外部预充带出-废物转出-可用产品转出-其他有据外部转移。设备制造LCI已含工厂预充仅作为内含充注库存变动，绝不作第二次R134a采购；独立建模缺失充注须设备阶段无重叠证据。外部预充设备带出仅含仍在设备内充注；单独回收气体仅按可用产品或废物散装转出一次，不再计该设备带出。内部回收/再充注相抵，各物理批次仅分类一次。各实际交换×一次份额/D；负数/未闭合/未知残差保持待审，不默认损失分数/收益。 | cp_cooling; cp_package | 每参考流具体千克交换 | `itu-l1410-2024`; `epa-refrigerant-2020` |
 | `calc_retirement` | retirement | 先匹配资产/群组，再选一个互斥净质量桥：直接校准批量净千克；设备Item(s)×匹配实测千克每件；实体站点电缆米×匹配实测千克每米；原生钢/混凝土/铅酸存量千克直接用。不采用固定设备重量、路线/纤芯长度替代或重复内含部件。年度等效生命周期寿命终结：Σ(净存量质量×实际资源窗口日历T/L×有据外部废物去向分数×一次份额)/D，变化片/寿命与制造相同；其建模最终去向，不是实际资源窗口处置。分离可用回收、原位/未回收及未知去向，分数核对至完整存量去向。实际有日期资源窗口退役台账仅在明确一致制造/群组/时间核对后进入，采用实测事件质量×去向×一次份额/D，不再乘T/L。绝不相加两模式或供应商已含寿命终结；实际无退役不消除建模全寿命寿命终结。处理接收方及可用/废物状态须有证据。 | cp_retirement; cp_assets; cp_package | 每参考流各匹配废物千克 | `itu-l1410-2024` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

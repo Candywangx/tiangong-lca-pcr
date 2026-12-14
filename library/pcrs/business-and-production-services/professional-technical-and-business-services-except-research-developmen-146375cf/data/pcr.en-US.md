@@ -111,6 +111,14 @@ Electricity attributable to planning work, including allocated reserved idle/coo
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `gsf-sci110`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_planning_electricity)
+  - Upper: max(H_planning_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for planning_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -144,6 +152,14 @@ Electricity attributable to observation work, including allocated reserved idle/
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_observation`
 - Sources: `gsf-sci110`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_observation_electricity)
+  - Upper: max(H_observation_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for observation_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Existing observation dataset package (`source_data`)
 
@@ -159,6 +175,14 @@ Conditional: one identified existing observation-data version is acquired, recei
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source`
 - Sources: `w3c-dcat3`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_source_data)
+  - Upper: max(H_source_data)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for source_data
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -192,6 +216,14 @@ Electricity attributable to organization work, including allocated reserved idle
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_organization`
 - Sources: `gsf-sci110`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_organization_electricity)
+  - Upper: max(H_organization_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for organization_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Data-compilation compute job (`compute_job`)
 
@@ -207,6 +239,14 @@ Conditional: an external provider delivers one completed, uniquely scoped compil
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_provider`
 - Sources: `gsf-sci110`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_compute_job)
+  - Upper: max(H_compute_job)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for compute_job
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -240,6 +280,14 @@ Electricity attributable to validation work, including allocated reserved idle/c
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_validation`
 - Sources: `gsf-sci110`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_validation_electricity)
+  - Upper: max(H_validation_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for validation_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -273,6 +321,14 @@ Electricity attributable to sealing work, including allocated reserved idle/cool
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_sealing`
 - Sources: `gsf-sci110`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sealing_electricity)
+  - Upper: max(H_sealing_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for sealing_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -296,6 +352,14 @@ Exactly one complete original with declared content and version, accepted agains
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_original`
 - Sources: `un-cpc3-data`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: item
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -336,6 +400,14 @@ Conditional: an identified electronic instrument records observations for this o
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_device`
 - Sources: `gsf-sci110`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_logger_hardware)
+  - Upper: max(H_logger_hardware)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for logger_hardware
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -383,6 +455,7 @@ For physical observation, retain the actual method, sampling/survey coverage, eq
 | calculate_energy | planning_electricity; observation_electricity; organization_electricity; validation_electricity; sealing_electricity | Convert attributable metered kWh to MJ by multiplication by 3.6; preserve stage and supply interfaces. | cp_energy; cp_energy_observation; cp_energy_organization; cp_energy_validation; cp_energy_sealing; kWh | MJ | gsf-sci110; nist-si-conversion |
 | calculate_original | all inventory rows | Sum nonduplicated attributable exchange quantities for the one declared original after stage/provider/source subdivision; the output is exactly 1 item. Keep numerator units and upstream shares explicit. | cp_original; cp_energy; cp_energy_observation; cp_energy_organization; cp_energy_validation; cp_energy_sealing; cp_source; cp_provider; cp_device | per declared reference flow | un-cpc3-data; gsf-sci110 |
 | calculate_metrics | content metadata | Record actual completeness, valid/rejected record counts, byte sizes and coverage against declared specifications. These characterize content and do not transform bytes or records into MJ or new originals. | cp_original; source and validation logs | declared quality and content metrics | w3c-dcat3; unece-gsbpm52; noaa-ghcnd |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

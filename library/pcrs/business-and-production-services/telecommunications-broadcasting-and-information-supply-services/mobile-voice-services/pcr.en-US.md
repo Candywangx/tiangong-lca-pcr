@@ -109,6 +109,14 @@ This atomic exchange crosses the declared module boundary only when its stated r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_access_electricity)
+  - Upper: max(H_access_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for access_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Backup-generator diesel (`diesel_fuel`)
 
@@ -124,6 +132,14 @@ This atomic exchange crosses the declared module boundary only when its stated r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuels`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel_fuel)
+  - Upper: max(H_diesel_fuel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel_fuel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cellular base-station manufacture share (`cellular_base_station`)
 
@@ -173,6 +189,14 @@ Applicable to actual diesel combustion. Under cp_fuels collect calibrated CO2 ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuels`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel_co2_air)
+  - Upper: max(H_diesel_co2_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel_co2_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Voice switching and control (`voice_core`)
 
@@ -194,6 +218,14 @@ This atomic exchange crosses the declared module boundary only when its stated r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_core_electricity)
+  - Upper: max(H_core_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for core_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Core voice-server manufacture share (`core_server`)
 
@@ -281,6 +313,14 @@ This atomic exchange crosses the declared module boundary only when its stated r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_electricity)
+  - Upper: max(H_support_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R134a refrigerant recharge (`r134a_charge`)
 
@@ -311,6 +351,14 @@ This atomic exchange crosses the declared module boundary only when its stated r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_water)
+  - Upper: max(H_cooling_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Stationary backup-battery manufacture share (`backup_battery`)
 
@@ -345,6 +393,14 @@ This atomic exchange crosses the declared module boundary only when its stated r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_battery)
+  - Upper: max(H_spent_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling blowdown sent to treatment (`cooling_blowdown`)
 
@@ -360,6 +416,14 @@ Include actual cooling blowdown sent to treatment. Meter volume and destination,
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_blowdown)
+  - Upper: max(H_cooling_blowdown)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_blowdown
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -392,6 +456,14 @@ Applicable only to actual evaporative cooling. Determine annual evaporated mass 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_evaporation)
+  - Upper: max(H_water_evaporation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_evaporation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Subscriber mobile-terminal use (`terminal_use`)
 
@@ -413,6 +485,14 @@ This atomic exchange crosses the declared module boundary only when its stated r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_terminal`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_terminal_electricity)
+  - Upper: max(H_terminal_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for terminal_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Smartphone manufacture share (`smartphone`)
 
@@ -464,6 +544,14 @@ The accepted service output represents the declared subscriber access leg; recon
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_calls`
 - Sources: `itu-l1410-2024`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: min
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -504,6 +592,7 @@ The protocol aggregation field states the final exchange basis; raw annual recor
 | calc_combustion | diesel_co2_air | Annual fossil CO2 mass = sum of measured state-specific CO2 mass-flow rate (kg/h) times matched operating duration (h), including tests/startups and confirmed fossil diesel provenance. Attribute using the same pool shares as calc_normalize and divide by Q once only. Unmeasured intervals are not zero: require coverage evidence or report them missing/pending review. | cp_fuels; mass-flow rates; operating hours; Q | kg per declared reference flow | `itu-l1410-2024` |
 | calc_water | cooling_water; cooling_blowdown; water_evaporation | Annual volume balance V_makeup = V_blowdown + V_evap + delta_storage + V_other; document transfers, leaks and direct discharge. Evaporated mass m_evap = V_evap * rho, with rho supported for the declared temperature/water composition. Apply voice shares and Q normalization only once to the raw annual quantities of the same resource pool; make-up, blowdown and evaporation remain separate exchanges. | cp_cooling; measured volumes; storage change; rho; Q | m3 or kg per declared reference flow, per row unit | `itu-l1410-2024` |
 | calc_terminal | smartphone; satellite_handset | Annual terminal-equivalent count = N * T/L; attribute by mobile-voice active time / all relevant terminal active time from cp_terminal, then divide by Q. Time and lifetime are measured/documented, with non-voice and offline time retained in the denominator. Charging energy is measured separately and not included twice. | N; T; L; active time; cp_terminal; Q | item per declared reference flow | `itu-l1410-2024` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

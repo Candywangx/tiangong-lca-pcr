@@ -119,6 +119,14 @@ Only for actual CN grid-average user supply below 1 kV for this stage. Meter wor
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `gsf-sci-1-1-0`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_definition_electricity)
+  - Upper: max(H_definition_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for definition_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Trademark clearance search report (`clearance_report`)
 
@@ -167,6 +175,14 @@ Only for actual CN grid-average user supply below 1 kV for this stage. Meter wor
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `gsf-sci-1-1-0`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_development_electricity)
+  - Upper: max(H_development_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for development_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Original graphic identity design package (`design_original_input`)
 
@@ -182,6 +198,14 @@ Conditional separately acquired or previously created graphic original used to f
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_services`
 - Sources: `un-cpc3-trademarks`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_design_original_input)
+  - Upper: max(H_design_original_input)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for design_original_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Brand-establishment campaign production delivery (`campaign_delivery`)
 
@@ -212,6 +236,14 @@ Conditional outsourced preparation of the identified versioned operating manual 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_services`
 - Sources: `wipo-franchise-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_manual_delivery)
+  - Upper: max(H_manual_delivery)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for manual_delivery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -245,6 +277,14 @@ Only for actual CN grid-average user supply below 1 kV for this stage. Meter wor
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `gsf-sci-1-1-0`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_registration_electricity)
+  - Upper: max(H_registration_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for registration_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Trademark ownership registration examination service (`registration_examination`)
 
@@ -300,6 +340,14 @@ Conditional offcuts from actual paper preparation, with no ink, adhesive or conf
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper`
 - Sources: `un-cpc3-trademarks`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_unprinted_paper_scrap)
+  - Upper: max(H_unprinted_paper_scrap)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for unprinted_paper_scrap
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -323,6 +371,14 @@ Only for actual CN grid-average user supply below 1 kV for this stage. Meter wor
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `gsf-sci-1-1-0`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_completion_electricity)
+  - Upper: max(H_completion_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for completion_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -346,6 +402,14 @@ One complete own-account original asset with legally registered brand ownership 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `un-cpc3-trademarks`; `wipo-franchise-2019`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: item
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -415,6 +479,7 @@ Conditional complete owned portable computer of the verified manufactured, at-pl
 | equipment_life_conservation | portable_computer_share | The allocation interval for manufacture must cover evidenced installed service life, or a justified projected life with sensitivity and later reconciliation. Reconcile cumulative manufacture shares across all projects and periods to the same device inventory; total shares must not exceed one. Do not reset full manufacture burden at each project/year. Unknown life or resource evidence requires review. | cp_hardware | auditable cumulative equipment allocation | gsf-sci-1-1-0 |
 | delivered_scope | clearance_report; design_original_input; campaign_delivery; manual_delivery; registration_examination | For each scoped delivery separately record actual count and evidenced attribution fraction, aggregating per declared reference flow; unlike service counts never become one exchange. | cp_services | each service item per declared reference flow | un-cpc3-trademarks |
 | paper_records | dossier_paper; unprinted_paper_scrap | Reconcile consumption with net withdrawals/stocks and offcuts with handoff weights separately, each per declared reference flow; reconcile document carriers, losses and returns without an invented loss rate. | cp_paper | each paper exchange kg per declared reference flow | un-cpc3-trademarks |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 
 ### Data Quality Requirements

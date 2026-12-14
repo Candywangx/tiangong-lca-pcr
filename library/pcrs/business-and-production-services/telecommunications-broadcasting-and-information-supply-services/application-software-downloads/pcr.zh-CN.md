@@ -125,6 +125,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_development_electricity)
+  - 上限：max(H_development_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 development_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采购应用原版（`application_original`）
 
@@ -279,6 +287,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_developer_workstation_waste)
+  - 上限：max(H_developer_workstation_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 developer_workstation_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 开发显示器退役份额（`developer_display_waste`）
 
@@ -294,6 +310,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_developer_display_waste)
+  - 上限：max(H_developer_display_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 developer_display_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 开发服务器退役份额（`development_server_waste`）
 
@@ -309,6 +333,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_development_server_waste)
+  - 上限：max(H_development_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 development_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 开发测试智能手机退役份额（`test_smartphone_waste`）
 
@@ -324,6 +356,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_test_smartphone_waste)
+  - 上限：max(H_test_smartphone_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 test_smartphone_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：构建测试发行准备（`build_release`）
 
@@ -345,6 +385,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_build_electricity)
+  - 上限：max(H_build_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 build_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 构建服务器制造份额（`build_server`）
 
@@ -390,6 +438,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_build_compute)
+  - 上限：max(H_build_compute)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 build_compute
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采购授权处理（`authorization_processing`）
 
@@ -439,6 +495,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_build_server_waste)
+  - 上限：max(H_build_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 build_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性签名令牌退役份额（`signing_token_waste`）
 
@@ -454,6 +518,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_signing_token_waste)
+  - 上限：max(H_signing_token_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 signing_token_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：仓库存储分发（`repository_distribution`）
 
@@ -475,6 +547,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_distribution_electricity)
+  - 上限：max(H_distribution_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 distribution_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 源站服务器制造份额（`origin_server`）
 
@@ -550,6 +630,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cdn_distribution)
+  - 上限：max(H_cdn_distribution)
+  - 单位：GB
+  - 基准：每参考流，按 qa_matched_records 独立核对 cdn_distribution
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采购互联网传输（`provider_transport`）
 
@@ -580,6 +668,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_upstream_package_cn)
+  - 上限：max(H_upstream_package_cn)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 upstream_package_cn
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 其他限定上游发行包（`upstream_package_other`）
 
@@ -595,6 +691,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_upstream_package_other)
+  - 上限：max(H_upstream_package_other)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 upstream_package_other
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -614,6 +718,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_origin_server_waste)
+  - 上限：max(H_origin_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 origin_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 缓存服务器退役份额（`cache_server_waste`）
 
@@ -629,6 +741,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cache_server_waste)
+  - 上限：max(H_cache_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cache_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 分发路由器退役份额（`network_router_waste`）
 
@@ -644,6 +764,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_network_router_waste)
+  - 上限：max(H_network_router_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 network_router_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：本地接收及条件后续使用（`user_endpoints`）
 
@@ -665,6 +793,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_receipt_electricity)
+  - 上限：max(H_receipt_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 receipt_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性安装运行用电（`installation_use_electricity`）
 
@@ -680,6 +816,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_installation_use_electricity)
+  - 上限：max(H_installation_use_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 installation_use_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接收笔记本电脑制造份额（`receiver_laptop`）
 
@@ -789,6 +933,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_receiver_laptop_waste)
+  - 上限：max(H_receiver_laptop_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 receiver_laptop_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接收台式电脑退役份额（`receiver_desktop_waste`）
 
@@ -804,6 +956,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_receiver_desktop_waste)
+  - 上限：max(H_receiver_desktop_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 receiver_desktop_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接收显示器退役份额（`receiver_display_waste`）
 
@@ -819,6 +979,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_receiver_display_waste)
+  - 上限：max(H_receiver_display_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 receiver_display_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接收智能手机退役份额（`receiver_smartphone_waste`）
 
@@ -834,6 +1002,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_receiver_smartphone_waste)
+  - 上限：max(H_receiver_smartphone_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 receiver_smartphone_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性游戏机退役份额（`receiver_console_waste`）
 
@@ -849,6 +1025,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_receiver_console_waste)
+  - 上限：max(H_receiver_console_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 receiver_console_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：条件性设备部署维修（`asset_support`）
 
@@ -885,6 +1069,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_equipment_repair)
+  - 上限：max(H_equipment_repair)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 equipment_repair
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：条件性冷却备用（`site_utilities`）
 
@@ -906,6 +1098,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外部R134a产品到货（`r134a_receipt`）
 
@@ -936,6 +1136,14 @@ UNSD定义类别邻类供给功能；ITU-T L.1410提供ICT软件生命周期年�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铅酸备用电池份额（`backup_battery`）
 
@@ -970,6 +1178,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_return)
+  - 上限：max(H_r134a_return)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_return
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -987,6 +1203,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_battery)
+  - 上限：max(H_spent_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的冷却排污水（`cooling_blowdown`）
 
@@ -1002,6 +1226,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 回收R134a外运（`recovered_r134a`）
 
@@ -1017,6 +1249,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recovered_r134a)
+  - 上限：max(H_recovered_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recovered_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1034,6 +1274,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_co2)
+  - 上限：max(H_diesel_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### R134a损失至空气（`r134a_air`）
 
@@ -1049,6 +1297,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_air)
+  - 上限：max(H_r134a_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却水蒸发至空气（`water_evaporation`）
 
@@ -1064,6 +1320,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_evaporation)
+  - 上限：max(H_water_evaporation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_evaporation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 液态冷却飘水进入空气（`water_liquid_drift`）
 
@@ -1079,6 +1343,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_liquid_drift)
+  - 上限：max(H_water_liquid_drift)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_liquid_drift
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：完整配置下载交付（`application_delivery`）
 
@@ -1150,6 +1422,7 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 | calc_utilities | site_utilities | 柴油按实际库存质量桥接，化石CO2=sum校准负荷特定kg/h*实际匹配h，含测试启动。R134a边界为所代表设备及场内新料回收仓储：E=B0+P_in+I_asset-B1-P_out-W_out-O_asset。B0/B1含设备仓储库存，P_in外部散装产品，P_out外运可用散装产品，W_out外运散装回收废物，I_asset/O_asset进出设备内含充注。完整设备LCI内工厂预充是库存I_asset但不再独立制冷剂生产投入，随设备外运充注不又算散装P_out/W_out。已抽出充注从O_asset扣除，内部回收复充转移抵消。不由采购推空气损失，负残差不闭合须调查。水用水组分kg：W_makeup+W_other_in=W_blowdown+W_vapour+W_drift+W_other_out+delta_W_storage。各液流分别W_i=V_i*rho_i*f_water,i，采用自身温度组成、正且有限密度及[0,1]有限份额；原生液质量用m_i*f_water,i，原生蒸气飘水水kg已是W_i。库存状态分别求。投入排污原生m3与基本流水kg分开，各桥接仅转一次，不原体积混加后套单密度或把未知残差全作蒸气。夹带溶质另设种类。每实际公用行进适用阶段日历池，再按所选口径归属除D一次。 | cp_utilities; stocks and equipment charge; calibrated emissions; native streams/rho/f_water; calendar allocation; D | kg or m3 per declared reference flow | `itu-l1410-2024` |
 | calc_normalize | 全部非参考交换 | 每原生行x所选画像口径分子X_x为守恒原版发行贡献加该口径全部应归属直接日历供应资产资源并完成阶段替代。A_x=X_x/D，展开能量资产软件公用公式已是同一结果，不再次分配除分母。固定参考产出1 Item(s)排除。全部数量份额有限，使用的D参考年桥接寿命复用窗负荷全部使用分母正且有限，份额在[0,1]。零D或实质未解池报总量不完整，不给零单位负担；完整群体值与年度吞吐均值、或异构完整发行更新功能不暗作等价生命周期比较。 | All collection protocols; frame; conserved resources; D | Native amount per declared reference flow | `itu-l1410-2024` |
 | calc_supplier_artifact | upstream_package_cn; upstream_package_other | 使用包数量前先解供应参考含义。已识别上游生产发行制品B须向下游发行更新群体守恒生产清单，采用实测唯一制品数量乘有据份额，不每接收下载放一整新制品。供应清单若已按准确交付事件参考分配，则按匹配原生活动使用，不再生产复用分配。阶段份额单位桥接未知为缺口，不默认1。已核中国发行中间包和其他路由行对每实际制品互斥。仅替代所含原版构建质检签名存储阶段，不叠完整供应与自有，或补丁重复全应用开发。最终所选口径贡献仅除D一次。 | cp_supplier; cp_reuse; artifact B; native supplier unit/stages; shares; D | Native package contribution per declared reference flow | `itu-l1410-2024` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 
 ### 数据质量要求

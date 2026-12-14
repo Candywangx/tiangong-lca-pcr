@@ -51,6 +51,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | reference_count | 参考产品 | 物品数量 | Item(s) | 参考输出严格为1 Item(s)。Q须为有限正数；失败或闲置资源责任不得因未计入数量而消失。 |
 | energy_conversion | ops_electricity; facility_electricity; followup_electricity | 能量 | MJ | 电表kWh乘3.6得MJ。功率时间备用法为sum(W × h)/1000 kWh，再乘3.6得MJ；记录不确定性，排除与电表重叠。 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 | supplier_basis | 合格上游产品或服务输入 | 行对应的原生属性 | 行对应的原生单位 | 兼容供应商参考量S必须为同物理或服务基准下的有限正数；展开前保留原生量。 |
 
 ## 5. 系统边界
@@ -108,6 +109,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_ops_energy`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ops_electricity)
+  - 上限：max(H_ops_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 ops_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购机架服务器计算（`rack_compute`）
 
@@ -125,6 +134,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_compute`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_rack_compute)
+  - 上限：max(H_rack_compute)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 rack_compute
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购分组传输（`transmission`）
 
@@ -142,6 +159,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transmission`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_transmission)
+  - 上限：max(H_transmission)
+  - 单位：GB
+  - 基准：每参考流，按 qa_matched_records 独立核对 transmission
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购监控授权（`monitoring_software`）
 
@@ -176,6 +201,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_security`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_security_subcontract)
+  - 上限：max(H_security_subcontract)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 security_subcontract
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -228,6 +261,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_facility`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_facility_electricity)
+  - 上限：max(H_facility_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 facility_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式计算机制造份额（`desktop_manufacture`）
 
@@ -297,6 +338,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_followup`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_electricity)
+  - 上限：max(H_followup_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -332,6 +381,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pcb_treatment)
+  - 上限：max(H_pcb_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pcb_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -359,6 +416,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pcb_waste)
+  - 上限：max(H_pcb_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pcb_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 

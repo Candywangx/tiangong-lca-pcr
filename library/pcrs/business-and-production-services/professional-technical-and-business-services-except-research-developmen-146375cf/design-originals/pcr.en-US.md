@@ -114,6 +114,14 @@ Only for measured CN grid-average user supply below 1 kV supporting project defi
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `gsf-sci-1-1-0`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_brief_electricity)
+  - Upper: max(H_brief_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for brief_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -147,6 +155,14 @@ CN below 1 kV only; actual sketching, CAD, graphic editing, rendering and iterat
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `gsf-sci-1-1-0`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_development_electricity)
+  - Upper: max(H_development_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for development_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### paper, woodfree, uncoated (`sketch_paper`)
 
@@ -187,6 +203,14 @@ Conditional on discarded sketch sheets crossing to a documented receiver; disclo
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material`
 - Sources: `design-council-double-diamond`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sketch_paper_waste)
+  - Upper: max(H_sketch_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sketch_paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -225,6 +249,14 @@ Only actual CN below 1 kV mockup production supply; metering includes machine st
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `gsf-sci-1-1-0`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_mockup_electricity)
+  - Upper: max(H_mockup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for mockup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -250,6 +282,14 @@ One PLA waste stream only when discarded. Declare additives, receiver and treatm
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material`
 - Sources: `design-council-double-diamond`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pla_scrap)
+  - Upper: max(H_pla_scrap)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pla_scrap
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -288,6 +328,14 @@ Only actual CN grid-average user supply below 1 kV for proof printing and UV cur
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `gsf-sci-1-1-0`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_proof_electricity)
+  - Upper: max(H_proof_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for proof_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### paper, woodfree, uncoated (`proof_paper`)
 
@@ -328,6 +376,14 @@ Conditional on actual discard; document cured ink composition, moisture, contami
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material`
 - Sources: `design-council-double-diamond`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_proof_waste)
+  - Upper: max(H_proof_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for proof_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -353,6 +409,14 @@ Conditional on purchased dimensional verification; one scoped report with object
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_service`
 - Sources: `design-council-double-diamond`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_dimensional_report)
+  - Upper: max(H_dimensional_report)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for dimensional_report
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -386,6 +450,14 @@ Only CN below 1 kV electricity for actual finalization, integrity checks, versio
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `gsf-sci-1-1-0`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_mastering_electricity)
+  - Upper: max(H_mastering_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for mastering_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -409,6 +481,14 @@ A complete original concept asset, not each document, licensing transaction, pri
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_original`
 - Sources: `un-cpc3-design-originals`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: item
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -473,6 +553,7 @@ Conditional on actual configured unpackaged system units used for this project. 
 | --- | --- | --- | --- | --- | --- |
 | calculate_energy | all electricity rows | Multiply attributable measured kWh by 3.6 to obtain MJ at the identical interface and original basis. | cp_energy; kWh | MJ | gsf-sci-1-1-0 |
 | calculate_original_inventory | all inventory rows | Sum the nonduplicated exchange amounts already attributed to the one declared original. Retain original numerator units; the accepted reference output is exactly 1 item. Establish shared-resource shares before aggregation and reconcile all stage pools. | cp_original; stage records; attribution ledger | per declared reference flow | un-cpc3-design-originals; design-council-double-diamond; gsf-sci-1-1-0 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

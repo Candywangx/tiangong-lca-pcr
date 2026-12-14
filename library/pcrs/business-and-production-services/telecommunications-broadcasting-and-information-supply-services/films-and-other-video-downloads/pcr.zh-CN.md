@@ -122,6 +122,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_creation_electricity)
+  - 上限：max(H_creation_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 creation_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采购原版母版内容（`source_original`）
 
@@ -167,6 +175,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_production_microphone)
+  - 上限：max(H_production_microphone)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 production_microphone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 制作灯具制造份额（`production_light`）
 
@@ -197,6 +213,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_editing_computer)
+  - 上限：max(H_editing_computer)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 editing_computer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 编辑显示器制造份额（`editing_display`）
 
@@ -261,6 +285,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_production_camera_waste)
+  - 上限：max(H_production_camera_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 production_camera_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 制作麦克风退役份额（`production_microphone_waste`）
 
@@ -276,6 +308,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_production_microphone_waste)
+  - 上限：max(H_production_microphone_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 production_microphone_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 制作灯具退役份额（`production_light_waste`）
 
@@ -291,6 +331,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_production_light_waste)
+  - 上限：max(H_production_light_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 production_light_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 编辑工作站退役份额（`editing_computer_waste`）
 
@@ -306,6 +354,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_editing_computer_waste)
+  - 上限：max(H_editing_computer_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 editing_computer_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 编辑显示器退役份额（`editing_display_waste`）
 
@@ -321,6 +377,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_editing_display_waste)
+  - 上限：max(H_editing_display_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 editing_display_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 原内容渲染服务器退役份额（`render_server_waste`）
 
@@ -336,6 +400,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_render_server_waste)
+  - 上限：max(H_render_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 render_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：发行版本授权准备（`rendition_preparation`）
 
@@ -357,6 +429,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_preparation_electricity)
+  - 上限：max(H_preparation_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 preparation_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 发行版本服务器制造份额（`transcode_server`）
 
@@ -372,6 +452,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_transcode_server)
+  - 上限：max(H_transcode_server)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 transcode_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采购发行版本编码（`encoding_service`）
 
@@ -387,6 +475,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_encoding_service)
+  - 上限：max(H_encoding_service)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 encoding_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采购授权处理（`authorization_service`）
 
@@ -421,6 +517,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_transcode_server_waste)
+  - 上限：max(H_transcode_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 transcode_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：存储源站分发（`storage_distribution`）
 
@@ -442,6 +546,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_distribution_electricity)
+  - 上限：max(H_distribution_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 distribution_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 源站服务器制造份额（`origin_server`）
 
@@ -517,6 +629,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cdn_distribution)
+  - 上限：max(H_cdn_distribution)
+  - 单位：GB
+  - 基准：每参考流，按 qa_matched_records 独立核对 cdn_distribution
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采购互联网传输（`provider_transport`）
 
@@ -551,6 +671,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_origin_server_waste)
+  - 上限：max(H_origin_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 origin_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 缓存服务器退役份额（`cache_server_waste`）
 
@@ -566,6 +694,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cache_server_waste)
+  - 上限：max(H_cache_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cache_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 分发路由器退役份额（`network_router_waste`）
 
@@ -581,6 +717,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_network_router_waste)
+  - 上限：max(H_network_router_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 network_router_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：本地接收及条件后续使用（`user_endpoints`）
 
@@ -602,6 +746,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_receipt_electricity)
+  - 上限：max(H_receipt_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 receipt_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性本地留存播放用电（`local_use_electricity`）
 
@@ -617,6 +769,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_local_use_electricity)
+  - 上限：max(H_local_use_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 local_use_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接收笔记本电脑制造份额（`receiver_laptop`）
 
@@ -741,6 +901,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_receiver_laptop_waste)
+  - 上限：max(H_receiver_laptop_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 receiver_laptop_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接收台式电脑退役份额（`receiver_desktop_waste`）
 
@@ -756,6 +924,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_receiver_desktop_waste)
+  - 上限：max(H_receiver_desktop_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 receiver_desktop_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接收显示器退役份额（`receiver_display_waste`）
 
@@ -771,6 +947,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_receiver_display_waste)
+  - 上限：max(H_receiver_display_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 receiver_display_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接收智能手机退役份额（`receiver_smartphone_waste`）
 
@@ -786,6 +970,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_receiver_smartphone_waste)
+  - 上限：max(H_receiver_smartphone_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 receiver_smartphone_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接收电视机退役份额（`receiver_television_waste`）
 
@@ -801,6 +993,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_receiver_television_waste)
+  - 上限：max(H_receiver_television_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 receiver_television_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 本地视频播放器退役份额（`receiver_player_waste`）
 
@@ -816,6 +1016,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_receiver_player_waste)
+  - 上限：max(H_receiver_player_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 receiver_player_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：条件性设备部署维修（`asset_support`）
 
@@ -852,6 +1060,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_equipment_repair)
+  - 上限：max(H_equipment_repair)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 equipment_repair
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：条件性冷却备用（`site_utilities`）
 
@@ -873,6 +1089,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外部R134a产品到货（`r134a_receipt`）
 
@@ -903,6 +1127,14 @@ UNSD区分可本地下载录制与流内容及软件游戏成人等产出。RFC9
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铅酸备用电池份额（`backup_battery`）
 
@@ -937,6 +1169,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_return)
+  - 上限：max(H_r134a_return)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_return
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -954,6 +1194,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_battery)
+  - 上限：max(H_spent_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的冷却排污水（`cooling_blowdown`）
 
@@ -969,6 +1217,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 回收R134a外运（`recovered_r134a`）
 
@@ -984,6 +1240,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recovered_r134a)
+  - 上限：max(H_recovered_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recovered_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1001,6 +1265,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_co2)
+  - 上限：max(H_diesel_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### R134a损失至空气（`r134a_air`）
 
@@ -1016,6 +1288,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_air)
+  - 上限：max(H_r134a_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却水蒸发至空气（`water_evaporation`）
 
@@ -1031,6 +1311,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_evaporation)
+  - 上限：max(H_water_evaporation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_evaporation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 液态冷却飘水进入空气（`water_liquid_drift`）
 
@@ -1046,6 +1334,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_liquid_drift)
+  - 上限：max(H_water_liquid_drift)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_liquid_drift
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：完整本地下载交付（`video_delivery`）
 
@@ -1067,6 +1363,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_reference`
 - 来源：`itu-l1410-2024`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -1116,6 +1420,7 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 | calc_endpoint | 接收可选使用 | 按有据完整分母将实际物理设备状态分至接收写入检查、接收后留存播放及全部其他主动离线并发功能。实测供电损耗桥接一次，不加场址路由已含端点供电。扩展中同播放器设备状态重复表示取并集，真实重播不同设备作为资源保留，但不按播放人数倍增下载产出。保持同副本群体及实际或声明模型支持边界，未来留存使用缺失明确为扩展不完整，主口径合同必需支持仍另行纳入，仅交付不预设自主未来播放。 | cp_endpoint; cp_calendar; cp_assets; measured device states; D | Native endpoint resources per declared reference flow | `itu-l1410-2024`; `ietf-rfc9317-2022` |
 | calc_utilities | site_utilities | 柴油按实际库存质量桥接，化石CO2=sum校准负荷特定kg/h*实际匹配h，含测试启动。R134a边界为所代表设备及场内新料回收仓储：E=B0+P_in+I_asset-B1-P_out-W_out-O_asset。B0/B1含设备仓储库存，P_in外部散装产品，P_out外运可用散装产品，W_out外运散装回收废物，I_asset/O_asset进出设备内含充注。完整设备LCI内工厂预充是库存I_asset但不再独立制冷剂生产投入，随设备外运充注不又算散装P_out/W_out。已抽出充注从O_asset扣除，内部回收复充转移抵消。不由采购推空气损失，负残差不闭合须调查。水用水组分kg：W_makeup+W_other_in=W_blowdown+W_vapour+W_drift+W_other_out+delta_W_storage。各液流分别W_i=V_i*rho_i*f_water,i，采用自身温度组成、正且有限密度及[0,1]有限份额；原生液质量用m_i*f_water,i，原生蒸气飘水水kg已是W_i。库存状态分别求。投入排污原生m3与基本流水kg分开，各桥接仅转一次，不原体积混加后套单密度或把未知残差全作蒸气。夹带溶质另设种类。每实际公用行进适用阶段日历池，再按所选口径归属除D一次。 | cp_utilities; stocks and equipment charge; calibrated emissions; native streams/rho/f_water; calendar allocation; D | kg or m3 per declared reference flow | `itu-l1410-2024` |
 | calc_normalize | 全部非参考行 | 每原生行x所选口径分子X_x为守恒原版发行贡献加该口径全部应归属直接日历供应资产资源并完成阶段替代。A_x=X_x/D，展开能量资产内容公用公式已是同一结果，不再次分配除分母。固定参考产出1 Item(s)排除。全部数量份额有限，使用的D参考年桥接寿命复用窗负荷全部使用分母正且有限，份额在[0,1]。零D或实质未解池报总量不完整，不给零单位负担；完整群体值与年度吞吐均值不暗作等价生命周期比较。 | All collection protocols; frame; conserved resources; D | Native amount per declared reference flow | `itu-l1410-2024` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 
 ### 数据质量要求

@@ -106,6 +106,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_service`
 - 来源: `unsd-cpc3-2025`, `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_subrental)
+  - 上限：max(H_subrental)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 subrental
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -236,6 +244,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_assets`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_waterski)
+  - 上限：max(H_asset_waterski)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_waterski
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 独木舟 (`asset_canoe`)
 
@@ -356,6 +372,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_assets`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_sleepingbag)
+  - 上限：max(H_asset_sleepingbag)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_sleepingbag
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 骑乘马鞍 (`asset_saddle`)
 
@@ -443,6 +467,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_ops`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electricity)
+  - 上限：max(H_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水 (`water`)
 
@@ -463,6 +495,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_ops`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water)
+  - 上限：max(H_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 碳酸钠 (`soda`)
 
@@ -483,6 +523,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_ops`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_soda)
+  - 上限：max(H_soda)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 soda
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 车用汽油 (`gasoline`)
 
@@ -503,6 +551,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_ops`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_gasoline)
+  - 上限：max(H_gasoline)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 gasoline
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油 (`diesel`)
 
@@ -523,6 +579,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_ops`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel)
+  - 上限：max(H_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 润滑油 (`oil`)
 
@@ -543,6 +607,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_ops`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_oil)
+  - 上限：max(H_oil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 oil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 钢制自行车链条 (`chain`)
 
@@ -563,6 +635,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_ops`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_chain)
+  - 上限：max(H_chain)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 chain
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚酯帐篷修补布 (`fabric`)
 
@@ -585,6 +665,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_ops`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fabric)
+  - 上限：max(H_fabric)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 fabric
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 环氧修补树脂 (`epoxy`)
 
@@ -605,6 +693,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_ops`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_epoxy)
+  - 上限：max(H_epoxy)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 epoxy
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 钢制自行车链条 (`maintenance_chain_obligation`)
 
@@ -625,6 +721,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_maintenance`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_maintenance_chain_obligation)
+  - 上限：max(H_maintenance_chain_obligation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 maintenance_chain_obligation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 #### 输出
@@ -645,6 +749,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_ops`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_combustion_co2)
+  - 上限：max(H_combustion_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 combustion_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：骑乘马生物生命周期及照料 (`p_equine`)
 
@@ -721,6 +833,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_equine`
 - 来源: `lardoux-equine-2026`, `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_drinking)
+  - 上限：max(H_drinking)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 drinking
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 小麦秸秆垫料 (`straw`)
 
@@ -840,6 +960,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_equine`
 - 来源: `lardoux-equine-2026`, `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_enteric_ch4)
+  - 上限：max(H_enteric_ch4)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 enteric_ch4
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 向空气排放的生物源甲烷 (`manure_ch4`)
 
@@ -855,6 +983,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_equine`
 - 来源: `lardoux-equine-2026`, `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_manure_ch4)
+  - 上限：max(H_manure_ch4)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 manure_ch4
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 向空气排放的一氧化二氮 (`manure_n2o`)
 
@@ -870,6 +1006,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_equine`
 - 来源: `lardoux-equine-2026`, `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_manure_n2o)
+  - 上限：max(H_manure_n2o)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 manure_n2o
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 向空气排放的氨 (`manure_nh3`)
 
@@ -885,6 +1029,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_equine`
 - 来源: `lardoux-equine-2026`, `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_manure_nh3)
+  - 上限：max(H_manure_nh3)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 manure_nh3
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 向空气排放的一氧化氮 (`manure_no`)
 
@@ -900,6 +1052,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_equine`
 - 来源: `lardoux-equine-2026`, `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_manure_no)
+  - 上限：max(H_manure_no)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 manure_no
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：交付、取回及必要参与者出行 (`p_logistics`)
 
@@ -921,6 +1081,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_logistics`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_freight)
+  - 上限：max(H_freight)
+  - 单位：t km
+  - 基准：每参考流，按 qa_matched_records 独立核对 freight
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 道路车辆空驶 (`empty`)
 
@@ -936,6 +1104,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_logistics`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_empty)
+  - 上限：max(H_empty)
+  - 单位：vehicle km
+  - 基准：每参考流，按 qa_matched_records 独立核对 empty
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 乘用车出行 (`passenger`)
 
@@ -951,6 +1127,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_logistics`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_passenger)
+  - 上限：max(H_passenger)
+  - 单位：passenger km
+  - 基准：每参考流，按 qa_matched_records 独立核对 passenger
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：废物保管及实际处理 (`p_waste`)
 
@@ -972,6 +1156,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_steel)
+  - 上限：max(H_treatment_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废聚酯织物焚烧处理服务 (`treatment_fabric`)
 
@@ -987,6 +1179,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_fabric)
+  - 上限：max(H_treatment_fabric)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_fabric
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废润滑油再生处理服务 (`treatment_oil`)
 
@@ -1002,6 +1202,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_oil)
+  - 上限：max(H_treatment_oil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_oil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 清洗废水好氧处理服务 (`treatment_wash`)
 
@@ -1017,6 +1225,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_wash)
+  - 上限：max(H_treatment_wash)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_wash
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 混有小麦秸秆垫料马粪的好氧堆肥服务 (`treatment_manure`)
 
@@ -1032,6 +1248,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_manure)
+  - 上限：max(H_treatment_manure)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_manure
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 骑乘马尸体焚烧服务 (`treatment_carcass`)
 
@@ -1047,6 +1271,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_carcass)
+  - 上限：max(H_treatment_carcass)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_carcass
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固化环氧树脂废物焚烧服务 (`treatment_resin`)
 
@@ -1062,6 +1294,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_resin)
+  - 上限：max(H_treatment_resin)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_resin
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -1081,6 +1321,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_steel)
+  - 上限：max(H_waste_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废聚酯织物 (`waste_fabric`)
 
@@ -1096,6 +1344,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_fabric)
+  - 上限：max(H_waste_fabric)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_fabric
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废润滑油 (`waste_oil`)
 
@@ -1111,6 +1367,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_oil)
+  - 上限：max(H_waste_oil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_oil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 清洗废水 (`waste_wash`)
 
@@ -1126,6 +1390,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_wash)
+  - 上限：max(H_waste_wash)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_wash
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 混有小麦秸秆垫料的马粪 (`waste_manure`)
 
@@ -1141,6 +1413,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_manure)
+  - 上限：max(H_waste_manure)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_manure
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 骑乘马尸体 (`waste_carcass`)
 
@@ -1156,6 +1436,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_carcass)
+  - 上限：max(H_waste_carcass)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_carcass
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固化环氧树脂废物 (`waste_resin`)
 
@@ -1171,6 +1459,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_resin)
+  - 上限：max(H_waste_resin)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_resin
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -1206,6 +1502,7 @@ sync_with: pcr.en-US.md
 | c_native | 外购数量 | 原始 -> 单位换算 -> 不重复直接归属或一次完整驱动分配 -> 本征 B。新物料供给仅含此前未过账消耗子批次质量与此前未过账不可逆损失子批次质量。已过账期初消耗不再制造；兼容原负担仅结转一次。退回只扣一次，无额外信用。电力 MJ=3.6*kWh。未来维护及处理用独立原义务账/行；实际结算不能再进入消耗投入卡。 | 原始数量; 换算; 库存/过账状态; 完整驱动 | B [本征单位] | ghg-product-2011 |
 | c_asset | 原资产及生物义务 | B=N0*f*d/C；N0/R 单位兼容，f 在0至1，C>0 且0<=d<=C并有限。共同冻结 f 与有独立证据的 C。不重复 d（含闲置）之和=C；B之和=N0*f。剩余 f_next=f-当前阶段 B 之和/N0。生物情形使用独立原义务及生物责任容量，绝不使用制造资产寿命假定。 | 原始本征量 N0; 原供应商 R; 剩余 f; 独立计量 C 和 d; 阶段过账 | B [原资产或动物阶段单位] | ghg-product-2011, lardoux-equine-2026 |
 | c_expand | 最终分类清单 | 选用匹配产生/服务/终生受益者账 g 下的除 Q 前展开。I_g=不重叠常规实际外购产品/服务及分配后原制造/生物阶段 B_i/R_i*V_i 之和 + 分配后实际维护/处理义务本征 B_a/R_a*V_a 之和 + 明确标记且有证据的前瞻生命周期义务本征 B_o/R_o*V_o 之和 + E_direct,g + J_inherited_total,g。I_per_item,g=I_g/Q_g + J_inherited_per_item,g。常规实际项排除已归实际义务项或前瞻义务项的全部范围。前瞻生命周期义务含维护、处理及未来生物照料；实际生物阶段仍归常规实际项，供应商已含处理从其他项排除。同义务标识/范围的实际与前瞻项互斥：实际通过结算/重述，或仅过账归原受益者的差额，替换原情景。延后实际运营处理采用原产生期 Q_g；终生处理/维护采用分配后原义务 B，绝不用整笔原始已处理 T/当前 Q，也不再加终生份额。O0/R/技术/容量或历史 Q_g 缺失阻断完整归一化，不能为零。每个 R>0 且单位/范围匹配。V 和继承 J 是已展开向量，绝非本征 B。直接基本流 E 不供应商展开；J_total 仅除匹配 Q_g，J_per_item 已匹配功能/单位/参考，不再相除。参考产出及交运账排除。重叠供应阶段（含退役后照料中尸体）在求和前排除。 | 实际本征 B; 前瞻分配 B_o; 原 O0 及 f/C/d; 兼容 R/V; 原受益者及 Q_g; 既往/情景/实际结算; 直接 E; 继承 J 及基准 | I_per_item,g [每匹配 Item(s) 基本流清单] | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

@@ -113,6 +113,14 @@ Metered diagnostic, patch, test and audit work including unsuccessful attempts.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_support_electricity`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_electricity)
+  - Upper: max(H_support_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diagnostic laptop computer (`support_laptop`)
 
@@ -162,6 +170,14 @@ Q accepted homogeneous contract-periods, not tickets or guaranteed repairs; acce
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_support_output`
 - Sources: `un-cpc-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ### Process: Physical repair, cleaning and relocation (`repair`)
@@ -184,6 +200,14 @@ Repair bench and cleaning equipment energy net of separately metered recovery an
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair_electricity`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_electricity)
+  - Upper: max(H_repair_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Solid-state drive (`repair_ssd`)
 
@@ -214,6 +238,14 @@ Actual neat propan-2-ol used when evidenced by safety data and issue/return bala
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair_ipa`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_ipa)
+  - Upper: max(H_repair_ipa)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_ipa
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water (`repair_water`)
 
@@ -229,6 +261,14 @@ Measured dilution or cleaning tap water; no water for dry-only operation.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair_water`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_water)
+  - Upper: max(H_repair_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polypropylene cleaning wipe (`repair_wipe`)
 
@@ -259,6 +299,14 @@ Weighed actual relocation board consumed/lost, excluding reusable packaging with
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair_board`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_board)
+  - Upper: max(H_repair_board)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_board
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Road freight transport service (`repair_freight`)
 
@@ -308,6 +356,14 @@ Weigh removed drives by original generating cohort, reuse release versus waste d
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair_ssd_waste`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_ssd_waste)
+  - Upper: max(H_repair_ssd_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_ssd_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 ###### Propan-2-ol-contaminated polypropylene wipe (`repair_wipe_waste`)
 
 Weigh actual contaminated wipes; measure retained solvent and classify by actual safety/operator evidence.
@@ -322,6 +378,14 @@ Weigh actual contaminated wipes; measure retained solvent and classify by actual
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair_wipe_waste`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_wipe_waste)
+  - Upper: max(H_repair_wipe_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_wipe_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 ###### Propan-2-ol to air (`repair_ipa_air`)
@@ -338,6 +402,14 @@ Measured/modelled evaporation after paired retained/recovered/waste solvent bala
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair_ipa_air`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_ipa_air)
+  - Upper: max(H_repair_ipa_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_ipa_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Data recovery and disaster standby continuity (`recovery`)
 
@@ -359,6 +431,14 @@ Active recovery, standby, test and failover server/storage electricity including
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery_electricity`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_recovery_electricity)
+  - Upper: max(H_recovery_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for recovery_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Rack-mounted server computer (`recovery_server`)
 
@@ -428,6 +508,14 @@ Measured support-office and offsite cooling/power-overhead electricity; add only
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_facility_electricity`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_facility_electricity)
+  - Upper: max(H_facility_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for facility_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### District heat (`facility_heat`)
 
@@ -443,6 +531,14 @@ Actual purchased facility heat when present with delivery boundary; do not repla
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_facility_heat`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_facility_heat)
+  - Upper: max(H_facility_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for facility_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -467,6 +563,14 @@ Actual internal contractual follow-up test/support electricity tied to original 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_followup_electricity`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diagnostic laptop computer (`followup_laptop`)
 
@@ -521,6 +625,14 @@ Only actual permitted incineration of this exact waste with completion evidence 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment_wipe`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_wipe)
+  - Upper: max(H_treatment_wipe)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_wipe
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -575,6 +687,7 @@ Only actual permitted incineration of this exact waste with completion evidence 
 | c_normalize | typed inputs and outputs | Only eligible upstream product/service INPUTS may use compatible supplier expansion x_alloc/R then divide by Q once. Manufacture histories apply only to relevant asset/stock input burden portions; carried input vectors post directly once in their original species/units. Elementary OUTPUTS post species/compartment mass/Q directly, zero supplier calls. Waste OUTPUTS post generated physical mass/Q and custody once; only separately linked actual treatment-service INPUTS may expand their matching R. Reference product OUTPUT is fixed1 Item(s). | Q; x; d; D; R | normalized native exchanges or separate environmental vector | `itu-ict-lca-2024` |
 | c_chemical | IPA balance | Issue+opening=retained+recovered+emitted+closing+other evidenced fate; pair transfers and quantify actual species. Unknown remains gap. | chemical masses; measured/species model | specific mass fate | `itu-ict-lca-2024` |
 | c_waste | waste and duties | By original waste/duty ID and original Q, use distinct actual_key and pending_scenario_key with version and evidence IDs. At every new version atomically REPLACE both balances; repeating same version is no-op. Actual and forecast are separately labelled, never summed as two actuals. Completion removes replaced pending burden before actual enters. Pending-scenario quantities and calls are labelled forecasts and do not consume actual stock/asset capacity or count as actual supplier calls. No scalar delta alternative is permitted here. Custody states do not add to generated mass. | original Q; custody states; completion; scenario version | actual and pending separately | `itu-ict-lca-2024` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -156,7 +156,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - gsf-sci110
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_planning_electricity)"
+                upper: "max(H_planning_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for planning_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -192,7 +200,15 @@ process_inventory:
               collection_protocol_id: cp_energy_observation
               source_ids:
                 - gsf-sci110
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_observation_electricity)"
+                upper: "max(H_observation_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for observation_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: source_data
           role: "Existing observation dataset package"
           name: "Existing observation dataset package"
@@ -211,7 +227,15 @@ process_inventory:
               collection_protocol_id: cp_source
               source_ids:
                 - w3c-dcat3
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_source_data)"
+                upper: "max(H_source_data)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for source_data"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -247,7 +271,15 @@ process_inventory:
               collection_protocol_id: cp_energy_organization
               source_ids:
                 - gsf-sci110
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_organization_electricity)"
+                upper: "max(H_organization_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for organization_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: compute_job
           role: "Data-compilation compute job"
           name: "Data-compilation compute job"
@@ -266,7 +298,15 @@ process_inventory:
               collection_protocol_id: cp_provider
               source_ids:
                 - gsf-sci110
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_compute_job)"
+                upper: "max(H_compute_job)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for compute_job"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -302,7 +342,15 @@ process_inventory:
               collection_protocol_id: cp_energy_validation
               source_ids:
                 - gsf-sci110
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_validation_electricity)"
+                upper: "max(H_validation_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for validation_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -338,7 +386,15 @@ process_inventory:
               collection_protocol_id: cp_energy_sealing
               source_ids:
                 - gsf-sci110
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_sealing_electricity)"
+                upper: "max(H_sealing_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for sealing_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -363,7 +419,15 @@ process_inventory:
               collection_protocol_id: cp_original
               source_ids:
                 - un-cpc3-data
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "item"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -409,7 +473,15 @@ process_inventory:
               collection_protocol_id: cp_device
               source_ids:
                 - gsf-sci110
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_logger_hardware)"
+                upper: "max(H_logger_hardware)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for logger_hardware"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -597,6 +669,13 @@ dataset_production:
         - w3c-dcat3
         - unece-gsbpm52
         - noaa-ghcnd
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
   data_quality_requirements:
     - id: quality_content
       applies_to: "reference_data"
@@ -685,7 +764,7 @@ data_sources:
     used_for: "Scoped product classification boundary; no scientific, study or publication approval"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b844946fb7c44d532f039c4af2646b975d84dacc22d9db95e0ba1a1bf96a5d2f"
+  source_sha256: "sha256:f101c9f90e95c9a9c2880d817f71f478dcb842144498ae42163f6b87c56091a5"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5813"
@@ -736,16 +815,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21643"
+    - unit_id: "normative_25185"
       family: "allocation"
       span:
         start:
-          offset: 21643
-          line: 352
+          offset: 25185
+          line: 424
           column: 1
         end:
-          offset: 23349
-          line: 361
+          offset: 26891
+          line: 433
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_subdivide | shared data projects | Separate project and stage workloads using meters, collection logs and job IDs before allocating. Keep residual unassigned shares and failed work visible. Do not default to revenue, licenses, users or data byte shares without a causal measured relationship. | gsf-sci110; unece-gsbpm52 |\n| allocation_compute | shared electricity | Reconcile attributable measured job/storage/network shares to the same facility meter period, including reserved idle and cooling scope. A traffic or storage metric is an attribution driver requiring justification and reconciliation, never a universal kWh conversion. | gsf-sci110 |\n| allocation_device | server_hardware; logger_hardware | Use the actual device inventory fraction attributable to the creation cycle. For a reserved computing device, use reserved time divided by evidenced installed life and reserved resource divided by total resource. Noncomputing sensor duty allocation needs its own measured causal utilization evidence. Do not invent life or duplicate provider hardware. | gsf-sci110 |\n| allocation_reuse | source_data and joint original versions | Trace upstream source content and retained prior-version work separately from incremental creation. Maintain a conserved beneficiary ledger with an explicit finite output/use scenario when sharing original burdens downstream; report sensitivity to reuse assumptions. Copies never multiply information creation. Joint research/software outputs require actual subdivision; unresolved joint attribution needs review. | un-cpc3-data; w3c-dcat3 |\n\n"
       headings:
@@ -764,12 +843,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21643
-              line: 352
+              offset: 25185
+              line: 424
               column: 1
             end:
-              offset: 21683
-              line: 352
+              offset: 25225
+              line: 424
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -784,16 +863,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33241"
+    - unit_id: "normative_37671"
       family: "validation"
       span:
         start:
-          offset: 33241
-          line: 396
+          offset: 37671
+          line: 469
           column: 1
         end:
-          offset: 34913
-          line: 406
+          offset: 39343
+          line: 479
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_product | reference_data | Require one complete identified productive information original with actual ownership/control and declared quality evidence. Reject copies, licenses, file-format conversions, mere compilation services, software or consumption content counted as equivalent originals. | un-cpc3-data; w3c-dcat3 |\n| validate_basis | all inventory rows | Require consistent per declared reference flow in both languages, linked collection records, count output and numerator-unit preservation. Reject arbitrary mass, bytes-to-kWh or money-to-item conversions. | gsf-sci110; w3c-dcat3 |\n| validate_route | observation and processing | Fail dataset completeness if any actual observation route, provider interface, utility, material, waste, direct release or upstream source burden is unknown or omitted. A conditional row may be absent only with route evidence; do not invent emissions to fill empty subsections. | un-cpc3-data; unece-gsbpm52 |\n| validate_conservation | shared work and reused content | Reconcile stage meters, provider embedded flows, device shares, joint outputs and the finite reuse ledger. Reject duplicated original costs per copy and unexplained allocation residuals hidden as zero. | gsf-sci110; w3c-dcat3 |\n| validate_coverage | dataset claim | List checks performed/skipped, missing physical and upstream layers, identity gaps and uncertainties. Foreground creation alone is not a complete cradle-to-gate or lifecycle result; metadata conformance is not scientific, privacy or legal approval. | un-cpc3-data; w3c-dcat3; gsf-sci110 |\n\n"
       headings:
@@ -812,12 +891,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33241
-              line: 396
+              offset: 37671
+              line: 469
               column: 1
             end:
-              offset: 33263
-              line: 396
+              offset: 37693
+              line: 469
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -888,119 +967,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_21643"
+      unit_id: "normative_25185"
       source_span:
         start:
-          offset: 21756
-          line: 356
+          offset: 25298
+          line: 428
           column: 1
         end:
-          offset: 22091
-          line: 356
+          offset: 25633
+          line: 428
           column: 336
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_compute"
       identity_kind: "explicit"
-      unit_id: "normative_21643"
+      unit_id: "normative_25185"
       source_span:
         start:
-          offset: 22092
-          line: 357
+          offset: 25634
+          line: 429
           column: 1
         end:
-          offset: 22418
-          line: 357
+          offset: 25960
+          line: 429
           column: 327
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_device"
       identity_kind: "explicit"
-      unit_id: "normative_21643"
+      unit_id: "normative_25185"
       source_span:
         start:
-          offset: 22419
-          line: 358
+          offset: 25961
+          line: 430
           column: 1
         end:
-          offset: 22842
-          line: 358
+          offset: 26384
+          line: 430
           column: 424
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_reuse"
       identity_kind: "explicit"
-      unit_id: "normative_21643"
+      unit_id: "normative_25185"
       source_span:
         start:
-          offset: 22843
-          line: 359
+          offset: 26385
+          line: 431
           column: 1
         end:
-          offset: 23347
-          line: 359
+          offset: 26889
+          line: 431
           column: 505
     - pointer: "/validation_rules/0"
       rule_id: "validate_product"
       identity_kind: "explicit"
-      unit_id: "normative_33241"
+      unit_id: "normative_37671"
       source_span:
         start:
-          offset: 33336
-          line: 400
+          offset: 37766
+          line: 473
           column: 1
         end:
-          offset: 33668
-          line: 400
+          offset: 38098
+          line: 473
           column: 333
     - pointer: "/validation_rules/1"
       rule_id: "validate_basis"
       identity_kind: "explicit"
-      unit_id: "normative_33241"
+      unit_id: "normative_37671"
       source_span:
         start:
-          offset: 33669
-          line: 401
+          offset: 38099
+          line: 474
           column: 1
         end:
-          offset: 33939
-          line: 401
+          offset: 38369
+          line: 474
           column: 271
     - pointer: "/validation_rules/2"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_33241"
+      unit_id: "normative_37671"
       source_span:
         start:
-          offset: 33940
-          line: 402
+          offset: 38370
+          line: 475
           column: 1
         end:
-          offset: 34297
-          line: 402
+          offset: 38727
+          line: 475
           column: 358
     - pointer: "/validation_rules/3"
       rule_id: "validate_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_33241"
+      unit_id: "normative_37671"
       source_span:
         start:
-          offset: 34298
-          line: 403
+          offset: 38728
+          line: 476
           column: 1
         end:
-          offset: 34584
-          line: 403
+          offset: 39014
+          line: 476
           column: 287
     - pointer: "/validation_rules/4"
       rule_id: "validate_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_33241"
+      unit_id: "normative_37671"
       source_span:
         start:
-          offset: 34585
-          line: 404
+          offset: 39015
+          line: 477
           column: 1
         end:
-          offset: 34911
-          line: 404
+          offset: 39341
+          line: 477
           column: 327
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1029,27 +1108,27 @@ normative_context:
           column: 226
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21643"
+      unit_id: "normative_25185"
       source_span:
         start:
-          offset: 21643
-          line: 352
+          offset: 25185
+          line: 424
           column: 1
         end:
-          offset: 21683
-          line: 352
+          offset: 25225
+          line: 424
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33241"
+      unit_id: "normative_37671"
       source_span:
         start:
-          offset: 33241
-          line: 396
+          offset: 37671
+          line: 469
           column: 1
         end:
-          offset: 33263
-          line: 396
+          offset: 37693
+          line: 469
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1058,5 +1137,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b844946fb7c44d532f039c4af2646b975d84dacc22d9db95e0ba1a1bf96a5d2f"
-  generated_content_sha256: "sha256:ebd13dbe18b023c9e5dbb4be9ceb2043ffd8ea015d19aa2d14874b5e6b698c4d"
+    sha256: "sha256:f101c9f90e95c9a9c2880d817f71f478dcb842144498ae42163f6b87c56091a5"
+  generated_content_sha256: "sha256:00c9b2cd5baf7692b7f5937986b2993656af889bf3b98c659cd495adaa402448"

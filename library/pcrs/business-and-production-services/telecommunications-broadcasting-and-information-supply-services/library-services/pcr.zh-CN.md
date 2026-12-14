@@ -208,6 +208,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_collection`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_catalogue_records)
+  - 上限：max(H_catalogue_records)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 catalogue_records
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 馆藏资料包裹交付业务 (`material_delivery`)
 
@@ -223,6 +231,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transport`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_material_delivery)
+  - 上限：max(H_material_delivery)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 material_delivery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -256,6 +272,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`ifla-green-libraries-2026`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_processing_electricity)
+  - 上限：max(H_processing_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 processing_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 图书馆处理工作站 (`staff_workstation`)
 
@@ -301,6 +325,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_storage_box)
+  - 上限：max(H_storage_box)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 storage_box
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 图书馆图书数字化业务 (`outsourced_digitisation`)
 
@@ -316,6 +348,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_suppliers`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_outsourced_digitisation)
+  - 上限：max(H_outsourced_digitisation)
+  - 单位：page
+  - 基准：每参考流，按 qa_matched_records 独立核对 outsourced_digitisation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 馆藏保护用无酸纸 (`repair_paper`)
 
@@ -346,6 +386,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_starch_paste)
+  - 上限：max(H_starch_paste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 starch_paste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 棉质装订线 (`binding_thread`)
 
@@ -416,6 +464,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_offcut)
+  - 上限：max(H_paper_offcut)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_offcut
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废聚丙烯图书保护膜 (`film_offcut`)
 
@@ -431,6 +487,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_film_offcut)
+  - 上限：max(H_film_offcut)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 film_offcut
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -454,6 +518,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`ifla-green-libraries-2026`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_service_electricity)
+  - 上限：max(H_service_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 service_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 图书馆流通服务终端 (`service_terminal`)
 
@@ -622,6 +694,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`ifla-green-libraries-2026`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_digital_electricity)
+  - 上限：max(H_digital_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 digital_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 图书馆目录及保存服务器 (`library_server`)
 
@@ -697,6 +777,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_public_computer)
+  - 上限：max(H_public_computer)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 public_computer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 可刷新盲文图书馆终端 (`accessible_terminal`)
 
@@ -895,6 +983,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`ifla-green-libraries-2026`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_facility_electricity)
+  - 上限：max(H_facility_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 facility_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 图书馆建筑建造业务 (`library_building`)
 
@@ -925,6 +1021,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_building_refurbishment)
+  - 上限：max(H_building_refurbishment)
+  - 单位：m2
+  - 基准：每参考流，按 qa_matched_records 独立核对 building_refurbishment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 图书馆空气处理机组 (`air_handler`)
 
@@ -985,6 +1089,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_led_luminaire)
+  - 上限：max(H_led_luminaire)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 led_luminaire
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定式铅酸备用蓄电池 (`backup_battery`)
 
@@ -1015,6 +1127,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_purchased_heat)
+  - 上限：max(H_purchased_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 purchased_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 图书馆供热天然气燃料 (`natural_gas`)
 
@@ -1030,6 +1150,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_natural_gas)
+  - 上限：max(H_natural_gas)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 natural_gas
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 图书馆设施保洁业务 (`building_cleaning`)
 
@@ -1045,6 +1173,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_suppliers`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_building_cleaning)
+  - 上限：max(H_building_cleaning)
+  - 单位：m2
+  - 基准：每参考流，按 qa_matched_records 独立核对 building_cleaning
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 图书馆非冷却用自来水 (`sanitary_water`)
 
@@ -1060,6 +1196,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sanitary_water)
+  - 上限：max(H_sanitary_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sanitary_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 图书馆建筑拆解及处理业务 (`building_eol`)
 
@@ -1075,6 +1219,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_building_eol)
+  - 上限：max(H_building_eol)
+  - 单位：m2
+  - 基准：每参考流，按 qa_matched_records 独立核对 building_eol
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 轻型商用车辆运输业务 (`maintenance_transport`)
 
@@ -1105,6 +1257,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 图书馆冷却自来水 (`cooling_water`)
 
@@ -1120,6 +1280,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷制冷剂（R134a） (`r134a_input`)
 
@@ -1158,6 +1326,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_reusable_book)
+  - 上限：max(H_reusable_book)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 reusable_book
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 回收可用R134a制冷剂 (`r134a_product`)
 
@@ -1173,6 +1349,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`epa-refrigerant-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_product)
+  - 上限：max(H_r134a_product)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_product
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -1190,6 +1374,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sanitary_wastewater)
+  - 上限：max(H_sanitary_wastewater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sanitary_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送外部处理的冷却排污废水 (`cooling_blowdown`)
 
@@ -1205,6 +1397,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送回收的废R134a制冷剂 (`r134a_waste`)
 
@@ -1220,6 +1420,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`epa-refrigerant-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_waste)
+  - 上限：max(H_r134a_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1237,6 +1445,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_noncooling_vapour)
+  - 上限：max(H_noncooling_vapour)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 noncooling_vapour
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 向空气排放的化石二氧化碳 (`combustion_co2`)
 
@@ -1252,6 +1468,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_combustion_co2)
+  - 上限：max(H_combustion_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 combustion_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却向空气排放的水蒸气 (`water_vapour`)
 
@@ -1267,6 +1491,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_vapour)
+  - 上限：max(H_water_vapour)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_vapour
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却飘水向空气排放的液态水 (`water_drift`)
 
@@ -1282,6 +1514,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_drift)
+  - 上限：max(H_water_drift)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_drift
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却向地表淡水排放的液态水 (`water_discharge`)
 
@@ -1297,6 +1537,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_discharge)
+  - 上限：max(H_water_discharge)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_discharge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 向空气排放的1,1,1,2-四氟乙烷（R134a） (`r134a_air`)
 
@@ -1343,6 +1591,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_printed_book)
+  - 上限：max(H_retired_printed_book)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_printed_book
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废馆藏黑胶唱片 (`retired_vinyl_record`)
 
@@ -1358,6 +1614,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_vinyl_record)
+  - 上限：max(H_retired_vinyl_record)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_vinyl_record
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废馆藏音频光盘 (`retired_audio_disc`)
 
@@ -1373,6 +1637,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_audio_disc)
+  - 上限：max(H_retired_audio_disc)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_audio_disc
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废图书馆处理工作站 (`retired_staff_workstation`)
 
@@ -1388,6 +1660,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_staff_workstation)
+  - 上限：max(H_retired_staff_workstation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_staff_workstation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废图书馆图书数字化扫描仪 (`retired_book_scanner`)
 
@@ -1403,6 +1683,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_book_scanner)
+  - 上限：max(H_retired_book_scanner)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_book_scanner
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废无酸纸板馆藏存储盒 (`retired_storage_box`)
 
@@ -1418,6 +1706,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_storage_box)
+  - 上限：max(H_retired_storage_box)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_storage_box
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废图书馆流通服务终端 (`retired_service_terminal`)
 
@@ -1433,6 +1729,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_service_terminal)
+  - 上限：max(H_retired_service_terminal)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_service_terminal
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废图书馆流通射频识别读写器 (`retired_rfid_reader`)
 
@@ -1448,6 +1752,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_rfid_reader)
+  - 上限：max(H_retired_rfid_reader)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_rfid_reader
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废钢制图书馆书架 (`retired_bookshelf`)
 
@@ -1463,6 +1775,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_bookshelf)
+  - 上限：max(H_retired_bookshelf)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_bookshelf
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废木制图书馆阅览桌 (`retired_reading_table`)
 
@@ -1478,6 +1798,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_reading_table)
+  - 上限：max(H_retired_reading_table)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_reading_table
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废木制图书馆阅览椅 (`retired_reading_chair`)
 
@@ -1493,6 +1821,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_reading_chair)
+  - 上限：max(H_retired_reading_chair)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_reading_chair
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废图书馆目录及保存服务器 (`retired_library_server`)
 
@@ -1508,6 +1844,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_library_server)
+  - 上限：max(H_retired_library_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_library_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废图书馆数字保存存储设备 (`retired_digital_storage`)
 
@@ -1523,6 +1867,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_digital_storage)
+  - 上限：max(H_retired_digital_storage)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_digital_storage
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废图书馆网络路由器 (`retired_network_router`)
 
@@ -1538,6 +1890,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_network_router)
+  - 上限：max(H_retired_network_router)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_network_router
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废图书馆以太网电缆 (`retired_network_cable`)
 
@@ -1553,6 +1913,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_network_cable)
+  - 上限：max(H_retired_network_cable)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_network_cable
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废图书馆公共接入电脑 (`retired_public_computer`)
 
@@ -1568,6 +1936,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_public_computer)
+  - 上限：max(H_retired_public_computer)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_public_computer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废可刷新盲文图书馆终端 (`retired_accessible_terminal`)
 
@@ -1583,6 +1959,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_accessible_terminal)
+  - 上限：max(H_retired_accessible_terminal)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_accessible_terminal
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废图书馆出借电子阅读器 (`retired_loan_reader`)
 
@@ -1598,6 +1982,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_loan_reader)
+  - 上限：max(H_retired_loan_reader)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_loan_reader
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废远程图书馆用户便携式电脑 (`retired_remote_laptop`)
 
@@ -1613,6 +2005,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_remote_laptop)
+  - 上限：max(H_retired_remote_laptop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_remote_laptop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废远程图书馆用户智能手机 (`retired_remote_phone`)
 
@@ -1628,6 +2028,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_remote_phone)
+  - 上限：max(H_retired_remote_phone)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_remote_phone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废图书馆空气处理机组 (`retired_air_handler`)
 
@@ -1643,6 +2051,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_air_handler)
+  - 上限：max(H_retired_air_handler)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_air_handler
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废图书馆压缩式冷水机组 (`retired_chiller`)
 
@@ -1658,6 +2074,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_chiller)
+  - 上限：max(H_retired_chiller)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_chiller
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废图书馆供热锅炉 (`retired_heating_boiler`)
 
@@ -1673,6 +2097,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_heating_boiler)
+  - 上限：max(H_retired_heating_boiler)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_heating_boiler
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废图书馆发光二极管顶灯 (`retired_led_luminaire`)
 
@@ -1688,6 +2120,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_led_luminaire)
+  - 上限：max(H_retired_led_luminaire)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_led_luminaire
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废固定式铅酸备用蓄电池 (`retired_backup_battery`)
 
@@ -1703,6 +2143,14 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ifla-green-libraries-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_backup_battery)
+  - 上限：max(H_retired_backup_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_backup_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1749,6 +2197,7 @@ UN CPC3.0 84510包括图书及类似资料的收集、编目、保护和检索�
 | `calc_water` | sanitary_water; sanitary_wastewater; noncooling_vapour | 互斥非冷却水子系统中，原立方米按实际温度/组成密度>0转溶液千克一次，再按水组分千克=溶液千克×有据[0,1]分数。期初+全部外部水组分投入=期末+外送处理废水所含水+蒸气+实际内含/输出/其他有据出口，均千克，内部复用相抵。材料内含水单列存量/转移，仅有据实际蒸发部分进入蒸气。生活废水转移保留完整溶液千克而非仅水，不假定全部入口成排水。不重复总/分计量冷却及供应商已含水。实际直接释放/污染物不论许可须特定介质/卡，未知数量/介质仍缺口，不作零/淡水。各实际交换×一次份额/D。 | cp_water; cp_function | 每参考流具体千克交换 | `ifla-green-libraries-2026` |
 | `calc_cooling` | 全部冷却卡 | 对全部水入口/出口/库存，实测立方米按实际有据温度/组成密度>0转溶液千克一次，再按水组分千克=溶液千克×有据水分数[0,1]转换。水平衡：组分期初+全部组分投入=组分期末+蒸气+液态飘水+送处理排污所含水+直接水排放+其他有据水出口；全部项为千克。废溶液产品/废物数量保留全溶液千克而非仅水。记录全部实际水/污染物释放，不论许可/合规状态，含未获准或意外释放；合规另作元数据，不得移除物理平衡项。未知数量/介质保持明确未解决释放/平衡缺口，绝不视零或假定淡水去向。污染物/溶质输出及实际其他受纳水体须独立基本流卡，外送处理废水是废物转移，不是直接淡水排放。R134a释放=设备加钢瓶期初库存+全部外部收入/预充带入-期末库存-外部预充带出-废物转出-可用产品转出-其他有据外部转移。设备制造LCI已含工厂预充仅作为内含充注库存变动，绝不作第二次R134a采购；独立建模缺失充注须设备阶段无重叠证据。外部预充设备带出仅含仍在设备内充注；单独回收气体仅按可用产品或废物散装转出一次，不再计该设备带出。内部回收/再充注相抵，各物理批次仅分类一次。各实际交换×一次份额/D；负数/未闭合/未知残差保持待审，不默认损失分数/收益。 | cp_cooling; cp_function | 每参考流具体千克交换 | `itu-l1410-2024`; `epa-refrigerant-2020` |
 | `calc_retirement` | 实体馆藏/设备及建筑去向 | 各废物卡选一个净质量桥：校准批量净千克，或匹配数量×实测千克每件、实际实体电缆米×实测千克每米、或原生电池/材料千克。不固定图书/设备质量，不重复包装/移除部件，不以路线/纤芯长度作电缆。年度等效实体废物=Σ(原生存量质量×同资产/日历T/L×有据废物去向分数×一次份额)/D，与制造一致。实际有日期处置仅在明确制造/群组/时间核对后用实测事件质量×去向×份额/D，不再T/L；同一资产/阶段两模式绝不叠加。实际可用图书输出=具证可用转移数量×份额/D，记录状况/所有权/历史，不作废物或自动收益；其他可用格式须自身卡。分离未回收/未知/原位去向，不假定零。building_eol模型用兼容实际楼面面积/物料表完整处理资源数量×匹配T/L×份额/D，或核对事件模式下实际已完成项目数量×份额/D；仅已含建筑寿命终结之外适用，不以通用质量面积或未指定混合废物替代。清单模型寿命终结不证明未来处理/支持已实际完成。 | cp_retirement; cp_assets; cp_function | 每参考流具体废物/产品/原生处理 | `ifla-green-libraries-2026` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

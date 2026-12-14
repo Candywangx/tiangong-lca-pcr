@@ -116,6 +116,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electricity)
+  - 上限：max(H_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 区域供热交付的热水热量 (`district_heat`)
 
@@ -131,6 +139,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_district_heat`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_district_heat)
+  - 上限：max(H_district_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 district_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 饮用级自来水 (`potable_water`)
 
@@ -146,6 +162,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_potable_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_potable_water)
+  - 上限：max(H_potable_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 potable_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### CPU 云渲染服务 (`cloud_render`)
 
@@ -268,6 +292,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_subdesign`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_subdesign)
+  - 上限：max(H_subdesign)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 subdesign
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -291,6 +323,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_completed`
 - 来源：`un-cpc3-2025`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -316,6 +356,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_paper_recycle`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_recycle)
+  - 上限：max(H_paper_recycle)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_recycle
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废聚乳酸受控焚烧服务 (`pla_incinerate`)
 
@@ -331,6 +379,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_pla_incinerate`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pla_incinerate)
+  - 上限：max(H_pla_incinerate)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pla_incinerate
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -356,6 +412,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_paper_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废聚乳酸 (`pla_waste`)
 
@@ -371,6 +435,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_pla_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pla_waste)
+  - 上限：max(H_pla_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pla_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -419,6 +491,7 @@ sync_with: pcr.en-US.md
 | asset_draw | workstation, scanner | 逐独立合格制造份额采用 n=R*d/C；独立结转向量采用 b=B*d/C。按提取扣减 R/B 与 C；N0 和已终结历史固定。采用 a_assets/a_asset_change；实物移动不调用供应方。 | N0；R；B；C；d；阶段历史 | 原生 n 与独立结转 b | `ghg-product-2011` |
 | stock | paper, pla | 采用下述完整库存转移方程；分别核对已终结原生结转份额，将每个耗用损失份额一次归责并记录实物去向。 声明库存控制体、纳入的仓库/使用者/在途范围、批次与统一区间，采用一种兼容实物单位。仍在该边界内持有的可用材料属于期末存货，不是消耗。采用互斥毛额分类：opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing，分别为期初、采购接收、未耗用转入、实际消耗、不可逆未用损失、未耗用转出及期末。unused_transfer_in 包括从边界外退回的未耗用物；unused_transfer_out 包括未耗用退供与向外调拨。二者均不是消耗、不可逆损失、废物产生或新制造调用。同一事件不得再计入 purchase_receipts 或净额领用。使用区领退记录须结合可追溯使用及全部期末存货推导实际消耗；内部移动只抵销一次，不能仅用毛额领用减退回就把未耗用外调当成消耗。保留有日期的配对接收方/事件编号及各份额原制造状态、历史、单位、负责群组/Q。未耗用份额转移时，其未记原生当量与结转向量坐标一同转移，不向当前服务释放。对每个未记原生或向量坐标独立核对：期初+接收+转入=消耗或损失对应入账+转出+期末；既往入账保持不可改写。原剩余余额包含可追溯转出余额及本地留存余额。这不授权新增供应方展开、自动抵扣/退款或悄然丢失责任。转移状态未知或有符号闭合差额须显式列为阻断缺口，不得推定为消耗或损失。 | 批次数量；入账历史；去向证据；声明库存边界及区间；采购接收；未耗用转入/转出；实际消耗；不可逆未用损失；纳入范围内全部期末存货；配对接收方/事件编号；原份额/状态/Q；转移原生当量及向量坐标量与单位；对方接收证据；未解决残差 | 库存与制造平衡 | `ghg-product-2011` |
 | events | electricity, cloud_render, paper, pla, rail, hotel | 有限事件登记关联执行资源行协议及原队列 Q。匹配实际一次替换预测，或记实际减前版本差额；保留待决记录为另列范围。处理事件采用原废物队列 Q，不用耐用品终身比例。 | event_id；版本；原 Q；资源行；预测；实际 | 实际与待决范围 | `ghg-product-2011` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

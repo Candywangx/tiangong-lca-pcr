@@ -111,6 +111,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_energy`
 - 来源： `gsf-sci110`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_planning_electricity)
+  - 上限：max(H_planning_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 planning_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -144,6 +152,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_energy_observation`
 - 来源： `gsf-sci110`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_observation_electricity)
+  - 上限：max(H_observation_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 observation_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 既有观测数据包 (`source_data`)
 
@@ -159,6 +175,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_source`
 - 来源： `w3c-dcat3`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_source_data)
+  - 上限：max(H_source_data)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 source_data
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -192,6 +216,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_energy_organization`
 - 来源： `gsf-sci110`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_organization_electricity)
+  - 上限：max(H_organization_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 organization_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 数据编制作业 (`compute_job`)
 
@@ -207,6 +239,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_provider`
 - 来源： `gsf-sci110`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_compute_job)
+  - 上限：max(H_compute_job)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 compute_job
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -240,6 +280,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_energy_validation`
 - 来源： `gsf-sci110`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_validation_electricity)
+  - 上限：max(H_validation_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 validation_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -273,6 +321,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_energy_sealing`
 - 来源： `gsf-sci110`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sealing_electricity)
+  - 上限：max(H_sealing_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 sealing_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -296,6 +352,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_original`
 - 来源： `un-cpc3-data`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：item
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -336,6 +400,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_device`
 - 来源： `gsf-sci110`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_logger_hardware)
+  - 上限：max(H_logger_hardware)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 logger_hardware
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -383,6 +455,7 @@ sync_with: pcr.en-US.md
 | calculate_energy | planning_electricity; observation_electricity; organization_electricity; validation_electricity; sealing_electricity | 可归属实测 kWh 乘以 3.6 换算为 MJ；保留阶段及供电接口。 | cp_energy; cp_energy_observation; cp_energy_organization; cp_energy_validation; cp_energy_sealing; kWh | MJ | gsf-sci110; nist-si-conversion |
 | calculate_original | all inventory rows | 阶段、供应商及来源拆分后，将可归属声明原件的非重复交换量汇总；输出恰好为 1 件。显式保留分子单位及上游份额。 | cp_original; cp_energy; cp_energy_observation; cp_energy_organization; cp_energy_validation; cp_energy_sealing; cp_source; cp_provider; cp_device | 每声明的参考流 | un-cpc3-data; gsf-sci110 |
 | calculate_metrics | 内容元数据 | 按声明规范记录实际完整性、有效及拒绝记录条数、字节大小和覆盖。这些表征内容，不将字节或记录转换为 MJ 或新增原件。 | cp_original; source and validation logs | 声明质量及内容指标 | w3c-dcat3; unece-gsbpm52; noaa-ghcnd |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

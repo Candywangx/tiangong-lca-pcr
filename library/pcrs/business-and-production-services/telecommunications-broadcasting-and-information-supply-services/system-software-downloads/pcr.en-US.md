@@ -115,6 +115,14 @@ Actual AC end-use, matched true development/service window and non-overlapping i
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_development_electricity)
+  - Upper: max(H_development_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for development_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Software developer laptop computer (`developer_laptop`)
 
@@ -220,6 +228,14 @@ Only actual provider-native development hours with project/team/resource and ful
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_suppliers`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_contract_development)
+  - Upper: max(H_contract_development)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for contract_development
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passenger rail transport service (`development_rail`)
 
@@ -250,6 +266,14 @@ Actual vehicle route/propulsion/occupancy, no full transport plus embedded fuel 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transport`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_development_road)
+  - Upper: max(H_development_road)
+  - Unit: vehicle-km
+  - Basis: Per reference flow, independently screened by qa_matched_records for development_road
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -283,6 +307,14 @@ Actual AC end-use, matched true development/service window and non-overlapping i
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_build_electricity)
+  - Upper: max(H_build_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for build_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Software build and test server (`build_server`)
 
@@ -373,6 +405,14 @@ Actual separate signing device only; hosted signing package substitutes embedded
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_signing_module)
+  - Upper: max(H_signing_module)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for signing_module
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -406,6 +446,14 @@ Actual AC end-use, matched true development/service window and non-overlapping i
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_distribution_electricity)
+  - Upper: max(H_distribution_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for distribution_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Software distribution origin server (`origin_server`)
 
@@ -436,6 +484,14 @@ Actual separate mirror/edge cache outside a complete CDN package. Use measured p
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cache_server)
+  - Upper: max(H_cache_server)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for cache_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Software release storage appliance (`release_storage`)
 
@@ -541,6 +597,14 @@ Actual provider-native build/sign/test job unit and configuration, including fai
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_suppliers`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_build_execution)
+  - Upper: max(H_build_execution)
+  - Unit: execution
+  - Basis: Per reference flow, independently screened by qa_matched_records for build_execution
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Reserved software delivery and support platform service (`reserved_platform`)
 
@@ -634,6 +698,14 @@ Actual AC end-use, matched true development/service window and non-overlapping i
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_receiving_electricity)
+  - Upper: max(H_receiving_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for receiving_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### System-software client desktop computer (`client_desktop`)
 
@@ -754,6 +826,14 @@ Actual fixed connection-hours/capacity/quality with justified software share and
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_suppliers`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fixed_access)
+  - Upper: max(H_fixed_access)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for fixed_access
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Software mobile data transport service (`mobile_access`)
 
@@ -769,6 +849,14 @@ Actual mobile provider-native GB/interface/quality and lifecycle, not allowance 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_suppliers`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_mobile_access)
+  - Upper: max(H_mobile_access)
+  - Unit: GB
+  - Basis: Per reference flow, independently screened by qa_matched_records for mobile_access
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Software mobile access reservation service (`mobile_reservation`)
 
@@ -877,6 +965,14 @@ Actual backup generator diesel from fuel balance, disjoint from purchased genera
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_backup_diesel)
+  - Upper: max(H_backup_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for backup_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water for software cooling (`cooling_water`)
 
@@ -892,6 +988,14 @@ Actual external makeup water, preserve whole solution mass and evidenced water-c
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_water)
+  - Upper: max(H_cooling_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane refrigerant (R134a) (`r134a_input`)
 
@@ -930,6 +1034,14 @@ Only externally transferred product with evidenced usable specification and reci
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `epa-refrigerant-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_product)
+  - Upper: max(H_r134a_product)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_product
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -947,6 +1059,14 @@ Waste solution transferred to identified external wastewater treatment only; dir
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_blowdown)
+  - Upper: max(H_cooling_blowdown)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_blowdown
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste R134a refrigerant for recovery (`r134a_waste`)
 
@@ -962,6 +1082,14 @@ Actual external waste batch for recovery, not the same batch as usable returned 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `epa-refrigerant-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_waste)
+  - Upper: max(H_r134a_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -979,6 +1107,14 @@ Actual fossil combustion to air measured or evidenced fuel-carbon balance; 44/12
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_combustion_co2)
+  - Upper: max(H_combustion_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for combustion_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Water vapour to air from cooling (`water_vapour`)
 
@@ -994,6 +1130,14 @@ Actual water-component evaporation to air, distinct from entrained liquid drift;
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_vapour)
+  - Upper: max(H_water_vapour)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_vapour
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Liquid water to air from cooling drift (`water_drift`)
 
@@ -1009,6 +1153,14 @@ Actual drift water-component kg to air; solutes need separate actual elementary 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_drift)
+  - Upper: max(H_water_drift)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_drift
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Liquid water to surface freshwater from cooling (`water_discharge`)
 
@@ -1024,6 +1176,14 @@ Actual evidenced direct release to surface freshwater in water-component kg, irr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_discharge)
+  - Upper: max(H_water_discharge)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_discharge
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane (R134a) to air (`r134a_air`)
 
@@ -1070,6 +1230,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_developer_laptop)
+  - Upper: max(H_retired_developer_laptop)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_developer_laptop
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired software developer desktop computer (`retired_developer_desktop`)
 
@@ -1085,6 +1253,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_developer_desktop)
+  - Upper: max(H_retired_developer_desktop)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_developer_desktop
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired software build and test server (`retired_build_server`)
 
@@ -1100,6 +1276,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_build_server)
+  - Upper: max(H_retired_build_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_build_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired system-software network test switch (`retired_test_switch`)
 
@@ -1115,6 +1299,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_test_switch)
+  - Upper: max(H_retired_test_switch)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_test_switch
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired database and system-software test storage appliance (`retired_test_storage`)
 
@@ -1130,6 +1322,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_test_storage)
+  - Upper: max(H_retired_test_storage)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_test_storage
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired embedded system-software test board (`retired_test_board`)
 
@@ -1145,6 +1345,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_test_board)
+  - Upper: max(H_retired_test_board)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_test_board
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired system-software test smartphone (`retired_test_phone`)
 
@@ -1160,6 +1368,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_test_phone)
+  - Upper: max(H_retired_test_phone)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_test_phone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired software code-signing hardware security module (`retired_signing_module`)
 
@@ -1175,6 +1391,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_signing_module)
+  - Upper: max(H_retired_signing_module)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_signing_module
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired software distribution origin server (`retired_origin_server`)
 
@@ -1190,6 +1414,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_origin_server)
+  - Upper: max(H_retired_origin_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_origin_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired software distribution cache server (`retired_cache_server`)
 
@@ -1205,6 +1437,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_cache_server)
+  - Upper: max(H_retired_cache_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_cache_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired software release storage appliance (`retired_release_storage`)
 
@@ -1220,6 +1460,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_release_storage)
+  - Upper: max(H_retired_release_storage)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_release_storage
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired software distribution site router (`retired_distribution_router`)
 
@@ -1235,6 +1483,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_distribution_router)
+  - Upper: max(H_retired_distribution_router)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_distribution_router
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired software distribution site Ethernet cable (`retired_site_cable`)
 
@@ -1250,6 +1506,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_site_cable)
+  - Upper: max(H_retired_site_cable)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_site_cable
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired system-software client desktop computer (`retired_client_desktop`)
 
@@ -1265,6 +1529,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_client_desktop)
+  - Upper: max(H_retired_client_desktop)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_client_desktop
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired system-software client laptop computer (`retired_client_laptop`)
 
@@ -1280,6 +1552,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_client_laptop)
+  - Upper: max(H_retired_client_laptop)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_client_laptop
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired system-software client server (`retired_client_server`)
 
@@ -1295,6 +1575,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_client_server)
+  - Upper: max(H_retired_client_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_client_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired system-software client smartphone (`retired_client_phone`)
 
@@ -1310,6 +1598,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_client_phone)
+  - Upper: max(H_retired_client_phone)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_client_phone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired system-software embedded client computer (`retired_client_embedded`)
 
@@ -1325,6 +1621,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_client_embedded)
+  - Upper: max(H_retired_client_embedded)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_client_embedded
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired software download external solid-state storage drive (`retired_external_drive`)
 
@@ -1340,6 +1644,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_external_drive)
+  - Upper: max(H_retired_external_drive)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_external_drive
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired software receiving premises router (`retired_client_router`)
 
@@ -1355,6 +1667,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_client_router)
+  - Upper: max(H_retired_client_router)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_client_router
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired structural steel for software facilities (`retired_site_steel`)
 
@@ -1370,6 +1690,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_site_steel)
+  - Upper: max(H_retired_site_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_site_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired concrete for software foundations (`retired_site_concrete`)
 
@@ -1385,6 +1713,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_site_concrete)
+  - Upper: max(H_retired_site_concrete)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_site_concrete
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired stationary lead-acid backup battery (`retired_backup_battery`)
 
@@ -1400,6 +1736,14 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_backup_battery)
+  - Upper: max(H_retired_backup_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_backup_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1442,6 +1786,7 @@ Matched asset/cohort only; measured native mass bridge and coherent calendar/eve
 | `calc_utilities` | backup_diesel; combustion_co2 | Fuel use=opening+external receipts-closing-external transfers - pre-combustion leakage and discard, reconciled to actual generator use. Diesel input=(fuel use + pre-combustion losses)×one share/D. FossilCO2=(measured stack kg OR fuel kg×evidenced fossil-carbon mass fraction×evidenced oxidation fraction×44/12)×one share/D; choose one method.44/12 follows CO2/C molecular-mass balance, not a sourced ITU default emission factor. Other actual combustion pollutants require separate cards/evidence. No fuel-plus-purchased-generated-electricity overlap. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission. | cp_utilities; cp_package | kg per reference flow | `itu-l1410-2024` |
 | `calc_cooling` | all cooling cards | For every water inlet/outlet/stock convert measured m3 once to solution kg by actual evidenced temperature/composition density>0, then component-water kg=solution kg×evidenced water fraction[0,1]. Water balance: component opening+all component inputs=component closing+vapour+liquid drift+water in treatment blowdown+direct-water discharge+other evidenced water outlets; all terms kg. Waste solution product/waste amount retains whole solution kg, not only water. Record every actual water/pollutant release irrespective of permit/compliance status, including unauthorized or accidental releases; compliance is separate metadata and cannot remove physical balance terms. Unknown amount/medium remains an explicit unresolved release/balance gap, never zero or an assumed freshwater destination. Pollutant/solute outputs and actual other receiving bodies need separate elementary cards; external-treatment wastewater is a waste transfer, not direct freshwater discharge. R134a release=opening equipment+cylinder stock+all external receipts/precharged imports-closing stock-external precharged exports-waste exports-usable-product exports-other evidenced external transfers. Factory precharge already represented in equipment manufacture LCI appears only as contained-charge stock movement, never a second R134a purchase; independently modelled missing charge must have evidence of equipment-stage non-overlap. External precharged equipment exports include only charge still inside equipment; separately recovered gas goes to usable-product OR waste bulk export once, not also that equipment export. Internal recovery/recharge cancels; classify every physical batch once. Each actual exchange×one share/D; negative/unclosed/unknown residual remains review, no default loss fractions/credits. | cp_cooling; cp_package | specific kg exchange per reference flow | `itu-l1410-2024`; `epa-refrigerant-2020` |
 | `calc_retirement` | retirement | First match asset/cohort and choose one mutually exclusive net-mass bridge: direct calibrated net batch kg; equipment Item(s)×matched measured kg/Item(s); physical site-cable m×matched measured kg/m; native steel/concrete/lead-acid stock kg directly. No fixed device weights, route/strand length substitute or double contained parts. Annual-equivalent lifecycle EOL: sum(net stock mass×actual resource-window calendar T/L×evidenced external-waste fate fraction×one share)/D, same slices/life as manufacture; it models eventual fate, not actual resource-window disposal. Keep usable recovery, in-situ/unrecovered and unknown fates separate, fractions reconciled to full stock fate. Actual dated W retirement ledger enters only with explicit coherent manufacturing/cohort/temporal reconciliation and measured event mass×fate×one share/D, no second T/L. Never add both modes or supplier-included EOL; zero actual retirements does not erase modelled lifetime EOL. Treatment destination and usable versus waste status require evidence. | cp_retirement; cp_assets; cp_package | each matched waste kg per reference flow | `itu-l1410-2024` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -110,6 +110,14 @@ This atomic exchange belongs to this process and is collected with cp_intake_pow
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_intake_power`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_intake_electricity)
+  - Upper: max(H_intake_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for intake_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -135,6 +143,14 @@ This atomic exchange belongs to this process and is collected with cp_transform_
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_transform_power`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_transform_electricity)
+  - Upper: max(H_transform_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for transform_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Rack-mounted server computer (`server_manufacture`)
 
@@ -167,6 +183,14 @@ This atomic exchange belongs to this process and is collected with cp_cloud; its
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_cloud`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud_compute)
+  - Upper: max(H_cloud_compute)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud_compute
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Accepted client-entrusted data compilation service (`subcontract_processing`)
 
@@ -182,6 +206,14 @@ This atomic exchange belongs to this process and is collected with cp_subcontrac
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_subcontract`
 - Sources: `un-cpc3-2025` `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_subcontract_processing)
+  - Upper: max(H_subcontract_processing)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for subcontract_processing
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -207,6 +239,14 @@ This atomic exchange belongs to this process and is collected with cp_quality_po
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_quality_power`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_quality_electricity)
+  - Upper: max(H_quality_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for quality_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer (`desktop_manufacture`)
 
@@ -247,6 +287,14 @@ This atomic exchange belongs to this process and is collected with cp_network; i
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_network`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_data_transmission)
+  - Upper: max(H_data_transmission)
+  - Unit: GB
+  - Basis: Per reference flow, independently screened by qa_matched_records for data_transmission
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -289,6 +337,14 @@ This atomic exchange belongs to this process and is collected with cp_support_po
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_support_power`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_electricity)
+  - Upper: max(H_support_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -312,6 +368,14 @@ This atomic exchange belongs to this process and is collected with cp_treatment;
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_desktop_shredding)
+  - Upper: max(H_desktop_shredding)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for desktop_shredding
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -333,6 +397,14 @@ This atomic exchange belongs to this process and is collected with cp_waste; its
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_desktop_waste)
+  - Upper: max(H_desktop_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for desktop_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -343,6 +415,7 @@ This atomic exchange belongs to this process and is collected with cp_waste; its
 | asset_and_stock | all relevant processes | For every original manufacture stage preserve original N0, finalized quantities with actual beneficiary cohort ID and Q, unique prior posting link and known quantity/vector basis, remaining unexpanded native R OR already expanded signed vector V. These portions are mutually exclusive; physical movement is nonexpandable after manufacture is posted/carried. Validate finite nonnegative N0,R,C,d, 0<=R<=N0, 0<=d<=C, reconciled original histories and finite signed V before EVERY branch. Valid d=0 draws nothing and preserves all state even C=0 with residual burden. Positive d requires C>0. Native draw D=R*d/C, R_next=R-D; carried draw D_V=V*d/C, V_next=V-D_V; both C_next=C-d. Known-zero burden bypasses division after validation and still reduces capacity for positive use. Prospective evidenced revisions change only remaining C and preserve N0, finalized history, R and V; retirement assigns residual R or V to evidenced final beneficiaries, never erases it. Do not settle a retirement branch and then reuse its asset. Physical stock opening+receipts+inbound returns=useful commissioning+process spoilage+irreversible unused loss+outbound returns+closing, on one compatible count or mass basis; include unused loss manufacture with its own eligible native or carried status, not use only. Prior manufacture posted to the reporting cohort remains in its cumulative total once, with zero new call; unknown historic beneficiary/vector makes the full total unavailable. Candidate conserved-ledger policy; no default lifetime. | `itu-l1410-2024` |
 | custody | all relevant processes | Keep waste designation/generation, storage, dispatch, receipt and completed treatment separate, preserving original generating cohort ID and original Q for old waste. For each interval onsite_close=onsite_open+new_generation-dispatch+A_site; transit_close=transit_open+dispatch-receipt+A_transit; operator_close=operator_open+receipt-completion+A_operator. Each signed adjustment is an actual measured return/transfer/loss with source/destination/direction/time and paired parent/segment IDs, exclusively base or adjustment; internal debits/credits cancel. Verify intermediate nonnegative compartments, external boundaries and explicit unknown fates, not total closure alone. Opening, returns and transfers create no new generation or manufacture. Supplier S must match actual completed input; receipt alone cannot call completed treatment. Never redispatch already received waste at final completion. Actual replaces matched forecast or posts a versioned delta once to historical Q. No lifetime waste-obligation shares; this is actual operational treatment with original responsibility. | `itu-l1410-2024` |
 | finite_event | all relevant processes | A finite contractual correction, verification, data return or deletion duty is an event register cp_followup tied to original cohort ID and Q, actual performing-process resource protocols, deadline and unique versioned settlement key. It is not a purchased support exchange or a durable lifetime share. Include actual internal work, preserve pending/scenario scope and replace only the matched unperformed remainder with incremental actuals once. | `itu-l1410-2024` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 

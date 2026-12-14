@@ -293,6 +293,14 @@ Meter actual inspection/repair/hygiene electricity; convert kWh × 3.6 to MJ; ap
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_care`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_care_electricity)
+  - Upper: max(H_care_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for care_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sodium dodecyl sulfate (`detergent`)
 
@@ -333,6 +341,14 @@ Only for an actually validated compatible cleaning/disinfection product; concent
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_care`
 - Sources: `cdc-equipment-2008`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ethanol)
+  - Upper: max(H_ethanol)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ethanol
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water (`care_water`)
 
@@ -353,6 +369,14 @@ Measure fresh external tap-water receipts, inherited clean-water stock and its p
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_care`
 - Sources: `cdc-equipment-2008`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_care_water)
+  - Upper: max(H_care_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for care_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polyester microfiber cleaning cloth (`cloth`)
 
@@ -465,6 +489,14 @@ Only actual solvent route; determine species-specific exhaust measurement or eth
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_care`
 - Sources: `cdc-equipment-2008`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ethanol_air)
+  - Upper: max(H_ethanol_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ethanol_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Living-plant care (`plants`)
 
@@ -491,6 +523,14 @@ Meter actual plant irrigation and measured drainage separately; species, substra
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_plants`
 - Sources: `rhs-houseplants`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_irrigation_water)
+  - Upper: max(H_irrigation_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for irrigation_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Coconut coir growing medium (`coir`)
 
@@ -531,6 +571,14 @@ Only if actual labelled fertiliser contains KNO3; quantify product fraction with
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_plants`
 - Sources: `rhs-houseplants`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_potassium_nitrate)
+  - Upper: max(H_potassium_nitrate)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for potassium_nitrate
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Alternating current (`plant_electricity`)
 
@@ -551,6 +599,14 @@ Only actual cultivation/storage lighting, pumping or attributable conditioning; 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_plants`
 - Sources: `rhs-houseplants`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_plant_electricity)
+  - Upper: max(H_plant_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for plant_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -589,6 +645,14 @@ Only actual object charging/operation and allocated rental infrastructure; inclu
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_use_electricity)
+  - Upper: max(H_use_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for use_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -612,6 +676,14 @@ Only actual object charging/operation and allocated rental infrastructure; inclu
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -643,6 +715,14 @@ Choose exactly one documented supplier-boundary mode under transport_modes: mode
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_logistics`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_loaded_transport)
+  - Upper: max(H_loaded_transport)
+  - Unit: t·km
+  - Basis: Per reference flow, independently screened by qa_matched_records for loaded_transport
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Empty road goods-vehicle travel (`empty_transport`)
 
@@ -683,6 +763,14 @@ Only actual single-use carton; weigh dry material and reconcile returned reusabl
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_logistics`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_carton)
+  - Upper: max(H_carton)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for carton
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Low-density polyethylene wrapping film (`film`)
 
@@ -741,6 +829,14 @@ Conditional service: extended-aeration activated-sludge biological treatment fol
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`; `epa-package-2000`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastewater_treatment)
+  - Upper: max(H_wastewater_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastewater_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Waste flows
 
@@ -771,6 +867,14 @@ Only actual discarded paper book generated. Record generation, origin beneficiar
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_paper)
+  - Upper: max(H_waste_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded digital camera (`waste_electronic`)
 
@@ -791,6 +895,14 @@ Only actual discarded digital camera generated. Record generation, origin benefi
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_electronic)
+  - Upper: max(H_waste_electronic)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_electronic
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded plant tissue (`waste_plant_tissue`)
 
@@ -811,6 +923,14 @@ Only actual discarded plant tissue generated. Record generation, origin benefici
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_plant_tissue)
+  - Upper: max(H_waste_plant_tissue)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_plant_tissue
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nutrient-bearing plant drainage wastewater (`waste_plant_drainage`)
 
@@ -831,6 +951,14 @@ Only actual nutrient-bearing plant drainage wastewater generated. Record generat
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `rhs-houseplants`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_plant_drainage)
+  - Upper: max(H_waste_plant_drainage)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_plant_drainage
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded EPDM crutch ferrule (`waste_rubber`)
 
@@ -851,6 +979,14 @@ Only actual discarded epdm crutch ferrule generated. Record generation, origin b
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_rubber)
+  - Upper: max(H_waste_rubber)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_rubber
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded steel violin string (`waste_steel`)
 
@@ -871,6 +1007,14 @@ Only actual discarded steel violin string generated. Record generation, origin b
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_steel)
+  - Upper: max(H_waste_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Detergent-bearing cleaning wastewater (`waste_wastewater`)
 
@@ -891,6 +1035,14 @@ Only actual detergent-bearing cleaning wastewater generated. Record generation, 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_wastewater)
+  - Upper: max(H_waste_wastewater)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded corrugated cardboard (`waste_cardboard`)
 
@@ -911,6 +1063,14 @@ Only actual discarded corrugated cardboard generated. Record generation, origin 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_cardboard)
+  - Upper: max(H_waste_cardboard)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_cardboard
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded LDPE wrapping film (`waste_ldpe`)
 
@@ -931,6 +1091,14 @@ Only actual discarded ldpe wrapping film generated. Record generation, origin be
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_ldpe)
+  - Upper: max(H_waste_ldpe)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_ldpe
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -977,6 +1145,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | water_supply_ledger | care_water | Maintain separate physical-water and upstream supply-posting ledgers. Opening clean water+fresh external receipts=unused clean return+dirty-discharge water+evaporation+closing stock; internal circulation appears only as an internal transfer, with zero new supply. By lot retain prior-posted and unposted carried vectors; newly attribute only unposted supply consumed/lost or an evidenced responsibility transfer. No wastewater subtraction or automatic return credit. Supply R must match actual fresh water and any inherited vector. | opening_water; fresh_receipts; unused_return; transferred_vector; dirty_water; evaporation; closing_water; reuse; prior_posts; cp_care | Closed water-component and supply-burden balances before Q | `ghg-product-2011` |
 | transport_modes | loaded_transport; empty_transport | Exactly one mode per fully identified route/source boundary. mode_complete: one verified complete loaded-service native n/R_complete×U_complete including actual empty legs, no separate empty post. mode_split: n_loaded/R_loaded×U_loaded_only+d_empty/R_empty×U_empty with excluded empty stages in loaded source. Allocate all co-load and failed journeys once before Q; source scope disjointness is required as well as physical-leg disjointness. | mode; source_scope; route_legs; cargo_tonnes; distance; R_complete; R_loaded; R_empty; beneficiary_shares; cp_logistics | One nonduplicated native transport expansion per mode | `ghg-product-2011` |
 | care_component_ledger | cloth; ferrule; string; battery | Only a proven reusable/long-lived care component uses independent native N0_c/R_c and U_Rc. n_rem_c=N0_c−n_hist_c; retain already-posted native/vector history; n_j_c=n_rem_c×w_j_c/K_c, K_c=sum compatible remaining beneficiary weights including assigned failed/idle burdens. Expand native n_j_c/R_c×U_Rc and divide once by its own Q_j. Revisions conserve prior posts and only redistribute unposted remainder; retirement posts residual once to original responsibility. N0_c=n_hist_c+sum new posts+n_remaining_c and the same vector identity must close. Single-event expendables use stock_ledger/event_ownership instead; already-posted stock is never manufactured again. | N0_c; R_c; U_Rc; n_hist_c; n_rem_c; K_c; w_j_c; Q_j; residual_c; cp_care_components | Care-owned native component allocation and remaining vector | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

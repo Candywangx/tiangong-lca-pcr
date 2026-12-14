@@ -107,6 +107,14 @@ Attributed metered design/office electricity, including actual internal rework; 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_design_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_design_electricity)
+  - Upper: max(H_design_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for design_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated woodfree printing paper (`paper_input`)
 
@@ -124,6 +132,14 @@ Actual net printing use plus attributed irreversible unused spoilage; chemical-p
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_input`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_input)
+  - Upper: max(H_paper_input)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer including monitor (`desktop_input`)
 
@@ -154,6 +170,14 @@ Actual provisioned/used instance-hour for the declared vCPU, memory, storage, re
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cloud_input`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud_input)
+  - Upper: max(H_cloud_input)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased district hot-water heat (`heat_input`)
 
@@ -169,6 +193,14 @@ Actual metered delivered heat allocated to office scope; match supply temperatur
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_input`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_heat_input)
+  - Upper: max(H_heat_input)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for heat_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -232,6 +264,14 @@ Metered field instrument/prototype/compression-rig electricity; apply electricit
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_test_electricity)
+  - Upper: max(H_test_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for test_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Potable mains tap water (`water_input`)
 
@@ -247,6 +287,14 @@ Metered actual tap water entering prototype/test activity; record actual supplie
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_input`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_input)
+  - Upper: max(H_water_input)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Portland cement CEM I (`cement_input`)
 
@@ -307,6 +355,14 @@ Actual purchased tests on identified specimens; compatible supplier must declare
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lab_input`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lab_input)
+  - Upper: max(H_lab_input)
+  - Unit: test
+  - Basis: Per reference flow, independently screened by qa_matched_records for lab_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -332,6 +388,14 @@ Actual post-test concrete specimen mass by origin; retain inherited sample histo
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concrete_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_concrete_waste)
+  - Upper: max(H_concrete_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for concrete_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent isopropanol cleaning solvent (`solvent_waste`)
 
@@ -347,6 +411,14 @@ Actual separately weighed spent solvent with measured composition, water/soil co
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_solvent_waste)
+  - Upper: max(H_solvent_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for solvent_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -366,6 +438,14 @@ Only species-specific measured air loss or a validated compartment balance with 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ipa_air`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ipa_air)
+  - Upper: max(H_ipa_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ipa_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Review, delivery and finite follow-up (`delivery`)
 
@@ -387,6 +467,14 @@ Actual internal review/correction/finite-event electricity linked by event ID to
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_followup_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -410,6 +498,14 @@ Actual internal review/correction/finite-event electricity linked by event ID to
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_engineering_output`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -427,6 +523,14 @@ Actual generated printed waste plus spoiled unused paper; keep original generati
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -450,6 +554,14 @@ Conditional actual hydropulping of accepted uncoated paper, from completed input
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_treatment)
+  - Upper: max(H_paper_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Clean concrete mechanical crushing service (`concrete_treatment`)
 
@@ -465,6 +577,14 @@ Conditional actual mechanical crushing/screening, completed clean hardened input
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concrete_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_concrete_treatment)
+  - Upper: max(H_concrete_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for concrete_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent isopropanol distillation recovery service (`solvent_treatment`)
 
@@ -480,6 +600,14 @@ Conditional actual distillation of operator-accepted spent isopropanol, complete
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_solvent_treatment)
+  - Upper: max(H_solvent_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for solvent_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -543,6 +671,7 @@ All rows require actual applicability and foreground evidence; no numeric rate, 
 | calc_asset_draw | desktop_input | Before every branch validate finite nonnegative N0,R,C,d, 0≤R≤N0, 0≤d≤C, reconciled history and finite signed B components. If d=0, post zero without division and retain R,B,C. For d>0 require C>0: valid R=0 (native branch) or all-zero B (carried branch) posts zero without division, but C_next=C-d. Otherwise use R_draw=R×d/C or B_draw=B×d/C once; R_next=R-R_draw or B_next=B-B_draw; C_next=C-d. Native/carried methods are alternatives. Reconcile N0=historical native-equivalent postings+R; capacity revision conserves remaining R/B and never rewrites history. Zero C with remaining burden requires evidenced revision before positive use/draw, or retirement settlement. | N0; histories; R; B; C; d | conserved remaining ledger | ghg-product-2011 |
 | calc_stock_balance | paper_input; solvent_input | Physical opening net of historical use + actual receipts = actual use + irreversible unused loss + closing physical stock; pair recovered transfers; reconcile manufacturing stage state independently. | lot masses; past consumption; state/vector | physical and manufacture ledgers | ghg-product-2011 |
 | calc_treatment_version | treatment | For a matched waste portion, actual completed burden replaces the same scenario; if old result remains, post actual minus old scenario as one versioned delta on original generating Q. Pending remainder remains pending, never marked complete by receipt. | portion; status; completion; version; original Q | actual/pending separation | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Synthetic non-unit closure examples
 

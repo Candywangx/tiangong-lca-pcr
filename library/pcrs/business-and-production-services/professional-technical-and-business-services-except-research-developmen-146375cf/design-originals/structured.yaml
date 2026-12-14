@@ -166,7 +166,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - gsf-sci-1-1-0
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_brief_electricity)"
+                upper: "max(H_brief_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for brief_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -202,7 +210,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - gsf-sci-1-1-0
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_development_electricity)"
+                upper: "max(H_development_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for development_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: sketch_paper
           role: "paper, woodfree, uncoated"
           name: "paper, woodfree, uncoated"
@@ -250,7 +266,15 @@ process_inventory:
               collection_protocol_id: cp_material
               source_ids:
                 - design-council-double-diamond
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_sketch_paper_waste)"
+                upper: "max(H_sketch_paper_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for sketch_paper_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         []
   - id: mockup
@@ -296,7 +320,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - gsf-sci-1-1-0
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_mockup_electricity)"
+                upper: "max(H_mockup_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for mockup_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -323,7 +355,15 @@ process_inventory:
               collection_protocol_id: cp_material
               source_ids:
                 - design-council-double-diamond
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_pla_scrap)"
+                upper: "max(H_pla_scrap)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for pla_scrap"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         []
   - id: proof
@@ -371,7 +411,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - gsf-sci-1-1-0
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_proof_electricity)"
+                upper: "max(H_proof_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for proof_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: proof_paper
           role: "paper, woodfree, uncoated"
           name: "paper, woodfree, uncoated"
@@ -419,7 +467,15 @@ process_inventory:
               collection_protocol_id: cp_material
               source_ids:
                 - design-council-double-diamond
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_proof_waste)"
+                upper: "max(H_proof_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for proof_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         []
   - id: verification
@@ -444,7 +500,15 @@ process_inventory:
               collection_protocol_id: cp_service
               source_ids:
                 - design-council-double-diamond
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_dimensional_report)"
+                upper: "max(H_dimensional_report)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for dimensional_report"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -480,7 +544,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - gsf-sci-1-1-0
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_mastering_electricity)"
+                upper: "max(H_mastering_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for mastering_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -505,7 +577,15 @@ process_inventory:
               collection_protocol_id: cp_original
               source_ids:
                 - un-cpc3-design-originals
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "item"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -647,6 +727,13 @@ dataset_production:
         - un-cpc3-design-originals
         - design-council-double-diamond
         - gsf-sci-1-1-0
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
   data_quality_requirements:
     - id: quality_original
       applies_to: "reference output"
@@ -718,7 +805,7 @@ data_sources:
     used_for: "Scoped product classification boundary; no scientific, study or publication approval"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4cafc7facbcde31897fcc3de2b544b6e2d7c39f9da96f060ae094bed17da3081"
+  source_sha256: "sha256:592caadb76643868e8465392572b7f94149ab52390d88f45f3b19cb7eec73cf0"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5525"
@@ -769,16 +856,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22904"
+    - unit_id: "normative_26811"
       family: "allocation"
       span:
         start:
-          offset: 22904
-          line: 450
+          offset: 26811
+          line: 530
           column: 1
         end:
-          offset: 24581
-          line: 458
+          offset: 28488
+          line: 538
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_project | iterations and multiple originals | Assign directly traceable tasks and supplies to their original first. Retain rejected alternatives supporting the completed design. Split independently delivered originals by measured causal work/resource records; reconcile shares to the whole pool. Count division is allowed only for demonstrated equivalent beneficiaries, not assumed equal designs or sale prices. An abandoned project without an output must be separately disclosed rather than silently removed. | un-cpc3-design-originals; design-council-double-diamond |\n| allocation_shared | electricity and infrastructure | Meter each job where possible. For shared supplies use a documented reservation/operation/idle ledger and measured load attribution; reconcile to facility meters. Do not turn CPU hours, stored GB or transferred GB into electricity without a measured device/provider relationship. Device inventory shares require observed reserved time/resources and evidenced device service life, with sensitivity and residual disclosure. | gsf-sci-1-1-0 |\n| allocation_inherited | reused design and research | Identify prior originals and purchased evidence; keep a source-to-beneficiary burden ledger. Separate additional version work from inherited work. A copy is not another original and no unsubstantiated lifetime copy count is a denominator. Retained prototype stock, sold physical prototypes and waste transfers require separate quantities and downstream boundaries; no automatic avoided-product credit. | un-cpc3-design-originals |\n\n"
       headings:
@@ -797,12 +884,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22904
-              line: 450
+              offset: 26811
+              line: 530
               column: 1
             end:
-              offset: 22944
-              line: 450
+              offset: 26851
+              line: 530
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -817,16 +904,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29604"
+    - unit_id: "normative_34399"
       family: "validation"
       span:
         start:
-          offset: 29604
-          line: 486
+          offset: 34399
+          line: 567
           column: 1
         end:
-          offset: 31199
-          line: 496
+          offset: 35994
+          line: 577
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_original | reference_product_original | Verify own-account design-concept asset, one complete version and all qualifiers; reject commissioned service, research result, software product or each license/copy counted as the original. | un-cpc3-design-originals |\n| validate_units | all inventory rows | Require linked protocols, identical per declared reference flow basis in both languages and traceable numerator units. Never infer design mass or traffic-to-energy conversion. | gsf-sci-1-1-0 |\n| validate_completeness | actual design routes | Incomplete route registers, unknown provider layers, unresolved physical supplies or unsupported direct releases block dataset completeness. A conditionally absent row needs occurrence evidence; mandatory internal design verification cannot be replaced by omitting the optional purchased report. | design-council-double-diamond |\n| validate_attribution | shared and inherited resources | Reconcile project stage pools, supplier/owned interfaces, asset allocation and beneficiary ledgers. Reject duplicated original burden, device inventory or electricity and unproven price allocation. | un-cpc3-design-originals; gsf-sci-1-1-0 |\n| validate_identity | selected flows | Recheck actual public identity, reference property and unit group; for elementary exchanges match origin and environmental subcompartment. Blank identities remain explicit candidate gaps and prevent a complete usable dataset claim until resolved. | un-cpc3-design-originals |\n\n"
       headings:
@@ -845,12 +932,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29604
-              line: 486
+              offset: 34399
+              line: 567
               column: 1
             end:
-              offset: 29626
-              line: 486
+              offset: 34421
+              line: 567
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -934,106 +1021,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_project"
       identity_kind: "explicit"
-      unit_id: "normative_22904"
+      unit_id: "normative_26811"
       source_span:
         start:
-          offset: 23017
-          line: 454
+          offset: 26924
+          line: 534
           column: 1
         end:
-          offset: 23599
-          line: 454
+          offset: 27506
+          line: 534
           column: 583
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared"
       identity_kind: "explicit"
-      unit_id: "normative_22904"
+      unit_id: "normative_26811"
       source_span:
         start:
-          offset: 23600
-          line: 455
+          offset: 27507
+          line: 535
           column: 1
         end:
-          offset: 24094
-          line: 455
+          offset: 28001
+          line: 535
           column: 495
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_inherited"
       identity_kind: "explicit"
-      unit_id: "normative_22904"
+      unit_id: "normative_26811"
       source_span:
         start:
-          offset: 24095
-          line: 456
+          offset: 28002
+          line: 536
           column: 1
         end:
-          offset: 24579
-          line: 456
+          offset: 28486
+          line: 536
           column: 485
     - pointer: "/validation_rules/0"
       rule_id: "validate_original"
       identity_kind: "explicit"
-      unit_id: "normative_29604"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 29699
-          line: 490
+          offset: 34494
+          line: 571
           column: 1
         end:
-          offset: 29969
-          line: 490
+          offset: 34764
+          line: 571
           column: 271
     - pointer: "/validation_rules/1"
       rule_id: "validate_units"
       identity_kind: "explicit"
-      unit_id: "normative_29604"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 29970
-          line: 491
+          offset: 34765
+          line: 572
           column: 1
         end:
-          offset: 30203
-          line: 491
+          offset: 34998
+          line: 572
           column: 234
     - pointer: "/validation_rules/2"
       rule_id: "validate_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_29604"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 30204
-          line: 492
+          offset: 34999
+          line: 573
           column: 1
         end:
-          offset: 30582
-          line: 492
+          offset: 35377
+          line: 573
           column: 379
     - pointer: "/validation_rules/3"
       rule_id: "validate_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_29604"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 30583
-          line: 493
+          offset: 35378
+          line: 574
           column: 1
         end:
-          offset: 30882
-          line: 493
+          offset: 35677
+          line: 574
           column: 300
     - pointer: "/validation_rules/4"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_29604"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 30883
-          line: 494
+          offset: 35678
+          line: 575
           column: 1
         end:
-          offset: 31197
-          line: 494
+          offset: 35992
+          line: 575
           column: 315
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1062,27 +1149,27 @@ normative_context:
           column: 182
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22904"
+      unit_id: "normative_26811"
       source_span:
         start:
-          offset: 22904
-          line: 450
+          offset: 26811
+          line: 530
           column: 1
         end:
-          offset: 22944
-          line: 450
+          offset: 26851
+          line: 530
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29604"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 29604
-          line: 486
+          offset: 34399
+          line: 567
           column: 1
         end:
-          offset: 29626
-          line: 486
+          offset: 34421
+          line: 567
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1091,5 +1178,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4cafc7facbcde31897fcc3de2b544b6e2d7c39f9da96f060ae094bed17da3081"
-  generated_content_sha256: "sha256:a1d9dcf3547f05b218ef2a72242bcb3a959fb89ac04b997753b6a0afcbde4281"
+    sha256: "sha256:592caadb76643868e8465392572b7f94149ab52390d88f45f3b19cb7eec73cf0"
+  generated_content_sha256: "sha256:4f7d1790c114d24c70306dec99862cbebb79e625dd16b08f612ab77e1cadf3ab"

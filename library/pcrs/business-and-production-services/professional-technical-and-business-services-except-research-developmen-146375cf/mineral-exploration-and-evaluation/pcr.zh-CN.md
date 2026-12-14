@@ -117,6 +117,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy`
 - 来源：`un-sna2008-exploration`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_planning_electricity)
+  - 上限：max(H_planning_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 planning_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：现场调查与采样（`survey`）
 
@@ -138,6 +146,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy`
 - 来源：`un-sna2008-exploration`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_survey_electricity)
+  - 上限：max(H_survey_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 survey_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 矿产远景地球物理调查报告 （`survey_report`）
 
@@ -153,6 +169,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_services`
 - 来源：`un-sna2008-exploration`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_survey_report)
+  - 上限：max(H_survey_report)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 survey_report
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：勘探钻探与试验工作（`drilling`）
 
@@ -174,6 +198,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy`
 - 来源：`un-sna2008-exploration`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_drilling_electricity)
+  - 上限：max(H_drilling_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 drilling_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油 （`diesel`）
 
@@ -189,6 +221,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material`
 - 来源：`un-sna2008-exploration`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel)
+  - 上限：max(H_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 勘探试验钻探完工报告 （`drilling_service`）
 
@@ -204,6 +244,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_services`
 - 来源：`un-sna2008-exploration`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_drilling_service)
+  - 上限：max(H_drilling_service)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 drilling_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水 （`tap_water`）
 
@@ -219,6 +267,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material`
 - 来源：`un-sna2008-exploration`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tap_water)
+  - 上限：max(H_tap_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 tap_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 水基钻井液 （`drilling_fluid`）
 
@@ -234,6 +290,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material`
 - 来源：`un-sna2008-exploration`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_drilling_fluid)
+  - 上限：max(H_drilling_fluid)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 drilling_fluid
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -251,6 +315,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
 - 来源：`un-sna2008-exploration`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_river_abstraction)
+  - 上限：max(H_river_abstraction)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 river_abstraction
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -270,6 +342,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste`
 - 来源：`un-sna2008-exploration`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cuttings)
+  - 上限：max(H_cuttings)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cuttings
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废水基勘探钻井液 （`spent_fluid`）
 
@@ -285,6 +365,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste`
 - 来源：`un-sna2008-exploration`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_fluid)
+  - 上限：max(H_spent_fluid)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_fluid
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -302,6 +390,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_emission`
 - 来源：`un-sna2008-exploration`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fossil_co2)
+  - 上限：max(H_fossil_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 fossil_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 二氧化氮 （`nitrogen_dioxide`）
 
@@ -338,6 +434,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy`
 - 来源：`jorc2012-reporting`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_analysis_electricity)
+  - 上限：max(H_analysis_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 analysis_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 矿产勘探样品化验报告 （`assay_report`）
 
@@ -353,6 +457,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_services`
 - 来源：`jorc2012-reporting`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_assay_report)
+  - 上限：max(H_assay_report)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 assay_report
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：解释与评价（`evaluation`）
 
@@ -374,6 +486,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy`
 - 来源：`un-sna2008-exploration`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_evaluation_electricity)
+  - 上限：max(H_evaluation_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 evaluation_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：原创信息完成与首次移交（`completion`）
 
@@ -395,6 +515,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy`
 - 来源：`un-sna2008-exploration`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_completion_electricity)
+  - 上限：max(H_completion_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 completion_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -414,6 +542,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_original`
 - 来源：`un-cpc3-exploration`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：item
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：设备制造分摊与勘探场地收尾（`infrastructure`）
 
@@ -465,6 +601,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_services`
 - 来源：`un-sna2008-exploration`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_closure_report)
+  - 上限：max(H_closure_report)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 closure_report
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -495,6 +639,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | project_aggregation | all inventory rows | 合计可归属这个原件且不重复的实测交换量，以每声明的参考流表示。共享实测份额先分配再合并；参考产出为 1 件。保留每种分子单位。 | cp_original; cp_energy; cp_material; cp_services; cp_waste; cp_emission; cp_water; cp_equipment | 每声明的参考流 | un-cpc3-exploration |
 | energy_conversion | all electricity rows | 将已记录的可归属电量乘以 3.6，以同一接口的兆焦表示。不对原件数量另作换算。 | cp_energy | MJ |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

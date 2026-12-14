@@ -166,6 +166,14 @@ Conditional in-house capital asset. Record N0 machines in exact configuration an
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `jrc-textile-services-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_washer)
+  - Upper: max(H_washer)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for washer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Actual cleaning, drying and finishing (`laundry`)
 
@@ -187,6 +195,14 @@ Use separate washing, drying and ironing line/batch meter differences; subtract 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `jrc-textile-services-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wash_electricity)
+  - Upper: max(H_wash_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for wash_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mains water (`water`)
 
@@ -202,6 +218,14 @@ Meter actual makeup water; recycled internal water is a separate internal balanc
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water`
 - Sources: `jrc-textile-services-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water)
+  - Upper: max(H_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased saturated steam (`steam`)
 
@@ -217,6 +241,14 @@ Only if purchased steam crosses boundary. Record metered mass, pressure, tempera
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steam`
 - Sources: `jrc-textile-services-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steam)
+  - Upper: max(H_steam)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for steam
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Natural gas (`gas`)
 
@@ -232,6 +264,14 @@ Only actual on-site combustion. Meter fuel volume corrected for stated condition
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel`
 - Sources: `jrc-textile-services-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_gas)
+  - Upper: max(H_gas)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for gas
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sodium carbonate, anhydrous (`carbonate`)
 
@@ -262,6 +302,14 @@ Conditional actual bleaching. Record consumed solution, concentration and solven
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chemical`
 - Sources: `jrc-textile-services-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_peroxide)
+  - Upper: max(H_peroxide)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for peroxide
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sodium linear alkylbenzene sulfonate (`surfactant`)
 
@@ -296,6 +344,14 @@ Measure discharged effluent, composition and retained moisture separately; link 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent`
 - Sources: `jrc-textile-services-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_effluent)
+  - Upper: max(H_effluent)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for effluent
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cotton lint waste (`lint`)
 
@@ -311,6 +367,14 @@ Only cotton lint actually captured. Weigh dry lint and moisture with source-lot 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lint`
 - Sources: `jrc-textile-services-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lint)
+  - Upper: max(H_lint)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for lint
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -328,6 +392,14 @@ Conditional on direct combustion. Use fuel-specific measured carbon balance incl
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission`
 - Sources: `jrc-textile-services-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co2)
+  - Upper: max(H_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Methane, fossil, to air (`ch4`)
 
@@ -343,6 +415,14 @@ Only verified unburnt methane or leakage. Use methane-specific concentration and
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission`
 - Sources: `jrc-textile-services-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ch4)
+  - Upper: max(H_ch4)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ch4
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Water vapour, to air (`water_vapour`)
 
@@ -358,6 +438,14 @@ Actual evaporation during washing/drying/ironing, from a measured moisture/water
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_evaporation`
 - Sources: `jrc-textile-services-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_vapour)
+  - Upper: max(H_water_vapour)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_vapour
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Issue, collection and service acceptance (`delivery`)
 
@@ -379,6 +467,14 @@ Supplier t.km representation only for loaded freight. For each leg use one verif
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_route`
 - Sources: `jrc-textile-services-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_truck)
+  - Upper: max(H_truck)
+  - Unit: t.km
+  - Basis: Per reference flow, independently screened by qa_matched_records for truck
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Empty road freight truck repositioning service (`empty_truck`)
 
@@ -394,6 +490,14 @@ Conditional mode V only: actual empty truck legs excluded from the selected supp
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_route`
 - Sources: `jrc-textile-services-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_empty_truck)
+  - Upper: max(H_empty_truck)
+  - Unit: vehicle.km
+  - Basis: Per reference flow, independently screened by qa_matched_records for empty_truck
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Low-density polyethylene film (`film`)
 
@@ -428,6 +532,14 @@ Output Q distinct accepted qualified linen availability obligations. Issue count
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_service`
 - Sources: `jrc-textile-services-2017`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Retirement and treatment obligation (`retirement`)
 
@@ -449,6 +561,14 @@ Only independently evidenced completed mechanical recycling of this material at 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treatment`
 - Sources: `jrc-textile-services-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cotton_recycle)
+  - Upper: max(H_cotton_recycle)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cotton_recycle
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -468,6 +588,14 @@ Exemplar only for actual retired cotton sheets. Weigh dry discarded mass, residu
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-textile-services-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_cotton)
+  - Upper: max(H_retired_cotton)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_cotton
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -512,6 +640,7 @@ All protocol aggregation cells declare the same reference basis; c_q, c_asset, c
 | `c_batch` | Actual laundry operations | For batch b, x_job = x_b × w_job/sum(w_all beneficiaries); sum shares = 1. Map jobs to obligations, retain all repeat passes, failures and idle. Total allocated x includes all relevant batches; do not divide by batch kg and then divide that intensity by Q without restoring job kg. | Batch totals; dry mass or supported route driver; job IDs | Allocated native batch inventory | `jrc-textile-services-2017` |
 | `c_units` | Electricity, water, chemical and mutually exclusive transport modes | MJ = kWh × 3.6; kg_water = m3 × measured kg/m3; active_kg = consumed formulation kg × verified mass fraction. Loaded tonne-km = linen kg/1000 × loaded leg km. Mode S uses supplier t.km only where verified boundary includes the represented empty-return/repositioning legs; no overlapping extra vehicle.km or expansion. Mode V uses loaded t.km with those empty legs excluded, plus empty_job_vehicle.km = actual_empty_leg_km × causal_job_weight; sum weights over all causing jobs = 1. Link each allocated native service/vector to original job obligations and divide by that compatible Q once. Alternative complete in-house expansion replaces overlapping service exchanges, never adds them. Empty payload never creates fictitious t.km and never erases actual vehicle.km. Unknown inclusion/driver is unresolved. Validate other enthalpy/calorific conversions against actual condition records | Actual meters/specifications; all leg distances/states; supplier S/V/expanded boundary evidence; complete causal weights and original Q bridge | Disjoint compatible native quantities before one Q normalization | `jrc-textile-services-2017` |
 | `c_waste` | Waste lots and existing stock | Opening + generated + received transfers = closing stored + dispatched + on-site treated + measured irreversible losses, with dispatch/receipt/completion subledgers preventing duplicate stage summation. Trace each downstream completion back to generating_Q. Existing stock consumption/loss posts only its carried R/vector plus new operation, not N0 again; irreversible unused R is reconciled. | Waste/item IDs; moisture; mass; stage dates; original Q; posted scenarios | Closed material and responsibility ledger | `jrc-textile-services-2017` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 The conservation and allocation equations are authored accounting requirements operationalized by the protocols, not empirical equations or thresholds copied from JRC. JRC supports the limited service decomposition, item tracking and line/batch record roles stated in Data Sources.
 

@@ -116,6 +116,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_creation_electricity)
+  - 上限：max(H_creation_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 creation_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 信息及图形制作工作站 (`creator_workstation`)
 
@@ -311,6 +319,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_sources`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_aerial_survey)
+  - 上限：max(H_aerial_survey)
+  - 单位：km2
+  - 基准：每参考流，按 qa_matched_records 独立核对 aerial_survey
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铁路旅客运输业务 (`creation_rail`)
 
@@ -341,6 +357,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transport`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_creation_road)
+  - 上限：max(H_creation_road)
+  - 单位：vehicle-km
+  - 基准：每参考流，按 qa_matched_records 独立核对 creation_road
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -374,6 +398,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_preparation_electricity)
+  - 上限：max(H_preparation_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 preparation_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 在线信息处理服务器 (`preparation_server`)
 
@@ -389,6 +421,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_preparation_server)
+  - 上限：max(H_preparation_server)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 preparation_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 在线源内容存储设备 (`preparation_storage`)
 
@@ -419,6 +459,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_sources`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_reserved_compute)
+  - 上限：max(H_reserved_compute)
+  - 单位：instance-h
+  - 基准：每参考流，按 qa_matched_records 独立核对 reserved_compute
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -452,6 +500,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_delivery_electricity)
+  - 上限：max(H_delivery_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 delivery_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 在线内容源站服务器 (`origin_server`)
 
@@ -482,6 +538,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cache_server)
+  - 上限：max(H_cache_server)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 cache_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 在线内容站点路由器 (`delivery_router`)
 
@@ -650,6 +714,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_client_electricity)
+  - 上限：max(H_client_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 client_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 在线内容接收台式电脑 (`client_desktop`)
 
@@ -878,6 +950,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 在线内容冷却自来水 (`cooling_water`)
 
@@ -893,6 +973,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷制冷剂（R134a） (`r134a_input`)
 
@@ -931,6 +1019,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`epa-refrigerant-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_product)
+  - 上限：max(H_r134a_product)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_product
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -948,6 +1044,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送回收的废R134a制冷剂 (`r134a_waste`)
 
@@ -963,6 +1067,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`epa-refrigerant-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_waste)
+  - 上限：max(H_r134a_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -980,6 +1092,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_combustion_co2)
+  - 上限：max(H_combustion_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 combustion_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却向空气排放的水蒸气 (`water_vapour`)
 
@@ -995,6 +1115,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_vapour)
+  - 上限：max(H_water_vapour)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_vapour
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却飘水向空气排放的液态水 (`water_drift`)
 
@@ -1010,6 +1138,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_drift)
+  - 上限：max(H_water_drift)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_drift
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却向地表淡水排放的液态水 (`water_discharge`)
 
@@ -1025,6 +1161,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_discharge)
+  - 上限：max(H_water_discharge)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_discharge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 向空气排放的1,1,1,2-四氟乙烷（R134a） (`r134a_air`)
 
@@ -1071,6 +1215,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_creator_workstation)
+  - 上限：max(H_retired_creator_workstation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_creator_workstation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役信息采访便携式电脑 (`retired_reporter_laptop`)
 
@@ -1086,6 +1238,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_reporter_laptop)
+  - 上限：max(H_retired_reporter_laptop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_reporter_laptop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役数字美术绘图板 (`retired_drawing_tablet`)
 
@@ -1101,6 +1261,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_drawing_tablet)
+  - 上限：max(H_retired_drawing_tablet)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_drawing_tablet
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役数字新闻及信息照相机 (`retired_news_camera`)
 
@@ -1116,6 +1284,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_news_camera)
+  - 上限：max(H_retired_news_camera)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_news_camera
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役全球卫星导航系统制图测量接收机 (`retired_survey_receiver`)
 
@@ -1131,6 +1307,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_survey_receiver)
+  - 上限：max(H_retired_survey_receiver)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_survey_receiver
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役在线信息处理服务器 (`retired_preparation_server`)
 
@@ -1146,6 +1330,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_preparation_server)
+  - 上限：max(H_retired_preparation_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_preparation_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役在线源内容存储设备 (`retired_preparation_storage`)
 
@@ -1161,6 +1353,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_preparation_storage)
+  - 上限：max(H_retired_preparation_storage)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_preparation_storage
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役在线内容源站服务器 (`retired_origin_server`)
 
@@ -1176,6 +1376,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_origin_server)
+  - 上限：max(H_retired_origin_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_origin_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役在线内容缓存服务器 (`retired_cache_server`)
 
@@ -1191,6 +1399,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_cache_server)
+  - 上限：max(H_retired_cache_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_cache_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役在线内容站点路由器 (`retired_delivery_router`)
 
@@ -1206,6 +1422,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_delivery_router)
+  - 上限：max(H_retired_delivery_router)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_delivery_router
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役在线内容站点以太网电缆 (`retired_site_cable`)
 
@@ -1221,6 +1445,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_site_cable)
+  - 上限：max(H_retired_site_cable)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_site_cable
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役在线内容接收台式电脑 (`retired_client_desktop`)
 
@@ -1236,6 +1468,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_client_desktop)
+  - 上限：max(H_retired_client_desktop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_client_desktop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役在线内容接收便携式电脑 (`retired_client_laptop`)
 
@@ -1251,6 +1491,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_client_laptop)
+  - 上限：max(H_retired_client_laptop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_client_laptop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役在线内容接收智能手机 (`retired_client_phone`)
 
@@ -1266,6 +1514,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_client_phone)
+  - 上限：max(H_retired_client_phone)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_client_phone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役在线内容接收平板电脑 (`retired_client_tablet`)
 
@@ -1281,6 +1537,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_client_tablet)
+  - 上限：max(H_retired_client_tablet)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_client_tablet
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役在线信息接口接收服务器 (`retired_machine_client`)
 
@@ -1296,6 +1560,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_machine_client)
+  - 上限：max(H_retired_machine_client)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_machine_client
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役在线内容场所路由器 (`retired_client_router`)
 
@@ -1311,6 +1583,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_client_router)
+  - 上限：max(H_retired_client_router)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_client_router
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役在线内容设施结构钢 (`retired_site_steel`)
 
@@ -1326,6 +1606,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_site_steel)
+  - 上限：max(H_retired_site_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_site_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役在线内容基础混凝土 (`retired_site_concrete`)
 
@@ -1341,6 +1629,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_site_concrete)
+  - 上限：max(H_retired_site_concrete)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_site_concrete
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役固定式铅酸备用蓄电池 (`retired_backup_battery`)
 
@@ -1356,6 +1652,14 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_backup_battery)
+  - 上限：max(H_retired_backup_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_backup_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1398,6 +1702,7 @@ UN CPC3.0 84399包括统计或其他信息，含流新闻，以及前述未包�
 | `calc_utilities` | backup_diesel; combustion_co2 | 燃料使用=期初+外部收入-期末-外部转出减燃前泄漏和报废量，核对实际发电机使用。柴油投入=(燃料使用+燃前损失)×一次份额/D。化石二氧化碳=(实测烟气千克或燃料千克×有据化石碳质量分数×有据氧化分数×44/12)×一次份额/D；择一方法。44/12由CO2/C分子质量平衡推导，不是有来源ITU默认排放因子。其他实际燃烧污染物须独立卡片/证据。不重复燃料加采购发电电力。 化石 CO2 行仅接收化石源净排放。按来源核算实际氧化为 CO2 的化石碳，折算后仅扣一次同源捕集量。实测量或因子已限定化石净排放时直接采用。对混合净烟气，以净 CO2 总质量乘有证据的净排放化石份额（0 至 1），生物源另列。不得直接套用燃料混配比、再次扣除捕集或重复分配。 各项按同一批次和质量基准互斥记录。燃烧因子仅适用于实际进入燃烧设备的燃料，按仪表核对。供应量含进料及燃前损失，已记供应负担不再计入。按实际去向另记泄漏或废物。实测排放与因子法择一。 | cp_utilities; cp_function | 每参考流千克 | `itu-l1410-2024` |
 | `calc_cooling` | 全部冷却卡 | 对全部水入口/出口/库存，实测立方米按实际有据温度/组成密度>0转溶液千克一次，再按水组分千克=溶液千克×有据水分数[0,1]转换。水平衡：组分期初+全部组分投入=组分期末+蒸气+液态飘水+送处理排污所含水+直接水排放+其他有据水出口；全部项为千克。废溶液产品/废物数量保留全溶液千克而非仅水。记录全部实际水/污染物释放，不论许可/合规状态，含未获准或意外释放；合规另作元数据，不得移除物理平衡项。未知数量/介质保持明确未解决释放/平衡缺口，绝不视零或假定淡水去向。污染物/溶质输出及实际其他受纳水体须独立基本流卡，外送处理废水是废物转移，不是直接淡水排放。R134a释放=设备加钢瓶期初库存+全部外部收入/预充带入-期末库存-外部预充带出-废物转出-可用产品转出-其他有据外部转移。设备制造LCI已含工厂预充仅作为内含充注库存变动，绝不作第二次R134a采购；独立建模缺失充注须设备阶段无重叠证据。外部预充设备带出仅含仍在设备内充注；单独回收气体仅按可用产品或废物散装转出一次，不再计该设备带出。内部回收/再充注相抵，各物理批次仅分类一次。各实际交换×一次份额/D；负数/未闭合/未知残差保持待审，不默认损失分数/收益。 | cp_cooling; cp_function | 每参考流具体千克交换 | `itu-l1410-2024`; `epa-refrigerant-2020` |
 | `calc_retirement` | retirement | 先匹配资产/群组，再选一个互斥净质量桥：直接校准批量净千克；设备Item(s)×匹配实测千克每件；实体站点电缆米×匹配实测千克每米；原生钢/混凝土/铅酸存量千克直接用。不采用固定设备重量、路线/纤芯长度替代或重复内含部件。年度等效生命周期寿命终结：Σ(净存量质量×实际资源窗口日历T/L×有据外部废物去向分数×一次份额)/D，变化片/寿命与制造相同；其建模最终去向，不是实际资源窗口处置。分离可用回收、原位/未回收及未知去向，分数核对至完整存量去向。实际有日期资源窗口退役台账仅在明确一致制造/群组/时间核对后进入，采用实测事件质量×去向×一次份额/D，不再乘T/L。绝不相加两模式或供应商已含寿命终结；实际无退役不消除建模全寿命寿命终结。处理接收方及可用/废物状态须有证据。 | cp_retirement; cp_assets; cp_function | 每参考流各匹配废物千克 | `itu-l1410-2024` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

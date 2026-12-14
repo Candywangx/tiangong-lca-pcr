@@ -106,6 +106,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_service_electricity)
+  - 上限：max(H_service_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 service_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式工作站制造提取（`desktop_workstation`）
 
@@ -140,6 +148,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_host`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_compute_hosting)
+  - 上限：max(H_compute_hosting)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 compute_hosting
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 网络传输（`network_transmission`）
 
@@ -212,6 +228,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -231,6 +255,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_unprinted_paper_waste)
+  - 上限：max(H_unprinted_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 unprinted_paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含墨废纸（`printed_paper_waste`）
 
@@ -248,6 +280,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_printed_paper_waste)
+  - 上限：max(H_printed_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 printed_paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：废物保管及处理（`p_waste`）
 
@@ -271,6 +311,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_pulping)
+  - 上限：max(H_paper_pulping)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_pulping
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已完成印刷废纸干式破碎（`paper_shredding`）
 
@@ -288,6 +336,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_shredding)
+  - 上限：max(H_paper_shredding)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_shredding
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 其他实际废物、墨水损失、排放、废设备及下游处理，在测量并由新增具体卡片表示前均为具名缺口。损失不自动等于排入空气。实际直接基本排放须有物种、环境介质及实测/模型基准；废物产生输出和直接排放的上游供应方调用次数为零。
 
@@ -343,6 +399,7 @@ sync_with: pcr.en-US.md
 | calc_custody | 废物流 | Site_next=O_site+G-D+J_site；transit_next=O_transit+D-R_receipt+J_transit；operator_next=O_operator+R_receipt-T+J_operator；逐一校验中间状态及配对调整 | O_site; O_transit; O_operator; G; D; R_receipt; T; J_site; J_transit; J_operator; 原始产生批组ID; 原始产生Q; 配对父记录ID; 分段ID; 记账键 | 三个分别守恒的保管余额 | ghg-product-2011 |
 | calc_settlement | 处理及有限义务 | 保留既有实际；增量实际向量仅替换匹配剩余预测范围/版本，或加实际减匹配预测差额一次；未匹配待履行范围保留 | 原始义务ID; 原始产生批组ID; 原始Q; 增量完成; 既有实际键; 匹配预测版本及范围; 待履行范围; 预测向量; 实际向量; 唯一结算键; 资源链接 | 不重复累积完成量的版本化实际/待履行结果 | ghg-product-2011 |
 | calc_result | 合格投入量及批组结果 | Y=(sum(q_j/S_j*E_supplier_j)+V_carried+E_direct+E_prior)/Q；q_j不含输出及已结算/结转原生移动；E_prior纳入报告批组既有记账一次；参考产出=1 | q_j; S_j; E_supplier_j; V_carried; E_direct; E_prior; 原始批组ID; 原始Q | 每一参考服务环境向量；原生交换仍可分别检查 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 求和只覆盖合格上游投入。每个向量分量保留身份、单位、环境介质及供应方范围。环境向量可有符号，原生物理量不能。显示q/Q只是等效报告视图，不能在calc_result之前重复归一化。供应方因子或历史未知时，累积结果不可得，不能当作零。
 

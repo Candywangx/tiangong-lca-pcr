@@ -196,6 +196,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_prepare`
 - 来源: `ghg-product-2011`, `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paint)
+  - 上限：max(H_paint)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paint
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -246,6 +254,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_waste_prepare`
 - 来源: `ghg-product-2011`, `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_concrete)
+  - 上限：max(H_waste_concrete)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_concrete
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -274,6 +290,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_meter`
 - 来源: `ghg-product-2011`, `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electricity)
+  - 上限：max(H_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 天然气 （`natural_gas`）
 
@@ -294,6 +318,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_fuel`
 - 来源: `ghg-product-2011`, `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_natural_gas)
+  - 上限：max(H_natural_gas)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 natural_gas
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水 （`water`）
 
@@ -314,6 +346,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_meter`
 - 来源: `ghg-product-2011`, `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water)
+  - 上限：max(H_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷 （`r134a`）
 
@@ -384,6 +424,14 @@ R134a设备实际维保时有条件纳入; 随已充注设备进口的调试充�
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_waste_hold`
 - 来源: `ghg-product-2011`, `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastewater)
+  - 上限：max(H_wastewater)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的废1,1,1,2-四氟乙烷 （`waste_r134a`）
 
@@ -404,6 +452,14 @@ R134a设备实际维保时有条件纳入; 随已充注设备进口的调试充�
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_refrigerant`
 - 来源: `ghg-product-2011`, `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_r134a)
+  - 上限：max(H_waste_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -426,6 +482,14 @@ R134a设备实际维保时有条件纳入; 随已充注设备进口的调试充�
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_fuel`
 - 来源: `ghg-product-2011`, `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_co2_air)
+  - 上限：max(H_co2_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 co2_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 化石甲烷，排入空气 （`methane_air`）
 
@@ -446,6 +510,14 @@ R134a设备实际维保时有条件纳入; 随已充注设备进口的调试充�
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_fuel`
 - 来源: `ghg-product-2011`, `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_methane_air)
+  - 上限：max(H_methane_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 methane_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷，排入空气 （`r134a_air`）
 
@@ -466,6 +538,14 @@ R134a设备实际维保时有条件纳入; 随已充注设备进口的调试充�
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_refrigerant`
 - 来源: `ghg-product-2011`, `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_air)
+  - 上限：max(H_r134a_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：营销、尽职调查及交割支持 （`trade`）
 
@@ -592,6 +672,14 @@ R134a设备实际维保时有条件纳入; 随已充注设备进口的调试充�
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_trip`
 - 来源: `ghg-product-2011`, `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_bus_travel)
+  - 上限：max(H_bus_travel)
+  - 单位：passenger*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 bus_travel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -638,6 +726,14 @@ R134a设备实际维保时有条件纳入; 随已充注设备进口的调试充�
 - 证据类型: 方法公式（`method_formula`）
 - 采集协议: `cp_completion`
 - 来源: `ghg-product-2011`, `rics-wlca-2024`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -692,6 +788,7 @@ R134a设备实际维保时有条件纳入; 随已充注设备进口的调试充�
 | calc_digital | cloud_cpu; cloud_storage; cloud_network | B_cpu=已配置vCPU*dt_s/3600的积分; 忙碌及闲置划分已配置量而不是相加。B_storage=已配置字节/10^9*dt_s/3600的积分; 复制／使用容量按实际供应方基准仅计一次。B_network=互异传输字节/10^9; GiB按2^30/10^9换算。遵守准确日历计费端点。带宽*时间预留为独立原生产品并须匹配供应方R; 零流量不取消实际预留容量，价格折扣不等于预留。未预分配时归属一次; 分母保留提供者闲置／其他受益容量。先calc_stage再Q后calc_vector。 | cp_digital; 原始时间戳; 容量／字节; 分配标志; 来源R／单位 | Q前独立原生vCPU*h、GB*h、GB的B | ghg-product-2011 |
 | calc_trip | bus_travel | 来源为旅客公里时，B_bus=sum旅客公里*销售目的份额一次; 来源已归属个人时绕过乘员分配。来源为车辆公里时，在匹配旅客公里前，采用与客运数据集乘员／参考量一致且有明确记录的换算; 自有车清单保持车辆公里或燃料基准并独立设行。不得再将旅客公里乘／除乘员率，也不得重复计算采购运输中的燃料。纳入必要参与者的增量出行及失败看房; 排除的反事实活动须有证据。应用calc_stage。 | cp_trip; 来源距离类型; 目的; 乘员／参考量; 供应方范围 | 原生实际旅客距离B或另行建模车辆距离 | ghg-product-2011 |
 | calc_land | land_transform; land_occupation | 转换B为实际变化m2，跟踪前／后土地流及来源既往覆盖; 权属出售不产生转换。占用B=sum实际类别特定归属面积m2*裁剪经过秒数/该日历年秒数，跨年时分段。空置持有附属土地仍被实物占用时纳入; 细分将全部权益及共享场地面积计一次。来源已含土地／场地工程不再加入。农林生产及买方未来占用为另行声明的功能。仅有面积不能推得表征因子、碳储量效应或生物多样性结果。应用calc_stage。 | cp_land_prepare; cp_land_hold; 原始地图; 实际利用／变化; 全部权益; 日历端点; 来源范围 | 独立原生转换m2及占用m2*year的B，不暗含影响因子 | rics-wlca-2024; ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 上述台账方程、阶段所有权和未入账继承约定为本PCR的显式方法设计; 来源支持其功能／边界／分配原则，不表示来源逐字规定这些数值公式。复杂代数仍须人工复核。
 

@@ -125,6 +125,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_origin`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_seismic)
+  - Upper: max(H_seismic)
+  - Unit: km
+  - Basis: Per reference flow, independently screened by qa_matched_records for seismic
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Mineral exploration core drilling service (`borehole`)
@@ -141,6 +149,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_origin`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_borehole)
+  - Upper: max(H_borehole)
+  - Unit: m
+  - Basis: Per reference flow, independently screened by qa_matched_records for borehole
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Rock core geochemical assay service (`assay`)
@@ -157,6 +173,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_origin`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_assay)
+  - Upper: max(H_assay)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for assay
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Alternating current (`origin_electricity`)
@@ -173,6 +197,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_origin`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_origin_electricity)
+  - Upper: max(H_origin_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for origin_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Diesel fuel (`field_diesel`)
@@ -189,6 +221,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_field`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_field_diesel)
+  - Upper: max(H_field_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for field_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Process water (`field_water`)
@@ -205,6 +245,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_field`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_field_water)
+  - Upper: max(H_field_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for field_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Bentonite powder (`bentonite`)
@@ -221,6 +269,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_field`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_bentonite)
+  - Upper: max(H_bentonite)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for bentonite
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Core drilling rig (`drill_asset`)
@@ -237,6 +293,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_field`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_drill_asset)
+  - Upper: max(H_drill_asset)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for drill_asset
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ##### Waste flows
@@ -268,6 +332,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_field`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_drilling_mud)
+  - Upper: max(H_drilling_mud)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for drilling_mud
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ##### Elementary flows
@@ -287,6 +359,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_field`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fossil_co2)
+  - Upper: max(H_fossil_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fossil_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ### Process: Grant verification and delivery (`grant`)
@@ -312,6 +392,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_grant`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_incoming_right)
+  - Upper: max(H_incoming_right)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for incoming_right
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Alternating current (`grant_electricity`)
@@ -328,6 +416,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_grant`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_grant_electricity)
+  - Upper: max(H_grant_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for grant_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Data archive server (`server_asset`)
@@ -374,6 +470,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_grant`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: item
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ##### Waste flows
@@ -393,6 +497,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_grant`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_weee)
+  - Upper: max(H_weee)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for weee
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ##### Elementary flows
@@ -421,6 +533,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_support`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_electricity)
+  - Upper: max(H_support_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Passenger rail transport service (`rail`)
@@ -496,6 +616,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_server_treatment)
+  - Upper: max(H_server_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for server_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ##### Waste flows
@@ -515,6 +643,14 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_received_mud)
+  - Upper: max(H_received_mud)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for received_mud
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ##### Elementary flows
@@ -567,6 +703,7 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 | species_balance | fossil_co2 | CO2 = burned_fuel_kg × measured_fossil_carbon_fraction × oxidized_fraction ×44/12 only with reconciled retained/exported carbon. CH4/N2O/NOx must not copy this formula; require species-specific source/model and cards. | burned_fuel_kg; fossil_carbon_fraction; oxidized_fraction; retained_exported_carbon | kg fossil CO2 to air | ghg-product-2011 |
 | waste_settlement | end | generated+pending_open=completed_input+pending_close+pretreatment_loss; pending sums producer/transit/operator (including unfinished in-process input equivalents)/other named custodians; deduct only evidenced species/route-specific pre-treatment losses. completed_input is kg input to completed treatment. Separately reconcile completed_input+auxiliary_inputs=residues+species_releases+other_outputs without deducting internal transformation loss again. Expand supplier completed_input/R retaining original share/Q; do not add internal releases already included in its vector. | generated_kg; pending_producer_open_kg; pending_producer_close_kg; pending_transit_open_kg; pending_transit_close_kg; pending_operator_open_input_kg; pending_operator_close_input_kg; pending_other_open_kg; pending_other_close_kg; completed_input_kg; pretreatment_loss_kg; transformation_auxiliary_input_kg; transformation_residue_output_kg; transformation_species_outputs_kg; transformation_other_outputs_kg; supplier_R; original_Q | actual/pending/scenario separately | ghg-product-2011 |
 | final_normalization | all processes | I=(sum(B_allocated)+direct_species_allocated)/Q; already expanded carried vectors are not divided by supplier R; divide all terms by the same Q once. | B_allocated; direct_species_allocated; Q | inventory per 1 item licence | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 
 ### Synthetic conservation example

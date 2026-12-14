@@ -133,6 +133,14 @@ p01–p05 的实际资源按下述过程协议归属；共享资源在 p06 统�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p02_research`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_p02_market_study)
+  - 上限：max(H_p02_market_study)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 p02_market_study
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -169,6 +177,14 @@ p01–p05 的实际资源按下述过程协议归属；共享资源在 p06 统�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p03_strategy`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_p03_subconsulting)
+  - 上限：max(H_p03_subconsulting)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 p03_subconsulting
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -205,6 +221,14 @@ p01–p05 的实际资源按下述过程协议归属；共享资源在 p06 统�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p04_prototype`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_p04_paperboard)
+  - 上限：max(H_p04_paperboard)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 p04_paperboard
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -232,6 +256,14 @@ p01–p05 的实际资源按下述过程协议归属；共享资源在 p06 统�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p04_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_p04_board_waste)
+  - 上限：max(H_p04_board_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 p04_board_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -302,6 +334,14 @@ p01–p05 的实际资源按下述过程协议归属；共享资源在 p06 统�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p05_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_p05_paper_waste)
+  - 上限：max(H_p05_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 p05_paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -328,6 +368,14 @@ p01–p05 的实际资源按下述过程协议归属；共享资源在 p06 统�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p06_energy`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_p06_electricity)
+  - 上限：max(H_p06_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 p06_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 托管研究工作区（`p06_cloud`）
 
@@ -362,6 +410,14 @@ p01–p05 的实际资源按下述过程协议归属；共享资源在 p06 统�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p06_asset`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_p06_laptop)
+  - 上限：max(H_p06_laptop)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 p06_laptop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 可归属办公用水（`p06_water`）
 
@@ -379,6 +435,14 @@ p01–p05 的实际资源按下述过程协议归属；共享资源在 p06 统�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p06_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_p06_water)
+  - 上限：max(H_p06_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 p06_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已完成纸板回收处理（`p06_board_recycling`）
 
@@ -396,6 +460,14 @@ p01–p05 的实际资源按下述过程协议归属；共享资源在 p06 统�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p06_board_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_p06_board_recycling)
+  - 上限：max(H_p06_board_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 p06_board_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已完成讲义回收处理（`p06_paper_recycling`）
 
@@ -413,6 +485,14 @@ p01–p05 的实际资源按下述过程协议归属；共享资源在 p06 统�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p06_paper_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_p06_paper_recycling)
+  - 上限：max(H_p06_paper_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 p06_paper_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -436,6 +516,14 @@ p01–p05 的实际资源按下述过程协议归属；共享资源在 p06 统�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p06_acceptance`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -488,6 +576,7 @@ p01–p05 的实际资源按下述过程协议归属；共享资源在 p06 统�
 | `c_asset` | p06_laptop | 对相容供应原生参考仅一次 B0 = (N0 / R_s) × V_s，与工时容量 C0/C_rem 无关。逐阶段 s = 实际归属工时 / C_rem；分别分配 s × 原生余量和 s × 向量余量，保留全部历史记账 H。退役时 residual_j = 有证据收受权重_j × 剩余原生量/向量；全部原受益者权重之和为 1。以结算 ID 按各收受者原 Q_j 结算一次；零产出失败/闲置责任保留且不作除法。旧记账 + 本期全部受益者记账 + 剩余 + 唯一退役结算 = 原始原生量/向量总量。实体保管独立。 | N0；R_s；V_s；B0；C0/C_rem；H；原受益者/Q；权重；结算 ID；cp_p06_asset | 可追溯归属原生量/独立向量 | `ghg-product-2011` |
 | `c_waste` | p04_board_waste; p05_paper_waste; p06_board_recycling; p06_paper_recycling | 逐个原始废物批次保留产生群组、有限正值原始 Q，统一采用区间 [t0,t1) 及声明的兼容材料/水分/投入基准。G_store、T_transit、O_pending 分别为互斥的产生方存放、在途及运营方待完成状态。核对 G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G；T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T；O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O。每笔直接转移、拒收、退回及处理前损失均须有日期、事件编号和明确方向：运营方经在途退回时先记 O 的 other_out/T 的 other_in，再记 T 的 return_received_G/G 的 return_received_G。运营方直接退至产生方时改以 O 的 other_out/G 的 other_in 配对；产生方直接交付运营方时以 G 的 other_out/O 的 other_in 配对。专用 dispatch、receipt 或 return_received_G 事件不能再计入 other_in/other_out。各 other_out 分列配对内部转移、真实边界外流及有独立证据的处理前损失，保留具体去向和持续责任。内部配对转移仅抵销一次后才合并：total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss，分别为总期初、产生、外部转入、总期末、完成投入、外部转出及处理前损失。毛额重复发运/接收不是新增产生或完成。库存及实际流量须有限非负；有符号未知残差单列为阻断缺口，不能推为空气、完成投入或补平数量。completed_input 是确实完成所指明操作的原始投入，不是接收量、预处理损失或回收产品产量。部分加工改变实物组成时，O_pending 采用有据原始投入状态当量，含未完成加工份额，与实测实物存量分开；未解决换算阻断闭合。另核对实际处理过程：实物期初+实际投料+辅助水+各其他物料投入=实物期末+产品+残渣+物种专属释放/损失，采用匹配的质量/组分/水分基准；能量保留自身单位。本区间投料可以不同于完成投入。处理产品、残渣和释放不额外作为处理前损失或从待完成状态二次扣除，供应方已覆盖释放不重复记。只有从同批有据零期初起点覆盖整个累计区间，才可省略期初；仅含正向流的简式还要求无反向或其他流。保管、情景替换及转出后续义务均保留原始 Q；连续下游阶段不得重复增加同一所指操作的完成量。 实际与待完成/情景分别保留，实际仅替换匹配预测或记一次差额，不得并加；只有有据完成量才按自身正值兼容参考数量调用处理供应方并按原始 Q 归一化一次。 | 三类保管台账；处理期初/期末与在制/已处理库存；投料/辅助投入；组分/物种/水分；完成凭证；原 Q；事件/版本；原批次/Q；统一区间及材料/水分/投入基准；G/T/O期初期末；产生；dispatch_G；receipt_O；return_received_G；各有方向other_in/out及事件/对方编号；内部/外部分类；处理前损失及有据去向；实际完成；过程投料/库存/辅助投入输出；原始投入换算；未解决残差 | 可追溯归属原生量/独立向量 | `ghg-product-2011` |
 | `c_events` | p06_electricity; p06_cloud; p06_board_recycling; p06_paper_recycling | 对一个事件/有限区间逐原生单位保留情景版本量 n_prev 及已记向量 B_prev。按相容供应 R_s/V_s 仅一次展开实际 n_act：B_act = (n_act/R_s) × V_s。可将同范围 n_prev/B_prev 替换为 n_act/B_act，或按引用被替代记账的结算 ID 仅记一次差额 (n_act-n_prev, B_act-B_prev)，两者不能同时做。原先未记的实际以前记零处理。结算前按子事件 ID 拆分完成与剩余区间；已确认实际部分与待办情景部分分开，并分别按原 Q 归一化。重复读取同一完成记录新增零。供应方/路线改变须先核对范围/参考再作向量差额，不同原生单位不得相减。 | 事件/区间/原 Q；原生量/单位；R_s/V_s；前记；实际；结算 ID；cp_p06_events | 独立实际、待办及唯一差额登记 | `ghg-product-2011` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 
 ### 数据质量要求

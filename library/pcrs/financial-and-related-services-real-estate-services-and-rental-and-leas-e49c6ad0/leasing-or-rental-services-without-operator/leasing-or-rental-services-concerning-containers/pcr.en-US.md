@@ -311,6 +311,14 @@ actual cleaning or test water, including tank changeover.
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wash_water)
+  - Upper: max(H_wash_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wash_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sodium hydroxide (`detergent`)
 
@@ -421,6 +429,14 @@ Conditional candidate only when the actual documented plant uses sulfuric-acid n
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wash_treat)
+  - Upper: max(H_wash_treat)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wash_treat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hazardous mineral-oil residue incineration service (`oil_treat`)
 
@@ -436,6 +452,14 @@ actual incineration of matching oil_residue with downstream ash coverage; other 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_oil_treat)
+  - Upper: max(H_oil_treat)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for oil_treat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -455,6 +479,14 @@ Actual measured dispatched aqueous sodium-hydroxide washing wastewater; record w
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wash_waste)
+  - Upper: max(H_wash_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wash_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mineral-oil tank-cleaning residue (`oil_residue`)
 
@@ -470,6 +502,14 @@ only evidenced mineral-oil previous cargo; customer cargo product is outside, ac
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_oil_residue)
+  - Upper: max(H_oil_residue)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for oil_residue
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Attributable operation (`p_use`)
 
@@ -491,6 +531,14 @@ actual refrigeration, heating, tests or auxiliary electric consumption; customer
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ec-reefer-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity)
+  - Upper: max(H_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel fuel (`diesel`)
 
@@ -506,6 +554,14 @@ actual self-powered refrigeration genset use only; purchased operated transport 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -525,6 +581,14 @@ measured net fossil CO2 exhaust or reconciled oxidized carbon calculation.
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co2)
+  - Upper: max(H_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Methane, fossil (`methane`)
 
@@ -540,6 +604,14 @@ actual combustion methane.
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_methane)
+  - Upper: max(H_methane)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for methane
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Carbon monoxide, fossil (`co`)
 
@@ -585,6 +657,14 @@ actual PM2.5; do not substitute total particulate matter.
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pm)
+  - Upper: max(H_pm)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pm
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane, air (`ref_air`)
 
@@ -621,6 +701,14 @@ Conditional candidate only for documented electric-arc-furnace remelting of the 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_scrap_treat)
+  - Upper: max(H_scrap_treat)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for scrap_treat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polyurethane foam hazardous-waste incineration service (`foam_treat`)
 
@@ -636,6 +724,14 @@ only actual appropriate incineration with blowing-agent destruction/residual cov
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_foam_treat)
+  - Upper: max(H_foam_treat)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for foam_treat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste electronic controller dismantling service (`controller_treat`)
 
@@ -651,6 +747,14 @@ actual matching electronic waste dismantling with downstream recovery/residue co
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_controller_treat)
+  - Upper: max(H_controller_treat)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for controller_treat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R134a refrigerant reclamation service (`ref_treat`)
 
@@ -685,6 +789,14 @@ actual measured dispatch; stainless tank scrap needs a separate steel-grade card
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_scrap)
+  - Upper: max(H_scrap)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for scrap
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polyurethane insulation foam waste (`foam`)
 
@@ -700,6 +812,14 @@ actual separated polyurethane insulation; blowing agent fate separately identifi
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_foam)
+  - Upper: max(H_foam)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for foam
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded refrigeration electronic controller (`controller_waste`)
 
@@ -715,6 +835,14 @@ actual electronic controller dispatch.
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_controller_waste)
+  - Upper: max(H_controller_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for controller_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R134a for external treatment (`ref_waste`)
 
@@ -730,6 +858,14 @@ actual non-emitted R134a sent to licensed matching route; internal recovered reu
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ref_waste)
+  - Upper: max(H_ref_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ref_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Depot and administration (`p_admin`)
 
@@ -766,6 +902,14 @@ actual depot/administration electricity excluding p_use meters.
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_admin`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_power)
+  - Upper: max(H_office_power)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cloud computing service, virtual machine hour (`cloud`)
 
@@ -781,6 +925,14 @@ actual rental-administration cloud service with positive compatible supplier ref
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_admin`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud)
+  - Upper: max(H_cloud)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Road passenger transport service by bus (`travel`)
 
@@ -815,6 +967,14 @@ reference output of one qualified container duty for24h, not a physical box sale
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_admin`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -850,6 +1010,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | phase_example | p_asset; p_admin | Synthetic only: original N0=2items, historic posting0.8item leaves fraction f=0.6. Revised phase capacity from2assets*300remaining days=600asset-days; beneficiary d=2assets*45days=90asset-days gives B=2*0.6*90/600=0.18item. Other beneficiaries360 and idle/failure150asset-days sum600; total phase postings1.2item, residual0. No subtraction of historical0.8 from this1.2 again. With supplier original R=2items use0.18/2*V; then for this beneficiary Q=90 qualified packages divide90 once. For original depot-area supplier use full original area reference, never target attributed area. | N0, historic postings, measured remaining asset count and days | Conserved native B; separately expanded I |  |
 | stock_example | Refrigerant child lots | Synthetic R134a only, not empirical defaults: U_open=0, unposted receipt12kg; gross_issue5kg, unused_return1kg, staged_open=staged_close=0 and no staged loss give paired U->E charge4kg, not5kg. Independently evidenced U_air0.2kg and irreversible non-emitted U_dispatch0.3kg give U_close=12-4-0.2-0.3=7.5kg unposted. E_open2kg prior-posted, direct_external_charge1kg unposted, paired G->E reuse1.5kg prior-posted and charged_equipment_in0.8kg prior-posted give E inputs9.3kg; paired E->G recovery2kg, E_air0.4kg, charged_equipment_out0.6kg and E_dispatch0.3kg leave E_close6kg. G_open1kg prior-posted+paired recovery2kg+recovered_external_in0.5kg prior-posted, minus paired reuse1.5kg, G_air0.1kg, recovered_external_out0.3kg and G_dispatch0.4kg leave G_close1.2kg. Combined physical opening+external inputs17.3kg=closing14.7kg+external non-emitted transfers/dispatch1.9kg+air0.7kg; all internal paired transfers cancel. Newly posted upstream supply=4+0.2+0.3+1=5.5kg once; ref_air=0.2+0.4+0.1=0.7kg once. For Q=7 packages direct air=0.1kg/package; supplier supply vector=(5.5/R)*V, then divide7 once. Waste dispatch U0.3+E0.3+G0.4=1kg is a ledger, not all actual treatment: completion evidence for U0.3+E0.3 gives actual R134a reclamation0.6kg; remaining G0.4 is pending, scenario-tagged only and replaced by actual when known. Recovered_external_out0.3 and charged_equipment_out0.6 are reusable transfers, not treatment dispatch or new supply. No unexplained residual is converted to air. | Mass and prior posting events | Supply/installed/recovered conservation |  |
 | typed_sum | All process cards | Use pre-Q supplier expansion: I_total=sum_purchased(Bj/Rj)*Vj + sum_actual_treatment(Bt/Rt)*Vt + sum_direct(Bk*ek) + inherited_total. Purchased and treatment scopes disjoint; finite R>0 and unit-compatible native B required. Direct elementary flows ek retain compartment and are not supplier-expanded; waste dispatch ledger and reference output excluded. I_per_package=I_total/Q. Inherited_total is an unnormalized attributable expanded vector divided by Q here; inherited already-normalized compatible vectors are added after this division on their same package basis, without a second division. Unknown basis is unresolved. Pending treatment scenario is separately tagged and replaces/gets replaced by actual; no duplicate dispatch expansion. No I is fed back as native B. | Disjoint native products/treatment, direct elementary quantities, inherited vector basis, Q | Typed environmental inventory per qualified package | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

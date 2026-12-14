@@ -110,6 +110,14 @@ Applies when the actual user-side supply location or voltage does not match eith
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_requirements_electricity_site)
+  - Upper: max(H_requirements_electricity_site)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for requirements_electricity_site
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Low-voltage electricity (`requirements_electricity_lv`)
 
@@ -125,6 +133,14 @@ Only for measured CN user-side grid supply below 1 kV. Separate meters and inter
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-cpc-software-originals`; `gsf-sci-1-1`; `nist-ssdf-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_requirements_electricity_lv)
+  - Upper: max(H_requirements_electricity_lv)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for requirements_electricity_lv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Medium-voltage electricity (`requirements_electricity_mv`)
 
@@ -140,6 +156,14 @@ Only for measured CN user-side grid supply at 1–35 kV. Do not also count the s
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-cpc-software-originals`; `gsf-sci-1-1`; `nist-ssdf-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_requirements_electricity_mv)
+  - Upper: max(H_requirements_electricity_mv)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for requirements_electricity_mv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -185,6 +209,14 @@ Applies when the actual user-side supply location or voltage does not match eith
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_implementation_electricity_site)
+  - Upper: max(H_implementation_electricity_site)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for implementation_electricity_site
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Low-voltage electricity (`implementation_electricity_lv`)
 
@@ -200,6 +232,14 @@ Only for measured CN user-side grid supply below 1 kV. Separate meters and inter
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-cpc-software-originals`; `gsf-sci-1-1`; `nist-ssdf-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_implementation_electricity_lv)
+  - Upper: max(H_implementation_electricity_lv)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for implementation_electricity_lv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Medium-voltage electricity (`implementation_electricity_mv`)
 
@@ -215,6 +255,14 @@ Only for measured CN user-side grid supply at 1–35 kV. Do not also count the s
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-cpc-software-originals`; `gsf-sci-1-1`; `nist-ssdf-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_implementation_electricity_mv)
+  - Upper: max(H_implementation_electricity_mv)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for implementation_electricity_mv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Acquired original component (`prior_original_input`)
 
@@ -275,6 +323,14 @@ Applies when the actual user-side supply location or voltage does not match eith
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_verification_electricity_site)
+  - Upper: max(H_verification_electricity_site)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for verification_electricity_site
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Low-voltage electricity (`verification_electricity_lv`)
 
@@ -290,6 +346,14 @@ Only for measured CN user-side grid supply below 1 kV. Separate meters and inter
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-cpc-software-originals`; `gsf-sci-1-1`; `nist-ssdf-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_verification_electricity_lv)
+  - Upper: max(H_verification_electricity_lv)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for verification_electricity_lv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Medium-voltage electricity (`verification_electricity_mv`)
 
@@ -305,6 +369,14 @@ Only for measured CN user-side grid supply at 1–35 kV. Do not also count the s
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-cpc-software-originals`; `gsf-sci-1-1`; `nist-ssdf-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_verification_electricity_mv)
+  - Upper: max(H_verification_electricity_mv)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for verification_electricity_mv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased test delivery (`external_test_report`)
 
@@ -320,6 +392,14 @@ Only when a third party delivers one bounded test campaign report on this origin
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_components`
 - Sources: `un-cpc-software-originals`; `gsf-sci-1-1`; `nist-ssdf-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_external_test_report)
+  - Upper: max(H_external_test_report)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for external_test_report
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -365,6 +445,14 @@ Applies when the actual user-side supply location or voltage does not match eith
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_mastering_electricity_site)
+  - Upper: max(H_mastering_electricity_site)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for mastering_electricity_site
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Low-voltage electricity (`mastering_electricity_lv`)
 
@@ -380,6 +468,14 @@ Only for measured CN user-side grid supply below 1 kV. Separate meters and inter
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-cpc-software-originals`; `gsf-sci-1-1`; `nist-ssdf-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_mastering_electricity_lv)
+  - Upper: max(H_mastering_electricity_lv)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for mastering_electricity_lv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Medium-voltage electricity (`mastering_electricity_mv`)
 
@@ -395,6 +491,14 @@ Only for measured CN user-side grid supply at 1–35 kV. Do not also count the s
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-cpc-software-originals`; `gsf-sci-1-1`; `nist-ssdf-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_mastering_electricity_mv)
+  - Upper: max(H_mastering_electricity_mv)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for mastering_electricity_mv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -422,6 +526,14 @@ One accepted original with a frozen release identity, executable function and re
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_original`
 - Sources: `un-cpc-software-originals`; `gsf-sci-1-1`; `nist-ssdf-1-1`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: item
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -498,6 +610,14 @@ Only for actual treated municipal tap-water input to development infrastructure 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
 - Sources: `un-cpc-software-originals`; `gsf-sci-1-1`; `nist-ssdf-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_tap_water)
+  - Upper: max(H_cooling_tap_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_tap_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -529,6 +649,14 @@ Conditional: actual untreated cooling-tower blowdown exported to a treatment pro
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
 - Sources: `un-cpc-software-originals`; `gsf-sci-1-1`; `nist-ssdf-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_blowdown)
+  - Upper: max(H_cooling_blowdown)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_blowdown
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -561,6 +689,7 @@ No direct elementary exchange is assumed for this activity. If primary records e
 | `electricity_conversion` | all electricity rows | MJ = measured attributable kWh × 3.6; retain kWh and grid/voltage records. Shared-resource attribution must be independently measured/reconciled before this unit conversion. | cp_energy | MJ per declared reference flow | `gsf-sci-1-1` |
 | `hardware_attribution` | portable_computer_share; integrated_computer_share; server_computer_share | Attributed hardware kg = measured net device kg × (project reserved time / evidenced installed service life) × (project reserved resource / total device resource). Use consistent time units, strictly positive evidenced service life and capacity, and reserved-time/resource shares between zero and one; reconcile shares across projects without totals exceeding available resources. Record unavailable life or resource evidence as unresolved, not a default. | cp_hardware | kg per declared reference flow | `gsf-sci-1-1` |
 | `original_basis` | all inventory rows | Record the exchanges attributable to the one accepted original directly per declared reference flow. If a cohort contains distinct originals, partition the primary records with the documented allocation first; do not average unlike originals and claim equivalence. All stage counts, deliveries and intervals must refer to the same original. | cp_original; cp_energy; cp_components; cp_hardware; cp_water | declared original reference flow | `un-cpc-software-originals` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

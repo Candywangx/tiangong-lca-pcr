@@ -108,6 +108,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_capture_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_capture_electricity)
+  - 上限：max(H_capture_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 capture_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 文献缩微摄影相机（`camera_asset`）
 
@@ -146,6 +154,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_outsourced_microfilming`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_outsourced_microfilming)
+  - 上限：max(H_outsourced_microfilming)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 outsourced_microfilming
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未曝光聚酯片基银明胶缩微胶片（`film_stock`）
 
@@ -167,6 +183,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_film_stock`
 - 来源：`ghg-product-2011`; `nara-microfilm-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_film_stock)
+  - 上限：max(H_film_stock)
+  - 单位：m
+  - 基准：每参考流，按 qa_matched_records 独立核对 film_stock
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -196,6 +220,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_film_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_film_waste)
+  - 上限：max(H_film_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 film_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -223,6 +255,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wet_electricity)
+  - 上限：max(H_wet_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 wet_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 卷式缩微胶片湿法冲洗机（`processor_asset`）
 
@@ -263,6 +303,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_developer`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_developer)
+  - 上限：max(H_developer)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 developer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 硫代硫酸铵水溶液摄影定影液（`fixer`）
 
@@ -284,6 +332,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fixer`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fixer)
+  - 上限：max(H_fixer)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 fixer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冰醋酸（`stop_acid`）
 
@@ -305,6 +361,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stop_acid`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_stop_acid)
+  - 上限：max(H_stop_acid)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 stop_acid
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 市政饮用水（`wash_water`）
 
@@ -326,6 +390,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wash_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wash_water)
+  - 上限：max(H_wash_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 wash_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -355,6 +427,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_developer_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_developer_waste)
+  - 上限：max(H_developer_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 developer_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含银废硫代硫酸铵水溶液定影液（`fixer_waste`）
 
@@ -374,6 +454,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fixer_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fixer_waste)
+  - 上限：max(H_fixer_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 fixer_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含银摄影水洗废水（`wash_waste`）
 
@@ -393,6 +481,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wash_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wash_waste)
+  - 上限：max(H_wash_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wash_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -414,6 +510,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_silver_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_silver_water)
+  - 上限：max(H_silver_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 silver_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：质量控制、交付及有限后续工作（`delivery`）
 
@@ -439,6 +543,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_delivery_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_delivery_electricity)
+  - 上限：max(H_delivery_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 delivery_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式工作站（`workstation_asset`）
 
@@ -517,6 +629,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reel`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_reel)
+  - 上限：max(H_reel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 reel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 瓦楞纸板缩微胶片运输盒（`box`）
 
@@ -538,6 +658,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_box`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_box)
+  - 上限：max(H_box)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 box
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -565,6 +693,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_accepted_output`
 - 来源：`un-cpc-2025`; `ghg-product-2011`; `nara-microfilm-2025`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -594,6 +730,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fixer_recovery`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fixer_recovery)
+  - 上限：max(H_fixer_recovery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 fixer_recovery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -694,6 +838,7 @@ sync_with: pcr.en-US.md
 | calc_expand | 仅符合条件的上游产品/服务投入行 | U_j=(q_native_j/S_j)*E_supplier_j；须有有限正且兼容 S_j 及明确过程/供应方边界。原生 q 为除 Q 前的群组量。V 直接结转；输出/直接基本流/既往入账移动不调用。 | q_native_j; S_j; E_supplier_j; 过程及供应方边界 | U_j 群组环境向量 | `ghg-product-2011` |
 | calc_total | accepted_output | E_reference=(sum(U_j)+E_direct_A+E_carried_A+E_prior_A)/Q。每个本群组原历史入账仅加一次且不再调用供应方；其他群组历史保留但不纳入。Q 为原始有限正验收委托数。必要范围未验证时不得给出完整总量。 | U_j; E_direct_A; E_carried_A; E_prior_A; Q | 每 1 项验收委托的环境向量 | `ghg-product-2011` |
 | calc_species | silver_water | 仅对匹配的实测物种/样品及排放介质 m_silver_kg=c_silver_mg_per_L*V_water_L/1000000。验证浓度/体积有限非负及检出不确定性。不用 CO2 公式，不推定缺失去向，不再供应方展开。 | 银浓度及检出限; 实际排放体积; 物种及环境介质; 采样时间; 供应方包含范围 | 直接排入声明淡水介质的 kg 银 | `ghg-product-2011` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 合成核算示例
 

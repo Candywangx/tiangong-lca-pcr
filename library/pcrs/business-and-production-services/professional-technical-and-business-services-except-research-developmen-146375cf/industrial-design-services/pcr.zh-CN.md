@@ -108,6 +108,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_design_electricity`
 - 来源： `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_design_electricity)
+  - 上限：max(H_design_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 design_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含显示器的台式计算机工作站 (`workstation`)
 
@@ -168,6 +176,14 @@ q_native为验收且兼容的分包交付包数量；同类递归在经核验有
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_subcontract_design`
 - 来源： `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_subcontract_design)
+  - 上限：max(H_subcontract_design)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 subcontract_design
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -187,6 +203,14 @@ q_native为验收且兼容的分包交付包数量；同类递归在经核验有
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_reference_design`
 - 来源： `ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：条件性实物原型及模型 (`prototype`)
 
@@ -238,6 +262,14 @@ q_native为验收且兼容的分包交付包数量；同类递归在经核验有
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_prototype_electricity`
 - 来源： `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_prototype_electricity)
+  - 上限：max(H_prototype_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 prototype_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -257,6 +289,14 @@ G仅为新认定的清洁固体PLA废物；保留有用样件及期初废物不�
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_pla_waste`
 - 来源： `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pla_waste)
+  - 上限：max(H_pla_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pla_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：兼容性、人机及验收验证 (`verification`)
 
@@ -293,6 +333,14 @@ G仅为新认定的清洁固体PLA废物；保留有用样件及期初废物不�
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_test_electricity`
 - 来源： `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_test_electricity)
+  - 上限：max(H_test_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 test_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：实际样件及现场物流 (`logistics`)
 
@@ -335,6 +383,14 @@ q_native=sum(实际托运吨数*实际装载分段km)，返程/空驶责任须�
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_pla_shredding`
 - 来源： `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pla_shredding)
+  - 上限：max(H_pla_shredding)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pla_shredding
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -384,6 +440,7 @@ aggregation_rule及归一化基准字段仅声明最终报告基准。各协议�
 | stock_balance | pla_filament | 期初+入库+实测退回=期末+使用+工艺废品+不可逆未用损失+其他有证据转出。q_native仅含合格原生使用+废品+不可逆未用损失；已结算及结转份额不新增调用；报告群组既往向量保留一次。 | 期初质量; 入库质量; 实测退回; 期末质量; 有效使用; 工艺废品; 不可逆未用损失; 其他实测转出; 原生/已结算/结转份额; 原始历史及受益群组ID及Q及键; 供应S及属性及单位及纳入项; 当前群组ID及原始Q | 实物库存及合格原生kg或直接结转向量 | ghg-product-2011 |
 | custody_completion | pla_waste pla_shredding | 每时段使用waste_custody方程。G仅为新认定；K为实际完成处理投入增量。内部配对有符号调整跨仓室抵消；实际K仅替换匹配待处理一次，不得以接收或重复发运代替。 | 现场期初; 在途期初; 处理方期初; G; D; T; K; A_on; A_transit; A_operator; 调整来源及目的地及方向及时间及配对父ID及分段ID; 互斥基础/调整分类; 原始群组ID及Q; 供应方完成处理投入S及属性及单位及地域及时间及纳入项; 匹配待处理版本/范围; 增量结算键 | 各非负期末及仅实际完成处理投入kg | ghg-product-2011 |
 | cohort_result | 最终reference_flow结果 | B_new=sum((q_native_j/S_j)*E_supplier_j)+sum(直接向量)+sum(结转耗用)；B_cumulative=B_new+sum(属于原始报告群组的唯一既往向量)；result=B_cumulative/Q且仅一次。S_j须有限正且兼容；废物/直接/参考/已结算/结转不得作供应调用。既往基准未知时报告增量小计及累计总量不可得。 | 已分配原始q_native_j; 兼容S_j及属性及单位; E_supplier_j及分量基准; 直接向量; 结转耗用; 唯一既往向量及原始受益群组ID及Q及记账键; 报告群组ID及原始Q; 匹配预测/实际版本 | 每1 Item(s) reference_design一个结果；明确增量/累计限制 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 合成算术示例
 

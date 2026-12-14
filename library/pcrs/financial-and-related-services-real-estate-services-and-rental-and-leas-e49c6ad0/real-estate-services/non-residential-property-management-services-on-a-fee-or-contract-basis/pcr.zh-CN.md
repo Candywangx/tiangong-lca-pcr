@@ -120,6 +120,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_admin`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_admin_electricity)
+  - 上限：max(H_admin_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 admin_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 无涂布办公打印纸 (`paper`)
 
@@ -140,6 +148,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_admin`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper)
+  - 上限：max(H_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -164,6 +180,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_reference`
 - 来源: `ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：供应方办公场所与计算设备 (`assets`)
 
@@ -236,6 +260,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_digital`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_vm_service)
+  - 上限：max(H_vm_service)
+  - 单位：vCPU h at declared memory and location
+  - 基准：每参考流，按 qa_matched_records 独立核对 vm_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 公共互联网数据传输服务 (`data_service`)
 
@@ -308,6 +340,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_physical`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_onsite_electricity)
+  - 上限：max(H_onsite_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 onsite_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 饮用自来水 (`tap_water`)
 
@@ -328,6 +368,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_physical`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tap_water)
+  - 上限：max(H_tap_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 tap_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 次氯酸钠水溶液消毒剂 (`hypochlorite`)
 
@@ -348,6 +396,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_physical`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hypochlorite)
+  - 上限：max(H_hypochlorite)
+  - 单位：kg of declared concentration solution
+  - 基准：每参考流，按 qa_matched_records 独立核对 hypochlorite
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电动离心水泵 (`pump_capital`)
 
@@ -368,6 +424,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_physical_assets`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pump_capital)
+  - 上限：max(H_pump_capital)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 pump_capital
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 窗户清洁服务 (`cleaning_service`)
 
@@ -388,6 +452,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_procurement`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cleaning_service)
+  - 上限：max(H_cleaning_service)
+  - 单位：m2 per documented cleaning event
+  - 基准：每参考流，按 qa_matched_records 独立核对 cleaning_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 地块边界巡检服务 (`boundary_inspection`)
 
@@ -408,6 +480,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_procurement`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_boundary_inspection)
+  - 上限：max(H_boundary_inspection)
+  - 单位：km per documented inspection event
+  - 基准：每参考流，按 qa_matched_records 独立核对 boundary_inspection
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 立木修枝服务 (`tree_pruning`)
 
@@ -428,6 +508,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_procurement`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tree_pruning)
+  - 上限：max(H_tree_pruning)
+  - 单位：Item(s) of accepted tree-event at declared tree class
+  - 基准：每参考流，按 qa_matched_records 独立核对 tree_pruning
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 生活污水活性污泥处理服务 (`sewage_treatment`)
 
@@ -448,6 +536,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_sewage_treatment`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sewage_treatment)
+  - 上限：max(H_sewage_treatment)
+  - 单位：m3 of wastewater actually treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 sewage_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -472,6 +568,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_physical_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sewage)
+  - 上限：max(H_sewage)
+  - 单位：m3 at measured dispatch
+  - 基准：每参考流，按 qa_matched_records 独立核对 sewage
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：供应方废物保管及处理移交 (`waste`)
 
@@ -498,6 +602,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_paper_treatment`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_repulping)
+  - 上限：max(H_paper_repulping)
+  - 单位：kg of waste paper actually repulped
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_repulping
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃笔记本电脑拆解及材料分选服务 (`laptop_dismantling`)
 
@@ -542,6 +654,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg at dispatch
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃笔记本电脑 (`laptop_waste`)
 
@@ -562,6 +682,14 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_laptop_waste)
+  - 上限：max(H_laptop_waste)
+  - 单位：kg at dispatch
+  - 基准：每参考流，按 qa_matched_records 独立核对 laptop_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -570,6 +698,7 @@ Item(s) 支持仅确立可计数性。将 3600 实测秒映射为一个定义服
 | `native_attribution` | 所有过程 | 阶段归属为原始记录 -> 原生单位换算 -> 互斥归属 -> 原生 B -> 仅一次 B/Q。直接或已归属记录须标记以绕过再次分摊。共享资源采用分别计量的活动驱动量，分母含全部受益者、失败返工任务及空闲能力。驱动量单位须相容；费用、租金、物业价值或代收租金不得作为通用实物分配。先细分服务；对剩余因果或其他关系作论证并披露敏感性。来源：ghg-product-2011。 相除前要求直接及共享数量已知、有限且非负。若 shared_j=0，则 B_j=direct_j，且不计算 d/D（D 可为零或缺失）。若 shared_j>0，则要求目标及完整受益者、失败、空闲驱动量有限非负，有限 D_all=sum(全部驱动量)>0，且 0<=d_target<=D_all；再计算 B_j=direct_j+shared_j*d_target/D_all。共享数量或驱动池未知、无效时阻断归属，不得置零。此分支前先作原生换算；直接或已归属数量绕过再次分摊。 | ghg-product-2011 |
 | `capital_phase` | 所有过程 | 采用原始资产当量份额，不假设质量或寿命。每阶段将剩余原始负荷份额 F 与有证据的剩余能力 C 一起冻结。按 F*d/C 分配给互斥、有限且非负的驱动量 d；每项受能力上限约束且 sum d <= C，保留空闲、其他服务及失败工作。阶段关闭的 Fnext = F - sum(全部阶段入账)，含本阶段已分配量。寿命修订要么一致重述所有受影响既往入账，要么以守恒剩余及修订后剩余能力开启新阶段；不得重置全部原始负荷。原始整项资产供应商向量使用原始规模 R，不使用分配后楼面面积。翻新为独立定年增量，保留既往及阶段账并核对最终退役剩余。来源：rics-wlc-2024；ghg-product-2011。 | rics-wlc-2024, ghg-product-2011 |
 | `supplier_expansion` | 所有过程 | 保持原生 B_j 与展开向量 I 的区别。选择 Q 后展开：q_j=B_j/Q，对每项互斥采购产品供应商向量 V_j 作 (q_j/R_j)*V_j，R_j 为正且单位相容。处理归属方仅展开实际已处理的原生 T_k/Q，并使用正的自身 R_k。直接采集基本流 E_e/Q 不作供应商展开，继承的已展开向量 H/Q 不再展开。因此 I = sum_j(B_j/(Q*R_j))*V_j + sum_k(T_k/(Q*R_k))*W_k + E/Q + H/Q；集合互斥，排除参考输出。不得将 I 回灌 B 或重复相除。已外运未处理保留明确缺口或标记情景，实际处理到达后替换。来源：ghg-product-2011。 三项明确的具体路径处理产品卡仅属集合 k，排除于 j；外运废物流行本身不触发展开。不匹配或未知路径、缺失下游供应商覆盖保留未解决。 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 
 ## 8. 前景数据采集、计算与质量规则

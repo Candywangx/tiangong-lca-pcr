@@ -129,6 +129,14 @@ Conditional on this actual stratum. Declare RF power, frequency band, modulation
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_radio)
+  - Upper: max(H_asset_radio)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_radio
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### asset_television Commercial television broadcast transmitter (`asset_television`)
 
@@ -149,6 +157,14 @@ Conditional on this actual stratum. Declare broadcast standard, channel capacity
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_television)
+  - Upper: max(H_asset_television)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_television
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### asset_router Telecommunications network router (`asset_router`)
 
@@ -169,6 +185,14 @@ Conditional on this actual stratum. Declare port count, reserved bandwidth, prot
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_router)
+  - Upper: max(H_asset_router)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_router
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### asset_telephone Wired telephone terminal (`asset_telephone`)
 
@@ -189,6 +213,14 @@ Conditional on this actual stratum. Declare line/interface, voice quality, power
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_telephone)
+  - Upper: max(H_asset_telephone)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_telephone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### asset_fax Facsimile machine (`asset_fax`)
 
@@ -209,6 +241,14 @@ Conditional on this actual stratum. Declare transmission standard, page format, 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_fax)
+  - Upper: max(H_asset_fax)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_fax
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### asset_pager Radio pager (`asset_pager`)
 
@@ -229,6 +269,14 @@ Conditional on this actual stratum. Declare receive/transmit capability, band, c
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_pager)
+  - Upper: max(H_asset_pager)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_pager
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### asset_feature Cellular feature phone (`asset_feature`)
 
@@ -249,6 +297,14 @@ Conditional on this actual stratum. Declare network generation, supported voice/
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_feature)
+  - Upper: max(H_asset_feature)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_feature
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### asset_smartphone Smartphone (`asset_smartphone`)
 
@@ -269,6 +325,14 @@ Conditional on this actual stratum. Declare network generation, operating-system
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_smartphone)
+  - Upper: max(H_asset_smartphone)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_smartphone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -487,6 +551,14 @@ The JRC source supports only historical smartphone component/use/system-boundary
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: jrc-smartphone-2020; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_use_electricity)
+  - Upper: max(H_use_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for use_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### network_data Managed IP data-transfer service (`network_data`)
 
@@ -509,6 +581,14 @@ The JRC source supports only historical smartphone component/use/system-boundary
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: jrc-smartphone-2020; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_network_data)
+  - Upper: max(H_network_data)
+  - Unit: GB
+  - Basis: Per reference flow, independently screened by qa_matched_records for network_data
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -567,6 +647,14 @@ Conditional on actually loaded equipment delivery/return; specify vehicle/load/d
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_logistics`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_loaded_freight)
+  - Upper: max(H_loaded_freight)
+  - Unit: t km
+  - Basis: Per reference flow, independently screened by qa_matched_records for loaded_freight
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### empty_van Empty running of diesel delivery van (`empty_van`)
 
@@ -587,6 +675,14 @@ Conditional on actual positive empty/repositioning travel excluded from freight 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_logistics`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_empty_van)
+  - Upper: max(H_empty_van)
+  - Unit: vehicle km
+  - Basis: Per reference flow, independently screened by qa_matched_records for empty_van
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### participant_travel Passenger transport by electric urban rail (`participant_travel`)
 
@@ -647,6 +743,14 @@ The JRC source supports only historical smartphone component/use/system-boundary
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair`
 - Sources: jrc-smartphone-2020; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_nmc_pack)
+  - Upper: max(H_repair_nmc_pack)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_nmc_pack
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### repair_lead_battery Valve-regulated lead-acid telecommunications backup battery (`repair_lead_battery`)
 
@@ -669,6 +773,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_lead_battery)
+  - Upper: max(H_repair_lead_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_lead_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### repair_display LCD smartphone display module (`repair_display`)
 
@@ -691,6 +803,14 @@ The JRC source supports only historical smartphone component/use/system-boundary
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair`
 - Sources: jrc-smartphone-2020; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_display)
+  - Upper: max(H_repair_display)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_display
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### repair_power_supply Telecommunications AC-DC power-supply unit (`repair_power_supply`)
 
@@ -713,6 +833,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_power_supply)
+  - Upper: max(H_repair_power_supply)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_power_supply
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### repair_toner Black electrophotographic toner (`repair_toner`)
 
@@ -735,6 +863,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_toner)
+  - Upper: max(H_repair_toner)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_toner
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### repair_thermal_paper Thermal facsimile paper (`repair_thermal_paper`)
 
@@ -757,6 +893,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_thermal_paper)
+  - Upper: max(H_repair_thermal_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_thermal_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### repair_cotton_wipe Single-use cotton cleaning wipe (`repair_cotton_wipe`)
 
@@ -777,6 +921,14 @@ Conditional on the actual cotton-substrate cleaning configuration; declare dry c
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_cotton_wipe)
+  - Upper: max(H_repair_cotton_wipe)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_cotton_wipe
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### repair_ethanol Ethanol cleaning solution (`repair_ethanol`)
 
@@ -799,6 +951,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_ethanol)
+  - Upper: max(H_repair_ethanol)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_ethanol
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### repair_cardboard Corrugated cardboard box (`repair_cardboard`)
 
@@ -821,6 +981,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_reusable_packaging`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_cardboard)
+  - Upper: max(H_repair_cardboard)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_cardboard
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ##### Waste flows
@@ -854,6 +1022,14 @@ Conditional on independently evidenced actual cleaning evaporation; unexplained 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_repair`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ethanol_air)
+  - Upper: max(H_ethanol_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ethanol_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Rental support and shared facilities (`support`)
 
@@ -880,6 +1056,14 @@ Actual rental administration, warehouse and testing support power outside other 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_support`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_electricity)
+  - Upper: max(H_support_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### warehouse Rental warehouse building (`warehouse`)
 
@@ -920,6 +1104,14 @@ Actual rental booking/configuration/data-erasure IT support; CPU/RAM/storage/loc
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_support`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud)
+  - Upper: max(H_cloud)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -958,6 +1150,14 @@ Actual generator-side electricity for battery removal BEFORE the equipment/compo
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_endoflife`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_depollution_electricity)
+  - Upper: max(H_depollution_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for depollution_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### treatment_device Mechanical sorting service for battery-removed telecommunications WEEE (`treatment_device`)
 
@@ -980,6 +1180,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_endoflife`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_device)
+  - Upper: max(H_treatment_device)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_device
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### treatment_nmc Hydrometallurgical treatment service for NMC battery packs (`treatment_nmc`)
 
@@ -1002,6 +1210,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_endoflife`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_nmc)
+  - Upper: max(H_treatment_nmc)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_nmc
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### treatment_lead Secondary-lead smelting service for lead-acid batteries (`treatment_lead`)
 
@@ -1024,6 +1240,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_endoflife`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_lead)
+  - Upper: max(H_treatment_lead)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_lead
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### treatment_paper Hydropulping recycling service for thermal paper (`treatment_paper`)
 
@@ -1046,6 +1270,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_endoflife`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_paper)
+  - Upper: max(H_treatment_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### treatment_wipe Hazardous-waste incineration service for ethanol-contaminated cotton wipes (`treatment_wipe`)
 
@@ -1068,6 +1300,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_endoflife`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_wipe)
+  - Upper: max(H_treatment_wipe)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_wipe
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### treatment_plastic Hazardous-waste incineration service for brominated ABS residue (`treatment_plastic`)
 
@@ -1090,6 +1330,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_endoflife`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_plastic)
+  - Upper: max(H_treatment_plastic)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_plastic
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -1122,6 +1370,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_endoflife`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_device)
+  - Upper: max(H_waste_device)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_device
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### waste_nmc Waste NMC smartphone battery pack (`waste_nmc`)
 
@@ -1144,6 +1400,14 @@ The JRC source supports only historical smartphone component/use/system-boundary
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_endoflife`
 - Sources: jrc-smartphone-2020; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_nmc)
+  - Upper: max(H_waste_nmc)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_nmc
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### waste_lead Waste lead-acid telecommunications battery (`waste_lead`)
 
@@ -1166,6 +1430,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_endoflife`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_lead)
+  - Upper: max(H_waste_lead)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_lead
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### waste_paper Waste thermal facsimile paper (`waste_paper`)
 
@@ -1188,6 +1460,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_endoflife`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_paper)
+  - Upper: max(H_waste_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### waste_wipe Ethanol-contaminated cotton cleaning wipe (`waste_wipe`)
 
@@ -1210,6 +1490,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_endoflife`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_wipe)
+  - Upper: max(H_waste_wipe)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_wipe
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### waste_plastic Brominated flame-retardant ABS residue (`waste_plastic`)
 
@@ -1232,6 +1520,14 @@ This is an authored conditional candidate. The GHG citation supports general lif
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_endoflife`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_plastic)
+  - Upper: max(H_waste_plastic)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_plastic
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1268,6 +1564,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | c_native | native attribution | Convert raw x to compatible native N first. Direct target N gives B=N. Shared positive pool N uses B=N*d_target/sum_all d, including failed/idle/other beneficiaries, with finite nonnegative drivers and 0<=d_target<=sum_all d. Zero N bypasses driver division; unknown positive denominator is unresolved. | raw x; conversion; attribution state; all drivers | native attributable B by unit | ghg-product-2011 |
 | c_capital | owned capital and obligations | Phase B_i=N0*r*d_i/C. Freeze r and C together, C>0, N0 finite positive, 0<=r<=1, d_i>=0 and sum d_i<=C. Current phase retirement residual=N0*r-sum all current-phase B_i. Life revision uses conserved remaining native fraction with all prior and current postings reconciled exactly once, or versioned restatement. Full-life native obligation O0 uses a separately justified responsibility-capacity ledger across all lifetime beneficiaries, including past, future, failed and idle capacity. Preserve prior obligation postings or restate them with versioned evidence. A new phase freezes remaining native obligation O_remaining=O0-minus-prior-obligation-postings with remaining responsibility capacity C_O together; d_O_i denotes the responsibility driver for beneficiary i; assign O_remaining*d_O_i/C_O before each Q, where all remaining drivers are complete, finite, nonnegative and capped. Do not silently substitute capital capacity C for C_O without evidence. Preserve observed and scenario ledgers. | N0; r; C; all d_i; prior postings; O0; prior obligation postings; C_O; d_O_i; obligation version | native B and conserved residual; native obligation shares | ghg-product-2011 |
 | c_expand | typed total inventory | For disjoint purchased-product set P and actual/scenario-owned treatment set T, I=sum_j in P union T [(B_j/Q)/R_j]*I_supplier,j + sum direct e [B_e/Q] + inherited attributable unnormalized expanded I_total/Q + inherited already-normalized compatible I_norm. R_j>0, finite and unit-compatible with B_j/Q. The two inherited sets are disjoint and basis-tagged; unknown basis blocks use. Never reexpand inherited vectors, divide normalized vectors again, include reference output, or expand waste dispatch D. Direct e retains species/compartment. Scenario treatment is replaced/delta-reconciled when actual arrives. | B_j; Q; R_j; I_supplier; direct B_e; inherited basis; treatment version | I per reference service item with completeness/gaps | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 These stage equations are authored accounting rules applying the cited functional/boundary/allocation principles; the sources do not prescribe their numerical coefficients. Synthetic nonunit checks (not observations): one duty runs [0,7200)s on asset A and [5400,10800)s on replacement B, so union H=3 h and Q=3 Item(s), not 3.5; a compatible second independent duty of 1.5 h stays a separate promise (and incompatible stratum stays separate denominator). Capital N0=2 devices, prior posting=0.5 device leaves r=0.75; revised remaining capacity is measured as two independently usable devices times 60 h = C=120 device h, target 2 devices times 15 h = d=30 device h. B=2*0.75*30/120=0.375 device. Another current-phase posting 0.525 leaves retirement residual 1.5-0.375-0.525=0.6 device; original reconciliation 0.5+0.375+0.525+0.6=2. If matching target duty Q=30, B/Q=0.0125 device/Item(s). If separately evidenced remaining responsibility capacity C_O=120 device h and target d_O=30 device h, a remaining native future treatment obligation O_remaining=18 kg after prior obligation postings assigns 4.5 kg before Q. It is not the full-life original obligation and is not all charged to retirement-period users; prior users retain their earlier shares or a versioned restatement.
 

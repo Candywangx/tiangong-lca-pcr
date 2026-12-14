@@ -131,6 +131,14 @@ Actual collection appraisal, acquisition negotiation, intake inspection and prov
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `unsd-cpc3-2025`; `ccsds-oais-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_appraisal_electricity)
+  - Upper: max(H_appraisal_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for appraisal_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Subcontracted appraisal (`appraisal_service`)
 
@@ -146,6 +154,14 @@ Actual bounded specialist appraisal hours and deliverable, including an evidence
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_tasks`
 - Sources: `unsd-cpc3-2025`; `ccsds-oais-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_appraisal_service)
+  - Upper: max(H_appraisal_service)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for appraisal_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional records transfer freight (`acquisition_freight`)
 
@@ -161,6 +177,14 @@ Actual records/packaging mass*route distance, collection/return legs and qualifi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transport`
 - Sources: `unsd-cpc3-2025`; `ccsds-oais-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_acquisition_freight)
+  - Upper: max(H_acquisition_freight)
+  - Unit: tonne*km
+  - Basis: Per reference flow, independently screened by qa_matched_records for acquisition_freight
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional archival-work rail travel (`staff_rail`)
 
@@ -225,6 +249,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `unsd-cpc3-2025`; `ccsds-oais-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_intake_workstation_waste)
+  - Upper: max(H_intake_workstation_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for intake_workstation_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Intake smartphone retirement share (`intake_phone_waste`)
 
@@ -240,6 +272,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `unsd-cpc3-2025`; `ccsds-oais-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_intake_phone_waste)
+  - Upper: max(H_intake_phone_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for intake_phone_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Arrangement, description and ingest (`arrangement_ingest`)
 
@@ -261,6 +301,14 @@ Actual arrangement, cataloguing/finding-aid creation, metadata/provenance, digit
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `ccsds-oais-2024`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ingest_electricity)
+  - Upper: max(H_ingest_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for ingest_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased archival description (`finding_aid_service`)
 
@@ -291,6 +339,14 @@ Actual software/version and development/lifecycle contribution with evidenced sc
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_supplier`
 - Sources: `ccsds-oais-2024`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_archival_software)
+  - Upper: max(H_archival_software)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for archival_software
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Ingest server manufacture share (`ingest_server`)
 
@@ -355,6 +411,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ccsds-oais-2024`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ingest_server_waste)
+  - Upper: max(H_ingest_server_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ingest_server_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Description display retirement share (`description_display_waste`)
 
@@ -370,6 +434,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ccsds-oais-2024`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_description_display_waste)
+  - Upper: max(H_description_display_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for description_display_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional archival scanner retirement share (`archival_scanner_waste`)
 
@@ -385,6 +457,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ccsds-oais-2024`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_archival_scanner_waste)
+  - Upper: max(H_archival_scanner_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for archival_scanner_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Physical and digital preservation/custody (`preservation_custody`)
 
@@ -406,6 +486,14 @@ Actual archive building/lighting/environment controls, digital storage/fixity/ba
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `nara-1571-2023`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_custody_electricity)
+  - Upper: max(H_custody_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for custody_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional purchased district heat (`district_heat`)
 
@@ -421,6 +509,14 @@ Only actual external delivered heat measured in MJ or an evidenced thermal-meter
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_district_heat)
+  - Upper: max(H_district_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for district_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional purchased chilled-water cooling (`purchased_cooling`)
 
@@ -436,6 +532,14 @@ Actual external cooling with native thermal MJ and evidenced supplier heat-trans
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_purchased_cooling)
+  - Upper: max(H_purchased_cooling)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for purchased_cooling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional onsite boiler natural gas (`natural_gas`)
 
@@ -451,6 +555,14 @@ Actual external gas mass from stock/meter records; volume-to-mass requires actua
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_natural_gas)
+  - Upper: max(H_natural_gas)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for natural_gas
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased preservation storage (`digital_storage`)
 
@@ -721,6 +833,14 @@ Actual period maintenance jobs, parts/travel/energy/waste and exact supplier ref
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_building_maintenance)
+  - Upper: max(H_building_maintenance)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for building_maintenance
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional archive-facility cleaning (`cleaning_service`)
 
@@ -736,6 +856,14 @@ Actual measured cleaned area/activity and frequency for the specified zone, with
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cleaning_service)
+  - Upper: max(H_cleaning_service)
+  - Unit: m2
+  - Basis: Per reference flow, independently screened by qa_matched_records for cleaning_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional facility detergent (`cleaning_detergent`)
 
@@ -766,6 +894,14 @@ Actual native m3 outside complete cleaning supply, with source/conditions and it
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cleaning_water)
+  - Upper: max(H_cleaning_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for cleaning_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -785,6 +921,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ccsds-oais-2024`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_storage_server_waste)
+  - Upper: max(H_storage_server_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for storage_server_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Storage array retirement share (`storage_array_waste`)
 
@@ -800,6 +944,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ccsds-oais-2024`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_storage_array_waste)
+  - Upper: max(H_storage_array_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for storage_array_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Preservation router retirement share (`custody_router_waste`)
 
@@ -815,6 +967,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ccsds-oais-2024`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_custody_router_waste)
+  - Upper: max(H_custody_router_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for custody_router_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional data tape drive retirement share (`tape_drive_waste`)
 
@@ -830,6 +990,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ccsds-oais-2024`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tape_drive_waste)
+  - Upper: max(H_tape_drive_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tape_drive_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional data tape cartridge retirement share (`tape_cartridge_waste`)
 
@@ -845,6 +1013,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ccsds-oais-2024`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tape_cartridge_waste)
+  - Upper: max(H_tape_cartridge_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tape_cartridge_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Physical archival shelving retirement share (`shelving_bay_waste`)
 
@@ -860,6 +1036,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_shelving_bay_waste)
+  - Upper: max(H_shelving_bay_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for shelving_bay_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional archival cabinet retirement share (`drawer_cabinet_waste`)
 
@@ -875,6 +1059,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_drawer_cabinet_waste)
+  - Upper: max(H_drawer_cabinet_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for drawer_cabinet_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional air-conditioning unit retirement share (`air_conditioner_waste`)
 
@@ -890,6 +1082,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_air_conditioner_waste)
+  - Upper: max(H_air_conditioner_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for air_conditioner_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional humidifier retirement share (`humidifier_waste`)
 
@@ -905,6 +1105,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_humidifier_waste)
+  - Upper: max(H_humidifier_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for humidifier_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional dehumidifier retirement share (`dehumidifier_waste`)
 
@@ -920,6 +1128,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_dehumidifier_waste)
+  - Upper: max(H_dehumidifier_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for dehumidifier_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional HVAC filter retirement share (`air_filter_waste`)
 
@@ -935,6 +1151,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_air_filter_waste)
+  - Upper: max(H_air_filter_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for air_filter_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Durable archival document box retirement share (`archive_box_waste`)
 
@@ -950,6 +1174,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_archive_box_waste)
+  - Upper: max(H_archive_box_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for archive_box_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Durable archival folder retirement share (`archive_folder_waste`)
 
@@ -965,6 +1197,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_archive_folder_waste)
+  - Upper: max(H_archive_folder_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for archive_folder_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional durable archival sleeve retirement share (`polyester_sleeve_waste`)
 
@@ -980,6 +1220,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_polyester_sleeve_waste)
+  - Upper: max(H_polyester_sleeve_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for polyester_sleeve_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional building concrete EOL (`demolition_concrete`)
 
@@ -995,6 +1243,14 @@ Only separate modeled building EOL outside complete supplier scope, with actual 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_demolition_concrete)
+  - Upper: max(H_demolition_concrete)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for demolition_concrete
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional building steel EOL (`demolition_steel`)
 
@@ -1010,6 +1266,14 @@ Only separate modeled building EOL outside complete supplier scope, with actual 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_demolition_steel)
+  - Upper: max(H_demolition_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for demolition_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional collected cleaning wastewater (`cleaning_wastewater`)
 
@@ -1025,6 +1289,14 @@ Only actual collected wastewater transferred to documented treatment, native m3/
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cleaning_wastewater)
+  - Upper: max(H_cleaning_wastewater)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for cleaning_wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1042,6 +1314,14 @@ Conditional actual gas combustion: calibrated load-specific CO2 kg/h and matchin
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_gas_co2)
+  - Upper: max(H_gas_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for gas_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional actual methane release (`gas_methane`)
 
@@ -1057,6 +1337,14 @@ Only actual evidenced onsite fossil methane leak/unburned release to air with me
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_gas_methane)
+  - Upper: max(H_gas_methane)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for gas_methane
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Conservation and preservation interventions (`conservation_migration`)
 
@@ -1078,6 +1366,14 @@ Actual conservation, rehousing, scanning/verification, digital migration/testing
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `ccsds-oais-2024`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_intervention_electricity)
+  - Upper: max(H_intervention_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for intervention_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Specialist conservation work (`conservation_service`)
 
@@ -1093,6 +1389,14 @@ Actual material-specific treatment/deliverable/quality and native specialist hou
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_tasks`
 - Sources: `ccsds-oais-2024`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_conservation_service)
+  - Upper: max(H_conservation_service)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for conservation_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased digital-migration processing (`migration_compute`)
 
@@ -1168,6 +1472,14 @@ Only actual specified conservation formulation/dry mass outside complete special
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_materials`
 - Sources: `ccsds-oais-2024`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wheat_starch)
+  - Upper: max(H_wheat_starch)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wheat_starch
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -1187,6 +1499,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ccsds-oais-2024`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_migration_server_waste)
+  - Upper: max(H_migration_server_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for migration_server_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional digitisation camera retirement share (`digitization_camera_waste`)
 
@@ -1202,6 +1522,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ccsds-oais-2024`; `nara-holdings-maintenance-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_digitization_camera_waste)
+  - Upper: max(H_digitization_camera_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for digitization_camera_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Reference, retrieval and access (`reference_access`)
 
@@ -1223,6 +1551,14 @@ Actual reference search/negative responses, retrieval, reading-room readiness, r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `unsd-cpc3-2025`; `ccsds-oais-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_access_electricity)
+  - Upper: max(H_access_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for access_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Access workstation manufacture share (`access_desktop`)
 
@@ -1313,6 +1649,14 @@ Actual stock/use/waste outside complete printing supplies, with exact formulatio
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_materials`
 - Sources: `unsd-cpc3-2025`; `ccsds-oais-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_black_toner)
+  - Upper: max(H_black_toner)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for black_toner
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional physical access dispatch (`access_courier`)
 
@@ -1328,6 +1672,14 @@ Actual records/copy/packaging shipment tonnes*route km including real returns an
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transport`
 - Sources: `unsd-cpc3-2025`; `ccsds-oais-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_access_courier)
+  - Upper: max(H_access_courier)
+  - Unit: tonne*km
+  - Basis: Per reference flow, independently screened by qa_matched_records for access_courier
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -1347,6 +1699,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `unsd-cpc3-2025`; `ccsds-oais-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_access_desktop_waste)
+  - Upper: max(H_access_desktop_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for access_desktop_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Access display retirement share (`access_display_waste`)
 
@@ -1362,6 +1722,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `unsd-cpc3-2025`; `ccsds-oais-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_access_display_waste)
+  - Upper: max(H_access_display_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for access_display_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional access-copy printer retirement share (`access_printer_waste`)
 
@@ -1377,6 +1745,14 @@ Only the separate modeled lifecycle end-of-life stage absent from the complete s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `unsd-cpc3-2025`; `ccsds-oais-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_access_printer_waste)
+  - Upper: max(H_access_printer_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for access_printer_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional waste reference-copy paper (`copy_paper_waste`)
 
@@ -1392,6 +1768,14 @@ Actual-period disposal and modeled future EOL of consumed/delivered copy paper a
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_materials`
 - Sources: `unsd-cpc3-2025`; `ccsds-oais-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_copy_paper_waste)
+  - Upper: max(H_copy_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for copy_paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Conditional equipment logistics and repair (`asset_support`)
 
@@ -1428,6 +1812,14 @@ Actual period repair jobs and exact parts/travel/power/waste scope. Direct repai
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `nara-1571-2023`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_equipment_repair)
+  - Upper: max(H_equipment_repair)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for equipment_repair
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Conditional site utilities and direct releases (`site_utilities`)
 
@@ -1449,6 +1841,14 @@ Include actual fuel use for tests, outages and standby support from mass stock b
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_backup_diesel)
+  - Upper: max(H_backup_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for backup_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### External R134a product receipt (`r134a_receipt`)
 
@@ -1479,6 +1879,14 @@ Only actual water-cooled/evaporative systems: retain native make-up m3 and its s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_water)
+  - Upper: max(H_cooling_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Lead-acid backup-battery share (`backup_battery`)
 
@@ -1513,6 +1921,14 @@ P_out records usable product actually exported/returned, distinct from recovered
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_return)
+  - Upper: max(H_r134a_return)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_return
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -1530,6 +1946,14 @@ When not covered by upstream lifecycle data, use the same calendar stock/life sh
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_battery)
+  - Upper: max(H_spent_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling blowdown sent to treatment (`cooling_blowdown`)
 
@@ -1545,6 +1969,14 @@ Meter actual blowdown in its native m3 with its own temperature, composition, de
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_blowdown)
+  - Upper: max(H_cooling_blowdown)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_blowdown
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R134a sent outside (`recovered_r134a`)
 
@@ -1560,6 +1992,14 @@ W_out is recovered waste leaving the equipment/storage boundary for external reg
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_recovered_r134a)
+  - Upper: max(H_recovered_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for recovered_r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1577,6 +2017,14 @@ Integrate calibrated load-state-specific CO2 kg/h over matched actual generator 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel_co2)
+  - Upper: max(H_diesel_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R134a loss to air (`r134a_air`)
 
@@ -1592,6 +2040,14 @@ Close the complete represented-equipment plus associated on-site storage mass ba
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_air)
+  - Upper: max(H_r134a_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling-water evaporation to air (`water_evaporation`)
 
@@ -1607,6 +2063,14 @@ Record water-vapour component kg, not humid-air or mixed-exhaust total mass. A b
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_evaporation)
+  - Upper: max(H_water_evaporation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_evaporation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Liquid cooling-water drift to air (`water_liquid_drift`)
 
@@ -1622,6 +2086,14 @@ Conditional on actual liquid droplets leaving the cooling system into air: the e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_liquid_drift)
+  - Upper: max(H_water_liquid_drift)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_liquid_drift
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional direct water to freshwater (`water_freshwater`)
 
@@ -1637,6 +2109,14 @@ Only actual evidenced water-component mass directly crossing into freshwater; no
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_freshwater)
+  - Upper: max(H_water_freshwater)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_freshwater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional direct water to marine water (`water_marine`)
 
@@ -1652,6 +2132,14 @@ Only actual evidenced water-component mass directly crossing into marine water; 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_marine)
+  - Upper: max(H_water_marine)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_marine
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional direct water to soil (`water_soil`)
 
@@ -1667,6 +2155,14 @@ Only actual evidenced water-component mass directly crossing into soil; not a co
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `nara-1571-2023`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_soil)
+  - Upper: max(H_water_soil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_soil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Qualified archival service provision (`archive_provision`)
 
@@ -1743,6 +2239,7 @@ All inputs and weights are finite; used denominators, life/support/reuse windows
 | calc_custody_access | Custody contribution and access intensity | If claiming accession-to-access footprint, sum actual attributable custody/preparation resources for all included historical intervals plus direct access/task/support, with actual stock, energy, facilities and historic windows; missing history stays a gap, not current-year substitution. For an explicitly finite-period alternative, R_access(W)=X_total_preservation_and_access(W)/N_qualified_access(W), only when positive finite N and matched homogeneous response/retrieval definitions. X includes the whole allocated period custody baseline/idle/preparation, not just access active load. This is a non-additive alternative view of that same W inventory and does not prove lifetime event burden or human use. Task-specific shared custody allocations need a supported finite horizon and complete all-profile/other/unresolved conservation, without assumed future retrievals. Zero access reports custody totals, no division. | cp_access; cp_history; cp_period; cp_calendar; full X(W); N; actual history | Historical task contribution or labeled annual intensity | `unsd-cpc3-2025`; `itu-l1410-2024` |
 | calc_facility | Buildings and facility activities | For actual building B use measured total gross area A_B and exact construction LCI scope. Over disjoint held/year slices in F calculate f_B,p=sum_s duration_hours(F intersect held_B intersect s)/actual_year_hours_s/L_B*a_p,s, with positive finite evidenced actual/modeled calendar life L_B. Resource quantity construction=A_B*f_B,p; separate EOL material i=M_i,B*f_B,p from measured total matching material mass, or one evidenced mass/area bridge once. Supported physical space-time/condition-related a_p,s for each slice reconciles all building functions/other/U; no universal kg/m2 or one building per collection. Complete lifecycle supply replaces included capital/EOL/HVAC stages. Actual-period demolition is a labeled alternative, not added to modeled EOL; retirement collection/treatment/transport must be covered or a gap. Actual maintenance jobs and sum of actually cleaned areas/events are direct period activities, matched to supplier frequency/unit so not multiplied twice. Normalize final selected-frame resources by D once. | cp_facility; actual A_B/M_i,B/held/year/L_B; a_p,s; supplier scope; direct activities; D | Native m2, kg or activities per declared reference flow | `nara-1571-2023` |
 | calc_materials | Consumables and material EOL | Use actual measured mass/stock/formulation for repair paper, starch, detergent, toner and copying paper outside complete supplies. Paper kg=actual sheets*area_m2*grammage_g_m2/1000 or evidenced kg/sheet; duplex/failed pages are not automatically sheet counts. Reconcile opening+receipts+unused transfers in-closing-returns-unused transfers out to use/spoilage/waste; dry/wet/additive/area bridges require actual composition/geometry. Durable housing on stock/life allocation is not also full direct consumption. Actual-period waste and modeled future EOL of cohort-consumed/delivered materials are alternatives for the same material/stage; do not call modeled future disposal current-year, add both or infer actual support fulfilment from that model. Missing other actual treatment chemicals/species/packaging need atomic rows or gaps. Allocate correct history/period/task contribution and D once.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary. | cp_materials; stocks/mass/formulation/sheets/area/grammage; EOL scenario; frame; D | Native material amount per declared reference flow | `nara-holdings-maintenance-2024` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 
 ### Data Quality Requirements

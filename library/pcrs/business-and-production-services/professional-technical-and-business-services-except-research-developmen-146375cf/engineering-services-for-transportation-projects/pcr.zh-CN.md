@@ -107,6 +107,14 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_design_electricity`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_design_electricity)
+  - 上限：max(H_design_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 design_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 用户换热器交付的区域热水供热（`hot_water_heat`）
 
@@ -121,6 +129,14 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_hot_water_heat`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hot_water_heat)
+  - 上限：max(H_hot_water_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 hot_water_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂布化学浆基道林绘图纸（`drawing_paper`）
 
@@ -137,6 +153,14 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_drawing_paper`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_drawing_paper)
+  - 上限：max(H_drawing_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 drawing_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含内部组件的配置塔式台式工作站（`desktop_manufacture`）
 
@@ -165,6 +189,14 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_subcontract_engineering`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_subcontract_engineering)
+  - 上限：max(H_subcontract_engineering)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 subcontract_engineering
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -185,6 +217,14 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_accepted_service`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -201,6 +241,14 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_paper_waste`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：实际现场访问及测量（`p_visit`）
 
@@ -269,6 +317,14 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_test_electricity`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_test_electricity)
+  - 上限：max(H_test_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 test_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 实验室试样调理用供应去离子水（`test_water`）
 
@@ -285,6 +341,14 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_test_water`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_test_water)
+  - 上限：max(H_test_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 test_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 无筋硬化混凝土抗压试样（`concrete_specimen`）
 
@@ -313,6 +377,14 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_diesel`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel)
+  - 上限：max(H_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油重型载货车道路货运（`waste_haul`）
 
@@ -327,6 +399,14 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste_haul`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_haul)
+  - 上限：max(H_waste_haul)
+  - 单位：t*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_haul
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 清洁非危险混凝土废物颚式破碎及筛分处理（`concrete_treatment`）
 
@@ -341,6 +421,14 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_concrete_treatment`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_concrete_treatment)
+  - 上限：max(H_concrete_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 concrete_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -359,6 +447,14 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_concrete_waste`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_concrete_waste)
+  - 上限：max(H_concrete_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 concrete_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -377,6 +473,14 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_generator_co2`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_generator_co2)
+  - 上限：max(H_generator_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 generator_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氮氧化物，以NO2计，排入空气（`generator_nox`）
 
@@ -391,6 +495,14 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_generator_nox`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_generator_nox)
+  - 上限：max(H_generator_nox)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 generator_nox
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：原责任群有限后续履约（`p_followup`）
 
@@ -411,6 +523,14 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_followup_electricity`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_electricity)
+  - 上限：max(H_followup_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -459,6 +579,7 @@ sync_with: pcr.en-US.md
 | c_stock | 纸及试样存货 | 只凭证据修订剩余能力及未来使用并守恒剩余原生/向量负担；不得改写原N0/C0或已结算分配。有效d=0状态不作除法且提取为零，R、V、C及已结算历史均不变，包括C=0但仍有负担的情形；不得仅因无使用而强迫修订或退役。仅正使用要求C>0，若当前能力为零，须在正使用前基于证据修订未来能力；实际退役则独立结算残余。退役残余及未用存货不可逆损失转归有证据责任输出群，否则保留缺口。期初实物存货=N0减历史实物消耗/损失，不是减仅已结算制造量。结转制造在实际提取/损失时直接一次入账；已结算制造不新增调用，但实物/废物仍须核平。 | 期初实物及入账账；采购；实物用量/损失；期末；最终责任 | 核平存货及环境入账 |  |
 | c_treatment | 废物处理及后续履约 | 按原始产生批次/责任群/Q区分产生、期初储存、发运、接收及实际完成处理。历史储存废物按其原Q处理。本期处理不得取得耐用资产寿命份额。待履行工作和预测路线另作版本化情景；匹配实际一次替换预测或入经核对差额。有限后续履约用事件登记关联实际执行资源；其不是寿命废物义务或交换行。 | 原Q；产生；交接；完成；情景/实际版本；实际资源 | 分别给出实际、待履行及情景结果 |  |
 | c_emissions | 发电机CO2及NOx | CO2_kg=燃油kg*化石碳分数*实测CO2氧化比例*44/12，并核平碳去向。NOx_kg=sum(干基NO2当量mg/Nm3*兼容干基Nm3/h*小时)/1000000。采用实测物种及匹配条件，不设通用因子。每个直接输出均不调用供应方。 | 实测燃油碳及去向；物种特定浓度/流量/时间 | 各物种kg/Q及环境介质 |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 合成平衡校验（仅说明，不是默认数据）
 

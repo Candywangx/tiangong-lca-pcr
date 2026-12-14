@@ -116,6 +116,14 @@ Briefing and planning workstation/meter intervals.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brief_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_brief_power)
+  - Upper: max(H_brief_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for brief_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -149,6 +157,14 @@ Camera charging, actual LED circuits and job-specific auxiliary equipment; exclu
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_capture_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_capture_power)
+  - Upper: max(H_capture_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for capture_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Digital interchangeable-lens camera body (`camera`)
 
@@ -194,6 +210,14 @@ Actual paper grade, coating/colour and mass measured; no assumed composition. Re
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backdrop`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_backdrop)
+  - Upper: max(H_backdrop)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for backdrop
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Photographic studio space occupation service (`studio`)
 
@@ -257,6 +281,14 @@ Editing, colour checking, retouching, actual corrections and quality approval; t
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_edit_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_edit_power)
+  - Upper: max(H_edit_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for edit_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop editing workstation (`computer`)
 
@@ -320,6 +352,14 @@ Local packaging/transfer administration and finite delivery corrections not incl
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_delivery_power)
+  - Upper: max(H_delivery_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for delivery_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fixed-network digital data transfer service (`network`)
 
@@ -335,6 +375,14 @@ Actual client previews, file delivery and corrections on fixed networks; mobile/
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_network`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_network)
+  - Upper: max(H_network)
+  - Unit: GB
+  - Basis: Per reference flow, independently screened by qa_matched_records for network
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Pigment inkjet photographic printing service on resin-coated paper (`print`)
 
@@ -350,6 +398,14 @@ Optional actual outsourced route for displays/brochures/catalogues or approvals;
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_print`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_print)
+  - Upper: max(H_print)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for print
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Corrugated cardboard box (`box`)
 
@@ -413,6 +469,14 @@ Conditional documented dry sorting/shredding route for clean unprinted cellulose
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_treatment)
+  - Upper: max(H_paper_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -438,6 +502,14 @@ Measure exact unprinted paper; do not substitute substrate mass for gross printe
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -490,6 +562,7 @@ Measure exact unprinted paper; do not substitute substrate mass for gross printe
 | calc_custody | paper waste and treatment | For each original generating cohort: onsite_close=onsite_open+new_generation-dispatch+signed onsite adjustments; transit_close=transit_open+dispatch-receipt+signed transit adjustments; operator_close=operator_open+receipt-completion+signed operator adjustments. Pair internal debit/credit by parent/segment/direction/time; they cancel globally but verify each nonnegative compartment. External measured boundary adjustments retain destinations or unknown fate. Do not redispatch already received waste at later completion. | original generating cohort ID and Q; three openings; new generation; dispatch; receipt; actual completion; paired signed adjustments | three closing compartments; completed treatment input; pending/gap |  |
 | calc_duty | finite internal event register | Use original cohort ID/Q; actual performing resource rows carry the burden, register is no exchange. Actual A plus remaining forecast F stays versioned. Replace only matched remainder with incremental actual, or post one versioned delta; no duplicate cumulative actual. Distinguish absent, supplier-included/accounted, finalized/zero-remaining and unknown hardware/network/hosting. | event ID; original cohort ID and Q; actual intervals; actual resource rows and C/d histories; matched remaining forecast; incremental completion; unique settlement key | actual contribution and separate pending forecast |  |
 | calc_expand | eligible upstream inputs only | Allocate cohort-native inputs first. Only eligible unexpanded upstream product/service INPUT quantity q_native may call a boundary-compatible supplier once as q_native/S with finite S>0 in the same property/unit. S is supplier reference, never carried vector V. Add direct elementary and carried cohort vectors, retained prior postings belonging to the same original cohort once, and divide by finite original Q>0 once. Reference output stays 1 Item(s). Physical transfers, reference output, waste generation, direct elementary emissions and already-posted manufacture make zero supplier calls. Actual treatment is a separate route input. A partial represented subtotal cannot be advertised as a complete footprint. | cohort q_native; compatible supplier S and scope; direct cohort vector; carried V; original cohort prior postings; Q | represented vector per one qualified commission |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 
 ### Synthetic accounting demonstration

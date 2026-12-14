@@ -102,6 +102,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_test_electricity)
+  - 上限：max(H_test_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 test_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 机电试验台（`rig_manufacture`）
 
@@ -134,6 +142,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_di_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_di_water)
+  - 上限：max(H_di_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 di_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 异丙醇，供应纯溶剂（`ipa_supply`）
 
@@ -168,6 +184,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_spent_ipa`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_ipa)
+  - 上限：max(H_spent_ipa)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_ipa
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -210,6 +234,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assessment_output`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：义务结算（`settlement`）
 
@@ -231,6 +263,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ipa_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ipa_treatment)
+  - 上限：max(H_ipa_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ipa_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -272,6 +312,7 @@ sync_with: pcr.en-US.md
 | convert_electricity_mj | test_electricity | E_MJ = E_kWh * 3.6 | 电表 kWh; 匹配区间 | MJ | ghg-product-2011 |
 | asset | rig_manufacture | 每个制造阶段互斥地属于已结算、合格未展开原生量或已展开结转向量。已结算或结转库存的实物转移消耗不新增制造调用。每项重复使用资产在任何分支前均校验 N0,R,C,d 有限非负、0<=R<=N0、0<=d<=C，且原始历史一致；结转 V 的环境分量有限且可带符号。d=0 不除法，保持 R,V,C 及历史，即使 C=0。正 d 要求 C>0：原生 D=R*d/C，R_next=R-D；或结转 D_V=V*d/C，V_next=V-D_V；C_next=C-d。已知零负担避免除法，但有效正使用仍扣容量。有证据的前瞻容量修订只改变 C，保留历史、R 及 V 各分量。实际退役残余 R/V 归于责任受益方，不虚构未来产出。 | N0; R; C; d; V; 已核对原始历史 | D 或 D_V 及更新剩余账户 | ghg-product-2011 |
 | custody | spent_ipa; ipa_treatment | 场内期末=期初+新产生-发运；在途期末=期初+发运-接收；运营方待处理期末=期初+接收-完成。实际退回、转移或损失另记。旧储存废物保留历史原始产生 Q；不得再次产生期初废物。接收仅为保管，不代表完成。待处理量披露条件情景或明确缺口；实际完成记录替换匹配预测或入账一个版本差额，二者不可并用。当期运营废物不得套用资产寿命份额。 | 各隔室期初; 产生; 发运; 接收; 完成; 其他实际转移 | 场内/在途/运营方独立期末及已完成处理 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

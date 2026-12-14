@@ -106,6 +106,14 @@ Mandatory native accounting and guard rules for this row are `calc_energy`, `cal
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_service_electricity)
+  - Upper: max(H_service_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for service_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop workstation manufacture draw (`desktop_workstation`)
 
@@ -140,6 +148,14 @@ Mandatory native accounting and guard rules for this row are `allocation_pool`, 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_host`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_compute_hosting)
+  - Upper: max(H_compute_hosting)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for compute_hosting
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Network transmission (`network_transmission`)
 
@@ -212,6 +228,14 @@ Mandatory native accounting and guard rules for this row are `reference_count`; 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -231,6 +255,14 @@ Mandatory native accounting and guard rules for this row are `calc_custody`; thi
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_unprinted_paper_waste)
+  - Upper: max(H_unprinted_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for unprinted_paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Ink-bearing waste paper (`printed_paper_waste`)
 
@@ -248,6 +280,14 @@ Mandatory native accounting and guard rules for this row are `calc_custody`; thi
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_printed_paper_waste)
+  - Upper: max(H_printed_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for printed_paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Waste custody and treatment (`p_waste`)
 
@@ -271,6 +311,14 @@ Mandatory native accounting and guard rules for this row are `calc_custody`, `ca
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_pulping)
+  - Upper: max(H_paper_pulping)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_pulping
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Completed printed paper dry shredding (`paper_shredding`)
 
@@ -288,6 +336,14 @@ Mandatory native accounting and guard rules for this row are `calc_custody`, `ca
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_shredding)
+  - Upper: max(H_paper_shredding)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_shredding
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 Other actual wastes, ink losses, emissions, waste equipment and downstream treatment are named gaps until measured and represented by additional specific cards. No loss is automatically air. A real direct elementary emission requires species, compartment and measured/modelled basis; waste generation outputs and direct emissions make zero upstream supplier calls.
 
@@ -343,6 +399,7 @@ The aggregation column above declares only the final reporting denominator; it d
 | calc_custody | waste streams | Site_next=O_site+G-D+J_site; transit_next=O_transit+D-R_receipt+J_transit; operator_next=O_operator+R_receipt-T+J_operator; validate each intermediate state and paired adjustment | O_site; O_transit; O_operator; G; D; R_receipt; T; J_site; J_transit; J_operator; original generating cohort ID; original generating Q; paired parent IDs; segment IDs; posting keys | Three separately conserved custody balances | ghg-product-2011 |
 | calc_settlement | treatment and finite duties | Retain prior actuals; actual incremental vector replaces only matched remaining forecast scope/version or add actual-minus-matched-forecast delta once; pending unmatched scope persists | original duty ID; original generating cohort ID; original Q; incremental completion; prior actual keys; matched forecast version and scope; pending scope; forecast vector; actual vector; unique settlement key; resource links | Versioned actual/pending result without repeated cumulative completion | ghg-product-2011 |
 | calc_result | eligible input quantities and cohort result | Y=(sum(q_j/S_j*E_supplier_j)+V_carried+E_direct+E_prior)/Q; q_j excludes outputs and finalized/carried native movements; E_prior includes reporting-cohort prior posts once; reference output=1 | q_j; S_j; E_supplier_j; V_carried; E_direct; E_prior; original cohort ID; original Q | Environmental vector per one reference service; native exchanges remain separately inspectable | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 The sum is over eligible upstream inputs only. Every vector component retains its identity, unit, compartment and supplier scope. Environmental vectors can be signed; physical native quantities cannot. Displaying q/Q is an equivalent reporting view, not a second normalization before calc_result. Unknown supplier factors or histories make the cumulative result unavailable, not zero.
 

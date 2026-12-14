@@ -103,6 +103,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_agency_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_agency_electricity)
+  - 上限：max(H_agency_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 agency_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式计算机完整主机，不含显示器 (`desktop_asset`)
 
@@ -139,6 +147,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_stock)
+  - 上限：max(H_paper_stock)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_stock
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 受托媒介购买代理委托服务 (`subcontract_agency`)
 
@@ -191,6 +207,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_closeout_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_closeout_electricity)
+  - 上限：max(H_closeout_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 closeout_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含墨办公废纸干式机械碎纸处理服务，已完成投入基准 (`printed_shred_treatment`)
 
@@ -208,6 +232,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_shredding`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_printed_shred_treatment)
+  - 上限：max(H_printed_shred_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 printed_shred_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -252,6 +284,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_printed_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_printed_paper_waste)
+  - 上限：max(H_printed_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 printed_paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -292,6 +332,7 @@ sync_with: pcr.en-US.md
 | c_event | closeout_electricity | 对各原事件，仅以实际增量资源版本替换匹配的剩余预测一次；保留先前实际、待履行范围、原始批次ID和Q；事件不构成交换。 | 事件ID; 原始批次ID和Q; 合同期限; 实际资源链接; 预测及实际版本; 结算键; cp_events; cp_closeout_electricity | 实际批次资源及独立待履行/情景登记 | ghg-product-2011 |
 | c_waste | printed_paper_waste; printed_shred_treatment | 对各原始批次：现场期末=现场期初+新产生-发送+A_on；在途期末=在途期初+发送-接收+A_trans；运营方待处理期末=运营方期初+接收-完成+A_op。A_on、A_trans、A_op分别为各区室实际退回/转移/损失的带符号调整合计，仅计未纳入基础发送/接收/完成的独立移动。按原始批次ID/Q、父移动ID及唯一分段配对ID，采集有限非负实测kg、日期、实际方向、来源/目的区室或外部边界、去向及证据；由方向导出流出为负、流入为正，不以未实际发生的后续分段提前冲销在途。每个内部转移分段须同量一借一贷且调整和为零；外部流入/流出及已确认数量的损失记录外部来源/目的、边界及真实去向，未知去向保留未解决缺口，不推断入空气。全区室总量期末=总量期初+新产生-完成+A_on+A_trans+A_op；调整和仅等于有记录的净外部移动，无法解释的残差仍是缺口。退回/转移/损失不新增废物产生或处理完成，不得与基础移动重复；非零实际完成处理仍须匹配已完成投入供应方S。历史期初保留原ID/Q且不再次产生。 | 原始批次ID和Q; 各期初区室; 新产生; 发送; 接收; 完成; 分区室A_on/A_trans/A_op; 父移动ID及配对分段ID; 实测kg及实际方向; 来源/目的和边界; 去向证据或缺口; 基础移动去重关联; cp_printed_waste; cp_shredding | 分立保管区室、已完成处理和待处理范围 | ghg-product-2011 |
 | c_total | 所有清单行 | 按a_expand分配后B_ref=(sum((q_native/S)*B_supplier)+B_direct+B_carried)/Q；仅可展开上游输入调用供应方。各向量分量为有明确单位/区室的有限有符号数量，独立守恒。Q为原始有限正值已完成数量，参考输出=1。 | 已分配q_native; 匹配正值S; 供应方向量B_supplier; B_direct; B_carried; 原始已完成Q; 链接行协议 | 每参考流向量 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

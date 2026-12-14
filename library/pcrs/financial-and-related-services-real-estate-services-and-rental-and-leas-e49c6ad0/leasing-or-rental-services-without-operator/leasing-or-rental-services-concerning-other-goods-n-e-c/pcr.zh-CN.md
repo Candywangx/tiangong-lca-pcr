@@ -293,6 +293,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_care`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_care_electricity)
+  - 上限：max(H_care_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 care_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 十二烷基硫酸钠（`detergent`）
 
@@ -333,6 +341,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_care`
 - 来源：`cdc-equipment-2008`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ethanol)
+  - 上限：max(H_ethanol)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ethanol
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水（`care_water`）
 
@@ -353,6 +369,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_care`
 - 来源：`cdc-equipment-2008`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_care_water)
+  - 上限：max(H_care_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 care_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚酯超细纤维清洁布（`cloth`）
 
@@ -465,6 +489,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_care`
 - 来源：`cdc-equipment-2008`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ethanol_air)
+  - 上限：max(H_ethanol_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ethanol_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：活体植物养护（`plants`）
 
@@ -491,6 +523,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_plants`
 - 来源：`rhs-houseplants`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_irrigation_water)
+  - 上限：max(H_irrigation_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 irrigation_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 椰糠栽培基质（`coir`）
 
@@ -531,6 +571,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_plants`
 - 来源：`rhs-houseplants`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_potassium_nitrate)
+  - 上限：max(H_potassium_nitrate)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 potassium_nitrate
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 交流电（`plant_electricity`）
 
@@ -551,6 +599,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_plants`
 - 来源：`rhs-houseplants`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_plant_electricity)
+  - 上限：max(H_plant_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 plant_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -589,6 +645,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_operation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_use_electricity)
+  - 上限：max(H_use_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 use_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -612,6 +676,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`collected_record`
 - 采集协议：`cp_operation`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -643,6 +715,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_logistics`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_loaded_transport)
+  - 上限：max(H_loaded_transport)
+  - 单位：t·km
+  - 基准：每参考流，按 qa_matched_records 独立核对 loaded_transport
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 公路货运车辆空驶（`empty_transport`）
 
@@ -683,6 +763,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_logistics`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_carton)
+  - 上限：max(H_carton)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 carton
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 低密度聚乙烯缠绕膜（`film`）
 
@@ -741,6 +829,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`; `epa-package-2000`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastewater_treatment)
+  - 上限：max(H_wastewater_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastewater_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 废物流
 
@@ -771,6 +867,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_paper)
+  - 上限：max(H_waste_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃数码照相机（`waste_electronic`）
 
@@ -791,6 +895,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_electronic)
+  - 上限：max(H_waste_electronic)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_electronic
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃植物组织（`waste_plant_tissue`）
 
@@ -811,6 +923,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_plant_tissue)
+  - 上限：max(H_waste_plant_tissue)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_plant_tissue
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含养分植物排水废水（`waste_plant_drainage`）
 
@@ -831,6 +951,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`rhs-houseplants`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_plant_drainage)
+  - 上限：max(H_waste_plant_drainage)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_plant_drainage
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃三元乙丙橡胶拐杖脚垫（`waste_rubber`）
 
@@ -851,6 +979,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_rubber)
+  - 上限：max(H_waste_rubber)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_rubber
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃钢制小提琴琴弦（`waste_steel`）
 
@@ -871,6 +1007,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_steel)
+  - 上限：max(H_waste_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含洗涤剂清洗废水（`waste_wastewater`）
 
@@ -891,6 +1035,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_wastewater)
+  - 上限：max(H_waste_wastewater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃瓦楞纸板（`waste_cardboard`）
 
@@ -911,6 +1063,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_cardboard)
+  - 上限：max(H_waste_cardboard)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_cardboard
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃低密度聚乙烯缠绕膜（`waste_ldpe`）
 
@@ -931,6 +1091,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_ldpe)
+  - 上限：max(H_waste_ldpe)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_ldpe
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -977,6 +1145,7 @@ sync_with: pcr.en-US.md
 | water_supply_ledger | care_water | 分别保持实体水与上游供给计入账本。期初清水+新外部收货=未用清水退回+污排水+蒸发+期末库存；内部循环仅作内部转移，不新增供给。逐批次保留已计历史及未计结转向量；仅未计供给消耗/损失或有据责任转移作新增归属。不扣污水，不自动给退回信用。供给R须匹配实际新水及继承向量。 | opening_water; fresh_receipts; unused_return; transferred_vector; dirty_water; evaporation; closing_water; reuse; prior_posts; cp_care | 除Q前闭合水组分及供给负荷平衡 | `ghg-product-2011` |
 | transport_modes | loaded_transport; empty_transport | 每完整识别路线/来源边界只选一种模式。mode_complete：一个已核实完整载货服务原生n/R_complete×U_complete包含实际空驶，不另计空驶。mode_split：n_loaded/R_loaded×U_loaded_only+d_empty/R_empty×U_empty，载货源排除空驶阶段。所有共载及失败行程在除Q前仅分配一次；来源边界与实体路段均须互斥。 | mode; source_scope; route_legs; cargo_tonnes; distance; R_complete; R_loaded; R_empty; beneficiary_shares; cp_logistics | 每模式一个不重复原生运输展开 | `ghg-product-2011` |
 | care_component_ledger | cloth; ferrule; string; battery | 仅有据可重复/长期整备组件使用独立原生N0_c/R_c及U_Rc。n_rem_c=N0_c−n_hist_c；保留已计原生/向量历史；n_j_c=n_rem_c×w_j_c/K_c，K_c为含已归属失败/闲置负荷的兼容剩余受益权重和。原生n_j_c/R_c×U_Rc展开后仅除其Q_j一次。修订保留已计历史，仅重分未计剩余；退役残量归原责任一次。N0_c=n_hist_c+新计总和+n_remaining_c及相同向量恒等式须闭合。一次性事件耗材改用stock_ledger/event_ownership；已计库存不再制造。 | N0_c; R_c; U_Rc; n_hist_c; n_rem_c; K_c; w_j_c; Q_j; residual_c; cp_care_components | 整备自有原生组件分配及剩余向量 | `ghg-product-2011` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

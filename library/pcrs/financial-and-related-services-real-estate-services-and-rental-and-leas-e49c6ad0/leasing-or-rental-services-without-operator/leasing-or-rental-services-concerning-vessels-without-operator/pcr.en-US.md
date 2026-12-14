@@ -151,6 +151,14 @@ Only this chemistry/configuration when installed; other batteries, motors and fu
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_asset`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_battery)
+  - Upper: max(H_battery)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Floating berth pontoon (`berth`)
 
@@ -199,6 +207,14 @@ Metered shore charging, hotel, port or office load; separate by voltage/provider
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity)
+  - Upper: max(H_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Marine gas oil (`mgo`)
 
@@ -219,6 +235,14 @@ Diesel propulsion or generator configuration.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_mgo)
+  - Upper: max(H_mgo)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for mgo
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Heavy fuel oil (`hfo`)
 
@@ -239,6 +263,14 @@ Heavy-fuel configuration with actual sulfur/abatement specification.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hfo)
+  - Upper: max(H_hfo)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for hfo
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Liquefied natural gas (`lng`)
 
@@ -259,6 +291,14 @@ LNG configuration including boil-off and methane-slip reconciliation.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lng)
+  - Upper: max(H_lng)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for lng
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Methanol (`methanol`)
 
@@ -279,6 +319,14 @@ Methanol configuration; retain fossil/biogenic provenance separately.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_methanol)
+  - Upper: max(H_methanol)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for methanol
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hydrogen (`hydrogen`)
 
@@ -299,6 +347,14 @@ Hydrogen configuration; actual production and compression source.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hydrogen)
+  - Upper: max(H_hydrogen)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for hydrogen
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water (`water`)
 
@@ -319,6 +375,14 @@ Actual potable/cleaning supply, excluding water already in purchased service.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water)
+  - Upper: max(H_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tugboat towing service (`tow`)
 
@@ -339,6 +403,14 @@ Towed/unpowered vessel or actual manoeuvring assistance; supplier tug operation 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tow)
+  - Upper: max(H_tow)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for tow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Vessel berth service (`port`)
 
@@ -359,6 +431,14 @@ Actual port/berth procurement with explicit electricity/capital/treatment conten
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_port)
+  - Upper: max(H_port)
+  - Unit: berth-h
+  - Basis: Per reference flow, independently screened by qa_matched_records for port
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -383,6 +463,14 @@ Actual dispatched bilge stream with oil content.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_bilge)
+  - Upper: max(H_bilge)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for bilge
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Vessel sewage (`sewage`)
 
@@ -403,6 +491,14 @@ Actual collected sewage and transfer destination.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sewage)
+  - Upper: max(H_sewage)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sewage
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Exhaust-gas scrubber sludge (`scrubber`)
 
@@ -423,6 +519,14 @@ Only installed scrubber configuration; water discharge needs separate chemistry-
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_scrubber)
+  - Upper: max(H_scrubber)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for scrubber
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -445,6 +549,14 @@ Actual fossil carbon oxidized to CO2; no duplicate measured exhaust.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co2_fossil)
+  - Upper: max(H_co2_fossil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co2_fossil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Carbon dioxide, biogenic, to air (`co2_bio`)
 
@@ -465,6 +577,14 @@ Only evidenced biogenic fuel carbon oxidized to CO2, reported separately.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co2_bio)
+  - Upper: max(H_co2_bio)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co2_bio
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Methane, to air (`ch4`)
 
@@ -485,6 +605,14 @@ Combustion slip, boil-off release or measured leakage by source.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ch4)
+  - Upper: max(H_ch4)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ch4
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrogen oxides, expressed as nitrogen dioxide, to air (`nox`)
 
@@ -545,6 +673,14 @@ Measured or evidenced size fraction; no assumed universal factor.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pm25)
+  - Upper: max(H_pm25)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pm25
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Carbon monoxide, to air (`co`)
 
@@ -565,6 +701,14 @@ Carbon-bearing exhaust reconciled separately from CO2.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co)
+  - Upper: max(H_co)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Copper, to water (`copper`)
 
@@ -585,6 +729,14 @@ Actual dissolved/released antifouling copper; not total purchased paint copper.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_copper)
+  - Upper: max(H_copper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for copper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Maintenance and refit (`maintenance`)
 
@@ -611,6 +763,14 @@ Actual repair/refit plate grade and mass, outside original hull supplier coverag
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steel)
+  - Upper: max(H_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Copper(I)-oxide-based antifouling paint (`paint`)
 
@@ -631,6 +791,14 @@ Actual formulated paint specification and coating event.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paint)
+  - Upper: max(H_paint)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paint
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Lubricating oil (`oil`)
 
@@ -651,6 +819,14 @@ Actual new lubricant supply outside purchased repair coverage.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_oil)
+  - Upper: max(H_oil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for oil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane (R134a) (`r134a`)
 
@@ -671,6 +847,14 @@ Only installed R134a equipment; other refrigerants need specific cards.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a)
+  - Upper: max(H_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Marine propulsion engine overhaul service (`repair`)
 
@@ -691,6 +875,14 @@ Only actual or separately tagged prospective overhaul with specified supplier co
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair)
+  - Upper: max(H_repair)
+  - Unit: overhaul
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -715,6 +907,14 @@ Actual separately collected used oil.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wasteoil)
+  - Upper: max(H_wasteoil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wasteoil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent antifouling blasting abrasive containing copper (`blast`)
 
@@ -735,6 +935,14 @@ Actual removed coating/abrasive stream, tested composition.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_blast)
+  - Upper: max(H_blast)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for blast
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -783,6 +991,14 @@ Actual bilge mass treated with oil separation; require downstream oil/sludge cov
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_bilgetreat)
+  - Upper: max(H_bilgetreat)
+  - Unit: kg-treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for bilgetreat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Vessel sewage onshore activated-sludge aeration and secondary-clarification treatment service (`sewagetreat`)
 
@@ -803,6 +1019,14 @@ Conditional candidate for actual segregated vessel domestic sewage accepted at a
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sewagetreat)
+  - Upper: max(H_sewagetreat)
+  - Unit: kg-treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for sewagetreat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Used lubricating oil vacuum-distillation and hydrotreating re-refining service (`oilregen`)
 
@@ -823,6 +1047,14 @@ Conditional candidate for separately collected used marine lubricating oil accep
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_oilregen)
+  - Upper: max(H_oilregen)
+  - Unit: kg-treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for oilregen
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Copper-containing blasting abrasive stabilization and hazardous landfill service (`hazland`)
 
@@ -863,6 +1095,14 @@ Actual scrubber sludge route; no automatic equivalence to blasting waste.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_scrubtreat)
+  - Upper: max(H_scrubtreat)
+  - Unit: kg-treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for scrubtreat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sorted vessel scrap steel electric-arc-furnace melting and refining recycling service (`steeltreat`)
 
@@ -883,6 +1123,14 @@ Conditional candidate for identified sorted ferrous vessel scrap accepted by an 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steeltreat)
+  - Upper: max(H_steeltreat)
+  - Unit: kg-treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for steeltreat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste lithium iron phosphate battery hydrometallurgical recycling service (`battreat`)
 
@@ -903,6 +1151,14 @@ Actual matching pack chemistry and hydrometallurgical route; close residues.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_battreat)
+  - Upper: max(H_battreat)
+  - Unit: kg-treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for battreat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R134a high-temperature destruction service (`gastreat`)
 
@@ -923,6 +1179,14 @@ Actual destruction service with residual gas and fluorinated-residue coverage.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_gastreat)
+  - Upper: max(H_gastreat)
+  - Unit: kg-treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for gastreat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Vessel hull dismantling service (`dismantle`)
 
@@ -943,6 +1207,14 @@ Actual/prospective original configured hull dismantling with explicit scrap/trea
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_dismantle)
+  - Upper: max(H_dismantle)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for dismantle
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -967,6 +1239,14 @@ Actual dispatched steel outside supplier-owned dismantling/treatment coverage.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_scrap)
+  - Upper: max(H_scrap)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for scrap
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste lithium iron phosphate traction battery pack (`wastebattery`)
 
@@ -987,6 +1267,14 @@ Actual retired pack of specified chemistry; supplier-covered pack not duplicated
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastebattery)
+  - Upper: max(H_wastebattery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastebattery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R134a refrigerant for destruction (`recoveredgas`)
 
@@ -1007,6 +1295,14 @@ Actual recovered gas leaving recovery stock; no presumed atmospheric emission.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_recoveredgas)
+  - Upper: max(H_recoveredgas)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for recoveredgas
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Contractual rental availability (`rental`)
 
@@ -1035,6 +1331,14 @@ Accepted contractual availability, one eligible vessel and stratum.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_rental`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -1071,6 +1375,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | elementary_balance | all inventory rows | Direct E=B/Q; no supplier expansion. Fuel carbon partitions as C_fuel=C_oxidized_to_CO2_gross+C_in_CH4+C_in_CO+C_other+C_retained; captured carbon is a subset of C_oxidized_to_CO2_gross, not another partition. CO2 before capture=C_oxidized_to_CO2_gross*44/12; subtract captured kgC*44/12 only when C_oxidized_to_CO2_gross includes it; measured net exhaust receives no second subtraction. Require evidence for complete oxidation. Keep fossil/biogenic carbon separate; measure/justify each non-CO2 species and water release. Unexplained stock residual is not automatically air emission. | cp_operation; cp_maintenance; carbon/species/stock records | direct E | ghg-product-2011 |
 | waste_ledger | all inventory rows | Generation=dispatch+closing_storage-opening_storage with paired transfers; measured dispatch is primary and is not changed again by this reconciliation. Dispatch D=B/Q is not treated mass. Separate destination, actually treated quantity and treatment supplier coverage; no automatic recycling credit. | cp_operation; cp_maintenance; cp_retirement; dispatch and storage | dispatch D; actual treated ledger | ghg-product-2011 |
 | supplier_expansion | all inventory rows | Use post-Q supplier expansion for native B: for disjoint purchased products P and owned actual-treatment services T, I_j=(B_j/R_j)*V_j/Q with finite positive native-compatible R_j and original configuration V_j. Inherited vectors use exactly one exclusive basis branch per burden. H_total is an already-expanded but UNNORMALIZED attributable total for exactly the same target inventory scope, duty-slot Q definition and observation/lifecycle mode; its reference is the whole target scope, not 1 vessel-h, and contribution is H_total/Q once. Alternatively K_ref is already expanded, attributed and normalized per 1 vessel-h of the verified matching target scope, stratum, Q definition and mode; contribution is K_ref unchanged, with no second Q division. Never enter the same burden in both branches. An inherited inventory on another supplier reference or scope must first undergo evidenced unit/reference conversion and disjoint responsibility attribution to the target scope, preserving its original denominator; unknown compatibility blocks use. Neither branch receives another supplier expansion or repeats completed attribution. Direct elementary E=B/Q. Final inventory I_total=sum_P I_j+sum_T I_j+sum_direct E+sum_inherited_total H_total/Q+sum_inherited_normalized K_ref. Exclude reference output and waste dispatch ledger; add no supplier-contained operation/treatment twice. Pending treatment scenario is separately tagged, replaced by actual, never mixed silently into observed totals. | cp_asset; cp_operation; cp_maintenance; cp_retirement; B,R,V,H_total,K_ref,Q; inherited original reference and scope | I_total per vessel-h | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 Synthetic dimensional checks (not empirical vessel values): two accepted intervals [0,7200) and [3600,10800) for one vessel yield Q=3 vessel-h, not4. With Q=3, native B=6 kg fuel and supplier R=2 kg, V is multiplied by1 per vessel-h; burning4 kg is separately balanced. An opening10 kg lot already60% posted, with4 kg consumed and1 kg irreversible discard, posts only2 kg new upstream (5×0.4); remaining5 kg retains its prior-posting fraction.
 

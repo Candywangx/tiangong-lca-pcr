@@ -112,6 +112,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_design_electricity`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_design_electricity)
+  - 上限：max(H_design_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 design_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂布化学浆印刷纸（`paper_input`）
 
@@ -169,6 +177,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_cloud_cpu`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cloud_cpu)
+  - 上限：max(H_cloud_cpu)
+  - 单位：vCPU-hour
+  - 基准：每参考流，按 qa_matched_records 独立核对 cloud_cpu
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 办公室换热器处区域供暖热水热量（`district_heat`）
 
@@ -188,6 +204,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_district_heat`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_district_heat)
+  - 上限：max(H_district_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 district_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 办公室入口处市政饮用自来水（`potable_water`）
 
@@ -207,6 +231,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_potable_water`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_potable_water)
+  - 上限：max(H_potable_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 potable_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -276,6 +308,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_survey_service`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_survey_service)
+  - 上限：max(H_survey_service)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 survey_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：可复用台式计算机制造负荷（`p_assets`）
 
@@ -330,6 +370,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_followup_electricity`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_electricity)
+  - 上限：max(H_followup_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：废物保管及已完成处理采购（`p_waste`）
 
@@ -357,6 +405,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_paper_recycling`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_recycling)
+  - 上限：max(H_paper_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 办公室生活污水的已完成好氧活性污泥处理（`wastewater_treatment`）
 
@@ -376,6 +432,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_wastewater_treatment`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastewater_treatment)
+  - 上限：max(H_wastewater_treatment)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastewater_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -399,6 +463,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_paper_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 办公室排入污水管网的生活污水（`sanitary_wastewater`）
 
@@ -418,6 +490,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_sanitary_wastewater`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sanitary_wastewater)
+  - 上限：max(H_sanitary_wastewater)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 sanitary_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：验收与参考产出（`p_service`）
 
@@ -445,6 +525,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_residential_service`
 - 来源: `ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -487,6 +575,7 @@ sync_with: pcr.en-US.md
 | cal_asset | desktop_manufacture | 任何绕过前均须验证有限物理量 N0,R,C,d>=0、0<=R<=N0、原历史及 0<=d<=C。阶段原生剩余 R 与有限 C>0 剩余容量下，提取 n=R*d/C，更新 R_next=R-n、C_next=C-d。独立有限有符号结转向量 V 提取 V*d/C 并保留 V_next。已耗尽零 R 或 V 仅在有效性核验后绕过除法。C=0 且 R>0 或 V 非零时，须阻断至有证据前瞻修订或退役结算。修订剩余 C 仅改变未来提取，守恒剩余 R,V，并保留原 N0、已记历史及过去容量。退役剩余仅按有证据正驱动量一次归属具名负责受益方，不能留在未分配退役账户。 | N0; R; V; C; d; 阶段历史; 受益方驱动量 | 守恒提取及剩余台账 | `ghg-product-2011` |
 | cal_event | followup_electricity | 各有限事件保留原批次 Q、范围和截止日期、待完成或部分或完成状态及实际资源链接。电量 MJ=W*h/1000*3.6 或实测 kWh*3.6；其他内部资源须使用实际卡片。核对实际及仍待完成范围；实际仅替换对应预测一次，不与其叠加。结案须有完成资源记录或明确未解决义务。 | 事件编号; Q; W; h; kWh; 版本; 实际资源行 | 仅一次事件结算 | `ghg-product-2011` |
 | cal_waste | paper_waste, paper_recycling, sanitary_wastewater, wastewater_treatment | 对每个原产生废物批次及同一核算区间[t0,t1]，采用相同物料及计量状态下互斥、有限、非负的数量。逐项核对：opening_storage+generation+return_receipt=dispatch+closing_storage+storage_transfer_out+storage_loss；opening_in_transit+dispatch+operator_return_dispatch=receipt+return_receipt+closing_in_transit+transit_transfer_out+transit_loss；opening_at_operator+receipt=completed_input+operator_return_dispatch+closing_pending+operator_transfer_out+operator_loss。opening和closing分别表示t0、t1时点的库存；generation、dispatch、receipt、return及loss表示本区间流量。其中storage为场内暂存，in_transit为在途，at_operator和pending为运营方待处理；generation为产生，dispatch为场内发运，receipt为运营方接收，completed_input为实际已完成处理投入；return_receipt为原场地收到退回，operator_return_dispatch为运营方退回发运，transfer_out为其他向外转移，loss为有记录的实物损失。在途库存包含正向与退回运输；运营方退回发运及原场地收到退回分别记录日期并配对，不假定同时发生。每项实际分支记录唯一转移编号、数量、日期、起讫地点及原产生批组/Q，向外转移在接收方继续保留原责任。operator_transfer_out仅指完成前被拒收或另行转移的物料，不包括已完成处理后的产出；处理产出须另行核对。仅有未发生证据时该分支才能为零；不明残差须保持未解决并阻止闭合声明。有记录的实物损失须有去向证据或明确去向缺口，不得假定为空气排放。累计量只能由不重叠区间流量相加得到，并保留各期初期末库存及配对转移，不得叠加重复保管快照或累计完成量。包括历史暂存废物，始终保留原产生责任及Q。 这些处理卡片的供应方S须以已完成处理投入为基准。分开实际完成、暂存/在途/接收待处理及情景；仅一次替换匹配情景。对含水流分别保留三个量：独立计量的供水体积、实际混合湿污水体积及H2O组分质量。不得将饮用水m3与混合污水m3直接等同守恒，也不得用湿污水体积替代H2O。固定同一控制体及期间，覆盖全部带水输入、输出和期初/期末库存；存在时包括其他物料/试剂、液体转移以及产品/固体/污泥携带水。各流H2O质量按V*rho*w_H2O计算：V为m3，rho为实际状态密度、单位kg/m3，w_H2O为经实测或有据确定的湿质量水分数且0<=w_H2O<=1；直接称量湿质量m时采用m*w_H2O。记录组成、温度/状态、取样及不确定性，不得假定纯水、单位密度或通用水分数。核对H2O_open+sum(H2O_in)+H2O_formed=H2O_close+sum(H2O_out)+H2O_consumed+residual_H2O；适用的反应生成/消耗项须分别有证据。各实际流仅出现一次；缺流或组成缺失均保留明确缺口。residual_H2O是有符号诊断差额，不是交换，不得推定为蒸发、饮用、泄漏或空气释放；残差未解决时不得声称水平衡闭合。若改用总物料账，须包含完整湿混合物组成、所有其他物料输入/输出及库存变化，不得把湿物料总质量称为H2O。含水物料保管按实测且组成相容的质量核对，另计添加、移出、库存及状态变化，不强制湿体积守恒。sanitary_wastewater及wastewater_treatment原生交换和供应方S仍采用实测实际湿污水m3，处理服务仅采用实际已完成湿投入；H2O组分账不得替代这一服务基准。不得预设回收收率、负抵扣或通用耐用寿命处理义务。 | 批号; 原 Q; 保管状态; 完成; 供应基准; 版本; 去向证据 | 守恒保管及对应处理记录 | `ghg-product-2011` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 上述精确批次、资产、库存和事件算法以及条件路线卡片为作者候选选择，仅借用所引标准有限的一般分配和归属原则。该来源不规定这些具体技术、服务清单或容量规则。
 

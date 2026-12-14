@@ -203,7 +203,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_electricity)"
+                upper: "max(H_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: diesel
           role: "Diesel fuel"
           name: "Diesel fuel"
@@ -222,7 +230,15 @@ process_inventory:
               collection_protocol_id: cp_fuel
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel)"
+                upper: "max(H_diesel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: water
           role: "Piped water"
           name: "Piped water"
@@ -241,7 +257,15 @@ process_inventory:
               collection_protocol_id: cp_water
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water)"
+                upper: "max(H_water)"
+                unit: "m3"
+                basis: "Per reference flow, independently screened by qa_matched_records for water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: concrete
           role: "Ready-mixed concrete C30"
           name: "Ready-mixed concrete C30"
@@ -327,7 +351,15 @@ process_inventory:
               collection_protocol_id: cp_fuel
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_exhaust)"
+                upper: "max(H_exhaust)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for exhaust"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
   - id: p_support
     label: "Survey, sale and handover support"
     inputs:
@@ -350,7 +382,15 @@ process_inventory:
               collection_protocol_id: cp_excavator
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_excavator)"
+                upper: "max(H_excavator)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for excavator"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: survey
           role: "Cadastral land survey service"
           name: "Cadastral land survey service"
@@ -369,7 +409,15 @@ process_inventory:
               collection_protocol_id: cp_survey
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_survey)"
+                upper: "max(H_survey)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for survey"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: legal
           role: "Land conveyancing legal service"
           name: "Land conveyancing legal service"
@@ -407,7 +455,15 @@ process_inventory:
               collection_protocol_id: cp_broker
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_broker)"
+                upper: "max(H_broker)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for broker"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: rail
           role: "Passenger transport by intercity train"
           name: "Passenger transport by intercity train"
@@ -599,7 +655,15 @@ process_inventory:
               collection_protocol_id: cp_carbon
               source_ids:
                 - unep-land-lcia-2016
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_soil_co2)"
+                upper: "max(H_soil_co2)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for soil_co2"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
   - id: p_waste
     label: "Residual collection and treatment"
     inputs:
@@ -631,7 +695,15 @@ process_inventory:
               collection_protocol_id: cp_waste
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_soil_waste)"
+                upper: "max(H_soil_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for soil_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: concrete_waste
           role: "Concrete rubble for offsite treatment"
           name: "Concrete rubble for offsite treatment"
@@ -650,7 +722,15 @@ process_inventory:
               collection_protocol_id: cp_waste
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_concrete_waste)"
+                upper: "max(H_concrete_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for concrete_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         []
   - id: p_close
@@ -1060,6 +1140,13 @@ dataset_production:
         - "compatible supplier vectors"
       output: "F_actual,k,s [k unit/Item(s)]; separately labelled F_scenario and unresolved coverage"
       source_ids: []
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "all inventory rows"
@@ -1118,7 +1205,7 @@ data_sources:
     used_for: "Land occupation/transformation distinction, spatial/management/ecological context and limitations of interim biodiversity hotspot interpretation. No characterization factor, soil-carbon factor or generic ecological equivalence is adopted; site-specific method evidence is additionally required."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:703e915c6f6150d1dfb1d7c3cecfb6995dfa158c96b45bad17fe3edd52145103"
+  source_sha256: "sha256:b4a15e385a048fcd37e4572562d386aa9e6287f3c89d96aaa986a18f41baa280"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6208"
@@ -1169,16 +1256,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37135"
+    - unit_id: "normative_40864"
       family: "allocation"
       span:
         start:
-          offset: 37135
-          line: 606
+          offset: 40864
+          line: 686
           column: 1
         end:
-          offset: 39890
-          line: 615
+          offset: 43619
+          line: 695
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | all inventory rows | First subdivide by parcel/work package/cohort/route. Direct and shared native pools must be disjoint, finite, nonnegative and unit-compatible. Direct/already-attributed quantities and capital shares bypass further sharing. If N_shared=0, set B=N_direct without evaluating d/D or requiring a denominator. For positive shared N, require complete compatible finite nonnegative drivers for all causal beneficiaries (other categories, unsold stock, failed/cancelled work and idle/reserved capacity), and finite D=sum_all(d)>0; only then allocate N_shared*d_s/D once. Otherwise retain the whole unallocated shared pool separately and block normalized completeness. Record failed/idle accounts and justified residual assignment; no sale-price/property-value default. | ghg-product-2011 |\n| a_land | subdivision and common infrastructure | Direct plot earthworks use measured volumes/masses. Common road/drainage burden uses a documented physical service driver such as designed capacity or benefited saleable area only where causal equivalence is justified. Include retained plots and roads/open-space beneficiaries in the denominator. Conserve parent polygon area across saleable lots, roads, open space and retained areas; neither a parent parcel nor its physical works may be counted again when child lots are sold. No offset by nominal undeveloped land value. | ghg-product-2011 |\n| a_stock | land stock and capital postings | Track native quantity and each burden-vector component: opening + acquisitions + attributable additions + transfer-in = completed-sale release + other transfer-out + closing + documented loss/retirement. Unsold stock retains burden. A reversed sale reverses the linked quantity and vector posting once and reopens the same stock; do not create a second successful output. Future contract works are a separately versioned obligation, not observed current consumption. | ghg-product-2011 |\n| a_capital | office_shell; laptop | Use calc_capital with immutable phase-opening r_p and evidenced positive remaining capacity C_p, raw disjoint capacity-time consumption and all-function/idle accounts. Initial r_0=1; a revision closes and retains every prior/current posting before opening r_next=1-sum(all posted fractions). Never reuse the original-lifetime denominator in a revised residual phase. Terminal residual is assigned once using recorded complete lifetime-capacity beneficiary drivers including idle; it is not erased. An already assigned capital share bypasses calc_attribute. Missing capacity/terminal drivers or any overrun blocks complete normalization. | ghg-product-2011 |\n\n"
       headings:
@@ -1197,12 +1284,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37135
-              line: 606
+              offset: 40864
+              line: 686
               column: 1
             end:
-              offset: 37175
-              line: 606
+              offset: 40904
+              line: 686
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1217,16 +1304,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_89933"
+    - unit_id: "normative_94550"
       family: "validation"
       span:
         start:
-          offset: 89933
-          line: 674
+          offset: 94550
+          line: 755
           column: 1
         end:
-          offset: 92003
-          line: 683
+          offset: 96620
+          line: 764
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_q | reference output | Require the unique cp_q completed-lot register, positive Q, verified polygons/rights and matched legal/physical acceptance. No invoice count, document count or asking price substitutes for Q. Missing or zero Q yields an unnormalized inventory with incomplete status, never zero impact. |  |\n| v_typed | all inventory rows | Audit raw to native to disjoint attribution to B to B/Q to I/Q units and owners; reconcile stocks, service-vector reference R and original asset size. Amounts need cp linkage and the named calculation; a resolved UUID proves identity only. Missing physical or ecological evidence remains unknown with blocked coverage. Require phase-opening remaining-capacity and terminal driver evidence; reject overruns and unreconciled current postings. Test zero-shared bypass; positive shared burden with missing/zero/invalid complete drivers remains unallocated and blocks normalized completeness. Validate lot-child upstream posting history and component ownership, and actual/pending treatment receipts. Check calc_final typed sum, direct elementary contribution, reference-output exclusion and forecast replacement; no second expansion or Q division. |  |\n| v_land | land interventions | Reject overlapping polygons/time, unmatched transformation-from/to areas, invented occupation periods and automatic carbon credits from ownership. Retain location/cover/intensity/soil/vegetation uncertainty and separate biodiversity, soil and climate results. The UNEP interim biodiversity recommendation is for hotspot interpretation; it does not authorize comparative labels or prove local ecological equivalence. | unep-land-lcia-2016 |\n| v_complete | dataset release | Report checks performed/skipped, findings, all identities and unsupported methods, conditional absence evidence, excluded downstream scope, supplier overlaps and unresolved history. No all-impact or scientific approval claim follows from projection/check success. |  |\n\n"
       headings:
@@ -1245,12 +1332,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 89933
-              line: 674
+              offset: 94550
+              line: 755
               column: 1
             end:
-              offset: 89955
-              line: 674
+              offset: 94572
+              line: 755
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1321,106 +1408,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_37135"
+      unit_id: "normative_40864"
       source_span:
         start:
-          offset: 37248
-          line: 610
+          offset: 40977
+          line: 690
           column: 1
         end:
-          offset: 38062
-          line: 610
+          offset: 41791
+          line: 690
           column: 815
     - pointer: "/allocation_rules/1"
       rule_id: "a_land"
       identity_kind: "explicit"
-      unit_id: "normative_37135"
+      unit_id: "normative_40864"
       source_span:
         start:
-          offset: 38063
-          line: 611
+          offset: 41792
+          line: 691
           column: 1
         end:
-          offset: 38659
-          line: 611
+          offset: 42388
+          line: 691
           column: 597
     - pointer: "/allocation_rules/2"
       rule_id: "a_stock"
       identity_kind: "explicit"
-      unit_id: "normative_37135"
+      unit_id: "normative_40864"
       source_span:
         start:
-          offset: 38660
-          line: 612
+          offset: 42389
+          line: 692
           column: 1
         end:
-          offset: 39193
-          line: 612
+          offset: 42922
+          line: 692
           column: 534
     - pointer: "/allocation_rules/3"
       rule_id: "a_capital"
       identity_kind: "explicit"
-      unit_id: "normative_37135"
+      unit_id: "normative_40864"
       source_span:
         start:
-          offset: 39194
-          line: 613
+          offset: 42923
+          line: 693
           column: 1
         end:
-          offset: 39888
-          line: 613
+          offset: 43617
+          line: 693
           column: 695
     - pointer: "/validation_rules/0"
       rule_id: "v_q"
       identity_kind: "explicit"
-      unit_id: "normative_89933"
+      unit_id: "normative_94550"
       source_span:
         start:
-          offset: 90028
-          line: 678
+          offset: 94645
+          line: 759
           column: 1
         end:
-          offset: 90345
-          line: 678
+          offset: 94962
+          line: 759
           column: 318
     - pointer: "/validation_rules/1"
       rule_id: "v_typed"
       identity_kind: "explicit"
-      unit_id: "normative_89933"
+      unit_id: "normative_94550"
       source_span:
         start:
-          offset: 90346
-          line: 679
+          offset: 94963
+          line: 760
           column: 1
         end:
-          offset: 91227
-          line: 679
+          offset: 95844
+          line: 760
           column: 882
     - pointer: "/validation_rules/2"
       rule_id: "v_land"
       identity_kind: "explicit"
-      unit_id: "normative_89933"
+      unit_id: "normative_94550"
       source_span:
         start:
-          offset: 91228
-          line: 680
+          offset: 95845
+          line: 761
           column: 1
         end:
-          offset: 91699
-          line: 680
+          offset: 96316
+          line: 761
           column: 472
     - pointer: "/validation_rules/3"
       rule_id: "v_complete"
       identity_kind: "explicit"
-      unit_id: "normative_89933"
+      unit_id: "normative_94550"
       source_span:
         start:
-          offset: 91700
-          line: 681
+          offset: 96317
+          line: 762
           column: 1
         end:
-          offset: 92001
-          line: 681
+          offset: 96618
+          line: 762
           column: 302
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1449,27 +1536,27 @@ normative_context:
           column: 194
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37135"
+      unit_id: "normative_40864"
       source_span:
         start:
-          offset: 37135
-          line: 606
+          offset: 40864
+          line: 686
           column: 1
         end:
-          offset: 37175
-          line: 606
+          offset: 40904
+          line: 686
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_89933"
+      unit_id: "normative_94550"
       source_span:
         start:
-          offset: 89933
-          line: 674
+          offset: 94550
+          line: 755
           column: 1
         end:
-          offset: 89955
-          line: 674
+          offset: 94572
+          line: 755
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1478,5 +1565,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:703e915c6f6150d1dfb1d7c3cecfb6995dfa158c96b45bad17fe3edd52145103"
-  generated_content_sha256: "sha256:9a7f1f350fd9e5b84aa8407c98a36744ddeaad2ff58c493680164d4fc8f5c238"
+    sha256: "sha256:b4a15e385a048fcd37e4572562d386aa9e6287f3c89d96aaa986a18f41baa280"
+  generated_content_sha256: "sha256:55e88fed9c12df4603cf71b5b5cc2f60f1dc8542cb5d89ade5a56d8591b81d1f"

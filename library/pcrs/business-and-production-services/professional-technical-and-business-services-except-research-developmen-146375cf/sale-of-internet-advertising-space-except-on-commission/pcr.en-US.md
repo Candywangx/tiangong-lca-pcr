@@ -112,6 +112,14 @@ Measured attributable contract/control/acceptance electricity; excludes delivery
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sales_power`
 - Sources: `ghg-product-2011`, `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sales_electricity)
+  - Upper: max(H_sales_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for sales_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 #### Outputs
@@ -132,6 +140,14 @@ Unverified service UUID; contract-defined equivalent accepted units, never raw r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_space`
 - Sources: `ghg-product-2011`, `itu-l1410-2024`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ### Process: Serving, transport and verification (`delivery`)
@@ -154,6 +170,14 @@ Actual attributable ad selection, caching, serving and measurement load includin
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_serving_power`
 - Sources: `ghg-product-2011`, `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_serving_electricity)
+  - Upper: max(H_serving_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for serving_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Attributable client rendering electricity (`client_electricity`)
@@ -170,6 +194,14 @@ Include the measured/modelled allocated client slice of actual delivery, with de
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_client_power`
 - Sources: `ghg-product-2011`, `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_client_electricity)
+  - Upper: max(H_client_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for client_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Configured virtual-server hosting (`cloud_hosting`)
@@ -218,6 +250,14 @@ Only purchased accepted reports of the specified sampling/validity scope. Own me
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_verification`
 - Sources: `ghg-product-2011`, `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_verification)
+  - Upper: max(H_verification)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for verification
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ### Process: Hardware manufacture, stock and retirement (`assets`)
@@ -240,6 +280,14 @@ Match actual CPU, RAM, storage, chassis, boards and power supplies. Only eligibl
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_server`
 - Sources: `ghg-product-2011`, `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_rack_server)
+  - Upper: max(H_rack_server)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for rack_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Client desktop manufacture (`client_desktop`)
@@ -275,6 +323,14 @@ Newly waste-designated whole servers only; measure gross mass of the same serial
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rack_waste`
 - Sources: `ghg-product-2011`, `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_rack_waste)
+  - Upper: max(H_rack_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for rack_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ### Process: Finite internal correction and waste settlement (`closeout`)
@@ -297,6 +353,14 @@ Actual internal make-good serving, investigation and correction reporting electr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_correction_power`
 - Sources: `ghg-product-2011`, `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_correction_electricity)
+  - Upper: max(H_correction_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for correction_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Completed rack-server dismantling (`rack_disassembly`)
@@ -313,6 +377,14 @@ Conditional on actual operator evidence: receipt-to-dismantling/sorting of whole
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dismantling`
 - Sources: `ghg-product-2011`, `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_rack_disassembly)
+  - Upper: max(H_rack_disassembly)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for rack_disassembly
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ## 7. Allocation and Co-product Handling
@@ -365,6 +437,7 @@ Every row is owned by its performing process. Supplier records must identify bot
 | `calc_custody` | rack waste | onsite O+G-D+A_on; transit T+D-H+A_tr; operator P+H-K+A_op; each dated balance>=0. Internal adjustment source debit/destination credit cancel. Actual K is completed-input service, not receipt H | original generating cohort ID and Q; onsite opening O; transit opening T; operator opening P; new G; forward dispatch D; forward receipt H; actual completion K; measured signed A with paired direction/time IDs | Separate onsite, transit and operator pending balances plus actual completed-input amount | `itu-l1410-2024` |
 | `calc_event` | finite internal duty | Sum unique actual resource increments; remaining forecast=old remaining forecast minus matched replaced segments, not prior actuals. At closure pending=0 and all actual performing resources attributed to original cohort; no purchased-service proxy | original event ID and Q; deadline and performing resource records; unique actual increment; matched remaining forecast segment; settlement key | Actual and separately pending cohort resource vector | `ghg-product-2011`, `itu-l1410-2024` |
 | `calc_total` | final dataset | B_cohort=B_prior+sum(q_native/S*U_S)+V_carried+direct; B_reference=B_cohort/Q_original. Only eligible upstream inputs call supplier S, once. Waste generation and elementary outputs call none. Finite signed vectors are not physical counts | original Q>0 and cohort ID; compatible native inputs and S; supplier vectors U_S; prior posting links; carried V; direct outputs | Per one reference-flow inventory plus separately disclosed pending/scenario scope | `ghg-product-2011`, `itu-l1410-2024` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

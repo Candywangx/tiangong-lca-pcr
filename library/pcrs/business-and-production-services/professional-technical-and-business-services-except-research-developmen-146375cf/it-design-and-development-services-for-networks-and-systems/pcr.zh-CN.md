@@ -106,6 +106,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_engineering_electricity`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_engineering_electricity)
+  - 上限：max(H_engineering_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 engineering_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 工程工作站（`engineering_workstation`）
 
@@ -166,6 +174,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_software_entitlement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_software_entitlement)
+  - 上限：max(H_software_entitlement)
+  - 单位：seat*h
+  - 基准：每参考流，按 qa_matched_records 独立核对 software_entitlement
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 以热水供应的区域供热（`office_heat`）
 
@@ -181,6 +197,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_office_heat`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_office_heat)
+  - 上限：max(H_office_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 office_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂布化学浆办公纸（`paper`）
 
@@ -217,6 +241,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_deployment_electricity`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_deployment_electricity)
+  - 上限：max(H_deployment_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 deployment_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 以太网交换机（`installed_switch`）
 
@@ -232,6 +264,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_installed_switch`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_installed_switch)
+  - 上限：max(H_installed_switch)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 installed_switch
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 机架服务器（`installed_server`）
 
@@ -247,6 +287,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_installed_server`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_installed_server)
+  - 上限：max(H_installed_server)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 installed_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 六类铜数据电缆（`copper_cable`）
 
@@ -262,6 +310,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_copper_cable`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_copper_cable)
+  - 上限：max(H_copper_cable)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 copper_cable
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### UPS铅酸蓄电池（`ups_battery`）
 
@@ -277,6 +333,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_ups_battery`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ups_battery)
+  - 上限：max(H_ups_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ups_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 计算机操作系统软件使用权（`deployment_software`）
 
@@ -292,6 +356,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_deployment_software`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_deployment_software)
+  - 上限：max(H_deployment_software)
+  - 单位：seat*h
+  - 基准：每参考流，按 qa_matched_records 独立核对 deployment_software
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 城际电气化铁路旅客运输（`rail_travel`）
 
@@ -322,6 +394,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_road_freight`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_road_freight)
+  - 上限：max(H_road_freight)
+  - 单位：t*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 road_freight
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 异丙醇（`ipa_cleaner`）
 
@@ -352,6 +432,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cardboard`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cardboard)
+  - 上限：max(H_cardboard)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cardboard
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 低密度聚乙烯包装膜（`pe_film`）
 
@@ -367,6 +455,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_pe_film`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pe_film)
+  - 上限：max(H_pe_film)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pe_film
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚酯清洁擦布（`polyester_wipe`）
 
@@ -382,6 +478,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_polyester_wipe`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_polyester_wipe)
+  - 上限：max(H_polyester_wipe)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 polyester_wipe
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -401,6 +505,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_electronic_waste`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electronic_waste)
+  - 上限：max(H_electronic_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 electronic_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃UPS铅酸蓄电池（`battery_waste`）
 
@@ -416,6 +528,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_battery_waste`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_battery_waste)
+  - 上限：max(H_battery_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 battery_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废瓦楞纸板（`cardboard_waste`）
 
@@ -431,6 +551,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cardboard_waste`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cardboard_waste)
+  - 上限：max(H_cardboard_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cardboard_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废低密度聚乙烯包装膜（`film_waste`）
 
@@ -446,6 +574,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_film_waste`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_film_waste)
+  - 上限：max(H_film_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 film_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 受异丙醇污染的聚酯清洁擦布（`wipe_waste`）
 
@@ -461,6 +597,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wipe_waste`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wipe_waste)
+  - 上限：max(H_wipe_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wipe_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -480,6 +624,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_ipa_air`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ipa_air)
+  - 上限：max(H_ipa_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ipa_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：测试、移交与验收（`acceptance`）
 
@@ -501,6 +653,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_acceptance_electricity`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_acceptance_electricity)
+  - 上限：max(H_acceptance_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 acceptance_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 测试服务器（`test_server`）
 
@@ -535,6 +695,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_reference_service`
 - 来源：`itu-l1410-2024`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：有限内部整改义务（`followup`）
 
@@ -556,6 +724,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_followup_electricity`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_electricity)
+  - 上限：max(H_followup_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 整改工作站（`corrective_workstation`）
 
@@ -607,6 +783,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_battery_recycling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_battery_recycling)
+  - 上限：max(H_battery_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 battery_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废瓦楞纸板再制浆处理（`board_recycling`）
 
@@ -622,6 +806,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_board_recycling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_board_recycling)
+  - 上限：max(H_board_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 board_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废LDPE膜机械再生处理（`film_recycling`）
 
@@ -637,6 +829,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_film_recycling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_film_recycling)
+  - 上限：max(H_film_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 film_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 受异丙醇污染聚酯擦布危险废物焚烧处理（`wipe_incineration`）
 
@@ -652,6 +852,14 @@ content_maturity: authored_methodology
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wipe_incineration`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wipe_incineration)
+  - 上限：max(H_wipe_incineration)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wipe_incineration
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -714,6 +922,7 @@ content_maturity: authored_methodology
 | c_waste | 废物批次 | 逐个原始废物批次保留产生群组、有限正值原始 Q，统一采用区间 [t0,t1) 及声明的兼容材料/水分/投入基准。G_store、T_transit、O_pending 分别为互斥的产生方存放、在途及运营方待完成状态。核对 G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G；T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T；O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O。每笔直接转移、拒收、退回及处理前损失均须有日期、事件编号和明确方向：运营方经在途退回时先记 O 的 other_out/T 的 other_in，再记 T 的 return_received_G/G 的 return_received_G。运营方直接退至产生方时改以 O 的 other_out/G 的 other_in 配对；产生方直接交付运营方时以 G 的 other_out/O 的 other_in 配对。专用 dispatch、receipt 或 return_received_G 事件不能再计入 other_in/other_out。各 other_out 分列配对内部转移、真实边界外流及有独立证据的处理前损失，保留具体去向和持续责任。内部配对转移仅抵销一次后才合并：total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss，分别为总期初、产生、外部转入、总期末、完成投入、外部转出及处理前损失。毛额重复发运/接收不是新增产生或完成。库存及实际流量须有限非负；有符号未知残差单列为阻断缺口，不能推为空气、完成投入或补平数量。completed_input 是确实完成所指明操作的原始投入，不是接收量、预处理损失或回收产品产量。部分加工改变实物组成时，O_pending 采用有据原始投入状态当量，含未完成加工份额，与实测实物存量分开；未解决换算阻断闭合。另核对实际处理过程：实物期初+实际投料+辅助水+各其他物料投入=实物期末+产品+残渣+物种专属释放/损失，采用匹配的质量/组分/水分基准；能量保留自身单位。本区间投料可以不同于完成投入。处理产品、残渣和释放不额外作为处理前损失或从待完成状态二次扣除，供应方已覆盖释放不重复记。只有从同批有据零期初起点覆盖整个累计区间，才可省略期初；仅含正向流的简式还要求无反向或其他流。保管、情景替换及转出后续义务均保留原始 Q；连续下游阶段不得重复增加同一所指操作的完成量。 实际与待完成/情景分别保留，实际仅替换匹配预测或记一次差额，不得并加；只有有据完成量才按自身正值兼容参考数量调用处理供应方并按原始 Q 归一化一次。 | G；保管日期/质量；路线；Q；S；原批次/Q；统一区间及材料/水分/投入基准；G/T/O期初期末；产生；dispatch_G；receipt_O；return_received_G；各有方向other_in/out及事件/对方编号；内部/外部分类；处理前损失及有据去向；实际完成；过程投料/库存/辅助投入输出；原始投入换算；未解决残差 | 实际与待处理/情景范围 | itu-l1410-2024 |
 | c_duty | 有限内部义务 | 事件e保留原Q_e及实际执行卡片编号；实际仅替换匹配情景一次，或delta=实际-既往情景一次。待履行明确披露，不产生新服务输出。 | 事件；原Q；实际资源；版本 | 已结算/待完成范围 | itu-l1410-2024 |
 | c_solvent | 异丙醇 | 纯组分消耗投入=实测空气+擦布残留+捕集液+其他有据去向+未知。未知不能通过差额法归为空气；直接基本流输出不调用供应商。 | 含量检测；kg；空气/模型证据；不确定性 | 物种守恒与缺口 | itu-l1410-2024 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

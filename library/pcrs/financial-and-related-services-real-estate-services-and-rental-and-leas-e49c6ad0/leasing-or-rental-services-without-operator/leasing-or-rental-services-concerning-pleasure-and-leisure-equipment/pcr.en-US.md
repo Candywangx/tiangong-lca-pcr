@@ -106,6 +106,14 @@ Purchased compatible duty; excludes owned manufacture for the same duty slice.
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_service`
 - Sources: `unsd-cpc3-2025`, `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_subrental)
+  - Upper: max(H_subrental)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for subrental
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -236,6 +244,14 @@ When this exact owned asset occurs; supplier scope and original dimensions must 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assets`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_waterski)
+  - Upper: max(H_asset_waterski)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_waterski
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Canoe (`asset_canoe`)
 
@@ -356,6 +372,14 @@ When this exact owned asset occurs; supplier scope and original dimensions must 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assets`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_sleepingbag)
+  - Upper: max(H_asset_sleepingbag)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_sleepingbag
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Riding saddle (`asset_saddle`)
 
@@ -443,6 +467,14 @@ Only actual compatible input; engine fuels require actual equipment, fuel grade 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ops`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity)
+  - Upper: max(H_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water (`water`)
 
@@ -463,6 +495,14 @@ Only actual compatible input; engine fuels require actual equipment, fuel grade 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ops`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water)
+  - Upper: max(H_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sodium carbonate (`soda`)
 
@@ -483,6 +523,14 @@ Only actual compatible input; engine fuels require actual equipment, fuel grade 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ops`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_soda)
+  - Upper: max(H_soda)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for soda
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Motor gasoline (`gasoline`)
 
@@ -503,6 +551,14 @@ Only actual compatible input; engine fuels require actual equipment, fuel grade 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ops`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_gasoline)
+  - Upper: max(H_gasoline)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for gasoline
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel fuel (`diesel`)
 
@@ -523,6 +579,14 @@ Only actual compatible input; engine fuels require actual equipment, fuel grade 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ops`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Lubricating oil (`oil`)
 
@@ -543,6 +607,14 @@ Only actual compatible input; engine fuels require actual equipment, fuel grade 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ops`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_oil)
+  - Upper: max(H_oil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for oil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Steel bicycle chain (`chain`)
 
@@ -563,6 +635,14 @@ Only actual compatible input; engine fuels require actual equipment, fuel grade 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ops`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_chain)
+  - Upper: max(H_chain)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for chain
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polyester tent repair fabric (`fabric`)
 
@@ -585,6 +665,14 @@ Only actual compatible input; engine fuels require actual equipment, fuel grade 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ops`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fabric)
+  - Upper: max(H_fabric)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fabric
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Epoxy repair resin (`epoxy`)
 
@@ -605,6 +693,14 @@ Only actual compatible input; engine fuels require actual equipment, fuel grade 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ops`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_epoxy)
+  - Upper: max(H_epoxy)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for epoxy
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Steel bicycle chain (`maintenance_chain_obligation`)
 
@@ -625,6 +721,14 @@ Conditional specific future chain replacement obligation; mutually exclusive wit
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_maintenance_chain_obligation)
+  - Upper: max(H_maintenance_chain_obligation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for maintenance_chain_obligation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 #### Outputs
@@ -645,6 +749,14 @@ Only direct release with unique animal/engine, event, compartment and phase owne
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ops`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_combustion_co2)
+  - Upper: max(H_combustion_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for combustion_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Saddle-horse biological lifecycle and care (`p_equine`)
 
@@ -721,6 +833,14 @@ Actual animal, diet, phase and responsibility; other feeds, medicines and proced
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_equine`
 - Sources: `lardoux-equine-2026`, `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_drinking)
+  - Upper: max(H_drinking)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for drinking
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Wheat-straw bedding (`straw`)
 
@@ -840,6 +960,14 @@ Only direct release with unique animal/engine, event, compartment and phase owne
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_equine`
 - Sources: `lardoux-equine-2026`, `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_enteric_ch4)
+  - Upper: max(H_enteric_ch4)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for enteric_ch4
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Methane, biogenic, to air (`manure_ch4`)
 
@@ -855,6 +983,14 @@ Only direct release with unique animal/engine, event, compartment and phase owne
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_equine`
 - Sources: `lardoux-equine-2026`, `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_manure_ch4)
+  - Upper: max(H_manure_ch4)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for manure_ch4
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dinitrogen monoxide to air (`manure_n2o`)
 
@@ -870,6 +1006,14 @@ Only direct release with unique animal/engine, event, compartment and phase owne
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_equine`
 - Sources: `lardoux-equine-2026`, `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_manure_n2o)
+  - Upper: max(H_manure_n2o)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for manure_n2o
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Ammonia to air (`manure_nh3`)
 
@@ -885,6 +1029,14 @@ Only direct release with unique animal/engine, event, compartment and phase owne
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_equine`
 - Sources: `lardoux-equine-2026`, `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_manure_nh3)
+  - Upper: max(H_manure_nh3)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for manure_nh3
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitric oxide to air (`manure_no`)
 
@@ -900,6 +1052,14 @@ Only direct release with unique animal/engine, event, compartment and phase owne
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_equine`
 - Sources: `lardoux-equine-2026`, `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_manure_no)
+  - Upper: max(H_manure_no)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for manure_no
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Delivery, retrieval and necessary participant travel (`p_logistics`)
 
@@ -921,6 +1081,14 @@ Actual delivery/retrieval, animal movement or necessary incremental participant 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_logistics`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_freight)
+  - Upper: max(H_freight)
+  - Unit: t km
+  - Basis: Per reference flow, independently screened by qa_matched_records for freight
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Empty road vehicle movement (`empty`)
 
@@ -936,6 +1104,14 @@ Actual delivery/retrieval, animal movement or necessary incremental participant 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_logistics`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_empty)
+  - Upper: max(H_empty)
+  - Unit: vehicle km
+  - Basis: Per reference flow, independently screened by qa_matched_records for empty
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passenger car travel (`passenger`)
 
@@ -951,6 +1127,14 @@ Actual delivery/retrieval, animal movement or necessary incremental participant 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_logistics`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_passenger)
+  - Upper: max(H_passenger)
+  - Unit: passenger km
+  - Basis: Per reference flow, independently screened by qa_matched_records for passenger
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Waste custody and actual treatment (`p_waste`)
 
@@ -972,6 +1156,14 @@ Authored conditional route candidate, not verified site practice. Actual treatme
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_steel)
+  - Upper: max(H_treatment_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Incineration of discarded polyester fabric (`treatment_fabric`)
 
@@ -987,6 +1179,14 @@ Authored conditional route candidate, not verified site practice. Actual treatme
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_fabric)
+  - Upper: max(H_treatment_fabric)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_fabric
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Regeneration of waste lubricating oil (`treatment_oil`)
 
@@ -1002,6 +1202,14 @@ Authored conditional route candidate, not verified site practice. Actual treatme
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_oil)
+  - Upper: max(H_treatment_oil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_oil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aerobic treatment of cleaning wastewater (`treatment_wash`)
 
@@ -1017,6 +1225,14 @@ Authored conditional route candidate, not verified site practice. Actual treatme
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_wash)
+  - Upper: max(H_treatment_wash)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_wash
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aerobic composting of horse manure with wheat-straw bedding (`treatment_manure`)
 
@@ -1032,6 +1248,14 @@ Authored conditional route candidate, not verified site practice. Actual treatme
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_manure)
+  - Upper: max(H_treatment_manure)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_manure
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Incineration of saddle-horse carcass (`treatment_carcass`)
 
@@ -1047,6 +1271,14 @@ Authored conditional route candidate, not verified site practice. Actual treatme
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_carcass)
+  - Upper: max(H_treatment_carcass)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_carcass
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Incineration of cured epoxy resin waste (`treatment_resin`)
 
@@ -1062,6 +1294,14 @@ Authored conditional route candidate, not verified site practice. Actual treatme
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_resin)
+  - Upper: max(H_treatment_resin)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_resin
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -1081,6 +1321,14 @@ Only actual separately weighed custody dispatch; manure excretion, storage, graz
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_steel)
+  - Upper: max(H_waste_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded polyester fabric (`waste_fabric`)
 
@@ -1096,6 +1344,14 @@ Only actual separately weighed custody dispatch; manure excretion, storage, graz
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_fabric)
+  - Upper: max(H_waste_fabric)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_fabric
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste lubricating oil (`waste_oil`)
 
@@ -1111,6 +1367,14 @@ Only actual separately weighed custody dispatch; manure excretion, storage, graz
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_oil)
+  - Upper: max(H_waste_oil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_oil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cleaning wastewater (`waste_wash`)
 
@@ -1126,6 +1390,14 @@ Only actual separately weighed custody dispatch; manure excretion, storage, graz
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_wash)
+  - Upper: max(H_waste_wash)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_wash
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Horse manure with wheat-straw bedding (`waste_manure`)
 
@@ -1141,6 +1413,14 @@ Only actual separately weighed custody dispatch; manure excretion, storage, graz
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_manure)
+  - Upper: max(H_waste_manure)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_manure
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Saddle-horse carcass (`waste_carcass`)
 
@@ -1156,6 +1436,14 @@ Only actual separately weighed custody dispatch; manure excretion, storage, graz
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_carcass)
+  - Upper: max(H_waste_carcass)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_carcass
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cured epoxy resin waste (`waste_resin`)
 
@@ -1171,6 +1459,14 @@ Only actual separately weighed custody dispatch; manure excretion, storage, graz
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_resin)
+  - Upper: max(H_waste_resin)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_resin
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -1206,6 +1502,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | c_native | Purchased quantities | raw -> unit conversion -> disjoint direct attribution OR one complete driver share -> native B. New material supply includes only previously unposted consumed child mass plus previously unposted irreversible-loss child mass. Posted opening consumption is not new manufacture; carry compatible original burden once. Returns deducted once, no extra credit. Electricity MJ=3.6*kWh. Future maintenance and treatment use separate original-obligation ledgers/rows; actual settlement cannot also enter consumed-input cards. | raw quantities; conversion; stock/posting state; complete drivers | B [native unit] | ghg-product-2011 |
 | c_asset | Original assets and biological obligations | B=N0*f*d/C; N0/R unit-compatible, f in[0,1], C>0 and0<=d<=C finite. Freeze f and independently evidenced C together. Sum disjoint d including idle=C; sum B=N0*f. Residual f_next=f-sum current-phase B/N0. For biology use distinct original obligation and biological responsibility capacity, never manufactured-asset life assumptions. | original native quantity N0; original supplier R; remaining f; independently measured C and d; phase postings | B [original asset or animal-phase unit] | ghg-product-2011, lardoux-equine-2026 |
 | c_expand | Final typed inventory | Choose pre-Q expansion on a matched generating/service/lifetime-beneficiary ledger g. I_g=sum disjoint ordinary actual purchased products/services and allocated original manufactured/biological phases B_i/R_i*V_i + sum allocated actual maintenance/treatment-obligation native B_a/R_a*V_a + sum explicitly tagged evidenced prospective lifecycle-obligation native B_o/R_o*V_o + E_direct,g + J_inherited_total,g. I_per_item,g=I_g/Q_g + J_inherited_per_item,g. The ordinary actual term excludes all scope assigned to the actual-obligation or prospective-obligation term. Prospective lifecycle obligations include maintenance, treatment and future biological care; actual biological phases remain in the ordinary actual term with supplier-contained treatment excluded elsewhere. Actual and prospective terms for the same obligation ID/scope are mutually exclusive: actual settles/restates or posts only the beneficiary-allocated delta replacing prior scenario. Late actual operational treatment uses original generating Q_g; lifecycle treatment/maintenance uses allocated original obligation B, never raw whole-treatment T/current Q and never a second lifetime share. Missing O0/R/technology/capacity or historical Q_g blocks complete normalization, not zero. Every R>0 and unit/scope-compatible. V and inherited J are expanded vectors, never native B. Direct elementary E enters without supplier expansion; J_total divided only by matching Q_g, J_per_item already matches function/unit/reference and is not divided again. Reference output and dispatch ledger excluded. Overlapping supplier-covered phases, including carcass in post-service care, are excluded before sums. | actual native B; prospective allocated B_o; original O0 and f/C/d; compatible R/V; original beneficiaries and Q_g; prior/scenario/actual settlement; direct E; inherited J and basis | I_per_item,g [elementary inventory per matching Item(s)] | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

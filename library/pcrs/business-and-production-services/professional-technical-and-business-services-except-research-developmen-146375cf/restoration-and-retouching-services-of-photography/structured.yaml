@@ -125,7 +125,15 @@ process_inventory:
               collection_protocol_id: cp_work_power
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_work_electricity)"
+                upper: "max(H_work_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for work_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: workstation
           role: "Desktop computer with monitor"
           name: "Desktop computer with monitor"
@@ -144,7 +152,15 @@ process_inventory:
               collection_protocol_id: cp_workstation
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_workstation)"
+                upper: "max(H_workstation)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for workstation"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: scanner
           role: "Flatbed photographic scanner"
           name: "Flatbed photographic scanner"
@@ -182,7 +198,15 @@ process_inventory:
               collection_protocol_id: cp_external_compute
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_external_compute)"
+                upper: "max(H_external_compute)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for external_compute"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: restoration_service
           role: "Restoration and retouching services of photography"
           name: "Restoration and retouching services of photography"
@@ -201,7 +225,15 @@ process_inventory:
               collection_protocol_id: cp_subcontract
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_restoration_service)"
+                upper: "max(H_restoration_service)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for restoration_service"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -226,7 +258,15 @@ process_inventory:
               collection_protocol_id: cp_acceptance
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -253,7 +293,15 @@ process_inventory:
               collection_protocol_id: cp_water
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_deionized_water)"
+                upper: "max(H_deionized_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for deionized_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: ethanol
           role: "Ethanol"
           name: "Ethanol"
@@ -337,7 +385,15 @@ process_inventory:
               collection_protocol_id: cp_print_waste
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_printed_waste)"
+                upper: "max(H_printed_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for printed_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: solvent_waste
           role: "Ethanol-containing liquid solvent waste"
           name: "Ethanol-containing liquid solvent waste"
@@ -356,7 +412,15 @@ process_inventory:
               collection_protocol_id: cp_solvent_waste
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_solvent_waste)"
+                upper: "max(H_solvent_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for solvent_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         - row_id: ethanol_air
           role: "Ethanol, to air"
@@ -399,7 +463,15 @@ process_inventory:
               collection_protocol_id: cp_distillation
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_solvent_distillation)"
+                upper: "max(H_solvent_distillation)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for solvent_distillation"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -709,6 +781,13 @@ dataset_production:
       output: "cohort-native MJ"
       source_ids:
         - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
   data_quality_requirements:
     - id: identity_quality
       applies_to: "all records"
@@ -749,7 +828,7 @@ data_sources:
     used_for: "General service functional-unit, boundary and allocation framework. Detailed guard/ledger/event rules are authored candidate policy and foreground protocols; this source does not provide chemistry, equipment life or environmental factors."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:48817f6fa0b384b6ebd25b3b5c7a640bb1412fd01fb1348d1fc3b27953a9c968"
+  source_sha256: "sha256:b7c69a6d4bcf4a71504b0ce24780ec4f2d18dcf4cc7a3e04fd9df56db14e5fc6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5443"
@@ -800,16 +879,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25007"
+    - unit_id: "normative_28489"
       family: "allocation"
       span:
         start:
-          offset: 25007
-          line: 353
+          offset: 28489
+          line: 425
           column: 1
         end:
-          offset: 25694
-          line: 359
+          offset: 29176
+          line: 431
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_attribution | Subdivide actual direct resources first. If unavoidable, allocate homogeneous shared pools by documented physical causal drivers covering every beneficiary; economic allocation requires justified fallback and sensitivity. Never allocate a positive pool to zero/unknown total drivers. Apply allocate_pool then asset_draw/stock_balance and expand_once. Failed/idle burdens must ultimately reach actual responsible output cohorts or remain unresolved, never vanish into a zero-output sink. No waste credit or avoided restoration claim by default. | ghg-product-2011 |\n\n"
       headings:
@@ -828,12 +907,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25007
-              line: 353
+              offset: 28489
+              line: 425
               column: 1
             end:
-              offset: 25047
-              line: 353
+              offset: 28529
+              line: 425
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -848,16 +927,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_62162"
+    - unit_id: "normative_66532"
       family: "validation"
       span:
         start:
-          offset: 62162
-          line: 420
+          offset: 66532
+          line: 493
           column: 1
         end:
-          offset: 63353
-          line: 427
+          offset: 67723
+          line: 500
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_reference | Require original finite positive Q, one reference output, complete qualifiers, signed acceptance and bilingual identity. Product UUID gaps are unresolved, not validated by count support. | un-cpc-2025; ghg-product-2011 |\n| validate_accounts | Check actual parsed field and operand completeness, protocol process ownership and property/unit compatibility, native versus carried exclusivity, historical beneficiary/posting uniqueness, finite draw guards, stock use/spoilage/unused losses and all custody compartments. Audit actual/pending replacement keys and resource inclusion gaps; unsupported relationships require manual review. Do not certify full LCA from a represented subtotal. For carried consumables verify original physical portion-to-vector attribution for every actual draw, all-beneficiary quantity/vector residuals, and paired transfers; reject premature finalization of unused closing/transfer stock. Unknown mapping, incompatible basis, unexplained zero-quantity vector or inconsistent history requires methodology review and prevents a complete result. | ghg-product-2011 |\n\n"
       headings:
@@ -876,12 +955,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 62162
-              line: 420
+              offset: 66532
+              line: 493
               column: 1
             end:
-              offset: 62184
-              line: 420
+              offset: 66554
+              line: 493
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -926,41 +1005,41 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_25007"
+      unit_id: "normative_28489"
       source_span:
         start:
-          offset: 25101
-          line: 357
+          offset: 28583
+          line: 429
           column: 1
         end:
-          offset: 25692
-          line: 357
+          offset: 29174
+          line: 429
           column: 592
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_62162"
+      unit_id: "normative_66532"
       source_span:
         start:
-          offset: 62238
-          line: 424
+          offset: 66608
+          line: 497
           column: 1
         end:
-          offset: 62481
-          line: 424
+          offset: 66851
+          line: 497
           column: 244
     - pointer: "/validation_rules/1"
       rule_id: "validate_accounts"
       identity_kind: "explicit"
-      unit_id: "normative_62162"
+      unit_id: "normative_66532"
       source_span:
         start:
-          offset: 62482
-          line: 425
+          offset: 66852
+          line: 498
           column: 1
         end:
-          offset: 63351
-          line: 425
+          offset: 67721
+          line: 498
           column: 870
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -989,27 +1068,27 @@ normative_context:
           column: 184
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25007"
+      unit_id: "normative_28489"
       source_span:
         start:
-          offset: 25007
-          line: 353
+          offset: 28489
+          line: 425
           column: 1
         end:
-          offset: 25047
-          line: 353
+          offset: 28529
+          line: 425
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_62162"
+      unit_id: "normative_66532"
       source_span:
         start:
-          offset: 62162
-          line: 420
+          offset: 66532
+          line: 493
           column: 1
         end:
-          offset: 62184
-          line: 420
+          offset: 66554
+          line: 493
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1018,5 +1097,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:48817f6fa0b384b6ebd25b3b5c7a640bb1412fd01fb1348d1fc3b27953a9c968"
-  generated_content_sha256: "sha256:f4f0da141108634fa3438b99370827d18980c3d95f2724f90082935dcfc45db9"
+    sha256: "sha256:b7c69a6d4bcf4a71504b0ce24780ec4f2d18dcf4cc7a3e04fd9df56db14e5fc6"
+  generated_content_sha256: "sha256:d6356a10e2ea2069ec9f7f67b6613cf64652e7378ee32e297be76506bb1fcdec"

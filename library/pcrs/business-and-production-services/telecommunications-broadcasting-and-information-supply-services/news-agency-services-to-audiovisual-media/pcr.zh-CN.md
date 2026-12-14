@@ -125,6 +125,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_gathering_electricity)
+  - 上限：max(H_gathering_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 gathering_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 分包报道工作（`reporting_work`）
 
@@ -260,6 +268,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_creation`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_reporter_rail)
+  - 上限：max(H_reporter_rail)
+  - 单位：passenger*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 reporter_rail
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报道航空出行（`reporter_air`）
 
@@ -275,6 +291,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_creation`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_reporter_air)
+  - 上限：max(H_reporter_air)
+  - 单位：passenger*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 reporter_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报道汽车出行（`reporter_car`）
 
@@ -290,6 +314,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_creation`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_reporter_car)
+  - 上限：max(H_reporter_car)
+  - 单位：passenger*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 reporter_car
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 新闻摄像机制造份额（`press_video_camera`）
 
@@ -365,6 +397,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_video_light)
+  - 上限：max(H_field_video_light)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_video_light
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 现场素材编码器制造份额（`field_encoder`）
 
@@ -410,6 +450,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_creation`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_press_cameraman_work)
+  - 上限：max(H_press_cameraman_work)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 press_cameraman_work
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采购新闻活动影像原稿（`image_original`）
 
@@ -474,6 +522,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_reporter_camera_waste)
+  - 上限：max(H_reporter_camera_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 reporter_camera_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性胶片相机退役份额（`film_camera_waste`）
 
@@ -489,6 +545,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_film_camera_waste)
+  - 上限：max(H_film_camera_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 film_camera_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 记者笔记本电脑退役份额（`reporter_laptop_waste`）
 
@@ -504,6 +568,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_reporter_laptop_waste)
+  - 上限：max(H_reporter_laptop_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 reporter_laptop_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 记者智能手机退役份额（`reporter_phone_waste`）
 
@@ -519,6 +591,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_reporter_phone_waste)
+  - 上限：max(H_reporter_phone_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 reporter_phone_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采访录音机退役份额（`audio_recorder_waste`）
 
@@ -534,6 +614,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_audio_recorder_waste)
+  - 上限：max(H_audio_recorder_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 audio_recorder_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 新闻摄像机退役份额（`press_video_camera_waste`）
 
@@ -549,6 +637,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_press_video_camera_waste)
+  - 上限：max(H_press_video_camera_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 press_video_camera_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采访传声器退役份额（`shotgun_microphone_waste`）
 
@@ -564,6 +660,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_shotgun_microphone_waste)
+  - 上限：max(H_shotgun_microphone_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 shotgun_microphone_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 现场调音台退役份额（`field_audio_mixer_waste`）
 
@@ -579,6 +683,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_audio_mixer_waste)
+  - 上限：max(H_field_audio_mixer_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_audio_mixer_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 现场监听耳机退役份额（`field_headphones_waste`）
 
@@ -594,6 +706,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_headphones_waste)
+  - 上限：max(H_field_headphones_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_headphones_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 现场摄像灯退役份额（`field_video_light_waste`）
 
@@ -609,6 +729,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_video_light_waste)
+  - 上限：max(H_field_video_light_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_video_light_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 现场素材编码器退役份额（`field_encoder_waste`）
 
@@ -624,6 +752,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_encoder_waste)
+  - 上限：max(H_field_encoder_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_encoder_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 独立摄像电池退役份额（`camera_battery_waste`）
 
@@ -639,6 +775,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_camera_battery_waste)
+  - 上限：max(H_camera_battery_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 camera_battery_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性电影胶片摄影机退役份额（`motion_film_camera_waste`）
 
@@ -654,6 +798,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_motion_film_camera_waste)
+  - 上限：max(H_motion_film_camera_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 motion_film_camera_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：核实编辑更正（`editorial_processing`）
 
@@ -675,6 +827,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_editorial_electricity)
+  - 上限：max(H_editorial_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 editorial_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 编辑工作站制造份额（`editorial_workstation`）
 
@@ -735,6 +895,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_research_access)
+  - 上限：max(H_research_access)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 research_access
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 分包新闻编辑（`editing_service`）
 
@@ -765,6 +933,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_editorial_software)
+  - 上限：max(H_editorial_software)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 editorial_software
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 编辑音频监听器制造份额（`editorial_audio_monitor`）
 
@@ -799,6 +975,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_editorial_workstation_waste)
+  - 上限：max(H_editorial_workstation_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 editorial_workstation_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 编辑显示器退役份额（`editorial_display_waste`）
 
@@ -814,6 +998,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_editorial_display_waste)
+  - 上限：max(H_editorial_display_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 editorial_display_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 编辑服务器退役份额（`editorial_server_waste`）
 
@@ -829,6 +1021,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_editorial_server_waste)
+  - 上限：max(H_editorial_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 editorial_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 编辑音频监听器退役份额（`editorial_audio_monitor_waste`）
 
@@ -844,6 +1044,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_editorial_audio_monitor_waste)
+  - 上限：max(H_editorial_audio_monitor_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 editorial_audio_monitor_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：存储数字实体发送（`storage_dispatch`）
 
@@ -865,6 +1073,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_dispatch_electricity)
+  - 上限：max(H_dispatch_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 dispatch_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 新闻仓库服务器制造份额（`origin_server`）
 
@@ -940,6 +1156,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_digital_distribution)
+  - 上限：max(H_digital_distribution)
+  - 单位：GB
+  - 基准：每参考流，按 qa_matched_records 独立核对 digital_distribution
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性笔记校样纸（`copy_paper`）
 
@@ -970,6 +1194,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_black_toner)
+  - 上限：max(H_black_toner)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 black_toner
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性模拟摄影胶片（`photo_film`）
 
@@ -1000,6 +1232,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_photo_processing)
+  - 上限：max(H_photo_processing)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 photo_processing
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性摄影相纸（`photo_paper`）
 
@@ -1015,6 +1255,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_photo_paper)
+  - 上限：max(H_photo_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 photo_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性实体新闻发送（`physical_courier`）
 
@@ -1030,6 +1278,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_delivery`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_physical_courier)
+  - 上限：max(H_physical_courier)
+  - 单位：tonne*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 physical_courier
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性校样打印机制造份额（`proof_printer`）
 
@@ -1060,6 +1316,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_contribution_uplink)
+  - 上限：max(H_contribution_uplink)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 contribution_uplink
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性供应新闻供稿可用服务（`managed_feed_availability`）
 
@@ -1090,6 +1354,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recording_tape)
+  - 上限：max(H_recording_tape)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recording_tape
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -1109,6 +1381,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_origin_server_waste)
+  - 上限：max(H_origin_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 origin_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 发送路由器退役份额（`dispatch_router_waste`）
 
@@ -1124,6 +1404,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_dispatch_router_waste)
+  - 上限：max(H_dispatch_router_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 dispatch_router_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性校样打印机退役份额（`proof_printer_waste`）
 
@@ -1139,6 +1427,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_proof_printer_waste)
+  - 上限：max(H_proof_printer_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 proof_printer_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性废笔记校样纸（`waste_paper`）
 
@@ -1154,6 +1450,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_paper)
+  - 上限：max(H_waste_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性废摄影胶片（`waste_film`）
 
@@ -1169,6 +1473,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_film)
+  - 上限：max(H_waste_film)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_film
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性废录制磁带（`waste_recording_tape`）
 
@@ -1184,6 +1496,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_recording_tape)
+  - 上限：max(H_waste_recording_tape)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_recording_tape
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：合同接收交接（`recipient_handoff`）
 
@@ -1205,6 +1525,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_handoff_electricity)
+  - 上限：max(H_handoff_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 handoff_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接收方工作站制造份额（`recipient_desktop`）
 
@@ -1299,6 +1627,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recipient_desktop_waste)
+  - 上限：max(H_recipient_desktop_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recipient_desktop_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接收方显示器退役份额（`recipient_display_waste`）
 
@@ -1314,6 +1650,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recipient_display_waste)
+  - 上限：max(H_recipient_display_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recipient_display_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性接收方路由器退役份额（`recipient_router_waste`）
 
@@ -1329,6 +1673,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recipient_router_waste)
+  - 上限：max(H_recipient_router_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recipient_router_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 客户素材解码器退役份额（`recipient_decoder_waste`）
 
@@ -1344,6 +1696,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recipient_decoder_waste)
+  - 上限：max(H_recipient_decoder_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recipient_decoder_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：条件性设备部署维修（`asset_support`）
 
@@ -1380,6 +1740,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_equipment_repair)
+  - 上限：max(H_equipment_repair)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 equipment_repair
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性设备安装服务（`initial_installation`）
 
@@ -1395,6 +1763,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_initial_installation)
+  - 上限：max(H_initial_installation)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 initial_installation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性设备寿命终结货运（`retirement_freight`）
 
@@ -1431,6 +1807,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外部R134a产品到货（`r134a_receipt`）
 
@@ -1461,6 +1845,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铅酸备用电池份额（`backup_battery`）
 
@@ -1495,6 +1887,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_return)
+  - 上限：max(H_r134a_return)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_return
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -1512,6 +1912,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_battery)
+  - 上限：max(H_spent_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的冷却排污水（`cooling_blowdown`）
 
@@ -1527,6 +1935,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 回收R134a外运（`recovered_r134a`）
 
@@ -1542,6 +1958,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recovered_r134a)
+  - 上限：max(H_recovered_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recovered_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1559,6 +1983,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_co2)
+  - 上限：max(H_diesel_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### R134a损失至空气（`r134a_air`）
 
@@ -1574,6 +2006,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_air)
+  - 上限：max(H_r134a_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却水蒸发至空气（`water_evaporation`）
 
@@ -1589,6 +2029,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_evaporation)
+  - 上限：max(H_water_evaporation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_evaporation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 液态冷却飘水进入空气（`water_liquid_drift`）
 
@@ -1604,6 +2052,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_liquid_drift)
+  - 上限：max(H_water_liquid_drift)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_liquid_drift
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性水直接进入淡水（`water_freshwater`）
 
@@ -1619,6 +2075,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_freshwater)
+  - 上限：max(H_water_freshwater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_freshwater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性水直接进入海水（`water_marine`）
 
@@ -1634,6 +2098,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_marine)
+  - 上限：max(H_water_marine)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_marine
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性水直接进入土壤（`water_soil`）
 
@@ -1649,6 +2121,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_soil)
+  - 上限：max(H_water_soil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_soil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：限定视听客户新闻通讯社供给（`news_provision`）
 
@@ -1725,6 +2205,7 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 | calc_materials | 纸碳粉摄影路线 | 采用直接匹配质量，或纸kg=实际消耗张数*sheet_area_m2*grammage_g_m2/1000，亦可有证kg每张；双面图文页不必为两张。期初+到货+未用调入−期末−退回−未用调出与实际使用损耗废物核对，完整印片处理内基材不重复。胶片质量用实际类型面积卷证据，不通用卷质量；摄影处理原生任务面积卷桥接须准确供应范围。完整模块外实际自有化学投入废物种类须各原子行或缺口。同材料阶段实测期废物处理与群体消耗材料模型未来EOL为替代，不把未来处置称本年或两者相加，不用客户节目播出量当机构耗材。最终原生资源按口径归属除D一次。 磁带kg按真实匹配类型卷或长度质量证据及库存复用废物核对，不将摄影胶片卷质量套磁带或所有数字影像。 在同一批次、计量状态和期间内，收货、退回与未用调拨互斥。完整调拨不计耗用或损失，接收方承接原数量、已记账历史及未记制造负担。控制边界内的调拨相抵。 | cp_materials; 库存/张数/面积/定量/质量; 供应阶段; 处置情景; D | 每声明的参考流的kg或原生处理活动 | `itu-l1410-2024` |
 | calc_travel | 报道出行 | 用实际旅客人公里、匹配路线等级地理及有据委托共乘份额，保留未成功行程。匹配铁路航空汽车原生载客生命周期基准，供应每人公里已含声明载客率时不再除载客率；自有车辆公里替代须有证实际载客单位桥接及完整燃料车辆资源一次，不叠两表示。实际报道出行先入真实制作Y_c后内容alpha，已是最终功能时进直接匹配委托口径。不设通用行程距离航空乘数费用记者数至影响因子。 | cp_creation; cp_supplier; 实际旅客/距离/等级/载客; 行程份额; Y_c/核算口径; D | 每声明的参考流的匹配passenger*km | `itu-l1410-2024` |
 | calc_av_handoff | profile_supply及物理上行投入 | 仅全部必需组成及指定客户质量门槛满足才计一个兑现对象组合，不逐技术分块轨道计。指定实时区间[a,b)的可用覆盖为[a,b)内已验收源媒体区间并集，不把重叠表示相加；仅完整承诺覆盖质量可兑现，除非合同本身为明示较小对象。媒体时长不同于预留活动墙钟h。供应contribution_uplink/managed_feed_availability按真实配置原生预留使用h及不重叠基线变动覆盖测量，保留零使用故障重试资源。完整供应车辆终端卫星制造发射地面能源寿命终结只替代已含自有阶段，其他生命周期缺口阻完整范围。自有编码录制设备电力用实际制作日历窗，不以交付媒体时长自动推功率。随后守恒所选口径资源及除D一次。 | cp_av_handoff；cp_supplier；组成及真实验收；源媒体并集；原生预留使用h；完整阶段图；D | 每声明参考流的真实对象结果及原生上行资源 | `itu-l1410-2024`; `iptc-newsml-g2-235` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

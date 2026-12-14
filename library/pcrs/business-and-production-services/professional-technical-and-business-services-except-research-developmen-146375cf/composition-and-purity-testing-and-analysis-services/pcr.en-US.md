@@ -106,6 +106,14 @@ Meter actual intake, storage refrigeration, ventilation, reporting and finite in
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_power)
+  - Upper: max(H_support_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Portable laptop computer (`laptop_draw`)
 
@@ -136,6 +144,14 @@ Conditional purchased complete soil trace-metal analytical package; qualify matr
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_analysis`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_purchased_analysis)
+  - Upper: max(H_purchased_analysis)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for purchased_analysis
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -176,6 +192,14 @@ Actual chemical preparation, extraction, separation, instrumental runs, calibrat
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chem_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_chem_power)
+  - Upper: max(H_chem_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for chem_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Inductively coupled plasma mass spectrometer (`icp_draw`)
 
@@ -236,6 +260,14 @@ Only actual supplied deionized reagent grade verified against laboratory require
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_di_water`
 - Sources: `epa-3051a-2007`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_di_water)
+  - Upper: max(H_di_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for di_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Argon gas, 99.999% purity (`argon`)
 
@@ -296,6 +328,14 @@ Conditional actual extraction asset: microwave power unit/control/sensors and in
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microwave_draw`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_microwave_draw)
+  - Upper: max(H_microwave_draw)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for microwave_draw
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Perfluoroalkoxy polymer acid-extraction vessel liner (`pfa_liner_draw`)
 
@@ -330,6 +370,14 @@ Newly designated spent gross liquor only, actual HNO3/HCl/metal content and pH r
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acid_liquor`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_acid_liquor)
+  - Upper: max(H_acid_liquor)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for acid_liquor
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded untreated soil specimen residue (`soil_residue`)
 
@@ -345,6 +393,14 @@ Only actual newly discarded untreated soil; archived or returned nonwaste is cus
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_soil_residue`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_soil_residue)
+  - Upper: max(H_soil_residue)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for soil_residue
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -381,6 +437,14 @@ Only actual species-specific measured/modelled post-capture release on the decla
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_nitric_vapor`
 - Sources: `epa-3051a-2007`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_nitric_vapor)
+  - Upper: max(H_nitric_vapor)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for nitric_vapor
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrogen dioxide, to air (`nitrogen_dioxide`)
 
@@ -398,6 +462,14 @@ Only actual species-specific measured/modelled post-capture release on the decla
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_nitrogen_dioxide`
 - Sources: `epa-3051a-2007`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_nitrogen_dioxide)
+  - Upper: max(H_nitrogen_dioxide)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for nitrogen_dioxide
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Chlorine, to air (`chlorine`)
 
@@ -413,6 +485,14 @@ Only actual species-specific measured/modelled post-capture release on the decla
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chlorine`
 - Sources: `epa-3051a-2007`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_chlorine)
+  - Upper: max(H_chlorine)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for chlorine
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Biological-property preparation and analysis (`bio`)
 
@@ -434,6 +514,14 @@ Actual biological sample storage, incubation, culture preparation, internal stea
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bio_power`
 - Sources: `fda-bam3-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_bio_power)
+  - Upper: max(H_bio_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for bio_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electric laboratory steam autoclave (`autoclave_draw`)
 
@@ -449,6 +537,14 @@ Actual clean-apparatus sterilization asset manufacture draw with chamber, steam 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_autoclave_draw`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_autoclave_draw)
+  - Upper: max(H_autoclave_draw)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for autoclave_draw
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dehydrated plate count agar medium, commercial M124 formulation (`plate_agar`)
 
@@ -479,6 +575,14 @@ Conditional actual purchased ready-to-use sterile dilution mixture; measured sup
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_buffer_water`
 - Sources: `fda-bam3-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_buffer_water)
+  - Upper: max(H_buffer_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for buffer_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sterile polystyrene Petri dish (`petri_dish`)
 
@@ -509,6 +613,14 @@ Actual deionized reagent water for internally prepared agar and clean-apparatus 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bio_di_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_bio_di_water)
+  - Upper: max(H_bio_di_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for bio_di_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sodium hypochlorite solution, 5% mass fraction (`hypochlorite`)
 
@@ -543,6 +655,14 @@ One characterized composite waste stream, gross wet mass with agar/dish/specimen
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bio_plate_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_bio_plate_waste)
+  - Upper: max(H_bio_plate_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for bio_plate_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent aqueous sodium-hypochlorite plater rinsate (`hypo_rinsate`)
 
@@ -558,6 +678,14 @@ Actual newly waste-designated gross rinsate with residual oxidant and biological
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hypo_rinsate`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hypo_rinsate)
+  - Upper: max(H_hypo_rinsate)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for hypo_rinsate
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Waste treatment and finite settlement (`settle`)
 
@@ -579,6 +707,14 @@ Conditional actual operator route: received characterized acid liquor → batch 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acid_neutralization`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_acid_neutralization)
+  - Upper: max(H_acid_neutralization)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for acid_neutralization
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Offsite saturated-steam sterilization of inoculated agar polystyrene dish waste (`plate_sterilization`)
 
@@ -594,6 +730,14 @@ Conditional operator saturated-steam cycle, receipt/load → evidenced completed
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plate_sterilization`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_plate_sterilization)
+  - Upper: max(H_plate_sterilization)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for plate_sterilization
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -655,6 +799,7 @@ Finite internal correction register `cp_correction_event` (nonexchange; process 
 | `calc_stock` | specific consumables and specimen custody | Opening physical stock+receipts=issue+irreversible unused loss+returns/transfers+closing on one compatible gross/component basis; track manufacture posting separately. Sample receipt=transferred aliquot+return+nonwaste archive+new discard+explicit unresolved fate; do not equate total retained samples with waste. | lot/grade; issue/loss; component fractions; opening histories; custody; original Q | reconciled physical and manufacture ledgers with explicit fate gaps | ghg-product-2011 |
 | `calc_custody` | waste and treatment | Apply a_events three opening/new/transfer/completion balances independently. Expand only completed compatible treatment input K/S; replace matched forecast once; retain pending scope and original generating Q. | onsite opening; transit opening; operator opening; G; D; H; K; other movements; S; event version; original Q | actual completed and pending custody states | ghg-product-2011 |
 | `calc_result` | one qualified service | Allocate first, expand eligible native inputs q_native/S only, add direct/carried vectors and normalize by original Q once under a_expand; finite internal events link actual resources, not exchanges. | cohort quantities; S; native eligibility; direct/carried vectors; original Q; event versions | one service inventory with disclosed incomplete scope | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -163,6 +163,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_grant_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_grant_power)
+  - 上限：max(H_grant_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 grant_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 虚拟机计算服务（`cloud_compute`）
 
@@ -198,6 +206,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_copy_paper)
+  - 上限：max(H_copy_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 copy_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚乳酸树脂（`pla_resin`）
 
@@ -218,6 +234,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_pla`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pla_resin)
+  - 上限：max(H_pla_resin)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pla_resin
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式工作站（`workstation`）
 
@@ -267,6 +291,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_grant`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：保存及责任结算（`events`）
 
@@ -288,6 +320,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_event_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_event_power)
+  - 上限：max(H_event_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 event_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废印刷纸机械回收服务（`paper_treatment`）
 
@@ -303,6 +343,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_treatment)
+  - 上限：max(H_paper_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废聚乳酸机械回收服务（`pla_treatment`）
 
@@ -318,6 +366,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_pla_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pla_treatment)
+  - 上限：max(H_pla_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pla_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废台式工作站机械拆解服务（`computer_treatment`）
 
@@ -333,6 +389,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_computer_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_computer_treatment)
+  - 上限：max(H_computer_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 computer_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -352,6 +416,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 分选聚乳酸废物（`pla_waste`）
 
@@ -367,6 +439,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_pla_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pla_waste)
+  - 上限：max(H_pla_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pla_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废台式工作站（`computer_waste`）
 
@@ -382,6 +462,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_computer_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_computer_waste)
+  - 上限：max(H_computer_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 computer_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -422,6 +510,7 @@ sync_with: pcr.en-US.md
 | original_ledger | architectural_original; engineering_original; industrial_original; workstation | Nrem=N0-H；在剩余容量预算 Drem 有证据时，当期 n=Nrem×d_current/Drem，其他／闲置失败／未来／退役份额另列。冻结 H。仅在比例向量历史有支持时使用 Brem×d_current/Drem；否则释放明确识别的留存向量。无有限预算则残余未解决，不使用本公式。 | N0; H; Brem; Drem; d_current; 受益者登记 | 当期原生当量及剩余台账 | ghg-product-2011 |
 | stock_ledger | copy_paper; pla_resin | opening+receipts=useful_use+irreversible_loss+closing。原生千克与未记账制造等价量及留存向量分开。新未记账千克调用供应方；旧提取仅释放剩余未记账等价量或其留存向量。对使用和损失均仅处理一次。 | 实体质量kg; 原生量／当量历史; 结转向量; R | 闭合的库存及负担平衡 | ghg-product-2011 |
 | event_settlement | event_power; paper_waste; pla_waste; computer_waste; paper_treatment; pla_treatment; computer_treatment | 按 event_id 及原 Q 分开实际、情景及待履行向量。选择替换情景或以唯一 settlement_id 记差额 V_actual-V_scenario，不得同时采用。废物须按 waste_id、原生成队列／Q 及同一 [interval_start, interval_end) 区间分别结账。无返还／转移时：G_open+generated=dispatch+G_close；T_open+dispatch=receipt+T_close；O_open+receipt=completed+O_close。G、T、O 分别为产生方贮存、在途、运营方待处理；期初接上期同一账本期末。存在返还／转移时，各式左侧加该状态 return_in+transfer_in，右侧加 return_out+transfer_out；每次实际移动用唯一 custody_transfer_id 在出入状态配对，禁止重复计为 dispatch／receipt 与其他转移。另行核对已完成处理的产物、排放和残余去向，不将残余默认为零。处理是当下已完成事件量，不是全寿命摊销义务。 | 事件状态; 原始Q; 情景与实际; 保管质量kg | 事件仅记一次及待履行余额 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 合成守恒示例
 

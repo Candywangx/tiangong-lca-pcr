@@ -110,6 +110,14 @@ Q计同一声明范围的验收订单；混合订单须分层并明确因果分�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_processing_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_processing_electricity)
+  - 上限：max(H_processing_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 processing_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式计算机，完整系统 (`processing_desktop`)
 
@@ -267,6 +275,14 @@ Q计同一声明范围的验收订单；混合订单须分层并明确因果分�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_deionized_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_deionized_water)
+  - 上限：max(H_deionized_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 deionized_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未曝光卤化银相纸 (`photo_paper`)
 
@@ -335,6 +351,14 @@ Q计同一声明范围的验收订单；混合订单须分层并明确因果分�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sleeve`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sleeve)
+  - 上限：max(H_sleeve)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sleeve
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -354,6 +378,14 @@ Q计同一声明范围的验收订单；混合订单须分层并明确因果分�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_completed_order`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -371,6 +403,14 @@ Q计同一声明范围的验收订单；混合订单须分层并明确因果分�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_spent_fixer`
 - 来源：`epa-photo-1999`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_fixer)
+  - 上限：max(H_spent_fixer)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_fixer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废对苯二酚显影液 (`spent_developer`)
 
@@ -386,6 +426,14 @@ Q计同一声明范围的验收订单；混合订单须分层并明确因果分�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_spent_developer`
 - 来源：`epa-photo-1999`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_developer)
+  - 上限：max(H_spent_developer)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_developer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含银摄影水洗废水 (`wash_effluent`)
 
@@ -401,6 +449,14 @@ Q计同一声明范围的验收订单；混合订单须分层并明确因果分�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wash_effluent`
 - 来源：`epa-photo-1999`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wash_effluent)
+  - 上限：max(H_wash_effluent)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wash_effluent
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃已冲印卤化银相纸 (`printed_waste`)
 
@@ -416,6 +472,14 @@ Q计同一声明范围的验收订单；混合订单须分层并明确因果分�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_printed_waste`
 - 来源：`epa-photo-1999`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_printed_waste)
+  - 上限：max(H_printed_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 printed_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -433,6 +497,14 @@ Q计同一声明范围的验收订单；混合订单须分层并明确因果分�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_silver_discharge`
 - 来源：`epa-photo-1999`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_silver_discharge)
+  - 上限：max(H_silver_discharge)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 silver_discharge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：有限内部纠正加工及报告 (`followup`)
 
@@ -459,6 +531,14 @@ Q计同一声明范围的验收订单；混合订单须分层并明确因果分�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_followup_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_electricity)
+  - 上限：max(H_followup_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式计算机，完整系统 (`followup_desktop`)
 
@@ -500,6 +580,14 @@ Q计同一声明范围的验收订单；混合订单须分层并明确因果分�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrolytic_treatment`
 - 来源：`epa-photo-1999`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electrolytic_treatment)
+  - 上限：max(H_electrolytic_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 electrolytic_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废硫代硫酸盐定影液铁置换回收银 (`iron_treatment`)
 
@@ -567,6 +655,7 @@ Q计同一声明范围的验收订单；混合订单须分层并明确因果分�
 | calc_electricity | processing_electricity; followup_electricity | 积分时kWh=W*h/1000；MJ=kWh*3.6；q_native=MJ*driver_A/driver_total；保留原生批组MJ，再执行calc_total一次。 | W; h; 实测kWh; driver_A; 全部受益方驱动量及单位; driver_total; 失败/闲置/返工责任; 当前批组ID; 原始Q; 供应方S及纳入范围; 供应地域及时间 | 原生批组MJ | `ghg-product-2011` |
 | calc_events | 有限内部事件登记 | 每项有限内部纠正/报告事件均为实际执行过程拥有的非交换登记，包含合同期限、原批组ID/Q、预测及实际版本、对应待完成范围、资源协议区间及唯一增量结算键。实际完成仅替换对应剩余预测一次；保留先前实际量时不得用累计完成量替换剩余预测。用电、实际硬件、托管及网络各须有纳入/不存在/已结算/缺口证据；未新购不等于不存在。待履行或待结算义务保持可见，不按设备寿命折减。 | 事件ID; 原批组ID; 原始Q; 期限; 预测版本; 实际版本; 分段; 对应待完成范围; 已完成增量; 待完成量; 实际执行资源协议; 唯一键 | 实际增量及剩余义务 | `ghg-product-2011` |
 | calc_silver | silver_discharge | q_direct=浓度*匹配排放体积，并显式换算及乘批组份额；仅使用实测物种/环境区室；供应调用=0。 | 浓度及单位; 排放体积及单位; 物种对应; 采样及排放时间; 淡水边界; 批组份额; 原批组ID; 原始Q | 直接排放银质量 | `epa-photo-1999` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

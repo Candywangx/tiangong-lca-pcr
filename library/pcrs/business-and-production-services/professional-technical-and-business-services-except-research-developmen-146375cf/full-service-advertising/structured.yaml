@@ -141,7 +141,15 @@ process_inventory:
               collection_protocol_id: cp_plan_power
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_plan_power)"
+                upper: "max(H_plan_power)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for plan_power"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: desktop_manufacture
           role: "Desktop computer, configured complete system"
           name: "Desktop computer, configured complete system"
@@ -215,7 +223,15 @@ process_inventory:
               collection_protocol_id: cp_execute_power
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_execute_power)"
+                upper: "max(H_execute_power)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for execute_power"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: printed_poster
           role: "Finished CMYK A2 uncoated chemical-pulp-based paper advertising poster"
           name: "Finished CMYK A2 uncoated chemical-pulp-based paper advertising poster"
@@ -234,7 +250,15 @@ process_inventory:
               collection_protocol_id: cp_poster
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_printed_poster)"
+                upper: "max(H_printed_poster)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for printed_poster"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: newspaper_insertion
           role: "Printed newspaper advertising insertion service"
           name: "Printed newspaper advertising insertion service"
@@ -272,7 +296,15 @@ process_inventory:
               collection_protocol_id: cp_tv
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_tv_spot)"
+                upper: "max(H_tv_spot)"
+                unit: "s"
+                basis: "Per reference flow, independently screened by qa_matched_records for tv_spot"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: digital_display
           role: "Internet display advertisement delivery service"
           name: "Internet display advertisement delivery service"
@@ -310,7 +342,15 @@ process_inventory:
               collection_protocol_id: cp_photo
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_product_photo)"
+                upper: "max(H_product_photo)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for product_photo"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -346,7 +386,15 @@ process_inventory:
               collection_protocol_id: cp_followup_power
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_followup_power)"
+                upper: "max(H_followup_power)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for followup_power"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: followup_desktop
           role: "Desktop computer, configured complete system"
           name: "Desktop computer, configured complete system"
@@ -391,7 +439,15 @@ process_inventory:
               source_ids:
                 - un-cpc-2025
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -418,7 +474,15 @@ process_inventory:
               collection_protocol_id: cp_treatment
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paper_shredding)"
+                upper: "max(H_paper_shredding)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paper_shredding"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -445,7 +509,15 @@ process_inventory:
               collection_protocol_id: cp_paper_waste
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paper_waste)"
+                upper: "max(H_paper_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paper_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: poster_waste
           role: "Discarded CMYK printed uncoated chemical-pulp paper poster"
           name: "Discarded CMYK printed uncoated chemical-pulp paper poster"
@@ -464,7 +536,15 @@ process_inventory:
               collection_protocol_id: cp_poster_waste
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_poster_waste)"
+                upper: "max(H_poster_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for poster_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         []
 allocation_rules:
@@ -775,6 +855,13 @@ dataset_production:
       output: "versioned actual and pending settlement"
       source_ids:
         - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "all rows"
@@ -837,7 +924,7 @@ data_sources:
     used_for: "General service reference, boundary disclosure and allocation principles; detailed ledgers are candidate authored extension"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f1d3c5821ed576b24f8e732187d15c5be74406f22a422b65c7fd81ed4fb6a48c"
+  source_sha256: "sha256:62849518514d809a5177b722d6905db130bb05dbcc9fae9f405b539603a74a78"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5626"
@@ -888,16 +975,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24784"
+    - unit_id: "normative_28572"
       family: "allocation"
       span:
         start:
-          offset: 24784
-          line: 387
+          offset: 28572
+          line: 467
           column: 1
         end:
-          offset: 28128
-          line: 399
+          offset: 31916
+          line: 479
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_pool | shared resources | First subdivide and directly attribute actual resources. For a positive shared pool use finite nonnegative evidenced drivers for every beneficiary including rework, failed and idle activity, with a finite positive denominator. Known-zero pool bypasses division; unknown is not zero. Failure/idle responsibility must reach actual responsible campaign output cohorts or remain an explicit unresolved gap; a zero-output holding account is not a final sink. Physical causation is preferred; justify and test any economic proxy. | ghg-product-2011 |\n| a_expand | cohort inventory | Allocate cohort-native quantities first. Only eligible unexpanded upstream product/service INPUTS call a compatible supplier vector as (q_native/S)*B_supplier, S finite positive in the same native unit and scope. Add direct elementary and already-expanded carried vectors directly, then divide total cohort vector by original Q once. Reference output, waste generation and nonexchange events make zero supplier calls. Carried V and supplier S are different symbols. | ghg-product-2011 |\n| a_asset | reusable capital | Each manufacture stage is mutually exclusively finalized, eligible unexpanded native R, or already-expanded carried V. Before every branch validate finite nonnegative N0,R,C,d, 0<=R<=N0, 0<=d<=C, reconciled stage histories and finite signed vector V. d=0 preserves state without division even if C=0 with remaining burden. Positive d requires C>0: native D=R*d/C, R_next=R-D; carried D_V=V*d/C, V_next=V-D_V; both C_next=C-d. Known-zero burden skips division after validation but actual use still reduces C. Never create native R for an expanded stage. C-only prospective revision preserves N0, all posted history, R and every V component; settle remaining burden on evidenced retirement to responsible cohorts, with no reuse of a retired account. | ghg-product-2011 |\n| a_stock | consumable stock | Reconcile physical opening+receipts=use+irreversible unused loss+returns+closing, each original manufacture stage separately. Manufacture already posted is unrelated to payment status; physical opening is actual remaining stock, not the initial purchase. Unexpanded consumed AND irreversibly lost unused quantities need eligible manufacture once; finalized/carried quantities use zero new manufacture calls and carry their applicable vector once. Unknown physical loss fate is not automatically an elementary emission. | ghg-product-2011 |\n| a_event | finite obligations | Internal correction/reporting is a nonexchange event register, not purchased support sessions or an asset-lifetime share. Link each event to original Q, actual performing electricity/resource protocols, scope/deadline, versions, pending forecast and unique settlement key. Match incremental actual completion to its remaining forecast once; show partial and final states without cumulative double counting. Purchased treatment is a separate compatible actual input. | ghg-product-2011 |\n\nNo automatic credits for sales, recycling, impressions or substitution. Detailed ledgers above are authored candidate policy, informed by general GHG allocation guidance; counterfactual claims need separate evidence and compatible study goals.\n\n"
       headings:
@@ -916,12 +1003,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24784
-              line: 387
+              offset: 28572
+              line: 467
               column: 1
             end:
-              offset: 24824
-              line: 387
+              offset: 28612
+              line: 467
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -936,16 +1023,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50462"
+    - unit_id: "normative_55138"
       family: "validation"
       span:
         start:
-          offset: 50462
-          line: 456
+          offset: 55138
+          line: 537
           column: 1
         end:
-          offset: 51755
-          line: 466
+          offset: 56431
+          line: 547
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | campaign_output | Require every qualifier, finite positive original Q and exactly 1 Item(s) reference; do not replace service with impressions or sales. | ghg-product-2011 |\n| v_ledgers | all ledgers | Reject nonfinite/negative physical states, excess draws, nonclosing histories, duplicated stages, unsupported supplier S and forecasts counted as actual. Signed vector components may be negative but finite and conserved. | ghg-product-2011 |\n| v_coverage | all processes | Record accepted inputs, performed/skipped checks, findings, manual-review conditions and gaps. Blank UUIDs, unknown fate or missing actual resource routes prevent claiming complete inventory; no automated check establishes scientific or translation approval. | ghg-product-2011 |\n| v_custody | waste and finite duties | Check each onsite/transit/operator compartment, original Q, completion evidence, pending versions and unique settlement keys; actual incremental records replace matched forecasts only once. | ghg-product-2011 |\n| verify_stock_transfers | calc_stock | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. | ghg-product-2011 |\n\n"
       headings:
@@ -964,12 +1051,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50462
-              line: 456
+              offset: 55138
+              line: 537
               column: 1
             end:
-              offset: 50484
-              line: 456
+              offset: 55160
+              line: 537
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1053,145 +1140,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_pool"
       identity_kind: "explicit"
-      unit_id: "normative_24784"
+      unit_id: "normative_28572"
       source_span:
         start:
-          offset: 24897
-          line: 391
+          offset: 28685
+          line: 471
           column: 1
         end:
-          offset: 25471
-          line: 391
+          offset: 29259
+          line: 471
           column: 575
     - pointer: "/allocation_rules/1"
       rule_id: "a_expand"
       identity_kind: "explicit"
-      unit_id: "normative_24784"
+      unit_id: "normative_28572"
       source_span:
         start:
-          offset: 25472
-          line: 392
+          offset: 29260
+          line: 472
           column: 1
         end:
-          offset: 25990
-          line: 392
+          offset: 29778
+          line: 472
           column: 519
     - pointer: "/allocation_rules/2"
       rule_id: "a_asset"
       identity_kind: "explicit"
-      unit_id: "normative_24784"
+      unit_id: "normative_28572"
       source_span:
         start:
-          offset: 25991
-          line: 393
+          offset: 29779
+          line: 473
           column: 1
         end:
-          offset: 26790
-          line: 393
+          offset: 30578
+          line: 473
           column: 800
     - pointer: "/allocation_rules/3"
       rule_id: "a_stock"
       identity_kind: "explicit"
-      unit_id: "normative_24784"
+      unit_id: "normative_28572"
       source_span:
         start:
-          offset: 26791
-          line: 394
+          offset: 30579
+          line: 474
           column: 1
         end:
-          offset: 27361
-          line: 394
+          offset: 31149
+          line: 474
           column: 571
     - pointer: "/allocation_rules/4"
       rule_id: "a_event"
       identity_kind: "explicit"
-      unit_id: "normative_24784"
+      unit_id: "normative_28572"
       source_span:
         start:
-          offset: 27362
-          line: 395
+          offset: 31150
+          line: 475
           column: 1
         end:
-          offset: 27881
-          line: 395
+          offset: 31669
+          line: 475
           column: 520
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_24784"
+      unit_id: "normative_28572"
       source_span:
         start:
-          offset: 27883
-          line: 397
+          offset: 31671
+          line: 477
           column: 1
         end:
-          offset: 28126
-          line: 397
+          offset: 31914
+          line: 477
           column: 244
     - pointer: "/validation_rules/0"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_50462"
+      unit_id: "normative_55138"
       source_span:
         start:
-          offset: 50557
-          line: 460
+          offset: 55233
+          line: 541
           column: 1
         end:
-          offset: 50746
-          line: 460
+          offset: 55422
+          line: 541
           column: 190
     - pointer: "/validation_rules/1"
       rule_id: "v_ledgers"
       identity_kind: "explicit"
-      unit_id: "normative_50462"
+      unit_id: "normative_55138"
       source_span:
         start:
-          offset: 50747
-          line: 461
+          offset: 55423
+          line: 542
           column: 1
         end:
-          offset: 51016
-          line: 461
+          offset: 55692
+          line: 542
           column: 270
     - pointer: "/validation_rules/2"
       rule_id: "v_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_50462"
+      unit_id: "normative_55138"
       source_span:
         start:
-          offset: 51017
-          line: 462
+          offset: 55693
+          line: 543
           column: 1
         end:
-          offset: 51327
-          line: 462
+          offset: 56003
+          line: 543
           column: 311
     - pointer: "/validation_rules/3"
       rule_id: "v_custody"
       identity_kind: "explicit"
-      unit_id: "normative_50462"
+      unit_id: "normative_55138"
       source_span:
         start:
-          offset: 51328
-          line: 463
+          offset: 56004
+          line: 544
           column: 1
         end:
-          offset: 51578
-          line: 463
+          offset: 56254
+          line: 544
           column: 251
     - pointer: "/validation_rules/4"
       rule_id: "verify_stock_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_50462"
+      unit_id: "normative_55138"
       source_span:
         start:
-          offset: 51579
-          line: 464
+          offset: 56255
+          line: 545
           column: 1
         end:
-          offset: 51753
-          line: 464
+          offset: 56429
+          line: 545
           column: 175
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1220,27 +1307,27 @@ normative_context:
           column: 135
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24784"
+      unit_id: "normative_28572"
       source_span:
         start:
-          offset: 24784
-          line: 387
+          offset: 28572
+          line: 467
           column: 1
         end:
-          offset: 24824
-          line: 387
+          offset: 28612
+          line: 467
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50462"
+      unit_id: "normative_55138"
       source_span:
         start:
-          offset: 50462
-          line: 456
+          offset: 55138
+          line: 537
           column: 1
         end:
-          offset: 50484
-          line: 456
+          offset: 55160
+          line: 537
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1249,5 +1336,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f1d3c5821ed576b24f8e732187d15c5be74406f22a422b65c7fd81ed4fb6a48c"
-  generated_content_sha256: "sha256:3069254903ab6bb089f6d4d5123c177883b860c8008afa93f871429e668dbc11"
+    sha256: "sha256:62849518514d809a5177b722d6905db130bb05dbcc9fae9f405b539603a74a78"
+  generated_content_sha256: "sha256:b8ed669936f3cf3caad5f08f178516898a523d93341ae804797b61dc524ea69c"

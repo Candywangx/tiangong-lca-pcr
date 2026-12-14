@@ -106,6 +106,14 @@ Allocated metered electricity including access standby, switching, rectifier los
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_network_electricity)
+  - Upper: max(H_network_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for network_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Copper telecommunications cable (`copper_cable`)
 
@@ -256,6 +264,14 @@ Annualized installed lead-acid backup battery quantity; use calc_assets; only th
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_backup_battery)
+  - Upper: max(H_backup_battery)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for backup_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -289,6 +305,14 @@ Measured endpoint and termination electricity including standby, allocated to th
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_endpoint_electricity)
+  - Upper: max(H_endpoint_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for endpoint_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fixed telephone terminal (`telephone`)
 
@@ -382,6 +406,14 @@ Metered service-platform and attributable support electricity including cooling 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_platform_electricity)
+  - Upper: max(H_platform_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for platform_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Telecommunications application server (`voice_server`)
 
@@ -475,6 +507,14 @@ Measured backup-generator fuel consumed, not fuel purchased; use calc_maintenanc
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_backup_diesel)
+  - Upper: max(H_backup_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for backup_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -500,6 +540,14 @@ Weighed discarded telephones allocated to the same service population; use calc_
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_discarded_phone)
+  - Upper: max(H_discarded_phone)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for discarded_phone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste lead-acid battery (`discarded_battery`)
 
@@ -515,6 +563,14 @@ Weighed retired lead-acid backup batteries; use calc_maintenance; only if this b
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_discarded_battery)
+  - Upper: max(H_discarded_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for discarded_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -532,6 +588,14 @@ Calculated from measured generator diesel consumption and documented fuel carbon
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel_co2)
+  - Upper: max(H_diesel_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -563,6 +627,7 @@ Calculated from measured generator diesel consumption and documented fuel carbon
 | `calc_supplier` | local_loop; termination | Supplier input per reference flow = attributable circuit-years or destination-specific termination minutes / D; ensure supplier and local inventories have disjoint segments and stages. | cp_supplier; cp_service | supplier units per reference flow | `itu-l1410-2024` |
 | `calc_maintenance` | maintenance_transport; backup_diesel; discarded_phone; discarded_battery | For each separate exchange, amount per reference flow = sum(actual annual exchange × attributable share) / D. Diesel consumption = opening stock + receipts - closing stock - documented transfers - pre-combustion leakage and discard; reconcile capital retirement to the selected cohort/lifetime method. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission. | cp_maintenance; cp_service | physical amount per reference flow | `itu-l1410-2024` |
 | `calc_combustion` | diesel_co2 | Fossil CO2 per reference flow = attributable diesel kg × documented fossil carbon mass fraction × documented oxidation fraction × 44/12 / D, or measured attributable stack CO2 / D. The 44/12 ratio is the PCR carbon mass-balance derivation from nominal molar masses of CO2 (44) and C (12), not an ITU emission factor. Retain carbon source, biogenic share and missing pollutant gaps; no default numerical fuel factor. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation. | cp_maintenance; cp_service | kg fossil CO2 per reference flow |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

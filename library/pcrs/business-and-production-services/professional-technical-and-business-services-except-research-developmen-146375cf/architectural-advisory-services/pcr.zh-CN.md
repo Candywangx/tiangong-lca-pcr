@@ -123,6 +123,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_survey`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_survey)
+  - 上限：max(H_survey)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 survey
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -158,6 +166,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_analysis_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_analysis_electricity)
+  - 上限：max(H_analysis_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 analysis_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采购建筑分析计算 （`cloud`）
 
@@ -175,6 +191,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cloud`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cloud)
+  - 上限：max(H_cloud)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 cloud
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 可重复使用分析计算机的制造份额 （`desktop`）
 
@@ -236,6 +260,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_generation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -261,6 +293,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_delivery_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hearing_electricity)
+  - 上限：max(H_hearing_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 hearing_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -284,6 +324,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_accept`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -311,6 +359,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_followup_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_electricity)
+  - 上限：max(H_followup_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已完成的具体废物作业 （`paper_sorting`）
 
@@ -328,6 +384,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_sorting)
+  - 上限：max(H_paper_sorting)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_sorting
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -353,6 +417,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_asset_end`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_desktop_waste)
+  - 上限：max(H_desktop_waste)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 desktop_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -395,6 +467,7 @@ sync_with: pcr.en-US.md
 | calc_stock | paper | 逐纸批次满足：期初+采购+转入=消耗+未使用不可逆损失+转出+期末，各 kg 有限非负。将已消耗纸与留存副本、产生废物及有证据其他去向核对。逐部分保留制造状态：已结算不新增展开，可展开原生消耗／损失 kg 只展开一次，结转向量只转移其比例负担一次。未使用不可逆损失即使未成为报告仍计入原始负责输出群组；未知去向保留缺口，绝不推定大气释放。剩余 kg 与向量／原生剩余共同转移。 | 库存批次; 制造状态; 原 Q | 库存与制造闭合 | ghg-product-2011 |
 | calc_waste | paper_waste; paper_sorting | 逐个原始废物批次保留产生群组及有限正值原始 Q。保管账统一采用同一区间 [t0,t1) 和相同的声明材料、水分/组成及投入计量基准。G、T、O 分别表示互斥的产生方存放、在途、运营方待完成状态。 dispatch_G 只计 G至T 转移，receipt_O 只计 T至O 接收，return_received_G 只计实际 T至G 退回。直接 G至O 或 O至G 仅用配对 other_in/other_out，不重复记入这三个专用计数。核对 G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G；T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T；O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O。每笔直接接收、退回、拒收、保管方间转移及有据处理前损失须显式记入对应 other_in/other_out，并用事件编号配对：运营方经在途退回时，先记 O 的 other_out/T 的 other_in，再记 T 的 return_received_G/G 的 return_received_G，不能新增产生量或另重复记一次直接退回。产生方直接交给运营方时，以 G 的 other_out/O 的 other_in 配对。各 other_out 分开标记内部转移、真实边界外流和处理前损失；每笔边界外流均保留具体有据去向及持续的原群组责任。配对内部转移抵销后才合并三账：total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss。发运/接收日志不是额外终态数量，退回物不重复产生，后续多个处理阶段也不能重复增加本账完成量。实测库存和流量须有限非负；每个有符号未知差额单列为阻断闭合的缺口，不能推为空气、已完成处理或补平数量。completed_input 是本区间确实完成所指明操作的原始投入，不是接收量、处理前损失或回收产品产量。处理阶段的实际物料投入、水/试剂、过程存量、产品、残渣及各物种损失另做真实过程平衡；部分加工改变物料时，原始投入状态当量与实测实物质量分开，未解决换算如实披露。只有从同一批有据零期初起点累计的数量才可省略 total_open。全部保管、完成、情景替换及转出后续义务均保留原始 Q，不得无依据抵扣或丢失负担。  废物产生输出仍为 generation/原始Q；只有有据实际完成量才调用匹配完成投入供应方，处理后产品、残渣与下游路线另行追踪，未知不等于零。 | 原始批次/Q；统一区间；G/T/O期初期末；产生/发运/接收/退回；其他进出；处理前损失及去向；完成投入；配对事件/版本；实际/待完成资源 | 废物事件及责任闭合 | ghg-product-2011 |
 | calc_event | followup_electricity; paper_sorting | 维护有限非交换义务／事件 ID、原始委托／产生方 Q、实际执行资源、待定范围与匹配键。情景总量=实际完成部分+剩余预测部分，并与仅实际总量分开展示。部分实际只替换对应预测部分一次；最终实际移除最后匹配预测，或以版本化差额仅调整此前入账一次。绝不把实际加到未修改的全量预测上。内部澄清以实际电力／工作／设备记录表示，不用采购次数代理。不采用通用耐用寿命义务摊销。 | 事件编号; 版本; 资源; 预测匹配关系; 原 Q | 无重复入账的实际及待定版本 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

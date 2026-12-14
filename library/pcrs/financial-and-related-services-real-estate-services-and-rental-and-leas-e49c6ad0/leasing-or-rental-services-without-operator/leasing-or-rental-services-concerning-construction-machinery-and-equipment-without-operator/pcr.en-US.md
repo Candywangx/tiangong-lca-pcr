@@ -113,6 +113,14 @@ Owned diesel construction tractor acquired or inherited for the declared constru
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tractor)
+  - Upper: max(H_tractor)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for tractor
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel road grader (`grader`)
 
@@ -134,6 +142,14 @@ Owned diesel road grader acquired or inherited for the declared construction dut
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_grader)
+  - Upper: max(H_grader)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for grader
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel road roller (`roller`)
 
@@ -155,6 +171,14 @@ Owned diesel road roller acquired or inherited for the declared construction dut
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_roller)
+  - Upper: max(H_roller)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for roller
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel crawler bulldozer (`dozer`)
 
@@ -176,6 +200,14 @@ Owned diesel crawler bulldozer acquired or inherited for the declared constructi
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_dozer)
+  - Upper: max(H_dozer)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for dozer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel hydraulic excavator (`excavator`)
 
@@ -197,6 +229,14 @@ Owned diesel hydraulic excavator acquired or inherited for the declared construc
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_excavator)
+  - Upper: max(H_excavator)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for excavator
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel front-end wheel loader (`loader`)
 
@@ -218,6 +258,14 @@ Owned diesel front-end wheel loader acquired or inherited for the declared const
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_loader)
+  - Upper: max(H_loader)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for loader
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Complete galvanized-steel scaffolding kit (`scaffold`)
 
@@ -239,6 +287,14 @@ Owned complete galvanized-steel scaffolding kit acquired or inherited for the de
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_scaffold)
+  - Upper: max(H_scaffold)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for scaffold
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Steel-framed insulated site hut (`hut`)
 
@@ -260,6 +316,14 @@ Owned steel-framed insulated site hut acquired or inherited for the declared con
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hut)
+  - Upper: max(H_hut)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for hut
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Timber-framed site hut (`timber_hut`)
 
@@ -281,6 +345,14 @@ Owned timber-framed site hut acquired or inherited for the declared construction
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_timber_hut)
+  - Upper: max(H_timber_hut)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for timber_hut
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electric articulated construction boom lift (`lift`)
 
@@ -302,6 +374,14 @@ Owned electric articulated construction boom lift acquired or inherited for the 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lift)
+  - Upper: max(H_lift)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for lift
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel construction generator set (`generator`)
 
@@ -323,6 +403,14 @@ Owned diesel construction generator set acquired or inherited for the declared c
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_generator)
+  - Upper: max(H_generator)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for generator
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electric construction breaker (`breaker`)
 
@@ -344,6 +432,14 @@ Owned electric construction breaker acquired or inherited for the declared const
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_breaker)
+  - Upper: max(H_breaker)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for breaker
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cordless construction drill without battery (`drill`)
 
@@ -365,6 +461,14 @@ Owned cordless construction drill without battery acquired or inherited for the 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_drill)
+  - Upper: max(H_drill)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for drill
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hydraulic excavator rental without operator (`subrent`)
 
@@ -411,6 +515,14 @@ Actual externally purchased loaded heavy-goods delivery/retrieval/waste-haul ser
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_logistics`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_haul)
+  - Upper: max(H_haul)
+  - Unit: t*km
+  - Basis: Per reference flow, independently screened by qa_matched_records for haul
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Empty heavy-goods vehicle return transport (`empty_haul`)
 
@@ -431,6 +543,14 @@ Conditional only when a loaded-haul supplier explicitly excludes attributable em
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_logistics`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_empty_haul)
+  - Upper: max(H_empty_haul)
+  - Unit: vehicle*km
+  - Basis: Per reference flow, independently screened by qa_matched_records for empty_haul
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Alternating current (`depot_power`)
 
@@ -451,6 +571,14 @@ Attributable depot preparation, cleaning, storage, booking/scheduling administra
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_logistics`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_depot_power)
+  - Upper: max(H_depot_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for depot_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passenger-car transport service (`participant_trip`)
 
@@ -491,6 +619,14 @@ Measured cleaning water crossing supply boundary.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_logistics`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water)
+  - Upper: max(H_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Physical equipment use (`operation`)
 
@@ -517,6 +653,14 @@ Actual powered construction use or site-hut conditioning; separately recorded co
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_use_power)
+  - Upper: max(H_use_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for use_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel fuel (`diesel`)
 
@@ -537,6 +681,14 @@ Actual powered construction use or site-hut conditioning; separately recorded co
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mineral lubricating oil (`lube`)
 
@@ -557,6 +709,14 @@ Actual powered construction use or site-hut conditioning; separately recorded co
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lube)
+  - Upper: max(H_lube)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for lube
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mineral hydraulic oil (`hydraulic`)
 
@@ -577,6 +737,14 @@ Actual powered construction use or site-hut conditioning; separately recorded co
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hydraulic)
+  - Upper: max(H_hydraulic)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for hydraulic
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Lithium-soap lubricating grease (`grease`)
 
@@ -597,6 +765,14 @@ Actual powered construction use or site-hut conditioning; separately recorded co
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_grease)
+  - Upper: max(H_grease)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for grease
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -621,6 +797,14 @@ Combustion exhaust or equipment-attributable dust actually occurs; measured or e
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co2)
+  - Upper: max(H_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Methane to air (`ch4`)
 
@@ -641,6 +825,14 @@ Combustion exhaust or equipment-attributable dust actually occurs; measured or e
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ch4)
+  - Upper: max(H_ch4)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ch4
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Carbon monoxide to air (`co`)
 
@@ -661,6 +853,14 @@ Combustion exhaust or equipment-attributable dust actually occurs; measured or e
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co)
+  - Upper: max(H_co)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dinitrogen monoxide to air (`n2o`)
 
@@ -681,6 +881,14 @@ Combustion exhaust or equipment-attributable dust actually occurs; measured or e
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_n2o)
+  - Upper: max(H_n2o)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for n2o
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrogen oxides to air (`nox`)
 
@@ -701,6 +909,14 @@ Combustion exhaust or equipment-attributable dust actually occurs; measured or e
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_nox)
+  - Upper: max(H_nox)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for nox
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Particulates less than 2.5 micrometres to air (`pm`)
 
@@ -721,6 +937,14 @@ Combustion exhaust or equipment-attributable dust actually occurs; measured or e
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `era-construction-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pm)
+  - Upper: max(H_pm)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pm
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Maintenance and refurbishment (`maintenance`)
 
@@ -747,6 +971,14 @@ Actual rubber-tyred configuration replacement.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tyre)
+  - Upper: max(H_tyre)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tyre
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Steel crawler track link (`track`)
 
@@ -767,6 +999,14 @@ Actual steel-track repair.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_track)
+  - Upper: max(H_track)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for track
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Galvanized-steel scaffold tube (`tube`)
 
@@ -787,6 +1027,14 @@ Actual scaffold tube replacement; not original kit contents counted again.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tube)
+  - Upper: max(H_tube)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tube
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Plywood scaffold deck (`deck`)
 
@@ -807,6 +1055,14 @@ Actual platform deck replacement.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_deck)
+  - Upper: max(H_deck)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for deck
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Flat-glass site-hut window pane (`glass`)
 
@@ -827,6 +1083,14 @@ Actual site-hut glazing replacement.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_glass)
+  - Upper: max(H_glass)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for glass
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mineral-wool site-hut insulation (`insulation`)
 
@@ -847,6 +1111,14 @@ Actual insulation replacement; original hut supplier coverage checked.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_insulation)
+  - Upper: max(H_insulation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for insulation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Lithium iron phosphate battery pack (`lfp`)
 
@@ -867,6 +1139,14 @@ Verified LFP chemistry and exact complete-pack boundary; cells, casing and BMS i
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lfp)
+  - Upper: max(H_lfp)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for lfp
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Lead-acid starter battery (`lead`)
 
@@ -887,6 +1167,14 @@ Verified lead-acid starter configuration.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lead)
+  - Upper: max(H_lead)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for lead
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Refrigerant R134a (`r134a`)
 
@@ -907,6 +1195,14 @@ Actual R134a cab/site-hut equipment; unused stock, installed charge and recovere
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a)
+  - Upper: max(H_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Alternating current (`repair_power`)
 
@@ -927,6 +1223,14 @@ Own refurbishment/repair electricity only. Supplier repairs must have a specific
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_power)
+  - Upper: max(H_repair_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -977,6 +1281,14 @@ Only actually treated matching waste; Actual compatible steel scrap route with s
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_t_steel)
+  - Upper: max(H_t_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for t_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hazardous treated-timber incineration service (`t_wood`)
 
@@ -997,6 +1309,14 @@ Only actually treated matching waste; Actual preservative-specific permitted inc
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_t_wood)
+  - Upper: max(H_t_wood)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for t_wood
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Lithium iron phosphate pack dismantling and hydrometallurgical treatment service (`t_lfp`)
 
@@ -1017,6 +1337,14 @@ Only actually treated matching waste; Actual matching LFP pack route; electrolyt
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_t_lfp)
+  - Upper: max(H_t_lfp)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for t_lfp
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Lead-acid battery secondary-lead smelting service (`t_lead`)
 
@@ -1037,6 +1365,14 @@ Only actually treated matching waste; Actual lead-acid route; acid/plastic/resid
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_t_lead)
+  - Upper: max(H_t_lead)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for t_lead
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste mineral hydraulic oil vacuum-distillation and hydrotreating service (`t_oil`)
 
@@ -1057,6 +1393,14 @@ Only actual mineral hydraulic-oil feed accepted for vacuum dehydration, vacuum d
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_t_oil)
+  - Upper: max(H_t_oil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for t_oil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste mineral lubricating oil vacuum-distillation and hydrotreating service (`t_lube`)
 
@@ -1077,6 +1421,14 @@ Only actual mineral lubricating-oil feed accepted for vacuum dehydration, vacuum
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_t_lube)
+  - Upper: max(H_t_lube)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for t_lube
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste construction tyre mechanical granulation service (`t_rubber`)
 
@@ -1097,6 +1449,14 @@ Only actually treated matching waste; Actual tyre route, with steel/textile/cont
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_t_rubber)
+  - Upper: max(H_t_rubber)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for t_rubber
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Oily wash wastewater coagulation, dissolved-air-flotation, filter-press and activated-sludge treatment service (`t_water`)
 
@@ -1117,6 +1477,14 @@ Conditional actual route comprises coagulation/flocculation, dissolved-air flota
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_t_water)
+  - Upper: max(H_t_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for t_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R134a refrigerant thermal destruction service (`t_r134a`)
 
@@ -1137,6 +1505,14 @@ Only actually treated matching waste; Actual R134a sent for destruction; recover
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_t_r134a)
+  - Upper: max(H_t_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for t_r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste mineral-wool controlled landfill service (`t_mineral`)
 
@@ -1157,6 +1533,14 @@ Only actually treated matching waste; Actual permitted mineral-wool landfill, co
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_t_mineral)
+  - Upper: max(H_t_mineral)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for t_mineral
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -1181,6 +1565,14 @@ Measured actual dispatch from maintenance or final retirement; Actual compatible
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_w_steel)
+  - Upper: max(H_w_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for w_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Preservative-treated waste timber (`w_wood`)
 
@@ -1201,6 +1593,14 @@ Measured actual dispatch from maintenance or final retirement; Actual preservati
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_w_wood)
+  - Upper: max(H_w_wood)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for w_wood
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste lithium iron phosphate battery pack (`w_lfp`)
 
@@ -1221,6 +1621,14 @@ Measured actual dispatch from maintenance or final retirement; Actual matching L
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_w_lfp)
+  - Upper: max(H_w_lfp)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for w_lfp
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste lead-acid starter battery (`w_lead`)
 
@@ -1241,6 +1649,14 @@ Measured actual dispatch from maintenance or final retirement; Actual lead-acid 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_w_lead)
+  - Upper: max(H_w_lead)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for w_lead
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste mineral hydraulic oil (`w_oil`)
 
@@ -1261,6 +1677,14 @@ Measured actual dispatch from maintenance or final retirement; Actual collected 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_w_oil)
+  - Upper: max(H_w_oil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for w_oil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste mineral lubricating oil (`w_lube`)
 
@@ -1281,6 +1705,14 @@ Measured actual dispatch from maintenance or final retirement; Actual collected 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_w_lube)
+  - Upper: max(H_w_lube)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for w_lube
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste pneumatic construction tyre (`w_rubber`)
 
@@ -1301,6 +1733,14 @@ Measured actual dispatch from maintenance or final retirement; Actual tyre route
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_w_rubber)
+  - Upper: max(H_w_rubber)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for w_rubber
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Oily wash wastewater (`w_water`)
 
@@ -1321,6 +1761,14 @@ Measured actual dispatch from maintenance or final retirement; Actual wet wastew
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_w_water)
+  - Upper: max(H_w_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for w_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R134a for destruction (`w_r134a`)
 
@@ -1341,6 +1789,14 @@ Measured actual dispatch from maintenance or final retirement; Actual R134a sent
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_w_r134a)
+  - Upper: max(H_w_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for w_r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste mineral-wool insulation (`w_mineral`)
 
@@ -1361,6 +1817,14 @@ Measured actual dispatch from maintenance or final retirement; Actual permitted 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_w_mineral)
+  - Upper: max(H_w_mineral)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for w_mineral
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Qualified rental availability (`rental`)
 
@@ -1388,6 +1852,14 @@ Reference amount 1 Item(s): one declared qualified duty package of exactly3600 e
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_rental`
 - Sources:
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -1425,6 +1897,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | waste_ledger | w_steel; w_wood; w_lfp; w_lead; w_oil; w_lube; w_rubber; w_water; w_r134a; w_mineral; t_steel; t_wood; t_lfp; t_lead; t_oil; t_lube; t_rubber; t_water; t_r134a; t_mineral | For each named waste S0+G+receipts=measured dispatch D+S1+separately evidenced other outputs/loss. Use D unchanged as custody ledger. Actual T may lag D; separate outstanding storage/receiver stock. T and supplier positive R select matching route vector once, with no D expansion. Wet wastewater includes contained oil/solids; do not add their mass again to wet treatment. Actual uncovered sludge/ash/acid/slag needs specific child cards or explicit gap. Scenario T remains separately tagged until actual replaces it. | cp_retirement | D ledger, T native treatment B and gaps |  |
 | supplier_expansion | all purchased product and actual-treatment inputs | Use post-Q expansion only: I_supplier=sum_j ((B_j/Q)/R_j)*V_j for disjoint purchased-product j plus sum_k ((T_attributed_k/Q)/R_k)*V_k for actual owned-treatment k. B_j and T_attributed are native quantities after attribution; V is the supplier environmental vector for positive unit-compatible original reference R. Whole-asset R uses original asset size/count, not leased fraction. Never invert V to recover B or divide expanded I again. | B; Q; R; V; cp_assets; cp_subrent; cp_logistics; cp_operation; cp_maintenance; cp_retirement | I_supplier |  |
 | typed_inventory_sum | all inventory rows | I=I_supplier+E_attributed/Q+H_total_attributed/Q+H_already_per_reference. E is directly collected elementary vector without supplier expansion. H_total is inherited already-expanded but unnormalized attributable total for this Q; H_already_per_reference is already normalized to exactly the compatible current reference, no further division. Unknown inherited basis is unresolved. Supplier-contained elementary flows/treatment are excluded from E and owned-treatment sums. Reference output and waste D ledger are not burden terms. Add prospective tagged obligations separately by disclosed scope, replacing/reconciling scenarios before a complete-life result. | I_supplier; E; H_total_attributed; H_already_per_reference; Q | I |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

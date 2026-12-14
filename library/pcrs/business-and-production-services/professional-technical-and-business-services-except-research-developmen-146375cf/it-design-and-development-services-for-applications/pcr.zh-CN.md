@@ -106,6 +106,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_dev_electricity`
 - 来源：`gsf-sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_dev_electricity)
+  - 上限：max(H_dev_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 dev_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 便携式计算机（`dev_laptop`）
 
@@ -174,6 +182,14 @@ Q个验收合格的服务项 / Q = 1 Item(s)；失败构建或软件副本不增
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_application_output`
 - 来源：`un-cpc-3-83141`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -199,6 +215,14 @@ Q个验收合格的服务项 / Q = 1 Item(s)；失败构建或软件副本不增
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_compute_electricity`
 - 来源：`gsf-sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_compute_electricity)
+  - 上限：max(H_compute_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 compute_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### CPU计算服务（`cpu_compute`）
 
@@ -259,6 +283,14 @@ Q个验收合格的服务项 / Q = 1 Item(s)；失败构建或软件副本不增
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_data_transfer`
 - 来源：`gsf-sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_data_transfer)
+  - 上限：max(H_data_transfer)
+  - 单位：GB
+  - 基准：每参考流，按 qa_matched_records 独立核对 data_transfer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 机架式服务器（`server_asset`）
 
@@ -307,6 +339,14 @@ Q个验收合格的服务项 / Q = 1 Item(s)；失败构建或软件副本不增
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_heat`
 - 来源：`gsf-sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_heat)
+  - 上限：max(H_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水（`tap_water`）
 
@@ -322,6 +362,14 @@ Q个验收合格的服务项 / Q = 1 Item(s)；失败构建或软件副本不增
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_tap_water`
 - 来源：`gsf-sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tap_water)
+  - 上限：max(H_tap_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 tap_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铁路旅客运输服务（`rail_trip`）
 
@@ -385,6 +433,14 @@ Q个验收合格的服务项 / Q = 1 Item(s)；失败构建或软件副本不增
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_correction_electricity`
 - 来源：`gsf-sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_correction_electricity)
+  - 上限：max(H_correction_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 correction_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -420,6 +476,14 @@ Q个验收合格的服务项 / Q = 1 Item(s)；失败构建或软件副本不增
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_laptop_treatment`
 - 来源：`gsf-sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_laptop_treatment)
+  - 上限：max(H_laptop_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 laptop_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃磷酸铁锂锂离子电池一体化湿法冶金处理服务（`battery_treatment`）
 
@@ -460,6 +524,14 @@ Q个验收合格的服务项 / Q = 1 Item(s)；失败构建或软件副本不增
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_laptop_waste`
 - 来源：`gsf-sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_laptop_waste)
+  - 上限：max(H_laptop_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 laptop_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃磷酸铁锂锂离子电池（`battery_waste`）
 
@@ -475,6 +547,14 @@ Q个验收合格的服务项 / Q = 1 Item(s)；失败构建或软件副本不增
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_battery_waste`
 - 来源：`gsf-sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_battery_waste)
+  - 上限：max(H_battery_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 battery_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -526,6 +606,7 @@ Q个验收合格的服务项 / Q = 1 Item(s)；失败构建或软件副本不增
 | c_assets | 资产原生或携带阶段 | 应用a_assets及a_asset_phases中分类型阶段历史及零容量保护。C>0时以f=u/C计算native_draw=N*f、vector_draw=V*f；逐分量更新N/V及C_next=C-u。各原生原量及带符号向量分量分别与自身历史及余量守恒。仅原生投入提取调用供应方；结转V/Q单独入账一次。退役残余归原责任最终批次。 | N0；R0；N_initial；V0；C；N；V；u；Q；S；历史 | 守恒的阶段负荷 | gsf-sci-1-1 |
 | c_duties | 有限事件登记 | 关联实际执行资源行及cp ID至原Q；待履行=有限义务-完成-有证据作废义务。情景至实际仅替换一次或记一次delta=实际-前情景；状态不是交换。 | 事件; 原Q; 资源记录; 情景版本 | 已结算及待履行范围 | gsf-sci-1-1 |
 | c_waste | 废物批 | 逐个原始废物批次保留产生群组、有限正值原始 Q，统一采用区间 [t0,t1) 及声明的兼容材料/水分/投入基准。G_store、T_transit、O_pending 分别为互斥的产生方存放、在途及运营方待完成状态。核对 G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G；T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T；O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O。每笔直接转移、拒收、退回及处理前损失均须有日期、事件编号和明确方向：运营方经在途退回时先记 O 的 other_out/T 的 other_in，再记 T 的 return_received_G/G 的 return_received_G。运营方直接退至产生方时改以 O 的 other_out/G 的 other_in 配对；产生方直接交付运营方时以 G 的 other_out/O 的 other_in 配对。专用 dispatch、receipt 或 return_received_G 事件不能再计入 other_in/other_out。各 other_out 分列配对内部转移、真实边界外流及有独立证据的处理前损失，保留具体去向和持续责任。内部配对转移仅抵销一次后才合并：total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss，分别为总期初、产生、外部转入、总期末、完成投入、外部转出及处理前损失。毛额重复发运/接收不是新增产生或完成。库存及实际流量须有限非负；有符号未知残差单列为阻断缺口，不能推为空气、完成投入或补平数量。completed_input 是确实完成所指明操作的原始投入，不是接收量、预处理损失或回收产品产量。部分加工改变实物组成时，O_pending 采用有据原始投入状态当量，含未完成加工份额，与实测实物存量分开；未解决换算阻断闭合。另核对实际处理过程：实物期初+实际投料+辅助水+各其他物料投入=实物期末+产品+残渣+物种专属释放/损失，采用匹配的质量/组分/水分基准；能量保留自身单位。本区间投料可以不同于完成投入。处理产品、残渣和释放不额外作为处理前损失或从待完成状态二次扣除，供应方已覆盖释放不重复记。只有从同批有据零期初起点覆盖整个累计区间，才可省略期初；仅含正向流的简式还要求无反向或其他流。保管、情景替换及转出后续义务均保留原始 Q；连续下游阶段不得重复增加同一所指操作的完成量。 实际与待完成/情景分别保留，实际仅替换匹配预测或记一次差额，不得并加；只有有据完成量才按自身正值兼容参考数量调用处理供应方并按原始 Q 归一化一次。 | G; 保管质量kg; 完成质量kg; 去向; 原Q; S；原批次/Q；统一区间及材料/水分/投入基准；G/T/O期初期末；产生；dispatch_G；receipt_O；return_received_G；各有方向other_in/out及事件/对方编号；内部/外部分类；处理前损失及有据去向；实际完成；过程投料/库存/辅助投入输出；原始投入换算；未解决残差 | 实际处理及显式待处理或情景 | gsf-sci-1-1 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

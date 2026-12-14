@@ -116,6 +116,14 @@ Sales/booking/proof verification electricity, including original delivery report
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_sales_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sales_electricity)
+  - Upper: max(H_sales_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for sales_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop personal computer, complete configured unit (`desktop`)
 
@@ -169,6 +177,14 @@ Internal printing electricity only, allocated from actual press job records; exc
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_print_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_print_electricity)
+  - Upper: max(H_print_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for print_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated woodfree printing paper, chemical-pulp-based (`printing_paper`)
 
@@ -188,6 +204,14 @@ Actual grade only; native manufacture covers consumed plus irreversibly lost unu
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_printing_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_printing_paper)
+  - Upper: max(H_printing_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for printing_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Black sheet-fed offset printing ink (`black_ink`)
 
@@ -205,6 +229,14 @@ Only actual compatible ink grade, gross supplied mixture basis. Eligible manufac
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_black_ink`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_black_ink)
+  - Upper: max(H_black_ink)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for black_ink
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sheet-fed offset printing press, complete configured machine (`offset_press`)
 
@@ -241,6 +273,14 @@ Conditional external printing only: actual printed area, sheet sides, copies and
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_purchased_printing`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_purchased_printing)
+  - Upper: max(H_purchased_printing)
+  - Unit: m2
+  - Basis: Per reference flow, independently screened by qa_matched_records for purchased_printing
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -268,6 +308,14 @@ Gross unprinted paper waste, separately weighed. No ink-bearing sheets in this s
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_unprinted_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_unprinted_waste)
+  - Upper: max(H_unprinted_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for unprinted_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Black-ink-bearing uncoated woodfree printed-paper waste (`printed_waste`)
 
@@ -285,6 +333,14 @@ Gross ink-bearing waste kg is measured independently from paper-substrate kg; me
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_printed_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_printed_waste)
+  - Upper: max(H_printed_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for printed_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste unused black sheet-fed offset printing ink (`ink_waste`)
 
@@ -302,6 +358,14 @@ Weighed actual unused ink discarded, separate from ink on paper; identity/fate e
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_ink_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ink_waste)
+  - Upper: max(H_ink_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ink_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -328,6 +392,14 @@ Actual attributable gross consignment tonnes times evidenced route km; matched l
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_road_freight`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_road_freight)
+  - Upper: max(H_road_freight)
+  - Unit: t.km
+  - Basis: Per reference flow, independently screened by qa_matched_records for road_freight
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -364,6 +436,14 @@ Residual shared office electricity after direct sales/print/follow-up meters are
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_facility_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_facility_electricity)
+  - Upper: max(H_facility_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for facility_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased hot-water district heat (`district_heat`)
 
@@ -381,6 +461,14 @@ Only actual heat-network supply; record metered useful MJ and actual supplier ph
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_district_heat`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_district_heat)
+  - Upper: max(H_district_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for district_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Potable tap water supplied by municipal network (`potable_water`)
 
@@ -398,6 +486,14 @@ Actual supplied drinking-water grade and measured volume, allocated across actua
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_potable_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_potable_water)
+  - Upper: max(H_potable_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for potable_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -425,6 +521,14 @@ Measure actual sanitary wastewater; potable water inflow does not establish effl
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_sanitary_wastewater`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sanitary_wastewater)
+  - Upper: max(H_sanitary_wastewater)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for sanitary_wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -451,6 +555,14 @@ Actual internal make-good/reconciliation electricity linked to cp_followup_event
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_followup_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop personal computer, complete configured unit (`followup_desktop`)
 
@@ -504,6 +616,14 @@ Conditional actual dry mechanical shredding/baling stage for unprinted_waste onl
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_unprinted_shredding`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_unprinted_shredding)
+  - Upper: max(H_unprinted_shredding)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for unprinted_shredding
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dry mechanical shredding and baling of black-ink-bearing uncoated woodfree printed-paper waste (`printed_shredding`)
 
@@ -521,6 +641,14 @@ Conditional actual dry mechanical shredding/baling stage for printed_waste only:
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_printed_shredding`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_printed_shredding)
+  - Upper: max(H_printed_shredding)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for printed_shredding
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -565,6 +693,14 @@ Conditional actual dry mechanical shredding/baling stage for printed_waste only:
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_printspace_output`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -620,6 +756,7 @@ Raw collection records retain unnormalized totals for each original cohort. The 
 | custody_balance | All waste rows and specific treatment | For each original generating cohort ID and Q and exact stream on one compatible quantity basis: onsite_close=onsite_open+new_generation-dispatch+A_on; transit_close=transit_open+dispatch-receipt+A_tr; operator_close=operator_open+receipt-completion+A_op. For each other actual movement segment j record finite nonnegative m_j, source, destination, direction, paired segment ID, timestamp and original cohort ID/Q. With I(condition)=1 when true and 0 otherwise, for compartment c, A_c=sum_j(m_j*I(destination_j=c)-m_j*I(source_j=c)); A_on,A_tr,A_op are these signed adjustments for onsite, transit and operator. Each segment is exclusively either base dispatch/receipt/completion or an adjustment, with a unique record/classification and nonoverlap check; do not post both. An internal movement debits its source and credits its destination by the same compatible quantity and segment ID, so its sum(A)=0. External inflow/outflow or actual loss requires an explicitly identified boundary/source/destination and measured quantity, plus evidenced fate or an exact unknown-fate gap; external net=sum(A)=external_in-external_out. Thus total_close=total_open+new_generation-completion+external_in-external_out. Internal returns, external custody movements and unknown fates do not automatically create new waste, air emissions, manufacture calls or completed treatment. Validate all operands/adjustments and nonnegative intermediate/closing compartments; unknown quantity blocks closure. Historical openings are not new generation. Completion remains separately evidenced stage-specific actual treatment with compatible completed-input S, never inferred from receipt or an adjustment. | original cohort ID; Q; exact stream and compatible quantity basis; three openings; new generation; dispatch; receipt; separately evidenced completion and compatible completed-input S; movement m_j and timestamp; source and destination and direction; paired segment ID and base-or-adjustment classification and nonoverlap evidence; A_on and A_tr and A_op; external boundary and actual or unknown fate | Three closing compartments and actual completed stage input | ghg-product-2011 |
 | actual_replace | Treatment and cp_followup_event | Versioned matched settlement: retain prior actuals; new incremental actual replaces only its matched remaining forecast scope once using a unique key. Remaining pending scope stays scenario-labelled. Later completion uses material already received without redispatch, retains original cohort ID and Q, and is not divided by asset lifetime. | original cohort ID; Q; event/stream ID; version; matched forecast; incremental actual; settlement key | Actual plus separately labelled remaining scenario, no overlap | ghg-product-2011 |
 | normalize_once | All upstream inputs and environmental vectors | After cohort allocation, eligible upstream product/service input contributes (q_native/S)*compatible supplier vector, S finite positive and scope/unit matched. Add direct elementary and carried vectors without supplier calls; sum cohort contributions then divide original Q once. Reference output fixed 1; waste generation outputs and finalized physical movements have zero supplier calls. | allocated eligible q_native; compatible S and inclusions; supplier vector; direct/carried vectors; original Q | Environmental vector per one accepted print-space unit | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -122,6 +122,14 @@ LED 背光液晶显示职责；记录尺寸、分辨率、亮度与电源模式
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`jrc-displays-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_led_tv)
+  - 上限：max(H_asset_led_tv)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_led_tv
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### OLED 电视（`asset_oled_tv`）
 
@@ -142,6 +150,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`jrc-displays-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_oled_tv)
+  - 上限：max(H_asset_oled_tv)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_oled_tv
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 阴极射线管电视（`asset_crt_tv`）
 
@@ -162,6 +178,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`jrc-displays-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_crt_tv)
+  - 上限：max(H_asset_crt_tv)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_crt_tv
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷阴极荧光灯背光液晶电视（`asset_ccfl_tv`）
 
@@ -182,6 +206,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`jrc-displays-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_ccfl_tv)
+  - 上限：max(H_asset_ccfl_tv)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_ccfl_tv
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 立体声音频放大器（`asset_amplifier`）
 
@@ -202,6 +234,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_amplifier)
+  - 上限：max(H_asset_amplifier)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_amplifier
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 无源扬声器（`asset_speaker`）
 
@@ -222,6 +262,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_speaker)
+  - 上限：max(H_asset_speaker)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_speaker
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 家用无线电接收机（`asset_radio`）
 
@@ -242,6 +290,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_radio)
+  - 上限：max(H_asset_radio)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_radio
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 家用音频磁带座（`asset_tape_deck`）
 
@@ -262,6 +318,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_tape_deck)
+  - 上限：max(H_asset_tape_deck)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_tape_deck
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 家用录像机（`asset_vcr`）
 
@@ -282,6 +346,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_vcr)
+  - 上限：max(H_asset_vcr)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_vcr
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 家用音频光盘播放机（`asset_cd_player`）
 
@@ -302,6 +374,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_cd_player)
+  - 上限：max(H_asset_cd_player)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_cd_player
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 唱片播放机（`asset_turntable`）
 
@@ -322,6 +402,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_turntable)
+  - 上限：max(H_asset_turntable)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_turntable
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 预录聚氯乙烯音频唱片（`asset_vinyl_record`）
 
@@ -342,6 +430,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_vinyl_record)
+  - 上限：max(H_asset_vinyl_record)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_vinyl_record
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 预录聚对苯二甲酸乙二醇酯（PET）基音频盒式磁带（`asset_audio_cassette`）
 
@@ -362,6 +458,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_audio_cassette)
+  - 上限：max(H_asset_audio_cassette)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_audio_cassette
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 预录聚碳酸酯音频光盘（`asset_audio_cd`）
 
@@ -382,6 +486,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_audio_cd)
+  - 上限：max(H_asset_audio_cd)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_audio_cd
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 红外遥控器（`asset_remote`）
 
@@ -402,6 +514,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_remote)
+  - 上限：max(H_asset_remote)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_remote
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 绝缘铜芯音频连接线（`asset_cable`）
 
@@ -422,6 +542,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_cable)
+  - 上限：max(H_asset_cable)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_cable
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 租赁设备仓库建筑（`asset_warehouse`）
 
@@ -442,6 +570,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_warehouse)
+  - 上限：max(H_asset_warehouse)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_warehouse
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 租赁管理台式计算机（`asset_computer`）
 
@@ -462,6 +598,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_computer)
+  - 上限：max(H_asset_computer)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_computer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：合同可用性与外购支持（`service`）
 
@@ -488,6 +632,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_service`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_subrental_tv)
+  - 上限：max(H_subrental_tv)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 subrental_tv
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 立体声放大器维修服务（`outsourced_repair`）
 
@@ -508,6 +660,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_service`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_outsourced_repair)
+  - 上限：max(H_outsourced_repair)
+  - 单位：repair event
+  - 基准：每参考流，按 qa_matched_records 独立核对 outsourced_repair
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -532,6 +692,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_service`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：运行、清洁、包装与管理（`operation`）
 
@@ -558,6 +726,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_operation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_op_electricity)
+  - 上限：max(H_op_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 op_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水（`water`）
 
@@ -578,6 +754,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_operation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water)
+  - 上限：max(H_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 异丙醇（`isopropanol`）
 
@@ -598,6 +782,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_operation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_isopropanol)
+  - 上限：max(H_isopropanol)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 isopropanol
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚酯超细纤维清洁布（`cloth`）
 
@@ -618,6 +810,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_reusable`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cloth)
+  - 上限：max(H_cloth)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cloth
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 瓦楞纸板箱（`carton`）
 
@@ -638,6 +838,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_reusable`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_carton)
+  - 上限：max(H_carton)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 carton
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 低密度聚乙烯包装膜（`film`）
 
@@ -658,6 +866,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_operation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_film)
+  - 上限：max(H_film)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 film
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -682,6 +898,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_operation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ipa_air)
+  - 上限：max(H_ipa_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ipa_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：组件更换（`repair`）
 
@@ -708,6 +932,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_repair`
 - 来源：`jrc-displays-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_panel)
+  - 上限：max(H_panel)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 panel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视替换电源电路板（`power_board`）
 
@@ -728,6 +960,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_repair`
 - 来源：`jrc-displays-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_power_board)
+  - 上限：max(H_power_board)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 power_board
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视替换主电路板（`main_board`）
 
@@ -748,6 +988,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_repair`
 - 来源：`jrc-displays-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_main_board)
+  - 上限：max(H_main_board)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 main_board
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 橡胶音频磁带传动带（`belt`）
 
@@ -768,6 +1016,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_repair`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_belt)
+  - 上限：max(H_belt)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 belt
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 音频光盘光学拾取组件（`pickup`）
 
@@ -788,6 +1044,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_repair`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pickup)
+  - 上限：max(H_pickup)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 pickup
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 碱性锌二氧化锰电池（`alkaline_cell`）
 
@@ -808,6 +1072,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_repair`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_alkaline_cell)
+  - 上限：max(H_alkaline_cell)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 alkaline_cell
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：配送、回收与空驶调位（`logistics`）
 
@@ -834,6 +1106,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_logistics`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_loaded_freight)
+  - 上限：max(H_loaded_freight)
+  - 单位：t km
+  - 基准：每参考流，按 qa_matched_records 独立核对 loaded_freight
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 轻型厢式车空驶调位服务（`empty_van`）
 
@@ -854,6 +1134,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_logistics`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_empty_van)
+  - 上限：max(H_empty_van)
+  - 单位：vehicle km
+  - 基准：每参考流，按 qa_matched_records 独立核对 empty_van
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：废物保管与实际处理（`retirement`）
 
@@ -880,6 +1168,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`jrc-displays-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_lcd)
+  - 上限：max(H_treat_lcd)
+  - 单位：kg feed treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_lcd
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废冷阴极荧光灯液晶电视拆灯拆解服务（`treat_ccfl`）
 
@@ -900,6 +1196,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`jrc-displays-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_ccfl)
+  - 上限：max(H_treat_ccfl)
+  - 单位：kg feed treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_ccfl
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废阴极射线管电视分离去污染服务（`treat_crt`）
 
@@ -920,6 +1224,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`jrc-displays-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_crt)
+  - 上限：max(H_treat_crt)
+  - 单位：kg feed treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_crt
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废立体声放大器人工拆解服务（`treat_amp`）
 
@@ -940,6 +1252,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_amp)
+  - 上限：max(H_treat_amp)
+  - 单位：kg feed treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_amp
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废家用录像机人工拆解服务（`treat_vcr`）
 
@@ -960,6 +1280,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_vcr)
+  - 上限：max(H_treat_vcr)
+  - 单位：kg feed treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_vcr
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废聚氯乙烯唱片机械材料回收服务（`treat_vinyl`）
 
@@ -980,6 +1308,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_vinyl)
+  - 上限：max(H_treat_vinyl)
+  - 单位：kg feed treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_vinyl
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废音频光盘机械分离及聚合物回收服务（`treat_cd`）
 
@@ -1000,6 +1336,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_cd)
+  - 上限：max(H_treat_cd)
+  - 单位：kg feed treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_cd
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废聚对苯二甲酸乙二醇酯（PET）音频磁带受控焚烧服务（`treat_tape`）
 
@@ -1020,6 +1364,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_tape)
+  - 上限：max(H_treat_tape)
+  - 单位：kg feed treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_tape
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废电视电路板铜冶炼回收服务（`treat_pcb`）
 
@@ -1040,6 +1392,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`jrc-displays-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_pcb)
+  - 上限：max(H_treat_pcb)
+  - 单位：kg feed treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_pcb
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废碱性电池机械及湿法冶金回收服务（`treat_alkaline`）
 
@@ -1060,6 +1420,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_alkaline)
+  - 上限：max(H_treat_alkaline)
+  - 单位：kg feed treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_alkaline
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废瓦楞纸箱制浆回收服务（`treat_carton`）
 
@@ -1080,6 +1448,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_carton)
+  - 上限：max(H_treat_carton)
+  - 单位：kg feed treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_carton
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废低密度聚乙烯膜机械回收服务（`treat_film`）
 
@@ -1100,6 +1476,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_film)
+  - 上限：max(H_treat_film)
+  - 单位：kg feed treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_film
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废异丙醇溶液受控焚烧服务（`treat_solvent`）
 
@@ -1120,6 +1504,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_solvent)
+  - 上限：max(H_treat_solvent)
+  - 单位：kg feed treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_solvent
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 清洁废水活性污泥及二次沉淀处理服务（`treat_water`）
 
@@ -1140,6 +1532,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_water)
+  - 上限：max(H_treat_water)
+  - 单位：kg feed treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -1164,6 +1564,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_lcd_tv)
+  - 上限：max(H_waste_lcd_tv)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_lcd_tv
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废冷阴极荧光灯背光液晶电视（`waste_ccfl_tv`）
 
@@ -1184,6 +1592,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_ccfl_tv)
+  - 上限：max(H_waste_ccfl_tv)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_ccfl_tv
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废阴极射线管电视（`waste_crt_tv`）
 
@@ -1204,6 +1620,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_crt_tv)
+  - 上限：max(H_waste_crt_tv)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_crt_tv
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废立体声放大器（`waste_amplifier`）
 
@@ -1224,6 +1648,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_amplifier)
+  - 上限：max(H_waste_amplifier)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_amplifier
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废家用录像机（`waste_vcr`）
 
@@ -1244,6 +1676,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_vcr)
+  - 上限：max(H_waste_vcr)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_vcr
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废聚氯乙烯唱片（`waste_vinyl`）
 
@@ -1264,6 +1704,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_vinyl)
+  - 上限：max(H_waste_vinyl)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_vinyl
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废聚对苯二甲酸乙二醇酯（PET）基音频盒式磁带（`waste_cassette`）
 
@@ -1284,6 +1732,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_cassette)
+  - 上限：max(H_waste_cassette)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_cassette
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废聚碳酸酯音频光盘（`waste_audio_cd`）
 
@@ -1304,6 +1760,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_audio_cd)
+  - 上限：max(H_waste_audio_cd)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_audio_cd
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废电视印刷电路板（`waste_pcb`）
 
@@ -1324,6 +1788,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_pcb)
+  - 上限：max(H_waste_pcb)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_pcb
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废碱性锌二氧化锰电池（`waste_alkaline`）
 
@@ -1344,6 +1816,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_alkaline)
+  - 上限：max(H_waste_alkaline)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_alkaline
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废瓦楞纸板箱（`waste_carton`）
 
@@ -1364,6 +1844,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_carton)
+  - 上限：max(H_waste_carton)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_carton
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废低密度聚乙烯包装膜（`waste_film`）
 
@@ -1384,6 +1872,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_film)
+  - 上限：max(H_waste_film)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_film
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废异丙醇清洗液（`waste_solvent`）
 
@@ -1404,6 +1900,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_solvent)
+  - 上限：max(H_waste_solvent)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_solvent
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 清洁废水（`waste_wastewater`）
 
@@ -1424,6 +1928,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_wastewater)
+  - 上限：max(H_waste_wastewater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1446,6 +1958,14 @@ OLED 显示职责；区分面板构造与老化
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_mercury_air)
+  - 上限：max(H_mercury_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 mercury_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -1488,6 +2008,7 @@ OLED 显示职责；区分面板构造与老化
 | normalize_once | 所有清单行 | 产品、处理或台账原生量 x_ref=B/Q，直接基本量为 E/Q；仅未归一化的归属已展开 H 使用 H/Q；已归一且兼容的 H_ref 原样保留；参考产出=1 服务包。 | B; E; H; H_ref; Q; cp_service | 有类型归一化数量或保留向量 | ghg-product-2011 |
 | supplier_expansion | 所有清单行 | 仅互斥的采购产品及实际处理 x_ref 以 x_ref/R*V 展开，要求有限兼容 R>0 及核实供应 V。排除直接基本量、发运台账、继承已展开向量及参考产出。按 a_vector 最终类型求和；不得二次除法或向量倒算原生量。 | x_ref; R; V; cp_capital; cp_service; cp_operation; cp_reusable; cp_repair; cp_logistics; cp_retirement | 按环境交换及兼容维度的 I_ref | ghg-product-2011 |
 | reusable_mass | cloth; carton | B_kg=M0_kg*f_r*d_r/C_r；M0_kg>0、C_r>0、f_r 在 [0,1] 且全部输入有限；同维度完整非负互斥驱动之和<=C_r。阶段残余=M0_kg*f_r-全部当前阶段 B_kg；与既往阶段记账合计守恒于 M0_kg。物理损失与制造负担质量当量分开；不再次共享分配。 | cp_reusable; M0_kg; f_r; d_r; C_r | 制造负担原生质量当量 B_kg 及剩余阶段质量当量 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

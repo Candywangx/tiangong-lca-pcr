@@ -114,6 +114,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_energy`
 - 来源: `gsf-sci-1-1-0`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_brief_electricity)
+  - 上限：max(H_brief_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 brief_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -147,6 +155,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_energy`
 - 来源: `gsf-sci-1-1-0`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_development_electricity)
+  - 上限：max(H_development_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 development_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 无涂层无木纸（`sketch_paper`）
 
@@ -187,6 +203,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_material`
 - 来源: `design-council-double-diamond`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sketch_paper_waste)
+  - 上限：max(H_sketch_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sketch_paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -225,6 +249,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_energy`
 - 来源: `gsf-sci-1-1-0`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_mockup_electricity)
+  - 上限：max(H_mockup_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 mockup_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -250,6 +282,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_material`
 - 来源: `design-council-double-diamond`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pla_scrap)
+  - 上限：max(H_pla_scrap)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pla_scrap
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -288,6 +328,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_energy`
 - 来源: `gsf-sci-1-1-0`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_proof_electricity)
+  - 上限：max(H_proof_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 proof_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 无涂层无木纸（`proof_paper`）
 
@@ -328,6 +376,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_material`
 - 来源: `design-council-double-diamond`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_proof_waste)
+  - 上限：max(H_proof_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 proof_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -353,6 +409,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_service`
 - 来源: `design-council-double-diamond`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_dimensional_report)
+  - 上限：max(H_dimensional_report)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 dimensional_report
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -386,6 +450,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_energy`
 - 来源: `gsf-sci-1-1-0`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_mastering_electricity)
+  - 上限：max(H_mastering_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 mastering_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -409,6 +481,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_original`
 - 来源: `un-cpc3-design-originals`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：item
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -473,6 +553,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | calculate_energy | 所有电力行 | 将归属实测千瓦时乘以3.6，获得同一接口和原件基准下的兆焦耳。 | cp_energy; kWh | MJ | gsf-sci-1-1-0 |
 | calculate_original_inventory | 所有清单行 | 汇总已归属一个声明原件的非重复交换数量。保持分子原单位；验收参考输出恰为1件。汇总前建立共享资源份额，并核对全部阶段总池。 | cp_original; stage records; attribution ledger | 每声明的参考流 | un-cpc3-design-originals; design-council-double-diamond; gsf-sci-1-1-0 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

@@ -119,6 +119,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_energy`
 - 来源：`gsf-sci-1-1-0`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_definition_electricity)
+  - 上限：max(H_definition_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 definition_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 商标在先权检索报告 (`clearance_report`)
 
@@ -167,6 +175,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_energy`
 - 来源：`gsf-sci-1-1-0`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_development_electricity)
+  - 上限：max(H_development_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 development_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 原创图形标识设计包 (`design_original_input`)
 
@@ -182,6 +198,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_services`
 - 来源：`un-cpc3-trademarks`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_design_original_input)
+  - 上限：max(H_design_original_input)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 design_original_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 品牌建立活动制作交付件 (`campaign_delivery`)
 
@@ -212,6 +236,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_services`
 - 来源：`wipo-franchise-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_manual_delivery)
+  - 上限：max(H_manual_delivery)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 manual_delivery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -245,6 +277,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_energy`
 - 来源：`gsf-sci-1-1-0`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_registration_electricity)
+  - 上限：max(H_registration_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 registration_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 商标所有权登记审查服务 (`registration_examination`)
 
@@ -300,6 +340,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_paper`
 - 来源：`un-cpc3-trademarks`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_unprinted_paper_scrap)
+  - 上限：max(H_unprinted_paper_scrap)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 unprinted_paper_scrap
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -323,6 +371,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_energy`
 - 来源：`gsf-sci-1-1-0`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_completion_electricity)
+  - 上限：max(H_completion_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 completion_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -346,6 +402,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_asset`
 - 来源：`un-cpc3-trademarks`; `wipo-franchise-2019`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：item
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -415,6 +479,7 @@ sync_with: pcr.en-US.md
 | equipment_life_conservation | portable_computer_share | 制造负担的分摊期间须对应有依据实际使用寿命，或经论证且附敏感性分析及后续核对的预计寿命。对同一设备清单跨全部项目和期间核对累计制造负担份额，总份额不得超过一；不得在每个项目或年度重置整台设备制造负担。寿命或资源依据未知时须审查。 | cp_hardware | 可审计设备累计分摊 | gsf-sci-1-1-0 |
 | delivered_scope | clearance_report; design_original_input; campaign_delivery; manual_delivery; registration_examination | 逐种限定交付分别统计实际计数及有依据归属份额，按每声明的参考流汇总；不把不相同的服务计数合并为同一交换。 | cp_services | 各服务每声明的参考流的 item | un-cpc3-trademarks |
 | paper_records | dossier_paper; unprinted_paper_scrap | 分别按净领用与库存记录核对耗用、按移交称重核对边角料，均按每声明的参考流；文件载体、损耗与退回分别对账，不编造损耗率。 | cp_paper | 各纸张交换每声明的参考流的 kg | un-cpc3-trademarks |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 
 ### 数据质量要求

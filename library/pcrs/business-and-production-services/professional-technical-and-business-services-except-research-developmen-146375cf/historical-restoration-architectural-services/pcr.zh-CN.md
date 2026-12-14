@@ -105,6 +105,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_heritage_electricity`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_heritage_electricity)
+  - 上限：max(H_heritage_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 heritage_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购热水区域供热 (`district_heat`)
 
@@ -120,6 +128,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_district_heat`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_district_heat)
+  - 上限：max(H_district_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 district_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 供应的饮用自来水 (`tap_water`)
 
@@ -135,6 +151,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_tap_water`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tap_water)
+  - 上限：max(H_tap_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 tap_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购历史建筑地面激光扫描测绘服务 (`survey_purchase`)
 
@@ -150,6 +174,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_survey_purchase`
 - 来源: `venice-1964`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_survey_purchase)
+  - 上限：max(H_survey_purchase)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 survey_purchase
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电力城际列车客运服务 (`rail_travel`)
 
@@ -237,6 +269,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `method_formula`
 - 采集协议: `cp_service_output`
 - 来源: `un-cpc3-2025`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -254,6 +294,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_paper_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -277,6 +325,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_paper_recycling`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_recycling)
+  - 上限：max(H_paper_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -323,6 +379,7 @@ sync_with: pcr.en-US.md
 | normalize_service | 全部清单行 | 各已归属原生交换q_ref=q_cohort/Q；已展开向量V_ref=V_cohort/Q；仅最后除一次；service_output=1。Q须有限正值且同质。 | q_cohort; V_cohort; Q; cp_service_output | q_ref; V_ref | ghg-product-2011 |
 | expand_native | 全部清单行 | 仅合资格上游输入：V=(q_native_allocated/S)*Vsup，S须兼容且有限>0。S与结转B区分。输出、直接基本排放、废物产生和已入账/结转实物移动均不调用供应商。 | q_native_allocated; S; Vsup | V | ghg-product-2011 |
 | power_conversion | heritage_electricity | E_kWh=sum(W*h)/1000；E_MJ=3.6*E_kWh；先归属再按normalize_service归一化。 | W; h; cp_heritage_electricity | E_MJ | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

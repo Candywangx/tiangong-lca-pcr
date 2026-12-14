@@ -135,7 +135,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_network_electricity)"
+                upper: "max(H_network_electricity)"
+                unit: "kWh"
+                basis: "Per reference flow, independently screened by qa_matched_records for network_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: copper_cable
           role: "Copper telecommunications cable"
           name: "Copper telecommunications cable"
@@ -325,7 +333,15 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_backup_battery)"
+                upper: "max(H_backup_battery)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for backup_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -361,7 +377,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_endpoint_electricity)"
+                upper: "max(H_endpoint_electricity)"
+                unit: "kWh"
+                basis: "Per reference flow, independently screened by qa_matched_records for endpoint_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: telephone
           role: "Fixed telephone terminal"
           name: "Fixed telephone terminal"
@@ -473,7 +497,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_platform_electricity)"
+                upper: "max(H_platform_electricity)"
+                unit: "kWh"
+                basis: "Per reference flow, independently screened by qa_matched_records for platform_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: voice_server
           role: "Telecommunications application server"
           name: "Telecommunications application server"
@@ -582,7 +614,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_backup_diesel)"
+                upper: "max(H_backup_diesel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for backup_diesel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -609,7 +649,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_discarded_phone)"
+                upper: "max(H_discarded_phone)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for discarded_phone"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: discarded_battery
           role: "Waste lead-acid battery"
           name: "Waste lead-acid battery"
@@ -628,7 +676,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_discarded_battery)"
+                upper: "max(H_discarded_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for discarded_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         - row_id: diesel_co2
           role: "Carbon dioxide, fossil, to air"
@@ -648,7 +704,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel_co2)"
+                upper: "max(H_diesel_co2)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel_co2"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
 allocation_rules:
   - rule_id: allocation_separate
     applies_to: "shared networks"
@@ -780,6 +844,13 @@ dataset_production:
         - cp_service
       output: "kg fossil CO2 per reference flow"
       source_ids: []
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
   data_quality_requirements:
     - id: quality_coverage
       applies_to: "all records"
@@ -839,7 +910,7 @@ data_sources:
     used_for: "ICT lifecycle/service boundary and annual functional basis; conditional physical allocation; PCR operationalizes with foreground protocols and supplies no numerical defaults"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0b26d14edd0e467a9eb37d41bcd90978cdccbc22a23fee40f6d7ed6a7e9c472b"
+  source_sha256: "sha256:7b498ba20ac534047b97f27e9a613811d17aefeb2c4f32e454a85f0f03428ea8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5758"
@@ -890,16 +961,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30768"
+    - unit_id: "normative_33941"
       family: "allocation"
       span:
         start:
-          offset: 30768
-          line: 536
+          offset: 33941
+          line: 600
           column: 1
         end:
-          offset: 32345
-          line: 544
+          offset: 35518
+          line: 608
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_separate` | shared networks | First separate dedicated meters, assets and activities. Shared resources use documented physical usage relationships with all service shares summing to one. Circuit access uses attributable access/active time; packet transport uses measured data traffic; CPE uses active use time, traffic or allocated bandwidth as appropriate. Attribute the load-independent fixed access baseline rather than making zero-call active lines burden-free. | `itu-l1410-2024` |\n| `allocation_components` | service components and platforms | Use platform subscriptions/users or measured transactions for call-feature/data-centre support where causally appropriate. Isolate feature-only products and bundled voice/data/video/SMS/MMS shares without counting the full access network for each component. Disclose active-time definition, traffic overhead and excluded services; do not use a universal GB intensity or revenue split by default. Test alternative keys when material. | `itu-l1410-2024` |\n| `allocation_capital` | assets and retirement | Allocate production by documented physical lifetime and the service share over the observation period; report uncertainty and refurbishment. Allocate end-of-life on the same declared lifetime basis or an explicitly reconciled cohort basis. Do not count both annualized retirement and actual retirement for the same asset. No automatic avoided-production or recycling credit. | `itu-l1410-2024` |\n\n"
       headings:
@@ -918,12 +989,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30768
-              line: 536
+              offset: 33941
+              line: 600
               column: 1
             end:
-              offset: 30808
-              line: 536
+              offset: 33981
+              line: 600
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -938,16 +1009,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40650"
+    - unit_id: "normative_44711"
       family: "validation"
       span:
         start:
-          offset: 40650
-          line: 575
+          offset: 44711
+          line: 640
           column: 1
         end:
-          offset: 42552
-          line: 585
+          offset: 46613
+          line: 650
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | fixed_service | Require all reference qualifiers and one reference output. D and the actual days in the declared observation year must be finite and strictly positive. Reject scope mixing of fixed telephony, standalone Internet, mobile service or private lines; feature-only and payphone profiles must be separately declared. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `validate_accounts` | inventory and allocation | Require a consistent per-reference-flow denominator, finite nonnegative physical quantities, traced conversion units and finite shares in [0,1] summing to one for each shared resource. Every divisor, including D, physical lifetime, days in the observation year and each allocation-weight total, must be finite and strictly positive. A missing or nonfinite quantity, missing allocation evidence, or zero/nonpositive lifetime or divisor must fail validation or remain explicitly pending review; never substitute a default or report a pass. Reconcile network segments and capital/waste accounting; missing data must not be encoded as measured zero. | `itu-l1410-2024` |\n| `validate_completion` | data package | Require original activity evidence, supplier boundaries and disclosed lifecycle/identity gaps. A mechanical PCR check does not establish scientific approval, numerical plausibility, complete TIDAS schema validation or comparability of unlike service profiles. | `itu-l1410-2024` |\n| verify_fossil_origin | diesel_co2 | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | `itu-l1410-2024` |\n| verify_fuel_draw | backup_diesel | Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved. | `itu-l1410-2024` |\n\n"
       headings:
@@ -966,12 +1037,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40650
-              line: 575
+              offset: 44711
+              line: 640
               column: 1
             end:
-              offset: 40672
-              line: 575
+              offset: 44733
+              line: 640
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1029,106 +1100,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_separate"
       identity_kind: "explicit"
-      unit_id: "normative_30768"
+      unit_id: "normative_33941"
       source_span:
         start:
-          offset: 30881
-          line: 540
+          offset: 34054
+          line: 604
           column: 1
         end:
-          offset: 31381
-          line: 540
+          offset: 34554
+          line: 604
           column: 501
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_components"
       identity_kind: "explicit"
-      unit_id: "normative_30768"
+      unit_id: "normative_33941"
       source_span:
         start:
-          offset: 31382
-          line: 541
+          offset: 34555
+          line: 605
           column: 1
         end:
-          offset: 31898
-          line: 541
+          offset: 35071
+          line: 605
           column: 517
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_capital"
       identity_kind: "explicit"
-      unit_id: "normative_30768"
+      unit_id: "normative_33941"
       source_span:
         start:
-          offset: 31899
-          line: 542
+          offset: 35072
+          line: 606
           column: 1
         end:
-          offset: 32343
-          line: 542
+          offset: 35516
+          line: 606
           column: 445
     - pointer: "/validation_rules/0"
       rule_id: "validate_function"
       identity_kind: "explicit"
-      unit_id: "normative_40650"
+      unit_id: "normative_44711"
       source_span:
         start:
-          offset: 40745
-          line: 579
+          offset: 44806
+          line: 644
           column: 1
         end:
-          offset: 41133
-          line: 579
+          offset: 45194
+          line: 644
           column: 389
     - pointer: "/validation_rules/1"
       rule_id: "validate_accounts"
       identity_kind: "explicit"
-      unit_id: "normative_40650"
+      unit_id: "normative_44711"
       source_span:
         start:
-          offset: 41134
-          line: 580
+          offset: 45195
+          line: 645
           column: 1
         end:
-          offset: 41851
-          line: 580
+          offset: 45912
+          line: 645
           column: 718
     - pointer: "/validation_rules/2"
       rule_id: "validate_completion"
       identity_kind: "explicit"
-      unit_id: "normative_40650"
+      unit_id: "normative_44711"
       source_span:
         start:
-          offset: 41852
-          line: 581
+          offset: 45913
+          line: 646
           column: 1
         end:
-          offset: 42173
-          line: 581
+          offset: 46234
+          line: 646
           column: 322
     - pointer: "/validation_rules/3"
       rule_id: "verify_fossil_origin"
       identity_kind: "explicit"
-      unit_id: "normative_40650"
+      unit_id: "normative_44711"
       source_span:
         start:
-          offset: 42174
-          line: 582
+          offset: 46235
+          line: 647
           column: 1
         end:
-          offset: 42344
-          line: 582
+          offset: 46405
+          line: 647
           column: 171
     - pointer: "/validation_rules/4"
       rule_id: "verify_fuel_draw"
       identity_kind: "explicit"
-      unit_id: "normative_40650"
+      unit_id: "normative_44711"
       source_span:
         start:
-          offset: 42345
-          line: 583
+          offset: 46406
+          line: 648
           column: 1
         end:
-          offset: 42550
-          line: 583
+          offset: 46611
+          line: 648
           column: 206
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1157,27 +1228,27 @@ normative_context:
           column: 174
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30768"
+      unit_id: "normative_33941"
       source_span:
         start:
-          offset: 30768
-          line: 536
+          offset: 33941
+          line: 600
           column: 1
         end:
-          offset: 30808
-          line: 536
+          offset: 33981
+          line: 600
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40650"
+      unit_id: "normative_44711"
       source_span:
         start:
-          offset: 40650
-          line: 575
+          offset: 44711
+          line: 640
           column: 1
         end:
-          offset: 40672
-          line: 575
+          offset: 44733
+          line: 640
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1186,5 +1257,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0b26d14edd0e467a9eb37d41bcd90978cdccbc22a23fee40f6d7ed6a7e9c472b"
-  generated_content_sha256: "sha256:84a56bd712c4b1fb1d344ebef5684bd5f473300e5d34839dd45b6c4f2ea4e883"
+    sha256: "sha256:7b498ba20ac534047b97f27e9a613811d17aefeb2c4f32e454a85f0f03428ea8"
+  generated_content_sha256: "sha256:41b2529f2dfb6b34d6e241082f015effadbc25d58d8de8b3976af677f84c88b1"

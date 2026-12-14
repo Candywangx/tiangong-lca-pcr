@@ -111,6 +111,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_delivery_electricity)
+  - 上限：max(H_delivery_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 delivery_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 笔记本电脑 (`laptop_input`)
 
@@ -149,6 +157,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_host`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_host_input)
+  - 上限：max(H_host_input)
+  - 单位：vCPU*h
+  - 基准：每参考流，按 qa_matched_records 独立核对 host_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定线路 IP 数据传输服务 (`network_input`)
 
@@ -168,6 +184,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_network`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_network_input)
+  - 上限：max(H_network_input)
+  - 单位：GB
+  - 基准：每参考流，按 qa_matched_records 独立核对 network_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未印刷未涂布化学浆基办公纸 (`paper_input`)
 
@@ -187,6 +211,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_input)
+  - 上限：max(H_paper_input)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -206,6 +238,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_service`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -227,6 +267,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_paper_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：支撑性调查及差旅（`p_field`）
 
@@ -271,6 +319,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_lab`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lead_lab_input)
+  - 上限：max(H_lead_lab_input)
+  - 单位：analysis
+  - 基准：每参考流，按 qa_matched_records 独立核对 lead_lab_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：实际残余物处理（`p_waste`）
 
@@ -296,6 +352,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_shredding_input)
+  - 上限：max(H_paper_shredding_input)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_shredding_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -335,6 +399,7 @@ sync_with: pcr.en-US.md
 | calc_waste | paper_waste; paper_shredding_input | O1=O0+G-D+J_O；Z1=Z0+D-H+J_Z；P1=P0+H-T+J_P。逐仓验证有限非负。内部配对来源扣减及目的地增加相抵；外部实测损失或退回明确保留。期初或退回或转移不属于新增 G 或 T。仅实际完成 T 调用相容已完成输入供应方。 | O0; Z0; P0; G; D; H; T; J_O; J_Z; J_P; 原始生成批组 ID; 原始 Q; 父级及分段 ID; 来源及目的地和方向及时间; 配对基础流或调整分类; 完成证据; 待履行版本及范围; 增量结算键; 供应方 S 及纳入范围 | 新增生成 kg；三个独立结存；实际新增完成 kg 及剩余待履行范围 | `ghg-product-2011` |
 | calc_event | 有限内部义务 | 每项有限义务保留原始 ID、Q、截止时间及版本。仅以具有唯一键的实际增量完成替换相匹配的剩余预测范围。实际资源使用各自守卫协议；不建立事件交换，不按耐用品寿命分摊。 | 原始受益者 ID; Q; 义务; 截止时间; 任务版本; 匹配预测; 待履行范围; 实际增量完成; 唯一键; 实际执行电力和笔记本电脑及托管和网络区间及状态 | 无重复结算的版本化实际及待履行资源数量 | `ghg-product-2011` |
 | calc_total | service_output 及有资格上游输入 | 对分量 k：E_cohort_k=sum((q_native_j/S_j)*E_supplier_j_k)+sum(V_draw_k)+E_direct_k+E_prior_reporting_k；E_ref_k=E_cohort_k/Q，仅一次。验证有限正数相容 S_j 和 Q 及有限有符号向量。废物生成及直接输出不调用供应方。全部 q 为批组原生，不预先除以 Q。 | q_native_j; S_j; E_supplier_j_k; V_draw_k; E_direct_k; E_prior_reporting_k; 原始批组 ID; Q; 分量身份及顺序和单位; 唯一入账键; 供应方版本及纳入范围 | 每一参考服务包的分量向量；区分新增贡献及已知批组累计总数 | `ghg-product-2011` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

@@ -260,6 +260,14 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_operation`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_operation_electricity)
+  - 上限：max(H_operation_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 operation_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -310,6 +318,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_clean`
 - 来源：`jrc-textiles-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_clean_electricity)
+  - 上限：max(H_clean_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 clean_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水（`clean_water`）
 
@@ -330,6 +346,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_clean`
 - 来源：`jrc-textiles-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_clean_water)
+  - 上限：max(H_clean_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 clean_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购饱和蒸汽（`clean_steam`）
 
@@ -350,6 +374,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_clean`
 - 来源：`jrc-textiles-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_clean_steam)
+  - 上限：max(H_clean_steam)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 clean_steam
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 碳酸钠（`clean_sodium_carbonate`）
 
@@ -451,6 +483,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_clean`
 - 来源：`jrc-textiles-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wet_effluent)
+  - 上限：max(H_wet_effluent)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 wet_effluent
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含四氯乙烯蒸馏残渣（`pce_residue`）
 
@@ -471,6 +511,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_clean`
 - 来源：`epa-ap42-dryclean`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pce_residue)
+  - 上限：max(H_pce_residue)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pce_residue
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废四氯乙烯溶剂滤芯（`pce_filter`）
 
@@ -491,6 +539,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_clean`
 - 来源：`epa-ap42-dryclean`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pce_filter)
+  - 上限：max(H_pce_filter)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pce_filter
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -513,6 +569,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_clean`
 - 来源：`epa-ap42-dryclean`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pce_air)
+  - 上限：max(H_pce_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pce_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：实际修补与恢复（`p_repair`）
 
@@ -579,6 +643,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_repair`
 - 来源：`jrc-footwear-2015`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_adhesive)
+  - 上限：max(H_repair_adhesive)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_adhesive
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -709,6 +781,14 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_aqueous_treatment)
+  - 上限：max(H_aqueous_treatment)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 aqueous_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含四氯乙烯蒸馏残渣危险废物焚烧服务（`pce_incineration`）
 
@@ -728,6 +808,14 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pce_incineration)
+  - 上限：max(H_pce_incineration)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pce_incineration
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -752,6 +840,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
 - 来源：`jrc-textiles-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_cotton_dress)
+  - 上限：max(H_retired_cotton_dress)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_cotton_dress
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废聚酯针织戏服（`retired_polyester_costume`）
 
@@ -772,6 +868,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
 - 来源：`jrc-textiles-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_polyester_costume)
+  - 上限：max(H_retired_polyester_costume)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_polyester_costume
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废皮革鞋面橡胶外底鞋（一双）（`retired_leather_shoes`）
 
@@ -792,6 +896,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
 - 来源：`jrc-footwear-2015`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_leather_shoes)
+  - 上限：max(H_retired_leather_shoes)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_leather_shoes
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废黄铜装饰项链（`retired_brass_necklace`）
 
@@ -811,6 +923,14 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_brass_necklace)
+  - 上限：max(H_retired_brass_necklace)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_brass_necklace
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废聚丙烯腈纤维假发（`retired_acrylic_wig`）
 
@@ -830,6 +950,14 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_acrylic_wig)
+  - 上限：max(H_retired_acrylic_wig)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_acrylic_wig
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废羊毛毡帽（`retired_wool_hat`）
 
@@ -849,6 +977,14 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_wool_hat)
+  - 上限：max(H_retired_wool_hat)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_wool_hat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -892,6 +1028,7 @@ sync_with: pcr.en-US.md
 | obligation_phase | 仅独立证实的耐用处理义务 | B_o=L0*f_o*d_o/C_o；保留原始原生 L0 及供应方 R_o、原受益者、历史/阶段记账及剩余容量；remainder=L0*f_o-sum(B_o_phase)。不能从当期处理发票推断寿命比例；结清遵循 treatment_completion 及原已分配受益者。 | L0; f_o; d_o; C_o; R_o; cp_end | 原生耐久义务量B_o |  |
 | expand_native | 全部关联供应方原生清单 | V_attributed=B/R*V，R>0 且有限，原生单位与范围完全兼容；若已为展开结转向量，直接使用其已归属量，不再作第二次原生展开。 | B; 供应方R; 供应方向量V; 边界凭证 | 已归属的环境交换向量 |  |
 | normalize_once | 所有清单行 | v=V_attributed/Q，其中 Q>0、有限，为同一功能层和 D 下完成合格事件。交换审计需要时保留每参考流原生 B/Q；已按事件的向量不再除。延后废物采用原 Q_g，不用当期 Q。 | V_attributed; native B; Q or Q_g; 归属协议 | 每参考流分别记录原生交换量及向量 |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 合成守恒示例（不是经验值）
 

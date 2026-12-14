@@ -162,7 +162,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - gsf-sci-1-1-0
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_definition_electricity)"
+                upper: "max(H_definition_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for definition_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: clearance_report
           role: "Trademark clearance search report"
           name: "Trademark clearance search report"
@@ -217,7 +225,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - gsf-sci-1-1-0
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_development_electricity)"
+                upper: "max(H_development_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for development_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: design_original_input
           role: "Original graphic identity design package"
           name: "Original graphic identity design package"
@@ -236,7 +252,15 @@ process_inventory:
               collection_protocol_id: cp_services
               source_ids:
                 - un-cpc3-trademarks
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_design_original_input)"
+                upper: "max(H_design_original_input)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for design_original_input"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: campaign_delivery
           role: "Brand-establishment campaign production delivery"
           name: "Brand-establishment campaign production delivery"
@@ -274,7 +298,15 @@ process_inventory:
               collection_protocol_id: cp_services
               source_ids:
                 - wipo-franchise-2019
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_manual_delivery)"
+                upper: "max(H_manual_delivery)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for manual_delivery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -310,7 +342,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - gsf-sci-1-1-0
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_registration_electricity)"
+                upper: "max(H_registration_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for registration_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: registration_examination
           role: "Trademark ownership registration examination service"
           name: "Trademark ownership registration examination service"
@@ -377,7 +417,15 @@ process_inventory:
               collection_protocol_id: cp_paper
               source_ids:
                 - un-cpc3-trademarks
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_unprinted_paper_scrap)"
+                upper: "max(H_unprinted_paper_scrap)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for unprinted_paper_scrap"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         []
   - id: completion
@@ -404,7 +452,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - gsf-sci-1-1-0
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_completion_electricity)"
+                upper: "max(H_completion_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for completion_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -430,7 +486,15 @@ process_inventory:
               source_ids:
                 - un-cpc3-trademarks
                 - wipo-franchise-2019
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "item"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -590,6 +654,13 @@ dataset_production:
       output: "each paper exchange kg per declared reference flow"
       source_ids:
         - un-cpc3-trademarks
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
   data_quality_requirements:
     - id: asset_identity
       applies_to: "reference_product_original"
@@ -657,7 +728,7 @@ data_sources:
     used_for: "Scoped product classification boundary; no scientific, study or publication approval"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a2cc33617c674b8091fe637bb86d77d8d07422280ae8a9c828092299954b3d56"
+  source_sha256: "sha256:749e0bfffb8881ca9c2518c2c8e1f7e99624ac8b08a84dc0a1e572187df370d5"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6291"
@@ -708,16 +779,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23926"
+    - unit_id: "normative_27127"
       family: "allocation"
       span:
         start:
-          offset: 23926
-          line: 387
+          offset: 27127
+          line: 451
           column: 1
         end:
-          offset: 25307
-          line: 396
+          offset: 28508
+          line: 460
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| shared_activity | shared formation activities | First subdivide by project/stage job records, assigning failed attempts and rework. For inseparable shared resources use explainable physical workload/time/occupancy evidence, reconciling full-period totals and all beneficiaries; no invented price or royalty allocation. This is a foreground collection requirement, not a numeric share prescribed by CPC/WIPO. | gsf-sci-1-1-0 |\n| asset_lineage | inherited originals and co-products | Record versions, burden provenance and all beneficiary assets for inherited design/R&D/brand originals; shares must be auditable and cannot exceed source burden. Multiple registration territories are not automatically multiple products; only independently accepted deliverables are co-products. Any necessary economic allocation requires a separate justified sensitivity study, with no default price weights. | un-cpc3-trademarks |\n| copies | licenses and copies | Do not charge the complete original burden again to every license, download or franchisee. Downstream attribution separately declares actual use/reuse basis, period, scope and uncertainty; projected future users are not this production output. No default avoided-burden credit for paper scrap. | un-cpc3-trademarks |\n\n\n"
       headings:
@@ -736,12 +807,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23926
-              line: 387
+              offset: 27127
+              line: 451
               column: 1
             end:
-              offset: 23966
-              line: 387
+              offset: 27167
+              line: 451
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -756,16 +827,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32357"
+    - unit_id: "normative_36446"
       family: "validation"
       span:
         start:
-          offset: 32357
-          line: 430
+          offset: 36446
+          line: 495
           column: 1
         end:
-          offset: 33771
-          line: 440
+          offset: 37860
+          line: 505
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| reference_integrity | reference_product_original | Verify one complete registered asset version/contents/ownership and all qualifiers; reference-product name must equal finished-output row. Unresolved identity and scientific review cannot be represented as approval. | un-cpc3-trademarks |\n| inventory_completeness | all inventory rows | Verify each single exchange, direction, type, property, unit, condition and protocol, retaining bilingual row_id. CN low-voltage electricity requires actual matching interface; check device mass and paper state; public Number of items cannot be rewritten as Mass. | gsf-sci-1-1-0 |\n| no_double_count | activities and original ledger | Reconcile shared electricity, equipment share, embedded provider scope, failures and inherited originals; separate later licensing, copying or goods production from original-asset production. | un-cpc3-trademarks; gsf-sci-1-1-0 |\n| bounded_claim | completeness claims | Retain gaps and review when actual routes are unexpanded, supplier upstream is missing, identities/conditions mismatch or measurement relationships are unproved; prohibit complete cradle-to-gate claims. Actual direct releases require substance/origin/compartment evidence, neither assumed zero nor invented mandatory emissions. | un-cpc3-trademarks; wipo-franchise-2019 |\n\n\n"
       headings:
@@ -784,12 +855,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32357
-              line: 430
+              offset: 36446
+              line: 495
               column: 1
             end:
-              offset: 32379
-              line: 430
+              offset: 36468
+              line: 495
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -873,93 +944,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "shared_activity"
       identity_kind: "explicit"
-      unit_id: "normative_23926"
+      unit_id: "normative_27127"
       source_span:
         start:
-          offset: 24039
-          line: 391
+          offset: 27240
+          line: 455
           column: 1
         end:
-          offset: 24466
-          line: 391
+          offset: 27667
+          line: 455
           column: 428
     - pointer: "/allocation_rules/1"
       rule_id: "asset_lineage"
       identity_kind: "explicit"
-      unit_id: "normative_23926"
+      unit_id: "normative_27127"
       source_span:
         start:
-          offset: 24467
-          line: 392
+          offset: 27668
+          line: 456
           column: 1
         end:
-          offset: 24954
-          line: 392
+          offset: 28155
+          line: 456
           column: 488
     - pointer: "/allocation_rules/2"
       rule_id: "copies"
       identity_kind: "explicit"
-      unit_id: "normative_23926"
+      unit_id: "normative_27127"
       source_span:
         start:
-          offset: 24955
-          line: 393
+          offset: 28156
+          line: 457
           column: 1
         end:
-          offset: 25304
-          line: 393
+          offset: 28505
+          line: 457
           column: 350
     - pointer: "/validation_rules/0"
       rule_id: "reference_integrity"
       identity_kind: "explicit"
-      unit_id: "normative_32357"
+      unit_id: "normative_36446"
       source_span:
         start:
-          offset: 32452
-          line: 434
+          offset: 36541
+          line: 499
           column: 1
         end:
-          offset: 32743
-          line: 434
+          offset: 36832
+          line: 499
           column: 292
     - pointer: "/validation_rules/1"
       rule_id: "inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_32357"
+      unit_id: "normative_36446"
       source_span:
         start:
-          offset: 32744
-          line: 435
+          offset: 36833
+          line: 500
           column: 1
         end:
-          offset: 33073
-          line: 435
+          offset: 37162
+          line: 500
           column: 330
     - pointer: "/validation_rules/2"
       rule_id: "no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_32357"
+      unit_id: "normative_36446"
       source_span:
         start:
-          offset: 33074
-          line: 436
+          offset: 37163
+          line: 501
           column: 1
         end:
-          offset: 33356
-          line: 436
+          offset: 37445
+          line: 501
           column: 283
     - pointer: "/validation_rules/3"
       rule_id: "bounded_claim"
       identity_kind: "explicit"
-      unit_id: "normative_32357"
+      unit_id: "normative_36446"
       source_span:
         start:
-          offset: 33357
-          line: 437
+          offset: 37446
+          line: 502
           column: 1
         end:
-          offset: 33768
-          line: 437
+          offset: 37857
+          line: 502
           column: 412
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -988,27 +1059,27 @@ normative_context:
           column: 225
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23926"
+      unit_id: "normative_27127"
       source_span:
         start:
-          offset: 23926
-          line: 387
+          offset: 27127
+          line: 451
           column: 1
         end:
-          offset: 23966
-          line: 387
+          offset: 27167
+          line: 451
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32357"
+      unit_id: "normative_36446"
       source_span:
         start:
-          offset: 32357
-          line: 430
+          offset: 36446
+          line: 495
           column: 1
         end:
-          offset: 32379
-          line: 430
+          offset: 36468
+          line: 495
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1017,5 +1088,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a2cc33617c674b8091fe637bb86d77d8d07422280ae8a9c828092299954b3d56"
-  generated_content_sha256: "sha256:3992cd03a8061ed6c29bc74f47d38bbde407ed039d1ae4916d508cec31fb241b"
+    sha256: "sha256:749e0bfffb8881ca9c2518c2c8e1f7e99624ac8b08a84dc0a1e572187df370d5"
+  generated_content_sha256: "sha256:21e9a708d9e40b2c8c40d508e17cfe5cbe4339100b8a99a4192b1516c0c1696d"

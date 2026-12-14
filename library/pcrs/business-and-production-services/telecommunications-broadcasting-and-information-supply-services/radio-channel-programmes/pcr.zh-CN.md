@@ -131,6 +131,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_creation_electricity)
+  - 上限：max(H_creation_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 creation_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外供广播节目原作（`radio_original`）
 
@@ -236,6 +244,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_creation`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_crew_catering)
+  - 上限：max(H_crew_catering)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 crew_catering
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 原始录音话筒制造份额（`source_microphone`）
 
@@ -326,6 +342,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_creation`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_crew_rail)
+  - 上限：max(H_crew_rail)
+  - 单位：passenger*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 crew_rail
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 制作航空出行（`crew_air`）
 
@@ -341,6 +365,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_creation`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_crew_air)
+  - 上限：max(H_crew_air)
+  - 单位：passenger*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 crew_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 制作汽车出行（`crew_car`）
 
@@ -356,6 +388,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_creation`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_crew_car)
+  - 上限：max(H_crew_car)
+  - 单位：passenger*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 crew_car
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -375,6 +415,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_source_microphone_waste)
+  - 上限：max(H_source_microphone_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 source_microphone_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外勤录音机退役份额（`source_recorder_waste`）
 
@@ -390,6 +438,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_source_recorder_waste)
+  - 上限：max(H_source_recorder_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 source_recorder_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 音频制作笔记本退役份额（`source_laptop_waste`）
 
@@ -405,6 +461,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_source_laptop_waste)
+  - 上限：max(H_source_laptop_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 source_laptop_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 制作耳机退役份额（`source_headphones_waste`）
 
@@ -420,6 +484,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_source_headphones_waste)
+  - 上限：max(H_source_headphones_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 source_headphones_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报道智能手机退役份额（`source_phone_waste`）
 
@@ -435,6 +507,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_source_phone_waste)
+  - 上限：max(H_source_phone_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 source_phone_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：节目接收质量核验（`programme_ingest`）
 
@@ -456,6 +536,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ingest_electricity)
+  - 上限：max(H_ingest_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 ingest_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采购节目内容存储（`content_storage`）
 
@@ -486,6 +574,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ingest_network)
+  - 上限：max(H_ingest_network)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 ingest_network
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 内容管理软件贡献（`content_software`）
 
@@ -501,6 +597,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_content_software)
+  - 上限：max(H_content_software)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 content_software
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接收服务器制造份额（`ingest_server`）
 
@@ -550,6 +654,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ingest_server_waste)
+  - 上限：max(H_ingest_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ingest_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接收显示器退役份额（`ingest_display_waste`）
 
@@ -565,6 +677,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ingest_display_waste)
+  - 上限：max(H_ingest_display_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ingest_display_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：每日排期串联编排（`lineup_assembly`）
 
@@ -586,6 +706,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_assembly_electricity)
+  - 上限：max(H_assembly_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 assembly_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 排期工作站制造份额（`scheduler_workstation`）
 
@@ -646,6 +774,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_scheduling_software)
+  - 上限：max(H_scheduling_software)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 scheduling_software
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性纸质节目单（`schedule_paper`）
 
@@ -695,6 +831,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_scheduler_workstation_waste)
+  - 上限：max(H_scheduler_workstation_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 scheduler_workstation_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 排期显示器退役份额（`scheduler_display_waste`）
 
@@ -710,6 +854,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_scheduler_display_waste)
+  - 上限：max(H_scheduler_display_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 scheduler_display_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性节目单打印机退役份额（`schedule_printer_waste`）
 
@@ -725,6 +877,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_schedule_printer_waste)
+  - 上限：max(H_schedule_printer_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 schedule_printer_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性废节目单纸（`waste_paper`）
 
@@ -740,6 +900,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_paper)
+  - 上限：max(H_waste_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：实际直播贡献串联（`live_continuity`）
 
@@ -761,6 +929,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_live_electricity)
+  - 上限：max(H_live_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 live_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 直播话筒制造份额（`live_microphone`）
 
@@ -870,6 +1046,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_live_microphone_waste)
+  - 上限：max(H_live_microphone_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 live_microphone_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 直播调音台退役份额（`mix_console_waste`）
 
@@ -885,6 +1069,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_mix_console_waste)
+  - 上限：max(H_mix_console_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 mix_console_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 直播音频接口退役份额（`audio_interface_waste`）
 
@@ -900,6 +1092,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_audio_interface_waste)
+  - 上限：max(H_audio_interface_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 audio_interface_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 直播监听耳机退役份额（`live_headphones_waste`）
 
@@ -915,6 +1115,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_live_headphones_waste)
+  - 上限：max(H_live_headphones_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 live_headphones_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 直播监听扬声器退役份额（`monitor_speaker_waste`）
 
@@ -930,6 +1138,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_monitor_speaker_waste)
+  - 上限：max(H_monitor_speaker_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 monitor_speaker_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：播出准备验收分发方交接（`playout_handoff`）
 
@@ -951,6 +1167,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_handoff_electricity)
+  - 上限：max(H_handoff_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 handoff_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外供节目播出准备运行（`hosted_playout`）
 
@@ -966,6 +1190,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hosted_playout)
+  - 上限：max(H_hosted_playout)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 hosted_playout
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外供贡献链路容量（`contribution_link`）
 
@@ -981,6 +1213,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_contribution_link)
+  - 上限：max(H_contribution_link)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 contribution_link
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外供交接传输（`handoff_network`）
 
@@ -996,6 +1236,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_handoff_network)
+  - 上限：max(H_handoff_network)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 handoff_network
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 节目播出准备服务器制造份额（`playout_server`）
 
@@ -1090,6 +1338,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_playout_server_waste)
+  - 上限：max(H_playout_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 playout_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 交接路由器退役份额（`handoff_router_waste`）
 
@@ -1105,6 +1361,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_handoff_router_waste)
+  - 上限：max(H_handoff_router_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 handoff_router_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性交接编码器退役份额（`audio_encoder_waste`）
 
@@ -1120,6 +1384,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_audio_encoder_waste)
+  - 上限：max(H_audio_encoder_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 audio_encoder_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 验收工作站退役份额（`acceptance_workstation_waste`）
 
@@ -1135,6 +1407,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_acceptance_workstation_waste)
+  - 上限：max(H_acceptance_workstation_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 acceptance_workstation_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 节目存储服务器退役份额（`storage_server_waste`）
 
@@ -1150,6 +1430,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3401-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_storage_server_waste)
+  - 上限：max(H_storage_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 storage_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：设备录音室设施生命周期支持（`asset_support`）
 
@@ -1186,6 +1474,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_equipment_repair)
+  - 上限：max(H_equipment_repair)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 equipment_repair
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性录音室馆舍建设份额（`studio_building`）
 
@@ -1216,6 +1512,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_facility`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_facility_maintenance)
+  - 上限：max(H_facility_maintenance)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 facility_maintenance
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性外供录音室清洁（`studio_cleaning`）
 
@@ -1231,6 +1535,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_facility`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_studio_cleaning)
+  - 上限：max(H_studio_cleaning)
+  - 单位：m2
+  - 基准：每参考流，按 qa_matched_records 独立核对 studio_cleaning
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性实际清洁水（`cleaning_water`）
 
@@ -1246,6 +1558,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cleaning_water)
+  - 上限：max(H_cleaning_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cleaning_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性录音室空调制造份额（`studio_air_conditioner`）
 
@@ -1261,6 +1581,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_studio_air_conditioner)
+  - 上限：max(H_studio_air_conditioner)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 studio_air_conditioner
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性冷却塔制造份额（`cooling_tower`）
 
@@ -1276,6 +1604,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_tower)
+  - 上限：max(H_cooling_tower)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_tower
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性不间断电源制造份额（`ups_unit`）
 
@@ -1291,6 +1627,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ups_unit)
+  - 上限：max(H_ups_unit)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 ups_unit
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -1310,6 +1654,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_facility`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_building_concrete)
+  - 上限：max(H_building_concrete)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 building_concrete
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性录音室钢材EOL（`building_steel`）
 
@@ -1325,6 +1677,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_facility`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_building_steel)
+  - 上限：max(H_building_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 building_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性收集清洁废水（`cleaning_wastewater`）
 
@@ -1340,6 +1700,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cleaning_wastewater)
+  - 上限：max(H_cleaning_wastewater)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cleaning_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性录音室空调退役份额（`studio_air_conditioner_waste`）
 
@@ -1355,6 +1723,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_studio_air_conditioner_waste)
+  - 上限：max(H_studio_air_conditioner_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 studio_air_conditioner_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性冷却塔退役份额（`cooling_tower_waste`）
 
@@ -1370,6 +1746,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_tower_waste)
+  - 上限：max(H_cooling_tower_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_tower_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性不间断电源退役份额（`ups_unit_waste`）
 
@@ -1385,6 +1769,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ups_unit_waste)
+  - 上限：max(H_ups_unit_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ups_unit_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：条件性场址公用直接排放（`site_utilities`）
 
@@ -1406,6 +1798,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外部R134a产品到货（`r134a_receipt`）
 
@@ -1436,6 +1836,14 @@ UN供产品边界；EBU Tech3401(2023)仅供条件广播节目段组件音频工
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铅酸备用电池份额（`backup_battery`）
 
@@ -1470,6 +1878,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_return)
+  - 上限：max(H_r134a_return)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_return
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -1487,6 +1903,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_battery)
+  - 上限：max(H_spent_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的冷却排污水（`cooling_blowdown`）
 
@@ -1502,6 +1926,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 回收R134a外运（`recovered_r134a`）
 
@@ -1517,6 +1949,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recovered_r134a)
+  - 上限：max(H_recovered_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recovered_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1534,6 +1974,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_co2)
+  - 上限：max(H_diesel_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### R134a损失至空气（`r134a_air`）
 
@@ -1549,6 +1997,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_air)
+  - 上限：max(H_r134a_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却水蒸发至空气（`water_evaporation`）
 
@@ -1564,6 +2020,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_evaporation)
+  - 上限：max(H_water_evaporation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_evaporation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 液态冷却飘水进入空气（`water_liquid_drift`）
 
@@ -1579,6 +2043,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_liquid_drift)
+  - 上限：max(H_water_liquid_drift)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_liquid_drift
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性水直接进入淡水（`water_freshwater`）
 
@@ -1594,6 +2066,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_freshwater)
+  - 上限：max(H_water_freshwater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_freshwater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性水直接进入海水（`water_marine`）
 
@@ -1609,6 +2089,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_marine)
+  - 上限：max(H_water_marine)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_marine
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性水直接进入土壤（`water_soil`）
 
@@ -1624,6 +2112,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_soil)
+  - 上限：max(H_water_soil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_soil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：完整每日广播频道节目编排（`channel_provision`）
 
@@ -1699,6 +2195,7 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 | calc_utilities | 实际场址流体排放 | 柴油按实际库存质量桥接，化石CO2=sum校准负荷特定kg/h*实际匹配h，含测试启动。R134a边界为所代表设备及场内新料回收仓储：E=B0+P_in+I_asset-B1-P_out-W_out-O_asset。B0/B1含设备仓储库存，P_in外部散装产品，P_out外运可用散装产品，W_out外运散装回收废物，I_asset/O_asset进出设备内含充注。完整设备LCI内工厂预充是库存I_asset但不再独立制冷剂生产投入，随设备外运充注不又算散装P_out/W_out。已抽出充注从O_asset扣除，内部回收复充转移抵消。不由采购推空气损失，负残差不闭合须调查。水用水组分kg：W_makeup+W_other_in=W_blowdown+W_vapour+W_drift+W_other_out+delta_W_storage。各液流分别W_i=V_i*rho_i*f_water,i，采用自身温度组成、正且有限密度及[0,1]有限份额；原生液质量用m_i*f_water,i，原生蒸气飘水水kg已是W_i。库存状态分别求。投入排污原生m3与基本流水kg分开，各桥接仅转一次，不原体积混加后套单密度或把未知残差全作蒸气。夹带溶质另设种类。每实际公用行进适用阶段日历池，再按所选口径归属除D一次。 收集清洁废水为外送处理输出，不是供水投入直接水排放；湿物料产品各带自身W_other_out水质量，不自动归蒸发。 | cp_utilities; 库存预充; 校准实际排放; 各流水质量; 日历份额D | 每声明的参考流的kg或m3 | `ebu-tech3367-2014`; `itu-l1410-2024` |
 | calc_facility | 录音室建筑服务 | 实际建筑B用实测总建筑面积A_B及准确建设LCI范围，在F内不重叠持有年片求f_B,p=sum_s duration_hours(F与held_B与s之交)/actual_year_hours_s/L_B*a_p,s，L_B为正且有限有证实际模型日历寿命。建设资源量=A_B*f_B,p；独立EOL材料i=M_i,B*f_B,p，用实测匹配总材料质量或一次有证质量面积桥接。有据物理空间时间状态相关a_p,s按各片核全部建筑功能其他U，不通用kg/m2或每份每日编排一建筑。完整生命周期供应替代内含资本EOL暖通阶段；实际期拆除另标替代，不与模型EOL相加，退役收集处理运输须覆盖或缺口。实际维护任务、实清洁面积事件合计为直接期活动，匹配供应频率单位不再乘两次；最终所选窗资源除D一次。 | cp_facility; 实际A_B/M_i,B/持有/年/L_B; a_p,s; 供应范围; 直接活动; D | 每声明的参考流的原生m2、kg或活动量 | `ebu-tech3367-2014` |
 | calc_materials | 实际耗材废物 | 完整供应外用碳粉节目单纸实际实测质量库存配方。纸kg=实际张数*area_m2*grammage_g_m2/1000或有证kg每张，双面失败页不自动等于纸张数。期初+到货+未用调入−期末−退回−未用调出与使用损耗废物核对，干湿添加剂面积桥接须实际组成几何。同材料阶段实测期废物与群体消耗交付材料模型未来EOL替代，不把模型未来处置称本年或两者加，也不由模型推实际支持履约。其他实际处理化学种类包装缺失须原子行或缺口。按正确历史期间任务贡献归属除D一次。 在同一批次、计量状态和期间内，收货、退回与未用调拨互斥。完整调拨不计耗用或损失，接收方承接原数量、已记账历史及未记制造负担。控制边界内的调拨相抵。 | cp_materials; 库存/质量/配方/张数/面积/定量; EOL情景; 核算窗; D | 每声明的参考流的原生材料量 | `ebu-tech3367-2014` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 
 ### 数据质量要求

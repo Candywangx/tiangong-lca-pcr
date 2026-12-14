@@ -108,6 +108,14 @@ q_native=3.6*E_design_kWh after actual pool allocation; base drafting, review an
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_design_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_design_electricity)
+  - Upper: max(H_design_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for design_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer workstation with display (`workstation`)
 
@@ -168,6 +176,14 @@ q_native is accepted compatible subcontract package count; stop same-category re
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_subcontract_design`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_subcontract_design)
+  - Upper: max(H_subcontract_design)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for subcontract_design
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -187,6 +203,14 @@ Exactly 1 Item(s) per reference flow after the original compatible accepted coho
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reference_design`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Conditional physical prototypes and mock-ups (`prototype`)
 
@@ -238,6 +262,14 @@ q_native=3.6*E_prototype_kWh for actual fabrication, setup, failed trials and as
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_prototype_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_prototype_electricity)
+  - Upper: max(H_prototype_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for prototype_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -257,6 +289,14 @@ G is newly designated clean solid PLA waste only; retained useful prototypes and
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pla_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pla_waste)
+  - Upper: max(H_pla_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pla_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Compatibility, ergonomic and acceptance verification (`verification`)
 
@@ -293,6 +333,14 @@ q_native=3.6*E_test_kWh for actual ergonomic/mock-up/acceptance sessions and tes
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_test_electricity)
+  - Upper: max(H_test_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for test_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Actual sample and site logistics (`logistics`)
 
@@ -335,6 +383,14 @@ Conditional route from weighed accepted clean PLA input through dry shredding an
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pla_shredding`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pla_shredding)
+  - Upper: max(H_pla_shredding)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pla_shredding
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -384,6 +440,7 @@ The aggregation_rule and normalization-basis fields declare the final reporting 
 | stock_balance | pla_filament | Opening+receipts+measured returns=closing+use+spoil+irreversible_unused_loss+other_evidenced_exits. q_native is only eligible native use+spoil+irreversible unused loss; finalized and carried portions make zero new calls; prior reporting-cohort vectors retained once. | opening mass; receipts mass; measured returns; closing mass; useful use; process spoilage; irreversible unused loss; other measured exits; native/finalized/carried portions; original histories and beneficiary IDs and Q and keys; supplier S and property and unit and inclusions; current cohort ID and original Q | Physical stock and eligible native kg or direct carried vector | ghg-product-2011 |
 | custody_completion | pla_waste pla_shredding | Use waste_custody equations for every interval. G is new designation only; K is incremental actual completed input. Internal paired signed adjustments cancel across compartments; actual K replaces matching pending once, never receipt or re-dispatch. | onsite_open; transit_open; operator_open; G; D; T; K; A_on; A_transit; A_operator; adjustment source and destination and direction and time and paired parent and segment IDs; exclusive base/adjustment classification; original cohort ID and Q; supplier completed-input S and property and unit and geography and time and inclusions; matched pending version/scope; incremental settlement key | Each nonnegative closing and actual-only completed-input kg | ghg-product-2011 |
 | cohort_result | Final reference_flow result | B_new=sum((q_native_j/S_j)*E_supplier_j)+sum(direct_vectors)+sum(carried_draws); B_cumulative=B_new+sum(unique prior vectors belonging to original reporting cohort); result=B_cumulative/Q once. S_j finite positive and compatible; never expand waste/direct/reference/finalized/carried as supplier calls. If prior basis unknown report incremental subtotal and unavailable cumulative total. | allocated raw q_native_j; compatible S_j and property and unit; E_supplier_j and component bases; direct vectors; carried draws; unique prior vectors with original beneficiary IDs and Q and posting keys; reporting cohort ID and original Q; matched forecast/actual versions | One result per 1 Item(s) reference_design; explicit incremental/cumulative limits | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Synthetic arithmetic demonstration
 

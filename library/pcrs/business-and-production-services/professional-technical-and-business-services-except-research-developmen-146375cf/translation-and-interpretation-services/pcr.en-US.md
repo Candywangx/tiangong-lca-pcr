@@ -103,6 +103,14 @@ An accepted delivery with all reference qualifiers; oral and written strata reta
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Performing resources (`p_operations`)
 
@@ -124,6 +132,14 @@ Actual workstation, interpreter audio equipment, printing-client and correction 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_operation_electricity)
+  - Upper: max(H_operation_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for operation_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Notebook computer, complete system (`laptop_manufacture`)
 
@@ -190,6 +206,14 @@ Actual AI-assisted or machine-translation route. Tokens are an activity measure 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ai`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hosted_text_inference)
+  - Upper: max(H_hosted_text_inference)
+  - Unit: block
+  - Basis: Per reference flow, independently screened by qa_matched_records for hosted_text_inference
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hosted audio conference relay service (`hosted_audio_relay`)
 
@@ -265,6 +289,14 @@ Actual outsourced monochrome laser printing. In-house paper, whole cartridges/ch
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_print`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_outsourced_print)
+  - Upper: max(H_outsourced_print)
+  - Unit: sheet
+  - Basis: Per reference flow, independently screened by qa_matched_records for outsourced_print
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Waste custody and treatment (`p_waste`)
 
@@ -286,6 +318,14 @@ Actual operator dry mechanical shredding of gross toner-bearing waste from recei
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_shred`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_completed_dry_shredding)
+  - Upper: max(H_completed_dry_shredding)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for completed_dry_shredding
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -305,6 +345,14 @@ Actual discarded printed proof/reference sheets under the service boundary; reta
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paperwaste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_toner_printed_paper_waste)
+  - Upper: max(H_toner_printed_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for toner_printed_paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded wired USB binaural headset (`discarded_usb_headset`)
 
@@ -320,6 +368,14 @@ Actual irreversibly discarded selected headset. Operator-specific dismantling/ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_headsetwaste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_discarded_usb_headset)
+  - Upper: max(H_discarded_usb_headset)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for discarded_usb_headset
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -362,6 +418,7 @@ For actual resource and waste protocols in the table, aggregation_rule declares 
 | `eligible_expansion` | eligible upstream product/service INPUTS only | For finite nonnegative eligible cohort-native q_native_j and compatible finite S_j>0, add (q_native_j/S_j)*E_supplier_j with explicit component identity/order/unit and supplier boundary. Direct elementary emissions, waste generation outputs, reference output and physical finalized/carried movements make zero supplier calls. A carried vector is direct once, never q/S again. | q_native_j; S_j; E_supplier_j; property and unit; geography and time; supplier inclusions; eligibility state | cohort environmental vector before original Q normalization | `ghg-product-2011` |
 | `finite_settlement` | cp_finite_event and linked performing resources | Preserve actual resource postings by unique key; on matched original obligation/version/scope replace the remaining forecast with incremental actual completion or post one versioned delta. Register event count is nonexchange. Resource quantities enter their owned rules and q/S expansion only where eligible. | original contract/cohort ID and Q; task ID; obligation version; matched forecast and actual resource keys; actual completion acceptance/time; remaining pending scope; unique once-only incremental settlement key; raw performing resource quantities and original stage history references | actual resources and separately identified remaining scenario | `ghg-product-2011` |
 | `final_reference` | cohort result | E_T=sum eligible upstream expanded vectors + direct vectors + carried vectors + verified reporting-cohort prior vectors exactly once; result=E_T/Q for finite Q>0. No amount row is pre-divided by Q. Preserve prior beneficiary/history basis; unknown prior vectors or missing actual resources limit the subtotal, not a complete total. | eligible expanded vectors; direct vectors; carried vectors; reporting-cohort prior vectors; Q | per one qualified accepted reference delivery | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 | requirement_id | Applies to | Requirement | Evidence |

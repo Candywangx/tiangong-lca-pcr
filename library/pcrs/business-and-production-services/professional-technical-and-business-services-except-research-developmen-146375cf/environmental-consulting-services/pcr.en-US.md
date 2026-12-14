@@ -111,6 +111,14 @@ This row must execute calculation rules `calc_power`, `calc_pool`, `calc_total` 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_delivery_electricity)
+  - Upper: max(H_delivery_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for delivery_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Laptop computer (`laptop_input`)
 
@@ -149,6 +157,14 @@ This row must execute calculation rules `calc_pool`, `calc_total` under owned pr
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_host`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_host_input)
+  - Upper: max(H_host_input)
+  - Unit: vCPU*h
+  - Basis: Per reference flow, independently screened by qa_matched_records for host_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fixed-line IP data transfer service (`network_input`)
 
@@ -168,6 +184,14 @@ This row must execute calculation rules `calc_pool`, `calc_total` under owned pr
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_network`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_network_input)
+  - Upper: max(H_network_input)
+  - Unit: GB
+  - Basis: Per reference flow, independently screened by qa_matched_records for network_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Unprinted uncoated chemical-pulp-based office paper (`paper_input`)
 
@@ -187,6 +211,14 @@ This row must execute calculation rules `calc_stock`, `calc_total` under owned p
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_input)
+  - Upper: max(H_paper_input)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -206,6 +238,14 @@ Reference product identity remains unresolved; acceptance denotes the contracted
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_service`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -227,6 +267,14 @@ This row must execute calculation rules `calc_waste` under owned protocol `cp_pa
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Supporting investigation and travel (`p_field`)
 
@@ -271,6 +319,14 @@ This row must execute calculation rules `calc_total` under owned protocol `cp_la
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lab`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lead_lab_input)
+  - Upper: max(H_lead_lab_input)
+  - Unit: analysis
+  - Basis: Per reference flow, independently screened by qa_matched_records for lead_lab_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Actual residual handling (`p_waste`)
 
@@ -296,6 +352,14 @@ This row must execute calculation rules `calc_waste`, `calc_total` under owned p
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_shredding_input)
+  - Upper: max(H_paper_shredding_input)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_shredding_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -335,6 +399,7 @@ This row must execute calculation rules `calc_waste`, `calc_total` under owned p
 | calc_waste | paper_waste; paper_shredding_input | O1=O0+G-D+J_O; Z1=Z0+D-H+J_Z; P1=P0+H-T+J_P. Validate every compartment finite nonnegative. Internal paired source debit/destination credit cancels; external measured losses/returns stay explicit. Opening/return/transfer is not new G or T. Only actual completed T calls compatible completed-input supplier. | O0; Z0; P0; G; D; H; T; J_O; J_Z; J_P; original generating cohort ID; original Q; parent and segment IDs; source destination direction time; paired base or adjustment classification; completion evidence; pending version and scope; incremental settlement key; supplier S and inclusions | new generation kg; three separate closings; actual new completion kg and remaining pending scope | `ghg-product-2011` |
 | calc_event | finite internal duties | For each finite obligation preserve original ID/Q/deadline/version. Replace only matching remaining forecast scope with actual incremental completion keyed once. Actual resources use their own guarded protocols; no event exchange or durable-lifetime fraction. | original beneficiary ID; Q; duty; deadline; task version; matched forecast; pending scope; actual incremental completion; unique key; actual performing power laptop host network intervals and states | versioned actual/pending resource quantities with no duplicate settlement | `ghg-product-2011` |
 | calc_total | service_output and eligible upstream inputs | For component k: E_cohort_k=sum((q_native_j/S_j)*E_supplier_j_k)+sum(V_draw_k)+E_direct_k+E_prior_reporting_k; E_ref_k=E_cohort_k/Q once. Validate finite positive compatible S_j and Q and signed finite vectors. Waste generation and direct outputs are not supplier calls. All q are cohort-native, never predivided by Q. | q_native_j; S_j; E_supplier_j_k; V_draw_k; E_direct_k; E_prior_reporting_k; original cohort ID; Q; component identities order and units; unique posting keys; supplier versions and inclusions | component vector per one reference package; distinguish incremental new contribution from cumulative known cohort total | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

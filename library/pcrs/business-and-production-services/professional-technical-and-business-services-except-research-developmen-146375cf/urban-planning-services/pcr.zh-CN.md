@@ -109,6 +109,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_analysis_power`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_analysis_power)
+  - 上限：max(H_analysis_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 analysis_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### GIS分析计算服务，4个虚拟CPU和16 GiB内存实例（`cloud`）
 
@@ -217,6 +225,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_printing`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_printing)
+  - 上限：max(H_printing)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 printing
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 分类非危险印刷化学浆废纸的已完成再制浆处理服务（`paper_treatment`）
 
@@ -234,6 +250,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_paper_treatment`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_treatment)
+  - 上限：max(H_paper_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -257,6 +281,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`collected_record`
 - 采集协议：`cp_acceptance`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -276,6 +308,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste_paper`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_paper)
+  - 上限：max(H_waste_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -320,6 +360,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_office`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_office)
+  - 上限：max(H_office)
+  - 单位：m2*h
+  - 基准：每参考流，按 qa_matched_records 独立核对 office
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -357,6 +405,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_followup_power`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_power)
+  - 上限：max(H_followup_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -410,6 +466,7 @@ sync_with: pcr.en-US.md
 | calc_events | followup_power | 有限事件e绑定原队列/Q、义务时段、资源行/协议及实际/情景版本。部分实际仅替换对应预测部分一次；待完成余量另行标注。最终实际替换余量；不得用新Q重算旧事件或按资产/城市寿命摊销。 | 事件编号; cp_followup_power; cp_acceptance | 实际与待办事件记录 | ghg-product-2011 |
 | calc_expand | 全部清单行 | 归属后，上游符合条件的产品/服务输入q_native按q_native/S展开，S有限正数且相容。供应方清单乘一次。有限有符号结转环境向量按自身分量/单位直接计入，不调用供应方。废物产生、基本流输出、参考服务及已计入的实物移动不调用供应方。 | q_native; S; 结转向量; 供应方范围 | 批次环境清单 | ghg-product-2011 |
 | calc_normalize | 全部清单行 | 对有限正数原队列Q，将已归属原生交换及独立展开/结转环境清单除Q一次；参考输出为1 Item(s)。不得对供应方倍数重复除Q。 | Q; cp_acceptance; 已归属数量 | 每参考流 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

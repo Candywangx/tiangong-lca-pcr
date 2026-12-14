@@ -117,6 +117,14 @@ Only actual CN user-side grid supply below 1 kV. Meter attributable project elec
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-sna2008-exploration`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_planning_electricity)
+  - Upper: max(H_planning_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for planning_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Field surveying and sampling (`survey`)
 
@@ -138,6 +146,14 @@ Only actual CN user-side grid supply below 1 kV. Meter attributable project elec
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-sna2008-exploration`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_survey_electricity)
+  - Upper: max(H_survey_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for survey_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mineral prospect geophysical survey report (`survey_report`)
 
@@ -153,6 +169,14 @@ Conditional purchased report of a specified survey method, area, line spacing an
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_services`
 - Sources: `un-sna2008-exploration`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_survey_report)
+  - Upper: max(H_survey_report)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for survey_report
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Exploratory drilling and test work (`drilling`)
 
@@ -174,6 +198,14 @@ Only actual CN user-side grid supply below 1 kV. Meter attributable project elec
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-sna2008-exploration`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_drilling_electricity)
+  - Upper: max(H_drilling_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for drilling_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel fuel (`diesel`)
 
@@ -189,6 +221,14 @@ Only actual petroleum diesel in project-owned rigs, generators or transport; mai
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material`
 - Sources: `un-sna2008-exploration`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Exploration test-drilling completion report (`drilling_service`)
 
@@ -204,6 +244,14 @@ Only purchased test-drilling work with identified holes, depth, diameter, techni
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_services`
 - Sources: `un-sna2008-exploration`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_drilling_service)
+  - Upper: max(H_drilling_service)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for drilling_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water (`tap_water`)
 
@@ -219,6 +267,14 @@ Only supplied treated tap water actually used in drilling or sample cutting; no 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material`
 - Sources: `un-sna2008-exploration`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tap_water)
+  - Upper: max(H_tap_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tap_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Water-based Drilling Fluid (`drilling_fluid`)
 
@@ -234,6 +290,14 @@ Only purchased water-based drilling fluid matching the declared formulation and 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material`
 - Sources: `un-sna2008-exploration`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_drilling_fluid)
+  - Upper: max(H_drilling_fluid)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for drilling_fluid
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -251,6 +315,14 @@ Conditional direct withdrawal from an identified river basin, not purchased wate
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
 - Sources: `un-sna2008-exploration`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_river_abstraction)
+  - Upper: max(H_river_abstraction)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for river_abstraction
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -270,6 +342,14 @@ Only cuttings from water-based drilling actually exported for treatment; declare
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
 - Sources: `un-sna2008-exploration`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cuttings)
+  - Upper: max(H_cuttings)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cuttings
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent water-based exploration drilling fluid (`spent_fluid`)
 
@@ -285,6 +365,14 @@ Separate fluid exported as waste after solids separation, only when present; dec
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
 - Sources: `un-sna2008-exploration`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_fluid)
+  - Upper: max(H_spent_fluid)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_fluid
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -302,6 +390,14 @@ Only demonstrated direct fossil combustion emissions to unspecified outdoor air 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emission`
 - Sources: `un-sna2008-exploration`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fossil_co2)
+  - Upper: max(H_fossil_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fossil_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### nitrogen dioxide (`nitrogen_dioxide`)
 
@@ -338,6 +434,14 @@ Only actual CN user-side grid supply below 1 kV. Meter attributable project elec
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `jorc2012-reporting`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_analysis_electricity)
+  - Upper: max(H_analysis_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for analysis_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mineral exploration sample assay report (`assay_report`)
 
@@ -353,6 +457,14 @@ One purchased report for an identified sample batch and named analytical methods
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_services`
 - Sources: `jorc2012-reporting`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_assay_report)
+  - Upper: max(H_assay_report)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for assay_report
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Interpretation and evaluation (`evaluation`)
 
@@ -374,6 +486,14 @@ Only actual CN user-side grid supply below 1 kV. Meter attributable project elec
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-sna2008-exploration`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_evaluation_electricity)
+  - Upper: max(H_evaluation_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for evaluation_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Original information completion and initial handover (`completion`)
 
@@ -395,6 +515,14 @@ Only actual CN user-side grid supply below 1 kV. Meter attributable project elec
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `un-sna2008-exploration`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_completion_electricity)
+  - Upper: max(H_completion_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for completion_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -414,6 +542,14 @@ One complete versioned original covering the declared project, evidence and eval
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_original`
 - Sources: `un-cpc3-exploration`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: item
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Allocated equipment manufacture and exploration closure (`infrastructure`)
 
@@ -465,6 +601,14 @@ Conditional actual contracted exploration closure for named holes and pads. Scop
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_services`
 - Sources: `un-sna2008-exploration`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_closure_report)
+  - Upper: max(H_closure_report)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for closure_report
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -495,6 +639,7 @@ Conditional actual contracted exploration closure for named holes and pads. Scop
 | --- | --- | --- | --- | --- | --- |
 | project_aggregation | all inventory rows | Sum nonduplicated measured exchange amounts attributable to this one original and express per declared reference flow. Shared measured shares precede consolidation; reference output is 1 item. Preserve each numerator unit. | cp_original; cp_energy; cp_material; cp_services; cp_waste; cp_emission; cp_water; cp_equipment | per declared reference flow | un-cpc3-exploration |
 | energy_conversion | all electricity rows | Multiply recorded attributable kWh by 3.6 to express MJ at the same interface. No additional conversion of original count. | cp_energy | MJ |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

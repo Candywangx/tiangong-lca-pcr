@@ -113,6 +113,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tractor)
+  - 上限：max(H_tractor)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 tractor
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油平地机（`grader`）
 
@@ -134,6 +142,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_grader)
+  - 上限：max(H_grader)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 grader
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油压路机（`roller`）
 
@@ -155,6 +171,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_roller)
+  - 上限：max(H_roller)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 roller
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油履带推土机（`dozer`）
 
@@ -176,6 +200,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_dozer)
+  - 上限：max(H_dozer)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 dozer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油液压挖掘机（`excavator`）
 
@@ -197,6 +229,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_excavator)
+  - 上限：max(H_excavator)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 excavator
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油轮式前端装载机（`loader`）
 
@@ -218,6 +258,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_loader)
+  - 上限：max(H_loader)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 loader
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 整套镀锌钢脚手架套件（`scaffold`）
 
@@ -239,6 +287,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_scaffold)
+  - 上限：max(H_scaffold)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 scaffold
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 钢框架保温工地临时房（`hut`）
 
@@ -260,6 +316,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hut)
+  - 上限：max(H_hut)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 hut
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 木框架工地临时房（`timber_hut`）
 
@@ -281,6 +345,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_timber_hut)
+  - 上限：max(H_timber_hut)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 timber_hut
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电动曲臂施工升降平台（`lift`）
 
@@ -302,6 +374,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lift)
+  - 上限：max(H_lift)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 lift
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油施工发电机组（`generator`）
 
@@ -323,6 +403,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_generator)
+  - 上限：max(H_generator)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 generator
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电动施工破碎锤（`breaker`）
 
@@ -344,6 +432,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_breaker)
+  - 上限：max(H_breaker)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 breaker
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 无电池的充电式施工钻机（`drill`）
 
@@ -365,6 +461,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_drill)
+  - 上限：max(H_drill)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 drill
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 不配操作员的液压挖掘机租赁（`subrent`）
 
@@ -411,6 +515,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_logistics`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_haul)
+  - 上限：max(H_haul)
+  - 单位：t*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 haul
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 重型货车空载返回运输（`empty_haul`）
 
@@ -431,6 +543,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_logistics`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_empty_haul)
+  - 上限：max(H_empty_haul)
+  - 单位：vehicle*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 empty_haul
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 交流电（`depot_power`）
 
@@ -451,6 +571,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_logistics`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_depot_power)
+  - 上限：max(H_depot_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 depot_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 乘用车运输服务（`participant_trip`）
 
@@ -491,6 +619,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_logistics`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water)
+  - 上限：max(H_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：设备实物使用（`operation`）
 
@@ -517,6 +653,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_operation`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_use_power)
+  - 上限：max(H_use_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 use_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油（`diesel`）
 
@@ -537,6 +681,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_operation`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel)
+  - 上限：max(H_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 矿物润滑油（`lube`）
 
@@ -557,6 +709,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_operation`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lube)
+  - 上限：max(H_lube)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 lube
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 矿物液压油（`hydraulic`）
 
@@ -577,6 +737,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_operation`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hydraulic)
+  - 上限：max(H_hydraulic)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 hydraulic
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 锂皂润滑脂（`grease`）
 
@@ -597,6 +765,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_operation`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_grease)
+  - 上限：max(H_grease)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 grease
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -621,6 +797,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_operation`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_co2)
+  - 上限：max(H_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 甲烷排入空气（`ch4`）
 
@@ -641,6 +825,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_operation`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ch4)
+  - 上限：max(H_ch4)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ch4
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 一氧化碳排入空气（`co`）
 
@@ -661,6 +853,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_operation`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_co)
+  - 上限：max(H_co)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 co
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 一氧化二氮排入空气（`n2o`）
 
@@ -681,6 +881,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_operation`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_n2o)
+  - 上限：max(H_n2o)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 n2o
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氮氧化物排入空气（`nox`）
 
@@ -701,6 +909,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_operation`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_nox)
+  - 上限：max(H_nox)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 nox
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 小于2.5微米颗粒物排入空气（`pm`）
 
@@ -721,6 +937,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_operation`
 - 来源：`era-construction-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pm)
+  - 上限：max(H_pm)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pm
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：维护与翻新（`maintenance`）
 
@@ -747,6 +971,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_maintenance`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tyre)
+  - 上限：max(H_tyre)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 tyre
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 钢制履带链节（`track`）
 
@@ -767,6 +999,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_maintenance`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_track)
+  - 上限：max(H_track)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 track
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 镀锌钢脚手架管（`tube`）
 
@@ -787,6 +1027,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_maintenance`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tube)
+  - 上限：max(H_tube)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 tube
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 胶合板脚手架踏板（`deck`）
 
@@ -807,6 +1055,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_maintenance`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_deck)
+  - 上限：max(H_deck)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 deck
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 工地临时房平板玻璃窗片（`glass`）
 
@@ -827,6 +1083,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_maintenance`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_glass)
+  - 上限：max(H_glass)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 glass
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 工地临时房矿物棉保温材料（`insulation`）
 
@@ -847,6 +1111,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_maintenance`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_insulation)
+  - 上限：max(H_insulation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 insulation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 磷酸铁锂电池包（`lfp`）
 
@@ -867,6 +1139,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_maintenance`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lfp)
+  - 上限：max(H_lfp)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 lfp
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铅酸起动电池（`lead`）
 
@@ -887,6 +1167,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_maintenance`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lead)
+  - 上限：max(H_lead)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 lead
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 制冷剂R134a（`r134a`）
 
@@ -907,6 +1195,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_maintenance`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a)
+  - 上限：max(H_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 交流电（`repair_power`）
 
@@ -927,6 +1223,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_maintenance`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_power)
+  - 上限：max(H_repair_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -977,6 +1281,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_t_steel)
+  - 上限：max(H_t_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 t_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 危险防腐木材焚烧服务（`t_wood`）
 
@@ -997,6 +1309,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_t_wood)
+  - 上限：max(H_t_wood)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 t_wood
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 磷酸铁锂电池包拆解及湿法冶金处理服务（`t_lfp`）
 
@@ -1017,6 +1337,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_t_lfp)
+  - 上限：max(H_t_lfp)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 t_lfp
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铅酸电池再生铅冶炼服务（`t_lead`）
 
@@ -1037,6 +1365,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_t_lead)
+  - 上限：max(H_t_lead)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 t_lead
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废矿物液压油真空蒸馏及加氢处理服务（`t_oil`）
 
@@ -1057,6 +1393,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_t_oil)
+  - 上限：max(H_t_oil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 t_oil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废矿物润滑油真空蒸馏及加氢处理服务（`t_lube`）
 
@@ -1077,6 +1421,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_t_lube)
+  - 上限：max(H_t_lube)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 t_lube
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废工程轮胎机械造粒服务（`t_rubber`）
 
@@ -1097,6 +1449,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_t_rubber)
+  - 上限：max(H_t_rubber)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 t_rubber
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含油清洗废水混凝气浮压滤及活性污泥处理服务（`t_water`）
 
@@ -1117,6 +1477,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_t_water)
+  - 上限：max(H_t_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 t_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### R134a制冷剂热销毁服务（`t_r134a`）
 
@@ -1137,6 +1505,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_t_r134a)
+  - 上限：max(H_t_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 t_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废矿物棉受控填埋服务（`t_mineral`）
 
@@ -1157,6 +1533,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_t_mineral)
+  - 上限：max(H_t_mineral)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 t_mineral
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -1181,6 +1565,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_w_steel)
+  - 上限：max(H_w_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 w_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 防腐处理废木材（`w_wood`）
 
@@ -1201,6 +1593,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_w_wood)
+  - 上限：max(H_w_wood)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 w_wood
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废磷酸铁锂电池包（`w_lfp`）
 
@@ -1221,6 +1621,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_w_lfp)
+  - 上限：max(H_w_lfp)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 w_lfp
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废铅酸起动电池（`w_lead`）
 
@@ -1241,6 +1649,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_w_lead)
+  - 上限：max(H_w_lead)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 w_lead
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废矿物液压油（`w_oil`）
 
@@ -1261,6 +1677,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_w_oil)
+  - 上限：max(H_w_oil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 w_oil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废矿物润滑油（`w_lube`）
 
@@ -1281,6 +1705,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_w_lube)
+  - 上限：max(H_w_lube)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 w_lube
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废工程充气轮胎（`w_rubber`）
 
@@ -1301,6 +1733,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_w_rubber)
+  - 上限：max(H_w_rubber)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 w_rubber
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含油清洗废水（`w_water`）
 
@@ -1321,6 +1761,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_w_water)
+  - 上限：max(H_w_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 w_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 待销毁的回收R134a（`w_r134a`）
 
@@ -1341,6 +1789,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_w_r134a)
+  - 上限：max(H_w_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 w_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废矿物棉保温材料（`w_mineral`）
 
@@ -1361,6 +1817,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_w_mineral)
+  - 上限：max(H_w_mineral)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 w_mineral
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：合格租赁可用服务（`rental`）
 
@@ -1388,6 +1852,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_rental`
 - 来源：
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -1425,6 +1897,7 @@ sync_with: pcr.en-US.md
 | waste_ledger | w_steel; w_wood; w_lfp; w_lead; w_oil; w_lube; w_rubber; w_water; w_r134a; w_mineral; t_steel; t_wood; t_lfp; t_lead; t_oil; t_lube; t_rubber; t_water; t_r134a; t_mineral | 逐具体废物S0+G+收入=实测外运D+S1+有独立证据的其他输出损失。D作为不变交接台账。实际T可滞后D；单列未完储存与接收者库存。仅T及供应正R选择相符路线向量一次，不展开D。湿废水包含油及固体；不得将所含质量再次加入湿处理量。实际未覆盖污泥、灰、酸、渣须具体子卡或明确缺口。情景T单独标记，直到被实际替换。 | cp_retirement | D台账、T原生处理B及缺口 |  |
 | supplier_expansion | 全部外购产品与实际处理输入 | 仅采用Q后展开：I_supplier=sum_j ((B_j/Q)/R_j)*V_j，j为互斥外购产品；加sum_k ((T_attributed_k/Q)/R_k)*V_k，k为实际自有处理。B_j和T_attributed为归属后的原生数量；V为正且单位相容原始参考R的供应环境向量。整资产R采用原始尺寸数量，不是出租份额。不得反演V获得B或再次对已展开I除Q。 | B; Q; R; V; cp_assets; cp_subrent; cp_logistics; cp_operation; cp_maintenance; cp_retirement | I_supplier |  |
 | typed_inventory_sum | 所有清单行 | I=I_supplier+E_attributed/Q+H_total_attributed/Q+H_already_per_reference。E为直采基本流向量，不做供应展开。H_total为对此Q可归属且已展开但未归一总量；H_already_per_reference已按完全相容当前参考归一，不再除。未知继承基准为未解决。供应已含基本流及处理不进入E与自有处理和。参考输出及废物D台账不是负担项。按披露范围另加前瞻标记义务，完整寿命结果前替换核对情景。 | I_supplier; E; H_total_attributed; H_already_per_reference; Q | I |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 
