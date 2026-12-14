@@ -112,6 +112,15 @@ Track desktop evidence checking, risk planning, inspector coordination and notif
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ict`
 - Sources: `ofsted-school-guide-2026`
+- Range: Provisional endpoint-mode energy screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: .015
+  - Upper: .15
+  - Unit: kWh/h
+  - Basis: Per active device-hour for an inspection planning endpoint with one display. The screen assumes 15–150 W across the assumed notebook and desktop modes. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Telephone voice connection service (`notice_voice`)
 
@@ -244,6 +253,15 @@ Collect actual charging or direct use of inspector field devices used for notes,
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_site`
 - Sources: `ofsted-school-guide-2026`, `ofsted-school-info-2026`
+- Range: Provisional endpoint-mode energy screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: .006
+  - Upper: .07
+  - Unit: kWh/h
+  - Basis: Per active device-hour for one portable notes device or notebook, measured at its charger input. The screen assumes a 6–70 W average AC draw over a verified charging or plugged-use interval. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Grid electricity (`site_grid_increment`)
 
@@ -307,9 +325,9 @@ If remote interpretation or evidence discussion supports the onsite case, retain
 
 ###### Uncoated printing paper (`inspection_paper`)
 
-Count actual newly printed inspection packs or field note paper, including attributable discarded sheets. Ordinary classroom handouts and already existing school records are excluded.
+Count actual newly printed inspection packs or field note paper, including attributable discarded sheets. Ordinary classroom handouts and already existing school records are excluded. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade.
 
-- Selected flow: Uncoated printing paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity per reference flow from `cp_material`.
 - Value mode: `foreground_record`
@@ -353,6 +371,15 @@ When paper records or copies are destroyed during the case, retain physical mass
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_material`
 - Sources: `ofsted-school-info-2026`
+- Range: Provisional sheet-mass conversion screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ### Process: Write findings and obtain approval (`reconcile`)
 
@@ -374,6 +401,15 @@ Meter or attribute regulator and contractor endpoints used for report writing, g
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ict`
 - Sources: `ofsted-school-guide-2026`, `ofsted-school-info-2026`
+- Range: Provisional endpoint-mode energy screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: .015
+  - Upper: .15
+  - Unit: kWh/h
+  - Basis: Per active device-hour for one report-drafting endpoint with one display. The screen assumes 15–150 W for the endpoint across editing and reviewing. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Managed data storage service (`secure_case_storage`)
 
@@ -465,12 +501,22 @@ Allocate residual office grid use after removing direct device and bundled loads
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_facility`
 - Sources: `ofsted-accounts-2026`, `ec-pef-2021`
+- Range: Residual meter reconciliation for the assigned electricity share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Attributed residual kWh for shared inspectorate office locations at the time recorded for the inspection cohort divided by independently metered parent kWh less all directly assigned kWh on the same meter, boundary and intervals. The divisor must be positive. Preserve unassigned uses and check that every allocation and remainder closes within meter uncertainty before adding separately metered loads.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `ec-pef-2021`
+
 
 ###### Pipeline natural gas (`office_gas`)
 
-Where a dedicated foreground gas meter serves the inspectorate office, identify gas metering and allocated actual use. If the landlord supplies heat as an included service, use the compatible heat or room inventory instead and include no duplicate gas.
+Where a dedicated foreground gas meter serves the inspectorate office, identify gas metering and allocated actual use. If the landlord supplies heat as an included service, use the compatible heat or room inventory instead and include no duplicate gas. Use the specified pipeline gas when the supplier matches the handover boundary. Record its volume reference temperature, pressure, composition, calorific value and density and verify that the inventory and supply profile share the same conditions.
 
-- Selected flow: Pipeline natural gas
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Attributable quantity per reference flow from `cp_facility`.
 - Value mode: `calculated_value`
@@ -495,6 +541,15 @@ Where disaggregated, allocate measured office water attributable to regulator ca
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_facility`
 - Sources: `ofsted-accounts-2026`
+- Range: Provisional sanitary fixture water screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.0045
+  - Upper: 0.012
+  - Unit: m³/visit
+  - Basis: Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the regulator office in the inspection inventory. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Laptop computer (`laptop_share`)
 
@@ -576,6 +631,16 @@ For actually controlled and separately represented natural gas combustion, obtai
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_facility`
 - Sources: `epa-ghg-hub-2024`
+- Range: IPCC Tier 1 CO₂ factor uncertainty for natural gas
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
+
 
 ## 7. Allocation and Co-product Handling
 
@@ -655,3 +720,4 @@ For actually controlled and separately represented natural gas combustion, obtai
 | itu-l1410-2024 | standard | [ITU-T L.1410, November 2024, §§7.1.5, 7.2.3.5 and 7.3.3.9](https://www.itu.int/rec/T-REC-L.1410-202411-I/en) | ICT boundaries, asset life and physically justified allocation |
 | ec-pef-2021 | official_guidance | [European Commission Recommendation (EU) 2021/2279, Annex I §§4.4.3, 4.4.4 and 4.5](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230) | Transport parameters, capital goods relevance, subdivision and physical allocation |
 | epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |
+| `ipcc-energy-2006` | method_factor | IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Tables 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf) | Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy. |

@@ -108,12 +108,21 @@ Attribute electricity for agenda, procedural drafting and notice preparation, in
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation`
 - Sources: `uk-commons-accounts-2025`
+- Range: Provisional endpoint-mode energy screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: .015
+  - Upper: .12
+  - Unit: kWh/h
+  - Basis: Per active device-hour for one document-preparation notebook or notebook plus one display. The screen assumes 15–120 W at the plug for the chosen setup. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Uncoated office printing paper (`agenda_paper`)
 
-Count actual paper mass for docket and division papers, including spoiled copies. Reconcile common print runs by attributable sheets and paper grade.
+Count actual paper mass for docket and division papers, including spoiled copies. Reconcile common print runs by attributable sheets and paper grade. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade.
 
-- Selected flow: Uncoated office printing paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Collection-protocol attribution and positive completed-sitting denominator
 - Value mode: Calculated value (`calculated_value`)
@@ -157,6 +166,14 @@ Weigh discarded docket paper by actual route, including controlled shredding and
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_docket_waste`
 - Sources: `uk-commons-accounts-2025`
+- Range: Provisional sheet-mass conversion screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 
 ### Process: Chamber operations (`run_chamber`)
@@ -179,6 +196,16 @@ Capture chamber lighting, ventilation, access control, voting and audiovisual eq
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chamber_energy`
 - Sources: `uk-commons-accounts-2025`
+- Range: Residual meter reconciliation for the assigned electricity share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Attributed residual kWh for sitting preparations, reserved chamber intervals and cooldown on the common lighting and ventilation meter divided by independently metered parent kWh less all directly assigned kWh on the same meter, boundary and intervals. The divisor must be positive. Preserve unassigned uses and check that every allocation and remainder closes within meter uncertainty before adding separately metered loads.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-jrc-ilcd-2010`
+
 
 ###### Natural gas (`boiler_natural_gas`)
 
@@ -224,6 +251,15 @@ Collect the attributed sanitary, cleaning and operation mains-water supply. Spli
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water`
 - Sources: `uk-commons-accounts-2025`
+- Range: Provisional sanitary fixture water screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.0045
+  - Upper: 0.012
+  - Unit: m³/visit
+  - Basis: Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the attributable plenary chamber facilities. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Neutral liquid surface detergent (`chamber_cleaner`)
 
@@ -242,9 +278,9 @@ Include if used to prepare or restore the chamber. Quantify the supplied formula
 
 ###### R-134a refrigerant (`r134a_recharge`)
 
-Record actual R-134a top-up delivered to a controlled cooling system if that refrigerant is installed. New initial charge from asset installation belongs with that asset's inventory.
+Record actual R-134a top-up delivered to a controlled cooling system if that refrigerant is installed. New initial charge from asset installation belongs with that asset's inventory. Use the specified at-plant product for 1,1,1,2-tetrafluoroethane on a kg basis. Account separately for delivery or packaging when outside the linked supply boundary. Determine the direct air release independently through the circuit balance and record any recovered refrigerant through its actual route.
 
-- Selected flow: R-134a refrigerant
+- Selected flow: refrigerant, R134a (tetrafluoroethane) `210b4222-adda-4097-9e79-f2c9a6c172e4`
 - Flow property / unit: Mass / kg
 - Amount rule: Collection-protocol attribution and positive completed-sitting denominator
 - Value mode: Calculated value (`calculated_value`)
@@ -288,12 +324,22 @@ Use measured or reconciled sewer volume and the receiving treatment route. Disti
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water`
 - Sources: `uk-commons-accounts-2025`
+- Range: Single-outlet measured water balance QA
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: Actual sewer outflow for the served chamber and auxiliary cleaning/sanitation zones divided by verified positive total liquid inflow plus measured net depletion of liquid storage, all on matched site, time and allocation scopes. Include every water source and carrier liquid. Track other exits and uncertainty. With no complete balance, use the actual discharge record and omit the ratio.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-jrc-ilcd-2010`
+
 
 ###### Residual municipal solid waste (`chamber_residual_waste`)
 
-Weigh the attributed residual stream and link its actual collection and destination. Separately sorted material or hazardous waste uses separate exchanges.
+Weigh the attributed residual stream and link its actual collection and destination. Separately sorted material or hazardous waste uses separate exchanges. Use this flow for the residual municipal stream only where the receiving process accepts the same mass-based exchange and composition class at its plant boundary. Include collection and transfer once between the facility and receiving plant.
 
-- Selected flow: Residual municipal solid waste
+- Selected flow: Municipal solid waste `67370179-9b96-478a-b82c-51b9c10cb126`
 - Flow property / unit: Mass / kg
 - Amount rule: Collection-protocol attribution and positive completed-sitting denominator
 - Value mode: Calculated value (`calculated_value`)
@@ -320,12 +366,22 @@ Include direct fossil CO2 for attributed controlled combustion. Use specific mea
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stack`
 - Sources: `epa-ghg-hub-2024`
+- Range: IPCC Tier 1 CO₂ factor uncertainty for natural gas
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
+
 
 ###### Fossil methane to air (`boiler_ch4`)
 
-Use the applicable direct CH4 measurement or documented fuel- and plant-specific combustion factor. Where absent obtain evidence for the missing exchange.
+Use the applicable direct CH4 measurement or documented fuel- and plant-specific combustion factor. Where absent obtain evidence for the missing exchange. Use this fossil methane exchange for the portion attributable to verified fossil fuel. For blended fuels, verify and separately account for non-fossil methane using the applicable factor and flow. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.
 
-- Selected flow: Fossil methane to air
+- Selected flow: methane (fossil) `08a91e70-3ddc-11dd-9610-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Collection-protocol attribution and positive completed-sitting denominator
 - Value mode: Calculated value (`calculated_value`)
@@ -335,12 +391,22 @@ Use the applicable direct CH4 measurement or documented fuel- and plant-specific
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stack`
 - Sources: `uk-commons-accounts-2025`
+- Range: IPCC Tier 1 CH₄ factor uncertainty for natural gas
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 1.5
+  - Upper: 15
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
+
 
 ###### Dinitrogen monoxide to air (`boiler_n2o`)
 
-Use the applicable direct N2O measurement or documented fuel- and plant-specific combustion factor. Report substance mass rather than CO2-equivalent.
+Use the applicable direct N2O measurement or documented fuel- and plant-specific combustion factor. Report substance mass rather than CO2-equivalent. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.
 
-- Selected flow: Dinitrogen monoxide to air
+- Selected flow: nitrous oxide `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Collection-protocol attribution and positive completed-sitting denominator
 - Value mode: Calculated value (`calculated_value`)
@@ -350,6 +416,16 @@ Use the applicable direct N2O measurement or documented fuel- and plant-specific
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stack`
 - Sources: `uk-commons-accounts-2025`
+- Range: IPCC Tier 1 N₂O factor uncertainty for natural gas
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 0.03
+  - Upper: 0.3
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
+
 
 ###### Nitrogen oxides to air expressed as nitrogen dioxide (`boiler_nox`)
 
@@ -368,9 +444,9 @@ Include the direct NOx flow on the stated NO2 mass convention when documented. I
 
 ###### R-134a to air (`r134a_air`)
 
-Calculate only for an installed R-134a circuit from the circuit's charge balance plus documented adjustments. Top-up is an input and is not necessarily identical to emissions in the same period.
+Calculate only for an installed R-134a circuit from the circuit's charge balance plus documented adjustments. Top-up is an input and is not necessarily identical to emissions in the same period. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.
 
-- Selected flow: R-134a to air
+- Selected flow: HFC-134a `fe0acd60-3ddc-11dd-a6d2-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Collection-protocol attribution and positive completed-sitting denominator
 - Value mode: Calculated value (`calculated_value`)
@@ -583,3 +659,4 @@ Include own-operated rack server assets used for capture and official staging, w
 | `uk-commons-accounts-2025` | literature | UK House of Commons Administration Annual Report and Accounts 2024–25, HC 1190, pp. 39–46 and 63–64. https://www.parliament.uk/globalassets/documents/commons-expenditure/admin-annual-accounts/administration_annual_report_and_accounts_2024-25_a.pdf | Chamber support roles and estate-wide environmental observations. These provide no per-sitting quantities or default treatments. |
 | `eu-jrc-ilcd-2010` | handbook | European Commission JRC, ILCD Handbook, General Guide for Life Cycle Assessment, first edition 2010, §§7.9.2–7.9.3. https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf | Subdivision then causally justified allocation. Specific chamber drivers and lifetime ledgers are PCR rules. |
 | epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |
+| `ipcc-energy-2006` | method_factor | IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Tables 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf) | Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy. |

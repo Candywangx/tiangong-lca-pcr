@@ -111,6 +111,15 @@ Meter or attribute workstation and equipment use for frame refresh, sample draw,
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_endpoint`
 - Sources: `statcan-lfs-method`
+- Range: Provisional endpoint-mode energy screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: .02
+  - Upper: .16
+  - Unit: kWh/h
+  - Basis: Per active device-hour for one frame-preparation workstation with one display. The screen assumes 20–160 W for workstation and display. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ### Process: Run telephone and online collection and coordinate field follow-up (`collect`)
 
@@ -132,6 +141,15 @@ Meter interview and survey-help workstations, home interviewer equipment and fie
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_endpoint`
 - Sources: `statcan-lfs-method`
+- Range: Provisional endpoint-mode energy screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: .01
+  - Upper: .08
+  - Unit: kWh/h
+  - Basis: Per active device-hour for one notebook endpoint for active interview or helpdesk use. The screen assumes 10–80 W at the plug with any display and docking outside the screen tracked separately. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Telephone voice connection service (`telephone_connection`)
 
@@ -165,9 +183,9 @@ Include attributable transfer through the electronic questionnaire and encrypted
 
 ###### Uncoated printing paper (`invitation_paper`)
 
-When sample invitations are mailed, track actual invitation paper issued, including spoiled printing, using weight or verified sheet grammage and sheet area. Add envelope and toner as separate exchanges if used.
+When sample invitations are mailed, track actual invitation paper issued, including spoiled printing, using weight or verified sheet grammage and sheet area. Add envelope and toner as separate exchanges if used. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade.
 
-- Selected flow: Uncoated printing paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity per reference flow from `cp_mail`.
 - Value mode: `foreground_record`
@@ -201,9 +219,9 @@ Where used, count letters actually handed to the postal provider, including repe
 
 ###### Motor gasoline (`vehicle_gasoline`)
 
-For fuel-combusting vehicles with directly modelled petrol use, measure the fuel attributable to allocated tour legs. Identify the actual grade and blend.
+For fuel-combusting vehicles with directly modelled petrol use, measure the fuel attributable to allocated tour legs. Identify the actual grade and blend. Use the specified point-of-use product only for verified unleaded motor gasoline and retain the actual grade and blend in the fuel ledger. Match supply and delivery to the point of use, including each transport stage once. Account for tailpipe emissions separately and exclude duplicate combustion from the upstream supply inventory.
 
-- Selected flow: Motor gasoline
+- Selected flow: Petrol `1611d42e-3a3f-46ff-b994-466fa33ca65d`
 - Flow property / unit: Volume / L
 - Amount rule: Use fuel-card and vehicle fuel logs to identify litres of the actual gasoline blend consumed. Reconcile fills to consumption over the tour interval and apply the documented route-leg attribution in `cp_tour`. Divide attributable litres by eligible releases.
 - Value mode: `foreground_record`
@@ -213,6 +231,15 @@ For fuel-combusting vehicles with directly modelled petrol use, measure the fuel
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_tour`
 - Sources:
+- Range: Provisional light-duty vehicle intensity screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.045
+  - Upper: 0.13
+  - Unit: L/vehicle-km
+  - Basis: Per actual vehicle-km for the gasoline light-duty car only, using provisional 4.5–13 L per 100 km as a broad operating scenario. Reconcile dedicated use, deadhead and shared legs before attributing the measured amount to eligible releases. Use metered charging or fuel logs for actual topography, payload, temperature, idle use and vehicle characteristics.
+  - Basis kind: Transport service (`transport_service`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Road diesel (`vehicle_diesel`)
 
@@ -228,6 +255,15 @@ For fuel-combusting vehicles with directly modelled diesel use, measure the fuel
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_tour`
 - Sources:
+- Range: Provisional light-duty vehicle intensity screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.04
+  - Upper: 0.11
+  - Unit: L/vehicle-km
+  - Basis: Per actual vehicle-km for the diesel light-duty car only, using provisional 4–11 L per 100 km as a broad operating scenario. Reconcile dedicated use, deadhead and shared legs before attributing the measured amount to eligible releases. Use metered charging or fuel logs for actual topography, payload, temperature, idle use and vehicle characteristics.
+  - Basis kind: Transport service (`transport_service`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Grid electricity for vehicle charging (`vehicle_charging`)
 
@@ -243,6 +279,15 @@ For opportunity or depot charging accounted for directly, meter grid-side electr
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_tour`
 - Sources:
+- Range: Provisional light-duty vehicle intensity screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.12
+  - Upper: 0.38
+  - Unit: kWh/vehicle-km
+  - Basis: Per actual vehicle-km for the battery-electric light-duty car only, using provisional 12–38 charger-side kWh per 100 km as a broad operating scenario. Reconcile dedicated use, deadhead and shared legs before attributing the measured amount to eligible releases. Use metered charging or fuel logs for actual topography, payload, temperature, idle use and vehicle characteristics.
+  - Basis kind: Transport service (`transport_service`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Scheduled bus passenger transport (`bus_travel`)
 
@@ -277,6 +322,16 @@ For controlled vehicles accounted through fuel inputs plus separate exhaust, der
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_tour`
 - Sources: `epa-ghg-hub-2024`
+- Range: IPCC Tier 1 CO₂ factor uncertainty for motor gasoline
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 67500
+  - Upper: 73000
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching fossil road fuel category (motor gasoline, IPCC Table 3.2.1). Convert the attributed litres to TJ with the matched blend-specific net calorific value per litre, or both density and net calorific value per kg. The published factor assumes full carbon oxidation. Account separately for any biogenic share.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
+
 
 ###### Carbon dioxide, fossil (`diesel_co2`)
 
@@ -292,6 +347,16 @@ Apply the same direct exhaust accounting to assigned diesel using its own factor
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_tour`
 - Sources: `epa-ghg-hub-2024`
+- Range: IPCC Tier 1 CO₂ factor uncertainty for gas/diesel oil
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 72600
+  - Upper: 74800
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching fossil road fuel category (gas/diesel oil, IPCC Table 3.2.1). Convert the attributed litres to TJ with the matched blend-specific net calorific value per litre, or both density and net calorific value per kg. The published factor assumes full carbon oxidation. Account separately for any biogenic share.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
+
 
 ### Process: Process, weight and clear the statistical release (`process`)
 
@@ -313,6 +378,15 @@ Attribute analyst endpoint and quality-review workstation electricity, including
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_endpoint`
 - Sources: `statcan-lfs-method`
+- Range: Provisional endpoint-mode energy screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: .025
+  - Upper: .25
+  - Unit: kWh/h
+  - Basis: Per active device-hour for one analysis workstation with one display running validation or processing. The screen assumes 25–250 W for workstation and display, excluding separately hosted jobs. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Grid electricity at the data centre (`compute_electricity`)
 
@@ -328,6 +402,15 @@ For disaggregated hosting, meter the facility grid feed, separate IT from residu
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_compute`
 - Sources: `eu-dc-2024`
+- Range: Provisional unbundled hosting PUE screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 1.1
+  - Upper: 2.2
+  - Unit: kWh/kWh
+  - Basis: Provisional facility/IT power-use effectiveness screen for individually measured, grid-only, unbundled survey hosting. Assume 0.10–1.20 kWh of metered auxiliary cooling and other load per independent kWh of IT; omit this screen when hosted services are already bundled. Reconcile actual facility and IT readings at the same boundary and never multiply measured site total by this ratio.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Potable cooling make-up water (`compute_water`)
 
@@ -392,6 +475,15 @@ When water-cooled hosting produces this discharge, record its attributable mass 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_compute`
 - Sources: `eu-dc-2024`
+- Range: Provisional tower-volume to blowdown-mass screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 140
+  - Upper: 505
+  - Unit: kg/m³
+  - Basis: Per m³ of matched tower makeup in the evaporative route, provisionally at steady state with 2–7 concentration cycles and insignificant drift. Apply B/M ≈ 1/C then screen using blowdown density of approximately 980–1010 kg/m³. Measure actual blowdown density or mass and use actual makeup and conductivity data for the allocated discharge.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ### Process: Stage and first publish the official digital release (`publish`)
 
@@ -413,6 +505,15 @@ Include dedicated operator workstations for scheduling, staging, accessibility c
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_endpoint`
 - Sources: `statcan-lfs-nov-2025`
+- Range: Provisional endpoint-mode energy screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: .015
+  - Upper: .14
+  - Unit: kWh/h
+  - Basis: Per active device-hour for one release operator station with display. The screen assumes 15–140 W across the assumed notebook and office workstation modes. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Internet data transmission service (`publication_data_connection`)
 
@@ -468,6 +569,16 @@ Allocate only the shared office electricity remaining after direct end-use meter
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_facility`
 - Sources: `ec-pef-2021`
+- Range: Residual meter reconciliation for the assigned electricity share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Attributed residual kWh for office lighting and ventilation allocated using occupied area-time for the release cohort divided by independently metered parent kWh less all directly assigned kWh on the same meter, boundary and intervals. The divisor must be positive. Preserve unassigned uses and check that every allocation and remainder closes within meter uncertainty before adding separately metered loads.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `ec-pef-2021`
+
 
 ###### Purchased district heating (`office_heat`)
 
@@ -498,6 +609,15 @@ Allocate actual office sanitation water using documented staff presence when an 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_facility`
 - Sources: `ec-pef-2021`
+- Range: Provisional sanitary fixture water screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.0045
+  - Upper: 0.012
+  - Unit: m³/visit
+  - Basis: Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the survey programme offices. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Laptop computer (`laptop_share`)
 
@@ -592,6 +712,15 @@ Include separately collected paper from survey office work routed to the actual 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_facility`
 - Sources:
+- Range: Provisional sheet-mass conversion screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Discarded laptop computer (`retired_laptop`)
 
@@ -683,3 +812,4 @@ Record physical disposition mass and route if the laptops reach treatment within
 | ec-pef-2021 | official_guidance | [European Commission Recommendation (EU) 2021/2279, Annex I §§4.4.4 and 4.5, corrected 23 May 2022](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230) | General physical allocation hierarchy and screening of capital goods and end-of-life relevance |
 | eu-dc-2024 | official_guidance | [Commission Delegated Regulation (EU) 2024/1364, Annex II 1(d), (e), (h), (i) and Annex III (a), (b)](https://publications.europa.eu/resource/cellar/fe730afc-13e7-11ef-a251-01aa75ed71a1.0006.01/DOC_1) | Facility and IT energy boundaries, water definitions and facility efficiency metrics. Technical methods only. |
 | epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 2 illustrates direct mobile CO₂ per fuel unit, and Tables 3–5 distinguish other combustion gases. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |
+| `ipcc-energy-2006` | method_factor | IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Tables 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf) | Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy. |

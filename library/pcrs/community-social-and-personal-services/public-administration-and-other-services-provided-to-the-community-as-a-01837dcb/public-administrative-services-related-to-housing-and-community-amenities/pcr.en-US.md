@@ -173,9 +173,9 @@ Link the internal decision record to its signed output. Intermediate review and 
 
 ###### Uncoated office printing paper (`office_paper`)
 
-Where paper accompanies the authorized issue or its pre-issue review, use net stock movement or actual sheets and exact format mass. Keep incoming documents and retained archives out of waste unless actually discarded in scope.
+Where paper accompanies the authorized issue or its pre-issue review, use net stock movement or actual sheets and exact format mass. Keep incoming documents and retained archives out of waste unless actually discarded in scope. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade.
 
-- Selected flow: Uncoated office printing paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from `cp_media` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -185,6 +185,15 @@ Where paper accompanies the authorized issue or its pre-issue review, use net st
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `spu-development-2019`, `eu-pef-2021`
+- Range: Provisional sheet-mass conversion screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Black printer toner (`print_toner`)
 
@@ -251,6 +260,15 @@ Where pre-issue or issue activity creates this waste, obtain the attributable ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `eu-pef-2021`
+- Range: Provisional sheet-mass conversion screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ### Process: Case support and shared resources (`case_support`)
 
@@ -272,6 +290,15 @@ Measure or physically allocate office electricity covering attributable intake, 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `spu-ghg-2022`, `eu-pef-2021`, `itu-l1410-2024`
+- Range: Provisional endpoint-mode energy screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: .015
+  - Upper: .15
+  - Unit: kWh/h
+  - Basis: Per active device-hour for one casework desk endpoint with a single display. The screen assumes 15–150 W for the assumed notebook or desktop configuration. Multiply by observed hours of each device and replace with matched plug measurements or calibrated mode readings. Treat room HVAC, charging counted at another meter and standby separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Natural gas (`facility_gas`)
 
@@ -317,6 +344,15 @@ Use water actually consumed by the in-scope office or apportioned from a qualifi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `eu-pef-2021`
+- Range: Provisional sanitary fixture water screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.0045
+  - Upper: 0.012
+  - Unit: m³/visit
+  - Basis: Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the case-processing office, separate from the proposed development site. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Hosted virtual compute service (`virtual_compute`)
 
@@ -441,14 +477,24 @@ Use the attributable office discharge and actual treatment route if material and
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `eu-pef-2021`
+- Range: Single-outlet measured water balance QA
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: Actual sewer outflow for casework office occupation holding building-system coverage constant divided by verified positive total liquid inflow plus measured net depletion of liquid storage, all on matched site, time and allocation scopes. Include every water source and carrier liquid. Track other exits and uncertainty. With no complete balance, use the actual discharge record and omit the ratio.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
+
 
 ###### Discarded office laptop computer (`retired_laptop`)
 
-Use a separately allocated end-of-life exchange only where the foreground or its traced supplier holds responsibility and the workstation profile excludes that stage. Record observed destination or the supported prospective route.
+Use this count-based exchange only if the verified receiving treatment accepts one discarded device as its reference unit. Reconcile retired devices against treatment receipts and devices sent for reuse or transfer. For a mass-based treatment, retain the count in the asset ledger and use a compatible waste exchange in kg for the same treatment instead. Use net mass actually received for the matching devices or cohort from a scale receipt with tare removed and separately treated accessories excluded. A documented prospective scenario may use the matching device specification for the same discarded configuration and a supported route. Do not assume a generic device mass. If the receiving route or treatment quantity is unsupported, record an unresolved gap. Include the allocated treatment once, only when it falls within the foreground or traced supplier scope and the acquisition or asset profile excludes that stage.
 
 - Selected flow: Discarded office laptop computer
 - Flow property / unit: Count / item
-- Amount rule: Attributable quantity from `cp_assets` per reference flow.
+- Amount rule: Attributable discarded device count from `cp_assets` per reference flow, for verified per-device treatment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -473,12 +519,22 @@ Include measured or supported separately calculated emissions if gas combustion 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `epa-ghg-hub-2024`
+- Range: IPCC Tier 1 CO₂ factor uncertainty for natural gas
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
 
-###### Methane to air (`facility_ch4`)
 
-Account for documented office fuel combustion methane using constituent-specific evidence where applicable.
+###### Fossil methane to air (`facility_ch4`)
 
-- Selected flow: Methane to air
+Account for documented office fuel combustion methane using constituent-specific evidence where applicable. Use this fossil methane exchange for the portion attributable to verified fossil fuel. For blended fuels, verify and separately account for non-fossil methane using the applicable factor and flow. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.
+
+- Selected flow: methane (fossil) `08a91e70-3ddc-11dd-9610-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from `cp_site` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -488,12 +544,22 @@ Account for documented office fuel combustion methane using constituent-specific
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `spu-ghg-2022`, `eu-pef-2021`
+- Range: IPCC Tier 1 CH₄ factor uncertainty for natural gas
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 1.5
+  - Upper: 15
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
+
 
 ###### Nitrous oxide to air (`facility_n2o`)
 
-Account for documented office fuel combustion nitrous oxide using constituent-specific evidence where applicable.
+Account for documented office fuel combustion nitrous oxide using constituent-specific evidence where applicable. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.
 
-- Selected flow: Nitrous oxide to air
+- Selected flow: nitrous oxide `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from `cp_site` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -503,13 +569,23 @@ Account for documented office fuel combustion nitrous oxide using constituent-sp
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `spu-ghg-2022`, `eu-pef-2021`
+- Range: IPCC Tier 1 N₂O factor uncertainty for natural gas
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 0.03
+  - Upper: 0.3
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (natural gas, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
+
 
 ## 7. Allocation and Co-product Handling
 
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
 | direct_shared | case operations and co-delivery | Assign direct measurements to eligible actions and stage lineage first. From each well-defined shared period pool remove directly assigned quantities, divide the remaining quantity by physical driver totals across all beneficiaries and apply the eligible share. Document each split or exclusion for concurrent drainage, wastewater, building, fire or construction decisions and other work. Where a material shared quantity cannot be separated, the combined case or pool is unavailable for this narrow unit. | spu-wtr440-2026, eu-pef-2021 |
-| lifecycle_shares | shared assets and purchased platforms | Use a consistent physical lifetime driver by asset and phase and multiply relevant per-asset manufacture, replacement, maintenance and retirement inventories by the eligible share. Match device-hours for workstation or assigned equipment, comparable capacity-time for hosting, and occupied or assigned zone area-time for office space. Document service dates, replacement, shared use, attributable reserve/idle capacity and expected remaining life. Reconcile period case / other uses / assigned idle to total covered use and reconcile the full lifetime ledger including past, study and forecast use. Remove embedded capital and operating stages supplied elsewhere before adding separate quantities. | eu-pef-2021, itu-l1410-2024 |
+| lifecycle_shares | shared assets and purchased platforms | Use a consistent physical lifetime driver by asset and phase and multiply relevant per-asset manufacture, replacement, maintenance and retirement inventories by the eligible share. Match device-hours for workstation or assigned equipment, comparable capacity-time for hosting, and occupied or assigned zone area-time for office space. Document service dates, replacement, shared use, attributable reserve/idle capacity and expected remaining life. Reconcile period case / other uses / assigned idle to total covered use and reconcile the full lifetime ledger including past, study and forecast use. Remove embedded capital and operating stages supplied elsewhere before adding separate quantities. For discarded laptops, apply the existing device-hour share to the matched treatment quantity on the receiving process basis and include treatment only where the acquisition or asset profile excludes it. A count recorded for stock reconciliation does not create an additional treatment burden. | eu-pef-2021, itu-l1410-2024 |
 | nonoutput_work | declined, incomplete and carried cases | Keep negative, existing-only, contract, still-open, canceled, repeated and inseparable combined case work visible in the receipt and resource ledger. Link and include pre-issue work and corrections of the same case that later delivers the eligible outcome. Do not charge directly traceable work of another outcome to a positive case. Allocate genuinely shared administration across all beneficiaries, track carry-in and carry-out explicitly, and reconcile unassigned residuals. Preserve one output even if internally rerouted or reissued for unchanged scope. | spu-development-2019, spu-wtr440-2026, eu-pef-2021 |
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
@@ -525,7 +601,7 @@ Account for documented office fuel combustion nitrous oxide using constituent-sp
 | cp_it | case_support | Case systems, utility-record retrieval and hosted resources | software, server and provider allocation logs | active user/device time, case events, GIS processing runtime or capacity, instance hour type and measured power, storage byte-time, file transfer in GB, shared totals, hosting geography and scope, provider cooling and embedded asset coverage | Capture actual office device and backend work serving this cohort, including map or hydraulic record access, authority notifications and authentication activity. Use resource-owner metering and time/retention/network records to separate load, common overhead and operator boundaries. Allocate reserve/idle physically and reconcile totals when material. | h, kWh, GB·h, GB | By office interval and provider billing/meter interval | First receipt through first release and corresponding common service intervals | Authority offices, any shared municipal GIS and digital suppliers | per reference flow | Meter or allocation basis and trace to actual referenced records, grid/site owner and non-overlap check |
 | cp_site | case_support | Office utilities, water and direct releases | utility meters, landlord, premises and occupancy records | site, meter intervals, served spaces, actual utility carrier, occupied/assigned area-time, tenant pools, documented purchased heat, fuel quantity and energy basis, water, discharge destination and constituent-specific combustion or leakage evidence | Assign separately metered office use first. Reconcile supplier/landlord coverage by space, utility and interval. Allocate common loads by dominant physical driver across all users. Apply constituent-specific conversions only to actual combustion or leakage evidenced for the office boundary. | kWh, MJ, m³, kg, m²·h | Each meter, invoicing and documented service interval | Full shared interval and in-scope stage shares | Documented issuer and dependent support premises, excluding utility plant sites | per reference flow | Utility hierarchy, occupancy/heat-use evidence, site-specific factors and supplier boundary reconciliation |
 | cp_transport | case_support | Duty movement and physical delivery | duty trip and supplier consignment records | case reason, origin/destination boundary, route, legs and vehicle/mode, travelers or allocated load, distance, fuel/charge if the vehicle is modelled directly, supplier scope and return routing | Capture actual special duty journeys for authority records or a routine case verification where observed, and first postal dispatch transport when documented. Trace route shares to all served cases. Exclude regular commuting, separate physical flow testing and post-issue trips. Use a transport service or underlying vehicle inventory for the same movement. | km, passenger-km, tonne-km, documented fuel/charge unit | Each relevant leg or consignment | First receipt through first authorized release | Authority office, verified field activity and first recipient pathway | per reference flow | Duty reason, route, payload evidence and fuel or transport non-overlap |
-| cp_assets | case_support | Asset and supplier lifecycle | asset registers, supplier inventories, maintenance and retirement records | asset type and count or area, site, life start and end or expected interval, repair and replacement, use/availability by beneficiary and time, idle/reserve, supplier stage coverage and retirement destination | Follow administrative equipment, facility, ICT and contracted resource use across all users and lifetime intervals. Obtain per-unit inventory or documented supplier profile. Reconcile allocated and residual capacity with observed or explicitly estimated lifetime denominator, avoiding overlapping energy, repair, capital and treatment. | item, m², h, capacity·h, m²·h | Per deployment, service interval, repair and disposal, plus regular inventory | Entire modeled life with an isolated study-period share | Agency, landlord and service or ICT provider with disjoint boundaries | per reference flow | Asset count balance, life evidence, complete measured plus forecast shares, and stage coverage audit |
+| cp_assets | case_support | Asset and supplier lifecycle | asset registers, supplier inventories, maintenance and retirement records | asset type and count or area, site, life start and end or expected interval, repair and replacement, use/availability by beneficiary and time, idle/reserve, supplier stage coverage and retirement destination, retired device or matched cohort identifiers, disposition counts for treatment, reuse and transfer, receiving process and reference unit, weighing receipt with gross weight, tare, separately treated removals and net received weight, matching device configuration and specification for a documented prospective scenario | Follow administrative equipment, facility, ICT and contracted resource use across all users and lifetime intervals. Obtain per-unit inventory or documented supplier profile. Reconcile allocated and residual capacity with observed or explicitly estimated lifetime denominator, avoiding overlapping energy, repair, capital and treatment. Match the retirement ledger and consignment. Confirm the receiving process and use its applicable count or net mass basis. Allocate the same retirement burden once using the matched lifetime driver, after checking acquisition, asset and supplier coverage. Report unknown route or quantity as an unresolved gap. | item, kg, m², h, capacity·h, m²·h | Per deployment, service interval, repair and disposal, plus regular inventory | Entire modeled life with an isolated study-period share | Agency, landlord and service or ICT provider with disjoint boundaries | per reference flow | Asset count balance, life evidence, complete measured plus forecast shares, and stage coverage audit. Retirement count reconciliation, receiving process and unit confirmation, net weighing receipt or configuration-specific prospective evidence, and no-overlap check |
 
 ### Calculation Rules
 
@@ -553,6 +629,7 @@ Account for documented office fuel combustion nitrous oxide using constituent-sp
 | valid_first_issue | reference product | Reject a dataset unless there is evidence of competent authority and an eligible first released standard approval for new residential domestic service on existing mains without a system change. Reject a generic request, an unissued favorable recommendation, unchanged existing-service or no-service approval, expired reissue, contract or refusal. Reject a mixed case without separately traceable water decision and resource shares. | spu-development-2019, spu-wac-2018, spu-wtr440-2026 |
 | valid_case_count | case and normalization | Require nonzero reconciled N from deduplicated first issues and matching activity records across periods. Reject page, dwelling, parcel, fee, contracted volume or case activity as a substitute count. Reject the same authority case in two cohorts and cases without traceable linkage to the issue event. | spu-development-2019, spu-wac-2018, eu-pef-2021 |
 | valid_scope_and_shares | inventory and allocations | Reject material unassigned quantities, time/asset scope gaps and duplicated authority-supplier burdens. Require same-scope shared and lifetime denominators, tracked negative/outside/carryover uses, embedded stage reconciliation and disclosed unknowns and positive absence evidence. Do not include residential consumption, mains operations or independent construction in this administrative product. | spu-ghg-2022, eu-pef-2021, itu-l1410-2024 |
+| valid_laptop_retirement | Discarded office laptops | Require a reconciled retirement ledger that separates units actually sent for treatment from reuse or other transfers, plus evidence of the receiving route and reference unit. Accept count only for a matching per-device treatment. For mass-based treatment, require matched net kg supported by a receipt or by a configuration-specific mass and supported route for a documented prospective scenario. Reject duplicate treatment across count, mass, acquisition, asset or supplier profiles. Report an unsupported route or quantity as an unresolved gap. | eu-pef-2021, itu-l1410-2024 |
 
 ## 10. Published Dataset Profile
 
@@ -579,3 +656,4 @@ Account for documented office fuel combustion nitrous oxide using constituent-sp
 | eu-pef-2021 | official_guidance | European Commission Recommendation (EU) 2021/2279 corrected Annex I, §§3.2.1 and 4.5. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | Functional unit and physical allocation hierarchy, with local case and lifetime driver evidence required. |
 | itu-l1410-2024 | standard | ITU-T L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9, PDF pp. 45 and 59. https://www.itu.int/rec/T-REC-L.1410-202411-I/en | ICT service delivery and separate host, provider and equipment boundary categories. No quantitative provider defaults adopted. |
 | epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |
+| `ipcc-energy-2006` | method_factor | IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Tables 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf) | Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy. |

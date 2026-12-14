@@ -140,6 +140,15 @@ Electricity supplied to the hosting meter boundary powers processing, storage, c
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `itu-l1410-2024`
+- Range: Provisional all-electric hosting PUE screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 1.15
+  - Upper: 2.5
+  - Unit: kWh/kWh
+  - Basis: Provisional facility/IT power-use effectiveness screen for an all-electric grid-supplied host with all local generation off during the sampling interval. Assume 0.15–1.50 kWh of harmonised cooling, power-train and other overhead per measured kWh of IT electricity. Compute once from the two metered quantities using aligned facility and IT periods. Mixed generation or unavailable meters require their own energy reconciliation.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Diesel fuel (`host_diesel`)
 
@@ -188,9 +197,9 @@ A supplier provides in-scope managed packet transmission, from the declared hand
 
 ###### HFC-134a refrigerant (`host_refrigerant_charge`)
 
-This refrigerant enters the cooling equipment during attributable service events.
+This refrigerant enters the cooling equipment during attributable service events. Use the specified at-plant product for 1,1,1,2-tetrafluoroethane on a kg basis. Account separately for delivery or packaging when outside the linked supply boundary. Determine the direct air release independently through the circuit balance and record any recovered refrigerant through its actual route.
 
-- Selected flow: HFC-134a refrigerant
+- Selected flow: refrigerant, R134a (tetrafluoroethane) `210b4222-adda-4097-9e79-f2c9a6c172e4`
 - Flow property / unit: Mass / kg
 - Amount rule: If installed, record purchased HFC-134a transferred into attributable cooling equipment. Distinguish initial charge already in capital inventory from maintenance charge and reconcile additions, recovery, retained mass and losses.
 - Value mode: Calculated value (`calculated_value`)
@@ -219,6 +228,15 @@ Cooling tower blowdown leaves the site for wastewater treatment.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `itu-l1410-2024`
+- Range: Provisional evaporative tower bleed screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.14
+  - Upper: 0.5
+  - Unit: m³/m³
+  - Basis: Per measured positive m³ of makeup for an evaporative cooling tower where concentration cycles C are provisionally 2–7 and drift and storage change are negligible over the matched meter period. The steady volume and solute balance gives B/M ≈ 1/C. Recalculate using measured conductivity, drift, storage and all makeup sources; never apply this as a cap for a different cooling system.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Recovered HFC-134a sent for treatment (`host_refrigerant_recovery`)
 
@@ -251,12 +269,22 @@ Diesel combustion releases fossil carbon dioxide at the generator exhaust. Use t
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `epa-ghg-hub-2024`
+- Range: IPCC Tier 1 CO₂ factor uncertainty for gas/diesel oil
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 72600
+  - Upper: 74800
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (gas/diesel oil, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
 
-###### Methane to air (`host_diesel_ch4`)
 
-Diesel combustion can release methane from the generator exhaust.
+###### Fossil methane to air (`host_diesel_ch4`)
 
-- Selected flow: Methane to air
+Diesel combustion can release methane from the generator exhaust. Use this fossil methane exchange for the portion attributable to verified fossil fuel. For blended fuels, verify and separately account for non-fossil methane using the applicable factor and flow. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.
+
+- Selected flow: methane (fossil) `08a91e70-3ddc-11dd-9610-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: If diesel is burned onsite, use measured methane or estimate from allocated fuel burned and a documented factor for that equipment.
 - Value mode: Calculated value (`calculated_value`)
@@ -266,12 +294,22 @@ Diesel combustion can release methane from the generator exhaust.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `itu-l1410-2024`
+- Range: IPCC Tier 1 CH₄ factor uncertainty for gas/diesel oil
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 3
+  - Upper: 30
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (gas/diesel oil, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
+
 
 ###### Nitrous oxide to air (`host_diesel_n2o`)
 
-Diesel combustion can release nitrous oxide from the generator exhaust.
+Diesel combustion can release nitrous oxide from the generator exhaust. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.
 
-- Selected flow: Nitrous oxide to air
+- Selected flow: nitrous oxide `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: If diesel is burned onsite, use measured nitrous oxide or estimate from allocated fuel burned and a documented factor for that equipment.
 - Value mode: Calculated value (`calculated_value`)
@@ -281,12 +319,22 @@ Diesel combustion can release nitrous oxide from the generator exhaust.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `itu-l1410-2024`
+- Range: IPCC Tier 1 N₂O factor uncertainty for gas/diesel oil
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 0.2
+  - Upper: 2
+  - Unit: kg/TJ
+  - Basis: Per TJ of net calorific fuel input for the matching IPCC commercial/institutional stationary combustion category (gas/diesel oil, Table 2.4). Convert measured fuel energy to TJ on the same net calorific basis. Use matched direct measurements or equipment-specific factors when available. For fossil-specific flows isolate the documented fossil fuel portion and account for other shares separately.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
+
 
 ###### HFC-134a to air (`host_hfc134a_air`)
 
-Loss from the specified refrigerant circuit is a direct atmospheric release.
+Loss from the specified refrigerant circuit is a direct atmospheric release. Use the specified exchange only for a direct release to non-long-term air when no finer receiving compartment is supported. Select the corresponding verified exchange when the release can be assigned to a finer compartment.
 
-- Selected flow: HFC-134a to air
+- Selected flow: HFC-134a `fe0acd60-3ddc-11dd-a6d2-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: If this refrigerant is present, use documented losses during in-scope cooling operation and service. Reconcile original charge, additions, recovery and retained mass for the same equipment.
 - Value mode: Calculated value (`calculated_value`)
@@ -319,6 +367,16 @@ Shared office and development electricity serves staffed operation of the fiscal
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_support`
 - Sources: `itu-l1410-2024`
+- Range: Residual meter reconciliation for the assigned electricity share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Attributed residual kWh for shared staffed fiscal support workspaces for filing operations and software development divided by independently metered parent kWh less all directly assigned kWh on the same meter, boundary and intervals. The divisor must be positive. Preserve unassigned uses and check that every allocation and remainder closes within meter uncertainty before adding separately metered loads.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
+
 
 ###### District heat (`support_district_heat`)
 
@@ -349,12 +407,21 @@ Mains water enters the support building for the relevant occupancy.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_support`
 - Sources: `itu-l1410-2024`
+- Range: Provisional sanitary fixture water screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.0045
+  - Upper: 0.012
+  - Unit: m³/visit
+  - Basis: Per sanitation visit using one flush and one handwash at conventional plumbed fixtures in the staffed fiscal-service facilities. For screening, assume 4–9 L per flush plus 0.5–3 L of basin draw. Multiply by recorded attributable fixture uses and sum separate cleaning and drinking water. Use measured fixture volumes in preference to this provisional range.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ###### Uncoated office printing paper (`support_office_paper`)
 
-Route operators may consume uncoated office paper before the modeled endpoint.
+Route operators may consume uncoated office paper before the modeled endpoint. Use the specified at-plant product for compatible uncoated copy stock and record delivery only for stages outside that product boundary. Identify other stock separately by its grade.
 
-- Selected flow: Uncoated office printing paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: When used for the covered route, calculate mass consumed from store issue and stock records with a documented sheet mass if needed.
 - Value mode: Calculated value (`calculated_value`)
@@ -398,6 +465,16 @@ Operations workplaces transfer attributable sanitary wastewater for municipal tr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_support`
 - Sources: `itu-l1410-2024`
+- Range: Single-outlet measured water balance QA
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: Actual sewer outflow for the staffed support facility excluding cooling-system wastewater divided by verified positive total liquid inflow plus measured net depletion of liquid storage, all on matched site, time and allocation scopes. Include every water source and carrier liquid. Track other exits and uncertainty. With no complete balance, use the actual discharge record and omit the ratio.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
+
 
 ###### Discarded office printing paper (`support_waste_paper`)
 
@@ -413,6 +490,15 @@ Discarded office paper leaves for separately documented treatment.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_support`
 - Sources: `itu-l1410-2024`
+- Range: Provisional sheet-mass conversion screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: Per counted dry A4 uncoated office sheet (whole-sheet equivalent for documented offcuts). The provisional grade span is 70–100 g/m² over 0.210 × 0.297 m, yielding 4.36–6.24 g per sheet after outward rounding. Quantify other formats, retained outputs and tare separately and prefer net weighed mass or actual paper specification.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 
 ### Process: Equipment and facility life cycle (`capital`)
 
@@ -660,3 +746,4 @@ Spent lead-acid UPS batteries leave for independently documented waste treatment
 | irs-mef-4164-2025 | official_guidance | US Internal Revenue Service, Publication 4164, Rev. December 2025, §§5.5–5.6 and §6, pp. 168, 171–172. https://www.irs.gov/pub/irs-pdf/p4164.pdf | Observed filing route, standard acceptance, separate transmission and return acknowledgments, and cut before subsequent processing |
 | itu-l1410-2024 | standard | ITU-T Recommendation L.1410 (11/2024), §§7.2.3.3–7.2.3.5, 7.2.4 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en | ICT service, networks, data centre and operator scope, physical allocation and overlap controls. This PCR specifies its own fiscal stages, outcome rule and allocation drivers. |
 | epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |
+| `ipcc-energy-2006` | method_factor | IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Tables 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf) | Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy. |
