@@ -541,12 +541,12 @@ dataset_production:
       flow_role: "Accepted service and article"
       record_type: "Order, test and release records"
       raw_fields: "parties, title, order, lot, revision, unit ID, test results, release, recipient, date, tare, fee and settlement"
-      collection_method: "Match unique serials or controlled lot positions to signed acceptance and actual custody transfer. Check paid invoice and weigh net accepted articles"
+      collection_method: "Match unique serials or controlled lot positions to signed acceptance and actual custody transfer. Check paid invoice and weigh net accepted articles. Count unique accepted physical handbacks of the same configuration as N after reversals. Require N > 0. Report assembly_service as N/N = 1 item and calculator_out as accepted net kg/N."
       unit: "item, kg, invoiced currency"
       frequency: "Each release and settlement"
       temporal_coverage: "Entire order through reconciliation"
       site_scope: "Factory gate"
-      aggregation_rule: "Count unique accepted physical handbacks of the same configuration as N after reversals. Require N > 0. Report assembly_service as N/N = 1 item and calculator_out as accepted net kg/N."
+      aggregation_rule: "Service count N or net accepted mass (kg) / accepted items of the same configuration"
       quality_evidence: "Signed agreement, test sheet, payment reference, dispatch and recipient acknowledgment"
     - protocol_id: cp_exits
       process_id: "calculator_order"
@@ -691,7 +691,7 @@ data_sources:
     used_for: "Collection, balance checks, subdivision and physical causality. Lot controls and the meter calculation are specific to this PCR"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:964f1839ce3ab4c9476aad30e6dcec5ef766ace3e07c3770153584c216119279"
+  source_sha256: "sha256:ff5b7b1c916f88138212c74ef459beef3f25271b9306ba4e2bbe794256b1223d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5771"
@@ -790,15 +790,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29679"
+    - unit_id: "normative_29765"
       family: "validation"
       span:
         start:
-          offset: 29679
+          offset: 29765
           line: 417
           column: 1
         end:
-          offset: 31011
+          offset: 31097
           line: 426
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `check_title` | Eligibility | Reject provider-owned production, bought-in goods resale, component-only work and repair. Hold any lot with missing evidence of continued customer ownership, fee settlement, conformity or physical handback. | `un-cpc3`, `un-isic2817`, `safe-2022` |\n| `check_count` | Denominator | Rebuild N independently. A retest followed by one accepted handback counts once. An accepted unit awaiting shipment, a rejected return and a discarded calculator each add zero. Verify the same N on every row. | `un-cpc3`, `ilcd-2010` |\n| `check_closure` | Physical account | Check exclusive architectures, actual cell fitment, packaging tare, opening and closing quantities and disjoint dispositions. Investigate differences beyond documented measurement uncertainty. Never force a residual into waste or assume missing data equal zero. | `sharp-design`, `sharp-cells`, `ilcd-2010` |\n| `check_burden` | Allocation and linkage | Reconcile dedicated loads plus shares to each parent and verify one energy conversion. Block duplicate assembly, component supply, packaging or waste treatment. Report unverified bindings and incomplete checks. Leave affected results incomplete until material gaps are resolved. | `ilcd-2010` |\n\n"
@@ -818,11 +818,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29679
+              offset: 29765
               line: 417
               column: 1
             end:
-              offset: 29701
+              offset: 29787
               line: 417
               column: 23
           text: "## 9. Validation Rules"
@@ -920,53 +920,53 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "check_title"
       identity_kind: "explicit"
-      unit_id: "normative_29679"
+      unit_id: "normative_29765"
       source_span:
         start:
-          offset: 29774
+          offset: 29860
           line: 421
           column: 1
         end:
-          offset: 30054
+          offset: 30140
           line: 421
           column: 281
     - pointer: "/validation_rules/1"
       rule_id: "check_count"
       identity_kind: "explicit"
-      unit_id: "normative_29679"
+      unit_id: "normative_29765"
       source_span:
         start:
-          offset: 30055
+          offset: 30141
           line: 422
           column: 1
         end:
-          offset: 30322
+          offset: 30408
           line: 422
           column: 268
     - pointer: "/validation_rules/2"
       rule_id: "check_closure"
       identity_kind: "explicit"
-      unit_id: "normative_29679"
+      unit_id: "normative_29765"
       source_span:
         start:
-          offset: 30323
+          offset: 30409
           line: 423
           column: 1
         end:
-          offset: 30670
+          offset: 30756
           line: 423
           column: 348
     - pointer: "/validation_rules/3"
       rule_id: "check_burden"
       identity_kind: "explicit"
-      unit_id: "normative_29679"
+      unit_id: "normative_29765"
       source_span:
         start:
-          offset: 30671
+          offset: 30757
           line: 424
           column: 1
         end:
-          offset: 31009
+          offset: 31095
           line: 424
           column: 339
   diagnostics:
@@ -1008,14 +1008,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29679"
+      unit_id: "normative_29765"
       source_span:
         start:
-          offset: 29679
+          offset: 29765
           line: 417
           column: 1
         end:
-          offset: 29701
+          offset: 29787
           line: 417
           column: 23
 projection_metadata:
@@ -1025,5 +1025,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:964f1839ce3ab4c9476aad30e6dcec5ef766ace3e07c3770153584c216119279"
-  generated_content_sha256: "sha256:d68b63ed7ca43d35c62075229649f453a88f5186089bec5506488a934dcdb4dc"
+    sha256: "sha256:ff5b7b1c916f88138212c74ef459beef3f25271b9306ba4e2bbe794256b1223d"
+  generated_content_sha256: "sha256:f75f450149ad1f813429944eb4997d5d50e705b069f775593c1eeaf839352015"
