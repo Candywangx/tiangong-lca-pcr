@@ -2368,7 +2368,7 @@ dataset_production:
       process_id: "storage_dispatch"
       flow_role: "Paper/film and disposal"
       record_type: "Stocks and mass bridges"
-      raw_fields: "paper/photographic-film/magnetic-tape type; consumed sheets/area/grammage or kg/sheet/measured kg; duplex/spoilage/unused stocks; separate film/tape roll/area/length/mass; toner stock/use; supplier chemical/water/waste scope; actual-period disposal versus modeled cohort EOL; treatment/transport"
+      raw_fields: "paper/photographic-film/magnetic-tape type; consumed sheets/area/grammage or kg/sheet/measured kg; duplex/spoilage/unused stocks; separate film/tape roll/area/length/mass; toner stock/use; supplier chemical/water/waste scope; actual-period disposal versus modeled cohort EOL; treatment/transport Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
       collection_method: "No fixed sheet/roll mass or all attempted pages equal sheets. Actual annual waste and future EOL of consumed cohort are alternative material/stage representations, not current-year future disposal. Unknown chemistry/treatment is a gap."
       unit: "kg; m2; g/m2; sheets"
       frequency: "Event/state and calendar reconciliation"
@@ -2589,7 +2589,7 @@ dataset_production:
         - itu-l1410-2024
     - id: calc_materials
       applies_to: "Paper, toner and photographic routes"
-      rule: "Use direct matching mass or paper kg=actual consumed sheets*sheet_area_m2*grammage_g_m2/1000, alternatively evidenced kg/sheet; duplex image pages are not necessarily two sheets. Reconcile opening+receipts-closing-returns to actual use, spoilage and waste, with no double substrate inside complete print/processing supply. Film mass uses actual type/area/roll evidence, no universal roll mass; photographic processing native job/area/roll bridges require exact supplier scope. All actual owned chemical inputs/waste/species outside complete modules need separate atomic rows or a gap. Actual-period waste treatment and modeled future EOL of cohort-consumed materials are alternatives for the same material/stage; do not label future disposal current-year, count both, or use customer programme/broadcast volume as agency material consumption. Allocate final native resources to the frame and D once. Magnetic tape kg uses actual matched tape type/roll or length-to-mass evidence and stock/reuse/waste reconciliation; do not use photographic-film roll mass for tape or every digital image."
+      rule: "Use direct matching mass or paper kg=actual consumed sheets*sheet_area_m2*grammage_g_m2/1000, alternatively evidenced kg/sheet; duplex image pages are not necessarily two sheets. Reconcile opening+receipts+unused transfers in-closing-returns-unused transfers out to actual use, spoilage and waste, with no double substrate inside complete print/processing supply. Film mass uses actual type/area/roll evidence, no universal roll mass; photographic processing native job/area/roll bridges require exact supplier scope. All actual owned chemical inputs/waste/species outside complete modules need separate atomic rows or a gap. Actual-period waste treatment and modeled future EOL of cohort-consumed materials are alternatives for the same material/stage; do not label future disposal current-year, count both, or use customer programme/broadcast volume as agency material consumption. Allocate final native resources to the frame and D once. Magnetic tape kg uses actual matched tape type/roll or length-to-mass evidence and stock/reuse/waste reconciliation; do not use photographic-film roll mass for tape or every digital image.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary."
       inputs:
         - cp_materials
         - "stocks/sheets/area/grammage/mass"
@@ -2678,6 +2678,13 @@ validation_rules:
       - unsd-cpc3-2025
       - itu-l1410-2024
       - iptc-newsml-g2-235
+  - rule_id: verify_stock_transfers
+    applies_to: "calc_materials"
+    rule: "Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses."
+    source_ids:
+      - unsd-cpc3-2025
+      - itu-l1410-2024
+      - iptc-newsml-g2-235
 published_dataset_profile:
   dataset_role: "Specified actually fulfilled audiovisual-media news-agency function with explicit full-cohort/annual-throughput frame and optional downstream extension"
   downstream_use: "secondary_dataset; background_dataset"
@@ -2705,7 +2712,7 @@ data_sources:
     used_for: "Conditional news-item/rendition and persistent ID/update-version context only; not mandatory format, contract fulfilment/adoption/rights approval or LCA factor"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:68005945f7295f6fc24f429a7e0228859d2340bf0858b2ae7a555de98d0c749e"
+  source_sha256: "sha256:a9a359bdcb626bf0c982f8de4617306e4d5976de0407b2fc44fa564bcebd68fc"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8948"
@@ -2804,18 +2811,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_161178"
+    - unit_id: "normative_161662"
       family: "validation"
       span:
         start:
-          offset: 161178
+          offset: 161662
           line: 1738
           column: 1
         end:
-          offset: 163962
-          line: 1750
+          offset: 164665
+          line: 1751
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| vr_profile | Qualified contract function | Require homogeneous actual customer/function/coverage/quality/version/rights/extent/term and fixed1 Item(s), explicit C/P_C or W and positive finite actual count D. No interchange among assignment, original, supplied item, feed, licence, transmission, adoption, broadcast/film output or audience. Bare IP/digital labels do not establish84420. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| vr_closure | Actual performance and support | Require true performance/outcomes for every complete-C member and actual mandatory support closure; cutoff/order/invoice close/forecast/supplied LCI is insufficient. Negative/unused results fulfil only their actual effort-based contract; specified copy/adoption promises need actual evidence. Failed/rejected/unselected work remains. Model equipment EOL is separate inventory accounting. | `itu-l1410-2024` |\n| vr_conservation | Historical and calendar resources | Require true W_prod,c/raw Y_c equipment/power/travel/material/capital/EOL before conserved alpha. Reconcile complete beneficiaries, annual-subset/carry/failure/residuals and all request-free holding/storage/idle pools into unit numerators. No whole original per resend/year or material unresolved share silently omitted from completeness. | `itu-l1410-2024` |\n| vr_units | Finite once-only quantities | All quantities/fractions finite; used D, reference-year/life/reuse/support windows, densities/conversions, occupancy/all-use/load denominators positive finite; fractions in[0,1]. Check native supplier unit/stage/occupancy, paper/film mass and once-only attribution/normalization, capital freight versus direct dispatch/repair and alternative modeled EOL/actual disposal. Zero/unknown D permits totals only. | `itu-l1410-2024` |\n| vr_releases | Actual emissions and materials | Include actual physical releases irrespective of permission/compliance, with species/quantity/receiving compartment. Unknown amount/compartment unresolved, not zero/default freshwater. Check full refrigerant equipment/storage/precharge and per-stream common-water-mass balances, plus actual photographic chemical/waste scope outside complete suppliers. | `itu-l1410-2024` |\n| vr_claims | Handoff and claims | Actual contract handoff/version/receipt metadata does not prove programme/film adoption, broadcast, audience attention, editorial truth or legal/scientific approval. Optional downstream use needs its own scope/evidence; annual throughput is not full cohort lifecycle. Unverified identities, historical resources or future support stay explicit gaps; no confidential source/story payload required. | `unsd-cpc3-2025`; `itu-l1410-2024`; `iptc-newsml-g2-235` |\n\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| vr_profile | Qualified contract function | Require homogeneous actual customer/function/coverage/quality/version/rights/extent/term and fixed1 Item(s), explicit C/P_C or W and positive finite actual count D. No interchange among assignment, original, supplied item, feed, licence, transmission, adoption, broadcast/film output or audience. Bare IP/digital labels do not establish84420. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| vr_closure | Actual performance and support | Require true performance/outcomes for every complete-C member and actual mandatory support closure; cutoff/order/invoice close/forecast/supplied LCI is insufficient. Negative/unused results fulfil only their actual effort-based contract; specified copy/adoption promises need actual evidence. Failed/rejected/unselected work remains. Model equipment EOL is separate inventory accounting. | `itu-l1410-2024` |\n| vr_conservation | Historical and calendar resources | Require true W_prod,c/raw Y_c equipment/power/travel/material/capital/EOL before conserved alpha. Reconcile complete beneficiaries, annual-subset/carry/failure/residuals and all request-free holding/storage/idle pools into unit numerators. No whole original per resend/year or material unresolved share silently omitted from completeness. | `itu-l1410-2024` |\n| vr_units | Finite once-only quantities | All quantities/fractions finite; used D, reference-year/life/reuse/support windows, densities/conversions, occupancy/all-use/load denominators positive finite; fractions in[0,1]. Check native supplier unit/stage/occupancy, paper/film mass and once-only attribution/normalization, capital freight versus direct dispatch/repair and alternative modeled EOL/actual disposal. Zero/unknown D permits totals only. | `itu-l1410-2024` |\n| vr_releases | Actual emissions and materials | Include actual physical releases irrespective of permission/compliance, with species/quantity/receiving compartment. Unknown amount/compartment unresolved, not zero/default freshwater. Check full refrigerant equipment/storage/precharge and per-stream common-water-mass balances, plus actual photographic chemical/waste scope outside complete suppliers. | `itu-l1410-2024` |\n| vr_claims | Handoff and claims | Actual contract handoff/version/receipt metadata does not prove programme/film adoption, broadcast, audience attention, editorial truth or legal/scientific approval. Optional downstream use needs its own scope/evidence; annual throughput is not full cohort lifecycle. Unverified identities, historical resources or future support stay explicit gaps; no confidential source/story payload required. | `unsd-cpc3-2025`; `itu-l1410-2024`; `iptc-newsml-g2-235` |\n| verify_stock_transfers | calc_materials | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. | `unsd-cpc3-2025`; `itu-l1410-2024`; `iptc-newsml-g2-235` |\n\n\n"
       headings:
         - kind: "heading"
           span:
@@ -2832,11 +2839,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 161178
+              offset: 161662
               line: 1738
               column: 1
             end:
-              offset: 161200
+              offset: 161684
               line: 1738
               column: 23
           text: "## 9. Validation Rules"
@@ -3077,81 +3084,94 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "vr_profile"
       identity_kind: "explicit"
-      unit_id: "normative_161178"
+      unit_id: "normative_161662"
       source_span:
         start:
-          offset: 161273
+          offset: 161757
           line: 1742
           column: 1
         end:
-          offset: 161699
+          offset: 162183
           line: 1742
           column: 427
     - pointer: "/validation_rules/1"
       rule_id: "vr_closure"
       identity_kind: "explicit"
-      unit_id: "normative_161178"
+      unit_id: "normative_161662"
       source_span:
         start:
-          offset: 161700
+          offset: 162184
           line: 1743
           column: 1
         end:
-          offset: 162156
+          offset: 162640
           line: 1743
           column: 457
     - pointer: "/validation_rules/2"
       rule_id: "vr_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_161178"
+      unit_id: "normative_161662"
       source_span:
         start:
-          offset: 162157
+          offset: 162641
           line: 1744
           column: 1
         end:
-          offset: 162572
+          offset: 163056
           line: 1744
           column: 416
     - pointer: "/validation_rules/3"
       rule_id: "vr_units"
       identity_kind: "explicit"
-      unit_id: "normative_161178"
+      unit_id: "normative_161662"
       source_span:
         start:
-          offset: 162573
+          offset: 163057
           line: 1745
           column: 1
         end:
-          offset: 163043
+          offset: 163527
           line: 1745
           column: 471
     - pointer: "/validation_rules/4"
       rule_id: "vr_releases"
       identity_kind: "explicit"
-      unit_id: "normative_161178"
+      unit_id: "normative_161662"
       source_span:
         start:
-          offset: 163044
+          offset: 163528
           line: 1746
           column: 1
         end:
-          offset: 163466
+          offset: 163950
           line: 1746
           column: 423
     - pointer: "/validation_rules/5"
       rule_id: "vr_claims"
       identity_kind: "explicit"
-      unit_id: "normative_161178"
+      unit_id: "normative_161662"
       source_span:
         start:
-          offset: 163467
+          offset: 163951
           line: 1747
           column: 1
         end:
-          offset: 163959
+          offset: 164443
           line: 1747
           column: 493
+    - pointer: "/validation_rules/6"
+      rule_id: "verify_stock_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_161662"
+      source_span:
+        start:
+          offset: 164444
+          line: 1748
+          column: 1
+        end:
+          offset: 164662
+          line: 1748
+          column: 219
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -3191,14 +3211,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_161178"
+      unit_id: "normative_161662"
       source_span:
         start:
-          offset: 161178
+          offset: 161662
           line: 1738
           column: 1
         end:
-          offset: 161200
+          offset: 161684
           line: 1738
           column: 23
 projection_metadata:
@@ -3208,5 +3228,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:68005945f7295f6fc24f429a7e0228859d2340bf0858b2ae7a555de98d0c749e"
-  generated_content_sha256: "sha256:12835f2bc5cfdbc4abee4432496ae3ee2abf20a53aceb3910b087d5778f7b456"
+    sha256: "sha256:a9a359bdcb626bf0c982f8de4617306e4d5976de0407b2fc44fa564bcebd68fc"
+  generated_content_sha256: "sha256:de3225bb795ae7019016899dfc4c462d2c2b3b2ad472ab8f88109e159ec5c5d5"

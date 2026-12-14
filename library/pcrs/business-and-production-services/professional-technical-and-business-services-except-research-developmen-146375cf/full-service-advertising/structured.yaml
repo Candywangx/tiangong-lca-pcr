@@ -563,7 +563,7 @@ dataset_production:
       process_id: "plan"
       flow_role: "paper_stock"
       record_type: "foreground_record"
-      raw_fields: "batch/grade; measured sheet mass; actual physical opening; receipts; use; irreversible unused loss; returns; closing; original N0; consumed history; finalized manufacture; remaining R or V; each fate; Q; supplier S"
+      raw_fields: "batch/grade; measured sheet mass; actual physical opening; receipts; use; irreversible unused loss; returns; closing; original N0; consumed history; finalized manufacture; remaining R or V; each fate; Q; supplier S Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
       collection_method: "Calibrated weighing and stock movement records by original lot; separate paid status, physical consumption and manufacture posting. Mandatory aggregation calculation: calc_stock eligible consumed plus loss or carried vector per reference flow"
       unit: "kg"
       frequency: "each event and period close"
@@ -575,7 +575,7 @@ dataset_production:
       process_id: "execute"
       flow_role: "printed_poster"
       record_type: "foreground_record"
-      raw_fields: "supplier; dimensions; measured grammage; paper/ink/finish identity; physical opening; delivered/accepted/rejected counts; use; irreversible unused loss; returned/closing counts; measured per-copy mass; manufacture stage and prior native/carried/posted history; supplier S; embedded reject inclusions; cohort Q"
+      raw_fields: "supplier; dimensions; measured grammage; paper/ink/finish identity; physical opening; delivered/accepted/rejected counts; use; irreversible unused loss; returned/closing counts; measured per-copy mass; manufacture stage and prior native/carried/posted history; supplier S; embedded reject inclusions; cohort Q Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
       collection_method: "Reconcile purchase specification, supplier production and delivery acceptance; retain finished-product boundary and original reject responsibility. Mandatory aggregation calculation: Eligible finished input count per reference flow; calc_cohort"
       unit: "Item(s)"
       frequency: "each event and period close"
@@ -733,7 +733,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_stock
       applies_to: "paper_stock, paper_waste, printed_poster, poster_waste"
-      rule: "Opening+receipts=use+irreversible_unused_loss+returns+closing; each stage native eligible amount=unexpanded use+unexpanded irreversible unused loss; carried manufacture vector follows applicable consumed/lost fraction once. Do not infer air fate."
+      rule: "Opening+receipts+unused transfers in=unused transfers out+use+irreversible_unused_loss+returns+closing; each stage native eligible amount=unexpanded use+unexpanded irreversible unused loss; carried manufacture vector follows applicable consumed/lost fraction once. Do not infer air fate.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary."
       inputs:
         - "physical opening"
         - receipts
@@ -813,6 +813,11 @@ validation_rules:
     rule: "Check each onsite/transit/operator compartment, original Q, completion evidence, pending versions and unique settlement keys; actual incremental records replace matched forecasts only once."
     source_ids:
       - ghg-product-2011
+  - rule_id: verify_stock_transfers
+    applies_to: "calc_stock"
+    rule: "Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses."
+    source_ids:
+      - ghg-product-2011
 published_dataset_profile:
   dataset_role: "secondary_dataset; background_dataset only after applicable review and qualification"
   downstream_use: "Specified comparable service inputs with matched functional qualifiers and boundaries"
@@ -832,7 +837,7 @@ data_sources:
     used_for: "General service reference, boundary disclosure and allocation principles; detailed ledgers are candidate authored extension"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:67be59fa2c5b5bcb0b5b9e53df514e6cf1d16ff0de94354954d984a71d7b583a"
+  source_sha256: "sha256:f1d3c5821ed576b24f8e732187d15c5be74406f22a422b65c7fd81ed4fb6a48c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5626"
@@ -931,18 +936,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49821"
+    - unit_id: "normative_50462"
       family: "validation"
       span:
         start:
-          offset: 49821
+          offset: 50462
           line: 456
           column: 1
         end:
-          offset: 50939
-          line: 465
+          offset: 51755
+          line: 466
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | campaign_output | Require every qualifier, finite positive original Q and exactly 1 Item(s) reference; do not replace service with impressions or sales. | ghg-product-2011 |\n| v_ledgers | all ledgers | Reject nonfinite/negative physical states, excess draws, nonclosing histories, duplicated stages, unsupported supplier S and forecasts counted as actual. Signed vector components may be negative but finite and conserved. | ghg-product-2011 |\n| v_coverage | all processes | Record accepted inputs, performed/skipped checks, findings, manual-review conditions and gaps. Blank UUIDs, unknown fate or missing actual resource routes prevent claiming complete inventory; no automated check establishes scientific or translation approval. | ghg-product-2011 |\n| v_custody | waste and finite duties | Check each onsite/transit/operator compartment, original Q, completion evidence, pending versions and unique settlement keys; actual incremental records replace matched forecasts only once. | ghg-product-2011 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | campaign_output | Require every qualifier, finite positive original Q and exactly 1 Item(s) reference; do not replace service with impressions or sales. | ghg-product-2011 |\n| v_ledgers | all ledgers | Reject nonfinite/negative physical states, excess draws, nonclosing histories, duplicated stages, unsupported supplier S and forecasts counted as actual. Signed vector components may be negative but finite and conserved. | ghg-product-2011 |\n| v_coverage | all processes | Record accepted inputs, performed/skipped checks, findings, manual-review conditions and gaps. Blank UUIDs, unknown fate or missing actual resource routes prevent claiming complete inventory; no automated check establishes scientific or translation approval. | ghg-product-2011 |\n| v_custody | waste and finite duties | Check each onsite/transit/operator compartment, original Q, completion evidence, pending versions and unique settlement keys; actual incremental records replace matched forecasts only once. | ghg-product-2011 |\n| verify_stock_transfers | calc_stock | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. | ghg-product-2011 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -959,11 +964,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49821
+              offset: 50462
               line: 456
               column: 1
             end:
-              offset: 49843
+              offset: 50484
               line: 456
               column: 23
           text: "## 9. Validation Rules"
@@ -1126,55 +1131,68 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_49821"
+      unit_id: "normative_50462"
       source_span:
         start:
-          offset: 49916
+          offset: 50557
           line: 460
           column: 1
         end:
-          offset: 50105
+          offset: 50746
           line: 460
           column: 190
     - pointer: "/validation_rules/1"
       rule_id: "v_ledgers"
       identity_kind: "explicit"
-      unit_id: "normative_49821"
+      unit_id: "normative_50462"
       source_span:
         start:
-          offset: 50106
+          offset: 50747
           line: 461
           column: 1
         end:
-          offset: 50375
+          offset: 51016
           line: 461
           column: 270
     - pointer: "/validation_rules/2"
       rule_id: "v_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_49821"
+      unit_id: "normative_50462"
       source_span:
         start:
-          offset: 50376
+          offset: 51017
           line: 462
           column: 1
         end:
-          offset: 50686
+          offset: 51327
           line: 462
           column: 311
     - pointer: "/validation_rules/3"
       rule_id: "v_custody"
       identity_kind: "explicit"
-      unit_id: "normative_49821"
+      unit_id: "normative_50462"
       source_span:
         start:
-          offset: 50687
+          offset: 51328
           line: 463
           column: 1
         end:
-          offset: 50937
+          offset: 51578
           line: 463
           column: 251
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_stock_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_50462"
+      source_span:
+        start:
+          offset: 51579
+          line: 464
+          column: 1
+        end:
+          offset: 51753
+          line: 464
+          column: 175
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1214,14 +1232,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49821"
+      unit_id: "normative_50462"
       source_span:
         start:
-          offset: 49821
+          offset: 50462
           line: 456
           column: 1
         end:
-          offset: 49843
+          offset: 50484
           line: 456
           column: 23
 projection_metadata:
@@ -1231,5 +1249,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:67be59fa2c5b5bcb0b5b9e53df514e6cf1d16ff0de94354954d984a71d7b583a"
-  generated_content_sha256: "sha256:e2af4766f451fbd0e1b0cae8fed93d057c9f03e5b7d1a1a409e4e5aa90fcca03"
+    sha256: "sha256:f1d3c5821ed576b24f8e732187d15c5be74406f22a422b65c7fd81ed4fb6a48c"
+  generated_content_sha256: "sha256:3069254903ab6bb089f6d4d5123c177883b860c8008afa93f871429e668dbc11"

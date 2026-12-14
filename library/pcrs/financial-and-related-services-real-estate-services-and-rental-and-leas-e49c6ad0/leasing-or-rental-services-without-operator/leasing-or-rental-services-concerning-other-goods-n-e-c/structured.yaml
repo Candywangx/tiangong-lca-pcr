@@ -971,7 +971,7 @@ dataset_production:
       process_id: "care"
       flow_role: "turnover utilities, chemicals, parts, emissions and losses"
       record_type: "measured and documentary records"
-      raw_fields: "event/object IDs; risk category; validated device instructions; chemical/SDS lot and active fractions; opening/receipt/consumed/lost/closing stocks and prior posts; water volume/density; kWh; replacement mass/count; species emissions/recovery; actual beneficiaries; fresh external water; inherited water lot/prior-posted and unposted supply vector; unused clean-return quantity and transferred responsibility; dirty-discharge water component; internal reuse; evaporation; closing clean stock"
+      raw_fields: "event/object IDs; risk category; validated device instructions; chemical/SDS lot and active fractions; opening/receipt/consumed/lost/closing stocks and prior posts; water volume/density; kWh; replacement mass/count; species emissions/recovery; actual beneficiaries; fresh external water; inherited water lot/prior-posted and unposted supply vector; unused clean-return quantity and transferred responsibility; dirty-discharge water component; internal reuse; evaporation; closing clean stock Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
       collection_method: "Weigh ingredients/parts and losses, read calibrated meters; reconcile actual recipe, manufacturer compatibility and cleaning acceptance; exhaust sampling or validated species mass balance; no assumed disinfectant route; distinguish water-meter external crossings from internal reuse and dirty outflow; trace unused-return responsibility without wastewater supply credit Mandatory derivation and reconciliation before delivery: Assign event beneficiaries before normalization; stock_ledger; already-posted lots separated; emissions species balance; native amount/Q; water_supply_ledger separates physical water and upstream posting ledgers Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
       unit: "kg by ingredient; Item(s) by article; m3 with density kg/m3; kWh→MJ; kg ethanol"
       frequency: "Each event and period close"
@@ -983,7 +983,7 @@ dataset_production:
       process_id: "care"
       flow_role: "Reusable/long-lived care component and event-consumable distinction"
       record_type: "component-native lifetime and event records"
-      raw_fields: "component ID/material/configuration; reuse justification or event-consumable flag; original N0_c; supplier R_c/unit/U_Rc/included scope; prior native n_hist_c and expanded vector; remaining n_rem_c/vector; phase dates; compatible remaining K_c/unit and validated driver; every beneficiary/event/Q_c; failed/idle responsibility; revisions; retirement residual; stock lot already-posted/unposted portions"
+      raw_fields: "component ID/material/configuration; reuse justification or event-consumable flag; original N0_c; supplier R_c/unit/U_Rc/included scope; prior native n_hist_c and expanded vector; remaining n_rem_c/vector; phase dates; compatible remaining K_c/unit and validated driver; every beneficiary/event/Q_c; failed/idle responsibility; revisions; retirement residual; stock lot already-posted/unposted portions Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
       collection_method: "Read original component supplier and historical posting evidence; inspect count or weigh net component; validate repeated-use capacity and native units; reconcile phases/all beneficiaries and retirement. If life evidence absent retain current event/stock treatment; never borrow cp_fleet history Mandatory derivation and reconciliation before delivery: care_component_ledger conserves N0_c and its vector across prior/current/remaining; use event stock path for consumables; allocated native amount divided once by original Q_c Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
       unit: "Item(s) or kg of that component; same native R_c unit; validated compatible capacity unit; Q_c Item(s)"
       frequency: "Each issue/repair/return, phase revision and retirement"
@@ -1019,7 +1019,7 @@ dataset_production:
       process_id: "logistics"
       flow_role: "loaded/empty legs and actual packaging"
       record_type: "measured and documentary records"
-      raw_fields: "leg/vehicle ID; loaded and empty odometers; cargo net mass; failed visits; co-load beneficiary shares; supplier R and included-empty/fuel scope; carton and LDPE masses; reusable packaging history; mode_complete or mode_split; complete supplier actual empty-leg inclusion; loaded-only exclusion; each native R and stage inventory; no duplicate fuel/travel boundary"
+      raw_fields: "leg/vehicle ID; loaded and empty odometers; cargo net mass; failed visits; co-load beneficiary shares; supplier R and included-empty/fuel scope; carton and LDPE masses; reusable packaging history; mode_complete or mode_split; complete supplier actual empty-leg inclusion; loaded-only exclusion; each native R and stage inventory; no duplicate fuel/travel boundary Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
       collection_method: "Reconcile dispatch, route GPS/odometer, weighbridge and return receipt; weigh packaging by polymer/material; independently check empty-leg native reference and exclusions; verify source-stage coverage against every loaded/empty leg before selecting one mode Mandatory derivation and reconciliation before delivery: transport_modes: mode_complete posts complete loaded service once and no separate empty burden; mode_split posts loaded-only m×d plus empty d/R_empty once; co-load shares sum1; packaging stock reconciliation; native attributed amounts/Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
       unit: "t; km; t·km; vehicle·km; kg; supplier R unit"
       frequency: "Each event and period close"
@@ -1066,7 +1066,7 @@ dataset_production:
         - ghg-product-2011
     - id: stock_ledger
       applies_to: "detergent; ethanol; cloth; ferrule; string; battery; carton; film"
-      rule: "Opening+receipts=consumption+irreversible loss+closing+returns by lot/unit. Separate already-posted and unposted portions and carried vectors; only current consumption/loss of unposted manufacture is new burden. Reusable battery/cloth uses its own original quantity/history/capacity ledger; no repeated manufacture."
+      rule: "Opening+receipts+unused transfers in=unused transfers out+consumption+irreversible loss+closing+returns by lot/unit. Separate already-posted and unposted portions and carried vectors; only current consumption/loss of unposted manufacture is new burden. Reusable battery/cloth uses its own original quantity/history/capacity ledger; no repeated manufacture.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary."
       inputs:
         - opening
         - receipts
@@ -1242,6 +1242,12 @@ validation_rules:
     source_ids:
       - rhs-houseplants
       - cdc-equipment-2008
+  - rule_id: verify_stock_transfers
+    applies_to: "foreground_dataset_conformance"
+    rule: "Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses."
+    source_ids:
+      - rhs-houseplants
+      - cdc-equipment-2008
 published_dataset_profile:
   dataset_role: "Site/period/function-stratum-specific product-service inventory"
   downstream_use: "secondary_dataset; background_dataset"
@@ -1273,7 +1279,7 @@ data_sources:
     used_for: "Extended-aeration activated-sludge process, clarification and supplier-stage description only; no numerical design/life/efficiency factor adopted, actual wastewater acceptance, current law or clinical efficacy established"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c95f6f8ad9d85a73feff6d3143f71713de459b726059615d1ca915b1a0210a97"
+  source_sha256: "sha256:cfe0cb7dbdc7ed86dcbe55211d1d6c36eb707f53ed53e1258a78d8ab8d124f42"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5710"
@@ -1372,18 +1378,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_90879"
+    - unit_id: "normative_91677"
       family: "validation"
       span:
         start:
-          offset: 90879
+          offset: 91677
           line: 1008
           column: 1
         end:
-          offset: 92352
-          line: 1018
+          offset: 93335
+          line: 1019
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_scope | Reject missing functional strata/configuration/performance/hygiene qualifiers or unsupported equivalence; absence of a listed example does not exclude the actual category. | `un-cpc3-2025` |\n| validate_basis | Require Q>0, accepted H and timestamp closure; output1 Item(s), native property/unit and supplier R compatible. All row protocols must belong to their process; allocate before expansion and normalize once. | `ghg-product-2011` |\n| validate_history | Check N0/R, prior posts, phase/capacity/beneficiary histories, conserved revisions and retirement residual, including idle/failed burden. Consumed/lost stock distinguishes already-posted versus carried vectors; no repeated manufacture or uncharged irreversible loss. | `ghg-product-2011` |\n| validate_custody | Check waste generation/storage/dispatch/receipt/completion and original Q; completion evidence governs actual treatment. Separate pending scenarios and version actual replacement/delta once; lifetime obligation only with independent native L0/R and matched history/capacity. | `ghg-product-2011` |\n| validate_routes | Check actual plant/medical chemistry and maker/operator route evidence, species-specific emission models and native empty-vehicle travel. Blank UUIDs and missing ranges/source scopes remain unresolved and prevent claiming complete conformance. | `rhs-houseplants`; `cdc-equipment-2008` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_scope | Reject missing functional strata/configuration/performance/hygiene qualifiers or unsupported equivalence; absence of a listed example does not exclude the actual category. | `un-cpc3-2025` |\n| validate_basis | Require Q>0, accepted H and timestamp closure; output1 Item(s), native property/unit and supplier R compatible. All row protocols must belong to their process; allocate before expansion and normalize once. | `ghg-product-2011` |\n| validate_history | Check N0/R, prior posts, phase/capacity/beneficiary histories, conserved revisions and retirement residual, including idle/failed burden. Consumed/lost stock distinguishes already-posted versus carried vectors; no repeated manufacture or uncharged irreversible loss. | `ghg-product-2011` |\n| validate_custody | Check waste generation/storage/dispatch/receipt/completion and original Q; completion evidence governs actual treatment. Separate pending scenarios and version actual replacement/delta once; lifetime obligation only with independent native L0/R and matched history/capacity. | `ghg-product-2011` |\n| validate_routes | Check actual plant/medical chemistry and maker/operator route evidence, species-specific emission models and native empty-vehicle travel. Blank UUIDs and missing ranges/source scopes remain unresolved and prevent claiming complete conformance. | `rhs-houseplants`; `cdc-equipment-2008` |\n| verify_stock_transfers | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. | `rhs-houseplants`; `cdc-equipment-2008` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1400,11 +1406,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 90879
+              offset: 91677
               line: 1008
               column: 1
             end:
-              offset: 90901
+              offset: 91699
               line: 1008
               column: 23
           text: "## 9. Validation Rules"
@@ -1541,68 +1547,81 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_90879"
+      unit_id: "normative_91677"
       source_span:
         start:
-          offset: 90955
+          offset: 91753
           line: 1012
           column: 1
         end:
-          offset: 91164
+          offset: 91962
           line: 1012
           column: 210
     - pointer: "/validation_rules/1"
       rule_id: "validate_basis"
       identity_kind: "explicit"
-      unit_id: "normative_90879"
+      unit_id: "normative_91677"
       source_span:
         start:
-          offset: 91165
+          offset: 91963
           line: 1013
           column: 1
         end:
-          offset: 91412
+          offset: 92210
           line: 1013
           column: 248
     - pointer: "/validation_rules/2"
       rule_id: "validate_history"
       identity_kind: "explicit"
-      unit_id: "normative_90879"
+      unit_id: "normative_91677"
       source_span:
         start:
-          offset: 91413
+          offset: 92211
           line: 1014
           column: 1
         end:
-          offset: 91723
+          offset: 92521
           line: 1014
           column: 311
     - pointer: "/validation_rules/3"
       rule_id: "validate_custody"
       identity_kind: "explicit"
-      unit_id: "normative_90879"
+      unit_id: "normative_91677"
       source_span:
         start:
-          offset: 91724
+          offset: 92522
           line: 1015
           column: 1
         end:
-          offset: 92042
+          offset: 92840
           line: 1015
           column: 319
     - pointer: "/validation_rules/4"
       rule_id: "validate_routes"
       identity_kind: "explicit"
-      unit_id: "normative_90879"
+      unit_id: "normative_91677"
       source_span:
         start:
-          offset: 92043
+          offset: 92841
           line: 1016
           column: 1
         end:
-          offset: 92350
+          offset: 93148
           line: 1016
           column: 308
+    - pointer: "/validation_rules/5"
+      rule_id: "verify_stock_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_91677"
+      source_span:
+        start:
+          offset: 93149
+          line: 1017
+          column: 1
+        end:
+          offset: 93333
+          line: 1017
+          column: 185
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1714,14 +1733,14 @@ normative_context:
           column: 381
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_90879"
+      unit_id: "normative_91677"
       source_span:
         start:
-          offset: 90879
+          offset: 91677
           line: 1008
           column: 1
         end:
-          offset: 90901
+          offset: 91699
           line: 1008
           column: 23
 projection_metadata:
@@ -1731,5 +1750,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c95f6f8ad9d85a73feff6d3143f71713de459b726059615d1ca915b1a0210a97"
-  generated_content_sha256: "sha256:2a6495865dc7996340913d6cead01f835e9263e39da3b37a37717e380828e1a8"
+    sha256: "sha256:cfe0cb7dbdc7ed86dcbe55211d1d6c36eb707f53ed53e1258a78d8ab8d124f42"
+  generated_content_sha256: "sha256:559d8be64d2061e13ac2afd837c9ed7f925a9767f1117f5a54b9c44b448274e9"

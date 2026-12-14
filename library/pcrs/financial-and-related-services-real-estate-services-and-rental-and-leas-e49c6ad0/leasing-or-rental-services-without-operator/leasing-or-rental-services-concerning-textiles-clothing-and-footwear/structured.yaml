@@ -949,7 +949,7 @@ dataset_production:
       process_id: "p_clean"
       flow_role: "each named utility, chemical, waste and PCE emission"
       record_type: "batch, SDS, solvent and discharge ledger"
-      raw_fields: "batch_id; process technology; article_ids and original events Q_g; dry textile kg and weighed state; kWh; water m3; steam MJ/state/condensate; chemical_id/SDS/concentration; opening/in/out/closing stock kg; internal solvent recovery kg; PCE in exhaust, wastewater, filters, residues and retained articles; emission compartment; waste generation/storage/dispatch; repeat and failed batches"
+      raw_fields: "batch_id; process technology; article_ids and original events Q_g; dry textile kg and weighed state; kWh; water m3; steam MJ/state/condensate; chemical_id/SDS/concentration; opening/in/out/closing stock kg; internal solvent recovery kg; PCE in exhaust, wastewater, filters, residues and retained articles; emission compartment; waste generation/storage/dispatch; repeat and failed batches Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
       collection_method: "Use batch/process-line submeter, calibrated scales and actual operator/SDS route records; chemical balance includes retained stock and losses. Validate species-specific air mass by sampling or closure with uncertainty. Footwear/jewellery/wig methods require actual material-compatible operator evidence; no assumed treatment efficacy. Mandatory derivation and reconciliation before delivery: consumable_stock, cleaning_bridge, solvent_balance and waste_link; normalize_once only after allocation Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
       unit: "kg; m3; MJ; kWh; event mapping"
       frequency: "every batch and stock period"
@@ -961,7 +961,7 @@ dataset_production:
       process_id: "p_repair"
       flow_role: "thread, outsole and adhesive; additional actual materials"
       record_type: "repair order and component stock"
-      raw_fields: "asset_id; work_order; component/material/SDS; before/after condition; kg fresh, recovered, applied, lost and retained; utilities; affected beneficiaries; supplier coverage"
+      raw_fields: "asset_id; work_order; component/material/SDS; before/after condition; kg fresh, recovered, applied, lost and retained; utilities; affected beneficiaries; supplier coverage Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
       collection_method: "Weigh actual applied and lost material with issue/return records; inspect repair outcome and added future capacity independently; record actual energy as separate cards when not already in meters. Mandatory derivation and reconciliation before delivery: direct order or pool_share; consumable_stock; normalize_once; prospectively revised asset capacity conserves remaining burden Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
       unit: "kg; measured repair duty"
       frequency: "each repair"
@@ -973,7 +973,7 @@ dataset_production:
       process_id: "p_transport"
       flow_role: "freight, passenger travel, cover and box"
       record_type: "trip, consignment and packaging stock"
-      raw_fields: "consignment and leg_id; asset/event link and matched Q; loaded packed tonnes and loaded-leg km; separately measured empty-leg e_ev in vehicle-km; actual vehicle class/powertrain; supplier R_tkm/V_tkm and exact empty/load-factor coverage; R_ev/V_ev native reference and coverage; causal linked jobs, failed/idle responsibility and shares; alternative expanded actual empty-leg inventory and its unit/stage coverage; mode; occupancy; trip purpose; all cargo; packaging material kg; opening stock and previous postings; reusable remaining capacity"
+      raw_fields: "consignment and leg_id; asset/event link and matched Q; loaded packed tonnes and loaded-leg km; separately measured empty-leg e_ev in vehicle-km; actual vehicle class/powertrain; supplier R_tkm/V_tkm and exact empty/load-factor coverage; R_ev/V_ev native reference and coverage; causal linked jobs, failed/idle responsibility and shares; alternative expanded actual empty-leg inventory and its unit/stage coverage; mode; occupancy; trip purpose; all cargo; packaging material kg; opening stock and previous postings; reusable remaining capacity Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
       collection_method: "Weigh each loaded consignment and log every loaded/empty leg. Inspect supplier tonne-km reference and its actual empty-return/load-factor boundary before selecting disjoint empty scope. For separately modelled empty legs, measure vehicle-km and prove the dispatch/return linkage to all causal jobs, including failed/cancelled or responsible idle jobs; justify same-unit duty weights by route/dispatch evidence. Survey customer mode/distance with purpose attribution; weigh packaging issue/return/loss. No default distance, occupancy or empty-leg share. Mandatory derivation and reconciliation before delivery: transport_bridge; consumable_stock or asset_phase for disjoint reusable lots; normalize_once Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
       unit: "tkm; vehicle-km; passenger-km; kg"
       frequency: "each trip and issue/return"
@@ -1019,7 +1019,7 @@ dataset_production:
       source_ids: []
     - id: consumable_stock
       applies_to: "chemical, repair and packaging rows"
-      rule: "New-stock native use=opening+fresh receipts-closing-returned; allocate actual applied plus irreversible loss, not gross circulated solvent. Inherited stock carries separate posted and unposted-vector portions: recognize the unposted used/lost portion once, never fresh manufacture again. Reconcile opening+in=closing+applied+irreversible loss+returns at the same concentration/state."
+      rule: "New-stock native use=opening+fresh receipts+unused transfers in-closing-returned-unused transfers out; allocate actual applied plus irreversible loss, not gross circulated solvent. Inherited stock carries separate posted and unposted-vector portions: recognize the unposted used/lost portion once, never fresh manufacture again. Reconcile opening+fresh receipts+unused transfers in=closing+unused transfers out+applied+irreversible loss+returns at the same concentration/state.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary."
       inputs:
         - "stock and concentration records"
         - cp_clean
@@ -1164,6 +1164,13 @@ validation_rules:
       - jrc-textiles-2017
       - jrc-footwear-2015
       - epa-ap42-dryclean
+  - rule_id: verify_stock_transfers
+    applies_to: "consumable_stock"
+    rule: "Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses."
+    source_ids:
+      - jrc-textiles-2017
+      - jrc-footwear-2015
+      - epa-ap42-dryclean
 published_dataset_profile:
   dataset_role: "Foreground lifecycle package for a qualified operational rental stratum; observed and prospective separate"
   downstream_use: "secondary_dataset; background_dataset"
@@ -1195,7 +1202,7 @@ data_sources:
     used_for: "Historical conditional PCE cleaning/recovery/residue/filter/air pathways only; no emission factors, all-input-evaporates assumption or current regulatory conclusion"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e41a340338fa6cd53cbfbf57f31a9a8faaa51e58e474f01096a24c142bd07d08"
+  source_sha256: "sha256:b5ebcc17471eb6ac6172c5ef0b93990325c825f617448b201953d537d40bf56a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5123"
@@ -1294,18 +1301,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_71368"
+    - unit_id: "normative_72219"
       family: "validation"
       span:
         start:
-          offset: 71368
+          offset: 72219
           line: 916
           column: 1
         end:
-          offset: 74039
-          line: 927
+          offset: 75110
+          line: 928
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | Reference and functional equivalence | Require exact stratum, item/pair composition, size/fit, condition, material/cleaning acceptance and event duration D, unique service output link, finite Q>0 and reconciliation of cancellations, repeats, substitutions and partial failures. Never compare unequal shoes/jewellery/garments or silently convert annual availability into events. | ghg-product-2011 |\n| v_atomic | Every actual exchange | Every card has one physical exchange, owner process, direction/type, native unit, protocol, occurrence evidence and verified UUID/support or an exact unresolved identity. Real extra routes require specific cards and full protocols; neither an example list nor blank UUID establishes completeness. |  |\n| v_conserve | Allocation and stock | Verify original N0/R, phase opening f/C, historical versus phase postings and residual conservation; all beneficiary/idle/failed duties close. Check inherited stock prior postings, carried vector and irreversible unused loss. Test positive, zero-output and early retirement cases; missing capacity or residual responsibility remains unresolved. |  |\n| v_chemistry | Cleaning, repair and emissions | Reconcile every chemical formulation and solvent compartment with uncertainty and material-compatible actual route; do not claim shoe/accessory cleaning/disinfection efficacy from JRC or EPA. Confirm separate supplier/process coverage, energy units and batch-event bridge. Every emitted species needs its own measured/model basis; missing refrigerant/combustion routes remain gaps. | epa-ap42-dryclean |\n| v_treatment | Waste and treatment horizon | Reconcile generated/stored/dispatched/received/completed separately and preserve original Q_g. Verify actual operator chemistry/technology/completion; pending/scenario is visible. Independent lifetime obligations need L0/R and phase history; actual/scenario replacement must close original beneficiary totals without double posting. No generic recycling/landfill default or automatic credit. |  |\n| v_limits | Evidence and release readiness | Disclose unresolved service identity, non-electricity flow/support identities, actual cleaning/treatment/infrastructure evidence and future-life uncertainty. Historical JRC procurement/proposal text and EPA process chapter are bounded decomposition evidence, not current law, universal lifespan, emission factors or environmental superiority. A mechanically successful projection/check does not approve methodology or translation. | jrc-textiles-2017, jrc-footwear-2015, epa-ap42-dryclean |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | Reference and functional equivalence | Require exact stratum, item/pair composition, size/fit, condition, material/cleaning acceptance and event duration D, unique service output link, finite Q>0 and reconciliation of cancellations, repeats, substitutions and partial failures. Never compare unequal shoes/jewellery/garments or silently convert annual availability into events. | ghg-product-2011 |\n| v_atomic | Every actual exchange | Every card has one physical exchange, owner process, direction/type, native unit, protocol, occurrence evidence and verified UUID/support or an exact unresolved identity. Real extra routes require specific cards and full protocols; neither an example list nor blank UUID establishes completeness. |  |\n| v_conserve | Allocation and stock | Verify original N0/R, phase opening f/C, historical versus phase postings and residual conservation; all beneficiary/idle/failed duties close. Check inherited stock prior postings, carried vector and irreversible unused loss. Test positive, zero-output and early retirement cases; missing capacity or residual responsibility remains unresolved. |  |\n| v_chemistry | Cleaning, repair and emissions | Reconcile every chemical formulation and solvent compartment with uncertainty and material-compatible actual route; do not claim shoe/accessory cleaning/disinfection efficacy from JRC or EPA. Confirm separate supplier/process coverage, energy units and batch-event bridge. Every emitted species needs its own measured/model basis; missing refrigerant/combustion routes remain gaps. | epa-ap42-dryclean |\n| v_treatment | Waste and treatment horizon | Reconcile generated/stored/dispatched/received/completed separately and preserve original Q_g. Verify actual operator chemistry/technology/completion; pending/scenario is visible. Independent lifetime obligations need L0/R and phase history; actual/scenario replacement must close original beneficiary totals without double posting. No generic recycling/landfill default or automatic credit. |  |\n| v_limits | Evidence and release readiness | Disclose unresolved service identity, non-electricity flow/support identities, actual cleaning/treatment/infrastructure evidence and future-life uncertainty. Historical JRC procurement/proposal text and EPA process chapter are bounded decomposition evidence, not current law, universal lifespan, emission factors or environmental superiority. A mechanically successful projection/check does not approve methodology or translation. | jrc-textiles-2017, jrc-footwear-2015, epa-ap42-dryclean |\n| verify_stock_transfers | consumable_stock | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. | jrc-textiles-2017, jrc-footwear-2015, epa-ap42-dryclean |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1322,11 +1329,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 71368
+              offset: 72219
               line: 916
               column: 1
             end:
-              offset: 71390
+              offset: 72241
               line: 916
               column: 23
           text: "## 9. Validation Rules"
@@ -1489,81 +1496,94 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_71368"
+      unit_id: "normative_72219"
       source_span:
         start:
-          offset: 71463
+          offset: 72314
           line: 920
           column: 1
         end:
-          offset: 71877
+          offset: 72728
           line: 920
           column: 415
     - pointer: "/validation_rules/1"
       rule_id: "v_atomic"
       identity_kind: "explicit"
-      unit_id: "normative_71368"
+      unit_id: "normative_72219"
       source_span:
         start:
-          offset: 71878
+          offset: 72729
           line: 921
           column: 1
         end:
-          offset: 72216
+          offset: 73067
           line: 921
           column: 339
     - pointer: "/validation_rules/2"
       rule_id: "v_conserve"
       identity_kind: "explicit"
-      unit_id: "normative_71368"
+      unit_id: "normative_72219"
       source_span:
         start:
-          offset: 72217
+          offset: 73068
           line: 922
           column: 1
         end:
-          offset: 72604
+          offset: 73455
           line: 922
           column: 388
     - pointer: "/validation_rules/3"
       rule_id: "v_chemistry"
       identity_kind: "explicit"
-      unit_id: "normative_71368"
+      unit_id: "normative_72219"
       source_span:
         start:
-          offset: 72605
+          offset: 73456
           line: 923
           column: 1
         end:
-          offset: 73057
+          offset: 73908
           line: 923
           column: 453
     - pointer: "/validation_rules/4"
       rule_id: "v_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_71368"
+      unit_id: "normative_72219"
       source_span:
         start:
-          offset: 73058
+          offset: 73909
           line: 924
           column: 1
         end:
-          offset: 73500
+          offset: 74351
           line: 924
           column: 443
     - pointer: "/validation_rules/5"
       rule_id: "v_limits"
       identity_kind: "explicit"
-      unit_id: "normative_71368"
+      unit_id: "normative_72219"
       source_span:
         start:
-          offset: 73501
+          offset: 74352
           line: 925
           column: 1
         end:
-          offset: 74037
+          offset: 74888
           line: 925
           column: 537
+    - pointer: "/validation_rules/6"
+      rule_id: "verify_stock_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_72219"
+      source_span:
+        start:
+          offset: 74889
+          line: 926
+          column: 1
+        end:
+          offset: 75108
+          line: 926
+          column: 220
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1675,14 +1695,14 @@ normative_context:
           column: 611
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_71368"
+      unit_id: "normative_72219"
       source_span:
         start:
-          offset: 71368
+          offset: 72219
           line: 916
           column: 1
         end:
-          offset: 71390
+          offset: 72241
           line: 916
           column: 23
 projection_metadata:
@@ -1692,5 +1712,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e41a340338fa6cd53cbfbf57f31a9a8faaa51e58e474f01096a24c142bd07d08"
-  generated_content_sha256: "sha256:7805993d2f66530283c5720b709266498b53abeb5d26d8b38584102fca87ad03"
+    sha256: "sha256:b5ebcc17471eb6ac6172c5ef0b93990325c825f617448b201953d537d40bf56a"
+  generated_content_sha256: "sha256:87b5d579017277bd9b21d7971eb9accdb5b417c2cf7e9b235de04e6844546115"

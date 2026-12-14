@@ -2468,7 +2468,7 @@ dataset_production:
       process_id: "preservation_custody_conservation_migration_reference_access"
       flow_role: "Actual consumable materials"
       record_type: "Stocks/formulations and bridges"
-      raw_fields: "repair paper/starch/detergent/toner/copy paper type; actual mass/dry fraction/area/grammage/kg per sheet; use/spoilage/duplex/carry; durable housing stock versus direct consumption; chemical/additive/waste scope; actual disposal or modeled cohort EOL"
+      raw_fields: "repair paper/starch/detergent/toner/copy paper type; actual mass/dry fraction/area/grammage/kg per sheet; use/spoilage/duplex/carry; durable housing stock versus direct consumption; chemical/additive/waste scope; actual disposal or modeled cohort EOL Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
       collection_method: "Actual material-specific treatment, not universal recipe/consumption. Paper sheets*area*grammage/1000 or measured kg/sheet; future cohort EOL versus actual-period waste alternatives, no double supply/stock allocation."
       unit: "kg; m2; g/m2; sheets"
       frequency: "Event/state and calendar reconciliation"
@@ -2738,7 +2738,7 @@ dataset_production:
         - nara-1571-2023
     - id: calc_materials
       applies_to: "Consumables and material EOL"
-      rule: "Use actual measured mass/stock/formulation for repair paper, starch, detergent, toner and copying paper outside complete supplies. Paper kg=actual sheets*area_m2*grammage_g_m2/1000 or evidenced kg/sheet; duplex/failed pages are not automatically sheet counts. Reconcile opening+receipts-closing-returns to use/spoilage/waste; dry/wet/additive/area bridges require actual composition/geometry. Durable housing on stock/life allocation is not also full direct consumption. Actual-period waste and modeled future EOL of cohort-consumed/delivered materials are alternatives for the same material/stage; do not call modeled future disposal current-year, add both or infer actual support fulfilment from that model. Missing other actual treatment chemicals/species/packaging need atomic rows or gaps. Allocate correct history/period/task contribution and D once."
+      rule: "Use actual measured mass/stock/formulation for repair paper, starch, detergent, toner and copying paper outside complete supplies. Paper kg=actual sheets*area_m2*grammage_g_m2/1000 or evidenced kg/sheet; duplex/failed pages are not automatically sheet counts. Reconcile opening+receipts+unused transfers in-closing-returns-unused transfers out to use/spoilage/waste; dry/wet/additive/area bridges require actual composition/geometry. Durable housing on stock/life allocation is not also full direct consumption. Actual-period waste and modeled future EOL of cohort-consumed/delivered materials are alternatives for the same material/stage; do not call modeled future disposal current-year, add both or infer actual support fulfilment from that model. Missing other actual treatment chemicals/species/packaging need atomic rows or gaps. Allocate correct history/period/task contribution and D once.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary."
       inputs:
         - cp_materials
         - "stocks/mass/formulation/sheets/area/grammage"
@@ -2804,6 +2804,13 @@ validation_rules:
       - ccsds-oais-2024
       - nara-holdings-maintenance-2024
       - nara-1571-2023
+  - rule_id: verify_stock_transfers
+    applies_to: "calc_materials"
+    rule: "Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses."
+    source_ids:
+      - ccsds-oais-2024
+      - nara-holdings-maintenance-2024
+      - nara-1571-2023
 published_dataset_profile:
   dataset_role: "Qualified finite archival preservation collection-period or completed bounded appraisal/ingest/intervention/access inventory with explicit period/history frame"
   downstream_use: "secondary_dataset; background_dataset"
@@ -2835,7 +2842,7 @@ data_sources:
     used_for: "NARA-specific facility/material-sensitivity/history/environment/energy and microclimate/loan context; not global temperature/humidity/pollution targets, building mass/life factors or evidence this archive complies"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ff5ed0230b52e9fbbb0a5ef60c7594a9a904931d4ef7e84462d42ef012067ad9"
+  source_sha256: "sha256:9b27dc59d138139d1259b4ba4e3e1376c9455382db7fa2bcade86931adad1db5"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8894"
@@ -2934,18 +2941,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_166662"
+    - unit_id: "normative_167146"
       family: "validation"
       span:
         start:
-          offset: 166662
+          offset: 167146
           line: 1757
           column: 1
         end:
-          offset: 170150
-          line: 1770
+          offset: 170866
+          line: 1771
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| vr_reference | Qualified finite period or task | Require one homogeneous declared archival function/collection extent trajectory/material/format/condition/quality/time and fixed1 Item(s), positive finite D and matched finite F/W or full bounded task C/P_C. Period units/tasks/objects/bytes/people are not equivalent. Permanent duty is not a completed lifecycle or infinite denominator. | `unsd-cpc3-2025`; `ccsds-oais-2024` |\n| vr_quality | Actual preservation and task evidence | Use actual period quality/conditions and real task outcomes/returns/support. No preservation success from storage capacity/checksum/invoice/complete supplier LCI alone. Full bounded C every member terminal, cutoff/unknown not failure/completion; permanent custody need not be closed as one event. Modeled resource life/EOL cannot prove future service. | `ccsds-oais-2024`; `nara-holdings-maintenance-2024` |\n| vr_custody | Custody and calendar completeness | Every no-request/zero-use space/climate/housing/storage/fixity/planning/idle pool enters conserved profile/other/unresolved totals and units. Access cannot hide custody; full accession-to-access claims require actual historical periods, while annual X/N is explicitly non-additive period intensity. Material unexplained shares/time or missing claimed history block complete coverage. | `itu-l1410-2024`; `nara-1571-2023` |\n| vr_history | Inherited boundary and preparation | Trace inherited holdings without treating prior creation numerically zero or remanufacturing each request. Actual in-scope archive-created historical Y_c uses true windows/resources/asset fractions before finite supported reuse. Check complete beneficiaries/carry/residuals and exact supplier/direct substitutions, no invented future retrievals or infinite useful life. | `ccsds-oais-2024`; `itu-l1410-2024` |\n| vr_units | Finite native physical quantities | All quantities/fractions finite; used D, year/life/reuse windows, densities/geometry/unit/occupancy/all-use/load denominators positive finite; shares in[0,1]. Keep native physical extents and digital byte/copy-time distinct. Actual/modeled asset/building/housing stock/life/area/mass, capital freight versus direct activities and EOL/disposal alternatives require evidence; once-only normalization. Zero/unknown D totals only. | `itu-l1410-2024`; `nara-1571-2023` |\n| vr_releases | Actual release completeness | Include actual unauthorized/accidental as well as authorized physical releases. Verify equipment/storage/precharge refrigerant balance and each water stream’s composition/condition-specific water mass, including actual cleaning/cooling/condensate. Unknown quantity/species/receiving compartment unresolved, never zero/default freshwater or all residual vapor. Actual additional chemicals/materials require atomic rows or gaps. | `nara-1571-2023` |\n| vr_claims | Claims and source limits | Do not claim OAIS/NARA/global climate conformity, whole archive/artifact lifetime, unrestricted access, human reading/person counts or scientific/legal approval from technical metadata or structural checks. OAIS digital functions and NARA institutional physical guidance have stated scope; finite-period service, bounded task and annual access views remain distinct. Unverified UUIDs, quality/history/support/resource gaps remain explicit. | `ccsds-oais-2024`; `nara-holdings-maintenance-2024`; `nara-1571-2023` |\n\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| vr_reference | Qualified finite period or task | Require one homogeneous declared archival function/collection extent trajectory/material/format/condition/quality/time and fixed1 Item(s), positive finite D and matched finite F/W or full bounded task C/P_C. Period units/tasks/objects/bytes/people are not equivalent. Permanent duty is not a completed lifecycle or infinite denominator. | `unsd-cpc3-2025`; `ccsds-oais-2024` |\n| vr_quality | Actual preservation and task evidence | Use actual period quality/conditions and real task outcomes/returns/support. No preservation success from storage capacity/checksum/invoice/complete supplier LCI alone. Full bounded C every member terminal, cutoff/unknown not failure/completion; permanent custody need not be closed as one event. Modeled resource life/EOL cannot prove future service. | `ccsds-oais-2024`; `nara-holdings-maintenance-2024` |\n| vr_custody | Custody and calendar completeness | Every no-request/zero-use space/climate/housing/storage/fixity/planning/idle pool enters conserved profile/other/unresolved totals and units. Access cannot hide custody; full accession-to-access claims require actual historical periods, while annual X/N is explicitly non-additive period intensity. Material unexplained shares/time or missing claimed history block complete coverage. | `itu-l1410-2024`; `nara-1571-2023` |\n| vr_history | Inherited boundary and preparation | Trace inherited holdings without treating prior creation numerically zero or remanufacturing each request. Actual in-scope archive-created historical Y_c uses true windows/resources/asset fractions before finite supported reuse. Check complete beneficiaries/carry/residuals and exact supplier/direct substitutions, no invented future retrievals or infinite useful life. | `ccsds-oais-2024`; `itu-l1410-2024` |\n| vr_units | Finite native physical quantities | All quantities/fractions finite; used D, year/life/reuse windows, densities/geometry/unit/occupancy/all-use/load denominators positive finite; shares in[0,1]. Keep native physical extents and digital byte/copy-time distinct. Actual/modeled asset/building/housing stock/life/area/mass, capital freight versus direct activities and EOL/disposal alternatives require evidence; once-only normalization. Zero/unknown D totals only. | `itu-l1410-2024`; `nara-1571-2023` |\n| vr_releases | Actual release completeness | Include actual unauthorized/accidental as well as authorized physical releases. Verify equipment/storage/precharge refrigerant balance and each water stream’s composition/condition-specific water mass, including actual cleaning/cooling/condensate. Unknown quantity/species/receiving compartment unresolved, never zero/default freshwater or all residual vapor. Actual additional chemicals/materials require atomic rows or gaps. | `nara-1571-2023` |\n| vr_claims | Claims and source limits | Do not claim OAIS/NARA/global climate conformity, whole archive/artifact lifetime, unrestricted access, human reading/person counts or scientific/legal approval from technical metadata or structural checks. OAIS digital functions and NARA institutional physical guidance have stated scope; finite-period service, bounded task and annual access views remain distinct. Unverified UUIDs, quality/history/support/resource gaps remain explicit. | `ccsds-oais-2024`; `nara-holdings-maintenance-2024`; `nara-1571-2023` |\n| verify_stock_transfers | calc_materials | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. | `ccsds-oais-2024`; `nara-holdings-maintenance-2024`; `nara-1571-2023` |\n\n\n"
       headings:
         - kind: "heading"
           span:
@@ -2962,11 +2969,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 166662
+              offset: 167146
               line: 1757
               column: 1
             end:
-              offset: 166684
+              offset: 167168
               line: 1757
               column: 23
           text: "## 9. Validation Rules"
@@ -3220,94 +3227,107 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "vr_reference"
       identity_kind: "explicit"
-      unit_id: "normative_166662"
+      unit_id: "normative_167146"
       source_span:
         start:
-          offset: 166757
+          offset: 167241
           line: 1761
           column: 1
         end:
-          offset: 167184
+          offset: 167668
           line: 1761
           column: 428
     - pointer: "/validation_rules/1"
       rule_id: "vr_quality"
       identity_kind: "explicit"
-      unit_id: "normative_166662"
+      unit_id: "normative_167146"
       source_span:
         start:
-          offset: 167185
+          offset: 167669
           line: 1762
           column: 1
         end:
-          offset: 167647
+          offset: 168131
           line: 1762
           column: 463
     - pointer: "/validation_rules/2"
       rule_id: "vr_custody"
       identity_kind: "explicit"
-      unit_id: "normative_166662"
+      unit_id: "normative_167146"
       source_span:
         start:
-          offset: 167648
+          offset: 168132
           line: 1763
           column: 1
         end:
-          offset: 168121
+          offset: 168605
           line: 1763
           column: 474
     - pointer: "/validation_rules/3"
       rule_id: "vr_history"
       identity_kind: "explicit"
-      unit_id: "normative_166662"
+      unit_id: "normative_167146"
       source_span:
         start:
-          offset: 168122
+          offset: 168606
           line: 1764
           column: 1
         end:
-          offset: 168583
+          offset: 169067
           line: 1764
           column: 462
     - pointer: "/validation_rules/4"
       rule_id: "vr_units"
       identity_kind: "explicit"
-      unit_id: "normative_166662"
+      unit_id: "normative_167146"
       source_span:
         start:
-          offset: 168584
+          offset: 169068
           line: 1765
           column: 1
         end:
-          offset: 169098
+          offset: 169582
           line: 1765
           column: 515
     - pointer: "/validation_rules/5"
       rule_id: "vr_releases"
       identity_kind: "explicit"
-      unit_id: "normative_166662"
+      unit_id: "normative_167146"
       source_span:
         start:
-          offset: 169099
+          offset: 169583
           line: 1766
           column: 1
         end:
-          offset: 169592
+          offset: 170076
           line: 1766
           column: 494
     - pointer: "/validation_rules/6"
       rule_id: "vr_claims"
       identity_kind: "explicit"
-      unit_id: "normative_166662"
+      unit_id: "normative_167146"
       source_span:
         start:
-          offset: 169593
+          offset: 170077
           line: 1767
           column: 1
         end:
-          offset: 170147
+          offset: 170631
           line: 1767
           column: 555
+    - pointer: "/validation_rules/7"
+      rule_id: "verify_stock_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_167146"
+      source_span:
+        start:
+          offset: 170632
+          line: 1768
+          column: 1
+        end:
+          offset: 170863
+          line: 1768
+          column: 232
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -3347,14 +3367,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_166662"
+      unit_id: "normative_167146"
       source_span:
         start:
-          offset: 166662
+          offset: 167146
           line: 1757
           column: 1
         end:
-          offset: 166684
+          offset: 167168
           line: 1757
           column: 23
 projection_metadata:
@@ -3364,5 +3384,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ff5ed0230b52e9fbbb0a5ef60c7594a9a904931d4ef7e84462d42ef012067ad9"
-  generated_content_sha256: "sha256:2ea4cbfe03e56771f03a12e948cfee3a9efbd0e8653d525ab9648c12c12e0213"
+    sha256: "sha256:9b27dc59d138139d1259b4ba4e3e1376c9455382db7fa2bcade86931adad1db5"
+  generated_content_sha256: "sha256:01cd6426f6aab175ff4cc49538cf67b299a22db10b9431c2c8e09b43e7d36046"

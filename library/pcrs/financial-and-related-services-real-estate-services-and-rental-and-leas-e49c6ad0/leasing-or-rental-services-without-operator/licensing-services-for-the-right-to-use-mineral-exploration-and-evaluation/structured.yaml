@@ -598,7 +598,7 @@ dataset_production:
       process_id: "origin"
       flow_role: "field_diesel; field_water; bentonite; drill_asset; drilling_mud; fossil_co2"
       record_type: "direct field, stock/asset and distinct original-source history ledgers"
-      raw_fields: "job_id; drilling_metres; survey_route; supplier_overlap; diesel_burn_kg; water_supplied_kg; density; bentonite_kg; stock_open; receipts; consumed; irreversible_unused_loss; stock_close; physical_withdrawal; posted_fraction; carried_vector; unposted_equivalent; rig_N0; rig_H; rig_Nrem; rig_B0; rig_Bposted; rig_Brem; phase_hours_capacity; used_reserved_failed_idle_hours; asset_revision; retirement_residual; fossil_carbon_fraction; oxidized_fraction; retained_exported_carbon; measured_species; compartment; method; mud_generated_kg; mud_composition; mud_water; waste_id; producer; Q; allocation_share; native_unit; supplier_R; R_unit; row_role; supplier_applicability; supplier_dataset_id; supplier_scope; supplier_geography; supplier_technology; supplier_period; supplier_vector_bR; expansion_state; rig_all_beneficiaries; rig_past_hours; rig_remaining_capacity; rig_current_hours; original_edition_allocation; original_edition_id; source_event_id; source_row_id; source_role; source_native_unit; source_N0; source_H; source_Nrem; source_current; source_remaining_after; source_B0; source_Bposted; source_Brem; source_Bcurrent; source_Bremaining_after; source_posting_ids; source_past_beneficiaries; source_complete_remaining_beneficiaries; source_failed_idle; source_capacity_basis; source_remaining_capacity; source_current_weight; source_all_remaining_weight; source_prospective_revision; source_retirement_residual; source_original_Q; source_expansion_state; original_waste_lot_id; original_waste_generated_history; original_treatment_completed_input_history; original_treatment_Bposted; prior_cp_end_settlement_id; later_duty_id; later_duty_original_Q; source_posting_once"
+      raw_fields: "job_id; drilling_metres; survey_route; supplier_overlap; diesel_burn_kg; water_supplied_kg; density; bentonite_kg; stock_open; receipts; consumed; irreversible_unused_loss; stock_close; physical_withdrawal; posted_fraction; carried_vector; unposted_equivalent; rig_N0; rig_H; rig_Nrem; rig_B0; rig_Bposted; rig_Brem; phase_hours_capacity; used_reserved_failed_idle_hours; asset_revision; retirement_residual; fossil_carbon_fraction; oxidized_fraction; retained_exported_carbon; measured_species; compartment; method; mud_generated_kg; mud_composition; mud_water; waste_id; producer; Q; allocation_share; native_unit; supplier_R; R_unit; row_role; supplier_applicability; supplier_dataset_id; supplier_scope; supplier_geography; supplier_technology; supplier_period; supplier_vector_bR; expansion_state; rig_all_beneficiaries; rig_past_hours; rig_remaining_capacity; rig_current_hours; original_edition_allocation; original_edition_id; source_event_id; source_row_id; source_role; source_native_unit; source_N0; source_H; source_Nrem; source_current; source_remaining_after; source_B0; source_Bposted; source_Brem; source_Bcurrent; source_Bremaining_after; source_posting_ids; source_past_beneficiaries; source_complete_remaining_beneficiaries; source_failed_idle; source_capacity_basis; source_remaining_capacity; source_current_weight; source_all_remaining_weight; source_prospective_revision; source_retirement_residual; source_original_Q; source_expansion_state; original_waste_lot_id; original_waste_generated_history; original_treatment_completed_input_history; original_treatment_Bposted; prior_cp_end_settlement_id; later_duty_id; later_duty_original_Q; source_posting_once Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
       collection_method: "Per job read fuel/water meters, formulation weights, stock movements, rig register, species-specific monitoring and waste weights; actual chemistry/technology determines added cards. Aggregation detail: Conserve stock; upstream expansion uses unposted equivalent or carried vector once; original allocation then one normalization; no R for emissions/waste. For every edition/event/source-row read source originals and complete licence/own-use/failed/idle beneficiary history. Independently of stock manufacture and asset-phase ledgers, reconcile source_N0=source_H+source_current+source_remaining_after and matching vectors. Freeze source_H and allocate only source_Nrem without replaying physical events. Treatment completion and original-burden posting are distinct: reference cp_end completed inputs/vector histories without repurchasing treatment; list later real unfinished duties separately."
       unit: "kg; item; h; m; native vector units"
       frequency: "each field job/asset phase"
@@ -670,7 +670,7 @@ dataset_production:
         - ghg-product-2011
     - id: stock_balance
       applies_to: "field_diesel; bentonite"
-      rule: "opening+receipts=consumed+irreversible_unused_loss+closing; physical_withdrawal=consumed+irreversible_unused_loss. Separately retain posted/carried burdens; expand only unposted manufacturing equivalent or release carried vector once."
+      rule: "opening+receipts+unused_transfer_in=consumed+irreversible_unused_loss+closing+returns+unused_transfer_out; physical_withdrawal=consumed+irreversible_unused_loss. Separately retain posted/carried burdens; expand only unposted manufacturing equivalent or release carried vector once.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary."
       inputs:
         - stock_open
         - receipts
@@ -775,6 +775,11 @@ validation_rules:
     rule: "Verify lot mass/completion evidence, generating original Q and exclusive once-only actual/pending/scenario settlement; terminal retirement leaves no future technical capacity consuming residual."
     source_ids:
       - ghg-product-2011
+  - rule_id: verify_stock_transfers
+    applies_to: "foreground_dataset_conformance"
+    rule: "Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses."
+    source_ids:
+      - ghg-product-2011
 published_dataset_profile:
   dataset_role: "Foreground information-licence service dataset; recursive use only with complete origin/provider references"
   downstream_use: "secondary_dataset; background_dataset"
@@ -798,7 +803,7 @@ data_sources:
     used_for: "Historical business context for licensed subject, actual knowledge delivery/acceptance, updates and support duties. No legal advice/current law, environmental factor, capacity or allocation formula is adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1381bbe84ae39c1057f86d9ea19517f0e339cd8c7a1706781d8b780115980d63"
+  source_sha256: "sha256:de8620aa814d5088f28091be24f79fb21966df1ae05987527fa98ba3d723b96f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5635"
@@ -897,18 +902,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_52739"
+    - unit_id: "normative_53229"
       family: "validation"
       span:
         start:
-          offset: 52739
+          offset: 53229
           line: 609
           column: 1
         end:
-          offset: 53845
-          line: 620
+          offset: 54497
+          line: 621
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_identity | Verify all qualifiers,73350 information-licence applicability and accepted compatible Q>0; money/commodity/reserves cannot replace service. | un-cpc-2025 |\n| validate_ledgers | Check actual row property/native unit, protocol/process ownership, compatible N and R units with R>0 for applicable supplier inputs (a documented zero numerator is allowed), history/remaining/current conservation, beneficiaries/failed-idle capacity, stock loss, exclusive source paths and one normalization. | ghg-product-2011 |\n| validate_coverage | Missing complete seismic/drilling/sample/interpretation origins, other applicable chemicals/species, inherited assets or future duties yields incomplete/manual review; never fill with exemplar defaults or claim approval. | ghg-product-2011 |\n| validate_waste | Verify lot mass/completion evidence, generating original Q and exclusive once-only actual/pending/scenario settlement; terminal retirement leaves no future technical capacity consuming residual. | ghg-product-2011 |\n\n\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_identity | Verify all qualifiers,73350 information-licence applicability and accepted compatible Q>0; money/commodity/reserves cannot replace service. | un-cpc-2025 |\n| validate_ledgers | Check actual row property/native unit, protocol/process ownership, compatible N and R units with R>0 for applicable supplier inputs (a documented zero numerator is allowed), history/remaining/current conservation, beneficiaries/failed-idle capacity, stock loss, exclusive source paths and one normalization. | ghg-product-2011 |\n| validate_coverage | Missing complete seismic/drilling/sample/interpretation origins, other applicable chemicals/species, inherited assets or future duties yields incomplete/manual review; never fill with exemplar defaults or claim approval. | ghg-product-2011 |\n| validate_waste | Verify lot mass/completion evidence, generating original Q and exclusive once-only actual/pending/scenario settlement; terminal retirement leaves no future technical capacity consuming residual. | ghg-product-2011 |\n| verify_stock_transfers | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. | ghg-product-2011 |\n\n\n\n"
       headings:
         - kind: "heading"
           span:
@@ -925,11 +930,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 52739
+              offset: 53229
               line: 609
               column: 1
             end:
-              offset: 52761
+              offset: 53251
               line: 609
               column: 23
           text: "## 9. Validation Rules"
@@ -1053,55 +1058,68 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_52739"
+      unit_id: "normative_53229"
       source_span:
         start:
-          offset: 52815
+          offset: 53305
           line: 613
           column: 1
         end:
-          offset: 52992
+          offset: 53482
           line: 613
           column: 178
     - pointer: "/validation_rules/1"
       rule_id: "validate_ledgers"
       identity_kind: "explicit"
-      unit_id: "normative_52739"
+      unit_id: "normative_53229"
       source_span:
         start:
-          offset: 52993
+          offset: 53483
           line: 614
           column: 1
         end:
-          offset: 53342
+          offset: 53832
           line: 614
           column: 350
     - pointer: "/validation_rules/2"
       rule_id: "validate_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_52739"
+      unit_id: "normative_53229"
       source_span:
         start:
-          offset: 53343
+          offset: 53833
           line: 615
           column: 1
         end:
-          offset: 53606
+          offset: 54096
           line: 615
           column: 264
     - pointer: "/validation_rules/3"
       rule_id: "validate_waste"
       identity_kind: "explicit"
-      unit_id: "normative_52739"
+      unit_id: "normative_53229"
       source_span:
         start:
-          offset: 53607
+          offset: 54097
           line: 616
           column: 1
         end:
-          offset: 53841
+          offset: 54331
           line: 616
           column: 235
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_stock_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_53229"
+      source_span:
+        start:
+          offset: 54332
+          line: 617
+          column: 1
+        end:
+          offset: 54493
+          line: 617
+          column: 162
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1141,14 +1159,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_52739"
+      unit_id: "normative_53229"
       source_span:
         start:
-          offset: 52739
+          offset: 53229
           line: 609
           column: 1
         end:
-          offset: 52761
+          offset: 53251
           line: 609
           column: 23
 projection_metadata:
@@ -1158,5 +1176,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1381bbe84ae39c1057f86d9ea19517f0e339cd8c7a1706781d8b780115980d63"
-  generated_content_sha256: "sha256:849defb060454c82aa1cac39c1ea08013bb92c4fdaa844b0748124142760c99b"
+    sha256: "sha256:de8620aa814d5088f28091be24f79fb21966df1ae05987527fa98ba3d723b96f"
+  generated_content_sha256: "sha256:3db563f2c442d3485274b53d09dbbc4b06c8891c36e05c1dc811810f519dbd19"
