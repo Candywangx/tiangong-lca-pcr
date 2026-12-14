@@ -21,9 +21,9 @@ checkPaths:
   - tests/agent/**
   - scripts/engineering/**
   - .github/workflows/**
-lastReviewedAt: "2026-12-08"
-lastReviewedCommit: "3c467a487ad756bb6cd27cc81890d506097220bd"
-lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. Fork review history: Reviewed the chat-controller batch replacement, strict machine receipts, independent seven-dimension factual review, clean Git integration and standalone Viewer decoupling. Historical Goal evidence is retained; production publication and scientific approval remain separate. Reviewed fork PR #46 compiled-engineering schema closure: all 12 registered Builder schemas are staged in registry order with exact-byte preservation, and the regression checks the authored registry even when running emitted tests. Runtime/source contracts and PCR content are unchanged. Reviewed the user-authorized Candywangx rollback of pr-data: canonical PCR PRs require full pre-merge qualification, main-push data and non-PCR reduced lanes remain, and CI fixtures isolate forced-full context. Search warnings, PCR identities and publication boundaries are unchanged."
+lastReviewedAt: "2026-12-13"
+lastReviewedCommit: "d16a973d38f68c4073461a1efd78ed9034482dee"
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. Fork review history: Reviewed the chat-controller batch replacement, strict machine receipts, independent seven-dimension factual review, clean Git integration and standalone Viewer decoupling. Historical Goal evidence is retained; production publication and scientific approval remain separate. Reviewed fork PR #46 compiled-engineering schema closure: all 12 registered Builder schemas are staged in registry order with exact-byte preservation, and the regression checks the authored registry even when running emitted tests. Runtime/source contracts and PCR content are unchanged. Reviewed the user-authorized Candywangx rollback of pr-data: canonical PCR PRs require full pre-merge qualification, main-push data and non-PCR reduced lanes remain, and CI fixtures isolate forced-full context. Search warnings, PCR identities and publication boundaries are unchanged. Reviewed the CPC 99000 accepted-resolution tests and the 92200 known-unmapped agent fixture. Existing TypeScript suites cover the changed source paths. PCR #237 reviewed explicit inert-evidence registration, exact-source mode/reference guards and full-decision diagnostics; retained complete source/product gates. Exploratory performance evidence does not qualify a source or publication. Scientific/publication status and root integration remain separate. PCR #238: reviewed aged site-tool/type maintenance and bounded failed-search diagnostics; primary failures, exact source/seal identities, original acceptance deadlines, complete required qualification, raw originals and methodology/publication authority remain unchanged. The fork retains full qualification for every canonical PCR pull request."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md
@@ -317,12 +317,48 @@ For `pull_request` events without canonical PCR changes (never `push` to `main`,
 - `docs-only`: strictly top-level repository docs/governance files (`AGENTS.md`, `README.md`, `.docpact/config.yaml`, `docs/<name>.md`) run `plan`, `contracts` (runtime, migration, strict typechecks), and `validate`.
 - `pr-code`: strictly non-web, non-release code/test paths (`builder/cli/**`, `builder/batch/**`, `builder/lib/**` excluding `pcr-document-history.ts`, `packages/tiangong-pcr-cli/**`, `packages/pcr-viewer/**`, `skills/**`, `tests/**`, optionally alongside `docs-only` files) run `plan`, full `contracts`, all eight `test-shards`, and `validate`.
 
+Reviewed inert evidence can accompany both non-PCR PR lanes. The owned
+`config/ci-review-evidence.json` registry contains explicit `docs/reviews/<directory>/`
+roots. Register a root only after reviewing its consumers: evidence is never a
+build, runtime, configuration or test input. Registration changes themselves
+select full qualification; an evidence directory cannot opt itself into a reduced
+lane in the same PR. Initial registration covers the historical scoped-59,
+upstream-64 and PR30 upstream-scope Markdown/JSON records, which have no tracked
+non-document consumers. Existing review directories imported by website tests
+remain unregistered. The CPC 71/81/82/85 evidence in PR #235 is also unregistered:
+its mapping decision references are packaged by the offline library, and the PR
+additionally changes website category-title code. It must still select full mode.
+
+Every plan and verification rechecks the registry from the exact source commit,
+scans tracked non-document inputs (including canonical data and mappings) for the registered root or directory name, and
+requires ordinary non-executable Git blobs in both base and head. Only direct
+Markdown, JSON and opaque `.tar.gz` evidence files qualify; implicit package or
+TypeScript configuration names, symlinks, executable modes, nested files and
+unknown extensions select full mode. Missing/malformed registration, unavailable
+Git proof or a source reference also selects full. Registry review must consider
+indirect/dynamic consumers as well: the reference guard detects accidental literal
+references and does not replace that review. `main` pushes, reusable releases
+and `ci:full` retain their original lane selection and full product evidence.
+
+Full decisions include `firstUnsupportedPath` when a path blocks the otherwise
+applicable reduced lane. The JSON plan remains exact-source bound, and the stable
+aggregate still requires the same jobs and honest coverage disposition for each
+selected lane. Registration changes do not waive source, methodology or release
+qualification.
+
 Unknown paths, shared modules, `packages/pcr-core/**`, `packages/pcr-docs/**`, `builder/scripts/**`, `builder/lib/pcr-document-history.ts`, classification-system
 sources, schemas, vocabularies, dependencies, workflows, engineering harnesses, release history,
 revision workspaces and optional language files select full mode. Missing,
 unproven or non-ancestral base history also selects full mode. Reusable invocation
 or declared reusable inputs always select full mode, including an empty
 `product_tag`; a tag's truthiness never reduces formal release qualification. Generation (`PCR_DOCS_GENERATE_WORKERS=2` in CI, supported `1` through `4`), post-generation search packing (2 bounded workers when generation workers > 1), and source/exported-page verification (`PCR_SOURCE_VERIFY_WORKERS=4` in CI, supported `1` through `4`) in `web-build` use bounded child workers with explicit per-worker heap ceilings so aggregate RSS stays well within the unchanged 6 GB budget while producing byte-for-byte identical outputs.
+The measured two-worker generator uses up to 128 PCRs per owned synchronous
+read session; other parallel pool sizes retain their 64-record cap. Every
+session still verifies its complete source bindings before and after reading.
+This amortizes repeated whole-source dependency checks while retaining input
+order, canonical earliest failures, worker cleanup and every source/history gate.
+Heap ceilings and the 6,000,000,000-byte RSS gate are unchanged. See the
+[real-corpus parity and memory measurements](reviews/ci-qualification-20261212/generation-real-corpus.json).
 
 Both modes run runtime/migration/strict type checks and complete global lint,
 alias/catalog/chain freshness and source-history invariants. Changed current PCRs
@@ -630,3 +666,29 @@ disables script execution through the browser protocol; its
 can expose the protocol's blocked reason as failure text. Regression evidence must
 include realistic preload/modulepreload markup, positive native downloads,
 JavaScript-enabled controls and actual CSP/HTTP/hash failures in all three engines.
+
+## Failed search-case evidence (#238)
+
+The browser qualifier preserves the primary case failure before optional
+observation. Console diagnostics previously collected before a search timeout
+must not disappear merely because the later fatal-error assertion was not
+reached. Failed cases retain up to 32 console records (4,096 text characters and
+2,048 URL characters each) and an explicit omitted count. The last failure
+snapshot is refreshed after case closure. Existing request/prefetch and fatal
+console policies stay unchanged; an empty Error message also remains a failure.
+
+Only an already-failed search case receives the additional DOM state and Worker
+resource observations. They record locale, query, visibility, terminal controls,
+and at most two Workers with the last 32 completed resource entries. Resource
+URLs become bounded paths without query strings. Each parallel observation has
+a two-second bound and a fixed unavailable category; it cannot replace the
+failure or extend its acceptance deadline. Empty timing data does not prove that
+no request was pending. These records grant no source or artifact authority.
+
+The search acceptance remains the original 45-second wait followed by actual
+result, emitted Worker, keyboard-selection and navigation checks. No retry,
+synthetic success, error waiver or deadline increase is added. A real WebKit
+regression holds an actual Worker HTTP request through that complete 45-second
+wait and requires the original failure plus bounded console/Worker evidence.
+Controlled timing tests and historical sealed replays remain separate from fresh
+complete-source and current sealed-product qualification.
