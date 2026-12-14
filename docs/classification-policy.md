@@ -21,9 +21,9 @@ checkPaths:
   - .docpact/config.yaml
   - builder/**
   - classifications/**
-lastReviewedAt: "2026-12-02"
-lastReviewedCommit: "f6dd7a7646eee6b7b1f94bea871fa875fa36244e"
-lastReviewedNote: "Reviewed byte-preserving accepted-edge insertion and automatic root dependency attachment for new clean batch worktrees. Existing mapping order, evidence, approval and publication boundaries remain unchanged; package-specific dependency setup remains explicit."
+lastReviewedAt: "2026-12-11"
+lastReviewedCommit: "582040c7f88d11b2eb73b797f411155163de70c4"
+lastReviewedNote: "Reviewed byte-preserving accepted-edge insertion and automatic root dependency attachment for new clean batch worktrees. Existing mapping order, evidence, approval and publication boundaries remain unchanged; package-specific dependency setup remains explicit. Checked the 99000 restoration and accepted narrower 98000 service against the regenerated coverage and retained 92200 known-unmapped case."
 ---
 
 # Classification Policy
@@ -136,9 +136,8 @@ Explicit legacy/all catalog browsing can still inventory them, but an exact old 
 redirect locator; guidance and validation reject it.
 
 Phase 2 is complete: ordinary CPC imports create zero PCR records, current mapping v2 retains accepted material edges
-only, and the alias-first redirect contract preserves retired ids. The first Phase 3 pilot removes only CPC `99000`:
-that code is known-unmapped and the old PCR id redirects. Canonical manifests under `library/pcrs/` define the current
+only, and the alias-first redirect contract preserves retired ids. The first physical pilot retired the empty CPC
+`99000` scaffold. Its [identity restoration decision](adr/2026-12-10-restore-cpc-99000-original-identity.md) restores the original PCR for a narrower accepted method. Canonical manifests under `library/pcrs/` define the current
 physical inventory and lifecycle states. `library/indexes/pcr-index.yaml` enumerates material records; explicit
 `list --scope legacy` browsing inventories surviving scaffolds. Read alias membership from the registry and its
-verified count from `library/catalog.yaml`. CPC `98000` and bulk physical
-migration are still pending; do not describe the pilot as completion of physical migration.
+verified count from `library/catalog.yaml`. CPC `98000` is a material candidate in its original directory, with an accepted narrower mapping for laundry performed by directly employed domestic workers. Bulk physical migration of other legacy directories remains pending.

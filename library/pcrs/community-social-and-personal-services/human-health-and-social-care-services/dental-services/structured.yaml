@@ -980,7 +980,7 @@ dataset_production:
       source_ids: []
     - id: batch_native
       applies_to: "reprocess_power; reprocess_water; cleaner"
-      rule: "Assign complete successful/failed/recall batch native quantities to all matched cases with supported actual load/operating drivers, then sum raw cohort totals. Retain idle/QC; assigned amounts receive no second share. No N division here and no overlap between reprocessing and manufacturing-lifetime stages."
+      rule: "For mixed batches, split the shared remainder over all actual beneficiaries, including cases outside the target cohort, and sum only the target cohort shares. Reconcile the batch total and keep directly assigned materials out of the shared remainder. Retain idle/QC; assigned amounts receive no second share. No N division here and no overlap between reprocessing and manufacturing-lifetime stages."
       inputs:
         - cp_reprocess
         - "batch/load records"
@@ -1090,7 +1090,7 @@ data_sources:
     used_for: "Specific contamination/actual-disposal context, no institutional mean waste fractions"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3b9bfcdf460bd42d9d5bbfbe919e669c1aa06a01fffebd4608f972065fa3b811"
+  source_sha256: "sha256:acb994f5f8f2eefad90d95fd70c3b109c2d5826eb0a6d09fcec560980ba20096"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6888"
@@ -1189,15 +1189,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_61125"
+    - unit_id: "normative_61216"
       family: "validation"
       span:
         start:
-          offset: 61125
+          offset: 61216
           line: 644
           column: 1
         end:
-          offset: 62824
+          offset: 62915
           line: 654
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_category | Verify dental clinical function across the full category; inpatient dentistry/oral surgery does not change to another whole-admission category merely by hospital setting. Material fabrication/sale alone is not the reference function. | un-cpc-2025 |\n| validate_case | Require all qualifiers, one unique dental_case product output of1 Item(s), N >0 and matching function/site/material/extent/mode; verify stages/quality, with no generic visit/tooth-to-course conversion. | ghg-product-2011 |\n| validate_accounting | Separate raw quantities, attribution, supplier q/R and service normalization; actual finite positive R and unit/function/quality/stages must match. Complete/split stages and native-service/expanded-lifetime representations are exclusive. Manufacturing equivalents are not current purchases/retirement; all lifetime beneficiaries plus remaining share conserve total with preserved revisions. | ghg-product-2011 |\n| validate_pathways | Verify actual device processing, imaging/anaesthesia scope and N2O species balance; new/legacy mercury, captured sludge, unused formulation and remaining wastewater have disjoint destinations. Unknown fractions are not zero; wastewater transfer is not onsite environmental release. | cdc-dental-reprocessing; epa-dental-effluent |\n| validate_gaps | Verify conditions, identity/property/unit and supply/treatment scope per atomic flow. Applicable unmeasured flows, unverified UUIDs and unsupported ranges/lifetimes/disposal remain gaps, preventing scientific-approval, actual-inventory-completeness or publication claims. | who-healthcare-waste-2024 |\n\n"
@@ -1217,11 +1217,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 61125
+              offset: 61216
               line: 644
               column: 1
             end:
-              offset: 61147
+              offset: 61238
               line: 644
               column: 23
           text: "## 9. Validation Rules"
@@ -1332,66 +1332,66 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_category"
       identity_kind: "explicit"
-      unit_id: "normative_61125"
+      unit_id: "normative_61216"
       source_span:
         start:
-          offset: 61201
+          offset: 61292
           line: 648
           column: 1
         end:
-          offset: 61472
+          offset: 61563
           line: 648
           column: 272
     - pointer: "/validation_rules/1"
       rule_id: "validate_case"
       identity_kind: "explicit"
-      unit_id: "normative_61125"
+      unit_id: "normative_61216"
       source_span:
         start:
-          offset: 61473
+          offset: 61564
           line: 649
           column: 1
         end:
-          offset: 61713
+          offset: 61804
           line: 649
           column: 241
     - pointer: "/validation_rules/2"
       rule_id: "validate_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_61125"
+      unit_id: "normative_61216"
       source_span:
         start:
-          offset: 61714
+          offset: 61805
           line: 650
           column: 1
         end:
-          offset: 62149
+          offset: 62240
           line: 650
           column: 436
     - pointer: "/validation_rules/3"
       rule_id: "validate_pathways"
       identity_kind: "explicit"
-      unit_id: "normative_61125"
+      unit_id: "normative_61216"
       source_span:
         start:
-          offset: 62150
+          offset: 62241
           line: 651
           column: 1
         end:
-          offset: 62502
+          offset: 62593
           line: 651
           column: 353
     - pointer: "/validation_rules/4"
       rule_id: "validate_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_61125"
+      unit_id: "normative_61216"
       source_span:
         start:
-          offset: 62503
+          offset: 62594
           line: 652
           column: 1
         end:
-          offset: 62822
+          offset: 62913
           line: 652
           column: 320
   diagnostics:
@@ -1433,14 +1433,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_61125"
+      unit_id: "normative_61216"
       source_span:
         start:
-          offset: 61125
+          offset: 61216
           line: 644
           column: 1
         end:
-          offset: 61147
+          offset: 61238
           line: 644
           column: 23
 projection_metadata:
@@ -1450,5 +1450,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3b9bfcdf460bd42d9d5bbfbe919e669c1aa06a01fffebd4608f972065fa3b811"
-  generated_content_sha256: "sha256:59c041b1580465524b15dbbba0a263bda25aa2497e8d6b3eba9c5e99be4c34b1"
+    sha256: "sha256:acb994f5f8f2eefad90d95fd70c3b109c2d5826eb0a6d09fcec560980ba20096"
+  generated_content_sha256: "sha256:32914b860315859bba7c24405a22e0c088202a24ff1a68a5637aad3712d2b338"

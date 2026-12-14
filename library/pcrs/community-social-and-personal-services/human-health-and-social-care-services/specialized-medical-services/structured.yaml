@@ -1130,14 +1130,14 @@ dataset_production:
       process_id: "support"
       flow_role: "support_wastewater"
       record_type: "Measured activity with calculated normalization"
-      raw_fields: "meter/balanceID,inlet versus sewer measurementpoint,W; boundary_mode whole_site_total OR isolated_non_dialysis; actually included streams/prior deductions including calc_water feed-exclusion flag; mixedsewage netkg or eachstreamm3 and rho_mix matching composition/temperature/state; disjoint separately booked dialysis streams actually included in totalmeter,same-W mixturekg and required watercomponent; complete incoming/outgoing mixtures,storagechange,nonsewer/reuse/separately collected liquids; actual solutionwatercontents,evidenced watermassfractionw_H2O or completeM_nonwater,residual/uncertainty and treatment; F; W; N_F; quantity_state; attribution_mode; all-user-pool versus direct-F flag; prior-normalization proof; supplier R and U; function/quality/capacity; covered stages; stage-overlap exclusions"
-      collection_method: "Usecalc_wastewater mixturemass/composition bridges and exclusive totalmeter OR isolated non-dialysis path; deduct dialysis only once when actually included and on the same native basis,never again from isolated or calc_water feed-excluded supportwater ledger; retain quantity_state/stage evidence,no implied pharmaceutical emission factor"
+      raw_fields: "meter/balanceID, inlet versus sewer measurement point, W; boundary_mode whole_site_total OR isolated_non_dialysis; actually included streams/prior deductions including calc_water feed-exclusion flag; mixedsewage netkg or eachstreamm3 and rho_mix matching composition/temperature/state; disjoint separately booked dialysis streams actually included in totalmeter, same-W mixturekg and required water component; complete incoming/outgoing mixtures, storage change, nonsewer/reuse/separately collected liquids; actual solutionwatercontents, evidenced watermassfractionw_H2O or completeM_nonwater, residual/uncertainty and treatment; F; W; N_F; quantity_state; attribution_mode; all-user-pool versus direct-F flag; prior-normalization proof; supplier R and U; function/quality/capacity; covered stages; stage-overlap exclusions"
+      collection_method: "Usecalc_wastewater mixturemass/composition bridges and exclusive totalmeter OR isolated non-dialysis path; deduct dialysis only once when actually included and on the same native basis, never again from isolated or calc_water feed-excluded support water ledger; retain quantity_state/stage evidence, no implied pharmaceutical emission factor"
       unit: "kg"
       frequency: "Each event/meter interval; reconcile monthly and W"
       temporal_coverage: "W=[t0,t1)"
       site_scope: "Declared selected F and provider stages"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Metercoverage/prior-deduction/included separated-dialysis evidence; eachstream matchedmixturedensity or complete water/nonwater bridge; one deduction/attribution/normalization; missingcomposition/residual/uncertainty/supplierstage evidence remainsgap"
+      quality_evidence: "Metercoverage/prior-deduction/included separated-dialysis evidence; eachstream matchedmixturedensity or complete water/nonwater bridge; one deduction/attribution/normalization; missing composition/residual/uncertainty/supplier stage evidence remainsgap"
     - protocol_id: cp_sharps
       process_id: "support"
       flow_role: "sharps"
@@ -1418,7 +1418,7 @@ dataset_production:
       process_id: "respiratory"
       flow_role: "oxygen"
       record_type: "Measured activity with calculated normalization"
-      raw_fields: "cylinder mass before/after; or volume V and reference p/T; density rho(p,T,purity); purge/loss; d/H; F; W; N_F; quantity_state; attribution_mode; all-user-pool versus direct-F flag; prior-normalization proof; supplier R and U; function/quality/capacity; covered stages; stage-overlap exclusions; purchased/on-site/hybrid mode; supplier-origin stock; separate Q_O2_ext/Q_O2_internal; production/delivery/device/power stage map"
+      raw_fields: "cylinder mass before/after; or volume V and reference p/T; density rho(p, T, purity); purge/loss; d/H; F; W; N_F; quantity_state; attribution_mode; all-user-pool versus direct-F flag; prior-normalization proof; supplier R and U; function/quality/capacity; covered stages; stage-overlap exclusions; purchased/on-site/hybrid mode; supplier-origin stock; separate Q_O2_ext/Q_O2_internal; production/delivery/device/power stage map"
       collection_method: "calc_oxygen puts ONLY external Q_O2_ext in this input card; on-site Q_O2_internal is physical reconciliation only, with separate real electricity/device resources; never two supply backgrounds for one kg"
       unit: "kg"
       frequency: "Each event/meter interval; reconcile monthly and W"
@@ -1602,7 +1602,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_filter
       applies_to: "dialyzer, used_dialyzer"
-      rule: "Keep three ledgers separate: (a) physical new/unused stock P_new=opening_unused+receipts-closing_unused-unused_returns-external_transfers, (b) every in-use filter ID including opening in-use stock, actual uses and retirement, and (c) current F lifecycle shares. P_new is a stock-control count, NOT the dialyzer input quantity and is never added again after lifetime allocation. For filter j, u_jF is the current F cohort actual use driver and H_j>0 is the same-driver total actual or evidenced lifetime use; a_jF=u_jF/H_j. The dialyzer card takes Q_filter_equiv=sum_j a_jF new-filter-equivalent Item(s), including opening in-use filters with u_jF>0 even if no new purchase occurs in W. Unused purchases create no F use share merely by being bought. Across all users/periods sum a_j<=1, with original allocation history and life/reuse revisions retained; unknown H_j requires an explicit evidence/uncertainty scenario pending review, never a default reuse count. Raw cohort Q_filter_equiv is normalized once by N_F. Physical retired waste M_ret=sum actual retired net filter masses is a separate stock/transfer record, not a second new-filter-equivalent or an extra lifecycle disposal charge. For the used_dialyzer inventory card use Q_filter_waste_attr=sum_j a_jF*m_retire_j (net retired/verified same-spec expected mass, separately declaring observed versus scenario values), then normalize once by N_F. Retained liquid is a distinct stream. Choose manufacture-only filter inventory plus this separately scoped disposal, OR a complete lifecycle filter module covering that disposal; never add both lifecycle treatment representations. Actual disposal in W can be reported separately as operational waste movement; it is not added again to cohort-attributed lifecycle disposal. Include actual cleaning/disinfection resources separately."
+      rule: "Keep three ledgers separate: (a) physical new/unused stock P_new=opening_unused+receipts-closing_unused-unused_returns-external_transfers, (b) every in-use filter ID including opening in-use stock, actual uses and retirement, and (c) current F lifecycle shares. P_new is a stock-control count, NOT the dialyzer input quantity and is never added again after lifetime allocation. For filter j, u_jF is the current F cohort actual use driver and H_j>0 is the same-driver total actual or evidenced lifetime use; a_jF=u_jF/H_j. The dialyzer card takes Q_filter_equiv=sum_j a_jF new-filter-equivalent Item(s), including opening in-use filters with u_jF>0 even if no new purchase occurs in W. Unused purchases create no F use share merely by being bought. Across all users/periods sum a_j<=1, with original allocation history and life/reuse revisions retained; unknown H_j requires an explicit evidence/uncertainty scenario pending review, never a default reuse count. Raw cohort Q_filter_equiv is normalized once by N_F. Physical retired waste M_ret=sum actual retired net filter masses is a separate stock/transfer record, not a second new-filter-equivalent or an extra lifecycle disposal charge. For the used_dialyzer inventory card use Q_filter_waste_attr=sum_j a_jF*m_retire_j (net retired/verified same-spec expected mass, separately declaring observed versus scenario values), then normalize once by N_F. Retained liquid is a distinct stream. Choose manufacture-only filter inventory plus this separately scoped disposal, OR a complete lifecycle filter module covering that disposal; never add both lifecycle treatment representations. Actual disposal in W can be reported separately as operational waste movement; it is not added again to cohort-attributed lifecycle disposal. Include actual cleaning/disinfection resources separately. An unused item still held for later use remains in stock. For verified loss or retirement before first use with no positive lifetime service driver, trace one physical item’s manufacturing burden and any actual separately scoped disposal to the evidenced responsibility pool. Reconcile returns, replacements and supplier-covered stages. Do not invent a use count or also charge a lifetime fraction for that same item."
       inputs:
         - cp_dialyzer
         - cp_used_dialyzer
@@ -1611,7 +1611,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_oxygen
       applies_to: "oxygen"
-      rule: "For the SAME oxygen quantity, external supply and on-site production are mutually exclusive representations. External route: net supplier-origin gas consumed across the boundary is measured by cylinder mass loss with the same tare/cylinder or volume V*uV*rho(p,T,purity) in matched m3 and kg/m3, rho>0; reconcile supplier-origin stock, receipts and returns, purge/loss, then assign to F once. ONLY this external Q_O2_ext_attr may match external oxygen-production/supply background; do not add supplier stages twice. On-site concentrator route: Q_O2_internal is a separately logged internal physical transfer/balance quantity, NOT the oxygen product-input card and NOT multiplied by external oxygen-production background. Use actual concentrator_power and concentrator equipment service, assigning measured production/standby/resources to F once; add actual sieve/filter/maintenance materials as separate atomic rows when applicable. Match supplier modules to avoid duplicate electricity/device stages. Hybrid operation logs externally supplied and internally produced quantities separately, never both origins for the same kg. No default oxygen rate, purity, energy or production efficiency is assumed."
+      rule: "For the SAME oxygen quantity, external supply and on-site production are mutually exclusive representations. External route: net supplier-origin gas consumed across the boundary is measured by cylinder mass loss with the same tare/cylinder or volume V*uV*rho(p, T, purity) in matched m3 and kg/m3, rho>0; reconcile supplier-origin stock, receipts and returns, purge/loss, then assign to F once. ONLY this external Q_O2_ext_attr may match external oxygen-production/supply background; do not add supplier stages twice. On-site concentrator route: Q_O2_internal is a separately logged internal physical transfer/balance quantity, NOT the oxygen product-input card and NOT multiplied by external oxygen-production background. Use actual concentrator_power and concentrator equipment service, assigning measured production/standby/resources to F once; add actual sieve/filter/maintenance materials as separate atomic rows when applicable. Match supplier modules to avoid duplicate electricity/device stages. Hybrid operation logs externally supplied and internally produced quantities separately, never both origins for the same kg. No default oxygen rate, purity, energy or production efficiency is assumed."
       inputs:
         - cp_oxygen
         - cp_concentrator_power
@@ -1657,7 +1657,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_wastewater
       applies_to: "support_wastewater"
-      rule: "This row is total mixed support sanitary wastewaterkg,not suppliedwater or watercomponentkg alone. First declare actual sewer-meter/balance boundary,W and prior deductions. Mixturemass is directly weighed or each actualstreamV_mix_m3*rho_mix_kg_per_m3,rho_mix>0 matching its composition/temperature/state,not cleanwaterdensity. Alternative: complete same-boundary mixturebalanceM_mix=sum incomingmixturemass-storageincrease-sum nonsewer outgoingmass,with complete disjoint water AND nonwater terms. A waterbalance first yields onlyM_water,covering all actual water-bearing inputs including formulationwater once,waterstorage and nonsewerwater; then evidenced same-mixture0<w_H2O<=1 givesM_mix=M_water/w_H2O,or complete nonwater evidence givesM_mix=M_water+M_nonwater. Suppliedwatermeter alone does not prove all inputs complete. Two exclusive boundary routes: (A)If a whole-site total sewer meter or complete same-boundary balance actually includes separately booked dialysis streams,M_support=M_site_mix-sum actually included disjoint dialysisstreamM_dialysis_mix,sameW,eachstream first converted to matched mixturekg then deducted once,not assuming different liquid volumes additive; (B)For already isolated non-dialysis sewer submeter/balance,M_support=M_non_dialysis_mix,never deduct dialysis again. Supportwater fromcalc_water already excluding dialysisfeed is an isolated watercomponent basis; never subtract dialysisdrain again,and still require the water-to-mixture bridge above. A waterbalance dialysis deduction can use only the same-boundary actually included watercomponent,never subtract mixed effluentkg from waterkg; missing composition/coverage evidence remainsgap or requiresmeasurement. Preserve existingcalc_dialysis_water stream-mass balances including patientnetultrafiltration and onsite/purchased exclusivity; suppliedwater never substitutes that effluentbalance. Do not doublecount formulation/its water-nonwater components,reuse or separately collected wasteliquids; COD/pollutant/element indicators are not totalnonwatermass. Followquantity_state withcalc_share andnormalize_service once; no secondshare/division for attributed/per_F amounts. Retain boundary,density/composition,residual anduncertainty; unknownloss/missingbridge is notzero ornot_applicable,negative residual not clippedzero; elementarypollutants still require substance-specificfate/compartment and separateatomicrow."
+      rule: "This row is total mixed support sanitary wastewaterkg, not supplied water or watercomponentkg alone. First declare actual sewer-meter/balance boundary, W and prior deductions. Mixturemass is directly weighed or each actualstreamV_mix_m3*rho_mix_kg_per_m3,rho_mix>0 matching its composition/temperature/state, not cleanwaterdensity. Alternative: complete same-boundary mixturebalanceM_mix=sum incomingmixturemass-storageincrease-sum nonsewer outgoingmass, with complete disjoint water AND nonwater terms. A water balance first yields onlyM_water, covering all actual water-bearing inputs including formulation water once, water storage and nonsewer water; then evidenced same-mixture0<w_H2O<=1 givesM_mix=M_water/w_H2O, or complete nonwater evidence givesM_mix=M_water+M_nonwater. Suppliedwatermeter alone does not prove all inputs complete. Two exclusive boundary routes: (A)If a whole-site total sewer meter or complete same-boundary balance actually includes separately booked dialysis streams, M_support=M_site_mix-sum actually included disjoint dialysisstreamM_dialysis_mix, sameW, eachstream first converted to matched mixturekg then deducted once, not assuming different liquid volumes additive; (B)For already isolated non-dialysis sewer submeter/balance, M_support=M_non_dialysis_mix, never deduct dialysis again. Supportwater fromcalc_water already excluding dialysis feed is an isolated water component basis; never subtract dialysis drain again, and still require the water-to-mixture bridge above. A water balance dialysis deduction can use only the same-boundary actually included water component, never subtract mixed effluentkg from waterkg; missing composition/coverage evidence remainsgap or requires measurement. Preserve existingcalc_dialysis_water stream-mass balances including patientnetultrafiltration and onsite/purchased exclusivity; supplied water never substitutes that effluentbalance. Do not doublecount formulation/its water-nonwater components, reuse or separately collected waste liquids; COD/pollutant/element indicators are not totalnonwatermass. Followquantity_state withcalc_share andnormalize_service once; no secondshare/division for attributed/per_F amounts. Retain boundary, density/composition, residual and uncertainty; unknownloss/missing bridge is notzero ornot_applicable, negative residual not clippedzero; elementary pollutants still require substance-specific fate/compartment and separateatomicrow."
       inputs:
         - cp_support_wastewater
       output: "sanitary kg"
@@ -1707,7 +1707,7 @@ validation_rules:
       - unsd-cpc3-2025
   - rule_id: validate_balance
     applies_to: "all inventory rows"
-    rule: "Reconcile units, stock changes, actual drug formulation, water/dialysate balances, patient fluid, supplier coverage, equipment life history and allocation before normalization. Any negative/unexplained residual or unknown applicable route remains a blocking study gap; do not clip or label it not_applicable. For support_wastewater verify mixturemass/composition bridge and totalmeter OR isolated non-dialysis boundary; deduct only actually included same-native-basis dialysisstream once,never subtract dialysisdrain again fromcalc_water feed-excluded supportwater. Deduplicate water/mixturekg,different-density liquids,formulationcomponents/reuse; missingmixturedensity/waterfraction/nonwatercompleteness remainsgap."
+    rule: "Reconcile units, stock changes, actual drug formulation, water/dialysate balances, patient fluid, supplier coverage, equipment life history and allocation before normalization. Any negative/unexplained residual or unknown applicable route remains a blocking study gap; do not clip or label it not_applicable. For support_wastewater verify mixturemass/composition bridge and totalmeter OR isolated non-dialysis boundary; deduct only actually included same-native-basis dialysis stream once, never subtract dialysis drain again fromcalc_water feed-excluded support water. Deduplicate water/mixturekg, different-density liquids, formulation components/reuse; missingmixturedensity/water fraction/nonwatercompleteness remainsgap."
     source_ids:
       - ghg-product-2011
   - rule_id: validate_identity
@@ -1750,7 +1750,7 @@ data_sources:
     used_for: "Machine/planning/positioning/verification and course/fraction distinctions; no prescribed duration, energy or modality superiority adopted"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:fc613db5e5bb181a950f144b1fbbc2e02cf0d9d7c4219c7a23494465921703c9"
+  source_sha256: "sha256:14543bd518e2ffee15d3455c6aff9d1ddf90f7cb621dd8ca43e465c2c7d3fe8d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5525"
@@ -1849,18 +1849,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_87617"
+    - unit_id: "normative_88090"
       family: "validation"
       span:
         start:
-          offset: 87617
+          offset: 88090
           line: 838
           column: 1
         end:
-          offset: 89294
+          offset: 89775
           line: 846
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_profile | delivery | Require one explicit F, positive N_F, service-key/provider-stage deduplication and complete endpoint/qualifier records. Consultation, treatment sessions/courses and image interpretation cannot substitute for each other; acquisition-only/lab/inpatient output is outside this category. | `unsd-cpc3-2025` |\n| validate_balance | all inventory rows | Reconcile units, stock changes, actual drug formulation, water/dialysate balances, patient fluid, supplier coverage, equipment life history and allocation before normalization. Any negative/unexplained residual or unknown applicable route remains a blocking study gap; do not clip or label it not_applicable. For support_wastewater verify mixturemass/composition bridge and totalmeter OR isolated non-dialysis boundary; deduct only actually included same-native-basis dialysisstream once,never subtract dialysisdrain again fromcalc_water feed-excluded supportwater. Deduplicate water/mixturekg,different-density liquids,formulationcomponents/reuse; missingmixturedensity/waterfraction/nonwatercompleteness remainsgap. | `ghg-product-2011` |\n| validate_identity | all inventory rows | Verify each atomic flow, type, official localized name and property/unit chain against direct records before UUID-bound delivery. Unresolved reference product identity remains declared; quantity property is not a product flow. Check each additional actual material, waste, radionuclide and elementary emission separately. Machine checks do not confer scientific approval or complete identities. | `ghg-product-2011` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_profile | delivery | Require one explicit F, positive N_F, service-key/provider-stage deduplication and complete endpoint/qualifier records. Consultation, treatment sessions/courses and image interpretation cannot substitute for each other; acquisition-only/lab/inpatient output is outside this category. | `unsd-cpc3-2025` |\n| validate_balance | all inventory rows | Reconcile units, stock changes, actual drug formulation, water/dialysate balances, patient fluid, supplier coverage, equipment life history and allocation before normalization. Any negative/unexplained residual or unknown applicable route remains a blocking study gap; do not clip or label it not_applicable. For support_wastewater verify mixturemass/composition bridge and totalmeter OR isolated non-dialysis boundary; deduct only actually included same-native-basis dialysis stream once, never subtract dialysis drain again fromcalc_water feed-excluded support water. Deduplicate water/mixturekg, different-density liquids, formulation components/reuse; missingmixturedensity/water fraction/nonwatercompleteness remainsgap. | `ghg-product-2011` |\n| validate_identity | all inventory rows | Verify each atomic flow, type, official localized name and property/unit chain against direct records before UUID-bound delivery. Unresolved reference product identity remains declared; quantity property is not a product flow. Check each additional actual material, waste, radionuclide and elementary emission separately. Machine checks do not confer scientific approval or complete identities. | `ghg-product-2011` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1877,11 +1877,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 87617
+              offset: 88090
               line: 838
               column: 1
             end:
-              offset: 87639
+              offset: 88112
               line: 838
               column: 23
           text: "## 9. Validation Rules"
@@ -1966,40 +1966,40 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_profile"
       identity_kind: "explicit"
-      unit_id: "normative_87617"
+      unit_id: "normative_88090"
       source_span:
         start:
-          offset: 87712
+          offset: 88185
           line: 842
           column: 1
         end:
-          offset: 88048
+          offset: 88521
           line: 842
           column: 337
     - pointer: "/validation_rules/1"
       rule_id: "validate_balance"
       identity_kind: "explicit"
-      unit_id: "normative_87617"
+      unit_id: "normative_88090"
       source_span:
         start:
-          offset: 88049
+          offset: 88522
           line: 843
           column: 1
         end:
-          offset: 88831
+          offset: 89312
           line: 843
-          column: 783
+          column: 791
     - pointer: "/validation_rules/2"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_87617"
+      unit_id: "normative_88090"
       source_span:
         start:
-          offset: 88832
+          offset: 89313
           line: 844
           column: 1
         end:
-          offset: 89292
+          offset: 89773
           line: 844
           column: 461
   diagnostics:
@@ -2041,14 +2041,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_87617"
+      unit_id: "normative_88090"
       source_span:
         start:
-          offset: 87617
+          offset: 88090
           line: 838
           column: 1
         end:
-          offset: 87639
+          offset: 88112
           line: 838
           column: 23
 projection_metadata:
@@ -2058,5 +2058,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:fc613db5e5bb181a950f144b1fbbc2e02cf0d9d7c4219c7a23494465921703c9"
-  generated_content_sha256: "sha256:04438305991e018b3b63ff7e9bf7d952a8822c79eaaa7f67fbdd2cc23d00f799"
+    sha256: "sha256:14543bd518e2ffee15d3455c6aff9d1ddf90f7cb621dd8ca43e465c2c7d3fe8d"
+  generated_content_sha256: "sha256:4b82198c702b6de7d048cca90eaa3ffd1aa33d451a5febd4b24a1d85a93bee18"

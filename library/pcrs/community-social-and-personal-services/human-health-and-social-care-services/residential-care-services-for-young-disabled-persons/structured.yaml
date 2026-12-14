@@ -67,7 +67,7 @@ reference_flow_definition:
     - "vacancy/reserved capacity"
     - "intake/transfer/exit"
     - "mixed-function exclusions"
-    - "supplier/nativeR/stages"
+    - "supplier/native R/stages"
     - "stock/aid/asset history"
     - "fates and uncertainty"
 reference_flows:
@@ -1035,7 +1035,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_textile
       applies_to: "sheet, sheet_waste"
-      rule: "Physical sheet stock accounts separately for opening unused/in-use, new/used receipts, loans/transfers, returns and retirement; internal issue is not another purchase. For each sheet j, alpha_jF=u_jF/H_jlife with the SAME evidenced all-user lifetime service driver (e.g. actual wash cycles), H_jlife>0; entering new-sheet-equivalent card Q_newEq=sum alpha_jF. Include opening in-use/borrowed/used sheets with preserved prior shares and actual remaining-life scenarios, not all new purchases or only current retirements. Split-route F disposal kg=sum alpha_jF*m_jretire with actual dry retirement mass/fate or documented scenario; current physical retirement M_ret,W is a different ledger and is not additionally charged to F. Full-life module OR split manufacture/laundry/repair/disposal stages exclusive. Across all users and periods cumulative lifetime shares<=1; full-life closure reconciles to1. Revised life/early retirement requires re-estimating remaining shares, retaining history, no reset or clipped excess."
+      rule: "Physical sheet stock accounts separately for opening unused/in-use, new/used receipts, loans/transfers, returns and retirement; internal issue is not another purchase. For each sheet j, alpha_jF=u_jF/H_jlife with the SAME evidenced all-user lifetime service driver (e.g. actual wash cycles), H_jlife>0; entering new-sheet-equivalent card Q_newEq=sum alpha_jF. Include opening in-use/borrowed/used sheets with preserved prior shares and actual remaining-life scenarios, not all new purchases or only current retirements. Split-route F disposal kg=sum alpha_jF*m_jretire with actual dry retirement mass/fate or documented scenario; current physical retirement M_ret, W is a different ledger and is not additionally charged to F. Full-life module OR split manufacture/laundry/repair/disposal stages exclusive. Across all users and periods cumulative lifetime shares<=1; full-life closure reconciles to1. Revised life/early retirement requires re-estimating remaining shares, retaining history, no reset or clipped excess. An unused item still held for later use remains in stock. For verified loss or retirement before first use with no positive lifetime service driver, trace one physical item’s manufacturing burden and any actual separately scoped disposal to the evidenced responsibility pool. Reconcile returns, replacements and supplier-covered stages. Do not invent a use count or also charge a lifetime fraction for that same item."
       inputs:
         - cp_sheet
         - cp_sheet_waste
@@ -1062,7 +1062,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_building
       applies_to: "building"
-      rule: "Q_area=A_directF*y_W+sum A_shared*y_W*s_F is already F-attributed native m2*year; y_W is actual W overlap in documented year convention and s_F uses full-facility beneficiaries/area-time/load responsibility including vacancy. No second share. Native supplier service R m2*year OR expanded B_attr=B_life*Q_area/(A_all*L_year), A_all,L_year>0, exclusive; Q_area is service quantity, B_attr alternative inventory vector, not another exchange nor divided by life again. Full-user/all-period cumulative whole-life shares<=1, complete-life closure1. Changed lifetime/early retirement/overrun requires remaining-share re-estimation with immutable past allocation history, no lifetime reset."
+      rule: "Q_area=A_directF*y_W+sum A_shared*y_W*s_F is already F-attributed native m2*year; y_W is actual W overlap in documented year convention and s_F uses full-facility beneficiaries/area-time/load responsibility including vacancy. No second share. Native supplier service R m2*year OR expanded B_attr=B_life*Q_area/(A_all*L_year), A_all, L_year>0, exclusive; Q_area is service quantity, B_attr alternative inventory vector, not another exchange nor divided by life again. Full-user/all-period cumulative whole-life shares<=1, complete-life closure1. Changed lifetime/early retirement/overrun requires remaining-share re-estimation with immutable past allocation history, no lifetime reset."
       inputs:
         - cp_building
       output: "Q_area m2*year OR B_attr"
@@ -1115,7 +1115,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_normalize
       applies_to: "all inventory rows"
-      rule: "For cohort_attributed native quantities and expanded inventories, final amount=attributed cohort amount/D once, with D=H_occ/24>0 for the same F,W. Already per_F quantities bypass division and retain provenance; output D/D=1 Item(s). Vacant capacity is never added to D. If D=0, report capacity burden and no occupied-service intensity; zero or missing denominator cannot yield0 footprint."
+      rule: "For cohort_attributed native quantities and expanded inventories, final amount=attributed cohort amount/D once, with D=H_occ/24>0 for the same F, W. Already per_F quantities bypass division and retain provenance; output D/D=1 Item(s). Vacant capacity is never added to D. If D=0, report capacity burden and no occupied-service intensity; zero or missing denominator cannot yield0 footprint."
       inputs:
         - cp_census
         - "each native protocol"
@@ -1139,7 +1139,7 @@ validation_rules:
       - unsd-cpc3-2025
   - rule_id: validate_pipeline
     applies_to: "all inventory rows"
-    rule: "Check actual H_occ and D>0; absence/vacancy not output; full-user physical allocation exactly once; actual positive dimension/function-matched supplierR; one cohort normalization versus proven per_F route; inventory consumption versus purchases; reusable aid/textile/building history cumulative share<=1; no provider/loan/disposal/supplier-stage duplication. Negative/unexplained balances and missing applicable data remain unresolved, not clipped or marked absent."
+    rule: "Check actual H_occ and D>0; absence/vacancy not output; full-user physical allocation exactly once; actual positive dimension/function-matched supplier R; one cohort normalization versus proven per_F route; inventory consumption versus purchases; reusable aid/textile/building history cumulative share<=1; no provider/loan/disposal/supplier-stage duplication. Negative/unexplained balances and missing applicable data remain unresolved, not clipped or marked absent."
     source_ids:
       - ghg-product-2011
   - rule_id: validate_identity
@@ -1152,7 +1152,7 @@ published_dataset_profile:
   downstream_use: "secondary_dataset; background_dataset"
   allowed_use: "Matched actual F need/age/task/intensity/quality/presence boundary after study and identity review"
   excluded_use: "Universal disabled-person footprint; clinical plan/age threshold; interchangeable care quality; assumed avoided hospital/education or new-aid credits"
-  required_metadata: "All F qualifiers; age/eligibility source; W/H_occ/D; presence/leave/capacity; actual tasks/quality; full-user share; supplierR/native state/stages; stock/life/loan and fates"
+  required_metadata: "All F qualifiers; age/eligibility source; W/H_occ/D; presence/leave/capacity; actual tasks/quality; full-user share; supplier R/native state/stages; stock/life/loan and fates"
   required_quality_disclosure: "Actual quality/accessibility and need strata; missing identities/measurements/fates; mixed-function review; vacant/away-care responsibility; life/occupancy scenarios and uncertainty"
   update_trigger: "Age/function/need/quality definition, actual care tasks, occupancy convention/capacity, menu/formulation, supplier, aid custody/life, building use or waste route changes"
 data_sources:
@@ -1174,18 +1174,18 @@ data_sources:
     used_for: "Actual sanitary/contaminated/chemical waste classification and treatment when applicable; do not presume residential waste infectious or import global hospital waste rates"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:eef5c4a04c3856ddef6b9103dc533e6b9adba22897cd422872fa63e53967e62c"
+  source_sha256: "sha256:c8a86c7c930b58d18d1cbd41eb219672ed61b6026f56fdb0fc17c0f033fcdc37"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6701"
+    - unit_id: "normative_6702"
       family: "system_boundary"
       span:
         start:
-          offset: 6701
+          offset: 6702
           line: 59
           column: 1
         end:
-          offset: 10141
+          offset: 10142
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Recorded young-disabled eligibility, actual institutional nonmedical residential function, care needs and accountable F/W |\n| starting_condition_role | Service entry; upstream resources and prior asset life remain in scope |\n| product_classification_scope | CPC3.0 93222 |\n| recursive_input_rule | Match actual function/material/native unit/quality/capacity and covered stages at each supplier; retain upstream modules without duplicate own-stage expansion |\n| upstream_dataset_requirement | Actual food/ingredient, textile/aid life, utility, hygiene, premises, transport and treatment module with positive native R and overlap accounting |\n| disclosure | F quality/age/function; presence/absence/capacity; provider stages and mixed functions; full-user allocation; stock/life/loan history; actual material and waste identity gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| sb_full_care | residence | Include actual intake/assessment/preparation, accommodation and individualized personal-care/supervision, meals, hygiene, laundry, aids, staffing-related attributable premises/utilities, support/documentation, care outings/transfer and material fates. Staff person-time is a physical driver record, not an elementary emission or resident-day output. Independent education/clinical output is separated by responsibility/stage, not indiscriminately added as residential output. | `unsd-cpc3-2025`; `ghg-product-2011` |\n| sb_absence_capacity | all inventory rows | Presence denominator excludes temporary leave, hospitalization and outings under this declared convention; actual provider-supported away-care resources stay attributable with away hours/tasks separately reported. Held beds and readiness/failed admissions remain capacity burden, never output. Track open stays across W, intake/exit/transfer and destination responsibility so neither source nor receiver charges the same interval twice. Allocate capacity over all relevant beneficiaries with explicit unused-capacity account and occupancy sensitivity; do not hide empty-period load or treat full facility as F alone. Compare only matched presence/away-care/quality boundaries. | `ghg-product-2011` |\n| sb_actual_atomic | all inventory rows | Cards are the smallest conditional resource examples, not fixed care recipes or a closed list. Add each actually present other food/menu/ingredient, laundry textile life/chemical, aid/accessibility device, formulation/medication supplied within scope, package, fuel, refrigerant, waste and elementary substance as a distinct concrete row/protocol. No default diet, staffing ratio, pad/glove use, weight or lifetime is prescribed. Resident/family-owned or borrowed products do not become zero inputs. Include customer/supplier stages according to actual responsibility, not who paid. | `ghg-product-2011`; `who-assistive-technology` |\n| sb_missing | all inventory rows | Only evidenced physical absence permits not_applicable; unknown applicability, identity, intensity, lifetime, waste fate or measurement is an unresolved gap, never zero or absence. Actual cooling, fuel combustion or digital service, if present, needs its own substance/native collection bridge before use. No default clinical protocol, diet, life, emission factor or resource range is inferred. | `ghg-product-2011` |\n\n"
@@ -1205,11 +1205,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6701
+              offset: 6702
               line: 59
               column: 1
             end:
-              offset: 6722
+              offset: 6723
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -1225,15 +1225,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26632"
+    - unit_id: "normative_26633"
       family: "allocation"
       span:
         start:
-          offset: 26632
+          offset: 26633
           line: 481
           column: 1
         end:
-          offset: 27964
+          offset: 27965
           line: 488
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_physical | all inventory rows | Direct-measure/subdivide first; only unallocated residual pools get one causal physical share. Full facility includes all actual residents, other age/function units, staff and nonresidential users where relevant; use actual area/load/meal mass/wash mass/task/route capacity and period. Separate direct intense-care tasks from common readiness; an equal resident share requires evidence of equivalent driver demand, not assumption. Disclose vacant/reserved responsibility and sensitivity. | `ghg-product-2011` |\n| alloc_life_overlap | all inventory rows | Preserve all-user/all-period whole-life ledgers for buildings, durable aids and reusable textiles. Custody transfer is not new manufacture or disposal; purchases, life equivalents and physical retirement are separate. Complete supplier stages versus split onsite/asset stages are exclusive; retained-bed/away-care transfers and receiving facilities do not duplicate resources. Economic fallback needs justified physical-driver failure and sensitivity. No credit for improved independence, avoided hospital/education, less care or presumed aid replacement without a separately reviewed matched model. | `ghg-product-2011` |\n\n"
@@ -1253,11 +1253,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26632
+              offset: 26633
               line: 481
               column: 1
             end:
-              offset: 26672
+              offset: 26673
               line: 481
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1273,18 +1273,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_60784"
+    - unit_id: "normative_61206"
       family: "validation"
       span:
         start:
-          offset: 60784
+          offset: 61206
           line: 551
           column: 1
         end:
-          offset: 62127
+          offset: 62550
           line: 559
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_category | reference_service | Require actual young-disabled round-the-clock residential function and explicit age/eligibility/need/quality/source. Review education/medical/other-age or social-institution overlaps by function; do not classify by impairment, brand or co-location alone. | `unsd-cpc3-2025` |\n| validate_pipeline | all inventory rows | Check actual H_occ and D>0; absence/vacancy not output; full-user physical allocation exactly once; actual positive dimension/function-matched supplierR; one cohort normalization versus proven per_F route; inventory consumption versus purchases; reusable aid/textile/building history cumulative share<=1; no provider/loan/disposal/supplier-stage duplication. Negative/unexplained balances and missing applicable data remain unresolved, not clipped or marked absent. | `ghg-product-2011` |\n| validate_identity | all inventory rows | Each actual exchange needs exact flow identity/type, official localized name and unit-property chain verified before UUID-bound handoff. Candidate unresolved reference service stays explicit; count support is not product identity. Machine pass does not establish scientific approval, quality equivalence or complete UUID evidence. | `ghg-product-2011` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_category | reference_service | Require actual young-disabled round-the-clock residential function and explicit age/eligibility/need/quality/source. Review education/medical/other-age or social-institution overlaps by function; do not classify by impairment, brand or co-location alone. | `unsd-cpc3-2025` |\n| validate_pipeline | all inventory rows | Check actual H_occ and D>0; absence/vacancy not output; full-user physical allocation exactly once; actual positive dimension/function-matched supplier R; one cohort normalization versus proven per_F route; inventory consumption versus purchases; reusable aid/textile/building history cumulative share<=1; no provider/loan/disposal/supplier-stage duplication. Negative/unexplained balances and missing applicable data remain unresolved, not clipped or marked absent. | `ghg-product-2011` |\n| validate_identity | all inventory rows | Each actual exchange needs exact flow identity/type, official localized name and unit-property chain verified before UUID-bound handoff. Candidate unresolved reference service stays explicit; count support is not product identity. Machine pass does not establish scientific approval, quality equivalence or complete UUID evidence. | `ghg-product-2011` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1301,11 +1301,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 60784
+              offset: 61206
               line: 551
               column: 1
             end:
-              offset: 60806
+              offset: 61228
               line: 551
               column: 23
           text: "## 9. Validation Rules"
@@ -1325,167 +1325,167 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_full_care"
       identity_kind: "explicit"
-      unit_id: "normative_6701"
+      unit_id: "normative_6702"
       source_span:
         start:
-          offset: 7719
+          offset: 7720
           line: 74
           column: 1
         end:
-          offset: 8264
+          offset: 8265
           line: 74
           column: 546
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_absence_capacity"
       identity_kind: "explicit"
-      unit_id: "normative_6701"
+      unit_id: "normative_6702"
       source_span:
         start:
-          offset: 8265
+          offset: 8266
           line: 75
           column: 1
         end:
-          offset: 9009
+          offset: 9010
           line: 75
           column: 745
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_actual_atomic"
       identity_kind: "explicit"
-      unit_id: "normative_6701"
+      unit_id: "normative_6702"
       source_span:
         start:
-          offset: 9010
+          offset: 9011
           line: 76
           column: 1
         end:
-          offset: 9685
+          offset: 9686
           line: 76
           column: 676
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_missing"
       identity_kind: "explicit"
-      unit_id: "normative_6701"
+      unit_id: "normative_6702"
       source_span:
         start:
-          offset: 9686
+          offset: 9687
           line: 77
           column: 1
         end:
-          offset: 10139
+          offset: 10140
           line: 77
           column: 454
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_physical"
       identity_kind: "explicit"
-      unit_id: "normative_26632"
+      unit_id: "normative_26633"
       source_span:
         start:
-          offset: 26745
+          offset: 26746
           line: 485
           column: 1
         end:
-          offset: 27295
+          offset: 27296
           line: 485
           column: 551
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_life_overlap"
       identity_kind: "explicit"
-      unit_id: "normative_26632"
+      unit_id: "normative_26633"
       source_span:
         start:
-          offset: 27296
+          offset: 27297
           line: 486
           column: 1
         end:
-          offset: 27962
+          offset: 27963
           line: 486
           column: 667
     - pointer: "/validation_rules/0"
       rule_id: "validate_category"
       identity_kind: "explicit"
-      unit_id: "normative_60784"
+      unit_id: "normative_61206"
       source_span:
         start:
-          offset: 60879
+          offset: 61301
           line: 555
           column: 1
         end:
-          offset: 61196
+          offset: 61618
           line: 555
           column: 318
     - pointer: "/validation_rules/1"
       rule_id: "validate_pipeline"
       identity_kind: "explicit"
-      unit_id: "normative_60784"
+      unit_id: "normative_61206"
       source_span:
         start:
-          offset: 61197
+          offset: 61619
           line: 556
           column: 1
         end:
-          offset: 61728
+          offset: 62151
           line: 556
-          column: 532
+          column: 533
     - pointer: "/validation_rules/2"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_60784"
+      unit_id: "normative_61206"
       source_span:
         start:
-          offset: 61729
+          offset: 62152
           line: 557
           column: 1
         end:
-          offset: 62125
+          offset: 62548
           line: 557
           column: 397
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6701"
+      unit_id: "normative_6702"
       source_span:
         start:
-          offset: 6701
+          offset: 6702
           line: 59
           column: 1
         end:
-          offset: 6722
+          offset: 6723
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6701"
+      unit_id: "normative_6702"
       source_span:
         start:
-          offset: 6750
+          offset: 6751
           line: 63
           column: 1
         end:
-          offset: 7646
+          offset: 7647
           line: 70
           column: 192
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26632"
+      unit_id: "normative_26633"
       source_span:
         start:
-          offset: 26632
+          offset: 26633
           line: 481
           column: 1
         end:
-          offset: 26672
+          offset: 26673
           line: 481
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_60784"
+      unit_id: "normative_61206"
       source_span:
         start:
-          offset: 60784
+          offset: 61206
           line: 551
           column: 1
         end:
-          offset: 60806
+          offset: 61228
           line: 551
           column: 23
 projection_metadata:
@@ -1495,5 +1495,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:eef5c4a04c3856ddef6b9103dc533e6b9adba22897cd422872fa63e53967e62c"
-  generated_content_sha256: "sha256:a1ed74f6eecaf4aee856438e5bd77a7479456f96dc76b64d2382aba5723fc717"
+    sha256: "sha256:c8a86c7c930b58d18d1cbd41eb219672ed61b6026f56fdb0fc17c0f033fcdc37"
+  generated_content_sha256: "sha256:628ce5d29db52314bdb0cbc06fad6b38caff9a33e58e575fd856b43e2f9b04ce"

@@ -44,7 +44,7 @@ Statistical inclusion and this LCA methodology do not endorse safety, effectiven
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | Reference unit | Item(s) |
-| Required qualifiers | F modality/function and residual-category justification; recipient bodily/functional need/baseline; qualification/provider role; tasks/intensity/actual quality/duration; session/course/termination scope; channel/location; completed/partial/failed; safety/evidence limits; W/N_F; materials/supplierR/stages; assets; travel/digital/waste and uncertainty |
+| Required qualifiers | F modality/function and residual-category justification; recipient bodily/functional need/baseline; qualification/provider role; tasks/intensity/actual quality/duration; session/course/termination scope; channel/location; completed/partial/failed; safety/evidence limits; W/N_F; materials/supplier R/stages; assets; travel/digital/waste and uncertainty |
 
 All applicable qualifiers accompany the package. The reference service product UUID remains unconfirmed and blank; verified count property/group quantify only a defined F, not product identity or clinical equivalence. A session-minute, message, participant, symptom change or product sale is not automatically one completed service. Remote assessment/advice is a distinct actual function; do not count a physical task as remotely performed merely because a video connection existed.
 
@@ -516,7 +516,7 @@ These are authored foreground LCA operations pending scientific review. Sources 
 | downstream_use | secondary_dataset; background_dataset |
 | allowed_use | Matched actual F resource modelling after applicability/study/identity review |
 | excluded_use | Clinical endorsement/prescribing; arbitrary wellness catalog; therapeutic interchangeability; avoided-medical-care credit; universal modality footprint |
-| required_metadata | All qualifiers; F/N_F/W; residual justification; actual session/course/channel/tasks; qualification/evidence limits; stock/assets/fates; supplierR/native state/stages |
+| required_metadata | All qualifiers; F/N_F/W; residual justification; actual session/course/channel/tasks; qualification/evidence limits; stock/assets/fates; supplier R/native state/stages |
 | required_quality_disclosure | Safety/effectiveness separate from inventory; missing applicable identities/data/stages; incomplete/adverse/follow-up responsibilities; scenarios/uncertainty and comparability limits |
 | update_trigger | Actual function/qualification/task/need/modality/course/channel, formulation/device/supplier, asset life, travel or fate changes |
 

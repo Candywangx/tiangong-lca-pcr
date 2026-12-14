@@ -77,7 +77,7 @@ Declare every qualifier in metadata. Count property/group supports dimension onl
 | --- | --- |
 | declared_starting_condition | Physiotherapy/OT case starts with declared practitioner and user functional need/tasks; patient/pre-existing environment is not newly manufactured per session |
 | starting_condition_role | foreground_start |
-| product_classification_scope | Full93193 physiotherapy/OT function by actual profession/task, not all WHO rehabilitation or an entire admission |
+| product_classification_scope | Full 93193 physiotherapy/OT function by actual profession/task, not all WHO rehabilitation or an entire admission |
 | recursive_input_rule | Same-function subcontract components enter once with actual scope/reference, replacing covered resources; no recursive extra complete course/admission |
 | upstream_dataset_requirement | Actual equipment/materials/aids, premises/device lifecycle, utilities/cleaning, actual travel/digital and waste-treatment supply |
 | disclosure | User goal/need/task, all stages/durations/support, group-individual linkage, route interfaces, aid ownership, shared allocation, actual supplier stages/gaps |

@@ -1253,7 +1253,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_gas
       applies_to: "nitrous_air; sevo_air; co2_air"
-      rule: "For these clinical species only (R134a uses its separate storage/installed-charge rule), release = opening stock + receipts - closing stock - returns - verified recovered/exported mass - verified destroyed/transformed mass - documented retained mass. Close all routes; avoid subtracting recovery twice when returned stock already records it. Assign shared leaks once, then divide by Q."
+      rule: "For these clinical species only (R134a uses its separate storage/installed-charge rule), release = opening stock + receipts - closing stock - returns - verified recovered/exported mass - verified destroyed/transformed mass + opening other retained mass - closing other retained mass. Close all routes; avoid subtracting recovery twice when returned stock already records it. Assign shared leaks once, then divide by Q. Separate closing inventory from other retained mass. If other retained material crosses the period boundary, add its opening mass and subtract its closing mass. Include each physical stock in only one account and distinguish actual transformation from unchanged retained mass."
       inputs:
         - cp_gas
         - "species mass records"
@@ -1320,7 +1320,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_assets
       applies_to: "bed; scanner"
-      rule: "For each physical asset a, f_a = u_a_cohort / u_a_lifetime; a_asset_items = f_a × 1 Item(s). Both u terms use the same documented physical driver and unit, such as occupied plus attributable readiness hours for a bed or validated utilization plus attributable readiness hours for a scanner. u_a_lifetime is finite positive and u_a_cohort finite nonnegative. Sum asset fractions, scale the matched full-lifecycle supplier inventory by its native item reference R, then divide by Q once. Manufacture, maintenance and end-of-life already in that supplier inventory are not added again. Preserve asset identity, in-service/retirement dates, actual uses, beneficiary shares, lifetime basis and remaining allocation ledger."
+      rule: "For each physical asset a, f_a = u_a_cohort / u_a_lifetime; a_asset_items = f_a × 1 Item(s). Both u terms use the same documented physical driver and unit, such as occupied plus attributable readiness hours for a bed or validated utilization plus attributable readiness hours for a scanner. u_a_lifetime is finite positive and u_a_cohort finite nonnegative. For each asset, scale its matched supplier inventory vector by a_asset_items / R_items. Pool item quantities only for assets with identical supplier inventory, reference and covered stages. Sum the scaled inventory vectors, then divide the cohort total by Q once. Manufacture, maintenance and end-of-life already in that supplier inventory are not added again. Preserve asset identity, in-service/retirement dates, actual uses, beneficiary shares, lifetime basis and remaining allocation ledger."
       inputs:
         - cp_support
         - "asset ID"
@@ -1446,7 +1446,7 @@ data_sources:
     used_for: "Hazard segregation and actual treatment-route context only; global bed-day averages and waste percentages are not used as inventory defaults."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d163523c7861f0ce5167d1560bab0af397540421a835349dd0a4cbc7c12bf036"
+  source_sha256: "sha256:42bedfc66376e147ea75e4cba6501fe74696181e802861d8313bfaef79493e76"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6436"
@@ -1545,15 +1545,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_71056"
+    - unit_id: "normative_71502"
       family: "validation"
       span:
         start:
-          offset: 71056
+          offset: 71502
           line: 964
           column: 1
         end:
-          offset: 72140
+          offset: 72586
           line: 970
           column: 1
       markdown: "## 9. Validation Rules\n\nReject normalization when Q, a supplier R or an allocation W is missing, zero or negative; check unique spells, finite quantities and full episode coverage. Check all required qualifiers, service direction, atomic flow names, native dimensions and one-time allocation. Reconcile stock, mother/newborn linkage, capital lifetime shares and each waste/gas balance. Flag unresolved database identities and incomplete supplier/clinical scope explicitly; a passing syntax or measurement check is not clinical, scientific or methodology approval.\n\nVerify independent strata for no delivery, vaginal delivery, caesarean delivery and non-obstetric gynaecological pathways, with actual severity and ICU use disclosed; do not assume each stratum occurs at every facility. Declare case, bed-day, operation and childbirth denominators separately and preserve multiple births as one maternal delivery event. Treatment is modelled as delivered, not selected to reduce environmental impacts. Sources: `un-cpc-2025`; `ghg-product-2011`; `who-maternal-2016`; `who-waste-2024`.\n\n"
@@ -1573,11 +1573,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 71056
+              offset: 71502
               line: 964
               column: 1
             end:
-              offset: 71078
+              offset: 71524
               line: 964
               column: 23
           text: "## 9. Validation Rules"
@@ -1727,27 +1727,27 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71056"
+      unit_id: "normative_71502"
       source_span:
         start:
-          offset: 71080
+          offset: 71526
           line: 966
           column: 1
         end:
-          offset: 71619
+          offset: 72065
           line: 966
           column: 540
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71056"
+      unit_id: "normative_71502"
       source_span:
         start:
-          offset: 71621
+          offset: 72067
           line: 968
           column: 1
         end:
-          offset: 72138
+          offset: 72584
           line: 968
           column: 518
   diagnostics:
@@ -1909,14 +1909,14 @@ normative_context:
           column: 243
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_71056"
+      unit_id: "normative_71502"
       source_span:
         start:
-          offset: 71056
+          offset: 71502
           line: 964
           column: 1
         end:
-          offset: 71078
+          offset: 71524
           line: 964
           column: 23
 projection_metadata:
@@ -1926,5 +1926,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d163523c7861f0ce5167d1560bab0af397540421a835349dd0a4cbc7c12bf036"
-  generated_content_sha256: "sha256:619a8acebf41244dca026ac6385ad874d7f9523fe75cf163caf1c338216c91a6"
+    sha256: "sha256:42bedfc66376e147ea75e4cba6501fe74696181e802861d8313bfaef79493e76"
+  generated_content_sha256: "sha256:35a4e937a3029e6f0f2d1b8e85f18dcc9d77ccbf39dccb0fefed52864e883ea6"

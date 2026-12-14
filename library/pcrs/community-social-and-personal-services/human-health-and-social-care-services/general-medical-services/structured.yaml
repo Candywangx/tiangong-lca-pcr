@@ -1361,7 +1361,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_assets
       applies_to: "couch; bp_monitor; fridge; desktop; smartphone; vehicle"
-      rule: "For each physical asset a, f_a = u_a_cohort / u_a_lifetime; a_asset_items = f_a × 1 Item(s). Both u terms use the same documented physical driver and unit, such as validated occupied/use plus attributable readiness hours for a couch, monitor, cold-chain or digital asset, or a single documented lifetime time/distance driver for a vehicle. u_a_lifetime is finite positive and u_a_cohort finite nonnegative. Sum asset fractions, scale the matched full-lifecycle supplier inventory by its native item reference R, then divide by Q once. Manufacture, maintenance and end-of-life already in that supplier inventory are not added again. Preserve asset identity, in-service/retirement dates, actual uses, beneficiary shares, lifetime basis and remaining allocation ledger."
+      rule: "For each physical asset a, f_a = u_a_cohort / u_a_lifetime; a_asset_items = f_a × 1 Item(s). Both u terms use the same documented physical driver and unit, such as validated occupied/use plus attributable readiness hours for a couch, monitor, cold-chain or digital asset, or a single documented lifetime time/distance driver for a vehicle. u_a_lifetime is finite positive and u_a_cohort finite nonnegative. For each asset, scale its matched supplier inventory vector by a_asset_items / R_items. Pool item quantities only for assets with identical supplier inventory, reference and covered stages. Sum the scaled inventory vectors, then divide the cohort total by Q once. Manufacture, maintenance and end-of-life already in that supplier inventory are not added again. Preserve asset identity, in-service/retirement dates, actual uses, beneficiary shares, lifetime basis and remaining allocation ledger."
       inputs:
         - cp_support
         - cp_digital
@@ -1437,7 +1437,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_digital
       applies_to: "endpoint_electricity; network_data; voice_call; cloud_compute; cloud_storage"
-      rule: "Endpoint E_MJ = measured_AC_supply_W × active_or_assigned_ready_seconds / 1000000, or measured_AC_supply_Wh / 1000 × 3.6; do not add both routes. This formula applies at the verified AC supply point. Device/battery DC energy is not the same exchange: require actual attributable AC recharge measurement or a separately evidenced charging-loss/stock-change bridge; an unknown bridge remains a gap, not zero or assumed loss-free charging. Voice minutes = connected_seconds / 60. Data GB = actual_bytes / bytes_per_supplier_GB. Compute vCPU h = sum(vCPU × seconds) / 3600. Storage GB month = sum(stored_GB × interval_seconds) / seconds_per_supplier_month, including declared retention and redundancy once. All quantities are finite nonnegative; GB/month conventions and supplier R are finite positive and explicit. Match native supplier boundary before scaling, allocate only actual attributable use, then divide by Q once; no assumed W per endpoint or kWh per GB."
+      rule: "Endpoint E_MJ = measured_AC_supply_W × active_or_assigned_ready_seconds / 1000000, or measured_AC_supply_Wh / 1000 × 3.6; do not add both routes. This formula applies at the verified AC supply point. Device/battery DC energy is not the same exchange: require actual attributable AC recharge measurement or a separately evidenced charging-loss/stock-change bridge; an unknown bridge remains a gap, not zero or assumed loss-free charging. Voice minutes = connected_seconds / 60. Data GB = actual_bytes / bytes_per_supplier_GB. Compute vCPU h = sum(vCPU × seconds) / 3600. Storage GB month = sum_interval[stored_GB_interval × interval_seconds / seconds_in_applicable_supplier_month]. Split intervals at storage-volume changes and supplier billing-month boundaries. Use a fixed denominator only when the supplier defines a fixed month, including declared retention and redundancy once. All quantities are finite nonnegative; GB/month conventions and supplier R are finite positive and explicit. Match native supplier boundary before scaling, allocate only actual attributable use, then divide by Q once; no assumed W per endpoint or kWh per GB."
       inputs:
         - cp_digital
         - "measured power/time"
@@ -1525,7 +1525,7 @@ data_sources:
     used_for: "Hazard segregation and actual treatment context; global proportions and bed-day averages are not used as primary-care defaults."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a06fbedd674c9f190ded180c94b8b708a0a33c02f2c787dd429f4750762c08bb"
+  source_sha256: "sha256:f0dec04cd76fbc752b7913b962d6e6475709636583f6489a908356f52330325e"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6633"
@@ -1624,15 +1624,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_79346"
+    - unit_id: "normative_79661"
       family: "validation"
       span:
         start:
-          offset: 79346
+          offset: 79661
           line: 1022
           column: 1
         end:
-          offset: 80662
+          offset: 80977
           line: 1028
           column: 1
       markdown: "## 9. Validation Rules\n\nReject normalization when Q or any applicable supplier R, density, lifetime or total driver is missing/nonfinite/nonpositive. Verify one unique service_output, complete event grouping, required qualifiers and EN/ZH denominator agreement. Check every card is one atomic exchange; retain unresolved identities explicitly. Reconcile batch consumption, all beneficiaries, whole-life capital history, actual digital native dimensions, travel legs and complete stored/installed refrigerant balance. Unused procurement belongs to future consumption; internal recovery is not new supply. Clinical products, tests and referred care require actual fulfilment/scope evidence rather than inference from a prescription or referral.\n\nKeep prevention/check-up, assessment/diagnosis, general treatment and follow-up functions, physical/mental needs, complexity and face-to-face/home/telephone/video/asynchronous channels visible. A case-mix-weighted composition may describe the declared population only with its weights and component inventories; it does not establish equal clinical function or replace stratified reporting. No mechanical pass is clinical, scientific or methodology approval. Sources: `un-cpc-2025`; `ghg-product-2011`; `who-primary-care-2026`; `who-telemedicine-2022`; `who-waste-2024`.\n\n"
@@ -1652,11 +1652,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 79346
+              offset: 79661
               line: 1022
               column: 1
             end:
-              offset: 79368
+              offset: 79683
               line: 1022
               column: 23
           text: "## 9. Validation Rules"
@@ -1819,27 +1819,27 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_79346"
+      unit_id: "normative_79661"
       source_span:
         start:
-          offset: 79370
+          offset: 79685
           line: 1024
           column: 1
         end:
-          offset: 80088
+          offset: 80403
           line: 1024
           column: 719
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_79346"
+      unit_id: "normative_79661"
       source_span:
         start:
-          offset: 80090
+          offset: 80405
           line: 1026
           column: 1
         end:
-          offset: 80660
+          offset: 80975
           line: 1026
           column: 571
   diagnostics:
@@ -2013,14 +2013,14 @@ normative_context:
           column: 258
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_79346"
+      unit_id: "normative_79661"
       source_span:
         start:
-          offset: 79346
+          offset: 79661
           line: 1022
           column: 1
         end:
-          offset: 79368
+          offset: 79683
           line: 1022
           column: 23
 projection_metadata:
@@ -2030,5 +2030,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a06fbedd674c9f190ded180c94b8b708a0a33c02f2c787dd429f4750762c08bb"
-  generated_content_sha256: "sha256:80f4bbf2e3108c9b5fa7d939e86d8c214def9c88a7981ba5d3b317e1526e12d1"
+    sha256: "sha256:f0dec04cd76fbc752b7913b962d6e6475709636583f6489a908356f52330325e"
+  generated_content_sha256: "sha256:1bee7fd0e2cd124bed76bfa55a0d2b68f3caccf6d3f6bdafe85f5afc2f51f7d0"

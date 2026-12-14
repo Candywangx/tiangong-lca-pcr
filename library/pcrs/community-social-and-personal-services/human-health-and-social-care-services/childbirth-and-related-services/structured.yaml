@@ -5,7 +5,7 @@ product_category_identity:
   canonical_pcr_id: "pcr.community-social-and-personal-services.human-health-and-social-care-services.childbirth-and-related-services"
   classification_refs: "CPC3.0 five levels: 9 Community, social and personal services → 93 Human health and social care services → 931 Human health services → 9319 Other human health services → 93191 Childbirth and related services. Semantic exact scope; accepted mapping is separately governed."
   covered_products: "Qualified non-doctor pregnancy, childbirth and maternal postnatal supervision across providers and settings; stage-specific and combined packages remain distinguishable."
-  excluded_products: "Physician-directed hospital inpatient obstetrics93112; specialist outpatient obstetrics93122; independent doctor, nursing, newborn, transport or diagnostic final outputs outside the package."
+  excluded_products: "Physician-directed hospital inpatient obstetrics 93112; specialist outpatient obstetrics 93122; independent doctor, nursing, newborn, transport or diagnostic final outputs outside the package."
   representative_product: "One bounded, actually delivered non-doctor childbirth-related supervision package for one woman, with specified stages/time interval and maternal/newborn scope."
   production_route: "Eligibility and role/scope record → actual pregnancy/birth/postnatal supervision and support → actual complications response/consultation/transfer if required → documented handover or package closure; supplies, support and waste as actually used."
   market_state: "Delivered professional care, not a baby, successful birth, a standard pregnancy duration or two complete mother-and-infant services."
@@ -35,7 +35,7 @@ system_boundary:
       source_ids: []
     - rule_id: b_scope
       applies_to: "whole category"
-      rule: "Classify actual non-doctor qualified function and responsibility across settings, keeping93112/93122 exclusions and stage strata."
+      rule: "Classify actual non-doctor qualified function and responsibility across settings, keeping 93112/93122 exclusions and stage strata."
       source_ids:
         - un-cpc-2025
     - rule_id: b_roles
@@ -1002,7 +1002,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_assets
       applies_to: "bp_monitor; birth_bed; resuscitator; smartphone; vehicle"
-      rule: "For each physical asset a, f_a = u_a_cohort / u_a_lifetime; a_asset_items = f_a × 1 Item(s). Both u terms use the same documented physical driver and unit, such as validated occupied/use plus attributable readiness hours for a care bed, monitor, resuscitator or digital asset, or a single documented lifetime time/distance driver for a vehicle. u_a_lifetime is finite positive and u_a_cohort finite nonnegative. Sum asset fractions, scale the matched full-lifecycle supplier inventory by its native item reference R, then divide by Q once. Manufacture, maintenance and end-of-life already in that supplier inventory are not added again. Preserve asset identity, in-service/retirement dates, actual uses, beneficiary shares, lifetime basis and remaining allocation ledger."
+      rule: "For each physical asset a, f_a = u_a_cohort / u_a_lifetime; a_asset_items = f_a × 1 Item(s). Both u terms use the same documented physical driver and unit, such as validated occupied/use plus attributable readiness hours for a care bed, monitor, resuscitator or digital asset, or a single documented lifetime time/distance driver for a vehicle. u_a_lifetime is finite positive and u_a_cohort finite nonnegative. For each asset, scale its matched supplier inventory vector by a_asset_items / R_items. Pool item quantities only for assets with identical supplier inventory, reference and covered stages. Sum the scaled inventory vectors, then divide the cohort total by Q once. Manufacture, maintenance and end-of-life already in that supplier inventory are not added again. Preserve asset identity, in-service/retirement dates, actual uses, beneficiary shares, lifetime basis and remaining allocation ledger."
       inputs:
         - cp_support
         - cp_transfer
@@ -1064,7 +1064,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_gas
       applies_to: "nitrous_input; nitrous_air"
-      rule: "Externally supplied unused-batch consumption = unused external opening kg + external receipts kg - unused external closing kg - disjoint unused returns/transfers kg. Internal recovery is not new purchase. For atmospheric N2O, E_kg = complete cylinder/pipeline opening species mass + external species inflows - complete closing species mass - disjoint returns/recovered exports - verified destruction/transformation - documented retained mass; each physical route is counted once and recovered on-site stock remains in closing mass. Scavenged gas vented to air remains release. Reconcile same system/period/all beneficiaries and corroborate release; missing, negative or unexplained residual is review, never zero or assumed leakage. Product supply, mixture identity and atmospheric substance remain distinct. Apply quantity-state normalization once."
+      rule: "Externally supplied unused-batch consumption = unused external opening kg + external receipts kg - unused external closing kg - disjoint unused returns/transfers kg. Internal recovery is not new purchase. For atmospheric N2O, E_kg = complete cylinder/pipeline opening species mass + external species inflows - complete closing species mass - disjoint returns/recovered exports - verified destruction/transformation + opening other retained mass - closing other retained mass; each physical route is counted once and recovered on-site stock remains in closing mass. Scavenged gas vented to air remains release. Reconcile same system/period/all beneficiaries and corroborate release; missing, negative or unexplained residual is review, never zero or assumed leakage. Product supply, mixture identity and atmospheric substance remain distinct. Apply quantity-state normalization once. Separate closing inventory from other retained mass. If other retained material crosses the period boundary, add its opening mass and subtract its closing mass. Include each physical stock in only one account and distinguish actual transformation from unchanged retained mass."
       inputs:
         - cp_materials
         - "full gas/batch mass records"
@@ -1085,7 +1085,7 @@ dataset_production:
   data_quality_requirements:
     - id: dq_scope
       applies_to: "whole product category"
-      requirement: "Actual qualified non-doctor role and supplied stages, not institution or job title alone; respect93112/93122 boundaries."
+      requirement: "Actual qualified non-doctor role and supplied stages, not institution or job title alone; respect 93112/93122 boundaries."
       evidence: "un-cpc-2025; cp_package"
     - id: dq_recipients
       applies_to: "maternal/newborn package"
@@ -1143,21 +1143,21 @@ data_sources:
     used_for: "Segregated hazards and actual treatment context; global waste proportions/bed-day rates not used."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:17327510450e890367e55bf66faa307d4f1b10b39afa59d4877afdb8cb8b2669"
+  source_sha256: "sha256:8a5e8510586276a505ad4cf4312566396ae10be5d3bf6f26970f9b55a720a3a6"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6918"
+    - unit_id: "normative_6924"
       family: "system_boundary"
       span:
         start:
-          offset: 6918
+          offset: 6924
           line: 59
           column: 1
         end:
-          offset: 11272
+          offset: 11279
           line: 86
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented pregnancy/birth/postnatal entry state, professional role and commissioned duties, package interval and recipient links; opening material/in-use assets and prior-provider scope. |\n| starting_condition_role | Entry to actual non-doctor childbirth-related service; no manufacture of pregnancy or infant and no assumed complete clinical pathway. |\n| product_classification_scope | Complete CPC93191 function with stage, responsibility and actual need strata; location alone is not identity. |\n| recursive_input_rule | Another non-doctor same-category contribution is a disjoint task/stage input with actual supplier native R; remove duplicated own activity and final-output counts. |\n| upstream_dataset_requirement | Actual product/gas/utility and transport supply chains, responsibility-assigned room/clinical/communication/vehicle manufacture-use-maintenance-end-of-life, washing/sterilization and actual waste treatment; matched supplier stage coverage and R. |\n| disclosure | Stages supplied or not delivered; maternal/newborn ledger and shared resources; professional responsibilities; actual transfer/handover/receiving data; capital/readiness, external/own production, supplier overlap and gaps. |\n\nCore service follows the actually supplied qualified non-doctor duties through documented handover or closure. WHO midwifery guidance supports continuity, actual roles, resources and consultation/referral context; WHO facility standards support mother/newborn records, actual complication/referral and hygiene/resource context. Neither source grants professional permission, selects a birth setting or supplies universal clinical/LCI quantities (`who-midwifery-2024`; `who-maternal-2016`).\n\nKeep maternal and newborn recipient/component ledgers linked but separate. State which immediate newborn support is actually included; it is not automatically a second complete service output. Separately delivered newborn/nursing/specialist care retains its own function and denominator. Direct recipient-specific resources stay direct; shared room, staff-support, equipment and transport burdens are assigned once or reported as one explicitly linked package. Only the same mother-only or declared linked-component package may be compared.\n\nRecord consultation/referral decisions, actual pre-handover support, transport delivered, recipient-specific arrival/handover and what receiving care was actually supplied. A referral is not evidence of a completed ambulance trip, operation or receiving episode. In a core package ending at handover, external doctor-led/other receiving care is explicitly outside that defined output, not an unmeasured zero within it. If an expanded pathway claims receiving maternal/newborn care, actual disjoint supplier/stage quantities are required; missing receiving data is an incomplete pathway requiring review. No referral-stage service is silently counted twice across providers.\n\nInclude actual own support/visits, hygiene, record/voice coordination, electricity/water/heat, reusable/clinical capital and waste. External complete service modules and their expanded own components are exclusive for the same burden. Supplied gas is an input; on-site gas production instead requires its actual production resources and does not also purchase the same kg. Add each actual unlisted material, medicine, gas mixture, diagnostic service, sterilization chemical, food, fuel, refrigeration system, communication service, waste or elementary pollutant separately before completeness. Unknown applicable data is not absence.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_scope | whole category | Classify actual non-doctor qualified function and responsibility across settings, keeping93112/93122 exclusions and stage strata. | un-cpc-2025 |\n| b_roles | continuity and transfer | Map actual practitioner roles, resource support, consultation/referral and recipient-specific handovers; continuity does not mean all receiving care is already supplied. | who-midwifery-2024; who-maternal-2016 |\n| b_lifecycle | all contributors | Use disjoint native supplier/lifecycle boundaries and actual consumption; preserve unknowns and whole-life history. | ghg-product-2011; who-waste-2024 |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented pregnancy/birth/postnatal entry state, professional role and commissioned duties, package interval and recipient links; opening material/in-use assets and prior-provider scope. |\n| starting_condition_role | Entry to actual non-doctor childbirth-related service; no manufacture of pregnancy or infant and no assumed complete clinical pathway. |\n| product_classification_scope | Complete CPC93191 function with stage, responsibility and actual need strata; location alone is not identity. |\n| recursive_input_rule | Another non-doctor same-category contribution is a disjoint task/stage input with actual supplier native R; remove duplicated own activity and final-output counts. |\n| upstream_dataset_requirement | Actual product/gas/utility and transport supply chains, responsibility-assigned room/clinical/communication/vehicle manufacture-use-maintenance-end-of-life, washing/sterilization and actual waste treatment; matched supplier stage coverage and R. |\n| disclosure | Stages supplied or not delivered; maternal/newborn ledger and shared resources; professional responsibilities; actual transfer/handover/receiving data; capital/readiness, external/own production, supplier overlap and gaps. |\n\nCore service follows the actually supplied qualified non-doctor duties through documented handover or closure. WHO midwifery guidance supports continuity, actual roles, resources and consultation/referral context; WHO facility standards support mother/newborn records, actual complication/referral and hygiene/resource context. Neither source grants professional permission, selects a birth setting or supplies universal clinical/LCI quantities (`who-midwifery-2024`; `who-maternal-2016`).\n\nKeep maternal and newborn recipient/component ledgers linked but separate. State which immediate newborn support is actually included; it is not automatically a second complete service output. Separately delivered newborn/nursing/specialist care retains its own function and denominator. Direct recipient-specific resources stay direct; shared room, staff-support, equipment and transport burdens are assigned once or reported as one explicitly linked package. Only the same mother-only or declared linked-component package may be compared.\n\nRecord consultation/referral decisions, actual pre-handover support, transport delivered, recipient-specific arrival/handover and what receiving care was actually supplied. A referral is not evidence of a completed ambulance trip, operation or receiving episode. In a core package ending at handover, external doctor-led/other receiving care is explicitly outside that defined output, not an unmeasured zero within it. If an expanded pathway claims receiving maternal/newborn care, actual disjoint supplier/stage quantities are required; missing receiving data is an incomplete pathway requiring review. No referral-stage service is silently counted twice across providers.\n\nInclude actual own support/visits, hygiene, record/voice coordination, electricity/water/heat, reusable/clinical capital and waste. External complete service modules and their expanded own components are exclusive for the same burden. Supplied gas is an input; on-site gas production instead requires its actual production resources and does not also purchase the same kg. Add each actual unlisted material, medicine, gas mixture, diagnostic service, sterilization chemical, food, fuel, refrigeration system, communication service, waste or elementary pollutant separately before completeness. Unknown applicable data is not absence.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_scope | whole category | Classify actual non-doctor qualified function and responsibility across settings, keeping 93112/93122 exclusions and stage strata. | un-cpc-2025 |\n| b_roles | continuity and transfer | Map actual practitioner roles, resource support, consultation/referral and recipient-specific handovers; continuity does not mean all receiving care is already supplied. | who-midwifery-2024; who-maternal-2016 |\n| b_lifecycle | all contributors | Use disjoint native supplier/lifecycle boundaries and actual consumption; preserve unknowns and whole-life history. | ghg-product-2011; who-waste-2024 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1174,11 +1174,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6918
+              offset: 6924
               line: 59
               column: 1
             end:
-              offset: 6939
+              offset: 6945
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -1194,15 +1194,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40663"
+    - unit_id: "normative_40670"
       family: "allocation"
       span:
         start:
-          offset: 40663
+          offset: 40670
           line: 703
           column: 1
         end:
-          offset: 42538
+          offset: 42545
           line: 714
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nDirect recipient-specific material/gas/visit quantities remain direct. Subdivide support meters and tasks first. Only an unallocated common native pool B receives a physical-driver share w_j/W: weights are finite nonnegative, W = sum(w_j) finite positive, and all users/periods, including outside services, standby, failed attempts and losses, reconcile to B. Use demonstrated load/time, measured washing mass/cycle, care-space area-time, actual equipment utilization or disjoint route measures; do not default to equal births, infant count or revenue. An already attributed total is not allocated again. Economic allocation is a disclosed sensitivity only when no defensible physical relation can be established (`ghg-product-2011`).\n\nMother and newborn are service recipients, not automatically two co-products. Keep actual direct ledgers and shared pools disjoint; multiple births and a receiving-provider episode never create duplicate full-package outputs. Stage-specific packages and different durations/needs/outcomes remain separate; any composition model reports its weights and component inventories rather than asserting comparable clinical function. Asset/reusable manufacture, maintenance and end-of-life follow actual or evidenced lifetime service and all-user cumulative histories, including readiness and early retirement.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_state | all quantities | Preserve raw/attributed/per-reference states; allocate only raw common pools and normalize cohort totals once. | ghg-product-2011 |\n| a_recipients | mother/newborn and cross-provider contributions | Actual duties and supplied components determine recipient and stage attribution; no duplicate full mother/newborn/receiving outputs. | who-midwifery-2024; who-maternal-2016; ghg-product-2011 |\n\n"
@@ -1222,11 +1222,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40663
+              offset: 40670
               line: 703
               column: 1
             end:
-              offset: 40703
+              offset: 40710
               line: 703
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1242,15 +1242,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_60582"
+    - unit_id: "normative_61036"
       family: "validation"
       span:
         start:
-          offset: 60582
+          offset: 61036
           line: 755
           column: 1
         end:
-          offset: 61770
+          offset: 62224
           line: 761
           column: 1
       markdown: "## 9. Validation Rules\n\nRequire one unique care_output and matching stage/recipient scope, all qualifiers and finite positive Q. Check complete delivery versus planned/partial/failed stages and keep actual adverse outcomes/resources. Require actual qualified role/function rather than deciding by location. Check maternal/newborn direct/shared ledgers, recipient-specific referral and actual receiving scope; unresolved included receiving care is incomplete.\n\nVerify one atomic exchange per card, actual external-batch consumption, matched formulation/gas conditions, correct raw/attributed/per-reference state, unallocated-only physical shares and one-time normalization. Native supplier R/function/unit/stages must match; complete service/lifetime modules and expanded components cannot duplicate. Check whole-life history, voice/energy, actual visits, complete gas balance and actual waste routes. All unverified identities and missing applicable data remain explicit. A mechanical pass is not clinical permission, safe-setting advice, scientific review or methodology approval. Sources: `un-cpc-2025`; `ghg-product-2011`; `who-midwifery-2024`; `who-maternal-2016`; `who-waste-2024`.\n\n"
@@ -1270,11 +1270,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 60582
+              offset: 61036
               line: 755
               column: 1
             end:
-              offset: 60604
+              offset: 61058
               line: 755
               column: 23
           text: "## 9. Validation Rules"
@@ -1294,351 +1294,351 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 8244
+          offset: 8250
           line: 72
           column: 1
         end:
-          offset: 8733
+          offset: 8739
           line: 72
           column: 490
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 8735
+          offset: 8741
           line: 74
           column: 1
         end:
-          offset: 9275
+          offset: 9281
           line: 74
           column: 541
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 9277
+          offset: 9283
           line: 76
           column: 1
         end:
-          offset: 9950
+          offset: 9956
           line: 76
           column: 674
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 9952
+          offset: 9958
           line: 78
           column: 1
         end:
-          offset: 10585
+          offset: 10591
           line: 78
           column: 634
     - pointer: "/system_boundary/rules/4"
       rule_id: "b_scope"
       identity_kind: "explicit"
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 10658
+          offset: 10664
           line: 82
           column: 1
         end:
-          offset: 10832
+          offset: 10839
           line: 82
-          column: 175
+          column: 176
     - pointer: "/system_boundary/rules/5"
       rule_id: "b_roles"
       identity_kind: "explicit"
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 10833
+          offset: 10840
           line: 83
           column: 1
         end:
-          offset: 11082
+          offset: 11089
           line: 83
           column: 250
     - pointer: "/system_boundary/rules/6"
       rule_id: "b_lifecycle"
       identity_kind: "explicit"
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 11083
+          offset: 11090
           line: 84
           column: 1
         end:
-          offset: 11270
+          offset: 11277
           line: 84
           column: 188
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_40663"
+      unit_id: "normative_40670"
       source_span:
         start:
-          offset: 40705
+          offset: 40712
           line: 705
           column: 1
         end:
-          offset: 41439
+          offset: 41446
           line: 705
           column: 735
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_40663"
+      unit_id: "normative_40670"
       source_span:
         start:
-          offset: 41441
+          offset: 41448
           line: 707
           column: 1
         end:
-          offset: 42043
+          offset: 42050
           line: 707
           column: 603
     - pointer: "/allocation_rules/2"
       rule_id: "a_state"
       identity_kind: "explicit"
-      unit_id: "normative_40663"
+      unit_id: "normative_40670"
       source_span:
         start:
-          offset: 42116
+          offset: 42123
           line: 711
           column: 1
         end:
-          offset: 42276
+          offset: 42283
           line: 711
           column: 161
     - pointer: "/allocation_rules/3"
       rule_id: "a_recipients"
       identity_kind: "explicit"
-      unit_id: "normative_40663"
+      unit_id: "normative_40670"
       source_span:
         start:
-          offset: 42277
+          offset: 42284
           line: 712
           column: 1
         end:
-          offset: 42536
+          offset: 42543
           line: 712
           column: 260
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_60582"
+      unit_id: "normative_61036"
       source_span:
         start:
-          offset: 60606
+          offset: 61060
           line: 757
           column: 1
         end:
-          offset: 61040
+          offset: 61494
           line: 757
           column: 435
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_60582"
+      unit_id: "normative_61036"
       source_span:
         start:
-          offset: 61042
+          offset: 61496
           line: 759
           column: 1
         end:
-          offset: 61768
+          offset: 62222
           line: 759
           column: 727
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 6918
+          offset: 6924
           line: 59
           column: 1
         end:
-          offset: 6939
+          offset: 6945
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 6967
+          offset: 6973
           line: 63
           column: 1
         end:
-          offset: 8242
+          offset: 8248
           line: 70
           column: 240
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 8244
+          offset: 8250
           line: 72
           column: 1
         end:
-          offset: 8733
+          offset: 8739
           line: 72
           column: 490
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 8735
+          offset: 8741
           line: 74
           column: 1
         end:
-          offset: 9275
+          offset: 9281
           line: 74
           column: 541
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 9277
+          offset: 9283
           line: 76
           column: 1
         end:
-          offset: 9950
+          offset: 9956
           line: 76
           column: 674
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 9952
+          offset: 9958
           line: 78
           column: 1
         end:
-          offset: 10585
+          offset: 10591
           line: 78
           column: 634
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 10658
+          offset: 10664
           line: 82
           column: 1
         end:
-          offset: 10832
+          offset: 10839
           line: 82
-          column: 175
+          column: 176
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 10833
+          offset: 10840
           line: 83
           column: 1
         end:
-          offset: 11082
+          offset: 11089
           line: 83
           column: 250
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6918"
+      unit_id: "normative_6924"
       source_span:
         start:
-          offset: 11083
+          offset: 11090
           line: 84
           column: 1
         end:
-          offset: 11270
+          offset: 11277
           line: 84
           column: 188
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40663"
+      unit_id: "normative_40670"
       source_span:
         start:
-          offset: 40663
+          offset: 40670
           line: 703
           column: 1
         end:
-          offset: 40703
+          offset: 40710
           line: 703
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_40663"
+      unit_id: "normative_40670"
       source_span:
         start:
-          offset: 40705
+          offset: 40712
           line: 705
           column: 1
         end:
-          offset: 41439
+          offset: 41446
           line: 705
           column: 735
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_40663"
+      unit_id: "normative_40670"
       source_span:
         start:
-          offset: 41441
+          offset: 41448
           line: 707
           column: 1
         end:
-          offset: 42043
+          offset: 42050
           line: 707
           column: 603
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_40663"
+      unit_id: "normative_40670"
       source_span:
         start:
-          offset: 42116
+          offset: 42123
           line: 711
           column: 1
         end:
-          offset: 42276
+          offset: 42283
           line: 711
           column: 161
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_40663"
+      unit_id: "normative_40670"
       source_span:
         start:
-          offset: 42277
+          offset: 42284
           line: 712
           column: 1
         end:
-          offset: 42536
+          offset: 42543
           line: 712
           column: 260
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_60582"
+      unit_id: "normative_61036"
       source_span:
         start:
-          offset: 60582
+          offset: 61036
           line: 755
           column: 1
         end:
-          offset: 60604
+          offset: 61058
           line: 755
           column: 23
 projection_metadata:
@@ -1648,5 +1648,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:17327510450e890367e55bf66faa307d4f1b10b39afa59d4877afdb8cb8b2669"
-  generated_content_sha256: "sha256:fe2a39dd6cac303de20b3be943f63992207d39ec2800eeb1f8aa501206accc27"
+    sha256: "sha256:8a5e8510586276a505ad4cf4312566396ae10be5d3bf6f26970f9b55a720a3a6"
+  generated_content_sha256: "sha256:0e08d132050aaaabb00d6959cfde2a9a7627c4ec9d0d363a2dc391e536c96f87"

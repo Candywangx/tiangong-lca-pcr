@@ -1157,8 +1157,8 @@ dataset_production:
       process_id: "surgery_ward"
       flow_role: "propofol; bupivacaine; cefazolin; red_cells"
       record_type: "Formulation-specific medicine ledger"
-      raw_fields: "product/formulation/concentration/active ingredient;chosen episode-specific or cross-period stock boundary and period;gross issues/usable returns/already-net-consumed state;opening/closing unconsumed stock at pharmacy and ward including unused usable holdings not physically returned and quarantined product pending disposition;external receipts/disjoint unused external returns-transfers;internal pharmacy-ward issues-returns;administered/opened-unused/expired/discarded/spilled mass and destinations;packaging"
-      collection_method: "Choose mutually exclusive episode-specific physical records or same-boundary cross-period stock reconciliation under medicine_balance. Episode records must exclude all unconsumed usable holdings,not only physical returns;already-net values do not deduct them again. Cross-period internal transfers cancel within the declared boundary;losses and waste destinations remain recorded once. Weigh or use traceable volumes/densities;split preparations and packaging."
+      raw_fields: "product/formulation/concentration/active ingredient; chosen episode-specific or cross-period stock boundary and period; gross issues/usable returns/already-net-consumed state; opening/closing unconsumed stock at pharmacy and ward including unused usable holdings not physically returned and quarantined product pending disposition; external receipts/disjoint unused external returns-transfers; internal pharmacy-ward issues-returns; administered/opened-unused/expired/discarded/spilled mass and destinations; packaging"
+      collection_method: "Choose mutually exclusive episode-specific physical records or same-boundary cross-period stock reconciliation under medicine_balance. Episode records must exclude all unconsumed usable holdings, not only physical returns; already-net values do not deduct them again. Cross-period internal transfers cancel within the declared boundary; losses and waste destinations remain recorded once. Weigh or use traceable volumes/densities; split preparations and packaging."
       unit: "kg"
       frequency: "each episode, batch or meter interval"
       temporal_coverage: "complete admission and attributed support period"
@@ -1193,8 +1193,8 @@ dataset_production:
       process_id: "surgery_ward_facility"
       flow_role: "scalpel_share; linen; building; anaesthesia_machine"
       record_type: "Persistent lifetime asset ledger"
-      raw_fields: "actual whole-asset quantity Q_whole and entity/design/configuration;measured physical specification converting to selected-row Item(s),kg or m2,including actual item/set composition,dry mass or covered floor area;manufacturing/repair/retirement stages;whole-life driver L and all N matched episode drivers;historical all-user cumulative fractions/idle-reserved responsibility;actual finite positive supplier reference R with unit,entity/function/configuration and covered stages;compatible row-to-supplier-unit bridge;whole-asset versus already-allocated per-use service representation;laundering/reprocessing/end-of-life coverage"
-      collection_method: "Verify whole-asset identity and physical specifications independently of supplier R;record each actual conversion and stage scope. Follow asset_native then lifetime_attribution:raw cohort physical quantity,only-unassigned attribution,one matching q_supplier/R supplier-vector scaling and sole episode normalization. Per-use service and physical-lifetime expansion are exclusive for the same covered stages;missing reference/specification/bridge prevents the numerical supplier link. Retain historical all-user/period fractions and disjoint manufacture,repair,reprocessing and retirement."
+      raw_fields: "actual whole-asset quantity Q_whole and entity/design/configuration; measured physical specification converting to selected-row Item(s),kg or m2,including actual item/set composition, dry mass or covered floor area; manufacturing/repair/retirement stages; whole-life driver L and all N matched episode drivers; historical all-user cumulative fractions/idle-reserved responsibility; actual finite positive supplier reference R with unit, entity/function/configuration and covered stages; compatible row-to-supplier-unit bridge; whole-asset versus already-allocated per-use service representation; laundering/reprocessing/end-of-life coverage"
+      collection_method: "Verify whole-asset identity and physical specifications independently of supplier R; record each actual conversion and stage scope. Follow asset_native then lifetime_attribution:raw cohort physical quantity, only-unassigned attribution, one matching q_supplier/R supplier-vector scaling and sole episode normalization. Per-use service and physical-lifetime expansion are exclusive for the same covered stages; missing reference/specification/bridge prevents the numerical supplier link. Retain historical all-user/period fractions and disjoint manufacture, repair, reprocessing and retirement."
       unit: "Item(s); kg; m2"
       frequency: "each episode, batch or meter interval"
       temporal_coverage: "complete admission and attributed support period"
@@ -1238,7 +1238,7 @@ dataset_production:
         - ghg-product-2011
     - id: batch_attribution
       applies_to: "sterile_power; steam; wash_water; enzyme_detergent; h2o2; eto; wrap_input"
-      rule: "Allocate complete batch native totals to all N matched episodes using supported loading/operating drivers, including failed cycles. Sum all episode-assigned amounts into one raw cohort total; do not divide here. Then native_pool reconciles the already assigned total with zero overlapping pool and episode_normalization divides once. Batch count alone does not establish equal loads."
+      rule: "For each successful or failed batch and each native resource, trace direct case assignments first. Allocate only the remaining shared quantity across all actual batch loads and beneficiaries, including loads outside the target surgical stratum, using a supported batch driver. Sum only the target cohort shares and its direct amounts into A. Directly issued packaging is not reallocated. Reconcile all assignments and any residual to the measured batch total. Pass A as already attributed with zero overlapping shared pool. Apply episode_normalization once."
       inputs:
         - cp_sterile
         - cp_episode
@@ -1247,7 +1247,7 @@ dataset_production:
         - cdc-sterilization-2023
     - id: lifetime_attribution
       applies_to: "scalpel_share; linen; building; anaesthesia_machine"
-      rule: "Use asset_native to form raw cohort selected-row asset quantity q_row from all N matched episodes. native_pool treats this already-attributed quantity as direct A with overlapping P=0. When importing a supplier inventory vector V_R,convert A once to its actual compatible native unit using the evidenced physical specification to obtain q_supplier;raw cohort upstream inventory = (q_supplier / R) × V_R,with actual finite R >0,matching entity/configuration/function/quality and stages. R is not asset quantity and is never assumed1. For an Item(s)-based whole-building inventory versus an m2 row,the measured area per matching building is required;kg/item or set/item likewise needs actual composition/mass. The native asset exchange is A/N and each raw upstream vector is divided by N only by episode_normalization;this scaling is not a second attribution or lifetime division. Choose whole-lifecycle coverage or non-overlapping stage inventories,removing covered retirement/reprocessing. An already lifetime-allocated per-use service replaces its covered physical-asset stages through its own exact service exchange and actual native demand/R;never apply it directly as a physical Item(s),kg or m2 inventory or divide it by asset lifetime again. Missing supplier R,physical bridge or entity/stage match leaves the link unresolved and blocks numerical import. Use either the supplier-backed asset exchange with its upstream link or the matching expanded inventory for the same scope,never add both as independent burdens. Check historical fractions and provider overlap."
+      rule: "Use asset_native to form raw cohort selected-row asset quantity q_row from all N matched episodes. native_pool treats this already-attributed quantity as direct A with overlapping P=0. When importing a supplier inventory vector V_R, convert A once to its actual compatible native unit using the evidenced physical specification to obtain q_supplier; raw cohort upstream inventory = (q_supplier / R) × V_R, with actual finite R >0,matching entity/configuration/function/quality and stages. R is not asset quantity and is never assumed1. For an Item(s)-based whole-building inventory versus an m2 row, the measured area per matching building is required; kg/item or set/item likewise needs actual composition/mass. The native asset exchange is A/N and each raw upstream vector is divided by N only by episode_normalization; this scaling is not a second attribution or lifetime division. Choose whole-lifecycle coverage or non-overlapping stage inventories, removing covered retirement/reprocessing. An already lifetime-allocated per-use service replaces its covered physical-asset stages through its own exact service exchange and actual native demand/R; never apply it directly as a physical Item(s),kg or m2 inventory or divide it by asset lifetime again. Missing supplier R, physical bridge or entity/stage match leaves the link unresolved and blocks numerical import. Use either the supplier-backed asset exchange with its upstream link or the matching expanded inventory for the same scope, never add both as independent burdens. Check historical fractions and provider overlap."
       inputs:
         - cp_asset
         - cp_episode
@@ -1301,7 +1301,7 @@ dataset_production:
       source_ids: []
     - id: medicine_balance
       applies_to: "propofol; bupivacaine; cefazolin; red_cells"
-      rule: "Select one mutually exclusive physical collection route per formulation and boundary. (1) Episode-specific records:raw net input = case-specific gross issued mass - all still-unconsumed product-stock quantities (usable/reusable physical returns,unused holdings carried beyond the endpoint and quarantined unused product pending disposition) + separately attributed actual supply loss not already included in issues. Accept this route only with evidence that every still-unconsumed product-stock quantity,including unreturned usable holdings,has been excluded;an already-net-consumed record is used without subtracting returns again. (2) Cross-period pharmacy/ward stock ledger:raw boundary net draw = opening unconsumed product stock + external receipts - closing unconsumed product stock - disjoint unused external returns/transfers. Opening and closing cover the same locations,products and periods,including usable ward stock not returned and quarantined unused product pending actual disposition. Internal issues/returns between locations inside that boundary cancel;for a narrower ward boundary,pharmacy inflow is counted once as external receipt,not again as hospital consumption. Link consecutive periods consistently,including use of opening stock. The balance includes actual opened-unused,expired,spilled or discarded product removed from product stock;retain its measured loss/waste destination and do not add an already-included loss again. Unused product still held is not erased as consumption or waste merely because no return was logged. Do not add routes(1) and(2) for the same scope. Reconcile formulation mass to administration,actual loss/waste and other evidenced destinations;trace all users/other cases and residuals,attributing only unassigned pools under native_pool before sole episode_normalization. Negative/unexplained residuals or unknown inventory boundary remain unresolved,not clamped to zero. Active-ingredient mass comes only from measured formulation mass × supported mass fraction or measured solution volume × supported mass-per-volume concentration,with compatible units/basis and fractions0–1. Full-formulation upstream inventory and non-overlapping ingredient/formulation-processing inventories are exclusive;returned/retained unused product is neither consumed nor disposed."
+      rule: "Select one mutually exclusive physical collection route per formulation and boundary. (1) Episode-specific records:raw net input = case-specific gross issued mass - all still-unconsumed product-stock quantities (usable/reusable physical returns, unused holdings carried beyond the endpoint and quarantined unused product pending disposition) + separately attributed actual supply loss not already included in issues. Accept this route only with evidence that every still-unconsumed product-stock quantity, including unreturned usable holdings, has been excluded; an already-net-consumed record is used without subtracting returns again. (2) Cross-period pharmacy/ward stock ledger:raw boundary net draw = opening unconsumed product stock + external receipts - closing unconsumed product stock - disjoint unused external returns/transfers. Opening and closing cover the same locations, products and periods, including usable ward stock not returned and quarantined unused product pending actual disposition. Internal issues/returns between locations inside that boundary cancel; for a narrower ward boundary, pharmacy inflow is counted once as external receipt, not again as hospital consumption. Link consecutive periods consistently, including use of opening stock. The balance includes actual opened-unused, expired, spilled or discarded product removed from product stock; retain its measured loss/waste destination and do not add an already-included loss again. Unused product still held is not erased as consumption or waste merely because no return was logged. Do not add routes(1) and(2) for the same scope. Reconcile formulation mass to administration, actual loss/waste and other evidenced destinations; trace all users/other cases and residuals, attributing only unassigned pools under native_pool before sole episode_normalization. Negative/unexplained residuals or unknown inventory boundary remain unresolved, not clamped to zero. Active-ingredient mass comes only from measured formulation mass × supported mass fraction or measured solution volume × supported mass-per-volume concentration, with compatible units/basis and fractions0–1. Full-formulation upstream inventory and non-overlapping ingredient/formulation-processing inventories are exclusive; returned/retained unused product is neither consumed nor disposed."
       inputs:
         - cp_medicine
         - "chosen boundary/route"
@@ -1312,7 +1312,7 @@ dataset_production:
       source_ids: []
     - id: asset_native
       applies_to: "scalpel_share; linen; building; anaesthesia_machine"
-      rule: "For physical expanded-lifetime representation,convert actual whole-asset quantity Q_whole to Q_row in the selected flow row unit using measured configuration-specific physical specifications:actual items/set,dry kg/item or covered m2/building as applicable,never a symbolic item=kg=m2 assumption. Q_row is actual whole-asset quantity expressed in that row unit,not supplier reference R. Raw cohort q_row = Q_row × sum of lifetime-use drivers of all N matched episodes / supported total lifetime-use driver L. Require L >0,compatible driver units,finite nonnegative quantities and cumulative all-user/period fractions <=1. Building drivers use occupied area-time;devices/reusables use actual supported cycles or operating time. Retain capacity,idle/reserved responsibility,history and uncertain future use. This produces only raw cohort physical q_row;native_pool accepts it as direct A without an overlapping pool,lifetime_attribution performs the evidenced row-to-supplier bridge and one q_supplier/R vector scaling,and episode_normalization alone divides respective raw quantities/vectors by N once. Per-use/already-covered manufacturing,reprocessing and retirement stages are mutually exclusive;no second lifetime allocation or per-episode-plus-cohort normalization. Unknown physical specification or unit bridge is missing evidence,not a default mass,area or R."
+      rule: "For physical expanded-lifetime representation, convert actual whole-asset quantity Q_whole to Q_row in the selected flow row unit using measured configuration-specific physical specifications:actual items/set, dry kg/item or covered m2/building as applicable, never a symbolic item=kg=m2 assumption. Q_row is actual whole-asset quantity expressed in that row unit, not supplier reference R. Raw cohort q_row = Q_row × sum of lifetime-use drivers of all N matched episodes / supported total lifetime-use driver L. Require L >0,compatible driver units, finite nonnegative quantities and cumulative all-user/period fractions <=1. Building drivers use occupied area-time; devices/reusables use actual supported cycles or operating time. Retain capacity, idle/reserved responsibility, history and uncertain future use. This produces only raw cohort physical q_row; native_pool accepts it as direct A without an overlapping pool, lifetime_attribution performs the evidenced row-to-supplier bridge and one q_supplier/R vector scaling, and episode_normalization alone divides respective raw quantities/vectors by N once. Per-use/already-covered manufacturing, reprocessing and retirement stages are mutually exclusive; no second lifetime allocation or per-episode-plus-cohort normalization. Unknown physical specification or unit bridge is missing evidence, not a default mass, area or R."
       inputs:
         - cp_asset
         - Q_whole
@@ -1365,13 +1365,13 @@ validation_rules:
       - ghg-product-2011
   - rule_id: validate_route_balance
     applies_to: "foreground_dataset_conformance"
-    rule: "Reconcile supply, residue, recovery, destruction and release for each anaesthetic and sterilant; never emit the same mass before and after control twice. Keep fossil and biogenic non-combustion insufflation CO2 balances separate and reconcile them to origin-supported supply; neither is onsite fuel CO2, and unknown origin is missing evidence. Avoid duplicate reusable manufacture, laundering or sterilization and retain failed cycles. Verify medicine_balance chosen physical route and same-boundary opening/closing pharmacy-ward holdings,including unreturned usable stock,internal-transfer cancellation,actual losses and formulation/active-ingredient/waste destinations. Reject overlapping issue-plus-stock methods,double return/loss deductions and unknown stock boundaries;attribute only unassigned pools and normalize once."
+    rule: "Reconcile supply, residue, recovery, destruction and release for each anaesthetic and sterilant; never emit the same mass before and after control twice. Keep fossil and biogenic non-combustion insufflation CO2 balances separate and reconcile them to origin-supported supply; neither is onsite fuel CO2, and unknown origin is missing evidence. Avoid duplicate reusable manufacture, laundering or sterilization and retain failed cycles. Verify medicine_balance chosen physical route and same-boundary opening/closing pharmacy-ward holdings, including unreturned usable stock, internal-transfer cancellation, actual losses and formulation/active-ingredient/waste destinations. Reject overlapping issue-plus-stock methods, double return/loss deductions and unknown stock boundaries; attribute only unassigned pools and normalize once."
     source_ids:
       - cdc-sterilization-2023
       - cabg-lca-2025
   - rule_id: validate_waste_assets
     applies_to: "foreground_dataset_conformance"
-    rule: "Verify contamination, mass/volume, recipient and treatment for each waste; verify lifetime denominators and cumulative shares for assets/reusables. Unverified UUIDs or missing upstream evidence prevent claims of completeness or methodology approval. For each asset verify actual whole-asset physical specifications to row Item(s)/kg/m2 and supplier units,finite positive R/entity/configuration/stage match and one q_supplier/R vector scaling before sole N normalization. Reject numerical links without a supported bridge/R,and reject per-use service plus overlapping physical-life manufacture/reprocessing/retirement."
+    rule: "Verify contamination, mass/volume, recipient and treatment for each waste; verify lifetime denominators and cumulative shares for assets/reusables. Unverified UUIDs or missing upstream evidence prevent claims of completeness or methodology approval. For each asset verify actual whole-asset physical specifications to row Item(s)/kg/m2 and supplier units, finite positive R/entity/configuration/stage match and one q_supplier/R vector scaling before sole N normalization. Reject numerical links without a supported bridge/R, and reject per-use service plus overlapping physical-life manufacture/reprocessing/retirement."
     source_ids:
       - who-healthcare-waste-2024
 published_dataset_profile:
@@ -1405,7 +1405,7 @@ data_sources:
     used_for: "Original-study stratification/resource-collection methods; single-centre isolated on-pump CABG supports process/collection methodology only; specific drug/implant candidates are author-initialized and require actual-record/direct-identity confirmation; study emissions, ranges and exclusions are not extrapolated"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9d76b7fc4e036e5180b3dc82b24f7f1dfa9d5d768060c8760d89390decfb6886"
+  source_sha256: "sha256:b18cf98202505692c8be2ab9a00cbb1dfb354c80c9f02e9654ef490cbb9dc991"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5650"
@@ -1504,18 +1504,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_71570"
+    - unit_id: "normative_71815"
       family: "validation"
       span:
         start:
-          offset: 71570
+          offset: 71815
           line: 897
           column: 1
         end:
-          offset: 73765
+          offset: 74017
           line: 906
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_identity | Verify inpatient surgery rather than outpatient, dental, gynaecological/obstetrical or psychiatric scope; require all qualifiers, one unique episode product output of 1 Item(s) and a positive episode denominator in each stratum. | un-cpc-2025 |\n| validate_drivers | Reconcile episodes, operations, occupied bed-hours and procedure durations separately. Reject unstratified heterogeneous pooling, zero denominators and fee-to-reference conversions. Allocations plus residual accounts must conserve totals. | ghg-product-2011 |\n| validate_route_balance | Reconcile supply, residue, recovery, destruction and release for each anaesthetic and sterilant; never emit the same mass before and after control twice. Keep fossil and biogenic non-combustion insufflation CO2 balances separate and reconcile them to origin-supported supply; neither is onsite fuel CO2, and unknown origin is missing evidence. Avoid duplicate reusable manufacture, laundering or sterilization and retain failed cycles. Verify medicine_balance chosen physical route and same-boundary opening/closing pharmacy-ward holdings,including unreturned usable stock,internal-transfer cancellation,actual losses and formulation/active-ingredient/waste destinations. Reject overlapping issue-plus-stock methods,double return/loss deductions and unknown stock boundaries;attribute only unassigned pools and normalize once. | cdc-sterilization-2023; cabg-lca-2025 |\n| validate_waste_assets | Verify contamination, mass/volume, recipient and treatment for each waste; verify lifetime denominators and cumulative shares for assets/reusables. Unverified UUIDs or missing upstream evidence prevent claims of completeness or methodology approval. For each asset verify actual whole-asset physical specifications to row Item(s)/kg/m2 and supplier units,finite positive R/entity/configuration/stage match and one q_supplier/R vector scaling before sole N normalization. Reject numerical links without a supported bridge/R,and reject per-use service plus overlapping physical-life manufacture/reprocessing/retirement. | who-healthcare-waste-2024 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_identity | Verify inpatient surgery rather than outpatient, dental, gynaecological/obstetrical or psychiatric scope; require all qualifiers, one unique episode product output of 1 Item(s) and a positive episode denominator in each stratum. | un-cpc-2025 |\n| validate_drivers | Reconcile episodes, operations, occupied bed-hours and procedure durations separately. Reject unstratified heterogeneous pooling, zero denominators and fee-to-reference conversions. Allocations plus residual accounts must conserve totals. | ghg-product-2011 |\n| validate_route_balance | Reconcile supply, residue, recovery, destruction and release for each anaesthetic and sterilant; never emit the same mass before and after control twice. Keep fossil and biogenic non-combustion insufflation CO2 balances separate and reconcile them to origin-supported supply; neither is onsite fuel CO2, and unknown origin is missing evidence. Avoid duplicate reusable manufacture, laundering or sterilization and retain failed cycles. Verify medicine_balance chosen physical route and same-boundary opening/closing pharmacy-ward holdings, including unreturned usable stock, internal-transfer cancellation, actual losses and formulation/active-ingredient/waste destinations. Reject overlapping issue-plus-stock methods, double return/loss deductions and unknown stock boundaries; attribute only unassigned pools and normalize once. | cdc-sterilization-2023; cabg-lca-2025 |\n| validate_waste_assets | Verify contamination, mass/volume, recipient and treatment for each waste; verify lifetime denominators and cumulative shares for assets/reusables. Unverified UUIDs or missing upstream evidence prevent claims of completeness or methodology approval. For each asset verify actual whole-asset physical specifications to row Item(s)/kg/m2 and supplier units, finite positive R/entity/configuration/stage match and one q_supplier/R vector scaling before sole N normalization. Reject numerical links without a supported bridge/R, and reject per-use service plus overlapping physical-life manufacture/reprocessing/retirement. | who-healthcare-waste-2024 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1532,11 +1532,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 71570
+              offset: 71815
               line: 897
               column: 1
             end:
-              offset: 71592
+              offset: 71837
               line: 897
               column: 23
           text: "## 9. Validation Rules"
@@ -1660,55 +1660,55 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_71570"
+      unit_id: "normative_71815"
       source_span:
         start:
-          offset: 71646
+          offset: 71891
           line: 901
           column: 1
         end:
-          offset: 71912
+          offset: 72157
           line: 901
           column: 267
     - pointer: "/validation_rules/1"
       rule_id: "validate_drivers"
       identity_kind: "explicit"
-      unit_id: "normative_71570"
+      unit_id: "normative_71815"
       source_span:
         start:
-          offset: 71913
+          offset: 72158
           line: 902
           column: 1
         end:
-          offset: 72193
+          offset: 72438
           line: 902
           column: 281
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_balance"
       identity_kind: "explicit"
-      unit_id: "normative_71570"
+      unit_id: "normative_71815"
       source_span:
         start:
-          offset: 72194
+          offset: 72439
           line: 903
           column: 1
         end:
-          offset: 73089
+          offset: 73339
           line: 903
-          column: 896
+          column: 901
     - pointer: "/validation_rules/3"
       rule_id: "validate_waste_assets"
       identity_kind: "explicit"
-      unit_id: "normative_71570"
+      unit_id: "normative_71815"
       source_span:
         start:
-          offset: 73090
+          offset: 73340
           line: 904
           column: 1
         end:
-          offset: 73763
+          offset: 74015
           line: 904
-          column: 674
+          column: 676
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1748,14 +1748,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_71570"
+      unit_id: "normative_71815"
       source_span:
         start:
-          offset: 71570
+          offset: 71815
           line: 897
           column: 1
         end:
-          offset: 71592
+          offset: 71837
           line: 897
           column: 23
 projection_metadata:
@@ -1765,5 +1765,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9d76b7fc4e036e5180b3dc82b24f7f1dfa9d5d768060c8760d89390decfb6886"
-  generated_content_sha256: "sha256:e7a61388059a0567a296a12a1c38ac218939aca80afb009fb9d9178b1e90831b"
+    sha256: "sha256:b18cf98202505692c8be2ab9a00cbb1dfb354c80c9f02e9654ef490cbb9dc991"
+  generated_content_sha256: "sha256:77e4b51c248e9a32ca06c65c4c543022713b81b78252a2000fa148ac8f94d692"
