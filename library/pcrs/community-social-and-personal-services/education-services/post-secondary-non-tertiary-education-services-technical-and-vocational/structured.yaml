@@ -137,10 +137,12 @@ process_inventory:
       product:
         - row_id: horticulture_classroom_paper
           role: "Uncoated copy paper for delivered horticulture classes and assessment"
-          name: "Uncoated copy paper for delivered horticulture classes and assessment"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Use confirmed drawing sheets, instruction and assessment print by actual issue and activity. Attribute shared batches once and distinguish reused stock or electronic submission."
+          description: "Use confirmed drawing sheets, instruction and assessment print by actual issue and activity. Attribute shared batches once and distinguish reused stock or electronic submission. Apply the linked identity only to confirmed uncoated copy paper in kg at the paper plant boundary. Document the actual paper grade and include delivery separately when it is outside the supply dataset. Track any other material print substrate separately."
           amount:
             expression: "Attributable physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -285,7 +287,16 @@ process_inventory:
                 - cork-horticulture1
                 - qqi-5m2586
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "verified enterprise practice electricity allocated to learners using specific equipment or zones divided by positive independently metered same-interval load of the matched nursery zone after independent commercial machinery uses are removed. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       waste:
         []
       elementary:
@@ -367,7 +378,16 @@ process_inventory:
               source_ids:
                 - cork-horticulture1
                 - qqi-5m2586
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "dry mass of discarded matched growing medium after separating newly added roots and contaminants divided by documented beginning plus issued and transferred-in growth-medium dry solids available in the same batch, including separately measured medium additions. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: glasshouse_drainage_to_treatment
           role: "Collected glasshouse drainage sent to wastewater treatment"
           name: "Collected glasshouse drainage sent to wastewater treatment"
@@ -413,7 +433,16 @@ process_inventory:
               source_ids:
                 - cork-horticulture1
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "fresh mains water allocated to the applicable study glasshouse irrigation zone divided by positive independently metered fresh mains inflow to that supply circuit in the same irrigating period, excluding recirculated or internally recovered volume. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: glasshouse_grid_electricity
           role: "Grid electricity supplied to the shared glasshouse"
           name: "Grid electricity supplied to the shared glasshouse"
@@ -433,7 +462,16 @@ process_inventory:
               source_ids:
                 - cork-horticulture1
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "horticulture teaching grid electricity attributed from a shared glasshouse feeder divided by the same feeder’s independently metered total in the same weather and operation interval less separately modelled heater and unrelated circuits. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: glasshouse_purchased_heat
           role: "Purchased delivered heat supplied to the glasshouse"
           name: "Purchased delivered heat supplied to the glasshouse"
@@ -452,7 +490,16 @@ process_inventory:
               collection_protocol_id: collect_utilities
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "study-zone heat attributed from a separately delivered common heating loop divided by the positive independently recorded thermal kWh on that same delivery loop and interval after direct other-zone allocations. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: college_classroom_electricity
           role: "Grid electricity for Tramore Road horticultural classrooms"
           name: "Grid electricity for Tramore Road horticultural classrooms"
@@ -768,7 +815,7 @@ data_sources:
     used_for: "Generic transport, conditional capital relevance and physical allocation. No Irish programme coefficients."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d82ddebe772cbd9b7ce755c34fb0171cf1a2fae1536a1181791ae5a3f9f14e6c"
+  source_sha256: "sha256:cb3f7a04839e1c47a70db0ea19250f547bc8da2a6e7fdd39ef4308803882f085"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6589"
@@ -819,16 +866,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25783"
+    - unit_id: "normative_28978"
       family: "allocation"
       span:
         start:
-          offset: 25783
-          line: 363
+          offset: 28978
+          line: 408
           column: 1
         end:
-          offset: 29329
-          line: 373
+          offset: 32524
+          line: 418
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_educational_tasks` | Programme, training hosts and other users | Assign distinct teaching, assessment, propagation and supervised work-practice activities directly from actual tasks and meters first. Separate school, glasshouse and enterprise roles, distinct programmes and host routine commercial work. For mixed events, share only the remaining attributable pool using measured batch inputs, task equipment duty, nursery bed-time or another causal physical driver. Include all users and label unsupported shares as gaps. | `cork-horticulture1`, `qqi-5m2586`, `eu-pef-2021` |\n| `allocate_market_and_training` | Sold plants, external supply and service activities | Separate documented teaching-only and commercial-only tasks and quantities before joint treatment. Require batch identity and an observed market release or another documented external delivery, with count, grade, date and handover. If burdens remain genuinely shared, use a physical causal basis such as directly attributable inputs, batch-specific served area-time within a compatible climate zone, equipment duty or separately observed incremental resources. Reconcile all shares. Do not infer that labelled market plants or a charity event were sold or yield an automatic avoided production credit. Withhold a complete result when material separation cannot be established. | `cork-horticulture1`, `cork-plant-sale-2025`, `eu-pef-2021` |\n| `allocate_stocks_by_batch` | Tracked stock, teaching use and loss | Distinguish resale and supplied stock from the fraction retained or consumed in learning. Carry remaining live plants or reusable material with prior accumulated stages where appropriate. Link crop transfers over reporting periods or to a different course with the same lot and record receiving responsibility, state and remaining use. Keep physical plant fates independent of environmental burden allocation. A repot, loss or internal transfer creates no additional output of teaching or marketed plants. | `cork-horticulture1`, `cork-plant-sale-2025`, `eu-pef-2021` |\n| `allocate_shared_glasshouse` | Glasshouse heat, irrigation and electricity | Start with meters attributable to actual batch or duty. For common equipment and shared climate control, use time-matched zone measurements and served area for heat or light, observed duty for pumps or fans and measured delivered water for irrigation. Account for shared climate operation outside class hours, dormant batches, reserve capacity and other users and properties. Remove separately metered end uses before residual allocation. Match recirculation, tanks and discharges to the appropriate boundaries and retain justified idle or unassigned shares. | `cork-horticulture1`, `eu-pef-2021` |\n| `allocate_full_life` | Glasshouse, campus and enterprise capital | Include materially relevant documented capital stages under the chosen study method. Allocate actually used long-lived structures, common plant, equipment or verified packaging assets over complete service lives using the physically appropriate area-time, device duty or reuse cycles. Include historical and supported future uses, other users, spare capacity, downtime and replacement. A lease duration, annual fee or single crop window cannot establish asset life. Keep maintenance, utilities, reused components and final treatment only once across owner, host and training inventory. | `cork-horticulture1`, `eu-pef-2021` |\n\n"
       headings:
@@ -847,12 +894,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25783
-              line: 363
+              offset: 28978
+              line: 408
               column: 1
             end:
-              offset: 25823
-              line: 363
+              offset: 29018
+              line: 408
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -867,16 +914,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41604"
+    - unit_id: "normative_44799"
       family: "validation"
       span:
         start:
-          offset: 41604
-          line: 404
+          offset: 44799
+          line: 449
           column: 1
         end:
-          offset: 43786
-          line: 413
+          offset: 46981
+          line: 458
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `check_named_plc` | Course and level applicability | Require exact Horticulture 1 school, course identity and occupational PLC, verified ISCED 4 and actual academic year delivery with applicable placement and assessment evidence. Reject Sustainable Food Production under CC35M2586A, Horticulture 2, short courses, general post-secondary non-tertiary education, tertiary study and standalone testing. Do not infer ISCED from the NFQ level. | `unsd-cpc-92420`, `ireland-plc-isced4`, `susi-horticulture1`, `cork-horticulture1`, `qqi-5m2586` |\n| `reject_invalid_pathway_count` | Cohort and functional denominator | Reject missing, zero, negative, fractional or non-finite D and unsupported participation or stage gaps. Reject counts based only on trainees registered, placement arranged, qualifications awarded, long-term host production or public plant sale. Require documented transfer and approved alternative and cohort reconciliation before counting as complete delivery. | `cork-horticulture1`, `qqi-5m2586`, `cork-plant-sale-2025` |\n| `reject_physical_or_allocation_error` | Plant fates, markets, water and utility burden | Reject unresolved stock discrepancies, undifferentiated sale and retained plants, duplicate flows, unverified waste destination, unsupported co-product credits and materially unknown metering or commercial boundaries. Reject shares outside zero to one and incompatible, nonpositive or non-finite complete driver totals. A partial verified subinventory must be identified as partial. | `cork-horticulture1`, `cork-plant-sale-2025`, `eu-pef-2021` |\n| `check_equivalent_education_and_estate` | Product use and comparability | Compare only programmes with verified equivalent complete occupational delivery, the same education counting and actual role and assessment, and materially consistent batch, hosted practice, resource, disposal and seasonal site attribution. Disclose scope or coverage differences separately. Do not interpret a per-pathway inventory as horticultural output or student success. | `unsd-cpc-92420`, `cork-horticulture1`, `qqi-5m2586` |\n\n"
       headings:
@@ -895,12 +942,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41604
-              line: 404
+              offset: 44799
+              line: 449
               column: 1
             end:
-              offset: 41626
-              line: 404
+              offset: 44821
+              line: 449
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -971,119 +1018,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_educational_tasks"
       identity_kind: "explicit"
-      unit_id: "normative_25783"
+      unit_id: "normative_28978"
       source_span:
         start:
-          offset: 25896
-          line: 367
+          offset: 29091
+          line: 412
           column: 1
         end:
-          offset: 26484
-          line: 367
+          offset: 29679
+          line: 412
           column: 589
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_market_and_training"
       identity_kind: "explicit"
-      unit_id: "normative_25783"
+      unit_id: "normative_28978"
       source_span:
         start:
-          offset: 26485
-          line: 368
+          offset: 29680
+          line: 413
           column: 1
         end:
-          offset: 27314
-          line: 368
+          offset: 30509
+          line: 413
           column: 830
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_stocks_by_batch"
       identity_kind: "explicit"
-      unit_id: "normative_25783"
+      unit_id: "normative_28978"
       source_span:
         start:
-          offset: 27315
-          line: 369
+          offset: 30510
+          line: 414
           column: 1
         end:
-          offset: 27954
-          line: 369
+          offset: 31149
+          line: 414
           column: 640
     - pointer: "/allocation_rules/3"
       rule_id: "allocate_shared_glasshouse"
       identity_kind: "explicit"
-      unit_id: "normative_25783"
+      unit_id: "normative_28978"
       source_span:
         start:
-          offset: 27955
-          line: 370
+          offset: 31150
+          line: 415
           column: 1
         end:
-          offset: 28632
-          line: 370
+          offset: 31827
+          line: 415
           column: 678
     - pointer: "/allocation_rules/4"
       rule_id: "allocate_full_life"
       identity_kind: "explicit"
-      unit_id: "normative_25783"
+      unit_id: "normative_28978"
       source_span:
         start:
-          offset: 28633
-          line: 371
+          offset: 31828
+          line: 416
           column: 1
         end:
-          offset: 29327
-          line: 371
+          offset: 32522
+          line: 416
           column: 695
     - pointer: "/validation_rules/0"
       rule_id: "check_named_plc"
       identity_kind: "explicit"
-      unit_id: "normative_41604"
+      unit_id: "normative_44799"
       source_span:
         start:
-          offset: 41699
-          line: 408
+          offset: 44894
+          line: 453
           column: 1
         end:
-          offset: 42240
-          line: 408
+          offset: 45435
+          line: 453
           column: 542
     - pointer: "/validation_rules/1"
       rule_id: "reject_invalid_pathway_count"
       identity_kind: "explicit"
-      unit_id: "normative_41604"
+      unit_id: "normative_44799"
       source_span:
         start:
-          offset: 42241
-          line: 409
+          offset: 45436
+          line: 454
           column: 1
         end:
-          offset: 42736
-          line: 409
+          offset: 45931
+          line: 454
           column: 496
     - pointer: "/validation_rules/2"
       rule_id: "reject_physical_or_allocation_error"
       identity_kind: "explicit"
-      unit_id: "normative_41604"
+      unit_id: "normative_44799"
       source_span:
         start:
-          offset: 42737
-          line: 410
+          offset: 45932
+          line: 455
           column: 1
         end:
-          offset: 43274
-          line: 410
+          offset: 46469
+          line: 455
           column: 538
     - pointer: "/validation_rules/3"
       rule_id: "check_equivalent_education_and_estate"
       identity_kind: "explicit"
-      unit_id: "normative_41604"
+      unit_id: "normative_44799"
       source_span:
         start:
-          offset: 43275
-          line: 411
+          offset: 46470
+          line: 456
           column: 1
         end:
-          offset: 43784
-          line: 411
+          offset: 46979
+          line: 456
           column: 510
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1112,27 +1159,27 @@ normative_context:
           column: 218
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25783"
+      unit_id: "normative_28978"
       source_span:
         start:
-          offset: 25783
-          line: 363
+          offset: 28978
+          line: 408
           column: 1
         end:
-          offset: 25823
-          line: 363
+          offset: 29018
+          line: 408
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41604"
+      unit_id: "normative_44799"
       source_span:
         start:
-          offset: 41604
-          line: 404
+          offset: 44799
+          line: 449
           column: 1
         end:
-          offset: 41626
-          line: 404
+          offset: 44821
+          line: 449
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1141,5 +1188,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d82ddebe772cbd9b7ce755c34fb0171cf1a2fae1536a1181791ae5a3f9f14e6c"
-  generated_content_sha256: "sha256:a7cc2c272c7d0926e132a20ece1d38b8b16b5ffcf286835a109d424800c158a6"
+    sha256: "sha256:cb3f7a04839e1c47a70db0ea19250f547bc8da2a6e7fdd39ef4308803882f085"
+  generated_content_sha256: "sha256:e8da814de4da0b49db74de648870867dca240f807bdb2958b9817f4816c1fc66"

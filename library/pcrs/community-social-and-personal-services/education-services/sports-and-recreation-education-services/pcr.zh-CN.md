@@ -129,6 +129,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`basin_water_period_balance`
 - 来源：`ymcanyc-adult-swim`, `nyc-bathing-health-code`
+- 数量范围：新增补水支路归属核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：m3/m3
+  - 基准：经核实归属课程且不含初次注水和独立淋浴的饮用补水除以同一盆体回路及日期独立测得的正新增补水量，不含内循环回水。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 泳池初次注水用自来水（`pool_potable_first_fill_water`）
 
@@ -159,6 +168,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`basin_water_period_balance`
 - 来源：`nyc-bathing-health-code`, `eu-pef-2021`
+- 数量范围：使用中单个淋浴器流量暂定筛查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：5
+  - 上限：20
+  - 单位：L/shower-minute
+  - 基准：单个普通淋浴器实际出水的每分钟。暂定 5–20 L/min 涵盖低流量到不限流设备。仅用于有实际归属的出水时间，排除邻近设备、循环用水和清洁持续出水。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 #### 输出
 
@@ -178,6 +195,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`basin_water_period_balance`
 - 来源：`nyc-bathing-health-code`, `eu-pef-2021`
+- 数量范围：纽约市已核实砂滤器反冲洗操作范围
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：12
+  - 上限：15
+  - 单位：US gal/(min·ft2)
+  - 基准：纽约市卫生法规第 165.29(f)(1)(C) 条适用且实际采用该范围而非制造商规定的替代设计流量时，按已核实砂滤面积每平方英尺及实际反冲洗每分钟。实测反冲流量乘有效滤面积及实际时长，将美制加仑换算为 m3 并核对排水平衡。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：外部来源（`external_source`）
+  - 来源：`nyc-bathing-health-code`
 
 ###### 课程相关淋浴废水（`lesson_shower_wastewater`）
 
@@ -193,6 +219,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`basin_water_period_balance`
 - 来源：`nyc-bathing-health-code`, `eu-pef-2021`
+- 数量范围：匹配淋浴排水口平衡核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：m3/m3
+  - 基准：实际课程淋浴经核实的独立卫生排水量除以在无额外进流或存量释放的前提下，同时段同一独立排水区的正实测淋浴总供水，包含另计冷、热供水支路。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ### 过程：池体供热、循环及室内场馆运行（`thermal_and_circulation_operation`）
 
@@ -214,6 +249,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`pool_heat_metering`
 - 来源：`ymcanyc-adult-swim`, `nyc-bathing-health-code`, `eu-pef-2021`
+- 数量范围：清水热量计系数暂定筛查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：4.12
+  - 上限：4.21
+  - 单位：MJ/(m3·K)
+  - 基准：已核实为约 10–45 °C 的不含乙二醇清水时，每立方米每开尔文的热量系数。暂定水密度 990–1000 kg/m3 乘比热容 4.17–4.20 kJ/(kg·K)，换算得约 4.13–4.20 MJ。采用实测交付热量，或以实际环路水物性及同步温差和流量计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ###### 泳池循环泵电网用电（`pool_recirculation_grid_electricity`）
 
@@ -229,6 +272,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`pool_power_and_hall`
 - 来源：`nyc-bathing-health-code`, `eu-pef-2021`
+- 数量范围：已核实循环回路电量核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：从实测泳池盆体或共用泵回路分给合格课程的循环用电除以同一实测循环时段内服务全部相关盆体及使用者的独立泵回路计量电量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 泳池场馆除湿用电（`pool_hall_dehumidifier_electricity`）
 
@@ -359,5 +411,5 @@ sync_with: pcr.en-US.md
 | `ymcanyc-adult-swim` | official_guidance | [纽约大都会 YMCA 成人游泳课程](https://ymcanyc.org/programs/swimming-ymca/swim-lessons/adult-swim-lessons), 成人游泳课程、第 1 至第 6 级概述及各级详情 | 公布的教练成人课结构、依场址确定的时长和进阶各级。无分会公用设施用量及实际出席数据。 |
 | `ymcanyc-aquatics-2024` | official_guidance | [纽约大都会 YMCA 卓越水上运动中心 2024 年成果](https://ymcanyc.org/sites/default/files/2025-03/YGNY24_Aquatics_Center.pdf), PDF 第 1 页，YMCA 2024 年影响 | 机构成人游泳课实际活动记录，不能作为分母或场址记录。 |
 | `ymcanyc-community-2024` | official_guidance | [纽约大都会 YMCA 2024 年社区益处报告](https://ymcanyc.org/sites/default/files/2025-03/2024_Community_BenefitAO_FINAL.pdf), PDF 第 2 页，教纽约市民游泳及救生员培训 | 交叉核对子类的重复成人课次数，区分参与者、青少年、学校及救生员服务。 |
-| `nyc-bathing-health-code` | official_guidance | [纽约市卫生法规第 165 条，公共浴用场所](https://home4.nyc.gov/assets/doh/downloads/pdf/about/healthcode/health-code-article165.pdf), 第 165.29、165.31、165.33、165.39 节，PDF 第 20–24 页 | 作为背景边界的循环、产品管理、供排水分离及运营记录。无法由此推定分会设备、配方、运行限值或前景实测值。 |
+| `nyc-bathing-health-code` | official_guidance | [纽约市卫生法规第 165 条，公共浴用场所](https://home4.nyc.gov/assets/doh/downloads/pdf/about/healthcode/health-code-article165.pdf), 第 165.29、165.31、165.33、165.39 节，PDF 第 20–24 页 | 循环、供排水分离及运营条件和记录。PDF 第 21 页第 165.29(f)(1)(C) 条规定砂滤器反冲洗流量范围或制造商设计流量备选项。核实实装设备、适用运行基准和前景实测值。 |
 | `eu-pef-2021` | official_guidance | [欧盟委员会建议 2021/2279 的产品环境足迹方法](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), 附件 I PDF 第 59、87 页 | 一般资本品相关性及实物分配原则，非泳池默认值。 |

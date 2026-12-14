@@ -130,6 +130,15 @@ Park、Fukuda 和 Umehara 在 2026 年 3 月发表的研究论文记载，校内
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`exam_room_and_device_power`
 - 来源：`ets-itp-handbook`, `juntendo-itp-campus-2025`, `eu-pef-2021`
+- 数量范围：监考设施电表余量核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：排除另采考试终端后分给一级考试室的共用建筑电量除以正的独立实测建筑电量池扣除同一考试相关时段内相容终端及其他直接计量后的余量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 实际数字施测终端用电（`exam_candidate_endpoint_electricity`）
 
@@ -145,6 +154,14 @@ Park、Fukuda 和 Umehara 在 2026 年 3 月发表的研究论文记载，校内
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`exam_room_and_device_power`
 - 来源：`ets-itp-administration`, `ets-itp-handbook`, `eu-pef-2021`
+- 数量范围：有功终端电耗暂定筛查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0.005
+  - 上限：0.15
+  - 单位：kWh/device-hour
+  - 基准：实测监考数字考试时段内，一台数字考试用考生笔记本或紧凑一体终端每个实际市电有功设备小时。以暂定的 5–150 W 墙端功率带除以 1000。另列仅充电或待机时段，实际量使用计量电量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ### 过程：实体评测、物料管理及首次成绩单媒介（`physical_assessment_media`）
 
@@ -215,6 +232,15 @@ Park、Fukuda 和 Umehara 在 2026 年 3 月发表的研究论文记载，校内
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`assessment_media_custody`
 - 来源：`ets-itp-handbook`, `eu-pef-2021`
+- 数量范围：授权考试纸品去向核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：申报考试批次有据废纸质量，不含非纸包装除以可归属试题册、答题纸及结果纸的发放量加期初可用纸品质量，采用同一基准并扣除他处已计转入量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ### 过程：实际考试及成绩单货运（`authorized_material_logistics`）
 
@@ -257,6 +283,14 @@ Park、Fukuda 和 Umehara 在 2026 年 3 月发表的研究论文记载，校内
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`scoring_provider_activity`
 - 来源：`ets-itp-administration`, `ets-itp-handbook`, `juntendo-itp-campus-2025`
+- 数量范围：文件扫描设备运行电耗暂定筛查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0.01
+  - 上限：0.25
+  - 单位：kWh/scanner-hour
+  - 基准：单台独立片式扫描仪每实际运行小时，筛查用功率 10–250 W 除以 1000。分别记录待机、工作站用电、扫描及另供服务。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ###### 计分计算用电（`authorized_scoring_compute_electricity`）
 
@@ -272,6 +306,15 @@ Park、Fukuda 和 Umehara 在 2026 年 3 月发表的研究论文记载，校内
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`scoring_provider_activity`
 - 来源：`ets-itp-handbook`, `juntendo-itp-campus-2025`, `eu-pef-2021`
+- 数量范围：评分计算资源电量核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：范围明确计算池中的授权评分任务归属电量除以同一处理时段及场址的正评分计算计量池电量，剔除另表记录的进件及首发结果托管。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 首次正式成绩单托管用电（`first_report_hosting_electricity`）
 

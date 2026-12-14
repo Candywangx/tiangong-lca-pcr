@@ -97,9 +97,9 @@ The count unit item corresponds to the native unit label Item(s) in the referenc
 
 ###### Uncoated copy paper for delivered horticulture classes and assessment (`horticulture_classroom_paper`)
 
-Use confirmed drawing sheets, instruction and assessment print by actual issue and activity. Attribute shared batches once and distinguish reused stock or electronic submission.
+Use confirmed drawing sheets, instruction and assessment print by actual issue and activity. Attribute shared batches once and distinguish reused stock or electronic submission. Apply the linked identity only to confirmed uncoated copy paper in kg at the paper plant boundary. Document the actual paper grade and include delivery separately when it is outside the supply dataset. Track any other material print substrate separately.
 
-- Selected flow: Uncoated copy paper for delivered horticulture classes and assessment
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -200,6 +200,15 @@ Include observed practical equipment or host support loads only where matched to
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_host`
 - Sources: `cork-horticulture1`, `qqi-5m2586`, `eu-pef-2021`
+- Range: Nursery practice matched meter check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: verified enterprise practice electricity allocated to learners using specific equipment or zones divided by positive independently metered same-interval load of the matched nursery zone after independent commercial machinery uses are removed. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Plant retention, sale, onward transfer and waste (`batch_fates`)
 
@@ -253,6 +262,15 @@ Track actual medium condition, mass basis and treatment by recipient. Transfer r
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_fates`
 - Sources: `cork-horticulture1`, `qqi-5m2586`
+- Range: Growing-media dry-solids fate check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: dry mass of discarded matched growing medium after separating newly added roots and contaminants divided by documented beginning plus issued and transferred-in growth-medium dry solids available in the same batch, including separately measured medium additions. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Collected glasshouse drainage sent to wastewater treatment (`glasshouse_drainage_to_treatment`)
 
@@ -289,6 +307,15 @@ Include only when utility evidence confirms this source. Record actual inflow, l
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_utilities`
 - Sources: `cork-horticulture1`, `eu-pef-2021`
+- Range: Mains irrigation withdrawal subset check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m3/m3
+  - Basis: fresh mains water allocated to the applicable study glasshouse irrigation zone divided by positive independently metered fresh mains inflow to that supply circuit in the same irrigating period, excluding recirculated or internally recovered volume. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Grid electricity supplied to the shared glasshouse (`glasshouse_grid_electricity`)
 
@@ -304,6 +331,15 @@ Record actual meter supply and physical loads. Check climate, circulation, irrig
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_utilities`
 - Sources: `cork-horticulture1`, `eu-pef-2021`
+- Range: Shared glasshouse electrical pool check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: horticulture teaching grid electricity attributed from a shared glasshouse feeder divided by the same feeder’s independently metered total in the same weather and operation interval less separately modelled heater and unrelated circuits. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Purchased delivered heat supplied to the glasshouse (`glasshouse_purchased_heat`)
 
@@ -319,6 +355,15 @@ Activate only with a verified separately purchased heat service and delivery met
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_utilities`
 - Sources: `eu-pef-2021`
+- Range: Delivered glasshouse heat-pool check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: study-zone heat attributed from a separately delivered common heating loop divided by the positive independently recorded thermal kWh on that same delivery loop and interval after direct other-zone allocations. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Grid electricity for Tramore Road horticultural classrooms (`college_classroom_electricity`)
 

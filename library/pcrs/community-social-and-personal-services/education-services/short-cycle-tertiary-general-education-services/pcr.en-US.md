@@ -131,6 +131,15 @@ Record applicable campus teaching and common area electricity, including the ass
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `campus_meters`
 - Sources: `arc-library`, `eu-pef-2021`
+- Range: Campus residual-meter assignment check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: ARC pathway kWh assigned from the common campus account after directly metered loads have been assigned divided by independently metered common-account kWh for the same site and interval less all isolated compatible child-meter loads. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Potable water supplied to ARC teaching facilities (`campus_supplied_water`)
 
@@ -146,6 +155,15 @@ Use actual service connection and use at the observed sites. Confirm the ordinar
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `campus_meters`
 - Sources: `arc-library`, `eu-pef-2021`
+- Range: Served campus water-account check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m3/m3
+  - Basis: potable water assigned to the AA-T pathway from a particular billed account divided by accounted incoming potable water in the same meter and dates, with independently billed supply and upstream overlaps removed. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Digital course delivery and learner devices (`digital_delivery`)
 
@@ -167,6 +185,14 @@ Capture attributable actual charging or active use for required coursework and a
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `digital_measure`
 - Sources: `arc-review-2022`, `arc-library`
+- Range: Provisional active device energy screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0.005
+  - Upper: 0.09
+  - Unit: kWh/device-hour
+  - Basis: one measured active wall-powered hour of a single Chromebook-class portable endpoint without separately powered peripherals during required ARC coursework, using a provisional 5–90 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Electricity supplied to course hosting (`course_hosting_electricity`)
 
@@ -182,6 +208,15 @@ Use provider physical data for the actual course hosting and assigned share of c
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `digital_measure`
 - Sources: `arc-review-2022`, `eu-pef-2021`
+- Range: Recorded hosting-pool apportionment check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: ARC module electricity allocated among recorded tenants divided by provider-metered electricity for the same workload pool, site and date, including overhead that it actually serves. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Passenger transport for required course activity (`required_learner_transport`)
 
@@ -218,12 +253,21 @@ Use observed car legs with a matching passenger service inventory. Verify the se
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `learner_travel_legs`
 - Sources: `arc-catalog-2024`, `eu-pef-2021`
+- Range: Occupied-leg passenger attribution check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: pkm/pkm
+  - Basis: teaching-purpose pkm on the unique observed car leg divided by the positive total of all actual passenger pkm on that leg. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Gasoline for directly modelled learner car travel (`required_class_private_car_gasoline`)
 
-Use this card for measured gasoline within a complete direct inventory of the observed gasoline vehicle. The linked vehicle dataset must use the matched measured fuel as its input and cover upstream fuel supply, vehicle operation and its tailpipe elementary emissions, and other stages material to the study, including relevant non-exhaust emissions and vehicle and infrastructure life cycles. Enter the measured gasoline once within that dataset. A gasoline supply dataset alone does not model the vehicle leg.
+Use this card for measured gasoline within a complete direct inventory of the observed gasoline vehicle. The linked vehicle dataset must use the matched measured fuel as its input and cover upstream fuel supply, vehicle operation and its tailpipe elementary emissions, and other stages material to the study, including relevant non-exhaust emissions and vehicle and infrastructure life cycles. Enter the measured gasoline once within that dataset. A gasoline supply dataset alone does not model the vehicle leg. Use this volume identity for verified unleaded motor petrol received at the point of use. When the linked inventory requests m3, convert recorded litres using 1 L = 0.001 m3. Record the actual fuel blend and supplying process, and include supply and direct combustion coverage once.
 
-- Selected flow: Gasoline for directly modelled learner car travel
+- Selected flow: Petrol `1611d42e-3a3f-46ff-b994-466fa33ca65d`
 - Flow property / unit: Volume / L
 - Amount rule: Measured litres used by the linked complete direct vehicle inventory, allocated to the pathway per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -233,6 +277,14 @@ Use this card for measured gasoline within a complete direct inventory of the ob
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `learner_travel_legs`
 - Sources: `arc-catalog-2024`, `eu-pef-2021`
+- Range: Provisional conventional-car fuel intensity screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 4
+  - Upper: 20
+  - Unit: L/100 vehicle-km
+  - Basis: 100 measured vehicle-km for a conventional gasoline passenger car in mixed non-towing operation. Broad 0.04–0.20 L per vehicle-km screen allows warm running and urban stops. Use actual linked fuel totals and separate cold starts or long idling where they materially change the duty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Course material supply and waste (`learning_materials`)
 
@@ -242,9 +294,9 @@ Use this card for measured gasoline within a complete direct inventory of the ob
 
 ###### Paper for course printing (`course_printing_paper`)
 
-Collect the actual mass or validated sheet-to-mass conversion for course handouts and paper assessments with actual paper grade and duplex data. Collect separately documented externally purchased material where used.
+Collect the actual mass or validated sheet-to-mass conversion for course handouts and paper assessments with actual paper grade and duplex data. Collect separately documented externally purchased material where used. Apply the linked identity only to confirmed uncoated copy paper in kg at the paper plant boundary. Document the actual paper grade and include delivery separately when it is outside the supply dataset. Track any other material print substrate separately.
 
-- Selected flow: Paper for course printing
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -273,6 +325,15 @@ Record the collected mass by verified fate. Paper still in students’ possessio
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `material_trace`
 - Sources: `arc-library`, `eu-pef-2021`
+- Range: Same-grade course paper balance check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: eligible discarded course-paper dry mass divided by same-grade dry paper issued plus opening course-paper stock available for discard, matched by period and classroom and net of incoming transfers counted elsewhere. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Attributable service of durable assets (`capital_services`)
 
@@ -317,7 +378,7 @@ Activate inventory exchanges only where actual activity and resource use are evi
 | `pathway_record` | `academic_delivery` | Course and assessment delivery | De-identified degree audit, enrolment and actual section records | Learner key, catalog edition, requirement links, section and term, mode and site, participation, actual assessment, attempt, recognition source and closure status | Join advising or degree audit to verified course roster, instructor record and assessment evidence. Deduplicate courses and track transfer credit, repeats, late entry and withdrawal separately. | item, learner-session hours where measured | Each section and assessment occurrence with each term close | All applicable delivery terms and allocated preparation and close-out | ARC and documented in-scope remote activities | per reference flow | Distinct traced delivery events and completed-path reconciliation with withdrawal records |
 | `campus_meters` | `campus_resources` | Facility operation | Meter, utility billing, room schedules, utilisation and building records | Meter boundary, reading and timestamp, room or account, observed loads and area-time, schedules, shared users, vacancy and baseline | Match physical meter series and submeter scope with actual room use. Resolve overlapping meters and split off other operations before assignment. Reconcile with water intake and recorded sewer or other fate where relevant. | kWh, m3, room hours, floor area multiplied by hours | Meter interval and billed interval, checked each participating term | Occupied and idle intervals, preparation, breaks and close-out for the same accounts | Campus, library or other actual ARC instructional locations | per reference flow | Reconciled meter totals, room links and support for each selected driver |
 | `digital_measure` | `digital_delivery` | Digital service and device use | Platform provider disclosure, course activity logs, device tests and study records | Hosting location, metered supply, load and workload share, activity session, concurrent time, device state, measured watts, charging site, and actual required study or assessment | Link actual workload and class sessions to organisation, site and date. Sample representative learner devices with verified power and durations. Separate active, idle and charging boundaries so wall charging does not duplicate battery consumption. Match provider electricity and included networking before adding separate data. | kWh, W, hours and provider load driver in a validated physical unit | Per actual delivery mode and device stratum, across observed events | Study terms and linked hosted content preparation and retention periods | Actual hosting, network and learner device electricity supply regions | per reference flow | Reconciled metering boundaries, method of measuring use, provider coverage and sampling limits |
-| `learner_travel_legs` | `required_learner_transport` | Required passenger transport and any substantiated direct vehicle inputs | Verified required activity, mode and journey record, route observation, vehicle log or scoped carrier inventory | Unique trip and leg IDs, linked required activity, date, endpoints, mode, observed distance and occupancy, each passenger’s education purpose and any other purpose, operator or bundled coverage. For direct gasoline travel, retain vehicle and fuel technology, measured fuel use and covered vehicle-km, and the linked vehicle dataset identifier, version, reference unit, fuel parameter and included exchanges and stages. | Cross-check course participation against anonymized journey logs or representative documented observations. Deduplicate shared trips, isolate personal detours and document the reason for any fractional purpose share. For gasoline use, match metered vehicle or fuel records to their vehicle-km, reconcile the fuel across legs if measured for a longer interval, and verify the linked inventory covers the observed vehicle and declared stages and uses the collected fuel amount. Check the coverage of each passenger or bundled service against the same transport boundary. | km route distance, pkm passenger transport, vehicle-km vehicle distance, L actual gasoline where applicable | For observed necessary legs, with coverage checked for each relevant term or representative stratum | Applicable actual teaching, study and assessed participation dates | Actual origins, destinations, operators and vehicle use sites | per reference flow | Actual itinerary and passenger-specific attribution, measured route-matched fuel when used, and the documented dataset basis, stage and exchange coverage and deduplication check. |
+| `learner_travel_legs` | `required_learner_transport` | Required passenger transport and any substantiated direct vehicle inputs | Verified required activity, mode and journey record, route observation, vehicle log or scoped carrier inventory | Unique trip and leg IDs, linked required activity, date, endpoints, mode, observed distance and occupancy, each passenger’s education purpose and any other purpose, operator or bundled coverage. For direct gasoline travel, retain vehicle and fuel technology, measured fuel use and covered vehicle-km, and the linked vehicle dataset identifier, version, reference unit, fuel parameter and included exchanges and stages. For a relevant empty return or positioning leg, record a separate leg ID, its link to the service, dispatch purpose or shared routing, vehicle-km or route-matched fuel, and whether the selected dataset, utilization factor or bundle already includes it. | Cross-check course participation against anonymized journey logs or representative documented observations. Deduplicate shared trips, isolate personal detours and document the reason for any fractional purpose share. For gasoline use, match metered vehicle or fuel records to their vehicle-km, reconcile the fuel across legs if measured for a longer interval, and verify the linked inventory covers the observed vehicle and declared stages and uses the collected fuel amount. Check the coverage of each passenger or bundled service against the same transport boundary. Compare dispatch and route logs with the carrier or bundle inventory. Reconcile shared attribution and record material unverified routing or coverage as an unresolved gap. | km route distance, pkm passenger transport, vehicle-km vehicle distance, L actual gasoline where applicable | For observed necessary legs, with coverage checked for each relevant term or representative stratum | Applicable actual teaching, study and assessed participation dates | Actual origins, destinations, operators and vehicle use sites | per reference flow | Actual itinerary and passenger-specific attribution, measured route-matched fuel when used, and the documented dataset basis, stage and exchange coverage and deduplication check. |
 | `material_trace` | `learning_materials` | Material issue, retention and disposal | Purchasing, printing, inventory, weighing and waste recipient records | Paper grade, sheet dimensions, print sheets and spoilage, issue and inventory destinations, retention, reuse, discard mass, collection and treatment | Trace distinct lots or weigh reconciled streams. Tie course print jobs to actual instruction and assessment. Compare issues plus inventory change with retained, reused and discarded stock and correct ownership overlaps. | kg, sheet counts retained as source quantities | Each issue and waste recording interval | Relevant delivery terms and waste disposition window | ARC or actual supplier, learner and treatment locations | per reference flow | Mass balance with grade, sheet basis and destination evidence |
 | `asset_service` | `capital_services` | Facility and equipment lifetime share | Asset register, maintenance, room bookings, use records and retirement documents | Asset identity, installation and retirement, physical inventory, upkeep and replacements, user activities, idle status and service-life denominator | Collect full life use across all users and relevant stages. Match observed cohort use with the same registered asset and physical driver. Record revisions to expected life or utilization and sensitivity for those assumptions. | Asset count, hours or another validated lifetime activity unit | For each material asset inventory and actual period of use | Installation, use, maintenance, replacements and end of life | Provider, learner or external service sites and all documented user groups | per reference flow | Lifetime and usage documentation matched to asset inventory and reported uncertainty |
 
@@ -328,7 +389,7 @@ Activate inventory exchanges only where actual activity and resource use are evi
 | `pathway_denominator` | Verified cohort pathway delivery | D equals the integer count of distinct learners with one documented complete in-scope delivery under the applicable curriculum. Reconcile learner-level paths and units of delivery before normalization. Awards, registrations, catalog contact hours and accumulated credits cannot determine D. | De-identified course and assessment evidence, governing catalog, actual participation and recognized-credit source | Integer D, complete delivered pathways | `arc-catalog-2024`, `arc-review-2022`, `nces-ipeds-2024` |
 | `normalize_reconciled_amount` | All measurable material flows | For each materially distinct flow, sum the matched attributable collection quantities and divide by D. Include attributable failed attempts, canceled session overhead, makeup and withdrawals once, using the declared cohort and observation window. Separately reported partial delivery excludes both its quantity and its outputs from a fully delivered result only when the separated supply and pool are substantiated. Keep D positive and the complete pooled resource reconciliation auditable. | Actual material quantities, validated physical shares, cohort and D | Attributable amount in inventory unit per one completed delivery | `arc-catalog-2024`, `arc-review-2022`, `eu-pef-2021` |
 | `check_grid_use` | Electricity by location and use | For an unmetered endpoint use the sum of measured watts times observed hours for included states, divided by 1000. Use observed wall charging in place of a battery-only estimate when available. Match separate hosting or building measurements to their own boundaries. Assign the resulting electricity by supply location and actual use share before normalization. | Registered meter readings or measured wattage and hours, charging site, host match | kWh per reference flow, distinct by documented physical supply | `arc-review-2022`, `arc-library`, `eu-pef-2021` |
-| `calculate_required_person_distance` | Applicable observed passenger transport and direct vehicle model | For each distinct leg multiply actual km by the sum of passenger-specific education-purpose shares. Set a share of 1 for an education-only passenger, 0 for an unrelated passenger and a documented fraction for a passenger with mixed purposes on that leg. Exclude personal detours and deduplicate by passenger and leg. A 10 km leg with one education-only passenger and one unrelated passenger contributes 10 education pkm. Multiply a matched pkm-based service by the educational pkm with no further share. For a whole-vehicle basis, allocate once using educational pkm divided by total actual pkm of that leg, 10/20 in the example. For a direct gasoline inventory, parameterize the supported vehicle process on the matching measured litres before allocating the whole vehicle inventory. Sum the attributable quantities by mode and dataset basis and divide by D. Use one basis per leg. | Observed itinerary and occupants, each passenger’s purpose share, matching service or complete vehicle dataset basis, measured vehicle-km and fuel as applicable, and positive D | pkm by mode or compatible vehicle inventory quantities, per reference flow | `arc-catalog-2024`, `eu-pef-2021` |
+| `calculate_required_person_distance` | Applicable observed passenger transport and direct vehicle model | For each distinct observed leg, multiply actual route km by the sum of passenger-specific education-purpose shares. Assign 1 to an education-only passenger, 0 to an unrelated passenger, and an evidenced fraction to a passenger with mixed purposes on that leg. Separate personal detours and deduplicate by passenger and leg. Use education pkm directly with a matching pkm-based passenger service. In a whole-vehicle model, divide education pkm by total actual passenger pkm for the leg only when the denominator is positive and apply the resulting share to the vehicle burden once. A 10 km leg carrying one education-only passenger and one unrelated passenger contributes 10 education pkm and receives one half of the whole-vehicle burden in a direct model. For directly modelled gasoline travel, first parameterize the supported vehicle process with measured fuel matched to the covered vehicle-km. An empty leg contributes zero passenger pkm. Never divide by zero or drop an attributable empty leg from the inventory. When the selected passenger service, utilization factor or bundle already includes the return, do not add it again. Otherwise attribute measured fuel or actual vehicle-km in an appropriate complete vehicle model separately, using the evidenced dispatch and purpose. A 10 km empty return dedicated to the education service adds zero education pkm but the full vehicle burden of that leg when uncovered. For shared positioning, use a documented causal physical split among the services that required it. Record unknown purpose, routing or material coverage as unresolved. Check for overlap by leg and inventory stage. Sum attributable quantities by mode and dataset basis and divide by positive D. | Observed itinerary and occupants, each passenger’s purpose share, matching service or complete vehicle dataset basis, measured vehicle-km and fuel as applicable, and positive D; empty-leg dispatch, return and dataset coverage, shared routing evidence and uncovered vehicle-km or fuel | pkm by mode or compatible vehicle inventory quantities, per reference flow | `arc-catalog-2024`, `eu-pef-2021` |
 
 ### Data Quality Requirements
 
@@ -370,4 +431,4 @@ Activate inventory exchanges only where actual activity and resource use are evi
 | `arc-review-2022` | official_guidance | [ARC Economics 2022–23 Programme Review](https://ipp.arc.losrios.edu/ProgramReview/Details?UnitId=221&Year=2022), Goals and work accomplishments, named offering and reported ECON 302 and 304 instruction | Institutional offering and historical actual online teaching of the two core economics courses. No foreground quantity or default contemporary split. |
 | `nces-ipeds-2024` | official_guidance | [NCES IPEDS 2024 Completions](https://nces.ed.gov/ipeds/datacenter/data/C2024_A.zip), C2024_a.csv, UNITID 109208, CIPCODE 45.0601, AWLEVEL 3, MAJORNUM 1 | Administrative institution and field-level attainment evidence only. Count of awards cannot normalize the delivered service. |
 | `arc-library` | official_guidance | [ARC Library Computers, Printing, Scanning, and WiFi](https://arc.losrios.edu/student-resources/library/about-the-library/computers-printing-scanning-and-wifi), Computer Use, Chromebook and Calculator Checkout, Printing | Actual institutional service availability. Verify which students, assets and resources the studied pathway used. |
-| `eu-pef-2021` | official_guidance | [European Commission Recommendation 2021/2279 PEF method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), Annex I §§4.4.3, 4.4.4 and 4.5, PDF pp. 54, 59 and 87 | Transport parameters and fuel coverage (§4.4.3), relevance of capital goods (§4.4.4), and subdivision and physical allocation (§4.5). No ARC environmental quantity. |
+| `eu-pef-2021` | official_guidance | [European Commission Recommendation 2021/2279 PEF method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), Annex I §§4.4.3, 4.4.4 and 4.5, PDF pp. 54, 59 and 87 | Transport parameters and fuel coverage (§4.4.3), relevance of capital goods (§4.4.4), and subdivision and physical allocation (§4.5). No ARC environmental quantity. Annex I §4.4.3(4) on PDF p. 54 covers attributable empty-return vehicle-km and asks whether the transport dataset utilization factor already includes the return. |

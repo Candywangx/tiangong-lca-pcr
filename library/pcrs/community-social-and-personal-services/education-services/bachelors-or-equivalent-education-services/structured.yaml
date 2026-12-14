@@ -199,7 +199,16 @@ process_inventory:
               source_ids:
                 - edi-photography-ba
                 - edi-sighthill-estate
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "capture-attributable electricity from a shared metered studio circuit divided by independent circuit electricity over the same capture, setup, reset and standby interval. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: supplied_studio_heat
           role: "Heat supplied to the photography studio"
           name: "Heat supplied to the photography studio"
@@ -219,7 +228,16 @@ process_inventory:
               source_ids:
                 - edi-sighthill-estate
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "MJ/MJ"
+                basis: "studio-attributed delivered heat from a matched shared zone divided by independently measured total useful heat delivered to that zone in the same period, at the same delivery boundary. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       waste:
         []
       elementary:
@@ -254,7 +272,15 @@ process_inventory:
               source_ids:
                 - edi-photography-ba
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0.04"
+                upper: "0.6"
+                unit: "kWh/device-hour"
+                basis: "one measured active wall-powered hour of one desktop image-editing workstation and one display during interactive image editing or rendering, using a provisional 40–600 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       waste:
         []
       elementary:
@@ -289,7 +315,15 @@ process_inventory:
               source_ids:
                 - edi-photography-ba
                 - edi-sighthill-estate
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0.015"
+                upper: "0.5"
+                unit: "kWh/printer-hour"
+                basis: "one actual powered printing or maintenance hour for a single standalone electric inkjet photo printer, using a provisional 15–500 W band divided by 1000. Exclude separate drying, industrial presses and external print suppliers. Record off or standby independently."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: portfolio_photographic_paper
           role: "Photographic paper used for portfolio printing"
           name: "Photographic paper used for portfolio printing"
@@ -355,7 +389,16 @@ process_inventory:
               source_ids:
                 - edi-photography-ba
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "measured discarded photographic base paper from matching print runs divided by opening and newly issued photographic base paper mass physically available to those runs, on an equivalent coating and moisture basis and excluding added ink. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       elementary:
         []
   - id: project_transport
@@ -511,8 +554,8 @@ dataset_production:
       process_id: "project_transport"
       flow_role: "Passenger travel"
       record_type: "Approved activity and actual journey or travel observations"
-      raw_fields: "Unique trip and leg IDs, required activity and participant role, dates, origin and destination, distance and mode, observed occupancy, each passenger’s purposes and education-purpose share, and provider or bundled service coverage"
-      collection_method: "Match actual movement, including any attributable return legs, to the required documented activity. Separate personal detours and deduplicate by passenger and leg. Record the reason for a fractional share for a passenger with mixed purposes. Check the operator or vehicle dataset basis and any service coverage."
+      raw_fields: "Unique trip and leg IDs, required activity and participant role, dates, origin and destination, distance and mode, observed occupancy, each passenger’s purposes and education-purpose share, and provider or bundled service coverage. For a relevant empty return or positioning leg, record a separate leg ID, its link to the service, dispatch purpose or shared routing, vehicle-km or route-matched fuel, and whether the selected dataset, utilization factor or bundle already includes it."
+      collection_method: "Match actual movement, including any attributable return legs, to the required documented activity. Separate personal detours and deduplicate by passenger and leg. Record the reason for a fractional share for a passenger with mixed purposes. Check the operator or vehicle dataset basis and any service coverage. Compare dispatch and route logs with the carrier or bundle inventory. Reconcile shared attribution and record material unverified routing or coverage as an unresolved gap."
       unit: "km per leg, pkm per attributable service, vehicle km if applicable"
       frequency: "Per actual material educational journey, sample only with documented representativeness"
       temporal_coverage: "All relevant academic project and assessment periods"
@@ -569,7 +612,7 @@ dataset_production:
         - eu-pef-2021
     - id: calculate_attributed_travel
       applies_to: "Observed essential passenger legs"
-      rule: "For each unique leg, multiply actual route km by the sum of each passenger’s education-purpose share. Use 1 for an education-only passenger, 0 for an unrelated passenger and a documented fraction for a passenger with mixed purposes on that leg. Exclude personal detours. A 10 km leg with one education-only passenger and one unrelated passenger contributes 10 education pkm. Use these pkm directly with a pkm-based service. For a whole-vehicle basis, apply education pkm divided by the leg’s total actual pkm once to the whole vehicle burden, 10/20 in this example. Use a single dataset basis for each leg and sum the attributable quantities by mode and basis, then divide by D."
+      rule: "For each distinct observed leg, multiply actual route km by the sum of passenger-specific education-purpose shares. Assign 1 to an education-only passenger, 0 to an unrelated passenger, and an evidenced fraction to a passenger with mixed purposes on that leg. Separate personal detours and deduplicate by passenger and leg. Use education pkm directly with a matching pkm-based passenger service. In a whole-vehicle model, divide education pkm by total actual passenger pkm for the leg only when the denominator is positive and apply the resulting share to the vehicle burden once. A 10 km leg carrying one education-only passenger and one unrelated passenger contributes 10 education pkm and receives one half of the whole-vehicle burden in a direct model. An empty leg contributes zero passenger pkm. Never divide by zero or drop an attributable empty leg from the inventory. When the selected passenger service, utilization factor or bundle already includes the return, do not add it again. Otherwise attribute measured fuel or actual vehicle-km in an appropriate complete vehicle model separately, using the evidenced dispatch and purpose. A 10 km empty return dedicated to the education service adds zero education pkm but the full vehicle burden of that leg when uncovered. For shared positioning, use a documented causal physical split among the services that required it. Record unknown purpose, routing or material coverage as unresolved. Check for overlap by leg and inventory stage. Sum attributable quantities by mode and dataset basis and divide by positive D."
       inputs:
         - "Unique observed legs and activity links"
         - "actual distance"
@@ -577,6 +620,9 @@ dataset_production:
         - "each passenger’s education-purpose share"
         - "dataset unit and coverage"
         - "and positive D"
+        - "empty-leg dispatch"
+        - "return and dataset coverage"
+        - "shared routing evidence and uncovered vehicle-km or fuel"
       output: "pkm by verified mode or compatible vehicle-based quantities, per reference flow"
       source_ids:
         - edi-photography-ba
@@ -656,10 +702,10 @@ data_sources:
   - id: "eu-pef-2021"
     type: "official_guidance"
     reference: "[European Commission Recommendation 2021/2279 PEF method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), Annex I, PDF pp. 54, 59 and 87"
-    used_for: "General transport data, capital relevance, subdivision and physical allocation principles. No foreground amount for this pathway."
+    used_for: "General transport data, capital relevance, subdivision and physical allocation principles. No foreground amount for this pathway. Annex I §4.4.3(4) on PDF p. 54 covers attributable empty-return vehicle-km and asks whether the transport dataset utilization factor already includes the return."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:01121e3715f6ce9e199e4b2aaf5e21f9cfdf4ee7b75625a002479ea7dbe8f38b"
+  source_sha256: "sha256:c745bef3aea5485342ee12e39b7c500e090e860290e76590408ec8de7d060357"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7157"
@@ -710,16 +756,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22015"
+    - unit_id: "normative_24791"
       family: "allocation"
       span:
         start:
-          offset: 22015
-          line: 287
+          offset: 24791
+          line: 330
           column: 1
         end:
-          offset: 24856
-          line: 296
+          offset: 27632
+          line: 339
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_market_and_learning` | Independent output from a coursework production | Use actual job, custody, licence and contract evidence to identify the assessed submission, distinct client work and separately supplied public exhibit. Divide independently recorded shoot sessions, camera use, edits, printing and associated support by task records first. For inseparable shared activity with a verified distinct output, substantiate allocation with a causal physical driver using all beneficiaries, such as distinct operator time or measured imaging sessions. Do not split by assessed image count without physical justification. If no defensible causal split or separated quantity exists, document the gap and withhold a complete result for the affected shared scope. | `edi-photography-ba`, `edinburgh-photo-class-2026`, `eu-pef-2021` |\n| `assign_studio_operation` | Metered production and shared studio services | Assign direct circuit, equipment and job loads first. Allocate matched residual lighting, room or HVAC loads by serviced zone and time or another verified causal factor. Include real setup, reset, standby, unused bookings and academic breaks when they contribute to the declared pool. Reconcile tenant, student, commercial and unexplained portions to the corresponding measured total. Exclude overlap between powered studio equipment and mains, or purchased services and disaggregated inputs. | `edi-photography-ba`, `edi-sighthill-estate`, `eu-pef-2021` |\n| `assign_shared_lifetime` | Rooms, camera bodies and other durable equipment | Assess capital relevance under the stated study method. For material included assets allocate the inventory over full lifetime with complete use by all activities, using actual equipment wear-related hours or validated serviced area-time where appropriate. Separate asset stocks with differing maintenance and replacement lives. Include relevant upkeep and retirement treatment and reconcile assigned shares and documented idle treatment. Do not divide full asset inventory by one studio term or one BA top-up intake. | `edi-photography-ba`, `edi-sighthill-estate`, `eu-pef-2021` |\n| `distribute_partial_course_effort` | Unfinished or postponed pathways and resubmissions | Within a declared cohort inventory count actual shared burdens attributable to failed, cancelled, inactive, withdrawn or deferred work once. A dedicated separable supply outside the declared complete-delivery pool requires paired numerator removal and separate reporting. No unfulfilled teaching or assessment can yield a completed unit. Actual makeup or later reassessment must be attributed once in the cohort period or via a documented linked extension. | `edi-photography-ba`, `eu-pef-2021` |\n\n"
       headings:
@@ -738,12 +784,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22015
-              line: 287
+              offset: 24791
+              line: 330
               column: 1
             end:
-              offset: 22055
-              line: 287
+              offset: 24831
+              line: 330
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -758,16 +804,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36336"
+    - unit_id: "normative_40539"
       family: "validation"
       span:
         start:
-          offset: 36336
-          line: 326
+          offset: 40539
+          line: 369
           column: 1
         end:
-          offset: 38592
-          line: 335
+          offset: 42795
+          line: 378
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_sighthill_scope` | Classification and provider scope | Require the approved Edinburgh College Sighthill BA (Hons) Professional Photography top-up and documented applicable cohort. Verify actual admission using the college’s decision for that intake. Distinguish ISCED 6 from prior HND at short-cycle level, postgraduate study and stand-alone commercial or leisure photography. Reject assumption of specific edition or equipment use from historical cohort evidence. | `un-cpc-3-2025`, `scotland-isced-levels`, `edi-photography-ba`, `edinburgh-photo-class-2026` |\n| `validate_topup_normalization` | Reference output and observation scope | Reject zero, missing, negative, nonfinite or fractional D, unverified admission, absent required applicable instruction or assessments, and repeated counts for learner, work version or resubmission. No award, images or scheduled time substitutes for delivered and assessed activities. | `edi-photography-ba`, `edinburgh-photo-class-2026` |\n| `validate_ownership_use` | Load, output and shared services reconciliation | Reject overlap in metering and purchased service boundaries, inconsistent physical units, duplicated transport legs, unproven market co-products, or unidentified material residuals. Review division of genuinely shared activities and compatible physical denominators before applying them. Verify the passenger-specific shares on each leg and their application once in education pkm. Verify any whole-vehicle allocation applies only to the vehicle burden. Confirm one dataset basis per leg and reconcile overlap with any bundled travel. | `edi-photography-ba`, `edi-sighthill-estate`, `eu-pef-2021` |\n| `validate_nondefault_assumptions` | Missing, excluded and zero resource amounts | Distinguish verified zero, inapplicable, excluded and missing. Withhold a complete study result when material quantities or shares at the school, learner, off-campus, shared facility or contracted producer boundaries cannot be measured or credibly bounded. Reject calculations that use a single cohort or service period as the full asset life. | `edi-photography-ba`, `edi-sighthill-estate`, `eu-pef-2021` |\n\n"
       headings:
@@ -786,12 +832,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36336
-              line: 326
+              offset: 40539
+              line: 369
               column: 1
             end:
-              offset: 36358
-              line: 326
+              offset: 40561
+              line: 369
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -849,106 +895,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "separate_market_and_learning"
       identity_kind: "explicit"
-      unit_id: "normative_22015"
+      unit_id: "normative_24791"
       source_span:
         start:
-          offset: 22128
-          line: 291
+          offset: 24904
+          line: 334
           column: 1
         end:
-          offset: 22968
-          line: 291
+          offset: 25744
+          line: 334
           column: 841
     - pointer: "/allocation_rules/1"
       rule_id: "assign_studio_operation"
       identity_kind: "explicit"
-      unit_id: "normative_22015"
+      unit_id: "normative_24791"
       source_span:
         start:
-          offset: 22969
-          line: 292
+          offset: 25745
+          line: 335
           column: 1
         end:
-          offset: 23603
-          line: 292
+          offset: 26379
+          line: 335
           column: 635
     - pointer: "/allocation_rules/2"
       rule_id: "assign_shared_lifetime"
       identity_kind: "explicit"
-      unit_id: "normative_22015"
+      unit_id: "normative_24791"
       source_span:
         start:
-          offset: 23604
-          line: 293
+          offset: 26380
+          line: 336
           column: 1
         end:
-          offset: 24265
-          line: 293
+          offset: 27041
+          line: 336
           column: 662
     - pointer: "/allocation_rules/3"
       rule_id: "distribute_partial_course_effort"
       identity_kind: "explicit"
-      unit_id: "normative_22015"
+      unit_id: "normative_24791"
       source_span:
         start:
-          offset: 24266
-          line: 294
+          offset: 27042
+          line: 337
           column: 1
         end:
-          offset: 24854
-          line: 294
+          offset: 27630
+          line: 337
           column: 589
     - pointer: "/validation_rules/0"
       rule_id: "validate_sighthill_scope"
       identity_kind: "explicit"
-      unit_id: "normative_36336"
+      unit_id: "normative_40539"
       source_span:
         start:
-          offset: 36431
-          line: 330
+          offset: 40634
+          line: 373
           column: 1
         end:
-          offset: 37004
-          line: 330
+          offset: 41207
+          line: 373
           column: 574
     - pointer: "/validation_rules/1"
       rule_id: "validate_topup_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_36336"
+      unit_id: "normative_40539"
       source_span:
         start:
-          offset: 37005
-          line: 331
+          offset: 41208
+          line: 374
           column: 1
         end:
-          offset: 37420
-          line: 331
+          offset: 41623
+          line: 374
           column: 416
     - pointer: "/validation_rules/2"
       rule_id: "validate_ownership_use"
       identity_kind: "explicit"
-      unit_id: "normative_36336"
+      unit_id: "normative_40539"
       source_span:
         start:
-          offset: 37421
-          line: 332
+          offset: 41624
+          line: 375
           column: 1
         end:
-          offset: 38098
-          line: 332
+          offset: 42301
+          line: 375
           column: 678
     - pointer: "/validation_rules/3"
       rule_id: "validate_nondefault_assumptions"
       identity_kind: "explicit"
-      unit_id: "normative_36336"
+      unit_id: "normative_40539"
       source_span:
         start:
-          offset: 38099
-          line: 333
+          offset: 42302
+          line: 376
           column: 1
         end:
-          offset: 38590
-          line: 333
+          offset: 42793
+          line: 376
           column: 492
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -977,27 +1023,27 @@ normative_context:
           column: 254
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22015"
+      unit_id: "normative_24791"
       source_span:
         start:
-          offset: 22015
-          line: 287
+          offset: 24791
+          line: 330
           column: 1
         end:
-          offset: 22055
-          line: 287
+          offset: 24831
+          line: 330
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36336"
+      unit_id: "normative_40539"
       source_span:
         start:
-          offset: 36336
-          line: 326
+          offset: 40539
+          line: 369
           column: 1
         end:
-          offset: 36358
-          line: 326
+          offset: 40561
+          line: 369
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1006,5 +1052,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:01121e3715f6ce9e199e4b2aaf5e21f9cfdf4ee7b75625a002479ea7dbe8f38b"
-  generated_content_sha256: "sha256:f99a8632dfd232f6a38e65b8b52957b8f0e08d4a897676329546fc497065ebed"
+    sha256: "sha256:c745bef3aea5485342ee12e39b7c500e090e860290e76590408ec8de7d060357"
+  generated_content_sha256: "sha256:c7af42a18a0bd7e5560c3682a4b898884789366056d380fb2bed9126f7d11fca"

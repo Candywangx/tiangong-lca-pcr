@@ -97,9 +97,9 @@ sync_with: pcr.en-US.md
 
 ###### 园艺课堂及考核交付用非涂布复印纸（`horticulture_classroom_paper`）
 
-按实际领用和活动采用核实的绘图纸、教学及考核打印。共享批次仅归属一次，区分回用库存或电子提交。
+按实际领用和活动采用核实的绘图纸、教学及考核打印。共享批次仅归属一次，区分回用库存或电子提交。仅对已核实未涂布复印纸按 kg 采用此标识，边界为造纸厂。记录实际纸种，供应数据未含运输时另行纳入运输。其他实质性印刷基材另计。
 
-- 选定流：园艺课堂及考核交付用非涂布复印纸
+- 选定流：复印纸 `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - 流属性/单位：质量 / kg
 - 数量规则：每参考流所归属的实物量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -200,6 +200,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_host`
 - 来源：`cork-horticulture1`, `qqi-5m2586`, `eu-pef-2021`
+- 数量范围：苗圃实习电表配对核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：分配给使用特定设备或分区的学员之实证企业实习用电除以剔除独立商业设备用电后同时段匹配苗圃分区的正独立计量电量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ### 过程：植物留用、销售、后续转移及废物（`batch_fates`）
 
@@ -253,6 +262,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_fates`
 - 来源：`cork-horticulture1`, `qqi-5m2586`
+- 数量范围：基质干固体去向核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：分离新增根系及杂质后同批废弃基质干质量除以同批期初加领入转入且实际可用的基质干固体质量，计入单独实测基质补充量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 收集后送废水处理的玻璃房排水（`glasshouse_drainage_to_treatment`）
 
@@ -289,6 +307,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_utilities`
 - 来源：`cork-horticulture1`, `eu-pef-2021`
+- 数量范围：玻璃温室自来水灌溉取水子集核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：m3/m3
+  - 基准：分配给实际教学温室灌溉区的新增自来水量除以灌溉同期供水线路的正独立自来水来水表量，不含回流或内回用体积。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 共享玻璃房供入的电网电力（`glasshouse_grid_electricity`）
 
@@ -304,6 +331,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_utilities`
 - 来源：`cork-horticulture1`, `eu-pef-2021`
+- 数量范围：温室共享电量池核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：从温室共用馈线分给园艺教学的电网电量除以分离另计加热和不相关电路后同一馈线同天气和运行时段独立计量总电量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 交付玻璃房的外购热量（`glasshouse_purchased_heat`）
 
@@ -319,6 +355,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_utilities`
 - 来源：`eu-pef-2021`
+- 数量范围：玻璃温室交付热量池核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：独立外供共用热环路分给教学分区的热量除以扣除其他分区直接归属后，同交付环路同时段独立实测的正热量 kWh。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### Tramore Road 园艺教室用电网电力（`college_classroom_electricity`）
 

@@ -33,7 +33,7 @@ Topic 6 of the 2026 government consultation reports that DVSA data from its inte
 | --- | --- |
 | What | Provide one regulated CBT training passage to a learner and issue its first valid DL196 original |
 | How much | One distinct complete trainee course episode with a first original issued |
-| How well | Verify the approved ATB, satisfactory completion of all five elements including the applicable Element E practical riding requirement, and first valid original DL196 completed and signed by the authorized instructor who conducted Element E for that episode. |
+| How well | Verify the approved ATB, satisfactory completion of all five elements including applicable Element E riding duration and separate group conformity at every riding interval, and first valid original DL196 completed and signed by the authorized instructor who conducted Element E for that episode. |
 | How long or cycle | From first attributable course preparation or enrolment through actual first valid issue after full course completion, joining all continuations of the same course |
 | reference_flow_link | `first_valid_dl196_for_course` |
 
@@ -50,7 +50,7 @@ Topic 6 of the 2026 government consultation reports that DVSA data from its inte
 
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
-| count_course_and_original | Complete course lineage and valid initial issue | Distinct qualifying trainee course count | item | Require a complete verified trainee-course key and the Element E duration and first-original signatory checks in section 5 for that course. Distinguish retake from further sessions on the same unfinished passage and from certificate-only work. A separate valid fully repeated course can count once regardless of earlier courses. Do not count document sheets, ordered stock, partial training, unsuccessful course or replacement. |
+| count_course_and_original | Complete course lineage and valid initial issue | Distinct qualifying trainee course count | item | Require a complete verified trainee-course key with all elements passed, actual Element E riding duration, conformity with the separate-group rule in every riding interval, and verified first-original signatory and issuance. Distinguish separately eligible whole-course retakes from later sessions on an unfinished passage and from pure certificate handling. Count another fully verified retake once. Exclude paper pages, certificate orders, partial or nonconforming courses and replacements from N. Retain their attributable workload where in scope. |
 | activities_and_vehicle_units | Teaching, practical activity and fleet resources | Measured occupant or task time and vehicle distance/time with actual fuel or electricity | row unit | Measure element-stage time, equipment, site occupancy, route-class vehicle use and actual energy in compatible units. Distinguish instructor motorcycle from each learner motorcycle. Use metered or reconciled actual fuel or delivered charging, not legal curriculum duration, timetable, mileage alone or financial fee as a substitute for physical consumption. |
 | count_certificate_stock | Issued original and physical certificate media | Observed controlled form usage and material balance | row unit | Separate course count from actual consumed controlled form sets, retained copies and void stock. Determine actual form type, weight or sheet coverage from an inventory, with correct stage and disposal. Do not use an unverified assumed copy count or count mandated archival retention as extra training. |
 
@@ -70,8 +70,8 @@ Topic 6 of the 2026 government consultation reports that DVSA data from its inte
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
 | regulated_training_provider | Provider eligibility and operative course scope | Represent a DVSA-regulated CBT course supplied by an ATB with appropriately certified CBT instructors. Use observed provider responsibility and approved practice site. General driving-instructor credential, registration of provider, licence grant and DVSA examination are separate services. Include actual in-course assessment as part of instruction. Do not treat proposed consultation changes as enacted. | unsd-cpc3-2025, dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-practice-sites |
-| full_course_all_elements | Five authorized instructional elements | Include attributable classroom, approved off-road site and supervised on-road teaching with all required in-course checks. Under the cited DVSA edition (§§4.6 and 4.12), each trainee must receive at least two hours of practical on-road riding in Element E, including experienced and repeat trainees. Verify actual riding time for that trainee across the same course, separating it from theory and other activity. Collect actual activity, vehicle use and energy by role for the inventory. The minimum establishes course eligibility. | dvsa-atb-course-delivery, dvsa-atb-practice-sites |
-| complete_and_issue_once | Satisfactory completion and original handover | Link verified satisfactory completion of all applicable elements and the Element E duration check to the first valid original DL196. Under DVSA ATB Manual §5.10, the instructor who conducted Element E completes and signs the original for the ATB. Include original record creation, handover and identifiable form media. The boundary ends at first valid issue. Account for actual original-media treatment as a separate lifecycle stage where applicable. | dvsa-atb-course-delivery, dvsa-atb-dl196 |
+| full_course_all_elements | Five authorized instructional elements | Include attributable classroom, approved off-road site and supervised on-road teaching with all required in-course checks. Under the cited DVSA edition (§§4.6 and 4.12), each trainee must receive at least two hours of practical on-road riding in Element E, including experienced and repeat trainees. Verify actual riding time for that trainee across the same course, separating it from theory and other activity. Collect actual activity, vehicle use and energy by role for the inventory. The minimum establishes course eligibility. Each on-road group operates separately under one authorized instructor with no more than two trainees. Four trainees and two instructors travelling together form a nonconforming group. | dvsa-atb-course-delivery, dvsa-atb-practice-sites |
+| complete_and_issue_once | Satisfactory completion and original handover | Link verified satisfactory completion of all applicable elements, Element E riding duration and separate-group conformity in every riding interval to the first valid original DL196. Under DVSA ATB Manual §5.10, the instructor who conducted Element E completes and signs the original for the ATB. Include original record production, delivery and identifiable supplied form media in the same period. End at first valid issue. Model treatment of physically used original media as a separate life stage where applicable. | dvsa-atb-course-delivery, dvsa-atb-dl196 |
 | disjoint_assets_and_use | Own, shared, learner and supplied physical support | Include observed training-stage use of motorcycles, fuel or charge, approved site and room, clothing or helmet actually used, controlled paper, communications and supporting equipment. Attribute learner-supplied vehicle or kit only to in-course use, separately from provider-owned account or rental already bundled in delivery. Exclude attendee transport to the course and independent riding before or after it. | dvsa-atb-course-delivery, dvsa-atb-practice-sites, dvsa-atb-dl196, eu-pef-2021, itu-l1410-2024 |
 
 ## 6. Process Inventory Structure
@@ -134,9 +134,9 @@ Match enrolment and opening work to the same supervised approved-site course lin
 
 ###### Unleaded motor petrol consumed in approved-site training (`offroad_petrol`)
 
-Use observed actual approved-site fuel for instructor and learner vehicles separately recorded by role and grade and summed only where compatible.
+Use observed actual approved-site fuel for instructor and learner vehicles separately recorded by role and grade and summed only where compatible. Use this volume identity for verified unleaded motor petrol received at the point of use. When the linked inventory requests m3, convert recorded litres using 1 L = 0.001 m3. Record the actual fuel blend and supplying process, and include supply and direct combustion coverage once.
 
-- Selected flow: Unleaded motor petrol consumed in approved-site training
+- Selected flow: Petrol `1611d42e-3a3f-46ff-b994-466fa33ca65d`
 - Flow property / unit: Volume / L
 - Amount rule: Attributable quantity from `cp_fleet_energy` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -146,6 +146,14 @@ Use observed actual approved-site fuel for instructor and learner vehicles separ
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fleet_energy`
 - Sources: `dvsa-atb-course-delivery`, `dvsa-atb-practice-sites`, `eu-pef-2021`
+- Range: Provisional small petrol motorcycle off-road practice screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0.15
+  - Upper: 1.8
+  - Unit: L/engine-hour
+  - Basis: one actual engine-on hour on a 50–125 cm³ learner motorcycle during supervised low-speed maneuvers. Provisional 0.15–1.8 L/h covers substantial idling through repeated stop-start; collect actual fuel and separate instructor, larger engines, hot standby and unrelated use.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Metered charging electricity for approved-site training vehicles (`offroad_charging_electricity`)
 
@@ -161,6 +169,15 @@ Attribute only actually observed electric-vehicle charging to the approved-site 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fleet_energy`
 - Sources: `dvsa-atb-course-delivery`, `dvsa-atb-practice-sites`, `eu-pef-2021`
+- Range: Off-road charger session split check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: off-road vehicle charge electricity attributable within a mixed-use charger interval divided by independently metered AC charge-only electricity for all vehicles on the same charger circuit and interval. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 #### Outputs
 
@@ -185,7 +202,7 @@ Transfer the observed off-road instruction and in-course progress record once, a
 
 ###### Fossil carbon dioxide to air from approved-site training combustion (`offroad_tailpipe_fossil_co2`)
 
-Report separately only for a verified petrol vehicle stage with valid measured or source-supported matching combustion quantities. Remove overlap where a supplied process already includes this emission. Use the selected flow for emissions to air with an unspecified compartment. Where project evidence identifies a specific air compartment, use a Tiangong flow that matches that compartment.
+Report separately only for a verified petrol vehicle stage with valid measured or source-supported matching combustion quantities. Remove overlap where a supplied process already includes this emission. Use the selected flow for emissions to air with an unspecified compartment. Where project evidence identifies a specific air compartment, use a Tiangong flow that matches that compartment. This identity covers directly emitted fossil CO₂ in kg to unspecified air, ILCD category 1.3.4. Use a more specific compatible compartment where established and distinguish any biogenic component. Do not count direct emissions again if already included in the selected service.
 
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
@@ -197,6 +214,14 @@ Report separately only for a verified petrol vehicle stage with valid measured o
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_tailpipe`
 - Sources: `dvsa-atb-course-delivery`, `eu-pef-2021`
+- Range: Provisional complete fossil petrol combustion factor screen for approved-site use
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 2.2
+  - Upper: 2.55
+  - Unit: kg CO2/L
+  - Basis: one measured litre of unblended fossil motor petrol, with assumed density 0.72–0.78 kg/L and carbon mass fraction 0.84–0.88, assuming complete oxidation. The assumed endpoints give 0.72 × 0.84 × 44/12 = 2.2176 and 0.78 × 0.88 × 44/12 = 2.5168 kg CO₂/L. Expand those calculated endpoints to a provisional screening interval of 2.2–2.55 kg CO₂/L. Use a verified case-specific factor or measurement for the actual blend and operating regime.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Later theory and supervised road instruction (`cbt_road_stage`)
 
@@ -221,9 +246,9 @@ Match the approved-site instructional record to the same trainee and course epis
 
 ###### Unleaded motor petrol consumed during supervised road training (`road_petrol`)
 
-Use observed actual road-training fuel, separate from approved-site use and other riding or commute. Reconcile actual blend and quantities.
+Use observed actual road-training fuel, separate from approved-site use and other riding or commute. Reconcile actual blend and quantities. Use this volume identity for verified unleaded motor petrol received at the point of use. When the linked inventory requests m3, convert recorded litres using 1 L = 0.001 m3. Record the actual fuel blend and supplying process, and include supply and direct combustion coverage once.
 
-- Selected flow: Unleaded motor petrol consumed during supervised road training
+- Selected flow: Petrol `1611d42e-3a3f-46ff-b994-466fa33ca65d`
 - Flow property / unit: Volume / L
 - Amount rule: Attributable quantity from `cp_fleet_energy` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -233,6 +258,14 @@ Use observed actual road-training fuel, separate from approved-site use and othe
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fleet_energy`
 - Sources: `dvsa-atb-course-delivery`, `eu-pef-2021`
+- Range: Provisional small petrol motorcycle road-duty screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 2
+  - Upper: 7
+  - Unit: L/100 vehicle-km
+  - Basis: 100 actual on-road vehicle-km by a 50–125 cm³ learner motorcycle in normal solo riding or supervised stop–start training, using 0.02–0.07 L/km as a broad initial screening band. Treat lengthy stationary engine operation or other motorcycle classes separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Metered charging electricity attributable to supervised road training vehicles (`road_charging_electricity`)
 
@@ -272,7 +305,7 @@ Transfer the verified all-element completion, actual Element E riding time per t
 
 ###### Fossil carbon dioxide to air from supervised road training combustion (`road_tailpipe_fossil_co2`)
 
-Allocate actual eligible road practice fuel emissions from the scoped vehicle record only once. Any material other pollutant or biogenic carbon flow is separately evidenced and identified. Use the selected flow for emissions to air with an unspecified compartment. Where project evidence identifies a specific air compartment, use a Tiangong flow that matches that compartment.
+Allocate actual eligible road practice fuel emissions from the scoped vehicle record only once. Any material other pollutant or biogenic carbon flow is separately evidenced and identified. Use the selected flow for emissions to air with an unspecified compartment. Where project evidence identifies a specific air compartment, use a Tiangong flow that matches that compartment. This identity covers directly emitted fossil CO₂ in kg to unspecified air, ILCD category 1.3.4. Use a more specific compatible compartment where established and distinguish any biogenic component. Do not count direct emissions again if already included in the selected service.
 
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
@@ -284,6 +317,14 @@ Allocate actual eligible road practice fuel emissions from the scoped vehicle re
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_tailpipe`
 - Sources: `dvsa-atb-course-delivery`, `eu-pef-2021`
+- Range: Provisional complete fossil petrol combustion factor screen for road-stage use
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 2.2
+  - Upper: 2.55
+  - Unit: kg CO2/L
+  - Basis: one measured litre of unblended fossil motor petrol, with assumed density 0.72–0.78 kg/L and carbon mass fraction 0.84–0.88, assuming complete oxidation. The assumed endpoints give 0.72 × 0.84 × 44/12 = 2.2176 and 0.78 × 0.88 × 44/12 = 2.5168 kg CO₂/L. Expand those calculated endpoints to a provisional screening interval of 2.2–2.55 kg CO₂/L. Use a verified case-specific factor or measurement for the actual blend and operating regime.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: First valid original DL196 issue (`cbt_issue_original`)
 
@@ -405,6 +446,15 @@ Attribute actual support power on room/site meters with vehicle charging and sup
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_venue`
 - Sources: `dvsa-atb-practice-sites`, `eu-pef-2021`
+- Range: Noncharging venue meter reconciliation check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: CBT-attributed classroom or practice-support electricity on a shared venue circuit divided by the same-period independently metered circuit total less all separately measured training chargers and direct non-overlapping loads. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Petrol training motorcycle asset (`petrol_training_motorcycle_asset`)
 
@@ -420,6 +470,15 @@ Attribute observed petrol-fleet vehicle production and separately scoped lifetim
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `dvsa-atb-course-delivery`, `eu-pef-2021`
+- Range: Petrol motorcycle lifetime use check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: vehicle-hour/vehicle-hour
+  - Basis: eligible petrol motorcycle operating hours assigned to this course cohort for one observed asset divided by that same asset’s positive documented full-life operating hours across all user roles and other use. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Battery electric training motorcycle asset (`electric_training_motorcycle_asset`)
 
@@ -495,6 +554,15 @@ Attribute actual course garment use using its complete shared service life and o
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_gear`
 - Sources: `dvsa-atb-course-delivery`, `eu-pef-2021`
+- Range: Protective jacket matched lifetime-use check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: wear-hour/wear-hour
+  - Basis: actual eligible course wear hours for a particular service jacket divided by documented positive full-life same-jacket wear hours including other rental and private users. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Training radio headset asset (`cbt_helmet_headset`)
 
@@ -589,12 +657,21 @@ Measure actual discarded training paper sent to a documented recycling recipient
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `dvsa-atb-dl196`, `eu-pef-2021`
+- Range: Recycled ordinary training documents balance check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: documented dry ordinary CBT paper delivered to an identified recycler divided by grade-matched dry mass of ordinary CBT paper physically available for discard in that matched period from opening stock and new issues. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Retired training motorcycle tyre sent to documented treatment (`cbt_retired_tyre_treatment`)
 
-Attribute measured waste tyre mass to actual verified treatment only if not already included in the fleet support or maintenance process.
+Attribute measured waste tyre mass to actual verified treatment only if not already included in the fleet support or maintenance process. The linked waste identity covers end-of-life pneumatic rubber tyres actually collected at the receiving plant before treatment, measured in kg. Verify that condition and the actual treatment provider. Model separately the attributable collection transport only if outside the linked waste treatment inventory.
 
-- Selected flow: Retired training motorcycle tyre sent to documented treatment
+- Selected flow: Waste Tire `f24cbd06-38a5-47ec-8f7a-748a52bf9a88`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from `cp_assets` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -604,6 +681,15 @@ Attribute measured waste tyre mass to actual verified treatment only if not alre
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `eu-pef-2021`
+- Range: Retired tyre lot dispatch reconciliation check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: matched kilograms of the eligible retired training tyre lot verified at the treatment facility inlet divided by independently weighed retired tyre lot from the corresponding training fleet ready for dispatch in matched condition, after non-tyre parts are removed. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ## 7. Allocation and Co-product Handling
 
@@ -622,7 +708,7 @@ Attribute measured waste tyre mass to actual verified treatment only if not alre
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_entry | cbt_entry_theory | ATB initial course activity and learner episode | Masked enrolment and instructor work log | Masked trainee/course key, ATB and instructor eligibility, actual opening theory, instructor preparation and participant work time, dates, session sequence and state | Match the first attributable preparation/enrolment and actual teaching record to the same distinct course. Track withdrawals and starts with no issue without assigning a completion. | item; instructor-hour; learner-hour | Each evidenced session/event or matching measured interval | First linked preparation or enrolment through initial instruction | Approved training body and documented actual teaching setting | per reference flow | Masked episode and provider/instructor authority with observed times |
 | cp_offroad | cbt_approved_site_training | Approved-site instruction and active training resource use | Approved site, trainee and equipment time/usage log | Stage, site approval, occupation and observed hours, incomplete or continued state, instructor and learner vehicle role, actual training use and matching components | Record actual practice activity and attained course stage without training actions or route details. Match each session, physical driver and same-episode continuation; keep no completion from missing required segments. | item; vehicle-hour; km; m²·h | Each evidenced session/event or matching measured interval | Approved-site instructional phase and all related continuation sessions | Actual DVSA-approved practice location category | per reference flow | Approval and recorded actual vehicle and facility use |
-| cp_road | cbt_road_stage | Theoretical preparation and actual supervised road delivery | Matched road training activity and all-element completion ledger | Pseudonymized trainee-course key and Element E instructor key, applicable guidance edition, actual per-trainee Element E riding time by session, separate theory and preparation time, vehicle roles, actual distance and energy evidence, repeat or incomplete state | Link satisfactory completion of all elements to the same course. Sum verified practical on-road riding time for the trainee across nonoverlapping Element E sessions and verify it reaches two hours under the cited edition. Measure actual physical workloads separately by role. | item; instructor-hour; learner-hour; vehicle-hour; km | Each evidenced session/event or matching measured interval | Actual later theory through observed satisfactory whole-course completion | Approved teaching settings and defined broad road-use classification | per reference flow | All-element completion, verified practical road-time record and masked Element E instructor link |
+| cp_road | cbt_road_stage | Theoretical preparation and actual supervised road delivery | Matched road training activity and all-element completion ledger | Pseudonymized trainee-course and instructor keys and instructor authorization, applicable guidance edition, session and distinct group IDs, actual starts and ends for each group and each membership or instructor change, actual group roster and participating trainee and instructor roles for each interval, actual per-trainee Element E riding time, separate theory and preparation time, vehicle roles, actual distance and energy evidence, repeat or incomplete state | Link satisfactory completion of all elements to the same course. Sum verified practical on-road riding time for each trainee across nonoverlapping Element E intervals in that course and verify at least two hours. Verify for each actual interval that one authorized instructor is responsible for no more than two trainees in a separate, distinct group. Two instructors riding with four trainees as one combined group fail this check. Record conformity or missing evidence by trainee-course and group interval. Retain attributable physical workload by role even when a session or course is failed, incomplete or pending verification. | item; instructor-hour; learner-hour; vehicle-hour; km | Each evidenced session/event or matching measured interval | Actual later theory through observed satisfactory whole-course completion | Approved teaching settings and defined broad road-use classification | per reference flow | All-element completion, per-trainee practical road time, and time-stamped group and membership records linking each trainee to the responsible authorized Element E instructor |
 | cp_certificate | cbt_issue_original | First original DL196 and controlled media | Masked course certification and controlled form inventory ledger | Completed course key, first actual original and issue date, pseudonymized Element E instructor and original signatory keys and authority, linked amendments, supplied set type, retained, void, duplicate and disposal status | Verify that the authorized instructor who conducted Element E for the completed course also completed and signed its first valid original. Keep a distinct all-element retake separate and link replacement, invalid and duplicate forms to the original. Use actual controlled material consumption and keep real certificates in protected records. | item; form-set; sheet; kg | Each evidenced session/event or matching measured interval | First issue work and attributable original media lifecycle stages | ATB and authorized instructor with evidenced upstream form provider | per reference flow | Matched Element E instructor and first-original signatory, valid issue and actual form/retention/void balance |
 | cp_fleet_energy | cbt_shared_support | Actual phase-specific vehicle use and energy | Vehicle-role use, tank balance or charger observation | Role/type/mass class, source fuel grade and blend or electricity, observed km and use-hour, allocation segment, opening/additions/closing fuel, metered supplied kWh and where measured, independently covered supplier energy | Use actual compatible fuel or electricity before attribution to a stage. Tag practice and road use and distinguish instructor and trainee vehicles. Reconcile shared charging and refuelling against full linked periods, including outside and idle use. Do not infer consumption from distance or syllabus time alone. | L; kWh; km; vehicle-hour | Each evidenced session/event or matching measured interval | In-course practical and instructional operation; compatible observation interval | Actual training fleet or separately verified provided vehicle and energy | per reference flow | Matched meter or material balance, actual vehicle category and no duplicated stage |
 | cp_tailpipe | cbt_shared_support | Actual in-course vehicle direct emissions | Observed fuel/emission study and validated technology/phase coverage | Fuel type, fossil share or applicable factor material, engine/operation class, observed eligible L and units or direct mass, phase and supplier included process stages, and any evidenced air compartment | Use direct verified measurement or a case-compatible scoped combustion model with real factor and units. CO₂ mass covers fossil carbon only for this row. Preserve separately named relevant biogenic or other pollutants and non-exhaust wear where applicable. Do not duplicate downstream use already included by a provider dataset. | kg; L | Each evidenced session/event or matching measured interval | Actual operating period and equipment scope represented | Training venue or supervised road use, by broad class | per reference flow | Verified actual measurement or matching factor, clear separation of upstream supply and tailpipe boundary |
@@ -637,7 +723,7 @@ Attribute measured waste tyre mass to actual verified treatment only if not alre
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| count_matched_course_issue | Completed trainee-course passages | N = count of distinct eligible trainee-course keys within the cohort that pass all-element completion, applicable Element E practical riding duration and first valid original issuance by the matched Element E instructor. Include separately verified whole-course retakes. Associate continuations and additional paperwork with the same completed course. | Anonymized completion, actual Element E riding time, applicable guidance edition, instructor and signature link, and first valid original issue records | Resulting eligible original CBT course outputs, item | dvsa-atb-course-delivery, dvsa-atb-dl196, dvsa-cbt-consultation-2026 |
+| count_matched_course_issue | Completed trainee-course passages | N = the count of distinct eligible trainee-course keys in the cohort. For each key verify satisfactory completion of all required elements, at least two hours of actual Element E road riding under the cited edition, conformity of every riding interval with the separate group rule, and the first valid DL196 original completed and signed by the matched authorized Element E instructor. In every interval, verify one responsible authorized instructor with no more than two trainees in a distinct group. A combined group of four trainees with two instructors fails. Keep failed, incomplete and unresolved courses outside N and retain their attributable workload in the inventory. Count separately verified complete retakes and link continuations and additional correspondence to the same course. | Pseudonymized trainee-course keys and element completion, applicable DVSA edition, actual nonoverlapping ride intervals and per-trainee times, distinct group IDs, timed membership and instructor changes, trainee and authorized instructor roster per interval, and matched signatory and first-original issuance records | Resulting eligible original CBT course outputs, item | dvsa-atb-course-delivery, dvsa-atb-dl196, dvsa-cbt-consultation-2026 |
 | fuel_charge_and_direct_emissions | Actual compatible vehicle energy and emissions | In the same vehicle and fuel-grade window, accountable tank use = opening fuel + verified additions − closing fuel − separately recorded withdrawals. Partition measured quantity into eligible practice/road and other use once, and treat unexplained losses separately. Charge attribution starts at the stated meter boundary and reconciles allocated charging, nontraining use, losses and shared noncharging loads. Fossil CO₂ = actual eligible combusted fuel × a verified scope-compatible fossil CO₂ factor if direct mass measurement is unavailable. Keep material intermediate values or other emissions unresolved when studies cannot establish them. | Tank, metered energy, role/phase workloads, fuel properties and actual factor or measurement scope | Eligible vehicle energy by route/role and disjoint direct emission quantity | dvsa-atb-course-delivery, eu-pef-2021 |
 | certificate_media_balance | Actual controlled and ordinary form media | For matching medium, opening unused stock + external receipts = closing unused stock + net issues + disclosed residual. Match net issues into actually handed over, retained, in-use or discarded copies without duplication. Reduce issues for unused stock actually returned only if previously posted as an issue. If supported, observed sheet count × verified m² per sheet × g/m² / 1000 gives paper kg. A form set stays distinct from the completed training count. | Physical media and copy inventory, actual consumption and documented treatment | Material flow balance and unresolved physical media where relevant | dvsa-atb-dl196, eu-pef-2021 |
 | allocate_actual_and_lifetime_shares | Matched site, training, provider and asset stages | Attributed exchange = distinct measured pool or lifecycle stage amount × eligible physical workload / total compatible physical workload across all uses. Use period-matched physical activity for routine exchange and full useful life for asset stages. Count actual m² × occupied h or GB × occupied h over disjoint periods. Define what remains outside the physical pool and reconcile unresolved residual before treating it as divisible. | Compatible full group or life workload, matched role/region/period and actual resource amount | Attributed category quantities with one role/stage ownership | dvsa-atb-practice-sites, dvsa-atb-course-delivery, eu-pef-2021, itu-l1410-2024 |
@@ -648,7 +734,7 @@ Attribute measured waste tyre mass to actual verified treatment only if not alre
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| quality_completed_course | Distinct trainee episode and first-valid proof | Verify the approved provider, all required elements, actual Element E practical riding time against the applicable threshold, and the authorized Element E instructor’s signature on the first original. Retain the applicable guidance edition with the course record. Use the trainee-course lineage to distinguish a full retake, interrupted continuation and duplicate. | Anonymized course, practical riding times, instructor authority and first-original signature linkage |
+| quality_completed_course | Distinct trainee episode and first-valid proof | Check the approved provider and satisfactory completion of all required elements. For actual Element E road riding, check each trainee’s duration against the applicable minimum and verify the distinct group, roster, authorization and time of every riding interval. Each group has one responsible authorized instructor and at most two trainees. Four trainees and two instructors riding as one group fail. Match the authorized Element E instructor to the first valid original signature. Record missing evidence as unresolved, withhold failed or unresolved courses from N, and keep their attributable physical workload. Retain the applicable guidance edition and use episode lineage to separate full retakes, continuations and duplicates. | Pseudonymized course completion and applicable edition, actual riding times, distinct group and interval identifiers with roster and instructor authority, and first-original signature linkage |
 | quality_practical_energy | Actual vehicle and premises resource profile | Use actual type, fuel/charging, duty, supplier and approved-site phase. Distinguish measured values, documented zero, nonapplicable and open amounts. Measure or document separate learner/instructor work; no standard distance, energy, copies, materials or elapsed hours inferred from a law or the consultation. | Dated meter/stock/workload/source proofs and provider boundary data |
 | quality_consultation_limit | Occurrence evidence and candidate version | The consultation cited internal DL196 returns when reporting repeated CBT by 77,000 learner riders from March 2023 to March 2025. Keep the report-level claim separate from actual eligible course output and do not update operative requirements with proposed revisions. The published percentage and certificate total cannot establish a study factor or independently verified cohort. | Topic 6 and footnote 7, operative manual and actual anonymized ATB records |
 
@@ -656,7 +742,7 @@ Attribute measured waste tyre mass to actual verified treatment only if not alre
 
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
-| validate_reference_gate | ATB course and original certificate | Verify one trainee and one distinct satisfactory all-element course under the approved ATB. Under DVSA ATB Manual §§4.6 and 4.12, require at least two hours of actual practical on-road riding per trainee in Element E. Under §5.10, match the authorized Element E instructor to the completion and signature on the first valid DL196 original. Hold cases with unresolved duration or signatory evidence outside N until verified. A retake requires its own fully completed course and first original. | dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-dl196 |
+| validate_reference_gate | ATB course and original certificate | Verify one trainee and one distinct satisfactory all-element course under the approved ATB. Under DVSA ATB Manual §§4.6 and 4.12, require at least two hours of actual practical on-road riding for that trainee in Element E. For every riding interval verify the group ID, time, actual trainees and responsible authorized instructor. Each distinct group may have at most two trainees to one instructor. Four trainees and two instructors riding together as one group are ineligible, even if the aggregate ratio is 2:1. Under §5.10, link the authorized Element E instructor to completion and signature on the first valid DL196 original. Hold courses with missing evidence of riding time, group separation, instructor or trainee assignment, group size or signatory outside N until verified. Exclude nonconforming courses from N and retain attributable failed, incomplete and pending workload in the inventory. A retake requires its own fully completed course and first original. | dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-dl196 |
 | validate_stage_and_scope | Training resources and distinct regulatory service | Match three internal record transfers and actual opening, practical and road teaching, controlled first issue and attributable support. Check that supervised education differs from a formal licence exam or issue and from independent leisure practice. Verify actual learner/instructor vehicles, facilities and supplied service without requiring any road lesson specifics. | unsd-cpc3-2025, dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-practice-sites, dvsa-atb-dl196 |
 | validate_physical_pools | Measured capital, operating, paper and emissions | Reconcile role-tagged measured fuels, charging electricity and meters, chemical grade and stage emissions, actual paper stocks and destination, and road vehicle capital and gear by scope. Evaluate a physically comparable all-use and full-life denominator and remove overlap between suppliers, meters and use-phase processes. Note any materially unresolved exchange requiring collection. | dvsa-atb-course-delivery, dvsa-atb-dl196, eu-pef-2021, itu-l1410-2024 |
 | validate_reported_repeats | Historical national report and study population | Verify consultation Topic 6 source and footnote 7, the timeframe and reported rider basis. Do not use the printed ratio or certificate count for the narrower denominator or case burdens. Reconcile observed unsuccessful, pending, resumed and separate retake statuses without generating a reference unit before actual qualifying issue. | dvsa-cbt-consultation-2026, dvsa-atb-course-delivery, dvsa-atb-dl196 |
@@ -680,7 +766,7 @@ Attribute measured waste tyre mass to actual verified treatment only if not alre
 | unsd-cpc3-2025 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | Frozen UNSD original physical PDF p. 505. CPC 3.0 92919 explicitly includes training for motorcycle driving licences and distinguishes 92912 recreational instruction. |
 | dvsa-atb-authorized-training | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/1-introduction | DVSA ATB Manual Chapter 1 introduction. Only appropriately certified instructors at authorized motorcycle ATBs deliver CBT; operator/oversight boundaries. |
 | dvsa-atb-practice-sites | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/3-getting-your-site-approved-for-compulsory-basic-training-cbt | DVSA ATB Manual Chapter 3 §3.1 and associated practice-site approval context. Actual physical area and activity require study observations. |
-| dvsa-atb-course-delivery | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/4-providing-compulsory-basic-training-cbt-courses | DVSA ATB Manual chapter 4 §§4.4–4.7 and 4.12. Five required elements and at least two hours of practical on-road training per trainee in Element E, including previously trained trainees. Physical inventory uses observed workloads. |
+| dvsa-atb-course-delivery | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/4-providing-compulsory-basic-training-cbt-courses | DVSA ATB Manual chapter 4 §§4.4–4.7 and 4.12. Five required elements and at least two hours of practical on-road training per trainee in Element E, including previously trained trainees. Physical inventory uses observed workloads. Section 4.12 also requires separate Element E groups of at most two trainees under one instructor. Combining four trainees and two instructors into a single group is ineligible. |
 | dvsa-atb-dl196 | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/5-certificates-of-completion-dl196s | DVSA ATB Manual chapter 5 §§5.1, 5.3–5.10 and 5.16–5.19. Section 5.10 requires the Element E instructor to complete and sign the original. Use actual controlled form issue, stock, retained copies and duplicate status. |
 | dvsa-cbt-consultation-2026 | official_guidance | https://www.gov.uk/government/consultations/improving-moped-and-motorcycle-training-testing-and-licensing/improving-moped-and-motorcycle-training-testing-and-licensing | 2026 government consultation, Topic 6 and footnote 7. Published observation reporting 77,000 learner riders repeated CBT from March 2023 to March 2025, from internal DL196 return evidence. Companion ratio and certificate count not used. |
 | eu-pef-2021 | standard | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | Corrected Recommendation 2021/2279 Annex I §§3.2.1, 4.4.3–4.4.4 and 4.5. Service unit, transport and capital boundaries and physical allocation; no actual course quantity adopted. |

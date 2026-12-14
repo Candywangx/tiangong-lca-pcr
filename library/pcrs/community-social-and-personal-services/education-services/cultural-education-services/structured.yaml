@@ -194,7 +194,16 @@ process_inventory:
               source_ids:
                 - gardiner-single-class
                 - gardiner-studio-policies
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "2.5"
+                unit: "kg"
+                basis: "as-supplied new clay issued to one participant during one Single Class governed by the cited 2.5 kg use allowance. Zero is possible where instruction uses a prior piece or reclaimed clay. Weigh actual issue and separate returns and reclaimed clay."
+                basis_kind: "reference_flow"
+                evidence_kind: "external_source"
+                source_ids:
+                  - gardiner-studio-policies
         - row_id: commercial_brushing_glaze
           role: "Commercial brushing glaze supplied for eligible studio instruction"
           name: "Commercial brushing glaze supplied for eligible studio instruction"
@@ -234,7 +243,16 @@ process_inventory:
               source_ids:
                 - gardiner-studio-policies
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "actual class-attributed potable workshop or cleaning water divided by positive independently metered fresh potable water in the same workshop supply branches and prep-through-cleanup interval. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       waste:
         []
       elementary:
@@ -270,7 +288,16 @@ process_inventory:
                 - gardiner-single-class
                 - gardiner-studio-policies
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "part of the independently metered grid electricity allocated to verified pieces from the eligible class for the recorded kiln charge divided by total actual grid electricity of that same full kiln cycle including warm-up, measured soak and covered idle for all pieces and origins. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       waste:
         []
       elementary:
@@ -352,7 +379,16 @@ process_inventory:
               source_ids:
                 - gardiner-studio-policies
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "dry solids in verified discarded unfired clay before adding other workshop waste divided by dry solids in the complete matching as-supplied and reclaimed clay stocks available to that class batch, including verified carry-ins. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: discarded_fired_earthenware
           role: "Separated discarded fired earthenware from studio activity"
           name: "Separated discarded fired earthenware from studio activity"
@@ -393,7 +429,16 @@ process_inventory:
                 - gardiner-single-class
                 - gardiner-studio-policies
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "dry solids in documented separately collected glaze waste from the actual session divided by matching documented dry glaze solids available from opening stock, actual issue and additions for that session. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: sewered_studio_washwater
           role: "Ceramics studio washwater delivered to a verified sewer route"
           name: "Ceramics studio washwater delivered to a verified sewer route"
@@ -440,7 +485,16 @@ process_inventory:
                 - gardiner-single-class
                 - gardiner-studio-policies
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "shared load attributable to the eligible clay studio session excluding separately recorded kiln electricity divided by matched independently metered studio grid pool minus the disjoint meter or supplier kWh for separately modelled included cycles and unrelated facilities. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       waste:
         []
       elementary:
@@ -719,14 +773,14 @@ data_sources:
   - id: "gardiner-studio-policies"
     type: "official_guidance"
     reference: "[Gardiner Museum, Museum Policies](https://www.gardinermuseum.on.ca/the-museum/policies/), Clay Studio Policies and Additional Policies for Single Classes"
-    used_for: "Studio setup and cleanup, the two-month glazing deadline and continuous custody for prior pieces, piece labelling, reclaim and the unfired take-home option"
+    used_for: "Studio setup and cleanup, the two-month glazing deadline and continuous custody for prior pieces, piece labelling, reclaim and the unfired take-home option. The cited Single Class policy limits clay use to 2.5 kg per participant per class."
   - id: "eu-pef-2021"
     type: "official_guidance"
     reference: "[European Commission Recommendation (EU) 2021/2279, PEF Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§4.4.4 and 4.5, PDF pp. 59 and 87"
     used_for: "Generic conditional relevance of capital and physical allocation methodology"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e266cdbc438c95667788ea0fc28d28452917e0c2fc1176afa09a600640e5822a"
+  source_sha256: "sha256:f32a2a91d99940581ceb6612d1b49ff5e5dd44dd751ff432e04230c2a70e0544"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7057"
@@ -777,16 +831,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26079"
+    - unit_id: "normative_29567"
       family: "allocation"
       span:
         start:
-          offset: 26079
-          line: 329
+          offset: 29567
+          line: 383
           column: 1
         end:
-          offset: 29927
-          line: 339
+          offset: 33415
+          line: 393
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_session_and_stock` | Instructor, participant and studio inputs | Directly attribute logged preparation, materials, cleanup and complete or partial classroom work by actual session and role. Assign weighed or measured batches by their actual use or matched physical driver across attendees and class modes. Distinguish withdrawn, incomplete and other programmes without crediting their work as a full delivered session. Use actual equipment or area-time and staff input only where they physically drive measured loads. Include attributable nonproductive activity caused by the declared sessions. | `gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021` |\n| `allocate_kiln_cycle` | Mixed kiln loads, stages and standby | Reconcile total whole-cycle measured energy and distinct ancillary or standby demand at the actual kiln. Tag each charge by class edition, included entitlement and physical stage. Subdivide physically observable dedicated firing where possible. For a genuinely shared homogeneous charge choose the actual heat-load basis or usable occupied shelf volume or area-time matched to batch constraint and operating conditions. Include all pieces, including extra paid, independent, other classes and verified commercial uses, and disclose how shared support or unused capacity is accounted for. Item count or advertised limit alone does not allocate unlike pieces. For all materially separate kiln configurations, carry separate stage and meter records. | `gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021` |\n| `track_component_reuse` | Unfired stock, fired works and independently supplied goods | Track clean clay reclaim as internal stock and actual unfired participant handoff as an outgoing physical custody transfer. Exclude unfired handoff from kiln allocation and use no substitution credit for incidental pieces. If a prior eligible fired piece is used in an independently booked glazing workshop, transfer its documented state and custody and assign its prior kiln and material burdens to the earlier service. Verify independently marketed items and separately billed firing on their own service records and subdivide or physically allocate shared burdens before normalizing. | `gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021` |\n| `allocate_studio_meter_tree` | Shared rooms, water and common loads | Deduct all independently attributed child loads from physically matched main meters before sharing. Use actual served area-time and present operation for shared heat, ventilation and lighting, and observed water end use or matched attendance only if causal. Include other studio groups, nonclass kiln operation, prep, museum or operator background consumption, in-site recovery and standby. Disclose the method of assigning supported common idle and the residual boundary. Keep direct water, captured liquids and verified wastewater outlets separate. | `gardiner-studio-policies`, `eu-pef-2021` |\n| `allocate_actual_asset_life` | Verified kiln and studio asset allocation | Screen equipment and structures for relevance under the declared method. Assign each included asset's non-overlapping manufacture, refurbishment, repair, replacement or end-of-life stage against the full matched useful life and all user roles, including other courses, contracted work, repairs, downtime and future use or custody change. Use verified cycle-equivalent duty for kilns, documented device time for shared tools or served area-time for facilities as causally appropriate. A temporary course period or an accounting depreciation schedule does not establish lifetime. Exclude capital phases already in a purchased profile. | `gardiner-studio-policies`, `eu-pef-2021` |\n\n"
       headings:
@@ -805,12 +859,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26079
-              line: 329
+              offset: 29567
+              line: 383
               column: 1
             end:
-              offset: 26119
-              line: 329
+              offset: 29607
+              line: 383
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -825,16 +879,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42881"
+    - unit_id: "normative_46369"
       family: "validation"
       span:
         start:
-          offset: 42881
-          line: 370
+          offset: 46369
+          line: 424
           column: 1
         end:
-          offset: 45612
-          line: 379
+          offset: 49100
+          line: 433
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `check_nonformal_class_scope` | Named class and exclusions | Require actual instructed Gardiner Hand Building or Glazing Single Class delivery and its observed mode. Reject formal academic or vocational qualifications, audience or museum admission, unrelated studio rental or wheel-only or multi-session classes as replacement services. Keep stand-alone firing and sold pottery outside the educational output. | `unsd-cpc-92911`, `gardiner-single-class`, `gardiner-studio-policies` |\n| `reject_invalid_participant_count` | D and complete learning delivery | Verify course-edition eligibility and complete direct instruction for each counted participant. For the cited edition require age 14 or older and a ticketed adult accompanying each participant under 18. Count an accompanying adult only for their own verified eligible complete instruction. Reject missing, nonpositive, fractional or nonfinite D and unresolved duplicate people. Match any included firing to its course and piece, including unclosed cases in the disclosure. | `gardiner-annual-2024`, `gardiner-single-class`, `gardiner-studio-policies` |\n| `reject_kiln_stock_errors` | Material closure, secondary firing and site shares | Require distinct actual custody records for unfired handoff and fired pickup, stock retention or reclaim and documented disposal. Check the as-handed mass and moisture basis and matching dry-solids evidence when a dry balance is used. Check that an unfired handoff carries no kiln burden, additional instructional unit or substitution credit. For prior-piece glazing, verify dated records of the original class, follow-up booking and glazing, and custody against the governing policy. Exclude pieces that left the museum or fail the applicable time limit from the eligible glazing route. Keep participant-sessions separate from piece counts. Reject duplicate stock, unsupported destinations, incompatible physical bases, invalid shares or divisors and overlapping kiln or supplier stages. Report incomplete coverage where material custody or kiln records remain unresolved. | `gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021` |\n| `check_comparable_activity` | Comparable delivery and mode and firing share | Compare only demonstrated equivalent learning time, instructor-led participation, workshop mode and actual eligible firing share, technology and total coverage. State whether additional visits, material stock, cleanup and disposal, takeover of prior pieces or facility allocation differ. An environmental result does not quantify artistic achievement. | `unsd-cpc-92911`, `gardiner-single-class`, `eu-pef-2021` |\n\n"
       headings:
@@ -853,12 +907,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42881
-              line: 370
+              offset: 46369
+              line: 424
               column: 1
             end:
-              offset: 42903
-              line: 370
+              offset: 46391
+              line: 424
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -929,119 +983,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_session_and_stock"
       identity_kind: "explicit"
-      unit_id: "normative_26079"
+      unit_id: "normative_29567"
       source_span:
         start:
-          offset: 26192
-          line: 333
+          offset: 29680
+          line: 387
           column: 1
         end:
-          offset: 26869
-          line: 333
+          offset: 30357
+          line: 387
           column: 678
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_kiln_cycle"
       identity_kind: "explicit"
-      unit_id: "normative_26079"
+      unit_id: "normative_29567"
       source_span:
         start:
-          offset: 26870
-          line: 334
+          offset: 30358
+          line: 388
           column: 1
         end:
-          offset: 27752
-          line: 334
+          offset: 31240
+          line: 388
           column: 883
     - pointer: "/allocation_rules/2"
       rule_id: "track_component_reuse"
       identity_kind: "explicit"
-      unit_id: "normative_26079"
+      unit_id: "normative_29567"
       source_span:
         start:
-          offset: 27753
-          line: 335
+          offset: 31241
+          line: 389
           column: 1
         end:
-          offset: 28500
-          line: 335
+          offset: 31988
+          line: 389
           column: 748
     - pointer: "/allocation_rules/3"
       rule_id: "allocate_studio_meter_tree"
       identity_kind: "explicit"
-      unit_id: "normative_26079"
+      unit_id: "normative_29567"
       source_span:
         start:
-          offset: 28501
-          line: 336
+          offset: 31989
+          line: 390
           column: 1
         end:
-          offset: 29169
-          line: 336
+          offset: 32657
+          line: 390
           column: 669
     - pointer: "/allocation_rules/4"
       rule_id: "allocate_actual_asset_life"
       identity_kind: "explicit"
-      unit_id: "normative_26079"
+      unit_id: "normative_29567"
       source_span:
         start:
-          offset: 29170
-          line: 337
+          offset: 32658
+          line: 391
           column: 1
         end:
-          offset: 29925
-          line: 337
+          offset: 33413
+          line: 391
           column: 756
     - pointer: "/validation_rules/0"
       rule_id: "check_nonformal_class_scope"
       identity_kind: "explicit"
-      unit_id: "normative_42881"
+      unit_id: "normative_46369"
       source_span:
         start:
-          offset: 42976
-          line: 374
+          offset: 46464
+          line: 428
           column: 1
         end:
-          offset: 43461
-          line: 374
+          offset: 46949
+          line: 428
           column: 486
     - pointer: "/validation_rules/1"
       rule_id: "reject_invalid_participant_count"
       identity_kind: "explicit"
-      unit_id: "normative_42881"
+      unit_id: "normative_46369"
       source_span:
         start:
-          offset: 43462
-          line: 375
+          offset: 46950
+          line: 429
           column: 1
         end:
-          offset: 44088
-          line: 375
+          offset: 47576
+          line: 429
           column: 627
     - pointer: "/validation_rules/2"
       rule_id: "reject_kiln_stock_errors"
       identity_kind: "explicit"
-      unit_id: "normative_42881"
+      unit_id: "normative_46369"
       source_span:
         start:
-          offset: 44089
-          line: 376
+          offset: 47577
+          line: 430
           column: 1
         end:
-          offset: 45117
-          line: 376
+          offset: 48605
+          line: 430
           column: 1029
     - pointer: "/validation_rules/3"
       rule_id: "check_comparable_activity"
       identity_kind: "explicit"
-      unit_id: "normative_42881"
+      unit_id: "normative_46369"
       source_span:
         start:
-          offset: 45118
-          line: 377
+          offset: 48606
+          line: 431
           column: 1
         end:
-          offset: 45610
-          line: 377
+          offset: 49098
+          line: 431
           column: 493
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1070,27 +1124,27 @@ normative_context:
           column: 276
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26079"
+      unit_id: "normative_29567"
       source_span:
         start:
-          offset: 26079
-          line: 329
+          offset: 29567
+          line: 383
           column: 1
         end:
-          offset: 26119
-          line: 329
+          offset: 29607
+          line: 383
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42881"
+      unit_id: "normative_46369"
       source_span:
         start:
-          offset: 42881
-          line: 370
+          offset: 46369
+          line: 424
           column: 1
         end:
-          offset: 42903
-          line: 370
+          offset: 46391
+          line: 424
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1099,5 +1153,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e266cdbc438c95667788ea0fc28d28452917e0c2fc1176afa09a600640e5822a"
-  generated_content_sha256: "sha256:26408e7c0432fe2f4300b7d240479638af8ec1e6a0be34dd9efb2e7faf62ad48"
+    sha256: "sha256:f32a2a91d99940581ceb6612d1b49ff5e5dd44dd751ff432e04230c2a70e0544"
+  generated_content_sha256: "sha256:e97c55031aa39fc519ff638771741fce2d275fba337fd15a53f1131f7590cf9d"

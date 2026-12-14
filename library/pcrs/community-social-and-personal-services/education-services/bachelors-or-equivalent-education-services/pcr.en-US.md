@@ -131,6 +131,15 @@ Use electricity supplying the defined studio boundary. Attribute actual lighting
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `capture_meter_and_log`
 - Sources: `edi-photography-ba`, `edi-sighthill-estate`
+- Range: Capture-circuit reconciliation check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: capture-attributable electricity from a shared metered studio circuit divided by independent circuit electricity over the same capture, setup, reset and standby interval. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Heat supplied to the photography studio (`supplied_studio_heat`)
 
@@ -146,6 +155,15 @@ Include delivered heat where its actual source, served zone and study-period ene
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `capture_meter_and_log`
 - Sources: `edi-sighthill-estate`, `eu-pef-2021`
+- Range: Studio zone useful-heat assignment check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: MJ/MJ
+  - Basis: studio-attributed delivered heat from a matched shared zone divided by independently measured total useful heat delivered to that zone in the same period, at the same delivery boundary. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Digital editing and submission (`image_editing`)
 
@@ -167,6 +185,14 @@ Assign actual retouching, rendering or approved submission activity. Use a measu
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `digital_use_log`
 - Sources: `edi-photography-ba`, `eu-pef-2021`
+- Range: Provisional active device energy screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0.04
+  - Upper: 0.6
+  - Unit: kWh/device-hour
+  - Basis: one measured active wall-powered hour of one desktop image-editing workstation and one display during interactive image editing or rendering, using a provisional 40–600 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Proofing and portfolio printing (`portfolio_print`)
 
@@ -188,6 +214,14 @@ Use machine meter or matched measured jobs and shared idle-load records. Where p
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `printing_runs`
 - Sources: `edi-photography-ba`, `edi-sighthill-estate`
+- Range: Provisional powered photo-printer station energy screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0.015
+  - Upper: 0.5
+  - Unit: kWh/printer-hour
+  - Basis: one actual powered printing or maintenance hour for a single standalone electric inkjet photo printer, using a provisional 15–500 W band divided by 1000. Exclude separate drying, industrial presses and external print suppliers. Record off or standby independently.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Photographic paper used for portfolio printing (`portfolio_photographic_paper`)
 
@@ -237,6 +271,15 @@ Record actual discarded proofs, cut-offs and rejected prints by verified accepte
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `printing_runs`
 - Sources: `edi-photography-ba`, `eu-pef-2021`
+- Range: Proof and portfolio photo-paper balance check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: measured discarded photographic base paper from matching print runs divided by opening and newly issued photographic base paper mass physically available to those runs, on an equivalent coating and moisture basis and excluding added ink. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Passenger transport for required photography work (`project_transport`)
 
@@ -303,7 +346,7 @@ Activate exchanges only with evidence of actual activities and resources. Add fu
 | `capture_meter_and_log` | `image_capture` | Studio and production operation | Studio booking plus actual shoot, lighting meters, utilities, and site operator logs | Studio and circuit, active light and standby duration and measured watts, booking and actual task, setup and reset, common area and heating zone or energy bill, off-site operator, recipient and welfare use | Reconcile bookings with actual sessions, session logs with interval electricity, and metered heat with its plant boundary. Separate actual external provider or student owned equipment from college plant. Use measured state draw where no submeter exists and verify mains and end-use coverage. | kWh electricity, MJ heat, W and h when measured | Per studio session or relevant utility interval, during full declared cycle | Actual preparation, capture, reset, idle and break periods | Sighthill, actual on-location sites and electricity or heat providers | per reference flow | Meter boundaries, actual studio use, activity mapping and stage load reconciliation |
 | `digital_use_log` | `image_editing` | Editing and submission electricity | Workstation meter, session and project records, actual hosting service documentation | Device and site, operator, load state, duration, sharing, hosted digital use and whether already covered, actual printing or assessment handoff | Link actual approved editing and assessment activity to device and measured electricity. Reconcile batteries or local charging with equipment and building totals. Obtain service-specific storage and transfer coverage and actual data source if material before adding separate digital foreground flows. | kWh, W and h, documented causal hosted activity if applicable | Each material device stratum and actual submission stage | Actual project preparation, editing, feedback and relevant file retention | College editing lab, actual learner or contracted server sites | per reference flow | Meter exclusions, periods, shared user coverage and measured data limitation |
 | `printing_runs` | `portfolio_print` | Printing inventory, electricity and disposition | Print queue, machine or supplier invoice, stock receipts, mass and waste records | Machine and print operator, actual print purpose and edition, meter, actual paper grade, dimensions and mass, issued ink and maintenance, trials, accepted prints, retained stock, client handoff and waste recipient | Match job ID to module or order. Measure components by actual issue, physical weight, machine logs or verified supplier inventory. Reconcile retained, independently delivered and waste stock and distinguish on-site and purchased cases. Use separate actual ink and paper balances. | kWh and kg, preserve actual sheets or m as source unit | Each proof and final batch when attributable, with aggregated actual machine state data | Preparation, proof, final print and verified inventory or disposal period | Focal Point, actual off-campus print provider or other documented site | per reference flow | Machine or supplier records, physical balance, verified waste route and output tracking |
-| `travel_legs` | `project_transport` | Passenger travel | Approved activity and actual journey or travel observations | Unique trip and leg IDs, required activity and participant role, dates, origin and destination, distance and mode, observed occupancy, each passenger’s purposes and education-purpose share, and provider or bundled service coverage | Match actual movement, including any attributable return legs, to the required documented activity. Separate personal detours and deduplicate by passenger and leg. Record the reason for a fractional share for a passenger with mixed purposes. Check the operator or vehicle dataset basis and any service coverage. | km per leg, pkm per attributable service, vehicle km if applicable | Per actual material educational journey, sample only with documented representativeness | All relevant academic project and assessment periods | Actual origins, destinations and transport market | per reference flow | Route, occupancy, multimodal boundaries and trip deduplication evidence |
+| `travel_legs` | `project_transport` | Passenger travel | Approved activity and actual journey or travel observations | Unique trip and leg IDs, required activity and participant role, dates, origin and destination, distance and mode, observed occupancy, each passenger’s purposes and education-purpose share, and provider or bundled service coverage. For a relevant empty return or positioning leg, record a separate leg ID, its link to the service, dispatch purpose or shared routing, vehicle-km or route-matched fuel, and whether the selected dataset, utilization factor or bundle already includes it. | Match actual movement, including any attributable return legs, to the required documented activity. Separate personal detours and deduplicate by passenger and leg. Record the reason for a fractional share for a passenger with mixed purposes. Check the operator or vehicle dataset basis and any service coverage. Compare dispatch and route logs with the carrier or bundle inventory. Reconcile shared attribution and record material unverified routing or coverage as an unresolved gap. | km per leg, pkm per attributable service, vehicle km if applicable | Per actual material educational journey, sample only with documented representativeness | All relevant academic project and assessment periods | Actual origins, destinations and transport market | per reference flow | Route, occupancy, multimodal boundaries and trip deduplication evidence |
 | `production_asset_life` | `shared_capital` | Studio and durable asset lifetime share | Asset register, calibrated equipment store use logs, studio bookings and maintenance | Asset identifier and model, host or loan custody, service and repair dates, delivered inventory, actual equipment and space use, user purpose and lifetime activity denominator | Trace equipment tag and actual user or recorded load rather than treating booking as use. Reconcile all actual or justified lifetime service by other programmes, public bookings, independent commercial activity and relevant tenancy, with documented idle, repair and retirement. | asset count, h, validated full-lifetime area-time or use driver | Each material included asset and each actual use record or interval | Complete useful life, including upkeep, replacements and treatment | All documented owner, host and shared campus user sites | per reference flow | Installed scope, complete service life, device-level usage attribution and residual assessment |
 
 ### Calculation Rules
@@ -313,7 +356,7 @@ Activate exchanges only with evidence of actual activities and resources. Add fu
 | `compute_eligible_topup_count` | Complete delivered top-up units | D is the count of distinct admitted learners receiving the documented complete applicable taught and assessed pathway, including the approved final project and its required assessed materials. Reconcile each unique learner and occurrences to the declared cycle. Qualification admission, marks, attendance at a ceremony, and creative outputs do not determine D. | De-identified learner, verified college admission decision, edition, section/site actual records and actual final project submissions and assessment | Integer reference pathways, D | `edi-photography-ba`, `edinburgh-photo-class-2026` |
 | `calculate_resource_pool` | Scoped physical quantities | For each atomic flow divide the total of direct attributable quantities and matched allocated shares by D. Primary sources must cover preparation, actual use, attributable downtime, and end-of-cycle processing. Confirm shared residual reconciliation, actual asset episode shares and background overlap before normalization. | Recorded resource quantities and coded project use, physical division of shared resource pools and D | Physical amount per reference flow | `edi-photography-ba`, `edi-sighthill-estate`, `eu-pef-2021` |
 | `calculate_print_material_balance` | Paper issued for printing | Convert the actual dimensions and verified basis weight into issued paper mass when material is not directly weighed. After inventory change reconcile issued material with retained project work, separately supplied print, identified discarded material and residual. Verify separate ink data and avoid treating ink consumption as paper mass. If a finished piece includes non-paper material, verify component masses or document the mixed waste lack of separation. | Paper type and dimensions, source mass, project print queue, inventory and verified fate records | kg per applicable physical flow per reference | `edi-photography-ba`, `eu-pef-2021` |
-| `calculate_attributed_travel` | Observed essential passenger legs | For each unique leg, multiply actual route km by the sum of each passenger’s education-purpose share. Use 1 for an education-only passenger, 0 for an unrelated passenger and a documented fraction for a passenger with mixed purposes on that leg. Exclude personal detours. A 10 km leg with one education-only passenger and one unrelated passenger contributes 10 education pkm. Use these pkm directly with a pkm-based service. For a whole-vehicle basis, apply education pkm divided by the leg’s total actual pkm once to the whole vehicle burden, 10/20 in this example. Use a single dataset basis for each leg and sum the attributable quantities by mode and basis, then divide by D. | Unique observed legs and activity links, actual distance, mode and occupancy, each passenger’s education-purpose share, dataset unit and coverage, and positive D | pkm by verified mode or compatible vehicle-based quantities, per reference flow | `edi-photography-ba`, `edi-sighthill-estate`, `eu-pef-2021` |
+| `calculate_attributed_travel` | Observed essential passenger legs | For each distinct observed leg, multiply actual route km by the sum of passenger-specific education-purpose shares. Assign 1 to an education-only passenger, 0 to an unrelated passenger, and an evidenced fraction to a passenger with mixed purposes on that leg. Separate personal detours and deduplicate by passenger and leg. Use education pkm directly with a matching pkm-based passenger service. In a whole-vehicle model, divide education pkm by total actual passenger pkm for the leg only when the denominator is positive and apply the resulting share to the vehicle burden once. A 10 km leg carrying one education-only passenger and one unrelated passenger contributes 10 education pkm and receives one half of the whole-vehicle burden in a direct model. An empty leg contributes zero passenger pkm. Never divide by zero or drop an attributable empty leg from the inventory. When the selected passenger service, utilization factor or bundle already includes the return, do not add it again. Otherwise attribute measured fuel or actual vehicle-km in an appropriate complete vehicle model separately, using the evidenced dispatch and purpose. A 10 km empty return dedicated to the education service adds zero education pkm but the full vehicle burden of that leg when uncovered. For shared positioning, use a documented causal physical split among the services that required it. Record unknown purpose, routing or material coverage as unresolved. Check for overlap by leg and inventory stage. Sum attributable quantities by mode and dataset basis and divide by positive D. | Unique observed legs and activity links, actual distance, mode and occupancy, each passenger’s education-purpose share, dataset unit and coverage, and positive D; empty-leg dispatch, return and dataset coverage, shared routing evidence and uncovered vehicle-km or fuel | pkm by verified mode or compatible vehicle-based quantities, per reference flow | `edi-photography-ba`, `edi-sighthill-estate`, `eu-pef-2021` |
 
 ### Data Quality Requirements
 
@@ -353,4 +396,4 @@ Activate exchanges only with evidence of actual activities and resources. Add fu
 | `edi-photography-ba` | official_guidance | [Edinburgh College BA (Hons) Professional Photography course](https://www.edinburghcollege.ac.uk/courses/browse/ba-hons-professional-photography-cr1bhppa26), CR1BHPPA26, Course overview, Entry requirements, What you will learn and How the course is assessed | Named one-year Sighthill top-up, Kingston validation, required modules and practical and written assessments. The CR1BHPPA26 listing establishes intake-specific entry requirements and advertised facilities. Verify individual admission, actual teaching, assessment and resource use from cohort records. |
 | `edinburgh-photo-class-2026` | official_guidance | [Edinburgh College Graduation Class of 2026](https://www.edinburghcollege.ac.uk/class-of-2026), BA (Hons) Professional Photography (Kingston University London) section | Actual historical BA pathway occurrence identified under its own heading. No later intake or delivered cohort count inference. |
 | `edi-sighthill-estate` | official_guidance | [Edinburgh College Sustainability](https://edinburghcollege.ac.uk/about-us/corporate-and-governance/sustainability), Carbon Emissions – where we are now, and Travel | Institutional estate and travel context. Actual resource boundary, carrier, consumption and quantity require study records. |
-| `eu-pef-2021` | official_guidance | [European Commission Recommendation 2021/2279 PEF method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), Annex I, PDF pp. 54, 59 and 87 | General transport data, capital relevance, subdivision and physical allocation principles. No foreground amount for this pathway. |
+| `eu-pef-2021` | official_guidance | [European Commission Recommendation 2021/2279 PEF method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), Annex I, PDF pp. 54, 59 and 87 | General transport data, capital relevance, subdivision and physical allocation principles. No foreground amount for this pathway. Annex I §4.4.3(4) on PDF p. 54 covers attributable empty-return vehicle-km and asks whether the transport dataset utilization factor already includes the return. |

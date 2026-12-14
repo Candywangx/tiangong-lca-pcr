@@ -194,7 +194,16 @@ process_inventory:
                 - ets-itp-handbook
                 - juntendo-itp-campus-2025
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "assigned Level 1 room electricity from shared building use after separately collected exam endpoints divided by independently metered positive building pool residual after compatible endpoint and other direct meters are deducted for the same exam-related interval. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: exam_candidate_endpoint_electricity
           role: "Electricity used by the actual digital exam endpoint"
           name: "Electricity used by the actual digital exam endpoint"
@@ -215,7 +224,15 @@ process_inventory:
                 - ets-itp-administration
                 - ets-itp-handbook
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0.005"
+                upper: "0.15"
+                unit: "kWh/device-hour"
+                basis: "one measured active wall-powered hour of one active candidate laptop or compact all-in-one terminal for the digital sitting during actual supervised digital testing, using a provisional 5–150 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       waste:
         []
       elementary:
@@ -318,7 +335,16 @@ process_inventory:
               source_ids:
                 - ets-itp-handbook
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "documented waste paper mass from the declared testing batch, excluding nonpaper packaging divided by same-basis available assessment-paper mass from attributable booklets, answer sheets and report papers issued plus opening stock, net of transfers already accounted elsewhere. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       elementary:
         []
   - id: authorized_material_logistics
@@ -379,7 +405,15 @@ process_inventory:
                 - ets-itp-administration
                 - ets-itp-handbook
                 - juntendo-itp-campus-2025
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0.01"
+                upper: "0.25"
+                unit: "kWh/scanner-hour"
+                basis: "one elapsed active hour for a standalone powered sheet-feed scanner, with screening input power 10–250 W divided by 1000. Log idle, workstation use, scanning and separate supplier services independently."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: authorized_scoring_compute_electricity
           role: "Electricity supplied to scoring computation"
           name: "Electricity supplied to scoring computation"
@@ -400,7 +434,16 @@ process_inventory:
                 - ets-itp-handbook
                 - juntendo-itp-campus-2025
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "attributable authorized scoring task kWh from a scoped compute pool divided by positive metered scoring compute pool kWh for the same processing period and site, excluding separately metered intake and first report hosting. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: first_report_hosting_electricity
           role: "Electricity supplied to first official report hosting"
           name: "Electricity supplied to first official report hosting"
@@ -712,7 +755,7 @@ data_sources:
     used_for: "Freight modelling parameters, including mode, load and distance, capital relevance and subdivision or physical allocation. Actual shipment data come from delivery or carrier records."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a3fb91452635897a7908287489f20d288b8730b103f48661a51656ac5c2295eb"
+  source_sha256: "sha256:55b2cc19f35daba73ff3fc9730720c688cc38d82488ae723c932746729d91ee8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7366"
@@ -763,16 +806,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25748"
+    - unit_id: "normative_28651"
       family: "allocation"
       span:
         start:
-          offset: 25748
-          line: 316
+          offset: 28651
+          line: 359
           column: 1
         end:
-          offset: 28720
-          line: 325
+          offset: 31623
+          line: 368
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `split_actual_mode_and_shared_sites` | On-campus exam rooms, staffed time and devices | Separate unused or external facility activity and attributable delivered session preparation. Allocate direct room and device meter loads first. For genuinely shared resources, allocate using verified serviced room floor area-time, actual supervised seat-time where capacity and operation follow occupation, or measured equipment activity. Compute all-user drivers for the same building or site interval and keep certified proctor work purpose separate from classroom teaching and general administration. | `ets-itp-administration`, `ets-itp-handbook`, `juntendo-itp-campus-2025`, `eu-pef-2021` |\n| `reconcile_scoring_and_official_release` | Intake, capture, scorer work and issuance host | Subdivide independent paper scanning, scorer computation and first report generation wherever separately measured. Use physical processing equivalents such as measured scanner runtime or CPU job-hours or separately validated workload when algorithm, hosting and physical pool are compatible. Distinguish provider-side daily fixed load, shared service and observed failed or invalid run contributions when attributable. Match actor and geography, split all-user common pools coherently, and do not charge duplicate scanner, room, compute, platform or report operation already embedded in a combined provider inventory. | `ets-itp-handbook`, `juntendo-itp-campus-2025`, `eu-pef-2021` |\n| `allocate_reuse_and_asset_lifetime` | Booklet reuse and physical capital across providers | Track actual number of usable deployments of any authorized, demonstrably reused printed material. Allocate its production and disposal share across its evidenced service uses, and treat single-use response or report paper as actual consumed material. Assess capital relevance under the declared study method. For included assets multiply full life-cycle asset inventory by the actual study share of comparable full-lifetime operation, including other users, maintenance, replacements and end of life. Do not use one cohort, one test season or license seat count as a lifetime denominator. | `ets-itp-handbook`, `eu-pef-2021` |\n| `paired_reconciliation_of_unsuccessful_work` | Cancelled, invalid or replaced work and test independent outputs | Count each actual eligible completed and officially provided sitting once. A rescheduled test that is actually completed may count only as the unique valid sitting; rejected, cancelled or preparatory-only work has no complete unit. Retain attributable setup, rejected media, rescans or deferred work within a substantiated common operated pool but do not count it twice. Exclude independently delivered tuition, later reports and optional credentials with their verified separate resources. | `ets-itp-administration`, `ets-itp-handbook`, `eu-pef-2021` |\n\n"
       headings:
@@ -791,12 +834,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25748
-              line: 316
+              offset: 28651
+              line: 359
               column: 1
             end:
-              offset: 25788
-              line: 316
+              offset: 28691
+              line: 359
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -811,16 +854,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42982"
+    - unit_id: "normative_45885"
       family: "validation"
       span:
         start:
-          offset: 42982
-          line: 356
+          offset: 45885
+          line: 399
           column: 1
         end:
-          offset: 45419
-          line: 365
+          offset: 48322
+          line: 408
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_named_scope_and_operator` | Independent campus assessment and authorized result | Require verified separately administered on-campus proctored TOEFL ITP Level 1 with actual candidate event, scorer role and first official recipient. Reject other tests, preparatory tuition, remote appointments and instructor course assessment or advice as substitute services. | `un-cpc-3-2025`, `ets-itp-administration`, `ets-itp-handbook`, `juntendo-itp-campus-2025` |\n| `require_d_and_first_official_status` | Complete useful case count and valid scope | Reject zero, negative, missing, nonfinite, fractional or unproven D and duplicated sittings, provisional display or repeated result disclosures treated as a second counted service. If actual endpoint evidence for the first official report does not exist, withhold the complete unit for the affected sitting. Do not infer any precise first report date or medium from the campus study’s dates. | `ets-itp-administration`, `ets-itp-handbook`, `juntendo-itp-campus-2025`, `ets-itp-2025-score-data` |\n| `reject_operational_overlap` | Site, paper, digital and scorer data boundaries | Verify printed-paper mass using measured kg, counted physical units and their unit mass or a documented page/side-to-sheet conversion followed by the mass calculation. An already physical quantity uses its original basis. Require each freight exchange to link an authorized physical movement to the declared test service. Reject personal travel, duplicate vendor or carrier freight, overlapping campus or scorer and terminal or host energy, unsupported quantities or disposal, mixed logistics units and incomplete asset life. Withhold a complete result when material quantities cannot be credibly bounded. | `ets-itp-administration`, `ets-itp-handbook`, `juntendo-itp-campus-2025`, `eu-pef-2021` |\n| `preserve_protected_identity_and_case_logs` | Evidence precision and confidentiality | If eligibility, active parameters, mode or operator workload cannot be established without sensitive record exposure, use authorized pseudonymized or aggregated proofs. Reject publication of identity, test content, answers, scores or fee records from source case materials. Scores and monetary amounts cannot be used as physical proxies or title quantities. | `ets-itp-handbook`, `juntendo-itp-campus-2025`, `eu-pef-2021` |\n\n"
       headings:
@@ -839,12 +882,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42982
-              line: 356
+              offset: 45885
+              line: 399
               column: 1
             end:
-              offset: 43004
-              line: 356
+              offset: 45907
+              line: 399
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -902,106 +945,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "split_actual_mode_and_shared_sites"
       identity_kind: "explicit"
-      unit_id: "normative_25748"
+      unit_id: "normative_28651"
       source_span:
         start:
-          offset: 25861
-          line: 320
+          offset: 28764
+          line: 363
           column: 1
         end:
-          offset: 26547
-          line: 320
+          offset: 29450
+          line: 363
           column: 687
     - pointer: "/allocation_rules/1"
       rule_id: "reconcile_scoring_and_official_release"
       identity_kind: "explicit"
-      unit_id: "normative_25748"
+      unit_id: "normative_28651"
       source_span:
         start:
-          offset: 26548
-          line: 321
+          offset: 29451
+          line: 364
           column: 1
         end:
-          offset: 27325
-          line: 321
+          offset: 30228
+          line: 364
           column: 778
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_reuse_and_asset_lifetime"
       identity_kind: "explicit"
-      unit_id: "normative_25748"
+      unit_id: "normative_28651"
       source_span:
         start:
-          offset: 27326
-          line: 322
+          offset: 30229
+          line: 365
           column: 1
         end:
-          offset: 28047
-          line: 322
+          offset: 30950
+          line: 365
           column: 722
     - pointer: "/allocation_rules/3"
       rule_id: "paired_reconciliation_of_unsuccessful_work"
       identity_kind: "explicit"
-      unit_id: "normative_25748"
+      unit_id: "normative_28651"
       source_span:
         start:
-          offset: 28048
-          line: 323
+          offset: 30951
+          line: 366
           column: 1
         end:
-          offset: 28718
-          line: 323
+          offset: 31621
+          line: 366
           column: 671
     - pointer: "/validation_rules/0"
       rule_id: "verify_named_scope_and_operator"
       identity_kind: "explicit"
-      unit_id: "normative_42982"
+      unit_id: "normative_45885"
       source_span:
         start:
-          offset: 43077
-          line: 360
+          offset: 45980
+          line: 403
           column: 1
         end:
-          offset: 43540
-          line: 360
+          offset: 46443
+          line: 403
           column: 464
     - pointer: "/validation_rules/1"
       rule_id: "require_d_and_first_official_status"
       identity_kind: "explicit"
-      unit_id: "normative_42982"
+      unit_id: "normative_45885"
       source_span:
         start:
-          offset: 43541
-          line: 361
+          offset: 46444
+          line: 404
           column: 1
         end:
-          offset: 44123
-          line: 361
+          offset: 47026
+          line: 404
           column: 583
     - pointer: "/validation_rules/2"
       rule_id: "reject_operational_overlap"
       identity_kind: "explicit"
-      unit_id: "normative_42982"
+      unit_id: "normative_45885"
       source_span:
         start:
-          offset: 44124
-          line: 362
+          offset: 47027
+          line: 405
           column: 1
         end:
-          offset: 44904
-          line: 362
+          offset: 47807
+          line: 405
           column: 781
     - pointer: "/validation_rules/3"
       rule_id: "preserve_protected_identity_and_case_logs"
       identity_kind: "explicit"
-      unit_id: "normative_42982"
+      unit_id: "normative_45885"
       source_span:
         start:
-          offset: 44905
-          line: 363
+          offset: 47808
+          line: 406
           column: 1
         end:
-          offset: 45417
-          line: 363
+          offset: 48320
+          line: 406
           column: 513
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1030,27 +1073,27 @@ normative_context:
           column: 313
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25748"
+      unit_id: "normative_28651"
       source_span:
         start:
-          offset: 25748
-          line: 316
+          offset: 28651
+          line: 359
           column: 1
         end:
-          offset: 25788
-          line: 316
+          offset: 28691
+          line: 359
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42982"
+      unit_id: "normative_45885"
       source_span:
         start:
-          offset: 42982
-          line: 356
+          offset: 45885
+          line: 399
           column: 1
         end:
-          offset: 43004
-          line: 356
+          offset: 45907
+          line: 399
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1059,5 +1102,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a3fb91452635897a7908287489f20d288b8730b103f48661a51656ac5c2295eb"
-  generated_content_sha256: "sha256:439ae39614323cd247859a12172f8b4c25cd4c53ab4fee2ebe7699f5c6fb59fb"
+    sha256: "sha256:55b2cc19f35daba73ff3fc9730720c688cc38d82488ae723c932746729d91ee8"
+  generated_content_sha256: "sha256:12065b72b6c38bf09dcbeecc6de7610173d332f46fcd794c78270c56e32f88e3"
