@@ -203,7 +203,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：验收农村土地规划委托
 - 流属性/单位：物品数量 / Item(s)
-- 数量规则：1 件
+- 数量规则：1 Item(s)
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
 - 归一化基准：每声明的参考流

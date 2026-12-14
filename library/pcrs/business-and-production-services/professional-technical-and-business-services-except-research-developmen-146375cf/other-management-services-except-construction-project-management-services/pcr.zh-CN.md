@@ -347,7 +347,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：已验收非建设项目管理委托
 - 流属性/单位：物品数量 / Item(s)
-- 数量规则：1 件
+- 数量规则：1 Item(s)
 - 数值来源模式：`fixed_value`
 - 适用范围：`site_specific`
 - 归一化基准：每参考流

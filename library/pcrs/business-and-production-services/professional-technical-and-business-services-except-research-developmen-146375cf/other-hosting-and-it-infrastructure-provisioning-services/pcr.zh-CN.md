@@ -194,7 +194,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：指定托管与信息技术基础设施服务单元
 - 流属性/单位：物品数量 / Item(s)
-- 数量规则：1 件
+- 数量规则：1 Item(s)
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流

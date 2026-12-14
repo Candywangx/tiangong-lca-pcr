@@ -173,7 +173,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：其他商业咨询服务包
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345`；单位组 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
-- 数量规则：1 件
+- 数量规则：1 Item(s)
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流

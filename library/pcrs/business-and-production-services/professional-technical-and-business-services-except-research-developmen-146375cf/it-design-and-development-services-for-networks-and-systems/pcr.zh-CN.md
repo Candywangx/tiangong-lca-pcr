@@ -687,7 +687,7 @@ content_maturity: authored_methodology
 
 - 选定流：经接收的网络与系统设计开发交付服务
 - 流属性/单位：物品数量 / Item(s)
-- 数量规则：1 件
+- 数量规则：1 Item(s)
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
