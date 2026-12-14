@@ -138,7 +138,7 @@ Match the same admission dossier on first receipt for central case planning. Rou
 
 ###### Prepared initial Correctional Plan review dossier (`case_preapproval_plan_dossier`)
 
-Transfer one case-linked plan review package after documented preparation and consultation. Keep early drafts linked to the same initial version lineage.
+Transfer one case-linked plan review package after documented preparation and consultation. Keep early drafts linked to the same initial version lineage. Count one linked initial reviewed plan package per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output.
 
 - Selected flow: Prepared initial Correctional Plan review dossier
 - Flow property / unit: Number of items / item
@@ -266,6 +266,15 @@ Only use when this service is externally purchased and linked to case consultati
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_meeting`
 - Sources: `csc-directive-705-6`, `csc-sustainable-development-report`, `eu-pef-2021`
+- Range: Contracted room occupancy attribution check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m²·h/m²·h
+  - Basis: Actual contracted area-hours attributed to eligible initial-plan consultation or review divided by positive area-hours of the same shared room hire after removing excluded bookings and directly assigned portions. Use a compatible floor-area convention and mutually exclusive room intervals or disjoint spatial shares where concurrent users occupy the room.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Grid electricity delivered to office space serving initial plan casework (`initial_plan_office_grid_electricity`)
 
@@ -281,6 +290,15 @@ Allocate actual measured electricity for recorded office activity under the corr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `csc-sustainable-development-report`, `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Office electricity attributed to initial plan work by eligible operated area-hours or measured use kWh divided by the positive residual kWh of the separately defined casework office meter, excluding residential detention and unrelated services. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Metered municipal drinking water supplied to casework office space (`initial_plan_office_water`)
 
@@ -296,6 +314,15 @@ Allocate verified supply volume actually serving offices. Require the site's obs
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `csc-sustainable-development-report`, `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: Potable office water attributed to initial plan work m³ divided by the positive residual m³ of the separately verified potable office-supply meter, excluding detention space. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Uncoated A4 office paper used for initial plan case records (`plan_a4_working_paper`)
 
@@ -326,6 +353,14 @@ Verify actual printer route and attributable consumed toner mass after separatin
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `csc-sustainable-development-report`, `eu-pef-2021`
+- Range: Provisional dry black toner per monochrome impression
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 2e-05
+  - Upper: 0.0002
+  - Unit: kg/impression
+  - Basis: Per actually printed side of standard monochrome office text near rated cartridge coverage. The provisional calculation divides 60–200 g net dry toner by 1,000–3,000 printed sides. Check net consumable and actual yields for the device and exclude cartridge housing. Observe reprints separately from delivered pages.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Supplied fixed-network voice calling for actual initial plan casework (`initial_plan_office_voice`)
 
@@ -356,6 +391,15 @@ Measure the hosted workload only if this way of delivery is used. State whether 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ict`
 - Sources: `csc-case-management-evaluation`, `itu-l1410-2024`
+- Range: Hosted compute workload reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: vCPU·h/vCPU·h
+  - Basis: Divide vCPU-hours logged for initial Correctional Plan workloads by positive independently recorded all-user vCPU-hours on that same provider billing pool and interval, using the same execution or reservation definition for both. Exclude separately metered pools and reconcile all other workloads and the unassigned remainder.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
 
 ###### Hosted record storage service for case file through first plan availability (`initial_plan_storage`)
 
@@ -450,6 +494,14 @@ Distinguish retained administrative files and discarded paper. Count this recycl
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `csc-sustainable-development-report`, `eu-pef-2021`
+- Range: Provisional mass per verified plain office sheet
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.210 × 0.297 m by 70–100 g/m².
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Waste laptop computer delivered for documented electronics treatment (`initial_plan_retired_laptop`)
 
@@ -465,6 +517,14 @@ Only attribute an electronics waste treatment stage when the equipment and dispo
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `csc-sustainable-development-report`, `eu-pef-2021`, `itu-l1410-2024`
+- Range: Provisional intact office laptop retirement mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.8
+  - Upper: 3.5
+  - Unit: kg/item
+  - Basis: Per whole, retired, portable clamshell office laptop, with its installed battery and without separately collected accessories or packaging. The provisional screen assumes 0.8–3.5 kg assembled hardware. Weigh the actual retired package net of tare, count items, and record a distinct evidenced treatment path.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ## 7. Allocation and Co-product Handling
 

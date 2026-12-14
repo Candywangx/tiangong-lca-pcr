@@ -206,7 +206,7 @@ process_inventory:
           name: "Prepared initial Correctional Plan review dossier"
           flow_type: "product"
           property_unit: "Number of items / item"
-          description: "Transfer one case-linked plan review package after documented preparation and consultation. Keep early drafts linked to the same initial version lineage."
+          description: "Transfer one case-linked plan review package after documented preparation and consultation. Keep early drafts linked to the same initial version lineage. Count one linked initial reviewed plan package per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output."
           amount:
             expression: "Attributable quantity from cp_consult per reference flow."
             value_mode: "calculated_value"
@@ -383,7 +383,16 @@ process_inventory:
                 - csc-directive-705-6
                 - csc-sustainable-development-report
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m²·h/m²·h"
+                basis: "Actual contracted area-hours attributed to eligible initial-plan consultation or review divided by positive area-hours of the same shared room hire after removing excluded bookings and directly assigned portions. Use a compatible floor-area convention and mutually exclusive room intervals or disjoint spatial shares where concurrent users occupy the room."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: initial_plan_office_grid_electricity
           role: "Grid electricity delivered to office space serving initial plan casework"
           name: "Grid electricity delivered to office space serving initial plan casework"
@@ -403,7 +412,16 @@ process_inventory:
               source_ids:
                 - csc-sustainable-development-report
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Office electricity attributed to initial plan work by eligible operated area-hours or measured use kWh divided by the positive residual kWh of the separately defined casework office meter, excluding residential detention and unrelated services. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: initial_plan_office_water
           role: "Metered municipal drinking water supplied to casework office space"
           name: "Metered municipal drinking water supplied to casework office space"
@@ -423,7 +441,16 @@ process_inventory:
               source_ids:
                 - csc-sustainable-development-report
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "Potable office water attributed to initial plan work m³ divided by the positive residual m³ of the separately verified potable office-supply meter, excluding detention space. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: plan_a4_working_paper
           role: "Uncoated A4 office paper used for initial plan case records"
           name: "Uncoated A4 office paper used for initial plan case records"
@@ -464,7 +491,15 @@ process_inventory:
               source_ids:
                 - csc-sustainable-development-report
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "2e-05"
+                upper: "0.0002"
+                unit: "kg/impression"
+                basis: "Per actually printed side of standard monochrome office text near rated cartridge coverage. The provisional calculation divides 60–200 g net dry toner by 1,000–3,000 printed sides. Check net consumable and actual yields for the device and exclude cartridge housing. Observe reprints separately from delivered pages."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: initial_plan_office_voice
           role: "Supplied fixed-network voice calling for actual initial plan casework"
           name: "Supplied fixed-network voice calling for actual initial plan casework"
@@ -504,7 +539,16 @@ process_inventory:
               source_ids:
                 - csc-case-management-evaluation
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "vCPU·h/vCPU·h"
+                basis: "Divide vCPU-hours logged for initial Correctional Plan workloads by positive independently recorded all-user vCPU-hours on that same provider billing pool and interval, using the same execution or reservation definition for both. Exclude separately metered pools and reconcile all other workloads and the unassigned remainder."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
         - row_id: initial_plan_storage
           role: "Hosted record storage service for case file through first plan availability"
           name: "Hosted record storage service for case file through first plan availability"
@@ -634,7 +678,15 @@ process_inventory:
               source_ids:
                 - csc-sustainable-development-report
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.210 × 0.297 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: initial_plan_retired_laptop
           role: "Waste laptop computer delivered for documented electronics treatment"
           name: "Waste laptop computer delivered for documented electronics treatment"
@@ -655,7 +707,15 @@ process_inventory:
                 - csc-sustainable-development-report
                 - eu-pef-2021
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.8"
+                upper: "3.5"
+                unit: "kg/item"
+                basis: "Per whole, retired, portable clamshell office laptop, with its installed battery and without separately collected accessories or packaging. The provisional screen assumes 0.8–3.5 kg assembled hardware. Weigh the actual retired package net of tare, count items, and record a distinct evidenced treatment path."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
 allocation_rules:
@@ -956,7 +1016,7 @@ data_sources:
     used_for: "ITU-T L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9, ICT goods and supplier service allocation, without specific CSC systems or unit assumptions."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:79ba8eb9fdc34acaeed472f0f4dd9ccb7dc03480971adebb9cc69607c619d5e2"
+  source_sha256: "sha256:7018f755e6724427d853d4dbbd7786e1073874e010d6ce9733598fcdb39e0626"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7547"
@@ -1007,16 +1067,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33812"
+    - unit_id: "normative_38609"
       family: "allocation"
       span:
         start:
-          offset: 33812
-          line: 469
+          offset: 38609
+          line: 529
           column: 1
         end:
-          offset: 36870
-          line: 478
+          offset: 41667
+          line: 538
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_scope_work | Distinct CSC administrative and directed provider tasks | Directly assign actual case-gate reception, plan preparation, consultation and approval workload to the relevant participant and provider once. Exclude creation of source legal or clinical/educational records and actual program or housing operation. Where an authorized official or contracted service contributes to multiple purposes, count distinct task segments using verified participant hours, measured provider load or delivered service quantities. Keep supplier-reported gross quantities and underlying scopes disjoint. | canada-ccra-section-15-1, csc-directive-705-6, csc-case-management-evaluation, eu-pef-2021 |\n| alloc_joint_physical | Whole site and shared workload | Split dedicated meters or activities before assigning common pools. In each shared facility, service and ICT pool use the measured relevant area-time, device/CPU workload, clocks, metered volume or similarly documented full physical driver. Include all occupants, units and active and idle duty uses in the reconciled denominator; subtract dedicated nonplan work or carry it as a distinct allocation share, without counting these resources as plan burdens. Facility overall bed occupancy, persons admitted and registry case counts do not provide adequate common-resource denominators. | csc-case-management-evaluation, csc-sustainable-development-report, eu-pef-2021, itu-l1410-2024 |\n| alloc_no_output | Work across plan cohorts, periods and no-output groups | Measure resources consumed by all applicable outcomes: approved and filed, still pending, initial work superseded before completion, refused or cancelled. No-output work adds no units to the first-availability count, and its matching shared load remains with the relevant administrative service family. With a declared complete first-availability cohort trace earlier linked case and allocated stages. For bounded periods reconcile carry-in and carry-out pending work without double use. Do not discard missing or partly observed quantities or silently label them zero. A zero-output or materially unreconciled period totals physical amounts and gaps without reporting a per-plan result. | csc-case-management-evaluation, canada-ccra-section-15-1, eu-pef-2021 |\n| alloc_lifetime | Disjoint full-life equipment, fit-out and ICT stages | Apply each asset's matching physical driver within the CSC plan boundary and over the complete actual or defensibly justified useful life in the denominator. Include other office, case, service and occupants' workloads, and keep active/idle or replacement assumptions explicit. Preserve disjoint manufacturing, replacement, maintenance and measured operational or end-of-life boundaries. Where bundled provider inventory includes an equipment, hosting or treatment stage, avoid repeating the stage in internal activity. | csc-sustainable-development-report, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -1035,12 +1095,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33812
-              line: 469
+              offset: 38609
+              line: 529
               column: 1
             end:
-              offset: 33852
-              line: 469
+              offset: 38649
+              line: 529
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1055,16 +1115,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51301"
+    - unit_id: "normative_56098"
       family: "validation"
       span:
         start:
-          offset: 51301
-          line: 513
+          offset: 56098
+          line: 573
           column: 1
         end:
-          offset: 53416
-          line: 522
+          offset: 58213
+          line: 582
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_initial_output | Identity and endpoint evidence | Verify a distinct CSC federal reception and first approved and filed initial Correctional Plan. Match actual operative version and initial authorized availability. Exclude review-only re-admission, custody transfers without qualifying initial plan, care, decisions after initial planning and judicial orders as outputs. | unsd-cpc3-2025, canada-ccra-section-15-1, csc-directive-705-6, csc-directive-705-5 |\n| validate_planning_and_route | Actual case preparation, approval and authorized administrative use | Verify three paired dossier handoffs, actual consultation and any supplementary evidence use for the same case, role distinctions, linked approval and initial filing under applicable policy versions. Exclude independent assessments and program delivery as standalone foreground activity. Report observed quantities with all material source and unit limits. | canada-ccra-section-15-1, csc-directive-705-6, csc-directive-705-5, csc-case-management-evaluation |\n| validate_actual_exchanges | Measured physical rows, site boundary and provider accounting | Check atomically stated quantities, material balance and treatment destination, scoped administration-site resource, actual route technology and distinct suppliers. Hold unresolved UUID matches or physical range gaps for study qualification; no unmeasured volume or case identity can be fabricated. | csc-sustainable-development-report, eu-pef-2021, itu-l1410-2024 |\n| validate_alloc_and_data | Temporal cohort, whole-life use and public evidence | Verify included incomplete and no-output work and temporal continuity, all-user physical pools and lifecycle activities with compatible units. If physical coverage is incomplete, treat normalized burden as unresolved. Disclose only deidentified or aggregate evidence relevant to the LCA without any residents' data or operational custody detail. | csc-case-management-evaluation, csc-sustainable-development-report, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -1083,12 +1143,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51301
-              line: 513
+              offset: 56098
+              line: 573
               column: 1
             end:
-              offset: 51323
-              line: 513
+              offset: 56120
+              line: 573
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1159,106 +1219,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_scope_work"
       identity_kind: "explicit"
-      unit_id: "normative_33812"
+      unit_id: "normative_38609"
       source_span:
         start:
-          offset: 33925
-          line: 473
+          offset: 38722
+          line: 533
           column: 1
         end:
-          offset: 34624
-          line: 473
+          offset: 39421
+          line: 533
           column: 700
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_joint_physical"
       identity_kind: "explicit"
-      unit_id: "normative_33812"
+      unit_id: "normative_38609"
       source_span:
         start:
-          offset: 34625
-          line: 474
+          offset: 39422
+          line: 534
           column: 1
         end:
-          offset: 35367
-          line: 474
+          offset: 40164
+          line: 534
           column: 743
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_no_output"
       identity_kind: "explicit"
-      unit_id: "normative_33812"
+      unit_id: "normative_38609"
       source_span:
         start:
-          offset: 35368
-          line: 475
+          offset: 40165
+          line: 535
           column: 1
         end:
-          offset: 36206
-          line: 475
+          offset: 41003
+          line: 535
           column: 839
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_lifetime"
       identity_kind: "explicit"
-      unit_id: "normative_33812"
+      unit_id: "normative_38609"
       source_span:
         start:
-          offset: 36207
-          line: 476
+          offset: 41004
+          line: 536
           column: 1
         end:
-          offset: 36868
-          line: 476
+          offset: 41665
+          line: 536
           column: 662
     - pointer: "/validation_rules/0"
       rule_id: "validate_initial_output"
       identity_kind: "explicit"
-      unit_id: "normative_51301"
+      unit_id: "normative_56098"
       source_span:
         start:
-          offset: 51396
-          line: 517
+          offset: 56193
+          line: 577
           column: 1
         end:
-          offset: 51863
-          line: 517
+          offset: 56660
+          line: 577
           column: 468
     - pointer: "/validation_rules/1"
       rule_id: "validate_planning_and_route"
       identity_kind: "explicit"
-      unit_id: "normative_51301"
+      unit_id: "normative_56098"
       source_span:
         start:
-          offset: 51864
-          line: 518
+          offset: 56661
+          line: 578
           column: 1
         end:
-          offset: 52425
-          line: 518
+          offset: 57222
+          line: 578
           column: 562
     - pointer: "/validation_rules/2"
       rule_id: "validate_actual_exchanges"
       identity_kind: "explicit"
-      unit_id: "normative_51301"
+      unit_id: "normative_56098"
       source_span:
         start:
-          offset: 52426
-          line: 519
+          offset: 57223
+          line: 579
           column: 1
         end:
-          offset: 52886
-          line: 519
+          offset: 57683
+          line: 579
           column: 461
     - pointer: "/validation_rules/3"
       rule_id: "validate_alloc_and_data"
       identity_kind: "explicit"
-      unit_id: "normative_51301"
+      unit_id: "normative_56098"
       source_span:
         start:
-          offset: 52887
-          line: 520
+          offset: 57684
+          line: 580
           column: 1
         end:
-          offset: 53414
-          line: 520
+          offset: 58211
+          line: 580
           column: 528
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1287,27 +1347,27 @@ normative_context:
           column: 341
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33812"
+      unit_id: "normative_38609"
       source_span:
         start:
-          offset: 33812
-          line: 469
+          offset: 38609
+          line: 529
           column: 1
         end:
-          offset: 33852
-          line: 469
+          offset: 38649
+          line: 529
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51301"
+      unit_id: "normative_56098"
       source_span:
         start:
-          offset: 51301
-          line: 513
+          offset: 56098
+          line: 573
           column: 1
         end:
-          offset: 51323
-          line: 513
+          offset: 56120
+          line: 573
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1316,5 +1376,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:79ba8eb9fdc34acaeed472f0f4dd9ccb7dc03480971adebb9cc69607c619d5e2"
-  generated_content_sha256: "sha256:15d9f9993be7f58466ed46ddee9450d4bba2bdbc65edaa0279f4fab034b449dd"
+    sha256: "sha256:7018f755e6724427d853d4dbbd7786e1073874e010d6ce9733598fcdb39e0626"
+  generated_content_sha256: "sha256:265dc812b1ea4c65219f64ba5cf60ec6d01436e1600456e7f3a1b53fa22a54c0"

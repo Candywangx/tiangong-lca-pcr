@@ -145,6 +145,15 @@ Include a purchased room only when actually supplied to the exercise provider. U
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_venue`
 - Sources: `nema-exercise-guideline`, `eu-pef-2021`
+- Range: Occupied core session time against room supply
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: h/h
+  - Basis: Actual room-hours within eligible national-core sessions divided by positive independently evidenced hours supplied under the same booking for the same room. Reconcile amendments, unused time and other users; check each room before summing any quantities.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Domestic passenger air transport (`exercise_passenger_flight`)
 
@@ -167,7 +176,7 @@ Record only real domestic air travel by in-scope provider participants on eviden
 
 ###### Completed NEMA Tier 4 natural-hazard civil defence core exercise (`completed_nema_core_exercise`)
 
-Record one verified completed core event for the identified national exercise. Link all actual delivery sessions without duplicating the reference product.
+Record one verified completed core event for the identified national exercise. Link all actual delivery sessions without duplicating the reference product. Exactly one item per verified distinct coordinated national core exercise completed. Multiple regions, days and linked preparation or closure activities remain connected to that output.
 
 - Selected flow: Completed NEMA Tier 4 natural-hazard civil defence core exercise
 - Flow property / unit: Count / item
@@ -228,9 +237,9 @@ Link only documented initial closure to the same completed exercise. It is a sup
 
 ###### Uncoated office copy paper (`exercise_office_copy_paper`)
 
-Count actual paper consumed by exercise planning, delivery or first closure. Weigh or calculate from the observed sheet count, area and grammage. Distinguish paper retained, used and discarded.
+Count actual paper consumed by exercise planning, delivery or first closure. Weigh or calculate from the observed sheet count, area and grammage. Distinguish paper retained, used and discarded. Use the specified at-plant supply flow for verified uncoated copy stock measured in kg. Account for delivery beyond the plant once when needed. Record other grades separately.
 
-- Selected flow: Uncoated office copy paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity calculated from `cp_media` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -240,6 +249,14 @@ Count actual paper consumed by exercise planning, delivery or first closure. Wei
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `eu-pef-2021`
+- Range: Provisional mass per verified plain office sheet
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: Per whole sheet of confirmed plain uncoated copy stock. Multiply by measured attributable net sheet consumption with actual grade and size; log spoilage without counting discarded stock as a second material input. The provisional conversion multiplies 0.210 × 0.297 m by 70–100 g/m².
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Provider office grid electricity (`provider_office_electricity`)
 
@@ -255,6 +272,15 @@ Use measured provider office electricity or share of the matched occupancy or su
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_venue`
 - Sources: `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Exercise-attributed office and venue electricity kWh divided by the positive residual kWh of the shared occupied offices and venues with assigned exercise activity. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Potable tap water (`exercise_venue_tap_water`)
 
@@ -270,6 +296,15 @@ Model actual attributable office or venue water demand only where it is evidence
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_venue`
 - Sources: `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m3/m3
+  - Basis: Exercise-attributed distinct venue water m3 divided by the positive residual m3 of the venue potable water meter during the eligible event use window. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Data centre grid electricity (`exercise_host_electricity`)
 
@@ -285,6 +320,15 @@ Use physically measured hosting electricity or an attributed provider share for 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ict`
 - Sources: `itu-l1410-2024`, `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Electricity allocated to observed linked exercise workload kWh divided by the positive residual kWh of the independently metered shared platform zone serving the identified exercise. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
 
 ###### Packet data transmission service (`exercise_data_transmission`)
 
@@ -315,6 +359,15 @@ Attribute compatible endpoint asset use over the device's entire evidenced lifet
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`, `eu-pef-2021`
+- Range: Per-asset lifetime attribution reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: h/h
+  - Basis: Divide device-hours actually linked to eligible exercise stages for one identified exercise notebook by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
 
 ###### Administrative office building (`exercise_office_building`)
 
@@ -364,6 +417,14 @@ Use measured relevant segregated office-paper waste and documented resulting tre
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `eu-pef-2021`
+- Range: Provisional mass per verified plain office sheet
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.210 × 0.297 m by 70–100 g/m².
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ## 7. Allocation and Co-product Handling
 

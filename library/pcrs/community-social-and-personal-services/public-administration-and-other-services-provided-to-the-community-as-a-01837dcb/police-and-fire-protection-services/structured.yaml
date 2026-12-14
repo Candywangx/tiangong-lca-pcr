@@ -202,7 +202,16 @@ process_inventory:
               source_ids:
                 - epa-ghg-hub-2024
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "L/L"
+                basis: "Case-linked litres attributed from a shared fossil diesel stock divided by the positive unassigned litres actually consumed from that same stock and period, after netting opening stock, receipts, closing stock, transfers, measured non-combustion losses and separately assigned withdrawals. Match temperature basis and fuel grade. Keep the remaining vehicle uses and unexplained differences visible."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: provider_fleet_charging
           role: "Grid electricity for vehicle charging"
           name: "Grid electricity for vehicle charging"
@@ -221,7 +230,16 @@ process_inventory:
               collection_protocol_id: cp_fleet
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Charging electricity assigned to the actual response at the same delivery point after other separately assigned withdrawals kWh divided by the positive residual kWh of an independently metered aggregate of compatible charger output during observed charge-to-use records. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: actual_response_tap_water
           role: "Potable tap water for fire response"
           name: "Potable tap water for fire response"
@@ -241,7 +259,16 @@ process_inventory:
               source_ids:
                 - eu-pef-2021
                 - nyc-fy2024-definitions
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "Divide the response-attributed municipal potable draw by the positive metered supplied volume at the same connection and interval after removing separately logged draws. Use only where the provider draw is reconciled against this common supply, with losses and unassigned volume disclosed."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       waste:
         []
       elementary:
@@ -278,7 +305,7 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "This exchange records fossil CO₂ to air from in-scope provider vehicle combustion. Use measured emissions or actual fuel consumed and a compatible factor. For each other applicable emission, check whether a complete provider process already covers it, a separate elementary exchange is required, or evidence establishes inapplicability. Check at least CH₄ and N₂O and assess other relevant combustion emissions within the study scope. Separate upstream supply from direct combustion and avoid duplicate coverage. Keep releases from the affected property outside the provider inventory. Use the selected Tiangong flow when the inventory supports classifying the release as emissions to air, unspecified. Where the case records substantiate a more specific air compartment, select and document the corresponding verified Tiangong flow for the produced dataset."
+          description: "This exchange records fossil CO₂ to air from in-scope provider vehicle combustion. Use measured emissions or actual fuel consumed and a compatible factor. For each other applicable emission, check whether a complete provider process already covers it, a separate elementary exchange is required, or evidence establishes inapplicability. Check at least CH₄ and N₂O and assess other relevant combustion emissions within the study scope. Separate upstream supply from direct combustion and avoid duplicate coverage. Keep releases from the affected property outside the provider inventory. Use the selected Tiangong flow when the inventory supports classifying the release as a direct release to non-long-term air with no supported finer compartment. Where the case records substantiate a more specific air compartment, select and document the corresponding verified Tiangong flow for the produced dataset."
           amount:
             expression: "Attributable quantity calculated from cp_fleet per reference flow."
             value_mode: "calculated_value"
@@ -292,7 +319,16 @@ process_inventory:
               source_ids:
                 - epa-ghg-hub-2024
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: uncertainty_range
+                lower: "72600"
+                upper: "74800"
+                unit: "kg/TJ"
+                basis: "Per TJ net calorific value of verified fossil gas/diesel oil actually combusted in applicable provider road vehicles, from IPCC 2006 Volume 2 Table 3.2.1. Multiply by independently established compatible fossil fuel energy only when applying that method; use more specific compatible measured or supplier data where available. Separate electricity, non-fossil blend components, other fuels and other release compartments."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
   - id: closure_record
     label: "FDNY response closure and linked cleaning"
     inputs:
@@ -335,7 +371,16 @@ process_inventory:
               collection_protocol_id: cp_clean
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "Divide the case-linked cleaning potable water by the positive separately measured all-use cleaning batch total. Use only where the batch meter covers the same potable water as the linked cleaning work. Track other cases, exclude separately supplied cleaning and keep total volume and differences."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: measured_laundry_detergent
           role: "Liquid laundry detergent"
           name: "Liquid laundry detergent"
@@ -401,7 +446,16 @@ process_inventory:
               collection_protocol_id: cp_clean
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "Divide attributed volume by the positive tared or metered collected washwater volume of the same batch at the same collection boundary. Preserve volume from other jobs and any unexplained balance. Keep the receiving treatment record and reconcile separately any conveyance losses or added water."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       elementary:
         []
   - id: station_and_capital
@@ -426,7 +480,16 @@ process_inventory:
               collection_protocol_id: cp_station
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Station electricity attributed to the documented response after removing fleet charging on that meter kWh divided by the positive residual kWh of the station electricity meter with documented administrative or readiness scope. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: station_tap_water
           role: "Potable tap water for station operation"
           name: "Potable tap water for station operation"
@@ -445,7 +508,16 @@ process_inventory:
               collection_protocol_id: cp_station
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "Station water attributed to the eligible station functions after removing separately recorded response and wash draws on the same meter m3 divided by the positive residual m3 of the matched station potable supply meter. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: provider_network_use
           role: "Packet data transmission service"
           name: "Packet data transmission service"
@@ -465,7 +537,16 @@ process_inventory:
               source_ids:
                 - itu-l1410-2024
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "GB/GB"
+                basis: "Divide actual case-associated transferred decimal GB by positive aggregate decimal GB for the same network provider service boundary, interval, directions and byte-count convention. Include other cases and uncategorized traffic in the balance. Where provider traffic counters cannot describe the scoped aggregate, leave the amount unresolved."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
         - row_id: fire_response_vehicle_capital
           role: "Diesel fire service road vehicle"
           name: "Diesel fire service road vehicle"
@@ -484,7 +565,16 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "h/h"
+                basis: "Divide case-linked operating hours, if hours are the compatible lifetime basis for one verified provider vehicle by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: station_building_capital
           role: "Fire station building"
           name: "Fire station building"
@@ -522,7 +612,16 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "wear-cycle/wear-cycle"
+                basis: "Divide attributable wear cycles using the same cycle definition for one verified reusable jacket by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       waste:
         []
       elementary:
@@ -781,9 +880,13 @@ data_sources:
     type: "standard"
     reference: "https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
     used_for: "Recommendation ITU-T L.1410, November 2024, §§7.1.5, 7.2.3.5 and 7.3.3.9, general ICT resource, lifetime and compatible physical allocation principles. Supplies no incident observations or response metrics."
+  - id: "ipcc-energy-2006"
+    type: "method_factor"
+    reference: "https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf"
+    used_for: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Table 3.2.1 (printed p. 3.16). Published direct fossil CO₂ factor uncertainty for applicable road gas/diesel oil, per TJ net calorific value."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:65238d5bcd3ceb04f102fb12b1c21bb34d169e071530a43c0be302c374bf4301"
+  source_sha256: "sha256:59e817d9e8452790b7a1f8122083f2c30399b1f7e4b5442f2b834bdad940abd7"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6411"
@@ -834,16 +937,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27626"
+    - unit_id: "normative_34802"
       family: "allocation"
       span:
         start:
-          offset: 27626
-          line: 399
+          offset: 34802
+          line: 498
           column: 1
         end:
-          offset: 29533
-          line: 407
+          offset: 36709
+          line: 506
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| route_direct_measures | incident and constituent provider resources | Directly assign eligible real case work and flow quantities before considering resource sharing. Match fuel purchase to actual consumption. Use one compatible full supplier or constituent boundary per actual supply and reconcile FDNY, utility and cleaning/treatment overlaps. | eu-pef-2021, epa-ghg-hub-2024 |\n| readiness_all_users | shared station, vehicle and communications pools | Use a compatible causal use indicator for all actual benefiting uses of each residual physical pool. Include all relevant other service lines, cancelled or open cases, stand-by activity under the measured readiness scope and nonresponse use of the same resource. Reconcile overlapping driver time, allocated and unallocated balances. Distinguish load during occupied station activity from building baseline service when relevant and allocate both with defensible matched drivers. Keep records for noneligible and no-output cases and never allocate their incident-specific effort exclusively to the residential-response cohort. | fdny-incident-metadata, nyc-fy2024-definitions, eu-pef-2021, itu-l1410-2024 |\n| matched_life_and_care | buildings, apparatus and service equipment | For relevant buildings apply attributable floor-area-hours over all compatible lifetime floor-area-hours. For response vehicles and reusable gear use a compatible documented lifetime use basis such as service-hours or use cycles. Include manufacture, replenishment, replacement and end of life only at matching asset or supply boundaries. Distinguish repeat-use materials from consumables and use a documented retirement and replacement history or a disclosed sensitivity rather than assumptions taken from the fire category. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -862,12 +965,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27626
-              line: 399
+              offset: 34802
+              line: 498
               column: 1
             end:
-              offset: 27666
-              line: 399
+              offset: 34842
+              line: 498
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -882,16 +985,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41272"
+    - unit_id: "normative_48448"
       family: "validation"
       span:
         start:
-          offset: 41272
-          line: 441
+          offset: 48448
+          line: 540
           column: 1
         end:
-          offset: 42573
-          line: 449
+          offset: 49749
+          line: 548
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| real_confirmed_closed | eligible count | Require actual FDNY service, a matching final residential structural fire classification and definitive closure. Reject company responses, aggregate annual indicators, open or duplicate records and unrelated activities as reference outputs. | fdny-incident-metadata, nyc-fy2024-definitions |\n| attributable_physical_only | material and emissions scope | Reject exchanges without attributable provider evidence and compatible physical units and scope. Reject emissions from affected property and tactical or identifiable deployment information. For the direct fuel route, reject claims of complete combustion coverage when an applicable emission is missing, overlaps another process or is marked inapplicable without evidence. | unsd-cpc-3-2025, epa-ghg-hub-2024, eu-pef-2021 |\n| valid_case_pools | allocation and normalization | Reject per-case reporting if the attributed physical inventory and closed cohort mismatch, a compatible user share is absent, cancelled or unresolved work is unreconciled, full supplier profiles duplicate individual exchanges, or the unique eligible case count is nonpositive. | fdny-incident-metadata, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -910,12 +1013,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41272
-              line: 441
+              offset: 48448
+              line: 540
               column: 1
             end:
-              offset: 41294
-              line: 441
+              offset: 48470
+              line: 540
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -999,80 +1102,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "route_direct_measures"
       identity_kind: "explicit"
-      unit_id: "normative_27626"
+      unit_id: "normative_34802"
       source_span:
         start:
-          offset: 27739
-          line: 403
+          offset: 34915
+          line: 502
           column: 1
         end:
-          offset: 28120
-          line: 403
+          offset: 35296
+          line: 502
           column: 382
     - pointer: "/allocation_rules/1"
       rule_id: "readiness_all_users"
       identity_kind: "explicit"
-      unit_id: "normative_27626"
+      unit_id: "normative_34802"
       source_span:
         start:
-          offset: 28121
-          line: 404
+          offset: 35297
+          line: 503
           column: 1
         end:
-          offset: 28902
-          line: 404
+          offset: 36078
+          line: 503
           column: 782
     - pointer: "/allocation_rules/2"
       rule_id: "matched_life_and_care"
       identity_kind: "explicit"
-      unit_id: "normative_27626"
+      unit_id: "normative_34802"
       source_span:
         start:
-          offset: 28903
-          line: 405
+          offset: 36079
+          line: 504
           column: 1
         end:
-          offset: 29531
-          line: 405
+          offset: 36707
+          line: 504
           column: 629
     - pointer: "/validation_rules/0"
       rule_id: "real_confirmed_closed"
       identity_kind: "explicit"
-      unit_id: "normative_41272"
+      unit_id: "normative_48448"
       source_span:
         start:
-          offset: 41367
-          line: 445
+          offset: 48543
+          line: 544
           column: 1
         end:
-          offset: 41701
-          line: 445
+          offset: 48877
+          line: 544
           column: 335
     - pointer: "/validation_rules/1"
       rule_id: "attributable_physical_only"
       identity_kind: "explicit"
-      unit_id: "normative_41272"
+      unit_id: "normative_48448"
       source_span:
         start:
-          offset: 41702
-          line: 446
+          offset: 48878
+          line: 545
           column: 1
         end:
-          offset: 42186
-          line: 446
+          offset: 49362
+          line: 545
           column: 485
     - pointer: "/validation_rules/2"
       rule_id: "valid_case_pools"
       identity_kind: "explicit"
-      unit_id: "normative_41272"
+      unit_id: "normative_48448"
       source_span:
         start:
-          offset: 42187
-          line: 447
+          offset: 49363
+          line: 546
           column: 1
         end:
-          offset: 42571
-          line: 447
+          offset: 49747
+          line: 546
           column: 385
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1101,27 +1204,27 @@ normative_context:
           column: 233
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27626"
+      unit_id: "normative_34802"
       source_span:
         start:
-          offset: 27626
-          line: 399
+          offset: 34802
+          line: 498
           column: 1
         end:
-          offset: 27666
-          line: 399
+          offset: 34842
+          line: 498
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41272"
+      unit_id: "normative_48448"
       source_span:
         start:
-          offset: 41272
-          line: 441
+          offset: 48448
+          line: 540
           column: 1
         end:
-          offset: 41294
-          line: 441
+          offset: 48470
+          line: 540
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1130,5 +1233,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:65238d5bcd3ceb04f102fb12b1c21bb34d169e071530a43c0be302c374bf4301"
-  generated_content_sha256: "sha256:85d29150a606d00fbd344ad52b07f4583b4f58863c3fbc905a9ffcf7d5e444cd"
+    sha256: "sha256:59e817d9e8452790b7a1f8122083f2c30399b1f7e4b5442f2b834bdad940abd7"
+  generated_content_sha256: "sha256:f84f37822a68caf9b940cd66396007865107a565d4a7216d38daa7d02041feb9"

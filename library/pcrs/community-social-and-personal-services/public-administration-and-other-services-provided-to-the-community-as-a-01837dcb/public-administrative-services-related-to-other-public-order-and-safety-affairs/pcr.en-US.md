@@ -97,7 +97,7 @@ The atomic cards provide the starting inventory. Include conditional support, su
 
 ###### Verified state drinking-water assistance request dossier (`verified_state_request_dossier`)
 
-Transfer the linked eligible original state request evidence once. Related corrections or supporting material belong to the same coded case.
+Transfer the linked eligible original state request evidence once. Related corrections or supporting material belong to the same coded case. Count one linked verified original state request per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output.
 
 - Selected flow: Verified state drinking-water assistance request dossier
 - Flow property / unit: Number of items / item
@@ -118,7 +118,7 @@ Transfer the linked eligible original state request evidence once. Related corre
 
 ###### Verified state drinking-water assistance request dossier (`received_state_request_dossier`)
 
-Match the original linked request if accepted for federal review. Retain the documented requester role without personal details.
+Match the original linked request if accepted for federal review. Retain the documented requester role without personal details. Count one linked request accepted into review per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output.
 
 - Selected flow: Verified state drinking-water assistance request dossier
 - Flow property / unit: Number of items / item
@@ -137,7 +137,7 @@ Match the original linked request if accepted for federal review. Retain the doc
 
 ###### Authorized drinking-water aid order scope dossier (`approved_water_order_dossier`)
 
-Pass the approved scope and tracked authorized revisions to the state acceptance stage. The approved scope is the baseline for verification of actual completed handover, not its evidence.
+Pass the approved scope and tracked authorized revisions to the state acceptance stage. The approved scope is the baseline for verification of actual completed handover, not its evidence. Count one linked approved order-scope package per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output.
 
 - Selected flow: Authorized drinking-water aid order scope dossier
 - Flow property / unit: Number of items / item
@@ -158,7 +158,7 @@ Pass the approved scope and tracked authorized revisions to the state acceptance
 
 ###### Authorized drinking-water aid order scope dossier (`received_approved_water_order_dossier`)
 
-Receive the matching authoritative order scope and documented revisions. Retain completed, incomplete and refused batch states for full-scope reconciliation.
+Receive the matching authoritative order scope and documented revisions. Retain completed, incomplete and refused batch states for full-scope reconciliation. Count one linked approved order-scope package received by the accepting authority per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output.
 
 - Selected flow: Authorized drinking-water aid order scope dossier
 - Flow property / unit: Number of items / item
@@ -177,7 +177,7 @@ Receive the matching authoritative order scope and documented revisions. Retain 
 
 ###### FEMA domestic disaster drinking-water administrative assistance order first accepted by the authorized state recipient (`first_completed_state_water_order`)
 
-Output one order at the first verified authoritative state acceptance of its entire completed approved scope. If an earlier shipment was only partially accepted, include linkable earlier administrative activity without adding an order.
+Output one order at the first verified authoritative state acceptance of its entire completed approved scope. If an earlier shipment was only partially accepted, include linkable earlier administrative activity without adding an order. Exactly one item per unique eligible administrative assistance order at the first verified state acceptance of its complete approved scope. Count split batches and corrected documents within the original order lineage.
 
 - Selected flow: FEMA domestic disaster drinking-water administrative assistance order first accepted by the authorized state recipient
 - Flow property / unit: Number of items / item
@@ -225,6 +225,15 @@ Use observed delivered pages for verified actual commission. Distinguish a digit
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `fema-distribution-plan-2022`, `eu-pef-2021`
+- Range: Accepted scan delivery reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: page/page
+  - Basis: Divide attributable delivered page count for scanning commissioned in state acceptance administration by the positive total delivered pages of the same invoiced or accepted scan batch, with the same interpretation of a page for both. Deduplicate retransmissions and keep chargeable attempts and provider equipment scope separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Uncoated letter-size office paper (`administrative_order_paper`)
 
@@ -240,6 +249,15 @@ Use actual issue and net consumed sheet counts for authorization, verified recei
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `fema-distribution-plan-2022`, `eu-pef-2021`
+- Range: Administrative print stock consumption share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: sheet/sheet
+  - Basis: Divide attributable consumed sheets by the positive consumed sheet count of the same letter-stock batch and period after reconciling inventories, issue, return, and documented spoilage. Subtract separately assigned print work only from the matching batch.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Black dry toner used to print authorized order records (`administrative_order_black_toner`)
 
@@ -255,6 +273,14 @@ Use actual attributable toner consumption for printed order work where evidenced
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `eu-pef-2021`
+- Range: Provisional dry black toner per monochrome impression
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 2e-05
+  - Upper: 0.0002
+  - Unit: kg/impression
+  - Basis: Per actually printed side of standard monochrome office text near rated cartridge coverage. The provisional calculation divides 60–200 g net dry toner by 1,000–3,000 printed sides. Check net consumable and actual yields for the device and exclude cartridge housing. Observe reprints separately from delivered pages.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Externally supplied room occupancy for documented administrative handover (`actual_acceptance_room_service`)
 
@@ -270,6 +296,15 @@ If externally purchased and identifiable in an actual case, use attributable roo
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_admin`
 - Sources: `fema-distribution-plan-2022`, `eu-pef-2021`
+- Range: Contracted room occupancy attribution check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m²·h/m²·h
+  - Basis: Actual contracted area-hours attributed to verified state acceptance administration divided by positive area-hours of the same shared room hire after removing excluded bookings and directly assigned portions. Use a compatible floor-area convention and mutually exclusive room intervals or disjoint spatial shares where concurrent users occupy the room.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Metered grid electricity for order administration (`order_admin_site_electricity`)
 
@@ -285,6 +320,15 @@ Separate measured office/admin work from goods warehousing and distribution oper
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `fema-distribution-plan-2022`, `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Electricity attributed to verified order administration through accepted handover kWh divided by the positive residual kWh of the separately verified order administration office meter, without goods handling or distribution. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Hosted compute service for order and receipt administration (`water_order_hosted_compute`)
 
@@ -300,6 +344,15 @@ Include observed attributable workload only if delivered as a hosted resource. D
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ict`
 - Sources: `fema-distribution-plan-2022`, `itu-l1410-2024`
+- Range: Hosted compute workload reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: vCPU·h/vCPU·h
+  - Basis: Divide vCPU-hours logged for administration of drinking-water orders through state acceptance by positive independently recorded all-user vCPU-hours on that same provider billing pool and interval, using the same execution or reservation definition for both. Exclude separately metered pools and reconcile all other workloads and the unassigned remainder.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
 
 ###### Hosted data storage for assistance order documentation through first acceptance (`water_order_hosted_storage`)
 
@@ -375,6 +428,15 @@ Relate verified printer work and lifetime impressions to the case. Keep leased p
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `eu-pef-2021`
+- Range: Per-asset lifetime attribution reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: impression/impression
+  - Basis: Divide attributed actual impressions counted at the device, including relevant reprints for one verified office printer by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
 
 ###### Office fit-out for order administration (`water_order_office_fitout`)
 
@@ -409,6 +471,14 @@ Class paper as discarded or retained by actual disposition. Count this exchange 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `eu-pef-2021`
+- Range: Provisional mass per verified plain office sheet
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00422
+  - Upper: 0.00604
+  - Unit: kg/sheet
+  - Basis: Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Waste office laptop sent for documented electronics treatment (`water_order_laptop_e_waste`)
 
@@ -424,6 +494,14 @@ Use observed or traceably specified disjoint treatment for the allocated actual 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `eu-pef-2021`, `itu-l1410-2024`
+- Range: Provisional intact office laptop retirement mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.8
+  - Upper: 3.5
+  - Unit: kg/item
+  - Basis: Per whole, retired, portable clamshell office laptop, with its installed battery and without separately collected accessories or packaging. The provisional screen assumes 0.8–3.5 kg assembled hardware. Weigh the actual retired package net of tare, count items, and record a distinct evidenced treatment path.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ## 7. Allocation and Co-product Handling
 

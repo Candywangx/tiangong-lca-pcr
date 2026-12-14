@@ -304,10 +304,12 @@ process_inventory:
             ranges: []
         - row_id: decision_copy_paper
           role: "Uncoated office copy paper"
-          name: "Uncoated office copy paper"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Measure paper actually used by CRT to prepare first decision or notice copies for parties. Include record-linked spoiled material within the service boundary. Apply only where a measured or documented print route is used."
+          description: "Measure paper actually used by CRT to prepare first decision or notice copies for parties. Include record-linked spoiled material within the service boundary. Apply only where a measured or documented print route is used. Use the specified at-plant supply flow for verified uncoated copy stock measured in kg. Account for delivery beyond the plant once when needed. Record other grades separately."
           amount:
             expression: "Attributable quantity calculated from cp_physical_provision per reference flow."
             value_mode: "calculated_value"
@@ -321,7 +323,15 @@ process_inventory:
               source_ids:
                 - crt-rules-jan-2024
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00422"
+                upper: "0.00604"
+                unit: "kg/sheet"
+                basis: "Per whole sheet of confirmed plain uncoated copy stock. Multiply by measured attributable net sheet consumption with actual grade and size; log spoilage without counting discarded stock as a second material input. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: first_notice_post
           role: "Letter postal delivery service"
           name: "Letter postal delivery service"
@@ -395,7 +405,16 @@ process_inventory:
               collection_protocol_id: cp_facility
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Electricity allocated to the eligible merits cases and first provision kWh divided by the positive residual kWh of the common tribunal office or operated hearing-room meter. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: offices_tap_water
           role: "Potable tap water"
           name: "Potable tap water"
@@ -414,7 +433,16 @@ process_inventory:
               collection_protocol_id: cp_facility
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "Site water allocated to verified tribunal office and hearing work m3 divided by the positive residual m3 of the tribunal office supply meter serving the actual casework. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: digital_host_electricity
           role: "Data centre grid electricity"
           name: "Data centre grid electricity"
@@ -434,7 +462,16 @@ process_inventory:
               source_ids:
                 - itu-l1410-2024
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Verified host electricity attributed to dossier, hearing and official provision workloads kWh divided by the positive residual kWh of the independently metered host pool matching the same case platform. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
         - row_id: case_transmission_network
           role: "Packet data transmission service"
           name: "Packet data transmission service"
@@ -474,7 +511,16 @@ process_inventory:
               source_ids:
                 - itu-l1410-2024
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "h/h"
+                basis: "Divide documented eligible case service-hours for one verified casework notebook by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
         - row_id: tribunal_premises_capital
           role: "Office building"
           name: "Office building"
@@ -540,7 +586,15 @@ process_inventory:
               collection_protocol_id: cp_waste
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00422"
+                upper: "0.00604"
+                unit: "kg/sheet"
+                basis: "Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
 allocation_rules:
@@ -808,7 +862,7 @@ data_sources:
     used_for: "ITU-T L.1410, November 2024, §§7.1.5, 7.2.3.5 and 7.3.3.9, ICT asset and service boundaries and physical usage attribution."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c02cd420e22076aca174f57526b611849b3ead2039b79f2291eed289861beddc"
+  source_sha256: "sha256:acc0787554c5e1e1d8dfa330bd2c8845e59d8ff6abe1b9f0d6e50d398228854c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6902"
@@ -859,16 +913,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27482"
+    - unit_id: "normative_31450"
       family: "allocation"
       span:
         start:
-          offset: 27482
-          line: 399
+          offset: 31450
+          line: 451
           column: 1
         end:
-          offset: 29379
-          line: 407
+          offset: 33347
+          line: 459
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_separation | all case-linked and commissioned exchanges | Trace direct activity records to the dispute lineage and role before allocation. Include only the CRT provider side and commissioned resources at their verified coverage. Model each independent supplier task through one verified service profile or attributed constituent exchanges. Separate extra copies and publication from the initial provision when pools overlap. | eu-pef-2021, itu-l1410-2024 |\n| all_users_and_status | shared operating pools and reporting cohort | Use all users and purposes drawing on each well-defined pool as the denominator of a causal physical share, including settlements, default, withdrawn, other jurisdiction, hearing and still-open cases. Use the allocated eligible case exchanges in the selected output numerator. Keep directly identified non-output work separate and report the status totals. A same-case unsuccessful facilitation stage belongs to the qualifying case only when linked structurally. Carry open work to later matched status once and do not overstate per-case completeness if open balances are unassigned. No redistribution of a different case type next to an eligible decision merely because their calendars overlap. | crt-annual-2022-23, eu-pef-2021, itu-l1410-2024 |\n| lifetime_capital | equipment, premises and digital capital | Use case service-hours over total supported lifetime service-hours for an endpoint or server, and allocated use floor-area-hours over all comparable lifetime available floor-area-hours for the assigned building asset. Separate temporarily hired room services when already charged by the supplier. Include embodied and end-of-life scope once and document scenarios or missing lifetime and activity data. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -887,12 +941,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27482
-              line: 399
+              offset: 31450
+              line: 451
               column: 1
             end:
-              offset: 27522
-              line: 399
+              offset: 31490
+              line: 451
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -907,16 +961,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39990"
+    - unit_id: "normative_43958"
       family: "validation"
       span:
         start:
-          offset: 39990
-          line: 440
+          offset: 43958
+          line: 492
           column: 1
         end:
-          offset: 41285
-          line: 448
+          offset: 45253
+          line: 500
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| valid_fulfilment | issued and initially provided product | Require an ordinary contested merits case under the post-transition rules, an authoritative initial decision and documented official provision to each required party. Reject an output count without evidence of first official provision. A published decision, multiple orders or multiple recipients add no outputs. | bc-crta, bc-transition-2022, crt-rules-jan-2024, crt-final-decisions |\n| compatible_physical_measure | all inventory and providers | Require measurements or explicit documentary justification at a matching physical boundary. Reject overlapping room, platform, network or asset exchanges, and reject resource quantities inferred solely from an award amount, handling-day standard or reported count. | crt-annual-2022-23, eu-pef-2021, itu-l1410-2024 |\n| coherent_workload | allocation and output-normalizing count | Reject normalized reporting if shared-use beneficiaries are missing, the matched reference denominator is nonpositive, case and non-output work are mixed or carry-forward is counted more than once. Record missing electricity or communications separately from verified absence. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -935,12 +989,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39990
-              line: 440
+              offset: 43958
+              line: 492
               column: 1
             end:
-              offset: 40012
-              line: 440
+              offset: 43980
+              line: 492
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1024,80 +1078,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_separation"
       identity_kind: "explicit"
-      unit_id: "normative_27482"
+      unit_id: "normative_31450"
       source_span:
         start:
-          offset: 27595
-          line: 403
+          offset: 31563
+          line: 455
           column: 1
         end:
-          offset: 28060
-          line: 403
+          offset: 32028
+          line: 455
           column: 466
     - pointer: "/allocation_rules/1"
       rule_id: "all_users_and_status"
       identity_kind: "explicit"
-      unit_id: "normative_27482"
+      unit_id: "normative_31450"
       source_span:
         start:
-          offset: 28061
-          line: 404
+          offset: 32029
+          line: 456
           column: 1
         end:
-          offset: 28879
-          line: 404
+          offset: 32847
+          line: 456
           column: 819
     - pointer: "/allocation_rules/2"
       rule_id: "lifetime_capital"
       identity_kind: "explicit"
-      unit_id: "normative_27482"
+      unit_id: "normative_31450"
       source_span:
         start:
-          offset: 28880
-          line: 405
+          offset: 32848
+          line: 457
           column: 1
         end:
-          offset: 29377
-          line: 405
+          offset: 33345
+          line: 457
           column: 498
     - pointer: "/validation_rules/0"
       rule_id: "valid_fulfilment"
       identity_kind: "explicit"
-      unit_id: "normative_39990"
+      unit_id: "normative_43958"
       source_span:
         start:
-          offset: 40085
-          line: 444
+          offset: 44053
+          line: 496
           column: 1
         end:
-          offset: 40531
-          line: 444
+          offset: 44499
+          line: 496
           column: 447
     - pointer: "/validation_rules/1"
       rule_id: "compatible_physical_measure"
       identity_kind: "explicit"
-      unit_id: "normative_39990"
+      unit_id: "normative_43958"
       source_span:
         start:
-          offset: 40532
-          line: 445
+          offset: 44500
+          line: 497
           column: 1
         end:
-          offset: 40910
-          line: 445
+          offset: 44878
+          line: 497
           column: 379
     - pointer: "/validation_rules/2"
       rule_id: "coherent_workload"
       identity_kind: "explicit"
-      unit_id: "normative_39990"
+      unit_id: "normative_43958"
       source_span:
         start:
-          offset: 40911
-          line: 446
+          offset: 44879
+          line: 498
           column: 1
         end:
-          offset: 41283
-          line: 446
+          offset: 45251
+          line: 498
           column: 373
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1126,27 +1180,27 @@ normative_context:
           column: 228
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27482"
+      unit_id: "normative_31450"
       source_span:
         start:
-          offset: 27482
-          line: 399
+          offset: 31450
+          line: 451
           column: 1
         end:
-          offset: 27522
-          line: 399
+          offset: 31490
+          line: 451
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39990"
+      unit_id: "normative_43958"
       source_span:
         start:
-          offset: 39990
-          line: 440
+          offset: 43958
+          line: 492
           column: 1
         end:
-          offset: 40012
-          line: 440
+          offset: 43980
+          line: 492
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1155,5 +1209,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c02cd420e22076aca174f57526b611849b3ead2039b79f2291eed289861beddc"
-  generated_content_sha256: "sha256:18205cab4882ba63d2f81665a3bb6cea2c80d50e70c9be7900f7548d84c4a5db"
+    sha256: "sha256:acc0787554c5e1e1d8dfa330bd2c8845e59d8ff6abe1b9f0d6e50d398228854c"
+  generated_content_sha256: "sha256:d344f5bb202801bf153b11d5f5edd545281cc3fcf90576bcf92d154aedc1a3e7"

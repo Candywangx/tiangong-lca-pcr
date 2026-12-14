@@ -219,9 +219,9 @@ Match the authorised decision version and dispute lineage. The internal input is
 
 ###### Uncoated office copy paper (`decision_copy_paper`)
 
-Measure paper actually used by CRT to prepare first decision or notice copies for parties. Include record-linked spoiled material within the service boundary. Apply only where a measured or documented print route is used.
+Measure paper actually used by CRT to prepare first decision or notice copies for parties. Include record-linked spoiled material within the service boundary. Apply only where a measured or documented print route is used. Use the specified at-plant supply flow for verified uncoated copy stock measured in kg. Account for delivery beyond the plant once when needed. Record other grades separately.
 
-- Selected flow: Uncoated office copy paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity calculated from `cp_physical_provision` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -231,6 +231,14 @@ Measure paper actually used by CRT to prepare first decision or notice copies fo
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_physical_provision`
 - Sources: `crt-rules-jan-2024`, `eu-pef-2021`
+- Range: Provisional mass per verified plain office sheet
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00422
+  - Upper: 0.00604
+  - Unit: kg/sheet
+  - Basis: Per whole sheet of confirmed plain uncoated copy stock. Multiply by measured attributable net sheet consumption with actual grade and size; log spoilage without counting discarded stock as a second material input. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Letter postal delivery service (`first_notice_post`)
 
@@ -286,6 +294,15 @@ Measure in-scope offices and tribunal-controlled hearing rooms where applicable.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility`
 - Sources: `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Electricity allocated to the eligible merits cases and first provision kWh divided by the positive residual kWh of the common tribunal office or operated hearing-room meter. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Potable tap water (`offices_tap_water`)
 
@@ -301,6 +318,15 @@ Use site meter or compatible occupancy-time and actual water supply records for 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility`
 - Sources: `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m3/m3
+  - Basis: Site water allocated to verified tribunal office and hearing work m3 divided by the positive residual m3 of the tribunal office supply meter serving the actual casework. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Data centre grid electricity (`digital_host_electricity`)
 
@@ -316,6 +342,15 @@ Attribute verified electricity for dossier storage or processing, any actual dig
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ict`
 - Sources: `itu-l1410-2024`, `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Verified host electricity attributed to dossier, hearing and official provision workloads kWh divided by the positive residual kWh of the independently metered host pool matching the same case platform. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
 
 ###### Packet data transmission service (`case_transmission_network`)
 
@@ -346,6 +381,15 @@ Attribute an agency or commissioned endpoint's life-cycle inventory by its case 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`, `eu-pef-2021`
+- Range: Per-asset lifetime attribution reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: h/h
+  - Basis: Divide documented eligible case service-hours for one verified casework notebook by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
 
 ###### Office building (`tribunal_premises_capital`)
 
@@ -395,6 +439,14 @@ Measure the segregated waste office paper from attributable CRT activities and r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
 - Sources: `eu-pef-2021`
+- Range: Provisional mass per verified plain office sheet
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00422
+  - Upper: 0.00604
+  - Unit: kg/sheet
+  - Basis: Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ## 7. Allocation and Co-product Handling
 
