@@ -18,9 +18,9 @@ lastReviewedAt: "2026-12-14"
 
 ## 适用对象
 
-从已确认归入 92590 的服务中，进一步筛选非学位授予机构独立承接、按一个共同大纲向硕士生和博士生同时交付、由委托方整体验收的面授单元。学生所在大学须确认两条学位学分路径。核算教学机构一侧的单项交付，排除两门各自交付的课程、整项学位教育、独立考试、科研及野外教学。
+从已确认归入 92590 的服务中，进一步筛选非学位授予机构独立承接、按一个共同大纲向硕士生和博士生同时交付、由委托方整体验收的面授单元。授课前，学生所在大学须确认两条学位学分路径。核算教学机构一侧的单项交付，排除两门各自交付的课程、整项学位教育、独立考试、科研及野外教学。
 
-**本决定只回答已赋码的服务能否选用该方法。** 禁止从方法名称、合班事实、选课记录、院校类型或相邻代码反推赋码。逐项应用时，必须另有主管统计机构对相同服务的书面判定，列明 CPC 版本、代码、对象、日期及排除专类的理由。该证据要求由本方法设定。缺失、对象错位或与交付事实不符时，不出具带此分类的结果。
+**本决定只回答已赋码的服务能否选用该方法。** 禁止从方法名称、合班事实、选课记录、院校类型或相邻代码反推赋码。逐项应用时，必须另有主管统计机构对相同服务的书面判定，列明 CPC 3.0、92590、判定对象、日期及排除 92520、92530、92540 等专类的理由。该证据要求由本方法设定。缺失、对象错位或与交付事实不符时，不出具带此分类的结果。
 
 ## 分类依据与前次暂缓
 
@@ -42,7 +42,9 @@ lastReviewedAt: "2026-12-14"
 
 ## 核查记录
 
-作者提交 `4050889a57010046a729c63dd3cf48db147fecfd`。以下两份记录对应同一组四文件 SHA-256。该方法处于候选状态，科学审定、翻译复审及发布另行办理。
+作者提交 `c837cafedfdc2f91a4de792c92fe0d21f0b4b139`。以下两份记录对应同一组四文件 SHA-256。该方法处于候选状态，科学审定、翻译复审及发布另行办理。
+
+[修订稿四文件](https://github.com/Candywangx/tiangong-lca-pcr/tree/c837cafedfdc2f91a4de792c92fe0d21f0b4b139/library/pcrs/community-social-and-personal-services/education-services/other-tertiary-education-services) · [复核记录](../reviews/cpc-seven-20261215/README.md) · [原决定与历史回执](https://github.com/Candywangx/tiangong-lca-pcr/blob/4c68bd6d4330a47abc6f35c227c7d2e86758cfd8/docs/adr/2026-12-14-cpc-92590-shared-tertiary-instruction.md)
 
 ```json
 {
@@ -52,17 +54,17 @@ lastReviewedAt: "2026-12-14"
     "pcr_path": "library/pcrs/community-social-and-personal-services/education-services/other-tertiary-education-services",
     "workspace": "current",
     "files": {
-      "manifest.yaml": "f00556cbbca0f5736f4779ddecd90e3a2ae8caf4b6d9d1efc37da55fe0279c5b",
-      "pcr.en-US.md": "2842d6e035c7fe8a2ed608ffc9dea87dee378a145d4c8d5050a41d3030ab3a9a",
-      "pcr.zh-CN.md": "90e26c0259e6cae431ddee23774f4c273a4bc5872db76e997436c938dc58e2f5",
-      "structured.yaml": "1a55e51e3c4dfd6a4c04d4e3aa29267a3e3cbc6d9dc766983e00af6f7efee793"
+      "manifest.yaml": "df93a347c008ae8242d22708d857a1452447ae81faf00f876d428d84420247f8",
+      "pcr.en-US.md": "f51650608c20bbad5b8ba743caa40f46738f1d33f1bb3539b73bbd2aafeebd5a",
+      "pcr.zh-CN.md": "e1c728e9a580ff279a3f247312c15b653478cf7728c1ec51deb72bd688aa6f41",
+      "structured.yaml": "edf9b1266a27f64e694e179be9be9c606030c21cdf6ba9cbc5d005bca43134b9"
     },
     "options": {
       "strict": true,
       "verify_uuids": true,
       "check_materials": true
     },
-    "commit_sha": "4050889a57010046a729c63dd3cf48db147fecfd"
+    "commit_sha": "c837cafedfdc2f91a4de792c92fe0d21f0b4b139"
   },
   "factual": {
     "schema_version": 1,
@@ -70,205 +72,301 @@ lastReviewedAt: "2026-12-14"
     "pcr_path": "library/pcrs/community-social-and-personal-services/education-services/other-tertiary-education-services",
     "workspace": "current",
     "files": {
-      "manifest.yaml": "f00556cbbca0f5736f4779ddecd90e3a2ae8caf4b6d9d1efc37da55fe0279c5b",
-      "pcr.en-US.md": "2842d6e035c7fe8a2ed608ffc9dea87dee378a145d4c8d5050a41d3030ab3a9a",
-      "pcr.zh-CN.md": "90e26c0259e6cae431ddee23774f4c273a4bc5872db76e997436c938dc58e2f5",
-      "structured.yaml": "1a55e51e3c4dfd6a4c04d4e3aa29267a3e3cbc6d9dc766983e00af6f7efee793"
+      "manifest.yaml": "df93a347c008ae8242d22708d857a1452447ae81faf00f876d428d84420247f8",
+      "pcr.en-US.md": "f51650608c20bbad5b8ba743caa40f46738f1d33f1bb3539b73bbd2aafeebd5a",
+      "pcr.zh-CN.md": "e1c728e9a580ff279a3f247312c15b653478cf7728c1ec51deb72bd688aa6f41",
+      "structured.yaml": "edf9b1266a27f64e694e179be9be9c606030c21cdf6ba9cbc5d005bca43134b9"
     },
-    "author_id": "codex-cpc-92590-controller",
-    "reviewer_id": "/root/review_88720",
+    "author_id": "codex-pr66-revision-controller",
+    "reviewer_id": "/root/verification",
     "conclusion": "pass",
     "dimensions": [
       {
         "id": "F01",
         "conclusion": "pass",
-        "finding": "The reference is one elapsed hour of accepted in-person teaching of a single combined class. H measures disjoint actual minutes with simultaneous eligible attendance from both pathways divided by 60. Registrations, academic credits and headcounts cannot substitute for teaching time.",
+        "finding": "先求当期实际合班时长 H，再按每小时归一。固定的 1 h 只在参考流和单位结果中使用，不能代替整期 H。",
         "evidence": [
           {
-            "pcr_pointer": "pcr.en-US.md:33-54,160-173,220,234,253",
+            "pcr_pointer": "pcr.en-US.md#L33-L46",
             "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/reference-unit",
-            "locator": "ILCD §7.4.2.6 I, printed pp. 200–201",
-            "observation": "The PCR chooses one hour as its reference quantity. It requires signed delivery and distinct eligible attendees from each pathway. Breaks, tests, setup, cancellations and uncovered periods are removed. Duplicate and conflicting intervals must be reconciled before summation."
+            "locator": "ilcd，JRC 2010 §7.4.2.6 I，印刷页 200–201，PDF 220–221",
+            "observation": "参考量应服务于所定义的功能。PCR 选课堂共同授课的实际小时，单个学生、选课号、学分和教师人数都不能充当小时乘数。"
           },
           {
-            "pcr_pointer": "pcr.en-US.md:43-45,54,165,234",
-            "source_ref": "tiangong:unitgroup:6a7100d5-6bfe-5fc4-90ca-ff048fe9cf4e",
-            "locator": "01.01.000, reference slot 0 and minute slot 2",
-            "observation": "Hour is the reference unit with value one. One minute equals 1/60 h. The service duration persists independently of instructor count."
+            "pcr_pointer": "pcr.en-US.md#L43-L45",
+            "source_ref": "tiangong:flowproperty:8f403f24-ce42-5081-a667-f8af0b830254@01.01.000",
+            "locator": "quantitativeReference.referenceToReferenceUnitGroup",
+            "observation": "时长属性直接关联 6a7100d5-6bfe-5fc4-90ca-ff048fe9cf4e 第 01.01.000 版。"
           },
           {
-            "pcr_pointer": "pcr.en-US.md:54-58,234-238,253-254",
+            "pcr_pointer": "pcr.en-US.md#L54",
+            "source_ref": "tiangong:unitgroup:6a7100d5-6bfe-5fc4-90ca-ff048fe9cf4e@01.01.000",
+            "locator": "quantitativeReference 与 units.unit 槽位 0 和 2",
+            "observation": "基准 h 的因子为 1，min 的因子为 0.016666666666666666。实际共同分钟只除以 60 一次。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L234",
+            "source_ref": "pcr.zh-CN.md",
+            "locator": "第 54、162–166、220、234、253 行",
+            "observation": "模拟 09:00–11:00，硕士全程，博士 09:15 起在场，10:00–10:15 休息，两个课号记录同一场。有效 105 − 15 = 90 分钟，H 为 1.5。只一人跨两类登记无法证明两名不同学生同时到课。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L238",
             "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/scaling",
-            "locator": "ILCD §7.4.2.9 I–II, printed p. 204",
-            "observation": "H must be positive. Each final attributed exchange in its stated unit is divided by H once. Multiplying back by H recovers the run total. Failed work remains in the numerator."
+            "locator": "ilcd，§7.4.2.9 I–II，印刷页 204，PDF 224",
+            "observation": "若全期归属购电 12 kWh，除以 H=1.5 后为每小时 8 kWh，乘回 H 得 12。零时长、缺少日志或跨场重叠未厘清须停算。"
           }
         ]
       },
       {
         "id": "F02",
         "conclusion": "pass",
-        "finding": "Stock and utility reconciliations preserve their own physical units. The paper balance distinguishes usable stock from takeaways, archives and discards. The site water account separately resolves sanitary effluent before allocation.",
+        "finding": "纸张领用、外退、内退和废纸转出有互斥口径。给排水分测，仪表缺失时仍须有独立闭合证据。",
         "evidence": [
           {
-            "pcr_pointer": "pcr.en-US.md:58,143-154,179-190,224-225,236,246",
-            "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/quality",
-            "locator": "ILCD §7.4.2.11 II.a–b and II.e, printed p. 211",
-            "observation": "Calibrated net paper issues include spoiled copies and exclude paper inside purchased printing. Unused returns leaving the account and closing stock must be disjoint to match documented dispositions. Stored waste is tracked to one handoff. Paper taken away cannot also count as site waste."
+            "pcr_pointer": "pcr.en-US.md#L224-L226",
+            "source_ref": "pcr.zh-CN.md",
+            "locator": "第 58、143、179、224–225、236 行",
+            "observation": "纸张示例为期初 10 kg、收货 4、外退 1、期末 5（含内退 2），净领用 8 kg。带走 5、归档 1、废弃 2 即闭合。再次扣内退会误得 6 kg。废纸暂存后移交只记一次。"
           },
           {
-            "pcr_pointer": "pcr.en-US.md:57,128,194,223,226,237",
-            "source_ref": "materials:7c2651138eed0a3c9ba5e9d05b4f57060f63b8b9cc6c56f55409bd04d71debca/wastewater",
-            "locator": "WU Vienna, Environmental Report 2022, PDF pp. 41–42, water and process water",
-            "observation": "The original distinguishes sources and uses with no sewer return. The rule checks incoming water against sanitary discharge, other outflows, losses and storage change over the same period, using measured components. Site purchases alone cannot establish discharge."
+            "pcr_pointer": "pcr.en-US.md#L226-L237",
+            "source_ref": "pcr.zh-CN.md",
+            "locator": "第 57、194、223、226、237、246 行",
+            "observation": "示例同期间自来水 12 m³，其他进水 1，其他出水 2，耗损 1，增储 1，推得排水 9 m³。只有无法直接计量且其他分量均实测时可这样推算，还要接收记录等独立证据。回代原式不足。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L244-L246",
+            "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/quality",
+            "locator": "ilcd，§7.4.2.11 I–II，印刷页 211，PDF 231",
+            "observation": "原文要求完整性和异常核对。成稿将计量不确定性与预设容差关联，遗漏观测不按零处理。"
           }
         ]
       },
       {
         "id": "F03",
         "conclusion": "pass",
-        "finding": "A single run supplies one joint service. Physical allocation applies after subdivision and includes preparation, common facilities, idle time and closure. Home programmes cannot each claim the entire shared service.",
+        "finding": "共同授课只交付一次。逐期扣尽专用读数后分配剩余公用负荷，完整核对所有受益者，防止两个课程各认领全额。",
         "evidence": [
           {
-            "pcr_pointer": "pcr.en-US.md:67-71,77-78,98,113,211-212,221-228,245",
+            "pcr_pointer": "pcr.en-US.md#L211-L212",
             "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/subdivision",
-            "locator": "ILCD §7.9.2 I–II.b, printed p. 256",
-            "observation": "Meters, circuits, zones and periods separate direct and shared use. Site services and external purchases are reconciled before linking. The electricity account carries local pumps once, and measured district heat stays separate."
+            "locator": "ilcd，§7.9.2 I–II.b，印刷页 256，PDF 276",
+            "observation": "先分表、分区、分时段。不得既加场地套餐又加设施电表。未成功授课时的相关待机负荷保留在本期。"
           },
           {
-            "pcr_pointer": "pcr.en-US.md:211-212,227,235,254",
+            "pcr_pointer": "pcr.en-US.md#L235",
             "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/physical-causality",
-            "locator": "ILCD §7.9.3 III.a, printed p. 266",
-            "observation": "All dedicated loads are removed once. A positive residual needs a positive sum of verified physical drivers, bounded shares totaling one and reconciliation to the original pool. Zero residual leaves dedicated amounts alone. Shared claims require causal evidence and one event key."
+            "locator": "ilcd，§7.9.3 III.a，印刷页 266，PDF 286",
+            "observation": "合适的驱动须解释具体交换。供热需求和用水器具需各自验证，不能以相同学分、收费或人数比例通分。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L235-L238",
+            "source_ref": "pcr.zh-CN.md",
+            "locator": "第 211–212、227、235、238 和 254 行",
+            "observation": "实测 100 kWh，专用本班 10、他方 30，余 60。有效驱动量比 1:3 时分得 25 和 75，总和 100。若总量正好 40 则不再分摊。正余量无有效分母或两项目各报全额均应失败。"
           }
         ]
       },
       {
         "id": "F04",
         "conclusion": "pass",
-        "finding": "A narrower methodology is supportable only for the separately supplied teaching block with the specified written statistical determination. The evidence establishes degree-linked common instruction as a plausible service and supplies no assignment to any actual run. A mixed class, a non-awarding centre or the numerical order of categories alone cannot establish 92590.",
+        "finding": "依据原文只能核到教育服务及层级范围。是否适用 92590 须有主管统计机构对这项独立教学供应的书面理由。合班、课程代码、历史人数与学校决定均不能自行完成归类。",
         "evidence": [
           {
-            "pcr_pointer": "manifest.yaml#classification_refs",
-            "source_ref": "materials:5eefa1d2bb2b13b8f2e4f08b1b6050e3e1b3696daa615436d9e3feb2f30d64f3/other-tertiary-web",
-            "locator": "UNSD CPC 3.0, 9259 and 92590 explanatory note, mirrored in printed p. 843, PDF 844",
-            "observation": "The category covers other tertiary services leading toward first, second or doctoral qualifications at ISCED 6–8. The proposed profile limits itself to approved 7 and 8 pathways and one independently commissioned joint instructional obligation. The explanatory note assigns no particular course."
-          },
-          {
-            "pcr_pointer": "pcr.en-US.md:13-24,68,75-76,252",
-            "source_ref": "materials:28f7ad2fe29f691ba7e4ca9be73f4e2e6528b723806fe5d073d9766ed67f0308/degree-programmes",
-            "locator": "CPC 3.0, printed pp. 841–843, PDF 842–844, 92511–92540",
-            "observation": "Short cycles are level 5. The degree-specific programme descriptions distinguish 92520 at level 6, 92530 at level 7 and 92540 at level 8. The external common delivery must be distinguished from each home programme and any two independently supplied courses."
-          },
-          {
-            "pcr_pointer": "pcr.en-US.md:22,46,75,244,252,263",
+            "pcr_pointer": "pcr.en-US.md#L75",
             "source_ref": "materials:28f7ad2fe29f691ba7e4ca9be73f4e2e6528b723806fe5d073d9766ed67f0308/service-rules",
-            "locator": "CPC 3.0, paragraphs 52–56, PDF 28–29 and paragraph 86, PDF 34",
-            "observation": "Specificity at the same level and applicable essential character precede any numerical tie-break among equally meritorious categories. The closest-service rule is the remaining fallback. The PCR requires a reasoned written decision for this supply and withholds classification for absent or conflicting evidence. That safeguard is a PCR condition."
+            "locator": "cpc3，UNSD CPC 3.0，2026 年 10 月预编辑版，第 52–56 段，PDF 28–29",
+            "observation": "按同层级比较，先审具体性，复合服务适用时判断本质特征。按编号顺序的规则有同等适格等前提，不能单凭编号选剩余类。"
           },
           {
-            "pcr_pointer": "pcr.en-US.md:23-24,75-78,252",
+            "pcr_pointer": "pcr.en-US.md#L75-L76",
+            "source_ref": "materials:28f7ad2fe29f691ba7e4ca9be73f4e2e6528b723806fe5d073d9766ed67f0308/isced",
+            "locator": "cpc3，第 86 段，PDF 34",
+            "observation": "教育分类联系 ISCED 2011。学位路径有教育层级，独立教学供应还须单独辨别。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L24",
+            "source_ref": "materials:28f7ad2fe29f691ba7e4ca9be73f4e2e6528b723806fe5d073d9766ed67f0308/short-cycle",
+            "locator": "cpc3，印刷页 841，PDF 842，92511、92512",
+            "observation": "普通和职业短周期均列为 ISCED 5。可衔接后续课程这一点不足以纳入本方法。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L75",
+            "source_ref": "materials:28f7ad2fe29f691ba7e4ca9be73f4e2e6528b723806fe5d073d9766ed67f0308/degree-programmes",
+            "locator": "cpc3，印刷页 842–843，PDF 843–844，92520、92530、92540",
+            "observation": "三项分别涉及第 6、7、8 级学位项目。判定文件应明确解释本次独立服务为何不适用这些专类。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L22-L24",
+            "source_ref": "materials:28f7ad2fe29f691ba7e4ca9be73f4e2e6528b723806fe5d073d9766ed67f0308/other-tertiary",
+            "locator": "cpc3，印刷页 843，PDF 844，92590",
+            "observation": "解释列出通向第一、第二学位或博士资格的其他高等教育服务。本方法只取具有两条事先获批的 7、8 级路径且获判定的共同面授。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L75-L78",
             "source_ref": "materials:28f7ad2fe29f691ba7e4ca9be73f4e2e6528b723806fe5d073d9766ed67f0308/other-training",
-            "locator": "CPC 3.0, printed p. 844, PDF 845, 92919 and 92920",
-            "observation": "Other training includes education undefinable by level. Educational support covers non-instructional activities such as tests or exchange organisation. The rule requires actual academic instruction and both level links, and excludes separate support services."
+            "locator": "cpc3，印刷页 844，PDF 845，92919、92920",
+            "observation": "无法定义层级的教育、非教学支持、单独测试及组织交换各有区分，不能据此推断实际共同教学。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L252",
+            "source_ref": "materials:5eefa1d2bb2b13b8f2e4f08b1b6050e3e1b3696daa615436d9e3feb2f30d64f3/other-tertiary-web",
+            "locator": "other，UNSD CPC 3.0 92590 网页层级与解释说明",
+            "observation": "网页同样列明第 6 至 8 级及学位联系，没有为某个课程或机构赋码。两门独立课程共用教室即使有两类学生同场也不能通过。"
           }
         ]
       },
       {
         "id": "F05",
         "conclusion": "pass",
-        "finding": "The original institutional, educational and campus records support the limited claims made. Neither a schedule nor a historical examination table establishes actual joint minutes, the commission or an official product code. The site examples provide no transferred intensity.",
+        "finding": "逐条核对机构角色、两类入学要求、联合授课安排和历史考试记录。校园报告仅支持识别可能的交换，计量数值不跨机构使用。",
         "evidence": [
           {
-            "pcr_pointer": "pcr.en-US.md:13,76,274",
+            "pcr_pointer": "pcr.en-US.md#L13-L15",
             "source_ref": "materials:54b6bd5e2fa58a381b10c68105e18799c9ea959b03f66708806789ebb21b202e/supplement",
-            "locator": "Norwegian State Ownership Report 2017, PDF p. 115, UNIS first column",
-            "observation": "The centre offers university-level supplementary studies that may count toward degrees. The passage supplies no terms of a current external teaching commission."
+            "locator": "centre，挪威主管部门 The State Ownership Report 2017，PDF 115，UNIS 首栏",
+            "observation": "该中心的大学层次课程补充学位项目，不能据此证明某一外部委托合同、交付验收或统计分类。"
           },
           {
-            "pcr_pointer": "pcr.en-US.md:13-15,76,275",
+            "pcr_pointer": "pcr.en-US.md#L76",
             "source_ref": "materials:5fdc262904e2a8809df7273ea7961aaef9486fbd73e94ce1cee21e70523129d5/degree-link",
-            "locator": "UNIS study regulations, Transcripts and certificates and UNIS courses as part of your university education",
-            "observation": "The centre disclaims programme and degree accreditation and directs incorporation questions to the home institution. The PCR independently requires advance confirmation of both degree pathways."
+            "locator": "study，UNIS Regulations，Transcripts and certificates 及 UNIS courses as part of your university education",
+            "observation": "中心不授予学位，计入学位需联系学生所在大学。对外国学生，原文为建议事先获批。对两个路径均强制事先确认是本方法更严的准入条件。"
           },
           {
-            "pcr_pointer": "pcr.en-US.md:15,76,276",
+            "pcr_pointer": "pcr.en-US.md#L76",
+            "source_ref": "materials:04300c4e1715461a882caa25785444121d74036c1b229a0acbca74e8c0fe164c/master-entry",
+            "locator": "masters，UNIS AT-301，Course requirements",
+            "observation": "须已注册相关硕士项目。课程准入描述不证明某一期任何一名学生实际在场。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L15",
             "source_ref": "materials:04300c4e1715461a882caa25785444121d74036c1b229a0acbca74e8c0fe164c/master-activities",
-            "locator": "UNIS AT-301, Course requirements and Learning activities",
-            "observation": "The page requires relevant master enrolment and describes combined delivery with AT-801. Planned lecture and seminar time also appears in the companion course and cannot be counted twice."
+            "locator": "masters，AT-301，Learning activities 与 Total lecture and seminar hours",
+            "observation": "计划与 AT-801 合开，列有讲座、研讨、野外活动。摘要中的 50 小时仅为计划，不能直接充 H。"
           },
           {
-            "pcr_pointer": "pcr.en-US.md:15,76,78,277",
+            "pcr_pointer": "pcr.en-US.md#L76",
+            "source_ref": "materials:23af79fe82993f9f9ef776f67a8c55aa0cede9872ffff684c7e764c71d55c993/phd-entry",
+            "locator": "doctoral，UNIS AT-801，Course requirements",
+            "observation": "要求相关博士项目注册。仅看课程编号或前置知识无法核实博士路径实际到课。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L78",
             "source_ref": "materials:23af79fe82993f9f9ef776f67a8c55aa0cede9872ffff684c7e764c71d55c993/phd-activities",
-            "locator": "UNIS AT-801, Course requirements, Learning activities and Evaluation",
-            "observation": "The doctoral page reciprocally names AT-301, requires PhD enrolment and includes field activities and individual assessment. The PCR limits the common block to eligible classroom delivery."
+            "locator": "doctoral，AT-801，Learning activities、Evaluation 和 Total lecture and seminar hours",
+            "observation": "能够反向确认与 AT-301 组合授课，也含野外及考核活动。相同的 50 小时计划不能相加为 100 授课小时。"
           },
           {
-            "pcr_pointer": "pcr.en-US.md:15,252,278",
+            "pcr_pointer": "pcr.en-US.md#L15",
             "source_ref": "materials:9ded300a496dcbd83f7d03e6dba2ca9c4f32d38c76485278e5247814c3de7578/enrolments",
-            "locator": "UNIS Student- and Education Statistics 2021, PDF p. 29, Table 9, AT-301 and AT-801 rows and footnote",
-            "observation": "The table records separate examination participation and a combined filling measure for shared teaching. It supplies no interval attendance log or statistical classification."
+            "locator": "stats，UNIS Student- and Education Statistics 2021，原始 PDF 29，表 9，AT-301 与 AT-801 及表下注释",
+            "observation": "参加考试者分别 11、2，合班填充率 65% 与 13/20 一致。该表无法证明共同到课区间、交付或验收。"
           },
           {
-            "pcr_pointer": "pcr.en-US.md:56,117,238,282",
+            "pcr_pointer": "pcr.en-US.md#L77",
+            "source_ref": "materials:7c2651138eed0a3c9ba5e9d05b4f57060f63b8b9cc6c56f55409bd04d71debca/classrooms",
+            "locator": "campus，WU Vienna Environmental Report 2022，PDF 32，Lecture halls",
+            "observation": "报告描述校园讲堂，足以提示教室运营相关消耗。没有为受审课程指明教室或用量。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L143-L154",
+            "source_ref": "materials:7c2651138eed0a3c9ba5e9d05b4f57060f63b8b9cc6c56f55409bd04d71debca/utilities",
+            "locator": "campus，WU 2022，PDF 35，环境关键数据表",
+            "observation": "表内复印纸和废纸统计口径不同，废纸含纸板。不能把该校园汇总质量当本课程纯废纸移交。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L113-L124",
+            "source_ref": "materials:7c2651138eed0a3c9ba5e9d05b4f57060f63b8b9cc6c56f55409bd04d71debca/energy",
+            "locator": "campus，WU 2022，PDF 36，Energy consumption and sources",
+            "observation": "购电、区域热和燃料分列。只有实际采用相符供应边界才可建账，不能把含其他能源的全校数据直接转入合班。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L128-L139",
+            "source_ref": "materials:7c2651138eed0a3c9ba5e9d05b4f57060f63b8b9cc6c56f55409bd04d71debca/water",
+            "locator": "campus，WU 2022，PDF 41，Water supply",
+            "observation": "原报告含市政供水及另一水源。自来水卡仅收相符的市政交付量，其他进水须另核。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L194-L205",
+            "source_ref": "materials:7c2651138eed0a3c9ba5e9d05b4f57060f63b8b9cc6c56f55409bd04d71debca/wastewater",
+            "locator": "campus，WU 2022，PDF 42，Water use and wastewater",
+            "observation": "报告列举灌溉等不会全部进入污水系统的用途。给排水不能直接等量，移交外的处理另外衔接。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L71-L78",
+            "source_ref": "materials:106e71db5b315c37d19bdadd683ded5ec8e798b636894bc57a4f81f4a6681125/heat",
+            "locator": "green，UNIS Green strategy，Operational footprint",
+            "observation": "供暖负荷及差旅分述。仅据此筛查影响和披露排除，不能确定某一授课点供热方案或数值。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L56",
             "source_ref": "materials:1f5a8cf5d36c35929a5e63c36821db6b25c82b6974510821f93e5fffd1b1ebc0/kwh-to-mj",
-            "locator": "NIST SP 811, Appendix B.9, Energy, kilowatt hour to megajoule",
-            "observation": "The stated factor 3.6 E+00 supports one thermal kWh to 3.6 MJ conversion. Grid imports remain in kWh and the heat calculation applies no additional efficiency factor."
+            "locator": "nist，NIST SP 811 附录 B.9，Energy 表 kilowatt hour 到 megajoule 行",
+            "observation": "表列 3.6 E+00。试算热表 5 kWh 对应 18 MJ，若 H=1.5 则为 12 MJ/h，电力仍按 kWh，热量不再按效率折算。"
           }
         ]
       },
       {
         "id": "F06",
         "conclusion": "pass",
-        "finding": "The hour and mass references and the one assigned waste flow match their native identities. Six flow identities including the teaching service remain explicitly pending. A real site must verify utilities and transfer conditions before exchange linking.",
+        "finding": "逐卡核对供电、供热、供水、纸张、教学、废纸、排水。只有未指定品级废纸已绑定交换 UUID，其余六个原生流仍待适配。",
         "evidence": [
           {
-            "pcr_pointer": "pcr.en-US.md:43-45,162-166",
-            "source_ref": "tiangong:flowproperty:8f403f24-ce42-5081-a667-f8af0b830254",
-            "locator": "01.01.000, quantitative reference to 6a7100d5-6bfe-5fc4-90ca-ff048fe9cf4e 01.01.000",
-            "observation": "The published duration property supports time-denominated services. It supplies an hour basis while the specific teaching flow remains unresolved."
+            "pcr_pointer": "pcr.en-US.md#L179-L190",
+            "source_ref": "tiangong:flow:f140a5a2-5318-4d06-956f-a87b9c6fda25@03.00.004",
+            "locator": "flowInformation.name、classification 3924 及 flowProperties 槽位 0",
+            "observation": "直读名称为 waste paper (unspecified) 与废纸（未指定），质量基准。只用于分类移交且品级未指定的废纸。学生带走的材料、讲义纸投入和混合垃圾均不能共用。"
           },
           {
-            "pcr_pointer": "pcr.en-US.md:146,177-190",
-            "source_ref": "tiangong:flow:f140a5a2-5318-4d06-956f-a87b9c6fda25",
-            "locator": "03.00.004, Waste flow, reference property slot 0",
-            "observation": "The record describes unspecified waste paper. Mass 93a60a56-a3c8-11da-a746-0800200b9a66 03.00.003 references unit group 93a60a57-a4c8-11da-a746-0800200c9a66 with kg in slot 0. The assigned use excludes known grades, mixed refuse and outgoing handouts."
+            "pcr_pointer": "pcr.en-US.md#L146",
+            "source_ref": "tiangong:flowproperty:93a60a56-a3c8-11da-a746-0800200b9a66@03.00.003",
+            "locator": "quantitativeReference.referenceToReferenceUnitGroup",
+            "observation": "质量属性关联单位组 93a60a57-a4c8-11da-a746-0800200c9a66 第 03.00.003 版。属性相同不能把新纸输入和废纸输出当成同一流。"
           },
           {
-            "pcr_pointer": "pcr.en-US.md:71,77-78,90-154,279",
-            "source_ref": "materials:7c2651138eed0a3c9ba5e9d05b4f57060f63b8b9cc6c56f55409bd04d71debca/utilities",
-            "locator": "WU Vienna Environmental Report 2022, PDF pp. 32, 35–36 and 41–42",
-            "observation": "The report documents teaching spaces, electricity, district heating, water, paper and waste. Its emergency generators, well water and paper totals including cardboard prevent direct substitution for this selected supply profile."
+            "pcr_pointer": "pcr.en-US.md#L182",
+            "source_ref": "tiangong:unitgroup:93a60a57-a4c8-11da-a746-0800200c9a66@03.00.003",
+            "locator": "quantitativeReference 与 units.unit[0]",
+            "observation": "基准 kg，因子 1。纸张净重需去皮、保持含湿口径相容，不能用张数照搬质量。"
           },
           {
-            "pcr_pointer": "pcr.en-US.md:71,77,113,280",
-            "source_ref": "materials:106e71db5b315c37d19bdadd683ded5ec8e798b636894bc57a4f81f4a6681125/heat",
-            "locator": "UNIS Green strategy, Operational footprint, heating and travel",
-            "observation": "Heating and travel warrant separate screening. The publication determines no specific heat network for the assessed run."
+            "pcr_pointer": "pcr.en-US.md#L98-L205",
+            "source_ref": "manifest.yaml",
+            "locator": "review_metadata.unresolved.inventory_flow_uuids、reference_flow_identity 和 unresolved_quantity_ranges",
+            "observation": "电力、区域热、自来水、讲义纸、共同授课、污水均缺 flow_ref，与六项待匹配条目逐一相符。五项用量范围需本期数据。课时属性不证明服务流已确认。"
           }
         ]
       },
       {
         "id": "F07",
         "conclusion": "pass",
-        "finding": "The English and Chinese rules preserve the written-decision condition, separate external supply, shared attendance, exclusions and units across all seven inventory rows, nine protocols and five calculations. Both restrict the result to provider operations.",
+        "finding": "双语与 guidance 都保留主管统计机构的书面判定、双路径事先获批、各卡适用性、实际 H 和守恒约束。未发现可凭网页自动归类的通道。",
         "evidence": [
           {
-            "pcr_pointer": "pcr.en-US.md:13-48,75-78,244,252,260-266",
+            "pcr_pointer": "pcr.en-US.md#L75-L78",
             "source_ref": "pcr.zh-CN.md",
-            "locator": "Sections 1–5 and 8–10, especially lines 22, 46, 75, 252 and 264",
-            "observation": "Both require an exact decision distinguishing the specific levels and withhold a classified result if that decision is missing. The Chinese metadata clause incorporates decision scope via all required qualifiers at line 46."
+            "locator": "第 22、46、75–78、244 和 252–264 行",
+            "observation": "两版均要求相同独立教学供应、判定范围、委托验收和事先认可。中文第 264 行的全部限定信息通过第 46 行包含判定范围。只供该期 secondary_dataset 使用。"
           },
           {
-            "pcr_pointer": "pcr.en-US.md:54-58,90-205,211-254",
-            "source_ref": "pcr.zh-CN.md",
-            "locator": "Sections 4 and 6–9, in particular lines 162, 179 and 234–238",
-            "observation": "Both texts count overlapping course codes once, require simultaneous distinct attendance, keep heat and electricity units separate, reconcile stocks and water volumes, and divide each attributed exchange by H exactly once."
-          },
-          {
-            "pcr_pointer": "pcr.en-US.md:22,43-46,96-205,220-238",
+            "pcr_pointer": "pcr.en-US.md#L220-L254",
             "source_ref": "structured.yaml",
-            "locator": "product_category_identity, reference_flow_definition, process_inventory and dataset_production",
-            "observation": "The projection retains the written-decision restriction, duration UUID, hour unit and common event logic. The six unbound rows agree with manifest review metadata."
+            "locator": "第 18–49、304–523 行，实际 guidance 的 system_boundary、production_guidance、validation_rules 及 published_dataset_profile",
+            "observation": "直接读到 decision、supply 和 scope_check。joint_hours.output 为当期 H 小时，cp_sewer 要求独立资料验证，paper_check 只在期末计入内部退库结存。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L98-L205",
+            "source_ref": "structured.yaml",
+            "locator": "第 129–289、304–482、524–568 行，对照双语第 98–205、220–238、272–282 行",
+            "observation": "七张流卡、九个采集协议、十一项来源均能逐项回指。UUID 与协议标识在双语中的出现次数一致，手核过每张卡的方向、单位和按 H 的计量。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L260-L266",
+            "source_ref": "manifest.yaml",
+            "locator": "status、content_maturity、classification_refs、review_metadata",
+            "observation": "三方比对作者提交字节、工作树和机器章摘要相同。candidate 且方法审查 pending，narrower 只说明适用子集，未核实任何具体授课交易。"
           }
         ]
       }

@@ -19,7 +19,7 @@ lastReviewedAt: "2026-12-14"
 
 本次接受的服务从客户提供成品伞布和全新预装伞架开始，覆盖裁剪、缝制、装配和整伞功能检查，止于手动直杆雨伞首次验收并交还。客户始终拥有两项主要投入、在制品及成品，并另付加工费。每把验收通过且交还的整伞计一件服务。合格品净质量只用于核对保管账，不增加服务数量或第二份产品供应。
 
-[2026-12-02 的撤回决定](2026-12-01-cpc-services-part-2-accepted-mappings.md#cpc-88909)继续适用于[分体式机织遮阳伞替换伞面](../../library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/other-manufacturing-services-n-e-c/pcr.zh-CN.md)。原记录、原 ID 和 `manual_review` 状态均保留。分体交付不符合新方法，即使伞架随货发运也须排除未装配的订单。新方法需独立核对伞架、配件、整伞开合及交还，不能沿用按分体伞面放行的参考流。库中已有的[手动折叠伞产品方法](../../library/pcrs/other-transportable-goods-except-metal-products-machinery-and-equipment/furniture-other-transportable-goods-n-e-c/umbrellas-sun-umbrellas-walking-sticks-seat-sticks-whips-riding-crops-and-the-like/pcr.en-US.md)和[自动开伞直杆伞架产品方法](../../library/pcrs/other-transportable-goods-except-metal-products-machinery-and-equipment/furniture-other-transportable-goods-n-e-c/parts-trimmings-and-accessories-of-umbrellas-sun-umbrellas-walking-sticks-seat-sticks-w-93a9667b/pcr.en-US.md)也不能替代客户持有实物所有权的整伞加工服务。原 88215 映射保持不变。
+[2026-12-02 的撤回决定](https://github.com/Candywangx/tiangong-lca-pcr/blob/4c68bd6d4330a47abc6f35c227c7d2e86758cfd8/docs/adr/2026-12-01-cpc-services-part-2-accepted-mappings.md#cpc-88909)继续适用于[分体式机织遮阳伞替换伞面](../../library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/other-manufacturing-services-n-e-c/pcr.zh-CN.md)。原记录、原 ID 和 `manual_review` 状态均保留。分体交付不符合新方法，即使伞架随货发运也须排除未装配的订单。新方法需独立核对伞架、配件、整伞开合及交还，不能沿用按分体伞面放行的参考流。库中已有的[手动折叠伞产品方法](../../library/pcrs/other-transportable-goods-except-metal-products-machinery-and-equipment/furniture-other-transportable-goods-n-e-c/umbrellas-sun-umbrellas-walking-sticks-seat-sticks-whips-riding-crops-and-the-like/pcr.en-US.md)和[自动开伞直杆伞架产品方法](../../library/pcrs/other-transportable-goods-except-metal-products-machinery-and-equipment/furniture-other-transportable-goods-n-e-c/parts-trimmings-and-accessories-of-umbrellas-sun-umbrellas-walking-sticks-seat-sticks-w-93a9667b/pcr.en-US.md)也不能替代客户持有实物所有权的整伞加工服务。原 88215 映射保持不变。
 
 ## 分类依据
 
@@ -39,9 +39,11 @@ CPC 3.0 印刷第 452 页的 38921、38922 及[世界海关组织 HS 2022 第 66
 
 首轮审阅指出电表采集可能漏掉收料和放行后废物移交的用电，英文装入件数核对也未明确限定合格交还的整伞。修订后，中英文均覆盖从收料至批次结清的全部可归属时段，并把不合格件及返工更换件分开核对。
 
-本地作者提交 `d7ca88419dee20510949970119bcdff1212655c8` 的四文件 SHA-256 同时绑定下列机器校验和独立事实审阅。11 个清单行中，电力和涤纶裁剪废料限于已核实的适用条件，其他 9 行含参考服务待匹配原生流。严格检查保留 5 条数量范围提示。服务量按定义固定，其余实物量按批次实测。
+修订作者提交 `68a891627f54add9ed21d574d5f8908c1642b1ad` 的四文件 SHA-256 同时绑定下列机器校验和独立事实审阅。11 个清单行中，电力和涤纶裁剪废料限于已核实的适用条件，其他 9 行含参考服务待匹配原生流。严格检查保留 5 条数量范围提示。服务量按定义固定，其余实物量按批次实测。
 
 方法状态为 `candidate / authored_methodology`，中文为 `aligned`。科学审定、翻译批准、实际订单核验和发布另行完成。
+
+[修订稿四文件](https://github.com/Candywangx/tiangong-lca-pcr/tree/68a891627f54add9ed21d574d5f8908c1642b1ad/library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/manual-rain-umbrella-toll-manufacturing) · [复核记录](../reviews/cpc-seven-20261215/README.md) · [原决定与历史回执](https://github.com/Candywangx/tiangong-lca-pcr/blob/4c68bd6d4330a47abc6f35c227c7d2e86758cfd8/docs/adr/2026-12-14-cpc-88909-manual-rain-umbrella-service.md)
 
 ```json
 {
@@ -51,17 +53,17 @@ CPC 3.0 印刷第 452 页的 38921、38922 及[世界海关组织 HS 2022 第 66
     "pcr_path": "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/manual-rain-umbrella-toll-manufacturing",
     "workspace": "current",
     "files": {
-      "manifest.yaml": "1b11d049a91f9b764eed208ef5c320ee60668e44a9871716a3ef28ded77e2cc7",
-      "pcr.en-US.md": "7bc359e98198029751d700cf7eb24df06c215b1a04b6add7b6a82e349f924017",
-      "pcr.zh-CN.md": "6f26b36d4deda94044dc65fa797121fd022ff0d57b6c14cb5fba7cd40249745f",
-      "structured.yaml": "d45c6068783bc7d76978282c122526e4f38de1db18123c1ae11ed026c8c2fabc"
+      "manifest.yaml": "baf768ea22647348005baded8466be049304743daa88c924a4711e55cd4a21a3",
+      "pcr.en-US.md": "42ccaf3aceb49c40e0bab2bf1015b3b5f5214ad1babb5b8ea19a78341dd68180",
+      "pcr.zh-CN.md": "d2972f2fb8596b9cfc40b0a4fb0f3e35c48a855ea2a52aad7cabf3d941af5e7d",
+      "structured.yaml": "4c3cc697487403ea260695c93cb528adc3ba7c79bfc67f8094836a34062e129f"
     },
     "options": {
       "strict": true,
       "verify_uuids": true,
       "check_materials": true
     },
-    "commit_sha": "d7ca88419dee20510949970119bcdff1212655c8"
+    "commit_sha": "68a891627f54add9ed21d574d5f8908c1642b1ad"
   },
   "factual": {
     "schema_version": 1,
@@ -69,199 +71,199 @@ CPC 3.0 印刷第 452 页的 38921、38922 及[世界海关组织 HS 2022 第 66
     "pcr_path": "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/manual-rain-umbrella-toll-manufacturing",
     "workspace": "current",
     "files": {
-      "manifest.yaml": "1b11d049a91f9b764eed208ef5c320ee60668e44a9871716a3ef28ded77e2cc7",
-      "pcr.en-US.md": "7bc359e98198029751d700cf7eb24df06c215b1a04b6add7b6a82e349f924017",
-      "pcr.zh-CN.md": "6f26b36d4deda94044dc65fa797121fd022ff0d57b6c14cb5fba7cd40249745f",
-      "structured.yaml": "d45c6068783bc7d76978282c122526e4f38de1db18123c1ae11ed026c8c2fabc"
+      "manifest.yaml": "baf768ea22647348005baded8466be049304743daa88c924a4711e55cd4a21a3",
+      "pcr.en-US.md": "42ccaf3aceb49c40e0bab2bf1015b3b5f5214ad1babb5b8ea19a78341dd68180",
+      "pcr.zh-CN.md": "d2972f2fb8596b9cfc40b0a4fb0f3e35c48a855ea2a52aad7cabf3d941af5e7d",
+      "structured.yaml": "4c3cc697487403ea260695c93cb528adc3ba7c79bfc67f8094836a34062e129f"
     },
-    "author_id": "codex-cpc-88909-controller",
-    "reviewer_id": "/root/review_88720",
+    "author_id": "codex-pr66-revision-controller",
+    "reviewer_id": "/root/sources",
     "conclusion": "pass",
     "dimensions": [
       {
         "id": "F01",
         "conclusion": "pass",
-        "finding": "One item covers a single conversion service for a complete working manual umbrella at its first accepted physical handback. Lot closure includes waste transfer and stock reconciliation. The distinct accepted count N remains fixed through retries and waste handling.",
+        "finding": "The denominator now returns N accepted handbacks for the entire closed lot. Only the service card fixes the normalized amount at one.",
         "evidence": [
           {
-            "pcr_pointer": "pcr.en-US.md:33-56,203-231,278,288",
+            "pcr_pointer": "pcr.en-US.md#L33-L56",
             "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/reference-unit",
-            "locator": "ILCD §7.4.2.6 I, printed pp. 200–201",
-            "observation": "The sole reference service uses a quantity of one. The separate physical return records unpackaged kg for custody. The measurement rule requires calibrated weighing with one tare deduction and recorded moisture conditions."
+            "locator": "ILCD §7.4.2.6 I, printed pp. 200–201. Compare service L203–216 and handback L218–231.",
+            "observation": "The application uses one distinct accepted return of a working umbrella. Repeat tests, split invoices and the mass of the unpackaged article supply no second service count."
           },
           {
-            "pcr_pointer": "pcr.en-US.md:54-56,175,288-292,308",
+            "pcr_pointer": "pcr.en-US.md#L288-L291",
             "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/scaling",
-            "locator": "ILCD §7.4.2.9 I–II, printed p. 204",
-            "observation": "The calculation withholds results for an open lot or zero N. Net issues, physical returns, waste and attributed energy each scale once by positive integer N. The signed mass check stays at lot scale."
+            "locator": "ILCD §7.4.2.9 I–II, printed p. 204. Compare structured.yaml L423–439.",
+            "observation": "Ten accepted returns give denominator 10. A hypothetical 5 kg net issue gives 0.5 kg per service. The output no longer suggests dividing the whole lot by 1. Unresolved release or zero N blocks the result."
           },
           {
-            "pcr_pointer": "pcr.en-US.md:43-45,208-209",
-            "source_ref": "tiangong:flowproperty:01846770-4cfe-4a25-8ad9-919d8d378345",
-            "locator": "03.00.004, reference unit group 5beb6eed-33a9-47b8-9ede-1dfe8f679159 03.00.003, slot 0",
-            "observation": "The item count property resolves to Item(s) with factor 1. The physical goods mass cannot serve as the reference service identity."
+            "pcr_pointer": "pcr.en-US.md#L43-L45",
+            "source_ref": "tiangong:unitgroup:5beb6eed-33a9-47b8-9ede-1dfe8f679159",
+            "locator": "03.00.003 reference unit 0, linked from item property 01846770-4cfe-4a25-8ad9-919d8d378345 03.00.004",
+            "observation": "Unit 0 is Item(s), factor one. The reference counts individual accepted conversions, with the underlying service UUID still open."
           }
         ]
       },
       {
         "id": "F02",
         "conclusion": "pass",
-        "finding": "Each material has a net stock account. The revised count check separates accepted fitted contents from rejected and replacement parts, while the lot retains consumed materials from failed work.",
+        "finding": "The stock and mass equations keep usable returns, rejected articles, separated waste and installed parts distinct. A non-waste reject must be recorded even though it adds nothing to N.",
         "evidence": [
           {
-            "pcr_pointer": "pcr.en-US.md:64-68,88,96,126,186,237-256,279-282,289-299",
+            "pcr_pointer": "pcr.en-US.md#L75-L88",
             "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/quality",
-            "locator": "ILCD §7.4.2.11 II.a–b and II.e, printed p. 211",
-            "observation": "Opening usable stock plus receipts less unused returns and usable closing stock deducts reusable remnants once. Unpacked accepted contents, outgoing packaging, returned rejects, waste and mass releases have disjoint exits. The actual mixed waste stream replaces both segregated rows when applicable. Each discrepancy requires explanation or investigation."
+            "locator": "ILCD §7.4.2.11 I, II.a–b and II.e, printed p. 211. Compare cp_balance L282, net_issue L289 and mass_check L292.",
+            "observation": "For test inputs of 1 kg opening, 10 kg receipts, 2 kg returned unused and 1 kg closing, Q is 8 kg. With 7 kg in accepted articles, 0.5 kg in non-waste rejects and 0.5 kg in waste the balance closes. A second deduction of the 2 kg return would introduce an error."
           },
           {
-            "pcr_pointer": "pcr.en-US.md:111,141,156,282,292",
+            "pcr_pointer": "pcr.en-US.md#L141-L156",
             "source_ref": "materials:9068fba645eee1838c0fb8e0263f9bc1263cb0b3863f2c9adcb091149ac18de9/assembly",
-            "locator": "Etin, Umbrella tips install and Handle install",
-            "observation": "One fitted tip per rib supports the approved model count. Accepted handbacks require N frames, N handles and N times the approved rib count in tips. Rejects and replacements have their own records and cannot inflate these installed counts."
+            "locator": "Etin, Umbrella tips install and Handle install. Compare L292.",
+            "observation": "One tip per rib supports the count check. A test lot of ten accepted eight-rib umbrellas has 80 fitted tips even if two extra tips failed during rework. The issues ledger retains the failures."
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L235-L263",
+            "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/quality",
+            "locator": "ILCD §7.4.2.11 II.a and II.d, printed p. 211",
+            "observation": "Offcuts and thread ends require separate measurements where separately discarded. One mixed transfer replaces the two affected entries. Missing readings stay open."
           }
         ]
       },
       {
         "id": "F03",
         "conclusion": "pass",
-        "finding": "The meter protocol now includes every attributable interval from receipt to lot closure. Shared electricity is reconciled by meter and supply, including standby, rework and waste transfer. Returning customer property earns no co-product share or automatic credit.",
+        "finding": "The shared-power formula assigns only residual electricity and now bypasses the driver calculation when no common amount remains. Receiving through waste handoff remains covered.",
         "evidence": [
           {
-            "pcr_pointer": "pcr.en-US.md:36,75,181,280-281,290",
-            "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/quality",
-            "locator": "ILCD §7.4.2.11 I and II.a, printed p. 211",
-            "observation": "Receiving before setup and workshop waste handling after handback both remain within cp_energy. The explicit coverage through closure matches the revised cycle and waste register. Off-site treatment remains outside this foreground."
-          },
-          {
-            "pcr_pointer": "pcr.en-US.md:269-270,280,290",
+            "pcr_pointer": "pcr.en-US.md#L269-L281",
             "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/subdivision",
             "locator": "ILCD §7.9.2 I–II.b, printed p. 256",
-            "observation": "The method separates jobs and machines before sharing any load. The meter residual subtracts all dedicated consumption already inside its scope once. A zero residual leaves only the dedicated job amount."
+            "observation": "The job and machine split takes priority. The meter coverage includes setup, checks and handoff. Returning owner property generates neither an independent product allocation nor a recycling credit."
           },
           {
-            "pcr_pointer": "pcr.en-US.md:220,269-270,290,308",
+            "pcr_pointer": "pcr.en-US.md#L290",
             "source_ref": "materials:53c2c3d77660c7f0a3cc805853f872e8d09c618d7568f3013ebdf2a9e9f77051/physical-causality",
-            "locator": "ILCD §7.9.3 III.a, printed p. 266",
-            "observation": "Positive residuals use measured causal drivers across all users with nonnegative weights, a positive total and shares summing to one. Unequal loads and idle states are separate. The fee establishes a service transaction and supplies no default share."
+            "locator": "ILCD §7.9.3 III.a, printed p. 266. Compare structured.yaml L442–448.",
+            "observation": "With imports and dedicated readings both 10 kWh, R is zero and no driver is needed. For 20 kWh imports, two dedicated amounts of 6 and 4 and verified residual weights 3 and 2, the allocations are 12 and 8 kWh. Both sum to the measured import."
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L56",
+            "source_ref": "materials:1f5a8cf5d36c35929a5e63c36821db6b25c82b6974510821f93e5fffd1b1ebc0/kwh-to-mj",
+            "locator": "NIST SP 811 Appendix B.9, Energy, kilowatt hour to megajoule. Compare L175 and L290.",
+            "observation": "The factor is 3.6 MJ/kWh. The illustrative 12 kWh job and 10 accepted handbacks give 4.32 MJ per service, including all attributable failed work and only one energy conversion."
           }
         ]
       },
       {
         "id": "F04",
         "conclusion": "pass",
-        "finding": "The narrower service requires one fee-paid integrated order with continuous customer title to the cloth, frame, work in progress and finished article. Fitting and functional acceptance distinguish this service from detached replacement covers, curtain fabrication, folding umbrella goods and frame production.",
+        "finding": "The integrated commission for complete functional umbrellas fits a narrower residual manufacturing service. The withdrawn loose-canopy case stays separate.",
         "evidence": [
           {
-            "pcr_pointer": "pcr.en-US.md:13-27,64-76,306,314-320",
+            "pcr_pointer": "pcr.en-US.md#L13-L27",
             "source_ref": "materials:7359ab57147ef7814cf40c859809cd2bbe38aa630138c0016d044a5cb0ca4e7b/division-88",
-            "locator": "CPC 3.0, October 2026, printed pp. 803–804, PDF 804–805",
-            "observation": "Division 88 covers outsourced production on others’ inputs with output outside provider ownership and a service fee. Activity alignment follows ISIC Rev. 4. The method requires the actual order to establish title, conversion fee and physical return."
+            "locator": "CPC 3.0 October 2026 pre-edited version, printed pp. 803–804",
+            "observation": "The Division 88 ownership, service fee and ISIC activity conditions support testing the principal inputs, output title and actual transaction. An OEM label alone is insufficient."
           },
           {
-            "pcr_pointer": "manifest.yaml#classification_refs",
+            "pcr_pointer": "pcr.en-US.md#L73-L76",
             "source_ref": "materials:7359ab57147ef7814cf40c859809cd2bbe38aa630138c0016d044a5cb0ca4e7b/other",
-            "locator": "CPC 3.0, printed pp. 818–819, PDF 819–820, group 889 and subclass 88909",
-            "observation": "The residual service category follows the separately enumerated activities. This PCR selects a single integral rain umbrella job within the residual scope."
+            "locator": "CPC 3.0 printed pp. 818–819, group 889, 88901–07 and 88909",
+            "observation": "Ordinary manual rain umbrellas do not fall within the named furniture, jewellery, musical, sporting, toy or medical activities. The method narrows the residual service to the specified completed order."
           },
           {
-            "pcr_pointer": "pcr.en-US.md:22-27,74,327",
+            "pcr_pointer": "pcr.en-US.md#L74",
             "source_ref": "materials:29b5cd29b466e0d03a4184af270372ff0dd72616f79d8bf0c44fea414a910030/umbrella",
-            "locator": "ISIC Rev. 4, class 3290, explanatory note and correspondence",
-            "observation": "Umbrella manufacture is explicit. The correspondence lists 88909 under CPC 2.1 and serves only as historical corroboration."
+            "locator": "ISIC Rev. 4, class 3290, explanatory note",
+            "observation": "Umbrella manufacture is explicit. Its older CPC correspondence is corroboration only. The current rationale also relies on Division 88 and the output of the integrated commission."
           },
           {
-            "pcr_pointer": "pcr.en-US.md:15,22,74,328",
+            "pcr_pointer": "pcr.en-US.md#L15-L24",
             "source_ref": "materials:d6e9c530c2b8a1a38727968c2488aa6e5439776651b9887cb979b2d16fa171c6/textile-articles",
-            "locator": "ISIC Rev. 4, class 1392, explanatory note and CPC 2.1 correspondence. CPC 3.0 printed p. 807, PDF 808",
-            "observation": "The alternative activity concerns made-up textile articles. The current 88215 PCR covers lined Euro-pleat curtain panels. Separate contracts for loose covers still require their own assessment."
+            "locator": "ISIC Rev. 4, class 1392, made-up textile articles. Compare CPC 3.0 printed p. 807, 88215.",
+            "observation": "A separate textile job requires its own classification. Under the reviewed method a sewn canopy remains internal until fitted and tested with the rest of the article."
           },
           {
-            "pcr_pointer": "pcr.en-US.md:15,24,74",
-            "source_ref": "docs/adr/2026-12-01-cpc-services-part-2-accepted-mappings.md#cpc-88909",
-            "locator": "Withdrawal dated 2026-12-02 and prior detached canopy PCR §1",
-            "observation": "The earlier service delivered a detached replacement canopy and excluded attachment. Its withdrawal remains in force. This distinct method requires actual attachment, testing and return of complete umbrellas."
+            "pcr_pointer": "pcr.en-US.md#L74",
+            "source_ref": "materials:102b59b8f3420aa282ea86017b1ccf77a2992f27b89956129e9c1c65a58460a6/hs66",
+            "locator": "HS 2022 Chapter 66, Note 2, headings 66.01 and 66.03",
+            "observation": "A loose cover shipped with a frame cannot qualify as a completed umbrella here. The goods distinction provides no independent evidence of a fee arrangement."
           }
         ]
       },
       {
         "id": "F05",
         "conclusion": "pass",
-        "finding": "All nine citations support the stated limited roles. Historical transactions show a fee-based route, trade sources illustrate operations and the handbook gives inventory principles. Lot weights, yields, fees, rib counts and packing ratios require actual records.",
+        "finding": "The cited business records support a processing arrangement and the manufacturing examples support plausible operations. The method imports no factory rates, fees or default material quantities.",
         "evidence": [
           {
-            "pcr_pointer": "pcr.en-US.md:73,306,330",
+            "pcr_pointer": "pcr.en-US.md#L73",
             "source_ref": "materials:fc4f83489736f6785f5e7b11650df5c96c5a2bd14cc6992a750cb281953147d3/fees",
-            "locator": "Susino prospectus signed 7 September 2007, printed 5-1-86 and 5-1-87, PDF 87–88, outsourcing tables A and B and pricing",
-            "observation": "The issuer separates purchases from processing with supplied materials and lists manual umbrella fees in table B. Current title, exact supplied assemblies and acceptance depend on independent lot evidence."
+            "locator": "Susino prospectus, printed pp. 5-1-86–87, PDF 87–88, outsourcing table B and pricing",
+            "observation": "Manual umbrella fees occur under supplied-material processing, distinct from the purchases in table A. Which inputs are customer-owned and when a specific handback occurs still require primary evidence."
           },
           {
-            "pcr_pointer": "pcr.en-US.md:74,326,329",
-            "source_ref": "materials:102b59b8f3420aa282ea86017b1ccf77a2992f27b89956129e9c1c65a58460a6/hs66",
-            "locator": "HS 2022 Chapter 66 Note 2, headings 66.01 and 66.03, PDF 1. CPC 3.0 printed p. 452, PDF 453",
-            "observation": "Goods references distinguish an assembled umbrella from an unfitted cover. They cannot determine eligibility for the service."
-          },
-          {
-            "pcr_pointer": "pcr.en-US.md:25,76,298,332",
+            "pcr_pointer": "pcr.en-US.md#L25-L26",
             "source_ref": "materials:d76557979ee8dc286dbd3a16eb2ce9383049afce6254b999878371652385410b/manual",
-            "locator": "Classic Umbrellas, Frame construction, Jet Black manual example",
-            "observation": "The manual steel-rib polyester example supports a plausible configuration. The PCR chooses the narrower route and requires the order to supply its own rib count."
+            "locator": "Classic Umbrellas, frame construction and the Jet Black manual example",
+            "observation": "The example combines steel ribs, manual opening and polyester. Its rib count is not a default for other models. The PCR uses the approved configuration."
           },
           {
-            "pcr_pointer": "pcr.en-US.md:56,175,290,334",
-            "source_ref": "materials:1f5a8cf5d36c35929a5e63c36821db6b25c82b6974510821f93e5fffd1b1ebc0/kwh-to-mj",
-            "locator": "NIST SP 811 Appendix B.9, Energy, kilowatt hour to megajoule",
-            "observation": "The factor 3.6 E+00 gives 3.6 MJ per kWh. The calculation excludes a second conversion or efficiency adjustment."
+            "pcr_pointer": "pcr.en-US.md#L75-L76",
+            "source_ref": "materials:9068fba645eee1838c0fb8e0263f9bc1263cb0b3863f2c9adcb091149ac18de9/assembly",
+            "locator": "Etin, Large Cut through Packaging",
+            "observation": "The account covers cutting, sewing, attaching tips, fitting, handle alternatives and inspection. Restricting the profile to one fastening and excluding printing and bonding is an explicit PCR choice. Four measured range needs remain in manifest.yaml L41–45."
           }
         ]
       },
       {
         "id": "F06",
         "conclusion": "pass",
-        "finding": "Both assigned flow identities fit their restricted uses. The nine unbound rows, including the service itself, match the manifest’s pending list and require compatible native identities before exchange linking. Workshop operations align with the declared supplied assemblies.",
+        "finding": "Both native identities are conditional. The cutting-waste card now restricts polymer, collection boundary and treatment suitability. The nine remaining unbound rows match the manifest.",
         "evidence": [
           {
-            "pcr_pointer": "pcr.en-US.md:26,64-76,126,141,156,186",
-            "source_ref": "materials:9068fba645eee1838c0fb8e0263f9bc1263cb0b3863f2c9adcb091149ac18de9/assembly",
-            "locator": "Etin, Large Cut through Packaging",
-            "observation": "The account covers cutting, sewn tips, securing the canopy, a screw-on handle option, quality checks and cartons. The method fixes the preassembled frame boundary and excludes on-site printing, bonding and coating."
-          },
-          {
-            "pcr_pointer": "pcr.en-US.md:35,75-76",
-            "source_ref": "materials:d76557979ee8dc286dbd3a16eb2ce9383049afce6254b999878371652385410b/stages",
-            "locator": "Classic Umbrellas, Frame making through Finishing, checking and packing and inspection questions",
-            "observation": "The sequence supports fitting a sewn canopy to the frame, optional printing, manual opening and closing checks and visual inspection. The supplied frame avoids duplicate frame fabrication."
-          },
-          {
-            "pcr_pointer": "pcr.en-US.md:171-182,300",
-            "source_ref": "tiangong:flow:50657322-939c-4829-a87b-47c093bfa6a7",
-            "locator": "01.01.003, product flow, CN, reference property slot 0",
-            "observation": "The native record describes grid-average AC below 1 kV at the user. Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 references the energy unit group in MJ. Other regions and voltages need separate matches."
-          },
-          {
-            "pcr_pointer": "pcr.en-US.md:235-256,300",
+            "pcr_pointer": "pcr.en-US.md#L235-L248",
             "source_ref": "tiangong:flow:ad17cdd6-4610-557e-a63e-fb2f853a7702",
-            "locator": "01.01.000, waste flow, reference property slot 0",
-            "observation": "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 resolves to kg. The selected plant handoff covers segregated polyester cutting waste suitable for recycling or energy recovery. Finish, segregation and recipient checks exclude unsuitable scraps."
+            "locator": "01.01.000 bilingual generalComment, treatmentStandardsRoutes, mixAndLocationTypes, LCIMethod and property 0",
+            "observation": "The full native description includes chemical depolymerization as well as melt pelletizing and incineration with energy recovery. This kg waste identity is restricted to single-polymer thermoplastic polyester cutting waste at the plant. An unverified blend cannot take it on a generic recycling claim."
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L171-L182",
+            "source_ref": "tiangong:flow:50657322-939c-4829-a87b-47c093bfa6a7",
+            "locator": "01.01.003 geography, flowProperties and delivery mix. Unit group 93a60a57-a3c8-11da-a746-0800200c9a66 03.00.003 units 0 and 1.",
+            "observation": "The selected supply is grid-average AC below 1 kV delivered to the user in CN. Other supplies require a separate match. The native property uses the energy group and does not authorize a fuel heating-value adjustment."
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#L64-L76",
+            "source_ref": "materials:d76557979ee8dc286dbd3a16eb2ce9383049afce6254b999878371652385410b/stages",
+            "locator": "Classic Umbrellas, frame, canopy and finishing steps. Compare L109–167.",
+            "observation": "A supplied frame includes shaft and structural fittings. The separate tip and grip cards cover independently added parts. No second frame manufacture or extra purchase of the internally sewn canopy is charged."
           }
         ]
       },
       {
         "id": "F07",
         "conclusion": "pass",
-        "finding": "Both languages now describe the same full metering period and the same population of accepted returned umbrellas for fitted-part counts. All eleven rows, five protocols, five calculations, restrictions, attribution rules and cited uses correspond.",
+        "finding": "The revised English and Chinese text both preserve non-waste returns, the lot denominator, the zero-residual branch and treatment restrictions. Two in-memory regenerations reproduced the submitted projection exactly.",
         "evidence": [
           {
-            "pcr_pointer": "pcr.en-US.md:13-76,94-263,269-334",
+            "pcr_pointer": "pcr.en-US.md#L75-L88",
             "source_ref": "pcr.zh-CN.md",
-            "locator": "Sections 1–11, especially lines 36, 75, 280 and 292",
-            "observation": "Both texts include receiving, setup, inspection, handback and waste transfer through closure. Each reserves the N-based counts for accepted returns and tracks rejected parts and rework replacements separately. The ownership, CN voltage, custody and disposal qualifiers agree."
+            "locator": "Lines 75 and 88, cross-checked against L282 and L292 and structured.yaml L36 and L572",
+            "observation": "Both languages explicitly include non-waste rejects among additional exchanges. The complete workshop rule now carries the evidence and normalization requirements in the projection."
           },
           {
-            "pcr_pointer": "pcr.en-US.md:36,75,280,292",
-            "source_ref": "structured.yaml",
-            "locator": "functional_unit.how_long_or_cycle, workshop, cp_energy.temporal_coverage and mass_check",
-            "observation": "The generated cycle and workshop rules include waste transfer and setup. The projected meter period runs to lot closure, and the installed-parts test refers explicitly to accepted handbacks. The unchanged nine pending identities agree with the manifest."
+            "pcr_pointer": "pcr.en-US.md#L237-L314",
+            "source_ref": "pcr.zh-CN.md",
+            "locator": "Lines 237, 288, 290 and 314. Compare structured.yaml L311, 429, 444 and 512.",
+            "observation": "Both texts list the three eligible waste routes, keep N at lot level and use only dedicated consumption at zero residual. Secondary use is restricted to the matching order and customer, with generic background use excluded."
+          },
+          {
+            "pcr_pointer": "structured.yaml#L109-L555",
+            "source_ref": "pcr.en-US.md",
+            "locator": "Sections 6–11 and both localizations, checked against current machine-bound files",
+            "observation": "Eleven card identifiers, UUID ordering, five collection protocols, five calculation rules and nine cited sources agree. All 56 source references and 24 protocol and calculation-input references resolve. The three normative source units match their English spans."
           }
         ]
       }

@@ -21,9 +21,9 @@ checkPaths:
   - .docpact/config.yaml
   - builder/**
   - classifications/**
-lastReviewedAt: "2026-12-11"
-lastReviewedCommit: "582040c7f88d11b2eb73b797f411155163de70c4"
-lastReviewedNote: "Reviewed byte-preserving accepted-edge insertion and automatic root dependency attachment for new clean batch worktrees. Existing mapping order, evidence, approval and publication boundaries remain unchanged; package-specific dependency setup remains explicit. Checked the 99000 restoration and accepted narrower 98000 service against the regenerated coverage and retained 92200 known-unmapped case."
+lastReviewedAt: "2026-12-15"
+lastReviewedCommit: "ccc148fecde68b6c42d7b3317517696baf89c109"
+lastReviewedNote: "Reviewed fork PR #66. Existing mapping bytes and decisions are preserved. Seven narrower edges use separate material records and six obsolete locators were removed by regeneration. The 92590 rule requires an external written determination for each supply. Reviewed byte-preserving accepted-edge insertion and automatic root dependency attachment for new clean batch worktrees. Existing mapping order, evidence, approval and publication boundaries remain unchanged; package-specific dependency setup remains explicit. Checked the 99000 restoration and accepted narrower 98000 service against the regenerated coverage and retained 92200 known-unmapped case."
 ---
 
 # Classification Policy
@@ -78,6 +78,10 @@ entries. Preserve old bytes, comments and order; already sorted mappings stay so
 remain untouched unless a separate cleanup is explicitly requested.
 
 External classification codes must not become PCR directory names. If two classification leaves resolve to the same semantic PCR, map both leaves to that PCR id. If two different PCRs would otherwise share the same semantic slug, disambiguate with a short stable hash or a clearer semantic qualifier, not with the classification code.
+
+When integrating separate decisions, distinguish an earlier hold on a shared proxy from later acceptance of
+individual methods. A narrower mapping can require an external classification decision for the precise supply.
+In that case, the accepted edge alone cannot establish that a particular delivery qualifies.
 
 ## Coverage Read Model
 

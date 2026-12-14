@@ -4,7 +4,7 @@ Accept one `narrower` relation to the [retained original PCR](../../library/pcrs
 
 ## Scope of the decision
 
-The [November review](../reviews/pcr149-original-ids-20261127/44720-44730.json) held a common two-class proxy because it lacked a distinct supported output. That decision still applies to the shared draft. Its four files and the 44720 record remain unchanged. No edge targets the proxy.
+The [November review](../reviews/pcr149-original-ids-20261127/44720-44730.json) held a common two-class proxy because it lacked a distinct supported output. That decision still applies to the shared draft. The shared draft retains its four files. The separate [44720 lot decision](cpc44720-lot-acceptance-20261212.md) and this production mix now each have their own accepted narrower edge. No edge targets the proxy.
 
 The [UNSD CPC 3.0 pre-edited white cover](https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf) (October 2026, PDF page 508) bounds 44730 separately from 44720. The public Tiangong product flow `04306d03-5db2-4bcb-8c2d-1ec0fa152737` explicitly records 44730, manufactured finished goods, a production mix at the plant and a mass reference. This supports a category-level environmental account. Neither source establishes the classification or acceptance of any particular lot.
 
@@ -18,4 +18,6 @@ The classification decision grants no scientific approval or publication. Site r
 
 ## Verification
 
-The [strict machine check](../reviews/cpc44730-20261212/machine.json) and [independent factual review](../reviews/cpc44730-20261212/factual.json) cover the same four files. Their SHA-256 digests can be checked against the files in this change.
+The [strict machine check](../reviews/cpc-seven-20261215/44730/machine.json) and [independent factual review](../reviews/cpc-seven-20261215/44730/factual.json) cover the same four files. Their SHA-256 digests can be checked against the files in this change.
+
+[Revised author files](https://github.com/Candywangx/tiangong-lca-pcr/tree/77d9e4348fc3e08826ca7ed39193d1d298ea4137/library/pcrs/metal-products-machinery-and-equipment/special-purpose-machinery/revolvers-pistols-other-firearms-and-similar-devices-other-arms) · [Review ledger](../reviews/cpc-seven-20261215/README.md) · [Earlier decision and evidence](https://github.com/Candywangx/tiangong-lca-pcr/blob/4c68bd6d4330a47abc6f35c227c7d2e86758cfd8/docs/adr/2026-12-12-accept-44730-plant-production-mix.md)
