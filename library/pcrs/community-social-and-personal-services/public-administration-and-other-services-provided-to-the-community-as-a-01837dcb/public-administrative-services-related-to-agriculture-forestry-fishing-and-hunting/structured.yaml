@@ -242,10 +242,12 @@ process_inventory:
             ranges: []
         - row_id: issue_paper
           role: "Uncoated A4 office paper"
-          name: "Uncoated A4 office paper"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Include office paper consumed for evidenced qualifying issue documentation, with spoiled or corrected print attributed by print job. Convert sheets using evidenced grade, size and grammage."
+          description: "Include office paper consumed for evidenced qualifying issue documentation, with spoiled or corrected print attributed by print job. Convert sheets using evidenced grade, size and grammage. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade."
           amount:
             expression: "Attributable quantity from cp_media per reference flow."
             value_mode: "calculated_value"
@@ -259,7 +261,15 @@ process_inventory:
               source_ids:
                 - fc-flo-2025
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For woodland licence print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: issue_toner
           role: "Black laser-printer toner"
           name: "Black laser-printer toner"
@@ -347,7 +357,15 @@ process_inventory:
               source_ids:
                 - fc-flo-2025
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For spoiled licence print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
   - id: regulator_support
@@ -373,7 +391,16 @@ process_inventory:
               source_ids:
                 - fc-tree-felling-2025
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "4"
+                unit: "passenger-km/vehicle-km"
+                basis: "For procured petrol-car woodland verification segments, use this check only when one to four documented relevant passengers ride a conventional car for the complete measured segment. Multiply the measured vehicle distance by each actual passenger’s occupancy and apply the shared-leg attribution once. Keep empty repositioning separate and document passenger grouping and driver treatment."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: office_electricity
           role: "Grid electricity delivered to the regulator office"
           name: "Grid electricity delivered to the regulator office"
@@ -393,7 +420,16 @@ process_inventory:
               source_ids:
                 - fc-annual-2025-26
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Use for woodland licensing regulator office circuits with case workstation measurements. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: office_gas
           role: "Natural gas supplied to the regulator office for heating"
           name: "Natural gas supplied to the regulator office for heating"
@@ -413,7 +449,16 @@ process_inventory:
               source_ids:
                 - fc-annual-2025-26
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "MJ/MJ"
+                basis: "Divide assigned residual the woodland regulator office’s metered boiler gas input on one calorific basis by positive residual metered supply after subtracting direct assignments at the same meter and over the same delivery period. Check closure among any unrelated zones and direct gas loads, the case cohort and any unassigned residual. Keep separately supplied heat, boiler fuel and electricity in their respective pools."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: gis_hosted_compute
           role: "Hosted virtual CPU service for regulatory GIS and case assessment"
           name: "Hosted virtual CPU service for regulatory GIS and case assessment"
@@ -474,7 +519,16 @@ process_inventory:
               source_ids:
                 - fc-tree-felling-2025
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "For the tagged receiver actually used during woodland checks, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via logged active survey time and positive full-life survey capability on the same basis. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: regulator_laptop
           role: "Laptop computer used for woodland case work"
           name: "Laptop computer used for woodland case work"
@@ -544,7 +598,16 @@ process_inventory:
                 - fc-annual-2025-26
                 - eu-pef-2021
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "For one documented retired woodland licensing laptop handover, divide apportioned waste mass by positive the independently weighed net discard mass of the same unit. Allocate via matched lifetime device use including other work served by that unit. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       elementary:
         - row_id: boiler_fossil_co2
           role: "Carbon dioxide, fossil, emitted to air by office gas boiler"
@@ -553,7 +616,7 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "For qualifying onsite combustion quantify atmospheric fossil CO₂ using the attributed gas load and documented compatible factor. Add other measured or material pollutants as separate elementary exchanges. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory."
+          description: "For qualifying onsite combustion quantify atmospheric fossil CO₂ using the attributed gas load and documented compatible factor. Add other measured or material pollutants as separate elementary exchanges. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory. Apply the named fossil CO₂ exchange for direct release to non-long-term air with no evidenced finer receiving compartment. Confirm the fuel fossil carbon share separately for a blend."
           amount:
             expression: "Attributable quantity from cp_office per reference flow."
             value_mode: "calculated_value"
@@ -566,7 +629,16 @@ process_inventory:
               collection_protocol_id: cp_office
               source_ids:
                 - epa-ghg-hub-2024
-            ranges: []
+            ranges:
+              - role: uncertainty_range
+                lower: "54300"
+                upper: "58300"
+                unit: "kg/TJ"
+                basis: "Per TJ of attributed pipeline natural gas at net calorific value for commercial and institutional stationary combustion, IPCC Energy Table 2.4. Multiply by the documented fossil-fuel energy and keep all non-fossil contributions separate. Use direct measurements or a better matched fuel-specific factor where available."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
 allocation_rules:
   - rule_id: case_direct
     applies_to: "dedicated qualifying administrative work"
@@ -868,9 +940,13 @@ data_sources:
     type: "method_factor"
     reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
     used_for: "Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
+  - id: "ipcc-energy-2006"
+    type: "method_factor"
+    reference: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Table 2.4. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf)"
+    used_for: "CO₂ factor uncertainty for matched fuel and combustion categories on a net calorific value basis."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:62d27b9d9a79293d9a7159cb781c421f69567e6fba1a9a735c08b6c1b23825e6"
+  source_sha256: "sha256:9cd108e82e03215614cc377f21823c133db66c72fe9139115fffafd685724bf2"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5846"
@@ -921,16 +997,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27590"
+    - unit_id: "normative_33516"
       family: "allocation"
       span:
         start:
-          offset: 27590
-          line: 417
+          offset: 33516
+          line: 487
           column: 1
         end:
-          offset: 30282
-          line: 426
+          offset: 36208
+          line: 496
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| case_direct | dedicated qualifying administrative work | Assign authority and commissioned work to the beneficiary case from linked records, including intake corrections and field checks. Subdivide distinct activities and outputs first. Treat a true independent authorization issued from the same dossier as a separate output. If a material component remains inseparable on physical evidence, withhold a qualifying dataset. | fc-tree-felling-2025, eu-pef-2021 |\n| non_issue_case | refused, withdrawn, pending and repeated records | Keep refused and withdrawn case work as separately recorded regulatory work with zero qualifying output. Preserve its shares in every shared driver. Record pending work with an opening and closing case ledger and carry linked quantities to the period of first issue only if completed. Link corrections and resubmissions still inside the initial licence lineage to the same result. Disclose and reconcile distinct later cases and unlinked overhead separately without recasting any negative outcome as a licence. | uk-forestry-act-1967, fc-tree-felling-2025, fc-flo-2025, eu-pef-2021 |\n| pool_partition | shared transport, site, consultation and digital pools | For each measured period and compatible exchange, use the causally relevant driver covering every user before summing the issued-case shares. Use officer minutes for shared review sessions and case-support tasks, leg distances and passengers for transport, metered demand or connected-load time for electricity, occupancy and floor area for thermal/site pools, and compute time, capacity-time or documented load metrics for digital pools. Subdivide heterogeneous workloads and cover common work, idle or unassigned shares explicitly. Use a supplier composite only if all included activities and stages are declared, partitioned once and compatible. | fc-tree-felling-2025, fc-annual-2025-26, eu-pef-2021, itu-l1410-2024 |\n| asset_life | full lifetime and end-of-life partition | Across all users and both qualifying and other uses, reconcile each relevant asset's full useful-life workload against the same driver for the cohort. Use actual or documented forward lifetime asset-use time, office area-time, or vehicle lifetime distance for the corresponding stage. Apply the share to manufacture, maintenance, replacements and end of life. Track the numerator and denominator per stage if activity or life differs. Avoid double-counting supplier hardware, facilities, use-phase energy or treatment already present in another dataset. | fc-annual-2025-26, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -949,12 +1025,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27590
-              line: 417
+              offset: 33516
+              line: 487
               column: 1
             end:
-              offset: 27630
-              line: 417
+              offset: 33556
+              line: 487
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -969,16 +1045,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42092"
+    - unit_id: "normative_48018"
       family: "validation"
       span:
         start:
-          offset: 42092
-          line: 461
+          offset: 48018
+          line: 531
           column: 1
         end:
-          offset: 43774
-          line: 470
+          offset: 49700
+          line: 540
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_output | reference flow and completion cohort | Reject a reference without one item for a first-approved Forestry Commission woodland licence with evidence that the licence and its first issue notice were made available. Validate date/edition scope and stable case-to-authorization lineage including repeated polygons, corrections, permits and channels. | uk-forestry-act-1967, fc-flo-2025, fc-felling-case |\n| validate_intermediate | linked regulatory process | Check that the validated dossier and assessed record match the corresponding handovers and conserve amounts on both sides. Verify qualifying maps, scope and conditions, actual consultation and field status and the independently modelled or excluded adjacent decisions. | fc-tree-felling-2025, fc-public-register, fc-flo-2025 |\n| validate_quantities | foreground physical exchanges | Check direction, dimensions, source-to-row conversions, provider boundary and data coverage. One exchange per row. Assert conditional flows only with evidence. Quantify missing relevant flows or flag and withhold a qualified result if the material gap remains. | fc-tree-felling-2025, eu-pef-2021, itu-l1410-2024 |\n| validate_reconcile | shared pools and assets | Check driver coverage over all activities, refusal and withdrawal shares, full-life documented denominators, period carryover and attribution reconciliation. Reject material double counting or out-of-scope forestry operations, post-issue activity and separately delivered regulatory outputs. | fc-tree-felling-2025, fc-annual-2025-26, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -997,12 +1073,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42092
-              line: 461
+              offset: 48018
+              line: 531
               column: 1
             end:
-              offset: 42114
-              line: 461
+              offset: 48040
+              line: 531
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1073,106 +1149,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "case_direct"
       identity_kind: "explicit"
-      unit_id: "normative_27590"
+      unit_id: "normative_33516"
       source_span:
         start:
-          offset: 27703
-          line: 421
+          offset: 33629
+          line: 491
           column: 1
         end:
-          offset: 28166
-          line: 421
+          offset: 34092
+          line: 491
           column: 464
     - pointer: "/allocation_rules/1"
       rule_id: "non_issue_case"
       identity_kind: "explicit"
-      unit_id: "normative_27590"
+      unit_id: "normative_33516"
       source_span:
         start:
-          offset: 28167
-          line: 422
+          offset: 34093
+          line: 492
           column: 1
         end:
-          offset: 28820
-          line: 422
+          offset: 34746
+          line: 492
           column: 654
     - pointer: "/allocation_rules/2"
       rule_id: "pool_partition"
       identity_kind: "explicit"
-      unit_id: "normative_27590"
+      unit_id: "normative_33516"
       source_span:
         start:
-          offset: 28821
-          line: 423
+          offset: 34747
+          line: 493
           column: 1
         end:
-          offset: 29618
-          line: 423
+          offset: 35544
+          line: 493
           column: 798
     - pointer: "/allocation_rules/3"
       rule_id: "asset_life"
       identity_kind: "explicit"
-      unit_id: "normative_27590"
+      unit_id: "normative_33516"
       source_span:
         start:
-          offset: 29619
-          line: 424
+          offset: 35545
+          line: 494
           column: 1
         end:
-          offset: 30280
-          line: 424
+          offset: 36206
+          line: 494
           column: 662
     - pointer: "/validation_rules/0"
       rule_id: "validate_output"
       identity_kind: "explicit"
-      unit_id: "normative_42092"
+      unit_id: "normative_48018"
       source_span:
         start:
-          offset: 42187
-          line: 465
+          offset: 48113
+          line: 535
           column: 1
         end:
-          offset: 42606
-          line: 465
+          offset: 48532
+          line: 535
           column: 420
     - pointer: "/validation_rules/1"
       rule_id: "validate_intermediate"
       identity_kind: "explicit"
-      unit_id: "normative_42092"
+      unit_id: "normative_48018"
       source_span:
         start:
-          offset: 42607
-          line: 466
+          offset: 48533
+          line: 536
           column: 1
         end:
-          offset: 42987
-          line: 466
+          offset: 48913
+          line: 536
           column: 381
     - pointer: "/validation_rules/2"
       rule_id: "validate_quantities"
       identity_kind: "explicit"
-      unit_id: "normative_42092"
+      unit_id: "normative_48018"
       source_span:
         start:
-          offset: 42988
-          line: 467
+          offset: 48914
+          line: 537
           column: 1
         end:
-          offset: 43358
-          line: 467
+          offset: 49284
+          line: 537
           column: 371
     - pointer: "/validation_rules/3"
       rule_id: "validate_reconcile"
       identity_kind: "explicit"
-      unit_id: "normative_42092"
+      unit_id: "normative_48018"
       source_span:
         start:
-          offset: 43359
-          line: 468
+          offset: 49285
+          line: 538
           column: 1
         end:
-          offset: 43772
-          line: 468
+          offset: 49698
+          line: 538
           column: 414
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1201,27 +1277,27 @@ normative_context:
           column: 238
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27590"
+      unit_id: "normative_33516"
       source_span:
         start:
-          offset: 27590
-          line: 417
+          offset: 33516
+          line: 487
           column: 1
         end:
-          offset: 27630
-          line: 417
+          offset: 33556
+          line: 487
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42092"
+      unit_id: "normative_48018"
       source_span:
         start:
-          offset: 42092
-          line: 461
+          offset: 48018
+          line: 531
           column: 1
         end:
-          offset: 42114
-          line: 461
+          offset: 48040
+          line: 531
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1230,5 +1306,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:62d27b9d9a79293d9a7159cb781c421f69567e6fba1a9a735c08b6c1b23825e6"
-  generated_content_sha256: "sha256:0b2ca81c0f44d61acb072f4a300bd93f95ceb54dd96def29446715e2a2a9f314"
+    sha256: "sha256:9cd108e82e03215614cc377f21823c133db66c72fe9139115fffafd685724bf2"
+  generated_content_sha256: "sha256:1787d07fa62814410bb74a9b465dbb5bb69874d9e1a7b71516da246a4b74b0cf"

@@ -96,9 +96,9 @@ The count unit item corresponds to the native unit label Item(s) in the referenc
 
 ###### Uncoated office copy paper for the licence docket (`docket_copy_paper`)
 
-Use paper issued to the actual case or traced print batch including licensing rework and the first paper licence if produced.
+Use paper issued to the actual case or traced print batch including licensing rework and the first paper licence if produced. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade.
 
-- Selected flow: Uncoated office copy paper for the licence docket
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -108,6 +108,14 @@ Use paper issued to the actual case or traced print batch including licensing re
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_docket_stock`
 - Sources: `chi-retail-food-license`, `chi-fleet-facility-management`
+- Range: Provisional dry A4 sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: For licence docket print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Paper mailing envelope for first licence delivery (`licence_paper_envelope`)
 
@@ -174,6 +182,14 @@ Attribute paper destroyed or collected during in-scope licence work. Verify actu
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_docket_stock`
 - Sources: `chi-fleet-facility-management`
+- Range: Provisional dry A4 sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: For confidential licence docket waste only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: CDPH licensing preparation and site inspection (`field_inspection`)
 
@@ -225,6 +241,14 @@ Include separately observed incremental water under declared supplier scope. Rec
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site_check`
 - Sources: `chi-regulatory-inspection-requirements`
+- Range: Provisional tap draw during a measured check
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 2
+  - Upper: 8
+  - Unit: L/min
+  - Basis: For a checked faucet with a conventional flow-restricting outlet temporarily opened only for the licensing check, use a provisional 2–8 L/min at the observed setting. Multiply by actual timed use. Replace the assumed rate with a timed graduated-vessel reading or a compatible meter. Quantify bottled liquids or other separately observed water inputs on their actual basis.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 #### Outputs
 
@@ -244,6 +268,14 @@ Use actual collected mass or discarded count with documented unit mass. Record c
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site_check`
 - Sources: `chi-regulatory-inspection-requirements`
+- Range: Provisional dry indicator-strip mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 1.8e-05
+  - Upper: 0.000144
+  - Unit: kg/item
+  - Basis: Use only for a dry simple paper sanitizer indicator strip matching the assumed width of 5–8 mm, length of 30–60 mm and effective full-strip grammage of 120–300 g/m². Multiply by the observed discarded dry count. Use as-discarded measured mass for wet, contaminated, plastic-backed or multi-pad items and retain the authorized destination.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Discarded nitrile glove from site inspection (`discarded_inspection_glove`)
 
@@ -259,10 +291,18 @@ Reconcile discarded mass with used stock, any retention and authorized destinati
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site_check`
 - Sources: `chi-regulatory-inspection-requirements`
+- Range: Provisional dry inspection glove mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.002
+  - Upper: 0.012
+  - Unit: kg/item
+  - Basis: For a dry disposable nitrile glove used during food licence inspection, assume 2–12 g for one conventional unlined disposable nitrile glove, excluding bag and tare. Multiply by observed discarded count. Use actual mass for contaminated, wet, lined or thicker stock and determine the authorized route from the waste record.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Effluent from an incremental licensing water check to sanitary sewer (`inspection_check_effluent`)
 
-Model a sewered flow only when the actual check water entered that route, net of evidenced other fates. Record discharge destination and any quality differences requiring separate treatment.
+Record only the incremental licensing check batch discharge that enters the sanitary sewer. Define the batch’s physical boundary, start and end times and receiving outlet. Retain measured outlet volume, other liquid destinations and any quality differences requiring separate treatment. Reconcile external inflows and opening and closing liquid stock inside the same boundary.
 
 - Selected flow: Effluent from an incremental licensing water check to sanitary sewer
 - Flow property / unit: Volume / m3
@@ -274,6 +314,15 @@ Model a sewered flow only when the actual check water entered that route, net of
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site_check`
 - Sources: `chi-regulatory-inspection-requirements`
+- Range: Sewered fraction of the observed test water balance
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: For the licensing check batch, match the physical boundary, time window and volume conditions. Divide measured or reconciled sanitary-sewer outflow at the matching outlet by positive available liquid volume. The divisor is all external liquid inflow crossing the batch boundary (including reagent carrier liquid) plus opening stock minus closing stock for liquid held inside that boundary. Retain the sign of the storage change so a stock increase reduces the available volume. Water drawn from inside stock is represented once by the stock change. Water brought in from outside is recorded once as inflow. Reconcile other outlets, evaporation and measurement uncertainty. Apply the stock change only once in the divisor. With an incomplete balance, omit the ratio and keep the verified outlet measurement.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Travel for CDPH licensing inspection (`inspection_mobility`)
 
@@ -283,9 +332,9 @@ Model a sewered flow only when the actual check water entered that route, net of
 
 ###### Motor gasoline for agency-operated inspection vehicle (`inspection_vehicle_gasoline`)
 
-Use matched vehicle-level fuel records and compatible service windows or verified telematics. Attribute fuel to the eligible visit share. Use a separate exchange for another actual fuel.
+Use matched vehicle-level fuel records and compatible service windows or verified telematics. Attribute fuel to the eligible visit share. Use a separate exchange for another actual fuel. For matching unleaded motor petrol use the point-of-use fuel input. Verify supplied grade and blend, and convert recorded litres to m³ by dividing by 1,000. Verify the production and delivery coverage of the fuel supplier profile and account for direct combustion once.
 
-- Selected flow: Motor gasoline for agency-operated inspection vehicle
+- Selected flow: Petrol `1611d42e-3a3f-46ff-b994-466fa33ca65d`
 - Flow property / unit: Volume / L
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -295,6 +344,14 @@ Use matched vehicle-level fuel records and compatible service windows or verifie
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_route`
 - Sources: `chi-fleet-facility-management`, `chi-oig-fleet-data-2022`, `eu-pef-2021`
+- Range: Provisional conventional petrol vehicle screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 4
+  - Upper: 16
+  - Unit: L/100 vehicle-km
+  - Basis: For the agency-operated compact or mid-size conventional petrol licensing car, assume 6.25–25 vehicle-km/L for ordinary moving operation, equivalent to 4–16 L per 100 actual vehicle-km. Use matching fuel and odometer records and account for idle fuel, cold operation and deadhead in observed route totals. Apply to neither purchased transport nor electric legs.
+  - Basis kind: Transport service (`transport_service`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Grid electricity delivered for charging an agency-operated inspection vehicle (`inspection_vehicle_charge`)
 
@@ -310,6 +367,14 @@ Use grid-side charging records, including measured charger losses within the bou
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_route`
 - Sources: `chi-fleet-facility-management`, `eu-pef-2021`
+- Range: Provisional light EV charging screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 10
+  - Upper: 35
+  - Unit: kWh/100 vehicle-km
+  - Basis: For licensing fleet EV charging, use only with a verified small or mid-size battery-electric car in ordinary moving duty. The provisional screen combines 10–28 kWh per 100 vehicle-km of battery-side demand with 0.8–0.95 session charge efficiency, rounded outward to whole kWh. Use matched grid-side measurements and actual distance, reconcile opening and closing charge and allocate real charging loss once. Track any separately measured non-grid charge.
+  - Basis kind: Transport service (`transport_service`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Purchased taxi travel for an inspector (`contracted_taxi_inspector_travel`)
 
@@ -332,7 +397,7 @@ For actual purchased taxi travel, compute passenger distance with documented rid
 
 ###### Fossil carbon dioxide to air from agency vehicle gasoline combustion (`inspection_vehicle_fossil_co2`)
 
-Use measured combustion or a compatible tailpipe factor with actual attributed gasoline. Exclude embodied fuel supply and outsourced travel emissions from this direct exchange. Use this elementary flow in kg for fossil CO₂ emitted to unspecified air. When the release compartment is documented more specifically, use a verified flow for that compartment. Check the separately modelled activity for other material combustion emissions and account for each in a distinct exchange or in the complete process that covers it.
+Use measured combustion or a compatible tailpipe factor with actual attributed gasoline. Exclude embodied fuel supply and outsourced travel emissions from this direct exchange. When the release compartment is documented more specifically, use a verified flow for that compartment. Check the separately modelled activity for other material combustion emissions and account for each in a distinct exchange or in the complete process that covers it. Apply the named fossil CO₂ exchange for direct release to non-long-term air with no evidenced finer receiving compartment. Confirm the fuel fossil carbon share separately for a blend.
 
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
@@ -344,6 +409,15 @@ Use measured combustion or a compatible tailpipe factor with actual attributed g
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_route`
 - Sources: `chi-oig-fleet-data-2022`, `eu-pef-2021`
+- Range: IPCC fossil CO₂ factor uncertainty
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 67500
+  - Upper: 73000
+  - Unit: kg/TJ
+  - Basis: Per TJ of attributed motor gasoline at net calorific value for on-road operation, IPCC Energy Table 3.2.1. Multiply by the documented fossil-fuel energy and keep all non-fossil contributions separate. Use direct measurements or a better matched fuel-specific factor where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
 
 ### Process: Licensing offices and municipal or contracted digital operations (`licensing_facilities`)
 
@@ -365,12 +439,21 @@ Attribute residual office plugs, lighting and electrically supplied building loa
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_utilities`
 - Sources: `chi-fleet-facility-management`, `eu-pef-2021`
+- Range: Allocated residual share of a matched electricity meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Use for licensing office electric loads with separately logged fleet and computing loads. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Pipeline natural gas for licensing office heat (`licensing_office_gas`)
 
-Use actual heating fuel under matched meter periods and declared volume conditions. Distinguish gas combustion from bought district heat or electric heating.
+Use actual heating fuel under matched meter periods and declared volume conditions. Distinguish gas combustion from bought district heat or electric heating. Use the specified flow when the supply matches gaseous pipeline consumption handover. Match the regional profile and verify the same reference temperature, pressure, composition, density and net calorific value in the meter and supply records.
 
-- Selected flow: Pipeline natural gas for licensing office heat
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -380,6 +463,15 @@ Use actual heating fuel under matched meter periods and declared volume conditio
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_utilities`
 - Sources: `chi-fleet-facility-management`, `eu-pef-2021`
+- Range: Matched thermal supply subdivision
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: Divide assigned residual pipeline gas delivered for licensing office heat at matched reference conditions by positive residual metered supply after subtracting direct assignments at the same meter and over the same delivery period. Check closure among other direct gas uses and remaining non-licensing users, the case cohort and any unassigned residual. Keep separately supplied heat, boiler fuel and electricity in their respective pools.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Potable tap water for licensing office hygiene (`licensing_office_water`)
 
@@ -395,6 +487,14 @@ Collect agency building or submeter water and occupancy or observed use data. Do
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_utilities`
 - Sources: `chi-fleet-facility-management`, `eu-pef-2021`
+- Range: Provisional washroom draw per observed visit
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.0045
+  - Upper: 0.012
+  - Unit: m³/visit
+  - Basis: For observed uses of a conventional plumbed washroom in the licensing authority’s own office, assume one 4–9 L flush plus one 0.5–3 L handwash. Multiply by attributed fixture-use counts. Measure actual flush and basin draw and account for clean-up, drinking and other loads separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Purchased grid electricity for a municipal licensing server workload (`licensing_owned_server_power`)
 
@@ -410,6 +510,15 @@ For a municipally operated host, attribute computing, storage, network and match
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_host`
 - Sources: `chi-retail-food-license`, `chi-fleet-facility-management`, `eu-pef-2021`
+- Range: Measured host power allocation reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide the attributed residual kWh of the municipally operated licensing host by its positive measured residual over the same rack or site and metering period. First remove directly assigned loads. Reconcile measured shared idle and other users using compatible workload and storage accounting. Do not apply facility overhead where the same overhead is included in the parent meter or a purchased service.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 #### Outputs
 
@@ -429,12 +538,21 @@ Determine the sewer-bound volume from discharge data or a supported physical bal
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_utilities`
 - Sources: `chi-fleet-facility-management`, `eu-pef-2021`
+- Range: Matched single-outlet sanitary water balance
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: For the licensing authority office, excluding restaurant check discharges, divide measured sewer flow by positive total liquid input plus documented net storage depletion. Match site, time, physical allocation scope and volumetric conditions. Include all contributing mains and other liquid inputs, and reconcile other outlets, losses and metering uncertainty. At a treatment inlet use only the reconciled site-attributable volume. If the balance cannot close, use individual discharge records.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ##### Elementary flows
 
 ###### Fossil carbon dioxide to air from office gas combustion (`licensing_office_gas_fossil_co2`)
 
-Use actual attributed stationary gas and compatible direct-gas combustion evidence. Differentiate the purchased fuel chain, purchased heat and actual direct releases. Use this elementary flow in kg for fossil CO₂ emitted to unspecified air. When the release compartment is documented more specifically, use a verified flow for that compartment. Check the separately modelled activity for other material combustion emissions and account for each in a distinct exchange or in the complete process that covers it.
+Use actual attributed stationary gas and compatible direct-gas combustion evidence. Differentiate the purchased fuel chain, purchased heat and actual direct releases. When the release compartment is documented more specifically, use a verified flow for that compartment. Check the separately modelled activity for other material combustion emissions and account for each in a distinct exchange or in the complete process that covers it. Apply the named fossil CO₂ exchange for direct release to non-long-term air with no evidenced finer receiving compartment. Confirm the fuel fossil carbon share separately for a blend.
 
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
@@ -446,6 +564,15 @@ Use actual attributed stationary gas and compatible direct-gas combustion eviden
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_utilities`
 - Sources: `chi-fleet-facility-management`, `eu-pef-2021`
+- Range: IPCC fossil CO₂ factor uncertainty
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: Per TJ of attributed pipeline natural gas at net calorific value for commercial and institutional stationary combustion, IPCC Energy Table 2.4. Multiply by the documented fossil-fuel energy and keep all non-fossil contributions separate. Use direct measurements or a better matched fuel-specific factor where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
 
 ### Process: Licensing equipment, fleet and premises over service lives (`service_assets`)
 
@@ -504,11 +631,11 @@ Use item count and full-life device use for documented equipment use only. Docum
 
 ###### Discarded licensing office laptop computer (`licensing_discarded_laptop`)
 
-Use actual retirements or supported lifecycle scenarios, the hardware identity and the receiving reuse or e-waste route. Include a waste exchange only for actual or modelled waste after separating continued useful service.
+Reconcile retirement records for municipal licensing laptops with receiving records for the same asset ID or traceable cohort of matching devices. Distinguish discarded equipment from units still in use, transferred for continued use or accepted for reuse. Use this count-based exchange only where the verified receiving treatment measures matching devices and treatment scope per item. For mass-native treatment, use a matching kg waste exchange. Use the net received kg on the receiver’s scale ticket for the same device or cohort. If the ticket records gross mass, subtract packaging and container tare. Account separately for removed accessories or components sent to a different treatment, deducting their mass from this exchange only if it was included in the received weight. A documented prospective scenario may estimate net kg using a mass specification for the matching configuration and handover scope. Label the result as estimated. Apply the existing lifetime-use driver once to the matching treatment burden. Model the treatment separately only when the acquisition or asset profile excludes it. Record the exchange as unresolved if the receiving route, unit or quantity lacks evidence.
 
 - Selected flow: Discarded licensing office laptop computer
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Attributable physical quantity per reference flow.
+- Amount rule: Use verified discarded items for matched per-device treatment. Apply the existing lifetime driver and report per reference flow. For mass-native treatment, link the corresponding kg waste exchange using net received mass of the same device or cohort.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -516,6 +643,15 @@ Use actual retirements or supported lifecycle scenarios, the hardware identity a
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_assets`
 - Sources: `chi-fleet-facility-management`, `eu-pef-2021`
+- Range: Per-device treatment handover reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: Use only when the receiver measures matching municipal licensing laptops and treatment scope per item. Divide attributable item-equivalents by the positive discarded item count accepted by the receiver for the same asset ID or cohort. Use the existing lifetime-use driver and reconcile other uses and the residual. Exclude equipment still in use, transferred for continued use or accepted for reuse from the discarded count. Reconcile mass-native treatment on net received kg for the matched device or cohort.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Applying the inventory
 
@@ -539,11 +675,11 @@ The inventory lists discrete exchanges to verify at each stage. Activate conditi
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `collect_case_gate` | `licence_docket` | Licence output and case linkage | Official docket, issue ledger, CDPH observations and dispatch or availability audit | pseudonymous docket, operator and premises keys, declared activity, application lineage, first received or qualifying intake event, prerequisites and case handling timestamps, inspection IDs and purposes, issue authority and status, recorded issue and first release, interruptions and disposition | Join the agency and operator-site docket to public licence identity and actual visit IDs. Reconcile outsourced or supporting activity and event history against signed status and access evidence. Mask nonpublic identifiers in reporting. | item and min | Each case event and release, plus period close | Full prior and current case life through first release | Responsible BACP office, delegated units and participating CDPH district | per reference flow | Synced docket, duplicate resolution, authorization record and release channel evidence |
 | `collect_docket_stock` | `licence_docket` | Docket stock, actual mail and waste handling | Store ledger, print queue, mailing record and waste manifest | opening and closing stock, deliveries, issues, returns, net stock mass or counts and article mass, print batch and case link, first-release mail service and destination, destroyed paper mass, recipient and treatment | Trace directly when possible and reconcile common print batches by actual paper issue or weighted sheets. Confirm parcel or letter basis and reconcile any destruction profiles already in a procured service. | kg and Item(s) | Per issue, stock event or measured disposal lot | Match operating and case release dates | BACP, supporting document centre and release channel | per reference flow | Traceable stock count, close report, actual print and mail logs and verified treatment chain |
-| `collect_site_check` | `field_inspection` | Direct workload and resources of required site checks | CDPH assignment, result, equipment log, stock and measured draw or waste record | visit ID, case link and purpose, dates, time by task, dispositions, stock components and actual issued and returned quantity, qualified product identity, measurement conditions, observed incremental water use and discharge, calibration and waste custody | Observe or collate task records. Remove ordinary operator activity and reconcile actual single-case or joint support activity. Record evidence for measured zero and flag unknown separately. | min, kg, Item(s) and m3 | Per planned and actual field event and associated rework | From linked preparation to licensing disposition handed to BACP | CDPH office and exact visited premises | per reference flow | Case linkage, exact task and asset boundaries, metered records and waste custody |
+| `collect_site_check` | `field_inspection` | Direct workload and resources of required site checks | CDPH assignment, result, equipment log, stock and measured draw or waste record | visit ID, case link and purpose, dates, time by task, dispositions, stock components and actual issued and returned quantity, qualified product identity, measurement conditions, observed incremental water use and discharge, calibration and waste custody, check batch ID, physical boundary and opening and closing times, externally sourced liquid crossing the boundary in m³ by source including reagent carriers, opening and closing liquid stock inside the boundary, measured sewer outlet volume and destination, other fates and compatible volume conditions | Observe or collate task records. Remove ordinary operator activity and reconcile actual single-case or joint support activity. Record evidence for measured zero and flag unknown separately. Define the liquid balance boundary and window for each licensing check batch. Measure external inflows by source, opening and closing liquid stock inside the same boundary, and actual discharge at the identified outlet. Distinguish internal transfers from external inflows and book each contribution once. Reconcile other outlets, evaporation, stock change and measurement uncertainty. Use verified outlet measurements if the balance is incomplete and disclose unknowns. | min, kg, Item(s) and m3 | Per planned and actual field event and associated rework | From linked preparation to licensing disposition handed to BACP | CDPH office and exact visited premises | per reference flow | Case linkage, exact task and asset boundaries, metered records and waste custody, batch boundary and times, measured source inflows, opening and closing liquid stock records, identified receiving outlet and volume, other fate records |
 | `collect_route` | `inspection_mobility` | Agency and purchased travel | Assignment, odometer or location logs, refueling or charging and travel vouchers | visit purpose, stop and leg times, driven and passenger distance, charge meter, energy and fuel identity, quantity and period, vehicle technology, custody, trip beneficiaries, measured or evidenced factor and boundary | Reconcile complete route logs and vehicle-period fuel or traction electricity. Cross-check missing GPS with alternatives and distinguish dispatch with no field trip from a driven unsuccessful visit. | km, L, kWh, person-km and kg | Per trip and fuel or charge interval | All legs and users within the matched fuel or charging accounting interval | City fleet depots, agency and contracted trips and exact premises | per reference flow | Odometer or itinerary reconciliation, actual occupancy, meter and inventory corroboration and source coverage |
 | `collect_utilities` | `licensing_facilities` | Office utilities and sanitary and stationary releases | Meter tree, bills, occupancy and facilities or disposal record | meter ID, zone and uses, served area and occupancy with timestamps, utility units and conditions, supplies, recorded downtime and site exclusions, sewage destination and energy reports including fuel, emissions and treatment boundaries | Reconcile supplier billing and interval meter record with served users. Deduct fleet and server allocations from the common meter before residual allocation. | kWh, m3 and kg | Meter intervals and each bill close | Service activity and evidenced associated idle and shared load in matched intervals | Involved office and ancillary facility zones only | per reference flow | Calibrated utilities, supported service footprint, outlet records and evidence for estimates |
 | `collect_host` | `licensing_facilities` | Digital processing and storage for initial files | Workload logs, hosted service boundary, meter and contract records | task and file-class, compute duration or energy, storage-time, data movement, inspected idle capacity, facility overhead, vendor data centre and electricity geography, shared system users and matching service scope | Attribute by measured workload and energy or corroborated supplier inventory. Retain facility versus device meter scope and any allocated hosting, network and capital content. Confirm in-case retention and background backups before allocation. | kWh, h, allocated device-hours and measured storage-time | Per workload sample with representative idle windows and contract period | From eligible initial intake through release and active case storage | Declared municipal IT and applicable provider systems | per reference flow | Usage reconciliation, meter and site, infrastructure profile and scope attestations |
-| `collect_assets` | `service_assets` | Material lifetime shares | Agency or provider asset registry, procurement, usage and retirement evidence | asset ID and technical configuration, component and acquisition data, handover and retirement dates, actual and expected physical use by all beneficiaries, standby and downtime, repair, replacement, transfer and waste destination | Identify phases covered by procurement data and use physical matching over full useful life. Reconcile pooled and unassigned shares, separate maintenance identities and actual or projected final route. | Item(s), kg, km, device-hours or area-time by physical record | Each equipment register change and inventory close | Complete elapsed and remaining life with explicit projections | Declared municipal, delegated and applicable hosting assets | per reference flow | Asset register, supply stage boundaries, actual use, comparable forecasts and final fate evidence |
+| `collect_assets` | `service_assets` | Material lifetime shares | Agency or provider asset registry, procurement, usage and retirement evidence | asset ID and technical configuration, component and acquisition data, handover and retirement dates, actual and expected physical use by all beneficiaries, standby and downtime, repair, replacement, transfer and waste destination, device- or cohort-level retirement and discard count, continued use, reuse or transfer, receiver and treatment scope, native treatment unit, scale ticket and tare, separately treated accessories or components, and scenario mass specification | Identify phases covered by procurement data and use physical matching over full useful life. Reconcile pooled and unassigned shares, separate maintenance identities and actual or projected final route. Match the asset or cohort to receiving evidence and distinguish discard from transfer or reuse. Verify the receiver’s unit. For mass-native treatment obtain net received kg. Deduct tare when deriving net kg from gross weight. Adjust for separately treated accessories or components only if their mass was included in the received weight. In a documented prospective scenario, use a mass specification of matching configuration and handover scope and identify the estimate. Apply the existing life driver once and check acquisition or capital coverage. Track unsupported routes, units or quantities as unresolved. | Item(s), kg, km, device-hours or area-time by physical record | Each equipment register change and inventory close | Complete elapsed and remaining life with explicit projections | Declared municipal, delegated and applicable hosting assets | per reference flow | Asset register, supply stage boundaries, actual use, comparable forecasts and final fate evidence, matching receiver ticket and native unit, net and tare weights or matched device mass specification for the documented scenario |
 
 ### Calculation Rules
 
@@ -600,3 +736,4 @@ The inventory lists discrete exchanges to verify at each stage. Activate conditi
 | `chi-fleet-facility-management` | official_guidance | [City of Chicago, Moving Chicago Forward](https://movingforward.chicago.gov/download/Moving%20Chicago%20Forward.pdf), p. 129, Fleet and Facility Management | City fleet, facility utilities, graphics and mail operations as resource collection scope |
 | `chi-oig-fleet-data-2022` | official_guidance | [Chicago Office of Inspector General, Third Quarter 2022 Report](https://igchicago.org/wp-content/uploads/2023/08/OIG-Third-Quarter-2022-Report.pdf), p. 32, non-public-safety vehicle GPS notification | Fleet data sources and historical reporting limitations, with no case inventory estimate |
 | `eu-pef-2021` | official_guidance | [European Commission Recommendation (EU) 2021/2279, PEF Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§4.4.3, 4.4.4 and 4.5, PDF pp. 54, 59 and 87 | Transport parameters, conditional capital relevance and subdivision or physical allocation; no numerical input for Chicago |
+| `ipcc-energy-2006` | method_factor | IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Table 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf) | CO₂ factor uncertainty for matched fuel and combustion categories on a net calorific value basis. |

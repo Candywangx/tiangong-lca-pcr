@@ -173,9 +173,9 @@ Match the sign-off input to the assessment output on the same case and plan vers
 
 ###### Uncoated A4 office paper (`issue_paper`)
 
-Include office paper consumed for evidenced qualifying issue documentation, with spoiled or corrected print attributed by print job. Convert sheets using evidenced grade, size and grammage.
+Include office paper consumed for evidenced qualifying issue documentation, with spoiled or corrected print attributed by print job. Convert sheets using evidenced grade, size and grammage. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade.
 
-- Selected flow: Uncoated A4 office paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from `cp_media` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -185,6 +185,14 @@ Include office paper consumed for evidenced qualifying issue documentation, with
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `fc-flo-2025`, `eu-pef-2021`
+- Range: Provisional dry A4 sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: For woodland licence print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Black laser-printer toner (`issue_toner`)
 
@@ -251,6 +259,14 @@ Assign defective, replaced or discarded prints before first issue to the observe
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `fc-flo-2025`, `eu-pef-2021`
+- Range: Provisional dry A4 sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: For spoiled licence print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Regulatory field, office and digital support (`regulator_support`)
 
@@ -272,6 +288,15 @@ Use this row for evidenced procured petrol-car passenger transport. From each le
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_visit`
 - Sources: `fc-tree-felling-2025`, `eu-pef-2021`
+- Range: Observed occupied-leg distance conversion
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 4
+  - Unit: passenger-km/vehicle-km
+  - Basis: For procured petrol-car woodland verification segments, use this check only when one to four documented relevant passengers ride a conventional car for the complete measured segment. Multiply the measured vehicle distance by each actual passenger’s occupancy and apply the shared-leg attribution once. Keep empty repositioning separate and document passenger grouping and driver treatment.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Grid electricity delivered to the regulator office (`office_electricity`)
 
@@ -287,6 +312,15 @@ Meter the relevant office load and derive the licensing share. Keep a metered of
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_office`
 - Sources: `fc-annual-2025-26`, `eu-pef-2021`
+- Range: Allocated residual share of a matched electricity meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Use for woodland licensing regulator office circuits with case workstation measurements. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Natural gas supplied to the regulator office for heating (`office_gas`)
 
@@ -302,6 +336,15 @@ Include a site boiler's purchased gas only where its consumption and combustion 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_office`
 - Sources: `fc-annual-2025-26`, `eu-pef-2021`
+- Range: Matched thermal supply subdivision
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: MJ/MJ
+  - Basis: Divide assigned residual the woodland regulator office’s metered boiler gas input on one calorific basis by positive residual metered supply after subtracting direct assignments at the same meter and over the same delivery period. Check closure among any unrelated zones and direct gas loads, the case cohort and any unassigned residual. Keep separately supplied heat, boiler fuel and electricity in their respective pools.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Hosted virtual CPU service for regulatory GIS and case assessment (`gis_hosted_compute`)
 
@@ -347,6 +390,15 @@ Charge the recorded lifetime share of a dedicated receiver only when it was used
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `fc-tree-felling-2025`, `eu-pef-2021`
+- Range: Tagged asset ledger reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: For the tagged receiver actually used during woodland checks, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via logged active survey time and positive full-life survey capability on the same basis. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Laptop computer used for woodland case work (`regulator_laptop`)
 
@@ -396,12 +448,21 @@ If laptop treatment is outside the embodied product dataset, assign documented r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `fc-annual-2025-26`, `eu-pef-2021`, `itu-l1410-2024`
+- Range: Tagged asset ledger reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For one documented retired woodland licensing laptop handover, divide apportioned waste mass by positive the independently weighed net discard mass of the same unit. Allocate via matched lifetime device use including other work served by that unit. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ##### Elementary flows
 
 ###### Carbon dioxide, fossil, emitted to air by office gas boiler (`boiler_fossil_co2`)
 
-For qualifying onsite combustion quantify atmospheric fossil CO₂ using the attributed gas load and documented compatible factor. Add other measured or material pollutants as separate elementary exchanges. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory.
+For qualifying onsite combustion quantify atmospheric fossil CO₂ using the attributed gas load and documented compatible factor. Add other measured or material pollutants as separate elementary exchanges. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory. Apply the named fossil CO₂ exchange for direct release to non-long-term air with no evidenced finer receiving compartment. Confirm the fuel fossil carbon share separately for a blend.
 
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
@@ -413,6 +474,15 @@ For qualifying onsite combustion quantify atmospheric fossil CO₂ using the att
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_office`
 - Sources: `epa-ghg-hub-2024`
+- Range: IPCC fossil CO₂ factor uncertainty
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: Per TJ of attributed pipeline natural gas at net calorific value for commercial and institutional stationary combustion, IPCC Energy Table 2.4. Multiply by the documented fossil-fuel energy and keep all non-fossil contributions separate. Use direct measurements or a better matched fuel-specific factor where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
 
 ## 7. Allocation and Co-product Handling
 
@@ -494,3 +564,4 @@ For qualifying onsite combustion quantify atmospheric fossil CO₂ using the att
 | eu-pef-2021 | official_guidance | European Commission Recommendation (EU) 2021/2279, consolidated Annex I, §§3.2.1, 4.4.3–4.4.4 and 4.5. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | Function, transport, capital relevance and physical attribution methods; use measured local sources. |
 | itu-l1410-2024 | standard | ITU-T Recommendation L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en | Disjoint ICT hosting, supplier operations, equipment and covered stages; no numerical defaults. |
 | epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |
+| `ipcc-energy-2006` | method_factor | IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Table 2.4. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf) | CO₂ factor uncertainty for matched fuel and combustion categories on a net calorific value basis. |

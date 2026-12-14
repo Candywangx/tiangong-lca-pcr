@@ -189,6 +189,15 @@ Record actual producer-side or commissioned travel matching this mode and occupa
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_access`
 - Sources: `bpa-final-eis-vol1-2020`, `eu-pef-2021`
+- Range: Observed occupied-leg distance conversion
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 4
+  - Unit: passenger-km/vehicle-km
+  - Basis: For occupied procured consultation-trip segments, use this check only when one to four documented relevant passengers ride a conventional car for the complete measured segment. Multiply the measured vehicle distance by each actual passenger’s occupancy and apply the shared-leg attribution once. Keep empty repositioning separate and document passenger grouping and driver treatment.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Passenger transport by intercity rail (`session_intercity_rail`)
 
@@ -259,6 +268,15 @@ Use actual job time or matching compute allocation for new and rerun analyses at
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_analysis`
 - Sources: `joint-rod-2020`, `itu-l1410-2024`
+- Range: Same-provider compute billing reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: vCPU·h/(vCPU·h)
+  - Basis: For documented in-scope reservoir decision analysis and reruns, divide attributable provider-reported vCPU·h by the positive total vCPU·h reported for the same account, metric and complete billing interval. Independently trace job identifiers, reruns and other billed workloads. A provisioned reservation, cluster core-hour or differently normalized provider metric requires a separate ledger. Count a bundled hosting profile once.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Passenger transport by petrol passenger car (`new_study_passenger_car`)
 
@@ -325,6 +343,15 @@ If used in a documented direct field task, report the actual discarded mass and 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_analysis`
 - Sources: `joint-rod-2020`, `eu-pef-2021`
+- Range: Sampling bottle dry-tare balance
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For dry empty HDPE sampling bottles with no added material and unchanged container scope, compare discarded net bottle mass with positive issued net bottle mass for the same direct field task. Reconcile unused, reused, retained and missing stock. Remove any separately treated sample contents, caps outside the original stock scope and transport tare.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Consolidation, signature and first official issue (`joint_issuance`)
 
@@ -364,9 +391,9 @@ Carry forward the reviewed study record across the internal boundary for this do
 
 ###### Uncoated office printing paper (`rod_report_paper`)
 
-Include attributable paper actually used for authorised issue. Use direct weighing or calculate mass from the physical sheet counts by size and grammage under `cp_media`. Record issued and discarded sheets separately. Only actually discarded sheets enter the producer waste amount.
+Include attributable paper actually used for authorised issue. Use direct weighing or calculate mass from the physical sheet counts by size and grammage under `cp_media`. Record issued and discarded sheets separately. Only actually discarded sheets enter the producer waste amount. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade.
 
-- Selected flow: Uncoated office printing paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable recorded or calculated quantity from `cp_media` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -376,6 +403,14 @@ Include attributable paper actually used for authorised issue. Use direct weighi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `bpa-final-eis-vol1-2020`, `eu-pef-2021`
+- Range: Provisional dry A4 sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: For first joint-decision issue prints only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Black printer toner (`rod_print_toner`)
 
@@ -442,6 +477,14 @@ Use the actual discarded mass from document preparation and first issue, support
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `eu-pef-2021`
+- Range: Provisional dry A4 sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: For discarded joint-decision print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Shared administration and asset support (`shared_support`)
 
@@ -463,6 +506,15 @@ Allocate actual agency office and meeting energy only within the matching meter 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_office`
 - Sources: `eu-pef-2021`, `itu-l1410-2024`
+- Range: Allocated residual share of a matched electricity meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Use for agency office and meeting circuits attributable to the joint decision. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Potable mains water (`estate_mains_water`)
 
@@ -478,6 +530,14 @@ Trace the attributable administrative site quantity from a matching pool. Reserv
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_office`
 - Sources: `eu-pef-2021`
+- Range: Provisional washroom draw per observed visit
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.0045
+  - Upper: 0.012
+  - Unit: m³/visit
+  - Basis: For observed uses of a conventional plumbed washroom in administrative estate premises outside the managed reservoir, assume one 4–9 L flush plus one 0.5–3 L handwash. Multiply by attributed fixture-use counts. Measure actual flush and basin draw and account for clean-up, drinking and other loads separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Office workstation computer (`analysis_workstation`)
 
@@ -515,9 +575,9 @@ Allocate relevant administrative and meeting premises over recorded lifetime use
 
 ###### Sanitary wastewater sent to municipal treatment (`estate_sanitary_wastewater`)
 
-Match office water discharge and treatment to the same administrative site and period. Use actual wastewater quantity or a documented balance that reconciles losses and separately treated streams.
+Match office water discharge and treatment to the same administrative site and period. Use actual wastewater quantity or a documented balance that reconciles losses and separately treated streams. Use the listed exchange for untreated municipal wastewater at the receiving plant inlet, where that volume and the office discharge can be reconciled. Verify the receiving route, attribute the inlet quantity to the office and count conveyance and treatment once.
 
-- Selected flow: Sanitary wastewater sent to municipal treatment
+- Selected flow: Untreated municipal wastewater influent `41eb8873-6852-40fe-8b5d-b792fe4d4754`
 - Flow property / unit: Volume / m³
 - Amount rule: Attributable recorded or calculated quantity from `cp_office` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -527,14 +587,23 @@ Match office water discharge and treatment to the same administrative site and p
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_office`
 - Sources: `eu-pef-2021`
+- Range: Matched single-outlet sanitary water balance
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: For the administrative estate outside the reservoir system, divide measured sewer flow by positive total liquid input plus documented net storage depletion. Match site, time, physical allocation scope and volumetric conditions. Include all contributing mains and other liquid inputs, and reconcile other outlets, losses and metering uncertainty. At a treatment inlet use only the reconciled site-attributable volume. If the balance cannot close, use individual discharge records.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Discarded office workstation computer (`retired_analysis_workstation`)
 
-Attribute actual treatment of equipment at its full-life share only if the capital profile excludes the same end-of-life stage. Keep the used device, discarded device and consumed power in separate reconciliations.
+Reconcile retirement records for agency analysis workstations with receiving records for the same asset ID or traceable cohort of matching devices. Distinguish discarded equipment from units still in use, transferred for continued use or accepted for reuse. Use this count-based exchange only where the verified receiving treatment measures matching devices and treatment scope per item. For mass-native treatment, use a matching kg waste exchange. Use the net received kg on the receiver’s scale ticket for the same device or cohort. If the ticket records gross mass, subtract packaging and container tare. Account separately for removed accessories or components sent to a different treatment, deducting their mass from this exchange only if it was included in the received weight. A documented prospective scenario may estimate net kg using a mass specification for the matching configuration and handover scope. Label the result as estimated. Apply the existing lifetime-use driver once to the matching treatment burden. Model the treatment separately only when the acquisition or asset profile excludes it. Record the exchange as unresolved if the receiving route, unit or quantity lacks evidence.
 
 - Selected flow: Discarded office workstation computer
 - Flow property / unit: Count / item
-- Amount rule: Attributable recorded or calculated quantity from `cp_assets` per reference flow.
+- Amount rule: Use verified discarded items for matched per-device treatment. Apply the existing lifetime driver and report per reference flow. For mass-native treatment, link the corresponding kg waste exchange using net received mass of the same device or cohort.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -542,6 +611,15 @@ Attribute actual treatment of equipment at its full-life share only if the capit
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `eu-pef-2021`, `itu-l1410-2024`
+- Range: Per-device treatment handover reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: Use only when the receiver measures matching agency analysis workstations and treatment scope per item. Divide attributable item-equivalents by the positive discarded item count accepted by the receiver for the same asset ID or cohort. Use the existing lifetime-use driver and reconcile other uses and the residual. Exclude equipment still in use, transferred for continued use or accepted for reuse from the discarded count. Reconcile mass-native treatment on net received kg for the matched device or cohort.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ## 7. Allocation and Co-product Handling
 
@@ -566,7 +644,7 @@ Attribute actual treatment of equipment at its full-life share only if the capit
 | cp_issue | joint_issuance | Joint decision record and first release | Signed decision and authority issue register | docket, share of decision authority, signatures and dates, linked review version, joint alternative ID, first issue date and channel, actual issue-stage data transfer, publication crosswalk | Confirm first documented authoritative issue of the jointly signed decision for one system alternative. Match independent public record or notice for corroboration without repeating the issued output. | item or GB | Each decision and any copy/status change | Linked completion of review to first official issue | Co-leads and actual first release channel | per reference flow | Signed ROD, official issuance date and citation or independent docket notice |
 | cp_media | joint_issuance | Physical issue materials and waste | Material issue and disposal reconciliation | report or notice ID, paper size or sheet dimensions, actual sheet counts and grammage by stock or directly weighed mass, print mode and pages per side where needed, toner, opening and closing stock, recipients, discarded sheets and treatment | Weigh the paper directly or sum physical sheet count × area per sheet (m²) × grammage (g/m²) for each stock and divide by 1,000 to obtain kg. If only document page counts are available, use print job records for single- or double-sided printing, pages per side and number of copies, and account for blank sheets, reprints and spoiled sheets to reconstruct physical sheet counts. If the physical count cannot be verified, weigh the paper or record a data gap. Reconcile stock, actual use, document transfer and disposal. Record discarded sheets separately from issued and unused sheets and remove material or treatment already covered in a supplier profile. | kg | Each batch, issue or account period | Preparation and first issue | Authority and contracted print/distribution inventory | per reference flow | Purchase or print job records, direct weighing or sheet count, dimensions and grammage evidence, waste records |
 | cp_office | shared_support | Common administrative operating resources | Meters, digital provider and occupancy ledgers | meter, site and provider, scope, unit, actual activity window, total use, eligible and other users, idle and omitted loads | Use documented resource-specific drivers over the matching period and unit. Keep all consuming uses in shared scope. Separate dam and reservoir operation and other unrelated loads from actual administrative work. | kWh, m³ or applicable raw physical unit | Each metered or provider period | Case-attributable window by physical resource | Agency offices and matching venues or hosting scopes | per reference flow | Metered utility and service responses, occupied-space evidence and reconciled shares |
-| cp_assets | shared_support | Administrative and review assets | Capital lifetime inventory and disposal ledger | asset ID, type and unit, service life, case use, all life uses, basis, maintenance, replacements, disposal and existing profile stages | Match actual relevant lifecycle activity and classify matched legacy boundaries. Reconcile case, other uses and unassigned capacity within one life. Represent included disposal and use energy once. | item, m² or applicable asset physical unit | Each recorded use and replacement period | Asset life reconciled to docket-period activity | Authority and disjoint supplier estate, ICT and equipment | per reference flow | Asset records, matched lifecycle profile, life and resource ledger and retirement record |
+| cp_assets | shared_support | Administrative and review assets | Capital lifetime inventory and disposal ledger | asset ID, type and unit, service life, case use, all life uses, basis, maintenance, replacements, disposal and existing profile stages, device- or cohort-level retirement and discard count, continued use, reuse or transfer, receiver and treatment scope, native treatment unit, scale ticket and tare, separately treated accessories or components, and scenario mass specification | Match actual relevant lifecycle activity and classify matched legacy boundaries. Reconcile case, other uses and unassigned capacity within one life. Represent included disposal and use energy once. Match the asset or cohort to receiving evidence and distinguish discard from transfer or reuse. Verify the receiver’s unit. For mass-native treatment obtain net received kg. Deduct tare when deriving net kg from gross weight. Adjust for separately treated accessories or components only if their mass was included in the received weight. In a documented prospective scenario, use a mass specification of matching configuration and handover scope and identify the estimate. Apply the existing life driver once and check acquisition or capital coverage. Track unsupported routes, units or quantities as unresolved. | item, m² or applicable asset physical unit, or net received kg for matching mass-native treatment | Each recorded use and replacement period | Asset life reconciled to docket-period activity | Authority and disjoint supplier estate, ICT and equipment | per reference flow | Asset records, matched lifecycle profile, life and resource ledger and retirement record, matching receiver ticket and native unit, net and tare weights or matched device mass specification for the documented scenario |
 
 ### Calculation Rules
 

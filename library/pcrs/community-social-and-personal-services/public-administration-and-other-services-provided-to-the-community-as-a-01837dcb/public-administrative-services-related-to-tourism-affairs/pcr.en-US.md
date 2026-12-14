@@ -218,9 +218,9 @@ Match the same recommendation and case identity to the competent decision proces
 
 ###### Uncoated office copy paper (`administrative_approval_paper`)
 
-Include only actual agency paper use linked to preparing, authenticating or recording the approval through the gate. Distinguish administrative spoilage and retain evidence of whether later notifications or communications are beyond this gate.
+Include only actual agency paper use linked to preparing, authenticating or recording the approval through the gate. Distinguish administrative spoilage and retain evidence of whether later notifications or communications are beyond this gate. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade.
 
-- Selected flow: Uncoated office copy paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity calculated from `cp_award` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -230,6 +230,14 @@ Include only actual agency paper use linked to preparing, authenticating or reco
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_award`
 - Sources: `mbie-tif-applicant-guide`, `eu-pef-2021`
+- Range: Provisional dry A4 sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: For award approval papers only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 #### Outputs
 
@@ -270,6 +278,15 @@ Use measured authority end use or an attributable pool share for matched premise
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_premises`
 - Sources: `eu-pef-2021`
+- Range: Allocated residual share of a matched electricity meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Use for the administrative estate serving MBIE award processing. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Potable tap water (`administrative_tap_water`)
 
@@ -285,6 +302,14 @@ Use actual MBIE or supplier office use measured by a compatible utility and occu
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_premises`
 - Sources: `eu-pef-2021`
+- Range: Provisional washroom draw per observed visit
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.0045
+  - Upper: 0.012
+  - Unit: m³/visit
+  - Basis: For observed uses of a conventional plumbed washroom in the administrative award office outside the funded amenity, assume one 4–9 L flush plus one 0.5–3 L handwash. Multiply by attributed fixture-use counts. Measure actual flush and basin draw and account for clean-up, drinking and other loads separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Packet data transmission service (`dossier_network_exchange`)
 
@@ -315,6 +340,15 @@ Use measured hosting electricity with a matched driver for documented dossier or
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ict`
 - Sources: `itu-l1410-2024`, `eu-pef-2021`
+- Range: Measured host power allocation reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide the attributed residual kWh of the explicitly included award portal and dossier compute boundary by its positive measured residual over the same rack or site and metering period. First remove directly assigned loads. Reconcile measured shared idle and other users using compatible workload and storage accounting. Do not apply facility overhead where the same overhead is included in the parent meter or a purchased service.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Notebook computer (`administrative_notebook_asset`)
 
@@ -330,6 +364,15 @@ Use compatible case use and total lifetime service-hours to assign the manufactu
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`, `eu-pef-2021`
+- Range: Tagged asset ledger reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: For a tagged administrative notebook allocated to award work, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via compatible active service-hours over that notebook’s positive full-life total. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Office building (`administrative_office_asset`)
 
@@ -379,6 +422,14 @@ Measure discarded administrative paper of a verified sorted stream and attribute
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
 - Sources: `eu-pef-2021`
+- Range: Provisional dry A4 sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: For segregated administrative paper discards only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ## 7. Allocation and Co-product Handling
 

@@ -109,6 +109,15 @@ The retained BA13 application, operative plan references and submitted completio
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_intake`
 - Sources: `bd-ba12-ba13`, `bd-app78-2026`
+- Range: Validated BA13 handoff record reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: Divide the number of distinct operative BA13 dossier keys delivered to the regulator review team by the positive gross count of recorded complete handoff events in the same queue. Verify that each unique key has one qualifying initial handoff. Attachments belong to the operative dossier, and repeated transfers of that same dossier add events but no unique output. Log incomplete submissions separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `bd-ba12-ba13`
 
 ### Process: Technical review, statutory liaison and joint OP inspection (`op_review`)
 
@@ -173,9 +182,9 @@ Accept the assessed dossier into sign-off once and match the exact authorized sc
 
 ###### A4 uncoated office paper for permit issue (`op_issue_paper`)
 
-Measure consumed paper when printed documentation was produced for first issue. Separate A3 plan sheets and other actual media by grade and mass when material.
+Measure consumed paper when printed documentation was produced for first issue. Separate A3 plan sheets and other actual media by grade and mass when material. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade.
 
-- Selected flow: A4 uncoated office paper for permit issue
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity from `cp_media` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -185,6 +194,14 @@ Measure consumed paper when printed documentation was produced for first issue. 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `bd-environment-2025`, `eu-pef-2021`
+- Range: Provisional dry A4 sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: For occupation permit print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Paper envelope for initial permit dispatch (`op_issue_envelope`)
 
@@ -251,6 +268,14 @@ Track failed or superseded in-gate prints confirmed to enter paper recycling. Ac
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `bd-environment-2025`, `eu-pef-2021`
+- Range: Provisional dry A4 sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: For discarded permit prints sent to recycling only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Case travel, physical site support, office and provider operations (`op_support`)
 
@@ -272,6 +297,15 @@ Meter grid import for attributable office and equipment load. Reconcile outstati
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `bd-environment-2025`, `eu-pef-2021`
+- Range: Allocated residual share of a matched electricity meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Use for BD permit office grid imports with reconciled fleet charging and outstations. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### On-site rooftop photovoltaic electricity consumed by permit office (`op_office_rooftop_pv`)
 
@@ -287,6 +321,15 @@ Identify actual on-site self-consumed electricity by time and meter and use a ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `bd-environment-2025`, `eu-pef-2021`
+- Range: Self-consumed PV share of measured generation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Only with time-aligned inverter, export and local load records, divide attributed direct PV self-consumption by positive generation on the same AC side and over matching intervals. Reconcile exported and other uses and count conversion losses only once. Where storage shifts generation between periods, trace source and opening/closing storage before using this ratio, or keep stored PV in a separate balance.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Grid electricity used in the authority-requested site demonstration (`op_site_grid_power`)
 
@@ -302,6 +345,15 @@ Attribute only measured incremental electricity for an authority-requested OP vi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `bd-app78-2026`, `eu-pef-2021`
+- Range: Matched test increment as measured gross load share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: For the authority-requested permit demonstration, divide the attributable positive draw above routine baseline by positive gross metered grid draw. Both must cover the same equipment, duty, grid supply and duration, and routine baseline must be independently supported and nonnegative. Reconcile any other simultaneous use or meter uncertainty before computing the split. Use actual separately metered consumption if the baseline cannot be matched.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Grid electricity supplied to BD inspection fleet charging (`op_fleet_grid_charge`)
 
@@ -317,12 +369,20 @@ Assign grid-supplied charge and actual charging losses from fleet and charger re
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_route`
 - Sources: `bd-environment-2025`, `eu-pef-2021`
+- Range: Provisional light EV charging screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 10
+  - Upper: 35
+  - Unit: kWh/100 vehicle-km
+  - Basis: For BD inspection EV charging, use only with a verified small or mid-size battery-electric car in ordinary moving duty. The provisional screen combines 10–28 kWh per 100 vehicle-km of battery-side demand with 0.8–0.95 session charge efficiency, rounded outward to whole kWh. Use matched grid-side measurements and actual distance, reconcile opening and closing charge and allocate real charging loss once. Track any separately measured non-grid charge.
+  - Basis kind: Transport service (`transport_service`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Unleaded petrol used by an authority inspection passenger vehicle (`op_fleet_petrol`)
 
-For an observed authority-run petrol trip trace fuel to the vehicle and route. Use separate fuel supply and tailpipe stages, or a documented transport supplier boundary disjoint from this fuel exchange.
+For an observed authority-run petrol trip trace fuel to the vehicle and route. Use separate fuel supply and tailpipe stages, or a documented transport supplier boundary disjoint from this fuel exchange. For matching unleaded motor petrol use the point-of-use fuel input. Verify supplied grade and blend, and convert recorded litres to m³ by dividing by 1,000. Verify the production and delivery coverage of the fuel supplier profile and account for direct combustion once.
 
-- Selected flow: Unleaded petrol used by an authority inspection passenger vehicle
+- Selected flow: Petrol `1611d42e-3a3f-46ff-b994-466fa33ca65d`
 - Flow property / unit: Volume / L
 - Amount rule: Attributable quantity from `cp_route` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -332,6 +392,14 @@ For an observed authority-run petrol trip trace fuel to the vehicle and route. U
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_route`
 - Sources: `bd-environment-2025`, `eu-pef-2021`
+- Range: Provisional conventional petrol vehicle screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 4
+  - Upper: 16
+  - Unit: L/100 vehicle-km
+  - Basis: For the BD operated compact or mid-size conventional petrol inspection car, assume 6.25–25 vehicle-km/L for ordinary moving operation, equivalent to 4–16 L per 100 actual vehicle-km. Use matching fuel and odometer records and account for idle fuel, cold operation and deadhead in observed route totals. Apply to neither purchased transport nor electric legs.
+  - Basis kind: Transport service (`transport_service`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Hosted virtual CPU service for occupation-permit case processing (`op_host_compute`)
 
@@ -377,6 +445,15 @@ Allocate the measured or evidenced life share for the tablet used to view approv
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `bd-environment-2025`, `eu-pef-2021`, `itu-l1410-2024`
+- Range: Tagged asset ledger reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: For the identified BD field tablet used for an actual visit, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via matched activity time per tagged tablet across its supported use life. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Office desktop computer used for occupation-permit review (`op_office_computer`)
 
@@ -392,6 +469,15 @@ Assign the actual office computer’s manufacturing and upkeep stages across its
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `bd-environment-2025`, `eu-pef-2021`, `itu-l1410-2024`
+- Range: Tagged asset ledger reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: For a tagged computer used by the occupation-permit office, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via its complete workload ledger, including other permit and non-permit work. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Battery-electric passenger car used on BD inspection duty (`op_ev_asset`)
 
@@ -456,12 +542,21 @@ Use weighed or documented tablet waste and documented treatment disposition when
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `bd-environment-2025`, `eu-pef-2021`, `itu-l1410-2024`
+- Range: Tagged asset ledger reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For a weighed BD tablet waste consignment at handover, divide apportioned waste mass by positive the independently weighed net discard mass of the same unit. Allocate via the matched full-life use balance of the same tablet. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ##### Elementary flows
 
 ###### Carbon dioxide, fossil, to air from inspection vehicle exhaust (`op_tailpipe_fossil_co2`)
 
-Record fossil CO₂ from the attributed authority fleet fuel using compatible fuel- and technology-specific data. Keep direct exhaust outside electricity and upstream petrol supply profiles covering production alone. Add other actual material emitted constituents individually. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory.
+Record fossil CO₂ from the attributed authority fleet fuel using compatible fuel- and technology-specific data. Keep direct exhaust outside electricity and upstream petrol supply profiles covering production alone. Add other actual material emitted constituents individually. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory. Apply the named fossil CO₂ exchange for direct release to non-long-term air with no evidenced finer receiving compartment. Confirm the fuel fossil carbon share separately for a blend.
 
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
@@ -473,6 +568,15 @@ Record fossil CO₂ from the attributed authority fleet fuel using compatible fu
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_route`
 - Sources: `epa-ghg-hub-2024`
+- Range: IPCC fossil CO₂ factor uncertainty
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 67500
+  - Upper: 73000
+  - Unit: kg/TJ
+  - Basis: Per TJ of attributed motor gasoline at net calorific value for on-road operation, IPCC Energy Table 3.2.1. Multiply by the documented fossil-fuel energy and keep all non-fossil contributions separate. Use direct measurements or a better matched fuel-specific factor where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
 
 ## 7. Allocation and Co-product Handling
 
@@ -554,3 +658,4 @@ Record fossil CO₂ from the attributed authority fleet fuel using compatible fu
 | eu-pef-2021 | official_guidance | European Commission Recommendation (EU) 2021/2279, corrected Annex I, §§3.2.1, 4.4.3–4.4.4 and 4.5. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | Functional and reference units, transport and capital relevance and causal attribution. Retain local physical data. |
 | itu-l1410-2024 | standard | ITU-T Recommendation L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en | Hosted platforms and network/server allocation, provider boundary and prevention of stage double counting. No service quantity defaults. |
 | epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 2 illustrates direct mobile CO₂ per fuel unit, and Tables 3–5 distinguish other combustion gases. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |
+| `ipcc-energy-2006` | method_factor | IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Table 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf) | CO₂ factor uncertainty for matched fuel and combustion categories on a net calorific value basis. |

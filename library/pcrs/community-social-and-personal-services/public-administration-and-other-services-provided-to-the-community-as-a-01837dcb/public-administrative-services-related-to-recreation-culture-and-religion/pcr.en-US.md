@@ -51,7 +51,7 @@ Retain these qualifiers in study metadata or equivalent foreground records. Use 
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | m_notice | Reference output | Items | item | Set the reference amount to 1 item of first formal Full Accreditation notification for one venue. Count that venue once after matching it to the final decision’s award scope and to dated proof of its first official notice. |
-| m_transport | Field and panel travel | Distance or matched service unit | vehicle-km or passenger-km | Keep the actual travel basis by mode. Use vehicle distance for measured vehicle fuel or travel by vehicle, and passenger distance for purchased passenger service. Match return/shared legs to the corresponding dataset and avoid representing the same trip twice. |
+| m_transport | Field and panel travel | Distance or matched service unit | vehicle-km or passenger-km | Retain the actual travel basis by mode and dataset. Use vehicle-km or observed fuel for vehicle operations as appropriate. For purchased transport, match the supplier exchange: vehicle-km for whole-vehicle service and passenger-km for service measured by rider. Record actual occupancy and the driver-counting convention. Match return, empty repositioning and shared legs to the corresponding dataset and count each leg once. |
 | m_pool | Decision cohort and grouped venue dossier | Matching activity bases | as recorded | Retain raw flow units, resource-pool units and output count in separate fields. Convert each numerator once to the selected unit and preserve the same written cohort boundary throughout. |
 
 ## 5. System Boundary
@@ -111,6 +111,14 @@ Allocate workstation electricity to acknowledgement, eligibility-link check and 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_docket`
 - Sources: `uk-first-application`, `pef-physical-causality`
+- Range: Provisional endpoint electricity screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.012
+  - Upper: 0.09
+  - Unit: kWh/h
+  - Basis: Per observed active device-hour for an intake notebook using its built-in display to check submitted evidence, using a provisional 12–90 W at the plug. Multiply each type by its attributed hours. Use matched plug measurements when available and record off, standby, room load and remote hosting separately if in scope. Apply each endpoint or meter contribution once.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Hosted application computing service (`docket_compute`)
 
@@ -177,12 +185,20 @@ Measure or attribute workstation use for policy/log review, documenting an accre
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assess`
 - Sources: `uk-first-application`, `uk-2018-standard`
+- Range: Provisional endpoint electricity screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.018
+  - Upper: 0.15
+  - Unit: kWh/h
+  - Basis: Per observed active device-hour for a workstation and up to one display for record review and quality moderation, using a provisional 18–150 W combined at the plug. Multiply each type by its attributed hours. Use matched plug measurements when available and record off, standby, room load and remote hosting separately if in scope. Apply each endpoint or meter contribution once.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Office printing paper (`desk_paper`)
 
-Record paper printed for museum evidence review or moderation, using measured mass or paper size and actual grammage with sheet counts.
+Record paper printed for museum evidence review or moderation, using measured mass or paper size and actual grammage with sheet counts. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade.
 
-- Selected flow: Office printing paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Use attributable quantity per reference flow from `cp_assess`.
 - Value mode: `foreground_record`
@@ -192,6 +208,14 @@ Record paper printed for museum evidence review or moderation, using measured ma
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assess`
 - Sources: `uk-first-application`, `uk-2018-standard`
+- Range: Provisional dry A4 sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: For assessment printing only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Black printer toner (`desk_toner`)
 
@@ -207,6 +231,14 @@ If used, attribute measured black toner consumption from printer records or cart
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assess`
 - Sources: `uk-first-application`, `uk-2018-standard`
+- Range: Provisional dry black toner screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 2e-05
+  - Upper: 0.0002
+  - Unit: kg/printed side
+  - Basis: For monochrome text near the rated cartridge coverage, assume 60–200 g net toner consumed over 1,000–3,000 printed sides. Count reprints and use matched device consumption records or a measured marginal yield. Keep the cartridge shell outside toner mass.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 #### Outputs
 
@@ -226,6 +258,14 @@ Use weighed confidential paper disposal and treatment records for assessment act
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assess`
 - Sources: `uk-first-application`, `uk-2018-standard`
+- Range: Provisional dry A4 sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: For confidential assessment print waste only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Museum venue verification visit (`p_visit`)
 
@@ -250,7 +290,7 @@ Record purchased rail legs for the assessor, including return legs and any cance
 
 ###### Passenger car transport service (`visit_car`)
 
-Use for travel already represented by a matched vehicle-km transport dataset covering the relevant vehicle and boundary. Do not duplicate that travel with a direct fuel model.
+Use this row for purchased whole-vehicle service with a matched vehicle category, route boundary and vehicle-km dataset. For purchased services measured by rider, match a separate passenger-km exchange. Reconcile actual return and repositioning legs with the same vehicle service boundary. Choose one model for each leg, using the direct fuel route separately where applicable.
 
 - Selected flow: Passenger car transport service
 - Flow property / unit: Vehicle distance / vehicle-km
@@ -262,12 +302,21 @@ Use for travel already represented by a matched vehicle-km transport dataset cov
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_visit`
 - Sources: `uk-site-visit-protocol`, `wales-environmental-data-guide`
+- Range: Occupied booked-leg passenger count reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0.25
+  - Upper: 1
+  - Unit: vehicle-km/passenger-km
+  - Basis: Use only for a matched conventional occupied leg with one to four documented actual passengers riding the full segment and a passenger-km convention that excludes the driver. Let d be positive vehicle-km for that leg and n the count of those actual passengers. Passenger-km equals n × d and d ÷ (n × d) = 1/n. If the supplier counts the driver or occupancy changes, reconcile actual measurements by segment using the supplier’s basis. Account for actual empty travel and repositioning separately from this occupied-leg ratio.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `wales-environmental-data-guide`
 
 ###### Motor gasoline (`visit_petrol`)
 
-Where the scheme controls a petrol vehicle and actual fuel is available for a leg, collect litres charged to the leg and retain the separate combustion boundary.
+Where the scheme controls a petrol vehicle and actual fuel is available for a leg, collect litres charged to the leg and retain the separate combustion boundary. For matching unleaded motor petrol use the point-of-use fuel input. Verify supplied grade and blend, and convert recorded litres to m³ by dividing by 1,000. Verify the production and delivery coverage of the fuel supplier profile and account for direct combustion once.
 
-- Selected flow: Motor gasoline
+- Selected flow: Petrol `1611d42e-3a3f-46ff-b994-466fa33ca65d`
 - Flow property / unit: Volume / L
 - Amount rule: Use attributable quantity per reference flow from `cp_visit`.
 - Value mode: `foreground_record`
@@ -277,6 +326,14 @@ Where the scheme controls a petrol vehicle and actual fuel is available for a le
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_visit`
 - Sources: `uk-site-visit-protocol`, `wales-environmental-data-guide`
+- Range: Provisional conventional petrol vehicle screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 4
+  - Upper: 16
+  - Unit: L/100 vehicle-km
+  - Basis: For the scheme-operated compact or mid-size conventional petrol inspection car, assume 6.25–25 vehicle-km/L for ordinary moving operation, equivalent to 4–16 L per 100 actual vehicle-km. Use matching fuel and odometer records and account for idle fuel, cold operation and deadhead in observed route totals. Apply to neither purchased transport nor electric legs.
+  - Basis kind: Transport service (`transport_service`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Road diesel fuel (`visit_diesel`)
 
@@ -292,6 +349,14 @@ Where the scheme controls a diesel vehicle and actual fuel is available for a le
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_visit`
 - Sources: `uk-site-visit-protocol`, `wales-environmental-data-guide`
+- Range: Provisional conventional diesel vehicle screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 3.5
+  - Upper: 14
+  - Unit: L/100 vehicle-km
+  - Basis: For a scheme-operated compact or mid-size conventional diesel inspection car in ordinary moving operation, assume approximately 7.14–28.6 km/L, equivalent to about 3.5–14 L per 100 actual vehicle-km. Verify class, duty cycle and fuel from matched route records and account for idle fuel separately where it is not included.
+  - Basis kind: Transport service (`transport_service`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Grid electricity (`visit_host_power`)
 
@@ -307,6 +372,14 @@ Record demonstrably additional electricity used by the accreditation visit, such
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_visit`
 - Sources: `uk-site-visit-protocol`, `wales-environmental-data-guide`
+- Range: Provisional endpoint electricity screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.008
+  - Upper: 0.08
+  - Unit: kWh/h
+  - Basis: Per observed active device-hour for a temporarily powered portable endpoint only, used for inspection evidence at the museum, using a provisional 8–80 W at the plug. Multiply each type by its attributed hours. Use matched plug measurements when available and record off, standby, room load and remote hosting separately if in scope. Apply each endpoint or meter contribution once.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 #### Outputs
 
@@ -314,7 +387,7 @@ Record demonstrably additional electricity used by the accreditation visit, such
 
 ###### Fossil carbon dioxide to air (`visit_gas_release`)
 
-For fuel modelled as separately supplied to a scheme-operated vehicle, record or derive the fossil tailpipe carbon dioxide from vehicle fuel detail using supported factors. Omit the duplicate where the selected transportation dataset already includes it. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory.
+For fuel modelled as separately supplied to a scheme-operated vehicle, record or derive the fossil tailpipe carbon dioxide from vehicle fuel detail using supported factors. Omit the duplicate where the selected transportation dataset already includes it. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory. Apply the named fossil CO₂ exchange for direct release to non-long-term air with no evidenced finer receiving compartment. Confirm the fuel fossil carbon share separately for a blend.
 
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
@@ -326,6 +399,15 @@ For fuel modelled as separately supplied to a scheme-operated vehicle, record or
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_visit`
 - Sources: `epa-ghg-hub-2024`
+- Range: IPCC road fuel factor envelope
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 67500
+  - Upper: 74800
+  - Unit: kg/TJ
+  - Basis: Per TJ net calorific input of fossil road fuel for the actual scheme-operated visit leg. Apply the IPCC Energy Table 3.2.1 fuel-specific intervals separately: 67,500–73,000 for motor gasoline and 72,600–74,800 kg/TJ for gas/diesel oil. For blends verify fossil energy separately. Use documented matched direct or fuel-specific evidence when available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
 
 ### Process: Accreditation panel deliberation (`p_panel`)
 
@@ -347,6 +429,14 @@ Measure or attribute electricity for room use and scheme endpoints. Do not repea
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_panel`
 - Sources: `uk-first-application`, `pef-physical-causality`
+- Range: Provisional endpoint electricity screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.02
+  - Upper: 0.14
+  - Unit: kWh/h
+  - Basis: Per observed active device-hour for a conferencing endpoint with camera, microphone and up to one display, using a provisional 20–140 W combined at the plug. Multiply each type by its attributed hours. Use matched plug measurements when available and record off, standby, room load and remote hosting separately if in scope. Apply each endpoint or meter contribution once.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Hosted videoconference service (`panel_video`)
 
@@ -413,6 +503,14 @@ Attribute electricity for issuing the authorized outcome letter and electronical
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_notice`
 - Sources: `uk-first-application`, `wales-accreditation-register`
+- Range: Provisional endpoint electricity screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.01
+  - Upper: 0.09
+  - Unit: kWh/h
+  - Basis: Per observed active device-hour for a notebook with built-in display during secure issue and logging, using a provisional 10–90 W at the plug. Multiply each type by its attributed hours. Use matched plug measurements when available and record off, standby, room load and remote hosting separately if in scope. Apply each endpoint or meter contribution once.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Electronic document transmission service (`notice_transfer`)
 
@@ -468,6 +566,15 @@ Use allocated residual shared building electricity after metered direct workstat
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assets`
 - Sources: `wales-environmental-data-guide`, `pef-physical-causality`
+- Range: Allocated residual share of a matched electricity meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Use for the shared Welsh assessment or panel office circuits. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `pef-physical-causality`
 
 ###### Pipeline natural gas (`office_gas`)
 
@@ -483,6 +590,15 @@ Measure fuel energy consumed for office heating, based on bills or metered consu
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assets`
 - Sources: `wales-environmental-data-guide`, `pef-physical-causality`
+- Range: Matched thermal supply subdivision
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide assigned residual office boiler gas on the bill’s declared calorific basis by positive residual metered supply after subtracting direct assignments at the same meter and over the same delivery period. Check closure among other heating zones or direct loads, the case cohort and any unassigned residual. Keep separately supplied heat, boiler fuel and electricity in their respective pools.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `pef-physical-causality`
 
 ###### Purchased district heat (`office_heat`)
 
@@ -498,6 +614,15 @@ Allocate metered purchased district heat where present. The same heat supply can
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assets`
 - Sources: `wales-environmental-data-guide`, `pef-physical-causality`
+- Range: Matched thermal supply subdivision
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide assigned residual delivered district heat into the declared assessment or panel estate by positive residual metered supply after subtracting direct assignments at the same meter and over the same delivery period. Check closure among other served zones and directly assigned heat, the case cohort and any unassigned residual. Keep separately supplied heat, boiler fuel and electricity in their respective pools.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `pef-physical-causality`
 
 ###### Drinking water supplied by network (`office_water`)
 
@@ -513,6 +638,14 @@ Apply site meter and occupancy or directly associated demand when relevant to ap
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assets`
 - Sources: `wales-environmental-data-guide`, `pef-physical-causality`
+- Range: Provisional washroom draw per observed visit
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.0045
+  - Upper: 0.012
+  - Unit: m³/visit
+  - Basis: For observed uses of a conventional plumbed washroom in the shared Welsh assessment workplace, assume one 4–9 L flush plus one 0.5–3 L handwash. Multiply by attributed fixture-use counts. Measure actual flush and basin draw and account for clean-up, drinking and other loads separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Laptop computer (`asset_laptop`)
 
@@ -528,6 +661,15 @@ Use the cohort's reconciled lifetime share of laptop manufacturing, maintenance,
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assets`
 - Sources: `wales-environmental-data-guide`, `pef-physical-causality`
+- Range: Tagged asset ledger reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: For tagged assessment laptop stock, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via active device use in the capacity unit chosen for that device. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `pef-physical-causality`
 
 ###### Server computer (`asset_server`)
 
@@ -543,19 +685,28 @@ If controlled and measured, use the lifetime compute-use share attributable to t
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assets`
 - Sources: `wales-environmental-data-guide`, `pef-physical-causality`
+- Range: Tagged asset ledger reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: For a tagged authority-controlled server with separately scoped hosting, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via comparable compute-use units over that same server’s service life. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `pef-physical-causality`
 
 ###### Office building usable floor-space service (`asset_office`)
 
-For material own or leased building capital services, allocate observed occupied area-time and reconcile against lifetime uses. Distinguish capital from current utility use.
+Use this row when owned or leased office space is material to the study and a matched area-time service profile is used. Sum usable floor area by zone times attributable occupied time in years to obtain the cohort’s m²·years. Use this observed amount directly for the area-time service and normalize it once through close_and_count. For an office capital stock or lifecycle inventory representation, use the distinct matching exchanges and native units specified in estate_capital_reconcile. Choose one representation for the same floor space and reconcile utility, rental and hosting coverage.
 
 - Selected flow: Office building usable floor-space service
-- Flow property / unit: Floor area and available time / m2-year
-- Amount rule: Use attributable quantity per reference flow from `cp_assets`.
-- Value mode: `foreground_record`
+- Flow property / unit: Floor area-time / m²·year
+- Amount rule: Use attributable area-time per reference flow from `cp_assets` zone and occupancy records.
+- Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
-- Evidence kind: `collected_record`
+- Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `wales-environmental-data-guide`, `pef-physical-causality`
 
@@ -577,6 +728,15 @@ Collect discharged domestic wastewater or a justified water balance adjusted for
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assets`
 - Sources: `wales-environmental-data-guide`, `pef-physical-causality`
+- Range: Matched single-outlet sanitary water balance
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: For shared Welsh assessment and panel office discharge, divide measured sewer flow by positive total liquid input plus documented net storage depletion. Match site, time, physical allocation scope and volumetric conditions. Include all contributing mains and other liquid inputs, and reconcile other outlets, losses and metering uncertainty. At a treatment inlet use only the reconciled site-attributable volume. If the balance cannot close, use individual discharge records.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `pef-physical-causality`
 
 ###### Discarded laptop computer (`asset_e_waste`)
 
@@ -592,12 +752,21 @@ Use measured retired laptop mass and licensed treatment records across the attri
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assets`
 - Sources: `wales-environmental-data-guide`, `pef-physical-causality`
+- Range: Tagged asset ledger reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For one retired assessment laptop whose treatment is outside the asset profile, divide apportioned waste mass by positive the independently weighed net discard mass of the same unit. Allocate via compatible lifetime device use associated with the tagged discarded unit. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `pef-physical-causality`
 
 ##### Elementary flows
 
 ###### Fossil carbon dioxide to air (`office_gas_release`)
 
-Where on-site boiler fuel is separately modelled, derive the attributable fossil occupant-heating carbon dioxide from fuel records and matched combustion factors. Do not double count bundled on-site combustion. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory.
+Where on-site boiler fuel is separately modelled, derive the attributable fossil occupant-heating carbon dioxide from fuel records and matched combustion factors. Do not double count bundled on-site combustion. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory. Apply the named fossil CO₂ exchange for direct release to non-long-term air with no evidenced finer receiving compartment. Confirm the fuel fossil carbon share separately for a blend.
 
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
@@ -609,6 +778,15 @@ Where on-site boiler fuel is separately modelled, derive the attributable fossil
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `epa-ghg-hub-2024`
+- Range: IPCC fossil CO₂ factor uncertainty
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: Per TJ of attributed pipeline natural gas at net calorific value for commercial and institutional stationary combustion, IPCC Energy Table 2.4. Multiply by the documented fossil-fuel energy and keep all non-fossil contributions separate. Use direct measurements or a better matched fuel-specific factor where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
 
 ## 7. Allocation and Co-product Handling
 
@@ -618,7 +796,7 @@ Where on-site boiler fuel is separately modelled, derive the attributable fossil
 | a_group | One group file and multiple venues | When group policy or a national operator's service-wide evidence is reviewed centrally, identify the activity once, link each venue actually receiving it and allocate the common part by documented compatible record review or support workload. Keep each venue's site visit and specific review direct. Retain both in-scope and other actual beneficiaries in the driver denominator. For each counted venue, match the group decision’s award scope and the dated first-notice evidence to that venue. | uk-first-application, pef-physical-causality |
 | a_panel | Committee and supporting shared resources | Assign logged venue-specific reading, moderation and discussion directly where possible. Subdivide fixed meeting time, room demand and platform use wherever supported. Allocate the remaining common activity by compatible minutes or other documented physical demand across every actual case and purpose in that pool, including deferrals, unsuccessful cases, later returns, provisional reviews and cases from other jurisdictions if present. Allocate one shared leg or trip once to its actual purposes before allocating to cases. Pay, grant amounts or count of favorable decisions are unsuitable driver substitutes. | uk-first-application, welsh-assessment-procurement, pef-physical-causality |
 | a_relation | Utility, device and supplier pools | Where direct measurements are absent, connect the pool to its underlying use. Use occupied area-time for HVAC or office allocations where supported, device usage for terminals, and measurable compute/storage/network drivers for hosted work. Treat an outsourced package as the reporting basis or subdivide by supplier records. Shared resource denominator covers its full measuring window and all physical uses, without output eligibility restriction. Reconcile direct allocations, residual shares and any measured idle/unassigned residual to the original total. | wales-environmental-data-guide, pef-physical-causality |
-| a_assets | Complete asset service life | For every modelled estate asset, laptop or hosting asset, define the physical asset and supported total service-life use on one compatible basis. Reconcile use by the studied cohort, other actual users, supported future use and explicit remaining residual over that service life. Lifetime asset equivalents across uses must reconcile to the allocated physical asset stock, with no rebooking on replacement or transfer. Update replacement, maintenance, renovation, retirement and collection once when observed. An unsupported service life or unallocated residual with material effect requires disclosure and completeness review. | pef-physical-causality |
+| a_assets | Asset life and office area-time | For an office area-time service, use one usable floor-area and period definition and reconcile studied, other and unoccupied uses to the available area-time during that period. For capital stock or full asset lifecycle inventory, define a positive compatible total useful-life driver and reconcile cohort, other uses, supported future use and explicit residual. Register replacement, maintenance, renovation, transfer, retirement and collection once when observed. Disclose unsupported service life or material residuals and review completeness. | pef-physical-causality |
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
@@ -628,19 +806,20 @@ Where on-site boiler fuel is separately modelled, derive the attributable fossil
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_docket | p_docket | Application intake and digital activity | Application register with endpoint and hosting records | Venue key, intake time, existing eligibility key, submission versions and case state, endpoint power or duration, provider compute and stored volume-time, transfer volume, metering period | Join the full application project number with the venue-based ledger and attach invoices and technical usage logs. Track every submission, including ineligible closures after entry and distinct venues under one parent account. Sum actual physical quantities assigned to the cohort per reference flow. Keep all eligible and ineligible post-receipt work and every actual service-pool user for allocation. | recorded intake dates, kWh, vCPU-h, GB-month, GB | Every receipt and each supplier or meter period | Declared intake cohort and all matched resource windows | Welsh assessor and shared partnership platform, including contracted service where assigned | per reference flow | Dated portal acknowledgement, receipt and workflow record, meter data and provider scope statement |
 | cp_assess | p_assess | Assessment, clarification, grouped evidence and moderation | Assessment worksheet, document history and assessor activity log | Case and venue key, individual or common evidence, actual linked venue beneficiaries, review and QA time by task and provider, electricity, print sheets and paper grade, toner and waste treatment | Match desk review and moderation to requirements on governance, collections and users. Check the shared dossier and lead venue references before assigning staff time or document use. Assign direct case records and split evidenced common records once across all beneficiaries, then report per reference flow. | review minutes, kWh and kg | Each evidential review or clarification cycle | Intake to first qualifying notification or closure without Full Accreditation | Government assessor, contracted assessor and actual moderation locations | per reference flow | Assessment, document version, group cross-references, time and printing records and weighed treatment entry |
-| cp_visit | p_visit | Verification at the venue and mobilization evidence | Dated visit checklist, journey and visit activity record | Venue key, reason, date, actual cancellation or completion, uptake of document review, exhibition and storage tour and catalogue retrieval, actual assessor/travel mode, departure and return legs, passenger occupancy or vehicle and fuel data, observed extra host load | Reconcile assessor log against venue visit record and travel evidence. Link actual incomplete legs and combine any sites on one shared journey before attributing them. Document absence or substitution of a physical visit using the assessor record. Use route and conditional exchanges by physical basis and allocate shared travel to actual purposes once, normalized per reference flow. | visit occasions, vehicle-km, passenger-km, L, kWh and kg | Each trip, attempted trip, visit or documented variation | Case interval from intake to official outcome or administrative closure | Route and actual assessed premises, including applicable off-site storage | per reference flow | Partner site checklist, log and matching fuel, travel or host measurement evidence |
+| cp_visit | p_visit | Verification at the venue and mobilization evidence | Dated visit checklist, journey and visit activity record | Venue key, reason, date, actual cancellation or completion, uptake of document review, exhibition and storage tour and catalogue retrieval, actual assessor/travel mode, departure and return legs, actual passenger count and driver convention by segment, purchase basis by vehicle or passenger, vehicle and fuel data, observed extra host load | Reconcile venue visit evidence with the assessor log, including cancellations or substitutions. Attribute actual legs, including aborted or shared travel, once. Distinguish purchased whole-vehicle service, purchased passenger service measured by rider and fuel for scheme-controlled vehicles. Record the relevant physical unit, actual passenger count and driver-counting convention. Identify empty or repositioning legs and send attributed quantities to close_and_count for normalization. | visit occasions, vehicle-km, passenger-km, L, kWh and kg | Each trip, attempted trip, visit or documented variation | Case interval from intake to official outcome or administrative closure | Route and actual assessed premises, including applicable off-site storage | per reference flow | Partner site checklist, log and matching fuel, travel or host measurement evidence |
 | cp_panel | p_panel | Panel agenda and decision, common resources | Completed assessment bundle, issued agenda, panel minutes and operations log | Venue key, assessment completed or deferred, final determination, meeting mode and participants, shared agenda time by actual case/purpose, room and endpoint/venue data, provider video use, travel and venue extent | Join dated committee records with supplied meeting resources and any expenses, including volunteer or delegated partner activity. Declare purchased service boundaries and identify post-award or other scheme casework in the same pool. Use the full positive compatible driver total for all uses served by the same resource pool, including out-of-scope, unfinished and zero-output cases. Eligibility restricts the reference output count only. Sum the allocated cohort activity per reference flow. | agenda minutes, participant-h, room-h, passenger-km, kWh | Each moderation session, panel docket or adjournment | Complete actual meeting cycles serving the cohort including other work in each resource window | Panel venue, delegates' endpoints, travel and partnership operations | per reference flow | Agenda and venue logs, travel or meeting records and circulation of final determination or rationale for deferral |
-| cp_notice | p_notice | First Full Accreditation outcome and formal notification | Panel determination and secure notification event ledger | Stable venue key including prior key history, official status, final decision identifier and award scope, notice recipient, actual first communication timestamp and channel, confirmations and retries, retention clock, complete route version, notice consumed resources | Use the venue key to link the panel’s final award scope to the dated record of the first authorized notice sent or made available for that venue. Reconcile duplicate transmissions, corrections and resubmissions for the same venue. In group dossiers, record the match for each venue counted. Maintain closed no-output, pending and carry-forward registers. Apply the Decision panel and Award letter stages in the first-application guide. Record the public register's review date separately from the first notification timestamp established by the sent letter or portal notice. Count one item per unique venue at first delivered Full Accreditation under this route. Normalize all attributable closed cohort activities per reference flow after resolving carry-forward and confirming a positive output count. | item, kWh and GB | Each dissent, deferral, closure, qualifying notification and reissue, plus cohort closing reconciliation | Trace across reporting intervals from entry through first delivery or documented final closure | Public provider correspondence system and case record | per reference flow | Authorized Full Accreditation decision with venue scope, dated dispatch or portal proof matched to the venue, and signed reconciliation |
-| cp_assets | p_assets | Shared estate, devices and final treatment | Asset, billing, utilization and waste registers | Meter/zone and asset keys, direct consumption and building shared totals, floor-area times, device/runtime, capacity and asset ownership, maintenance and retirement, tenant use, future use and closing residual, transfer waste routing and embedded supplier scope | Use estate meter and occupancy logs for central and delegated offices. Join device and hosted service information to user and asset inventories. Verify lifetime ratios and treatment receipts on the same basis as capital stock and purchased services. Allocate on the pool's causal unit across all uses. Close each lifetime ledger before applying its cohorts per reference flow intensities. External supplier service boundary governs duplicate coverage. | kWh, m3, kg, item, m2-year and device activity-time | Each bill, inventory period and asset activation, transfer or retirement | Full meter interval and full supported service life for asset allocations | Authority, panel and commissioned provider infrastructure, including third-party assets only where separate and evidenced | per reference flow | Meter, estate boundary, useful service life, project allocation, maintenance, replacement and retirement records |
+| cp_notice | p_notice | First Full Accreditation outcome and formal notification | Panel determination and secure notification event ledger | Stable venue key including prior key history, official status, final decision identifier and award scope, notice recipient, actual first communication timestamp and channel, confirmations and retries, retention clock, complete route version, notice consumed resources | Use the venue key to link the panel’s final award scope to the dated record of the first authorized notice sent or made available for that venue. Reconcile duplicate transmissions, corrections and resubmissions for the same venue. In group dossiers, record the match for each venue counted. Maintain closed no-output, pending and carry-forward registers. Apply the Decision panel and Award letter stages in the first-application guide. Record the public register's review date separately from the first notification timestamp established by the sent letter or portal notice. Count one item per unique venue at first delivered Full Accreditation under this route. Send the closed cohort reference count to close_and_count after resolving carry-forward. | item, kWh and GB | Each dissent, deferral, closure, qualifying notification and reissue, plus cohort closing reconciliation | Trace across reporting intervals from entry through first delivery or documented final closure | Public provider correspondence system and case record | per reference flow | Authorized Full Accreditation decision with venue scope, dated dispatch or portal proof matched to the venue, and signed reconciliation |
+| cp_assets | p_assets | Shared estate, devices and final treatment | Asset, billing, utilization and waste registers | Meter/zone and asset keys, direct consumption and building shared totals, floor-area times, device/runtime, capacity and asset ownership, maintenance and retirement, tenant use, future use and closing residual, transfer waste routing and embedded supplier scope | Use estate meter and occupancy logs for central and delegated offices. Join device and hosted service information to user and asset inventories. Record usable floor area, zones and occupancy intervals. For area-time services reconcile occupied and unoccupied use over the recorded period. For capital stock and lifecycle inventories verify compatible lifetime driver amounts and treatment receipts. Check supplier coverage so each office service or capital contribution and its included operating inputs are accounted for once. After closing the ledger, provide cohort numerators to close_and_count for normalization. | kWh, m3, kg, item, m², m²·year and device activity-time | Each bill, inventory period and asset activation, transfer or retirement | Full meter interval and full supported service life for asset allocations | Authority, panel and commissioned provider infrastructure, including third-party assets only where separate and evidenced | per reference flow | Meter, estate boundary, useful service life, project allocation, maintenance, replacement and retirement records |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| close_and_count | All inventory rows | Close the intake cohort only after each entrant has either a verified first result or a documented terminal state. Preserve open work in its case ledger across calendar windows until closure and reconcile opening work plus new activity to closed work and remaining work. Add direct and causally allocated amounts of supported closed first-entry work, including unsuccessful entries. Divide each physical numerator by the positive number of distinct first Full Accreditation notices. If the count is zero report only the cohort burden. | cp_docket, cp_assess, cp_visit, cp_panel, cp_notice, cp_assets | Physical flow quantity per reference flow | uk-first-application, pef-physical-causality |
+| close_and_count | All inventory rows | Close the intake cohort only after each entrant has either a verified first result or a documented terminal state. Preserve open work in its case ledger across calendar windows until closure and reconcile opening work plus new activity to closed work and remaining work. Sum direct and causally allocated physical quantities of supported closed first-entry work, including unsuccessful entries. Divide each unnormalized cohort numerator in its native exchange unit by the positive count N of distinct first Full Accreditation notices. Apply N once, at this step. Match capital and area-time service quantities to distinct exchange units and count each floor-space contribution once. If N is zero, report only the cohort burden. | cp_docket, cp_assess, cp_visit, cp_panel, cp_notice, cp_assets | Physical flow quantity per reference flow | uk-first-application, pef-physical-causality |
 | pool_reconcile | Shared panel, dossiers, trips, ICT and utilities | For each measured pool subtract directly assigned quantities once. Multiply the nonnegative residual by the relevant compatible case or activity driver divided by the positive total compatible driver across all actual users of that pool. If identifiable residual is physically idle, report its disposition and whether it is attributable overhead. Do not use inappropriate denominators or silently divide a zero driver. Confirm the aggregate reconciles with the whole pool. | cp_docket, cp_assess, cp_visit, cp_panel, cp_assets | Reconciled physically assigned amount per resource pool | pef-physical-causality, wales-environmental-data-guide |
 | travel_reconcile | Travel and field operations | Sum actual travel legs by mode. Convert units once to match a vehicle, fuel or passenger dataset. For actual measured fuel and direct combustion include each supported emission species outside bundled transport. Do not count suppressed or hypothetical travel. Use evidence of zero where no trip occurred and retain any actual aborted-trip resources. | cp_visit, cp_panel | Attributed travel and associated physical flows by case | wales-environmental-data-guide, pef-physical-causality |
-| asset_reconcile | asset_laptop, asset_server, asset_office, asset_e_waste | Multiply tagged capital stock or asset lifecycle inventory by the attributed driver share of the same compatible lifetime total. With observed, supported future and remaining residual life, check that total assigned stock equivalents and the remaining stock equivalent equal the starting stock. Record later updates to that ledger without creating duplicate original stock. | cp_assets | Allocated service-life asset equivalents and corresponding physical flows | pef-physical-causality |
+| asset_reconcile | asset_laptop, asset_server, asset_office, asset_e_waste | Sum attributable usable floor area times occupied years by zone to form the asset_office cohort numerator in m²·years. Reconcile occupied and unoccupied use against available area-time during the recorded period. Allocate the other assets and separate treatment using compatible lifetime-use shares. Verify assigned amounts and residuals against each ledger total. Send the cohort numerators to close_and_count in their native units. | cp_assets | Cohort m²·years of office-space service and other device or treatment exchanges in their native units | pef-physical-causality |
+| estate_capital_reconcile | Alternative office capital representation | Use separate matched exchanges for office capital stock in m²-equivalents or for each full lifecycle inventory exchange in its native unit. Multiply each stock or lifecycle quantity by its attributable area-time share of a positive compatible lifetime area-time total. Reconcile assigned shares and residual against the capital ledger and book original stock once. Exclude asset_office area-time service for the same building contribution. Submit attributable cohort numerators to close_and_count in their native units. | cp_assets | Cohort m²-equivalents of capital stock or lifecycle exchanges in their original units | pef-physical-causality |
 
 ### Data Quality Requirements
 
@@ -656,7 +835,7 @@ Where on-site boiler fuel is separately modelled, derive the attributable fossil
 | --- | --- | --- | --- |
 | v_identity | Output gate | Verify one venue identifier, eligibility link, dated application receipt and documented completion against the applicable 2018 Standard. Match that venue to the scope of the final Full Accreditation decision and dated dispatch or portal evidence of its first official notification. If documentary evidence conflicts, hold the output count until reconciled. Use the public register and recipient announcements as corroboration of accreditation status. | uk-first-application, wales-accreditation-register |
 | v_counts | Cohort closure | Reject duplicate venue-level outputs, or a numerator compiled from a different intake cohort or route. Count exactly zero for unsuccessful or unresolved outcomes. Reconcile closure or carry-forward for every initial application, including activities before and after a pending year boundary. A cohort with no positive outputs can report burdens only and must not report a per-reference inventory. | uk-first-application, pef-physical-causality |
-| v_resource | Physical closure | Reject negative residuals, nonpositive shared driver totals for allocated activities, duplicated supplier inputs, mismatched driver units and unsupported zero trip or supplier values. Check asset service-life shares close on a single basis and record material unresolved allocations. A negative or unknown amount remains unresolved rather than being substituted by zero. | wales-environmental-data-guide, pef-physical-causality |
+| v_resource | Physical closure | Reject negative residuals, nonpositive shared driver totals for allocated activities, duplicated supplier inputs, mismatched driver units and unsupported zero trip or supplier values. Reconcile office space service on the recorded area-time basis and verify that the capital route closes on its compatible lifetime driver and native inventory units. Reject conversion of m²-equivalents to m²·years by relabelling and simultaneous booking of the same office service and capital stock. Record material unresolved allocations. A negative or unknown amount remains unresolved rather than being substituted by zero. | wales-environmental-data-guide, pef-physical-causality |
 | v_modes | Casework comparability | Verify report and data marking the assessment and panel modes as actually delivered. Report evidence for a desk/onsite mix if applicable and disclose strata, hours, trip coverage and providers separately. Reassess applicability if the case follows a revised procedure, is a return, or offers an unverified partial or positive status surrogate. | uk-site-visit-protocol, uk-2026-transition-announcement |
 
 ## 10. Published Dataset Profile
@@ -688,3 +867,4 @@ Where on-site boiler fuel is separately modelled, derive the attributable fossil
 | wales-environmental-data-guide | official_guidance | [Welsh Public Sector Net Zero Carbon Reporting Guide 2026, printed §§5.3, 7.3–7.6, 8.1–8.2 and 9](https://www.gov.wales/sites/default/files/publications/2026-04/welsh-public-sector-net-zero-carbon-reporting-guide_0.pdf) | Evidence of physical data collection methods and travel, estate and fuel measurement without case-level observations. |
 | pef-physical-causality | method_factor | [Commission Recommendation (EU) 2021/2279, Annex I §§4.4.3, 4.4.4 and 4.5](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230) | Physical travel accounting, capital goods screening, subdivision and physically related allocation principles. |
 | epa-ghg-hub-2024 | method_factor | [U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf) | Table 1 illustrates stationary-combustion gas-specific factors and their fuel or higher-heating-value basis. Table 2 illustrates direct mobile CO₂ per fuel unit, and Tables 3–5 distinguish other combustion gases. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions. |
+| `ipcc-energy-2006` | method_factor | IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Table 2.4 and 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf) | CO₂ factor uncertainty for matched fuel and combustion categories on a net calorific value basis. |

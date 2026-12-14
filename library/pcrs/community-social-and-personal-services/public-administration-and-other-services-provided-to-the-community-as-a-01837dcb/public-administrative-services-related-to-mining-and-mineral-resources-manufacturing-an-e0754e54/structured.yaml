@@ -154,7 +154,16 @@ process_inventory:
               source_ids:
                 - bd-ba12-ba13
                 - bd-app78-2026
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "Divide the number of distinct operative BA13 dossier keys delivered to the regulator review team by the positive gross count of recorded complete handoff events in the same queue. Verify that each unique key has one qualifying initial handoff. Attachments belong to the operative dossier, and repeated transfers of that same dossier add events but no unique output. Log incomplete submissions separately."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - bd-ba12-ba13
       waste:
         []
       elementary:
@@ -239,10 +248,12 @@ process_inventory:
             ranges: []
         - row_id: op_issue_paper
           role: "A4 uncoated office paper for permit issue"
-          name: "A4 uncoated office paper for permit issue"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Measure consumed paper when printed documentation was produced for first issue. Separate A3 plan sheets and other actual media by grade and mass when material."
+          description: "Measure consumed paper when printed documentation was produced for first issue. Separate A3 plan sheets and other actual media by grade and mass when material. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade."
           amount:
             expression: "Attributable quantity from cp_media per reference flow."
             value_mode: "calculated_value"
@@ -256,7 +267,15 @@ process_inventory:
               source_ids:
                 - bd-environment-2025
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For occupation permit print stock only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: op_issue_envelope
           role: "Paper envelope for initial permit dispatch"
           name: "Paper envelope for initial permit dispatch"
@@ -344,7 +363,15 @@ process_inventory:
               source_ids:
                 - bd-environment-2025
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For discarded permit prints sent to recycling only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
   - id: op_support
@@ -370,7 +397,16 @@ process_inventory:
               source_ids:
                 - bd-environment-2025
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Use for BD permit office grid imports with reconciled fleet charging and outstations. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: op_office_rooftop_pv
           role: "On-site rooftop photovoltaic electricity consumed by permit office"
           name: "On-site rooftop photovoltaic electricity consumed by permit office"
@@ -390,7 +426,16 @@ process_inventory:
               source_ids:
                 - bd-environment-2025
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Only with time-aligned inverter, export and local load records, divide attributed direct PV self-consumption by positive generation on the same AC side and over matching intervals. Reconcile exported and other uses and count conversion losses only once. Where storage shifts generation between periods, trace source and opening/closing storage before using this ratio, or keep stored PV in a separate balance."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: op_site_grid_power
           role: "Grid electricity used in the authority-requested site demonstration"
           name: "Grid electricity used in the authority-requested site demonstration"
@@ -410,7 +455,16 @@ process_inventory:
               source_ids:
                 - bd-app78-2026
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "For the authority-requested permit demonstration, divide the attributable positive draw above routine baseline by positive gross metered grid draw. Both must cover the same equipment, duty, grid supply and duration, and routine baseline must be independently supported and nonnegative. Reconcile any other simultaneous use or meter uncertainty before computing the split. Use actual separately metered consumption if the baseline cannot be matched."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: op_fleet_grid_charge
           role: "Grid electricity supplied to BD inspection fleet charging"
           name: "Grid electricity supplied to BD inspection fleet charging"
@@ -430,13 +484,23 @@ process_inventory:
               source_ids:
                 - bd-environment-2025
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "10"
+                upper: "35"
+                unit: "kWh/100 vehicle-km"
+                basis: "For BD inspection EV charging, use only with a verified small or mid-size battery-electric car in ordinary moving duty. The provisional screen combines 10–28 kWh per 100 vehicle-km of battery-side demand with 0.8–0.95 session charge efficiency, rounded outward to whole kWh. Use matched grid-side measurements and actual distance, reconcile opening and closing charge and allocate real charging loss once. Track any separately measured non-grid charge."
+                basis_kind: "transport_service"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: op_fleet_petrol
           role: "Unleaded petrol used by an authority inspection passenger vehicle"
-          name: "Unleaded petrol used by an authority inspection passenger vehicle"
+          name: "Petrol"
           flow_type: "product"
+          flow_ref:
+            uuid: "1611d42e-3a3f-46ff-b994-466fa33ca65d"
           property_unit: "Volume / L"
-          description: "For an observed authority-run petrol trip trace fuel to the vehicle and route. Use separate fuel supply and tailpipe stages, or a documented transport supplier boundary disjoint from this fuel exchange."
+          description: "For an observed authority-run petrol trip trace fuel to the vehicle and route. Use separate fuel supply and tailpipe stages, or a documented transport supplier boundary disjoint from this fuel exchange. For matching unleaded motor petrol use the point-of-use fuel input. Verify supplied grade and blend, and convert recorded litres to m³ by dividing by 1,000. Verify the production and delivery coverage of the fuel supplier profile and account for direct combustion once."
           amount:
             expression: "Attributable quantity from cp_route per reference flow."
             value_mode: "calculated_value"
@@ -450,7 +514,15 @@ process_inventory:
               source_ids:
                 - bd-environment-2025
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "4"
+                upper: "16"
+                unit: "L/100 vehicle-km"
+                basis: "For the BD operated compact or mid-size conventional petrol inspection car, assume 6.25–25 vehicle-km/L for ordinary moving operation, equivalent to 4–16 L per 100 actual vehicle-km. Use matching fuel and odometer records and account for idle fuel, cold operation and deadhead in observed route totals. Apply to neither purchased transport nor electric legs."
+                basis_kind: "transport_service"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: op_host_compute
           role: "Hosted virtual CPU service for occupation-permit case processing"
           name: "Hosted virtual CPU service for occupation-permit case processing"
@@ -513,7 +585,16 @@ process_inventory:
                 - bd-environment-2025
                 - eu-pef-2021
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "For the identified BD field tablet used for an actual visit, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via matched activity time per tagged tablet across its supported use life. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: op_office_computer
           role: "Office desktop computer used for occupation-permit review"
           name: "Office desktop computer used for occupation-permit review"
@@ -534,7 +615,16 @@ process_inventory:
                 - bd-environment-2025
                 - eu-pef-2021
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "For a tagged computer used by the occupation-permit office, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via its complete workload ledger, including other permit and non-permit work. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: op_ev_asset
           role: "Battery-electric passenger car used on BD inspection duty"
           name: "Battery-electric passenger car used on BD inspection duty"
@@ -623,7 +713,16 @@ process_inventory:
                 - bd-environment-2025
                 - eu-pef-2021
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "For a weighed BD tablet waste consignment at handover, divide apportioned waste mass by positive the independently weighed net discard mass of the same unit. Allocate via the matched full-life use balance of the same tablet. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       elementary:
         - row_id: op_tailpipe_fossil_co2
           role: "Carbon dioxide, fossil, to air from inspection vehicle exhaust"
@@ -632,7 +731,7 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record fossil CO₂ from the attributed authority fleet fuel using compatible fuel- and technology-specific data. Keep direct exhaust outside electricity and upstream petrol supply profiles covering production alone. Add other actual material emitted constituents individually. Use the listed exchange for emissions to air when the inventory supports no finer receiving compartment. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory."
+          description: "Record fossil CO₂ from the attributed authority fleet fuel using compatible fuel- and technology-specific data. Keep direct exhaust outside electricity and upstream petrol supply profiles covering production alone. Add other actual material emitted constituents individually. Where the actual release environment supports a finer air compartment, use the corresponding verified fossil CO₂ exchange. Reconcile the other material combustion species to the complete combustion inventory. Apply the named fossil CO₂ exchange for direct release to non-long-term air with no evidenced finer receiving compartment. Confirm the fuel fossil carbon share separately for a blend."
           amount:
             expression: "Attributable quantity from cp_route per reference flow."
             value_mode: "calculated_value"
@@ -645,7 +744,16 @@ process_inventory:
               collection_protocol_id: cp_route
               source_ids:
                 - epa-ghg-hub-2024
-            ranges: []
+            ranges:
+              - role: uncertainty_range
+                lower: "67500"
+                upper: "73000"
+                unit: "kg/TJ"
+                basis: "Per TJ of attributed motor gasoline at net calorific value for on-road operation, IPCC Energy Table 3.2.1. Multiply by the documented fossil-fuel energy and keep all non-fossil contributions separate. Use direct measurements or a better matched fuel-specific factor where available."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-2006
 allocation_rules:
   - rule_id: separate_authorizations
     applies_to: "direct work and true separate regulatory outputs"
@@ -947,9 +1055,13 @@ data_sources:
     type: "method_factor"
     reference: "[U.S. EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024](https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf)"
     used_for: "Table 2 illustrates direct mobile CO₂ per fuel unit, and Tables 3–5 distinguish other combustion gases. Select a factor for the actual jurisdiction, fuel blend, equipment and period. Report fossil CO₂ by mass and retain the underlying source and conversions."
+  - id: "ipcc-energy-2006"
+    type: "method_factor"
+    reference: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Table 3.2.1. [Preserved full-volume copy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf)"
+    used_for: "CO₂ factor uncertainty for matched fuel and combustion categories on a net calorific value basis."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9fc908ceeab49276774c5061273071367efcde8e38657f0b695a3a322920d1c2"
+  source_sha256: "sha256:9b11903ac216972a2106994fb98a74d3c6f10ca468373e49ef605a32df7f5e26"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7155"
@@ -1000,16 +1112,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33736"
+    - unit_id: "normative_42664"
       family: "allocation"
       span:
         start:
-          offset: 33736
-          line: 477
+          offset: 42664
+          line: 581
           column: 1
         end:
-          offset: 36801
-          line: 486
+          offset: 45729
+          line: 590
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| separate_authorizations | direct work and true separate regulatory outputs | Directly assign BD staff, specific provider and incremental host work to assessed case activities. Separate ordinary permits, TOP, independent FSD and utility certification and other authorizations, including where the same staff or visit works for several offices or scopes. Use evidenced review time, itemized tests or separately metered use for genuinely common work. If an appreciable joint scope cannot be partitioned physically, withhold the study result and disclose the omitted or mixed activities. | hk-buildings-cap123, bd-app78-2026, hk-fsd-approval, eu-pef-2021 |\n| case_attempts_and_non_outputs | refusals, stopped inspections, linked re-application and open cases | Count zero output for pending, withdrawn, cancelled, expired or finally refused cases and for permit deeming without actual issue. Retain their separately attributable work and shares in each all-user denominator. After refusal, determine from authority records whether correction or any fresh BA13 continues the same first ordinary permit lineage. If it does, carry the linked eligible work to first issue. An independent altered scope or final refusal with no continuation receives no issue share. Reconcile abortive scheduling, failed visits, repeat inspections and each transition once across periods. | hk-buildings-cap123, bd-app78-2026, eu-pef-2021 |\n| operating_driver_partition | common BD and site operations | Use disaggregated and measured load first. Shared review and support use actual active task time where comparable. Shared visit legs use measured or recorded distances, occupant or served-stop weights and actual route purposes, including return and failed visits. For the common charging supply reconcile all departments’ delivered charge, upstream metering and losses before apportioning to eligible cases. Partition shared office base and active loads using served area/occupancy time and measured workload, and shared digital services with observed compute or capacity-time, network throughput or equivalent causal load. Retain idle and unassigned shares and avoid assigning them twice. | bd-environment-2025, eu-pef-2021, itu-l1410-2024 |\n| lifetime_driver_partition | full asset service life and stage coverage | For each materially relevant vehicle, charger, tablet, computing, building-fit-out or other asset, take the case users’ fraction of all users’ physical service across its entire justified life. Use the applicable lifetime distance, charger metered throughput, effective service time or occupied area-time. Include all case and non-case work, predictive future life if evidenced, and reserved/idle capacity as applicable. Model manufacture, replacements, maintenance and retirement with allocated stage inventories, avoiding duplicates with direct energy, provider services and overlapping treatment. | bd-environment-2025, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -1028,12 +1140,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33736
-              line: 477
+              offset: 42664
+              line: 581
               column: 1
             end:
-              offset: 33776
-              line: 477
+              offset: 42704
+              line: 581
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1048,16 +1160,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50256"
+    - unit_id: "normative_59184"
       family: "validation"
       span:
         start:
-          offset: 50256
-          line: 521
+          offset: 59184
+          line: 625
           column: 1
         end:
-          offset: 52185
-          line: 530
+          offset: 61113
+          line: 634
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_output | first ordinary whole-block permit | Require a competent BD/BA actual ordinary issue and first availability, BA13 linked receipt, one eligible whole domestic block and one original permit. Reject table-based assumptions, multiple outputs for flats, mere passage of a statutory period, temporary or partial cases, and copies as a qualifying issued output. | hk-buildings-cap123, bd-ba12-ba13, bd-op-case-2026-09 |\n| validate_path_and_cutoff | technical assessment and authorization path | Confirm matched internal dossier handovers, required statutory evidence, actual OP inspections and rechecks, scope of each issued decision, first availability and applicable protocol version. Inspect separate FS 172, building-agent and other authorization stages. Disclose and prove any earlier substitution and separate physical activity exclusions. | hk-buildings-cap123, bd-new-building, bd-app78-2026, hk-fsd-approval |\n| validate_inventory_balance | physical resources and matched coverage | Check each row, direction, physical measure, coverage and dataset stage. Reconcile media stock and waste, vehicle/site fuel and electricity, solar and charge accounting, supplier/BD separation and direct emissions. Withhold results for material unsupported cases or inconsistent shared meter/asset denominators. | bd-environment-2025, eu-pef-2021, itu-l1410-2024 |\n| validate_full_cohort | attribution and useful life | Verify zero qualifying output of excluded or pending branches, reuse of linked BA13 correction work exactly once, complete cross-period balances and full-life shares of user loads and stages. Require measured or documented driver bases for cross-office chargers, offices and shared site inspections. Report exclusions and incomplete shares. | bd-app78-2026, bd-environment-2025, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -1076,12 +1188,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50256
-              line: 521
+              offset: 59184
+              line: 625
               column: 1
             end:
-              offset: 50278
-              line: 521
+              offset: 59206
+              line: 625
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1152,106 +1264,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "separate_authorizations"
       identity_kind: "explicit"
-      unit_id: "normative_33736"
+      unit_id: "normative_42664"
       source_span:
         start:
-          offset: 33849
-          line: 481
+          offset: 42777
+          line: 585
           column: 1
         end:
-          offset: 34503
-          line: 481
+          offset: 43431
+          line: 585
           column: 655
     - pointer: "/allocation_rules/1"
       rule_id: "case_attempts_and_non_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_33736"
+      unit_id: "normative_42664"
       source_span:
         start:
-          offset: 34504
-          line: 482
+          offset: 43432
+          line: 586
           column: 1
         end:
-          offset: 35265
-          line: 482
+          offset: 44193
+          line: 586
           column: 762
     - pointer: "/allocation_rules/2"
       rule_id: "operating_driver_partition"
       identity_kind: "explicit"
-      unit_id: "normative_33736"
+      unit_id: "normative_42664"
       source_span:
         start:
-          offset: 35266
-          line: 483
+          offset: 44194
+          line: 587
           column: 1
         end:
-          offset: 36071
-          line: 483
+          offset: 44999
+          line: 587
           column: 806
     - pointer: "/allocation_rules/3"
       rule_id: "lifetime_driver_partition"
       identity_kind: "explicit"
-      unit_id: "normative_33736"
+      unit_id: "normative_42664"
       source_span:
         start:
-          offset: 36072
-          line: 484
+          offset: 45000
+          line: 588
           column: 1
         end:
-          offset: 36799
-          line: 484
+          offset: 45727
+          line: 588
           column: 728
     - pointer: "/validation_rules/0"
       rule_id: "validate_output"
       identity_kind: "explicit"
-      unit_id: "normative_50256"
+      unit_id: "normative_59184"
       source_span:
         start:
-          offset: 50351
-          line: 525
+          offset: 59279
+          line: 629
           column: 1
         end:
-          offset: 50782
-          line: 525
+          offset: 59710
+          line: 629
           column: 432
     - pointer: "/validation_rules/1"
       rule_id: "validate_path_and_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_50256"
+      unit_id: "normative_59184"
       source_span:
         start:
-          offset: 50783
-          line: 526
+          offset: 59711
+          line: 630
           column: 1
         end:
-          offset: 51281
-          line: 526
+          offset: 60209
+          line: 630
           column: 499
     - pointer: "/validation_rules/2"
       rule_id: "validate_inventory_balance"
       identity_kind: "explicit"
-      unit_id: "normative_50256"
+      unit_id: "normative_59184"
       source_span:
         start:
-          offset: 51282
-          line: 527
+          offset: 60210
+          line: 631
           column: 1
         end:
-          offset: 51719
-          line: 527
+          offset: 60647
+          line: 631
           column: 438
     - pointer: "/validation_rules/3"
       rule_id: "validate_full_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_50256"
+      unit_id: "normative_59184"
       source_span:
         start:
-          offset: 51720
-          line: 528
+          offset: 60648
+          line: 632
           column: 1
         end:
-          offset: 52183
-          line: 528
+          offset: 61111
+          line: 632
           column: 464
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1280,27 +1392,27 @@ normative_context:
           column: 291
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33736"
+      unit_id: "normative_42664"
       source_span:
         start:
-          offset: 33736
-          line: 477
+          offset: 42664
+          line: 581
           column: 1
         end:
-          offset: 33776
-          line: 477
+          offset: 42704
+          line: 581
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50256"
+      unit_id: "normative_59184"
       source_span:
         start:
-          offset: 50256
-          line: 521
+          offset: 59184
+          line: 625
           column: 1
         end:
-          offset: 50278
-          line: 521
+          offset: 59206
+          line: 625
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1309,5 +1421,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9fc908ceeab49276774c5061273071367efcde8e38657f0b695a3a322920d1c2"
-  generated_content_sha256: "sha256:a45c3f762e389ae191e438464bbfce06cd9d6b9c0d858e64923c694adfa3f75d"
+    sha256: "sha256:9b11903ac216972a2106994fb98a74d3c6f10ca468373e49ef605a32df7f5e26"
+  generated_content_sha256: "sha256:9ecf79374deed920810583aba65cd68063321bd93461218edd4b2d5730af8d98"
