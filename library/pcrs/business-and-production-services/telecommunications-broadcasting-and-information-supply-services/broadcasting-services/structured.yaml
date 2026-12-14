@@ -3228,7 +3228,7 @@ dataset_production:
       process_id: "facilities_production"
       flow_role: "fuels, heat and combustion"
       record_type: "supplier heat, fuel stock and emissions records"
-      raw_fields: "carrier/site/interface; opening/purchase/closing fuel; own vehicle/generator/boiler use; original volume/temperature/pressure/composition/density; heat MJ; carbon/oxidation/retention; measured pollutants/media and all shares"
+      raw_fields: "carrier/site/interface; opening/purchase/closing fuel; own vehicle/generator/boiler use; original volume/temperature/pressure/composition/density; heat MJ; carbon/oxidation/retention; measured pollutants/media and all shares Opening and closing stock by fuel lot, external movements, metered burner feed, measured pre-combustion leakage and discard by destination, prior supply postings."
       collection_method: "Retain actual fuels/heat and disjoint routes, no fixed diesel/production-minute or generator efficiency. Convert actual volume to mass once with evidenced finite positive density. Direct emissions measured or evidenced species-specific carbon/oxidation balance, not all purchases as combustion; additional pollutants require separate actual cards and medium."
       unit: "kg; m3; MJ"
       frequency: "each stock/use and period balance"
@@ -3349,7 +3349,7 @@ dataset_production:
         - itu-l1410-2024
     - id: calc_utilities
       applies_to: "heat; natural gas; diesel; combustion_co2"
-      rule: "Consumed fuel=opening+actual external receipts-closing-other evidenced transfers, matched to generator/vehicle/boiler actual scope; q_fuel=kg×share/D, q_heat=actual MJ×share/D. Original fuel volume→kg once using evidenced actual density>0. Fossil CO2 from actual measured release or fuel kg×evidenced fossil-carbon fraction×actual oxidised fraction×44/12, accounting retained carbon/other species;44/12 is chemical mass stoichiometry not EBU/ITU factor. Other actual gases/particles need separate emission/medium cards; unknown not zero. Exclude fuel/heat embedded in complete providers, no generic generator efficiency."
+      rule: "Consumed fuel=opening+actual external receipts-closing-other evidenced transfers - pre-combustion leakage and discard, matched to generator/vehicle/boiler actual scope; q_fuel=(feed kg + pre-combustion loss kg)×share/D, q_heat=actual MJ×share/D. Original fuel volume→kg once using evidenced actual density>0. Fossil CO2 from actual measured release or fuel kg×evidenced fossil-carbon fraction×actual oxidised fraction×44/12, accounting retained carbon/other species;44/12 is chemical mass stoichiometry not EBU/ITU factor. Other actual gases/particles need separate emission/medium cards; unknown not zero. Exclude fuel/heat embedded in complete providers, no generic generator efficiency. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission."
       inputs:
         - cp_utilities
         - cp_function
@@ -3426,6 +3426,12 @@ validation_rules:
     source_ids:
       - itu-l1410-2024
       - epa-refrigerant-2020
+  - rule_id: verify_fuel_draw
+    applies_to: "production_diesel"
+    rule: "Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved."
+    source_ids:
+      - itu-l1410-2024
+      - epa-refrigerant-2020
 published_dataset_profile:
   dataset_role: "Attributional broadcasting signal service with one declared homogeneous signal-hour or programme-event profile"
   downstream_use: "secondary_dataset; background_dataset"
@@ -3457,7 +3463,7 @@ data_sources:
     used_for: "Chemical stock/acquisition/disposition context only; whole contained-precharge/export/recovery and water-component formulas authored; default leakage/GWP not adopted"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8ec70ed1b1c644c29053d362a14843b21633bdda9d4da7cc1426b04d0b60f380"
+  source_sha256: "sha256:4655c85fc458291c242eefd07a17383606bac2dfe5d226a0617a43ea28d9e8c1"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8657"
@@ -3556,18 +3562,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_170063"
+    - unit_id: "normative_170604"
       family: "validation"
       span:
         start:
-          offset: 170063
+          offset: 170604
           line: 2494
           column: 1
         end:
-          offset: 172515
-          line: 2503
+          offset: 173290
+          line: 2504
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | reference profile and qualified output | Require fixed1Item(s), selected signal-hour or programme-event convention with actual selection/scheduling/broadcasting and matched quality/rights/endpoint/route/combined scope. Qualified actual seconds union/3600 versus complete fulfilled events are separate D. No schedule-only output, transmitter count, coverage population, subscribers, RF power or viewing as denominator; no unconditional route/profile equivalence. | `unsd-cpc3-2025`; `itu-dtt-handbook-2021` |\n| `validate_temporal` | all calendar/history/cohort resources | Match actual P or full all-member event/support life numerator and its D; partial same-W mean explicit with historic/carryover/future-required-support bridge. Open/cutoff/forecast not completed by disclosure; supplier LCI not actual fulfilment. Historical B uses original windows/capital before finite conserved content reuse; current operations separate. All baseline pools before D, no invented future output. | `itu-l1410-2024` |\n| `validate_finite` | all raw values, shares and divisors | Raw quantities finite nonnegative; fractions finite[0,1] and complete allocation/fate totals conserve. Every D_h/D_event, actual window/calendar duration used, life L, density, kg/item or kg/m bridge and allocation total is finite strictly positive. Missing/nonfinite/zero/negative or unsupported unit/function/time/mass relationship fails or explicit review, never default pass. Zero D retains inventory no intensity. | `itu-l1410-2024` |\n| `validate_physical` | native suppliers, stock and chemical balances | Verify native scope and full provider stage replacement once, satellite manufacture/launch/space end fate/ground/energy or honest gaps; no MHz h complete-lifecycle inference. Calendar stock intersection and actual life, mass bridges, initial transport versus actual repair and model versus actual same-asset EOL never add. Water-component balances distinguish full waste solution, vapour, liquid drift and specific direct medium. Whole R134a equipment/store precharge included only stock if embedded LCI, contained export not also separately recovered product/waste, internal transfers cancel. All actual releases regardless compliance, missing quantity/media and negative/unclosed balances remain unresolved. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | reference profile and qualified output | Require fixed1Item(s), selected signal-hour or programme-event convention with actual selection/scheduling/broadcasting and matched quality/rights/endpoint/route/combined scope. Qualified actual seconds union/3600 versus complete fulfilled events are separate D. No schedule-only output, transmitter count, coverage population, subscribers, RF power or viewing as denominator; no unconditional route/profile equivalence. | `unsd-cpc3-2025`; `itu-dtt-handbook-2021` |\n| `validate_temporal` | all calendar/history/cohort resources | Match actual P or full all-member event/support life numerator and its D; partial same-W mean explicit with historic/carryover/future-required-support bridge. Open/cutoff/forecast not completed by disclosure; supplier LCI not actual fulfilment. Historical B uses original windows/capital before finite conserved content reuse; current operations separate. All baseline pools before D, no invented future output. | `itu-l1410-2024` |\n| `validate_finite` | all raw values, shares and divisors | Raw quantities finite nonnegative; fractions finite[0,1] and complete allocation/fate totals conserve. Every D_h/D_event, actual window/calendar duration used, life L, density, kg/item or kg/m bridge and allocation total is finite strictly positive. Missing/nonfinite/zero/negative or unsupported unit/function/time/mass relationship fails or explicit review, never default pass. Zero D retains inventory no intensity. | `itu-l1410-2024` |\n| `validate_physical` | native suppliers, stock and chemical balances | Verify native scope and full provider stage replacement once, satellite manufacture/launch/space end fate/ground/energy or honest gaps; no MHz h complete-lifecycle inference. Calendar stock intersection and actual life, mass bridges, initial transport versus actual repair and model versus actual same-asset EOL never add. Water-component balances distinguish full waste solution, vapour, liquid drift and specific direct medium. Whole R134a equipment/store precharge included only stock if embedded LCI, contained export not also separately recovered product/waste, internal transfers cancel. All actual releases regardless compliance, missing quantity/media and negative/unclosed balances remain unresolved. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n| verify_fuel_draw | production_diesel | Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -3584,11 +3590,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 170063
+              offset: 170604
               line: 2494
               column: 1
             end:
-              offset: 170085
+              offset: 170626
               line: 2494
               column: 23
           text: "## 9. Validation Rules"
@@ -3725,55 +3731,68 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_function"
       identity_kind: "explicit"
-      unit_id: "normative_170063"
+      unit_id: "normative_170604"
       source_span:
         start:
-          offset: 170158
+          offset: 170699
           line: 2498
           column: 1
         end:
-          offset: 170689
+          offset: 171230
           line: 2498
           column: 532
     - pointer: "/validation_rules/1"
       rule_id: "validate_temporal"
       identity_kind: "explicit"
-      unit_id: "normative_170063"
+      unit_id: "normative_170604"
       source_span:
         start:
-          offset: 170690
+          offset: 171231
           line: 2499
           column: 1
         end:
-          offset: 171186
+          offset: 171727
           line: 2499
           column: 497
     - pointer: "/validation_rules/2"
       rule_id: "validate_finite"
       identity_kind: "explicit"
-      unit_id: "normative_170063"
+      unit_id: "normative_170604"
       source_span:
         start:
-          offset: 171187
+          offset: 171728
           line: 2500
           column: 1
         end:
-          offset: 171686
+          offset: 172227
           line: 2500
           column: 500
     - pointer: "/validation_rules/3"
       rule_id: "validate_physical"
       identity_kind: "explicit"
-      unit_id: "normative_170063"
+      unit_id: "normative_170604"
       source_span:
         start:
-          offset: 171687
+          offset: 172228
           line: 2501
           column: 1
         end:
-          offset: 172513
+          offset: 173054
           line: 2501
           column: 827
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_fuel_draw"
+      identity_kind: "explicit"
+      unit_id: "normative_170604"
+      source_span:
+        start:
+          offset: 173055
+          line: 2502
+          column: 1
+        end:
+          offset: 173288
+          line: 2502
+          column: 234
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -3813,14 +3832,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_170063"
+      unit_id: "normative_170604"
       source_span:
         start:
-          offset: 170063
+          offset: 170604
           line: 2494
           column: 1
         end:
-          offset: 170085
+          offset: 170626
           line: 2494
           column: 23
 projection_metadata:
@@ -3830,5 +3849,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8ec70ed1b1c644c29053d362a14843b21633bdda9d4da7cc1426b04d0b60f380"
-  generated_content_sha256: "sha256:c81285a408e2f876b177e0fbc6320c363e7b956debccf4fbc0aabdf7eded14fc"
+    sha256: "sha256:4655c85fc458291c242eefd07a17383606bac2dfe5d226a0617a43ea28d9e8c1"
+  generated_content_sha256: "sha256:3c4158a77cc1c6687493ac3fe93d77849821c5789e87317487c709d2f64c9f3e"

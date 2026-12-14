@@ -1816,7 +1816,7 @@ dataset_production:
       process_id: "facilities"
       flow_role: "backup fuel and emissions"
       record_type: "fuel stock, generator meter and stack/carbon evidence"
-      raw_fields: "opening/receipts/closing/external transfers; diesel kg; generated electricity boundary; fossil carbon fraction/oxidation or measured stack kg; share Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence."
+      raw_fields: "opening/receipts/closing/external transfers; diesel kg; generated electricity boundary; fossil carbon fraction/oxidation or measured stack kg; share Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence. Opening and closing stock by fuel lot, external movements, metered burner feed, measured pre-combustion leakage and discard by destination, prior supply postings."
       collection_method: "Reconcile all stock transfers and measured use, no assumed emission/carbon fractions. Generated electricity is not added again as purchased supply Reconcile source-specific releases with the net total on the same boundary."
       unit: "kg; kWh"
       frequency: "each fuel/use event and matched resource-window balance"
@@ -1911,7 +1911,7 @@ dataset_production:
         - itu-l1410-2024
     - id: calc_utilities
       applies_to: "backup_diesel; combustion_co2"
-      rule: "Fuel use=opening+external receipts-closing-external transfers, reconciled to actual generator use. Diesel input=fuel use×one share/D. FossilCO2=(measured stack kg OR fuel kg×evidenced fossil-carbon mass fraction×evidenced oxidation fraction×44/12)×one share/D; choose one method.44/12 follows CO2/C molecular-mass balance, not a sourced ITU default emission factor. Other actual combustion pollutants require separate cards/evidence. No fuel-plus-purchased-generated-electricity overlap. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
+      rule: "Fuel use=opening+external receipts-closing-external transfers - pre-combustion leakage and discard, reconciled to actual generator use. Diesel input=(fuel use + pre-combustion losses)×one share/D. FossilCO2=(measured stack kg OR fuel kg×evidenced fossil-carbon mass fraction×evidenced oxidation fraction×44/12)×one share/D; choose one method.44/12 follows CO2/C molecular-mass balance, not a sourced ITU default emission factor. Other actual combustion pollutants require separate cards/evidence. No fuel-plus-purchased-generated-electricity overlap. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission."
       inputs:
         - cp_utilities
         - cp_function
@@ -1984,6 +1984,12 @@ validation_rules:
     source_ids:
       - itu-l1410-2024
       - epa-refrigerant-2020
+  - rule_id: verify_fuel_draw
+    applies_to: "backup_diesel"
+    rule: "Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved."
+    source_ids:
+      - itu-l1410-2024
+      - epa-refrigerant-2020
 published_dataset_profile:
   dataset_role: "Attributional selected online non-game software function inventory"
   downstream_use: "secondary_dataset; background_dataset"
@@ -2015,7 +2021,7 @@ data_sources:
     used_for: "Only chemical stock/acquisition/disposition records; actual contained-charge/precharge and water-component methods authored, no default leakage/GWP factors"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8d9604b9d043ff14973e8d97c1ef93a5583db4080ee8b1ddfbd4797bac4d8373"
+  source_sha256: "sha256:0610accc8d064cdbdee8fa8ef1af5140b9ec199667897b558428a5119a578d57"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_9805"
@@ -2114,18 +2120,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_108242"
+    - unit_id: "normative_108777"
       family: "validation"
       span:
         start:
-          offset: 108242
+          offset: 108777
           line: 1411
           column: 1
         end:
-          offset: 111535
-          line: 1422
+          offset: 112300
+          line: 1423
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | online_service and profiles | Require fixed1Item(s), actual supplied function/contract and non-game applicability with explicit83152/83159 overlap review, one homogeneous profile and all qualifiers. Verify semantic task/result/persistence endpoint, evidenced logical workspace execution intervals or same-term eligible W access union as selected. No requests/nested invocations/HTTP/CPU/time-as-human-work inference. Unlike tasks, workspace-hours and term rights retain separate D/resource shares; actual term/calendar/seat/capacity/quality homogeneous, no month/year mixing or forced365days. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `validate_temporal` | software, support and calendar pools | Complete cohort requires every real member terminal plus closure of all mandatory promised support/retention, including after result return; arbitrary cutoff/disclosure is not success/failure/completeness. Unknown/open/censored/unclosed support allows partial/period/scenario only. Match all-period cohort numerator/D versus partial same-W resources/output with carry-over/in-progress; entitlement matches W intervals and software share. Historical B_c uses real source windows before reuse and no repeated asset factor. Entire pre/inter-request warm/idle/holding pools reconcile to all beneficiaries/residuals; material unresolved amount blocks complete claims, no invented future tasks. | `itu-l1410-2024` |\n| `validate_finite` | all calculations | Raw physical quantities finite nonnegative; all resource/reuse/water/carbon/oxidation/fate shares finite[0,1] with full weights/fates reconciled. D, actual windows/term/month/year durations, calendar useful lives, measured density/kg-per-item/kg-per-m bridges, all allocation totals and every divisor finite strictly positive. Missing/nonfinite/zero-negative denominators or unsupported unit/time/mass/functional conversion fail or remain explicit review, never default/pass. | `itu-l1410-2024` |\n| `validate_lifecycle` | provider, assets and physical balances | Verify full provider substitution once, actual physical capital window/native mass and coherent EOL mode; same asset/stage modeled EOL and actual-period disposal never sum. Initial capital deployment, true repair and matched recovery stay distinct. All actual water/pollutant releases count irrespective of permission, including unauthorized/accidental; compliance separate, unknown amount/medium not zero or assumed freshwater. Separate water-component kg/solution, vapour/drift/receiving medium and external-treatment wastewater. Whole equipment-plus-store R134a balance: equipment-LCI factory precharge only stock not another bulk input, inside-equipment export versus separately recovered usable/waste bulk mutually exclusive, internal recovery cancels. Negative/unclosed/unknown balances do not pass; no universal task/GB/time factor, automatic avoided-product/recycling/productivity or scientific approval claim. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n| verify_fossil_origin | combustion_co2 | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | online_service and profiles | Require fixed1Item(s), actual supplied function/contract and non-game applicability with explicit83152/83159 overlap review, one homogeneous profile and all qualifiers. Verify semantic task/result/persistence endpoint, evidenced logical workspace execution intervals or same-term eligible W access union as selected. No requests/nested invocations/HTTP/CPU/time-as-human-work inference. Unlike tasks, workspace-hours and term rights retain separate D/resource shares; actual term/calendar/seat/capacity/quality homogeneous, no month/year mixing or forced365days. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `validate_temporal` | software, support and calendar pools | Complete cohort requires every real member terminal plus closure of all mandatory promised support/retention, including after result return; arbitrary cutoff/disclosure is not success/failure/completeness. Unknown/open/censored/unclosed support allows partial/period/scenario only. Match all-period cohort numerator/D versus partial same-W resources/output with carry-over/in-progress; entitlement matches W intervals and software share. Historical B_c uses real source windows before reuse and no repeated asset factor. Entire pre/inter-request warm/idle/holding pools reconcile to all beneficiaries/residuals; material unresolved amount blocks complete claims, no invented future tasks. | `itu-l1410-2024` |\n| `validate_finite` | all calculations | Raw physical quantities finite nonnegative; all resource/reuse/water/carbon/oxidation/fate shares finite[0,1] with full weights/fates reconciled. D, actual windows/term/month/year durations, calendar useful lives, measured density/kg-per-item/kg-per-m bridges, all allocation totals and every divisor finite strictly positive. Missing/nonfinite/zero-negative denominators or unsupported unit/time/mass/functional conversion fail or remain explicit review, never default/pass. | `itu-l1410-2024` |\n| `validate_lifecycle` | provider, assets and physical balances | Verify full provider substitution once, actual physical capital window/native mass and coherent EOL mode; same asset/stage modeled EOL and actual-period disposal never sum. Initial capital deployment, true repair and matched recovery stay distinct. All actual water/pollutant releases count irrespective of permission, including unauthorized/accidental; compliance separate, unknown amount/medium not zero or assumed freshwater. Separate water-component kg/solution, vapour/drift/receiving medium and external-treatment wastewater. Whole equipment-plus-store R134a balance: equipment-LCI factory precharge only stock not another bulk input, inside-equipment export versus separately recovered usable/waste bulk mutually exclusive, internal recovery cancels. Negative/unclosed/unknown balances do not pass; no universal task/GB/time factor, automatic avoided-product/recycling/productivity or scientific approval claim. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n| verify_fossil_origin | combustion_co2 | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n| verify_fuel_draw | backup_diesel | Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n\n\n"
       headings:
         - kind: "heading"
           span:
@@ -2142,11 +2148,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 108242
+              offset: 108777
               line: 1411
               column: 1
             end:
-              offset: 108264
+              offset: 108799
               line: 1411
               column: 23
           text: "## 9. Validation Rules"
@@ -2283,68 +2289,81 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_function"
       identity_kind: "explicit"
-      unit_id: "normative_108242"
+      unit_id: "normative_108777"
       source_span:
         start:
-          offset: 108337
+          offset: 108872
           line: 1415
           column: 1
         end:
-          offset: 108992
+          offset: 109527
           line: 1415
           column: 656
     - pointer: "/validation_rules/1"
       rule_id: "validate_temporal"
       identity_kind: "explicit"
-      unit_id: "normative_108242"
+      unit_id: "normative_108777"
       source_span:
         start:
-          offset: 108993
+          offset: 109528
           line: 1416
           column: 1
         end:
-          offset: 109765
+          offset: 110300
           line: 1416
           column: 773
     - pointer: "/validation_rules/2"
       rule_id: "validate_finite"
       identity_kind: "explicit"
-      unit_id: "normative_108242"
+      unit_id: "normative_108777"
       source_span:
         start:
-          offset: 109766
+          offset: 110301
           line: 1417
           column: 1
         end:
-          offset: 110303
+          offset: 110838
           line: 1417
           column: 538
     - pointer: "/validation_rules/3"
       rule_id: "validate_lifecycle"
       identity_kind: "explicit"
-      unit_id: "normative_108242"
+      unit_id: "normative_108777"
       source_span:
         start:
-          offset: 110304
+          offset: 110839
           line: 1418
           column: 1
         end:
-          offset: 111333
+          offset: 111868
           line: 1418
           column: 1030
     - pointer: "/validation_rules/4"
       rule_id: "verify_fossil_origin"
       identity_kind: "explicit"
-      unit_id: "normative_108242"
+      unit_id: "normative_108777"
       source_span:
         start:
-          offset: 111334
+          offset: 111869
           line: 1419
           column: 1
         end:
-          offset: 111532
+          offset: 112067
           line: 1419
           column: 199
+    - pointer: "/validation_rules/5"
+      rule_id: "verify_fuel_draw"
+      identity_kind: "explicit"
+      unit_id: "normative_108777"
+      source_span:
+        start:
+          offset: 112068
+          line: 1420
+          column: 1
+        end:
+          offset: 112297
+          line: 1420
+          column: 230
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -2384,14 +2403,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_108242"
+      unit_id: "normative_108777"
       source_span:
         start:
-          offset: 108242
+          offset: 108777
           line: 1411
           column: 1
         end:
-          offset: 108264
+          offset: 108799
           line: 1411
           column: 23
 projection_metadata:
@@ -2401,5 +2420,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8d9604b9d043ff14973e8d97c1ef93a5583db4080ee8b1ddfbd4797bac4d8373"
-  generated_content_sha256: "sha256:faeb583ebe3e2c5099959e9b809088e562a97040f47081123851fb463f6fe329"
+    sha256: "sha256:0610accc8d064cdbdee8fa8ef1af5140b9ec199667897b558428a5119a578d57"
+  generated_content_sha256: "sha256:03223a749bf1efd9df190a2602a04f7a357aba4ca1ca9ef6928844551b8f04f5"
