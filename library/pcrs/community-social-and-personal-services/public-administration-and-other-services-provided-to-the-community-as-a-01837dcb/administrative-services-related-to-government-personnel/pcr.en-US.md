@@ -489,7 +489,7 @@ Distinguish retained evidence and discarded paper, include only confirmed recycl
   - Lower: 0
   - Upper: 1
   - Unit: kg/kg
-  - Basis: Divide the verified discarded fraction of priority registration working paper by independently reconciled matching paper issued to the same work, on a common dry paper substrate basis. Include opening paper actually used, exclude returns and reconcile retained and sent records. Weigh or adjust separately for added toner, moisture, binding or contamination. Numeric zero requires a confirmed non-discard disposition.
+  - Basis: Divide the measured mass in kg of priority registration working paper discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `psc-sustainability-2024-25`, `eu-pef-2021`

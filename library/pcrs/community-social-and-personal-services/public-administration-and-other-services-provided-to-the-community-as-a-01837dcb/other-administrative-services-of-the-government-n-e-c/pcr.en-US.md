@@ -211,7 +211,7 @@ Measure discarded sample paper only when evidence confirms this recycling destin
   - Lower: 0
   - Upper: 1
   - Unit: kg/kg
-  - Basis: Divide the verified discarded fraction of the separately ledgered A4 evaluation sample lot by independently reconciled matching paper issued to the same work, on a common dry paper substrate basis. Include opening paper actually used, exclude returns and reconcile retained and sent records. Weigh or adjust separately for added toner, moisture, binding or contamination. Numeric zero requires a confirmed non-discard disposition.
+  - Basis: Divide the measured mass in kg of the separately ledgered A4 evaluation sample lot discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `ccs-office-solutions-award`, `eu-pef-2021`
@@ -538,7 +538,7 @@ Distinguish retained records and discarded material. Use this exchange only if t
   - Lower: 0
   - Upper: 1
   - Unit: kg/kg
-  - Basis: Divide the verified discarded fraction of routine tender working paper outside the sample trial stream by independently reconciled matching paper issued to the same work, on a common dry paper substrate basis. Include opening paper actually used, exclude returns and reconcile retained and sent records. Weigh or adjust separately for added toner, moisture, binding or contamination. Numeric zero requires a confirmed non-discard disposition.
+  - Basis: Divide the measured mass in kg of routine tender working paper outside the sample trial stream discarded through this exchange’s documented treatment route by the independently reconciled positive mass in kg of matching paper issued to the same work. Use dry paper substrate mass for both quantities and match the lot and period. Include opening stock actually used, exclude returns, and reconcile retained records, dispatched records and other treatments separately. Remove or correct for toner, moisture, bindings and contaminants. Enter zero only when the disposition ledger confirms zero discarded mass for this exchange’s route. Paper sent to another documented route is recorded there.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `ccs-office-solutions-award`, `eu-pef-2021`
