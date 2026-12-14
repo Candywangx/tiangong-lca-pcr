@@ -285,6 +285,14 @@ EDD 2026 年 5 月 UI 基金预测 PDF 第 7 页表 2 报告 2024 公历年首�
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_media`
 - 来源：`edd-ui-certify`, `eu-pef-2021`
+- 数量范围：黑白印面黑色干墨粉耗量暂定筛查
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：2e-05
+  - 上限：0.0002
+  - 单位：kg/impression
+  - 基准：每个接近硒鼓额定覆盖率的普通办公黑白文本实际印面。暂按净干墨粉 60–200 g 除以 1,000–3,000 印面计算。核实所用设备净耗量和产量，排除硒鼓外壳；重印与已交付页分别记录。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估计（`reasoned_estimate`）
 
 ###### 实际行政函件交邮服务 （`notice_letter_dispatch`）
 
@@ -330,6 +338,15 @@ EDD 2026 年 5 月 UI 基金预测 PDF 第 7 页表 2 报告 2024 公历年首�
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_facility`
 - 来源：`eu-pef-2021`, `itu-l1410-2024`
+- 数量范围：归属用量与上级表计余量核对
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：归属于核实的合格申请处理工作的办公用电的归属量（kWh），除以匹配合格首发队列及其他同表用途的EDD办公电表的正值计量余量（kWh）。先扣除同一上级表计、同一时段已单独归属的用量。保留其他相容份额及未归属用量，并在计量不确定性内闭合余量平衡。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 实际申请及签发记录用托管算力 （`first_issue_case_hosted_compute`）
 
@@ -345,6 +362,15 @@ EDD 2026 年 5 月 UI 基金预测 PDF 第 7 页表 2 报告 2024 公历年首�
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_ict`
 - 来源：`eta-claimant-status`, `itu-l1410-2024`
+- 数量范围：托管计算工作负荷核对
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：vCPU·h/vCPU·h
+  - 基准：以截至 EDD 常规失业保险首次发放的办件工作记录的 vCPU·h 除以同一供应商计费资源池和时段中独立记录的正值全用户 vCPU·h，统一采用执行量或预留量定义。排除另行计量的资源池，并核对其他工作负荷及未归属余量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`itu-l1410-2024`
 
 ###### 截至签发闸点的托管个案存储 （`first_issue_case_hosted_storage`）
 
@@ -439,6 +465,14 @@ EDD 2026 年 5 月 UI 基金预测 PDF 第 7 页表 2 报告 2024 公历年首�
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_media`
 - 来源：`eu-pef-2021`
+- 数量范围：经核实普通办公纸单张质量的暂定值
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：0.00422
+  - 上限：0.00604
+  - 单位：kg/sheet
+  - 基准：以有记录的弃置流中已识别普通办公纸的干燥整张等效量计。混合纸级、含水变化、附加物或其他物料应去皮称重，另行核实接收路径。 暂定换算为 0.2159 × 0.2794 m 的面积乘以 70–100 g/m²。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估计（`reasoned_estimate`）
 
 ###### 有据送电子废物处理的报废办公工作站 （`ui_case_retired_office_workstation`）
 

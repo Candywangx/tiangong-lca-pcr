@@ -183,10 +183,12 @@ process_inventory:
             ranges: []
         - row_id: actual_notice_copy_paper
           role: "Uncoated office copy paper"
-          name: "Uncoated office copy paper"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Measure paper actually used for in-scope notices and records. Distinguish copy paper from cheque stock and paper already represented in supplier profiles."
+          description: "Measure paper actually used for in-scope notices and records. Distinguish copy paper from cheque stock and paper already represented in supplier profiles. Use the specified at-plant supply flow for verified uncoated copy stock measured in kg. Account for delivery beyond the plant once when needed. Record other grades separately."
           amount:
             expression: "Attributable quantity calculated from cp_mail per reference flow."
             value_mode: "calculated_value"
@@ -200,7 +202,15 @@ process_inventory:
               source_ids:
                 - service-canada-oas-after-apply
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00422"
+                upper: "0.00604"
+                unit: "kg/sheet"
+                basis: "Per whole sheet of confirmed plain uncoated copy stock. Multiply by measured attributable net sheet consumption with actual grade and size; log spoilage without counting discarded stock as a second material input. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       waste:
         []
       elementary:
@@ -390,7 +400,16 @@ process_inventory:
               collection_protocol_id: cp_premises
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Electricity assigned to basic OAS intake and case service using observed covered office work kWh divided by the positive residual kWh of the common office electricity meter serving basic OAS and other users. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: oas_office_water
           role: "Potable tap water for office operation"
           name: "Potable tap water for office operation"
@@ -409,7 +428,16 @@ process_inventory:
               collection_protocol_id: cp_premises
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "Potable water assigned to eligible basic OAS office work m3 divided by the positive residual m3 of the common office potable water meter serving the covered workplace. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: oas_processing_host_energy
           role: "Data centre grid electricity"
           name: "Data centre grid electricity"
@@ -429,7 +457,16 @@ process_inventory:
               source_ids:
                 - itu-l1410-2024
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Host electricity assigned to basic OAS intake, casework or first payment on the documented pool kWh divided by the positive residual kWh of the common host electricity meter covering actual OAS and other workloads. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
         - row_id: oas_measured_network_service
           role: "Packet data transmission service"
           name: "Packet data transmission service"
@@ -535,7 +572,15 @@ process_inventory:
               collection_protocol_id: cp_mail
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00422"
+                upper: "0.00604"
+                unit: "kg/sheet"
+                basis: "Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
 allocation_rules:
@@ -783,7 +828,7 @@ data_sources:
     used_for: "ITU-T L.1410 sections 7.1.5, 7.2.3.5 and 7.3.3.9, ICT service, usage and life allocation."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e8661166ca737b0deeb9cdd8b5c480d828d7c06bb5ce6a43ec25cd90ad8b6571"
+  source_sha256: "sha256:c5995d9d6fe10e4066a4fbbf8154b72ad1bbed06b20fb4275802df54f7995788"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6627"
@@ -834,16 +879,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26166"
+    - unit_id: "normative_29641"
       family: "allocation"
       span:
         start:
-          offset: 26166
-          line: 398
+          offset: 29641
+          line: 441
           column: 1
         end:
-          offset: 28310
-          line: 407
+          offset: 31785
+          line: 450
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| stratify_actual_routes | intake, decision and payment routes | Keep automatic intake, online application and paper or staff-assisted work identifiable, with exception and route-switch activities attached to the same episode. Measure actual provider-side physical work. Report the payment channel separately because electronic intake and electronic payment need not occur together. | esdc-oas-phase1, service-canada-oas-apply, service-canada-oas-receiving |\n| compatible_all_use | provider and whole-platform operating pools | Directly assign observed dedicated workload and exchanges before sharing a residual. Match compatible physical usage and its total for all beneficiaries, including recurring OAS, GIS, CPP, refused or deferred cases, other workloads and actual failed or returned transaction work that used the same pool. Disclose unresolved and open work and carry linked cross-period work once. Avoid dividing shared resources by first-payment count before assigning the specific share. | esdc-results-2025-26, eu-pef-2021, itu-l1410-2024 |\n| split_combined_transactions | co-issued or shared payment scope | Keep the basic pension episode identifiable even when a transfer is bundled with other benefits or arrears. Assign direct work and any common transaction service once by a documented physical driver on the actual provider boundary. No allocation by transfer value. If no reliable separation or matching pool basis exists, preserve the unresolved balance and disclose it. | esdc-oas-phase1, oas-act-canada, eu-pef-2021 |\n| matching_lifetime_and_suppliers | equipment, buildings and contracted activities | Use case workload over compatible whole-life use for active equipment and assigned office floor-area-hours over the usable lifetime floor-area-hours for buildings. For a payment, postal or platform service with contractual coverage, account its verified whole boundary or constituent exchanges once. Document uncertainties in longevity, provider coverage and attribution. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -862,12 +907,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26166
-              line: 398
+              offset: 29641
+              line: 441
               column: 1
             end:
-              offset: 26206
-              line: 398
+              offset: 29681
+              line: 441
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -882,16 +927,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37615"
+    - unit_id: "normative_41090"
       family: "validation"
       span:
         start:
-          offset: 37615
-          line: 439
+          offset: 41090
+          line: 482
           column: 1
         end:
-          offset: 38883
-          line: 447
+          offset: 42358
+          line: 490
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| qualifying_basic_service | reference product | Reject an output without evidence linking a new eligible basic pension episode to a first successful payment on the actual route. Count the basic entitlement once when a payment includes other components. Reject counting a notice, approval, invalid transaction, recurring instalment, duplicate release or reversal without valid reissue as an output. | oas-act-canada, service-canada-oas-after-apply, service-canada-oas-receiving |\n| measured_not_monetary | physical inventory and public context | Reject inventory quantities without route-matched, physically evidenced supplier or process data, or that use benefit amounts, prices or reported first-month service performance as physical proxies. Keep other programmes and personal identifiers outside the public inventory. | service-canada-oas-receiving, esdc-results-2025-26, eu-pef-2021 |\n| complete_use_basis | pool and per-item footprint | Reject a per-item result without positive N, an all-user physical driver or reconciled non-output and unassigned balances. Reject overlapping government and supplier stages counted more than once. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -910,12 +955,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37615
-              line: 439
+              offset: 41090
+              line: 482
               column: 1
             end:
-              offset: 37637
-              line: 439
+              offset: 41112
+              line: 482
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -986,93 +1031,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "stratify_actual_routes"
       identity_kind: "explicit"
-      unit_id: "normative_26166"
+      unit_id: "normative_29641"
       source_span:
         start:
-          offset: 26279
-          line: 402
+          offset: 29754
+          line: 445
           column: 1
         end:
-          offset: 26737
-          line: 402
+          offset: 30212
+          line: 445
           column: 459
     - pointer: "/allocation_rules/1"
       rule_id: "compatible_all_use"
       identity_kind: "explicit"
-      unit_id: "normative_26166"
+      unit_id: "normative_29641"
       source_span:
         start:
-          offset: 26738
-          line: 403
+          offset: 30213
+          line: 446
           column: 1
         end:
-          offset: 27331
-          line: 403
+          offset: 30806
+          line: 446
           column: 594
     - pointer: "/allocation_rules/2"
       rule_id: "split_combined_transactions"
       identity_kind: "explicit"
-      unit_id: "normative_26166"
+      unit_id: "normative_29641"
       source_span:
         start:
-          offset: 27332
-          line: 404
+          offset: 30807
+          line: 447
           column: 1
         end:
-          offset: 27819
-          line: 404
+          offset: 31294
+          line: 447
           column: 488
     - pointer: "/allocation_rules/3"
       rule_id: "matching_lifetime_and_suppliers"
       identity_kind: "explicit"
-      unit_id: "normative_26166"
+      unit_id: "normative_29641"
       source_span:
         start:
-          offset: 27820
-          line: 405
+          offset: 31295
+          line: 448
           column: 1
         end:
-          offset: 28308
-          line: 405
+          offset: 31783
+          line: 448
           column: 489
     - pointer: "/validation_rules/0"
       rule_id: "qualifying_basic_service"
       identity_kind: "explicit"
-      unit_id: "normative_37615"
+      unit_id: "normative_41090"
       source_span:
         start:
-          offset: 37710
-          line: 443
+          offset: 41185
+          line: 486
           column: 1
         end:
-          offset: 38189
-          line: 443
+          offset: 41664
+          line: 486
           column: 480
     - pointer: "/validation_rules/1"
       rule_id: "measured_not_monetary"
       identity_kind: "explicit"
-      unit_id: "normative_37615"
+      unit_id: "normative_41090"
       source_span:
         start:
-          offset: 38190
-          line: 444
+          offset: 41665
+          line: 487
           column: 1
         end:
-          offset: 38599
-          line: 444
+          offset: 42074
+          line: 487
           column: 410
     - pointer: "/validation_rules/2"
       rule_id: "complete_use_basis"
       identity_kind: "explicit"
-      unit_id: "normative_37615"
+      unit_id: "normative_41090"
       source_span:
         start:
-          offset: 38600
-          line: 445
+          offset: 42075
+          line: 488
           column: 1
         end:
-          offset: 38881
-          line: 445
+          offset: 42356
+          line: 488
           column: 282
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1101,27 +1146,27 @@ normative_context:
           column: 236
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26166"
+      unit_id: "normative_29641"
       source_span:
         start:
-          offset: 26166
-          line: 398
+          offset: 29641
+          line: 441
           column: 1
         end:
-          offset: 26206
-          line: 398
+          offset: 29681
+          line: 441
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37615"
+      unit_id: "normative_41090"
       source_span:
         start:
-          offset: 37615
-          line: 439
+          offset: 41090
+          line: 482
           column: 1
         end:
-          offset: 37637
-          line: 439
+          offset: 41112
+          line: 482
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1130,5 +1175,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e8661166ca737b0deeb9cdd8b5c480d828d7c06bb5ce6a43ec25cd90ad8b6571"
-  generated_content_sha256: "sha256:2926220ee31da0ed8d73b441e18db3939e57af1be4faf02997cc84e3808f30b5"
+    sha256: "sha256:c5995d9d6fe10e4066a4fbbf8154b72ad1bbed06b20fb4275802df54f7995788"
+  generated_content_sha256: "sha256:872c231e1e86d0a17e9b5fb850d3ae092620a59c8ebdebecbcb017aef5c9426b"

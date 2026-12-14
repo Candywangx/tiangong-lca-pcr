@@ -285,6 +285,14 @@ Attribute actual consumed toner using measured stock change or device data and c
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `edd-ui-certify`, `eu-pef-2021`
+- Range: Provisional dry black toner per monochrome impression
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 2e-05
+  - Upper: 0.0002
+  - Unit: kg/impression
+  - Basis: Per actually printed side of standard monochrome office text near rated cartridge coverage. The provisional calculation divides 60–200 g net dry toner by 1,000–3,000 printed sides. Check net consumable and actual yields for the device and exclude cartridge housing. Observe reprints separately from delivered pages.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Actual administrative letter dispatch service (`notice_letter_dispatch`)
 
@@ -330,6 +338,15 @@ Use actual observed EDD administrative meter load or evidenced physical workload
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility`
 - Sources: `eu-pef-2021`, `itu-l1410-2024`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Office electricity assigned to verified eligible claim administration kWh divided by the positive residual kWh of the EDD office electricity meter matching the eligible first-issue cohort and other same-meter uses. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Hosted compute for actual claim and issuance records (`first_issue_case_hosted_compute`)
 
@@ -345,6 +362,15 @@ Model observed provider compute usage across eligible stages when external compu
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ict`
 - Sources: `eta-claimant-status`, `itu-l1410-2024`
+- Range: Hosted compute workload reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: vCPU·h/vCPU·h
+  - Basis: Divide vCPU-hours logged for case work through EDD first regular UI payment issue by positive independently recorded all-user vCPU-hours on that same provider billing pool and interval, using the same execution or reservation definition for both. Exclude separately metered pools and reconcile all other workloads and the unassigned remainder.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
 
 ###### Hosted case-record storage through issue (`first_issue_case_hosted_storage`)
 
@@ -439,6 +465,14 @@ Use actual discarded paper sent to a documented recycling recipient. Distinguish
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `eu-pef-2021`
+- Range: Provisional mass per verified plain office sheet
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00422
+  - Upper: 0.00604
+  - Unit: kg/sheet
+  - Basis: Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Retired office workstation sent to documented electronics treatment (`ui_case_retired_office_workstation`)
 

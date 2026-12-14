@@ -210,6 +210,15 @@ For actual externally supplied scanning use measured scanned images/pages and li
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `edd-document-management-2024`, `edd-di-claim-process`, `eu-pef-2021`
+- Range: Accepted scan delivery reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: page/page
+  - Basis: Divide attributable delivered page count for scanning commissioned for initial State Plan DI casework by the positive total delivered pages of the same invoiced or accepted scan batch, with the same interpretation of a page for both. Deduplicate retransmissions and keep chargeable attempts and provider equipment scope separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Uncoated US letter-size office paper for actual DI work and notices (`initial_di_document_paper`)
 
@@ -240,6 +249,14 @@ Record evidence of actual printing and attributable toner consumed. Exclude casi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `edd-document-management-2024`, `eu-pef-2021`
+- Range: Provisional dry black toner per monochrome impression
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 2e-05
+  - Upper: 0.0002
+  - Unit: kg/impression
+  - Basis: Per actually printed side of standard monochrome office text near rated cartridge coverage. The provisional calculation divides 60–200 g net dry toner by 1,000–3,000 printed sides. Check net consumable and actual yields for the device and exclude cartridge housing. Observe reprints separately from delivered pages.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Unissued paper benefit check stock for a documented initial DI payment (`initial_di_check_stock`)
 
@@ -360,6 +377,15 @@ Meter observed in-scope site load and attribute its relevant physical share by m
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `edd-document-management-2024`, `eu-pef-2021`, `itu-l1410-2024`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Electricity attributed to initial DI from eligible shared site operations kWh divided by the positive residual kWh of the verified State Plan DI site meter over the workload interval. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Hosted virtual compute time for the initial DI claim workflow (`initial_di_hosted_case_processing`)
 
@@ -469,6 +495,14 @@ Distinguish retained documents, actual discards and receiving treatment. Only us
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `edd-document-management-2024`, `eu-pef-2021`
+- Range: Provisional mass per verified plain office sheet
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00422
+  - Upper: 0.00604
+  - Unit: kg/sheet
+  - Basis: Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Waste office laptop delivered for evidenced electronics treatment (`initial_di_laptop_retirement`)
 
@@ -484,6 +518,14 @@ Allocate applicable disjoint end-of-life quantity with actual treatment record o
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `edd-document-management-2024`, `eu-pef-2021`, `itu-l1410-2024`
+- Range: Provisional intact office laptop retirement mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.8
+  - Upper: 3.5
+  - Unit: kg/item
+  - Basis: Per whole, retired, portable clamshell office laptop, with its installed battery and without separately collected accessories or packaging. The provisional screen assumes 0.8–3.5 kg assembled hardware. Weigh the actual retired package net of tare, count items, and record a distinct evidenced treatment path.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ## 7. Allocation and Co-product Handling
 

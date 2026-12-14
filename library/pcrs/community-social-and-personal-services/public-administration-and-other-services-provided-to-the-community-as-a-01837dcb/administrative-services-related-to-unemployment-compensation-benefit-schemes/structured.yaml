@@ -391,7 +391,15 @@ process_inventory:
               source_ids:
                 - edd-ui-certify
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "2e-05"
+                upper: "0.0002"
+                unit: "kg/impression"
+                basis: "Per actually printed side of standard monochrome office text near rated cartridge coverage. The provisional calculation divides 60–200 g net dry toner by 1,000–3,000 printed sides. Check net consumable and actual yields for the device and exclude cartridge housing. Observe reprints separately from delivered pages."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: notice_letter_dispatch
           role: "Actual administrative letter dispatch service"
           name: "Actual administrative letter dispatch service"
@@ -453,7 +461,16 @@ process_inventory:
               source_ids:
                 - eu-pef-2021
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Office electricity assigned to verified eligible claim administration kWh divided by the positive residual kWh of the EDD office electricity meter matching the eligible first-issue cohort and other same-meter uses. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: first_issue_case_hosted_compute
           role: "Hosted compute for actual claim and issuance records"
           name: "Hosted compute for actual claim and issuance records"
@@ -473,7 +490,16 @@ process_inventory:
               source_ids:
                 - eta-claimant-status
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "vCPU·h/vCPU·h"
+                basis: "Divide vCPU-hours logged for case work through EDD first regular UI payment issue by positive independently recorded all-user vCPU-hours on that same provider billing pool and interval, using the same execution or reservation definition for both. Exclude separately metered pools and reconcile all other workloads and the unassigned remainder."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
         - row_id: first_issue_case_hosted_storage
           role: "Hosted case-record storage through issue"
           name: "Hosted case-record storage through issue"
@@ -599,7 +625,15 @@ process_inventory:
               collection_protocol_id: cp_media
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00422"
+                upper: "0.00604"
+                unit: "kg/sheet"
+                basis: "Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: ui_case_retired_office_workstation
           role: "Retired office workstation sent to documented electronics treatment"
           name: "Retired office workstation sent to documented electronics treatment"
@@ -908,7 +942,7 @@ data_sources:
     used_for: "ITU-T L.1410 November 2024 §§7.2.3.5 and 7.3.3.9, ICT lifecycle and service provider scope. No prescribed EDD hardware or numeric reuse."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:48bdf9d1781bb5586029b37163907ca31bc8e4adc403adc765f5870e367d2d6d"
+  source_sha256: "sha256:c7a514427290bae986693ef68a8af82dfe5366d7f8728ee083de14d3e3df6308"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6968"
@@ -959,16 +993,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30497"
+    - unit_id: "normative_33053"
       family: "allocation"
       span:
         start:
-          offset: 30497
-          line: 458
+          offset: 33053
+          line: 492
           column: 1
         end:
-          offset: 33087
-          line: 467
+          offset: 35643
+          line: 501
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_case_and_route | Case-linked work and authorized handoff | Subdivide actual scope by EDD intake, week review, issue and commissioned provider role. Directly assign worked time, delivered documents, verified transaction events and observed material use where supported. A call, printed form, dispatch or provider execution reported by two parties enters once. Distinguish paper, digital and telephone cohorts when their physical profiles differ. | eta-claimant-status, edd-ui-certify, edd-ui-first-payment, eu-pef-2021 |\n| physical_pool_causal_shares | Shared administrative and provider resources | Assign site, documentation, communications and ICT from distinct matched physical pools. Include all uses in the pool denominator, including other programmes, routes and pending cases plus idle/base loads with a documented physical attribution. Use active service workload, observed energy or occupied space-time when causal and comparable. An equivalent transaction driver requires verified comparability; payments, claimant receipt times and benefit dollars are not allocation factors. | eu-pef-2021, itu-l1410-2024 |\n| no_output_casework_and_bridge | Eligible population, case versions and period bridge | Capture the actual administrative casework performed by EDD or its commissioned provider on claims within the same service population that were denied, abandoned, invalidated, fully offset or otherwise closed without payment. Assign comparable terminal no-output work to the same documented service population without crediting reference items. Keep still-open or incompletely adjudicated work in the work-in-progress bridge until its case closes or qualifies for recognition. A late first issue carries earlier traceable work once and remains tied to its original benefit-year key and actual issuance period. | eta-handbook-9050, edd-ui-fund-may2026, eu-pef-2021 |\n| asset_and_provider_life | Full-use assets and declared ICT services | For each included asset stage, physically allocate measured case use over compatible complete useful-life use across all users and activity including non-UI, other benefit stages and idle use. Record actual disposal or documented decision to keep unknown. Do not use financing, asset value or common open hours when a causal physical driver is missing. Count separately covered production, replacements, maintenance and retirement only once across equipment, site and provider boundaries. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -987,12 +1021,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30497
-              line: 458
+              offset: 33053
+              line: 492
               column: 1
             end:
-              offset: 30537
-              line: 458
+              offset: 33093
+              line: 492
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1007,16 +1041,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46399"
+    - unit_id: "normative_48955"
       family: "validation"
       span:
         start:
-          offset: 46399
-          line: 502
+          offset: 48955
+          line: 536
           column: 1
         end:
-          offset: 48568
-          line: 511
+          offset: 51124
+          line: 545
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_earliest_compensable_positive | Earliest compensable week vs first week paid | Verify ordinary state coverage, authorized actual positive claimant issue for the first compensable week and distinct benefit-year key. Waiting credit and unresolved denial can precede ordinary continued payments without a first compensable-week issue. Do not include zero-net intercepts or offsets, no-output cases, ordinary later-payment administration or reissues. | eta-handbook-9050, edd-ui-certify, edd-ui-first-payment |\n| validate_release_and_branch | Actual payment route and custody of execution evidence | Match the two internal administrative records to the approved first compensable week and to EDD or its authorized issuer’s evidence of actual positive release on the observed route. For electronic delivery require an executed release status. For a check require actual dispatch. Reject instructions still pending, rejected transactions, printed but unsent checks and duplicated releases as completed issuances. Track any separately commissioned work and keep later clearing and claimant banking outside the boundary. | eta-handbook-9050, eta-claimant-status, edd-ui-first-payment |\n| validate_public_stats_limits | Observed and projected reporting scope | Check May 2026 Table 2 original year and row: 2024 calendar First Payments 1,014,774. Footnote (a) follows New Claims. Do not normalize from this figure or substitute forecast-labelled columns, regulatory report counts, claimant headcounts, certification counts, number of compensated weeks or payment dollars. | edd-ui-fund-may2026, eta-handbook-9050 |\n| validate_atomic_and_full_life | Quantities, media, sharing and no-output work | Check atomic units, stock/disposal and attributable stage consumption, pool coverage, life-use denominator and closed or outstanding relation to N. Verify only observed flows and supplier boundaries, with candidate identity gaps, state route differences, and no separate data for transfer dollars or post-gate activity. | eu-pef-2021, itu-l1410-2024, edd-ui-first-payment |\n\n"
       headings:
@@ -1035,12 +1069,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46399
-              line: 502
+              offset: 48955
+              line: 536
               column: 1
             end:
-              offset: 46421
-              line: 502
+              offset: 48977
+              line: 536
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1111,106 +1145,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_case_and_route"
       identity_kind: "explicit"
-      unit_id: "normative_30497"
+      unit_id: "normative_33053"
       source_span:
         start:
-          offset: 30610
-          line: 462
+          offset: 33166
+          line: 496
           column: 1
         end:
-          offset: 31138
-          line: 462
+          offset: 33694
+          line: 496
           column: 529
     - pointer: "/allocation_rules/1"
       rule_id: "physical_pool_causal_shares"
       identity_kind: "explicit"
-      unit_id: "normative_30497"
+      unit_id: "normative_33053"
       source_span:
         start:
-          offset: 31139
-          line: 463
+          offset: 33695
+          line: 497
           column: 1
         end:
-          offset: 31737
-          line: 463
+          offset: 34293
+          line: 497
           column: 599
     - pointer: "/allocation_rules/2"
       rule_id: "no_output_casework_and_bridge"
       identity_kind: "explicit"
-      unit_id: "normative_30497"
+      unit_id: "normative_33053"
       source_span:
         start:
-          offset: 31738
-          line: 464
+          offset: 34294
+          line: 498
           column: 1
         end:
-          offset: 32492
-          line: 464
+          offset: 35048
+          line: 498
           column: 755
     - pointer: "/allocation_rules/3"
       rule_id: "asset_and_provider_life"
       identity_kind: "explicit"
-      unit_id: "normative_30497"
+      unit_id: "normative_33053"
       source_span:
         start:
-          offset: 32493
-          line: 465
+          offset: 35049
+          line: 499
           column: 1
         end:
-          offset: 33085
-          line: 465
+          offset: 35641
+          line: 499
           column: 593
     - pointer: "/validation_rules/0"
       rule_id: "validate_earliest_compensable_positive"
       identity_kind: "explicit"
-      unit_id: "normative_46399"
+      unit_id: "normative_48955"
       source_span:
         start:
-          offset: 46494
-          line: 506
+          offset: 49050
+          line: 540
           column: 1
         end:
-          offset: 47011
-          line: 506
+          offset: 49567
+          line: 540
           column: 518
     - pointer: "/validation_rules/1"
       rule_id: "validate_release_and_branch"
       identity_kind: "explicit"
-      unit_id: "normative_46399"
+      unit_id: "normative_48955"
       source_span:
         start:
-          offset: 47012
-          line: 507
+          offset: 49568
+          line: 541
           column: 1
         end:
-          offset: 47682
-          line: 507
+          offset: 50238
+          line: 541
           column: 671
     - pointer: "/validation_rules/2"
       rule_id: "validate_public_stats_limits"
       identity_kind: "explicit"
-      unit_id: "normative_46399"
+      unit_id: "normative_48955"
       source_span:
         start:
-          offset: 47683
-          line: 508
+          offset: 50239
+          line: 542
           column: 1
         end:
-          offset: 48110
-          line: 508
+          offset: 50666
+          line: 542
           column: 428
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_and_full_life"
       identity_kind: "explicit"
-      unit_id: "normative_46399"
+      unit_id: "normative_48955"
       source_span:
         start:
-          offset: 48111
-          line: 509
+          offset: 50667
+          line: 543
           column: 1
         end:
-          offset: 48566
-          line: 509
+          offset: 51122
+          line: 543
           column: 456
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1239,27 +1273,27 @@ normative_context:
           column: 269
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30497"
+      unit_id: "normative_33053"
       source_span:
         start:
-          offset: 30497
-          line: 458
+          offset: 33053
+          line: 492
           column: 1
         end:
-          offset: 30537
-          line: 458
+          offset: 33093
+          line: 492
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46399"
+      unit_id: "normative_48955"
       source_span:
         start:
-          offset: 46399
-          line: 502
+          offset: 48955
+          line: 536
           column: 1
         end:
-          offset: 46421
-          line: 502
+          offset: 48977
+          line: 536
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1268,5 +1302,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:48bdf9d1781bb5586029b37163907ca31bc8e4adc403adc765f5870e367d2d6d"
-  generated_content_sha256: "sha256:938d61b0e5571197bb018fdbf2081bf1c4970c1abdeae3f85f8da84894dde454"
+    sha256: "sha256:c7a514427290bae986693ef68a8af82dfe5366d7f8728ee083de14d3e3df6308"
+  generated_content_sha256: "sha256:a77dca548f67d949644f70c854a1e2e299b8b295a5105f8d51018c036ba41e5e"

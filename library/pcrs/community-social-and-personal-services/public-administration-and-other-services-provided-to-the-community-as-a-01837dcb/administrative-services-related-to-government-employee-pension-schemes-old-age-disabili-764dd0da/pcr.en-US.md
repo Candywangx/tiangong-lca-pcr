@@ -133,9 +133,9 @@ Match the internal record and any actual earlier activity to the same decision w
 
 ###### Uncoated office copy paper (`actual_notice_copy_paper`)
 
-Measure paper actually used for in-scope notices and records. Distinguish copy paper from cheque stock and paper already represented in supplier profiles.
+Measure paper actually used for in-scope notices and records. Distinguish copy paper from cheque stock and paper already represented in supplier profiles. Use the specified at-plant supply flow for verified uncoated copy stock measured in kg. Account for delivery beyond the plant once when needed. Record other grades separately.
 
-- Selected flow: Uncoated office copy paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable quantity calculated from `cp_mail` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -145,6 +145,14 @@ Measure paper actually used for in-scope notices and records. Distinguish copy p
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mail`
 - Sources: `service-canada-oas-after-apply`, `eu-pef-2021`
+- Range: Provisional mass per verified plain office sheet
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00422
+  - Upper: 0.00604
+  - Unit: kg/sheet
+  - Basis: Per whole sheet of confirmed plain uncoated copy stock. Multiply by measured attributable net sheet consumption with actual grade and size; log spoilage without counting discarded stock as a second material input. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 #### Outputs
 
@@ -285,6 +293,15 @@ Use directly measured or physically attributed actual office electricity. Verify
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_premises`
 - Sources: `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Electricity assigned to basic OAS intake and case service using observed covered office work kWh divided by the positive residual kWh of the common office electricity meter serving basic OAS and other users. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Potable tap water for office operation (`oas_office_water`)
 
@@ -300,6 +317,15 @@ Use verified office water associated with the actual workload. For shared supply
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_premises`
 - Sources: `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m3/m3
+  - Basis: Potable water assigned to eligible basic OAS office work m3 divided by the positive residual m3 of the common office potable water meter serving the covered workplace. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Data centre grid electricity (`oas_processing_host_energy`)
 
@@ -315,6 +341,15 @@ Measure or allocate host electricity for actual intake, casework or payments usi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_digital`
 - Sources: `itu-l1410-2024`, `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Host electricity assigned to basic OAS intake, casework or first payment on the documented pool kWh divided by the positive residual kWh of the common host electricity meter covering actual OAS and other workloads. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
 
 ###### Packet data transmission service (`oas_measured_network_service`)
 
@@ -394,6 +429,14 @@ Measure actual in-scope discarded paper and match verified treatment. Keep archi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mail`
 - Sources: `eu-pef-2021`
+- Range: Provisional mass per verified plain office sheet
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00422
+  - Upper: 0.00604
+  - Unit: kg/sheet
+  - Basis: Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ## 7. Allocation and Co-product Handling
 

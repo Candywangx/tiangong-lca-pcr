@@ -169,6 +169,14 @@ Measure actual sheets consumed. Paper application does not imply paper notice. S
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cra_notice`
 - Sources: `oag-ccb-report-4`, `cra-ccb-payment`, `eu-pef-2021`
+- Range: Provisional mass per verified plain office sheet
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00422
+  - Upper: 0.00604
+  - Unit: kg/sheet
+  - Basis: Per whole sheet of confirmed plain uncoated copy stock. Multiply by measured attributable net sheet consumption with actual grade and size; log spoilage without counting discarded stock as a second material input. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 #### Outputs
 
@@ -231,7 +239,7 @@ Reconcile sender and receiver. Count measured network volumes once at the same p
 
 ###### Verified CCB payment instruction to issuer (`ccb_issuer_instruction`)
 
-Track both accepted and rejected handoffs. Acceptance of the instruction does not prove release.
+Track both accepted and rejected handoffs. Acceptance of the instruction does not prove release. Count one linked initial instruction lineage handed off to the issuer per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output.
 
 - Selected flow: Verified CCB payment instruction to issuer
 - Flow property / unit: Count / item
@@ -309,6 +317,15 @@ When a compatible supplier inventory replaces internal print exchanges, use actu
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_issue_media`
 - Sources: `oag-ccb-report-4`, `eu-pef-2021`
+- Range: Supplier printed article delivery reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: Divide the attributable accepted printed articles by the positive total of accepted articles measured at the same supplier handoff for the same print lot and article definition. Preserve other work and duplicates or rejects separately. Use this check only when this supplier profile replaces the corresponding internal print stages.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Mail acceptance and dispatch preparation service (`ccb_postal_handoff`)
 
@@ -375,6 +392,14 @@ Use actual measured reject mass and evidenced disposal pathway. Do not assume tr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_issue_media`
 - Sources: `oag-ccb-report-4`, `eu-pef-2021`
+- Range: Provisional mass per verified plain office sheet
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00422
+  - Upper: 0.00604
+  - Unit: kg/sheet
+  - Basis: Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Agency and issuer accommodation, ICT and capital support (`ccb_provider_support`)
 
@@ -396,6 +421,15 @@ Use actual office or print meter coverage. Reconcile it with the hosting and bun
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operations`
 - Sources: `oag-ccb-report-4`, `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Facility electricity assigned to covered CCB cases and distinct print operations kWh divided by the positive residual kWh of the office or print meter serving evidenced benefit processing with all compatible users. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Data centre grid electricity for benefit processing (`ccb_host_grid_electricity`)
 
@@ -411,6 +445,15 @@ Use separately evidenced electricity and complete compatible computing workloads
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_host`
 - Sources: `itu-l1410-2024`, `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Hosting electricity assigned to the included CCB cohort using complete compatible workloads kWh divided by the positive residual kWh of the verified common host electricity meter serving the actual benefit workloads. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
 
 ###### Administrative notebook computer (`ccb_computer_capital`)
 

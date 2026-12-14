@@ -220,7 +220,15 @@ process_inventory:
                 - oag-ccb-report-4
                 - cra-ccb-payment
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00422"
+                upper: "0.00604"
+                unit: "kg/sheet"
+                basis: "Per whole sheet of confirmed plain uncoated copy stock. Multiply by measured attributable net sheet consumption with actual grade and size; log spoilage without counting discarded stock as a second material input. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       waste:
         []
       elementary:
@@ -306,7 +314,7 @@ process_inventory:
           name: "Verified CCB payment instruction to issuer"
           flow_type: "product"
           property_unit: "Count / item"
-          description: "Track both accepted and rejected handoffs. Acceptance of the instruction does not prove release."
+          description: "Track both accepted and rejected handoffs. Acceptance of the instruction does not prove release. Count one linked initial instruction lineage handed off to the issuer per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output."
           amount:
             expression: "Actual attributed quantity calculated from cp_batch per reference flow."
             value_mode: "calculated_value"
@@ -406,7 +414,16 @@ process_inventory:
               source_ids:
                 - oag-ccb-report-4
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "Divide the attributable accepted printed articles by the positive total of accepted articles measured at the same supplier handoff for the same print lot and article definition. Preserve other work and duplicates or rejects separately. Use this check only when this supplier profile replaces the corresponding internal print stages."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: ccb_postal_handoff
           role: "Mail acceptance and dispatch preparation service"
           name: "Mail acceptance and dispatch preparation service"
@@ -494,7 +511,15 @@ process_inventory:
               source_ids:
                 - oag-ccb-report-4
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00422"
+                upper: "0.00604"
+                unit: "kg/sheet"
+                basis: "Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
   - id: ccb_provider_support
@@ -520,7 +545,16 @@ process_inventory:
               source_ids:
                 - oag-ccb-report-4
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Facility electricity assigned to covered CCB cases and distinct print operations kWh divided by the positive residual kWh of the office or print meter serving evidenced benefit processing with all compatible users. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: ccb_host_grid_electricity
           role: "Data centre grid electricity for benefit processing"
           name: "Data centre grid electricity for benefit processing"
@@ -540,7 +574,16 @@ process_inventory:
               source_ids:
                 - itu-l1410-2024
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Hosting electricity assigned to the included CCB cohort using complete compatible workloads kWh divided by the positive residual kWh of the verified common host electricity meter serving the actual benefit workloads. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
         - row_id: ccb_computer_capital
           role: "Administrative notebook computer"
           name: "Administrative notebook computer"
@@ -886,7 +929,7 @@ data_sources:
     used_for: "ITU-T L.1410 §§7.1.5, 7.2.3.5 and 7.3.3.9, scoped ICT service, meter and user support."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:90a7ed555882361a82f2b7554e040e2970acf40e3577f9efab7f253499b2a8d6"
+  source_sha256: "sha256:dbd2daa0f9cb28db7d0da3d6d88dc1667f40884aabf8d76198d179c3ce7c9265"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7115"
@@ -937,16 +980,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28533"
+    - unit_id: "normative_32112"
       family: "allocation"
       span:
         start:
-          offset: 28533
-          line: 460
+          offset: 32112
+          line: 503
           column: 1
         end:
-          offset: 30306
-          line: 469
+          offset: 33885
+          line: 512
           column: 1
       markdown: "## 7. Allocation and Co-product Treatment\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| case_before_batch_sharing | actual intake, approval and corrections | Assign dedicated exchanges by case key first. Record partner data transfer, online intake and paper handling separately from payment channel. Include actual repeat efforts in the linked case. Keep identifiable unsuccessful or open application workloads in their own accounts rather than shifting them into the eligible numerator. | oag-ccb-report-4, cra-ccb-service-standards, eu-pef-2021 |\n| all_issuer_batch_uses | CRA to issuer batches and physical dispatch | Allocate shared production against complete compatible physical activity at the same provider and time window. Use comparable print units or measured machine time for print batches. Include recurring payments, other represented benefits, rejects and actual replacement, incomplete or invalid uses. Neither funds, incompatible item counts nor calendar days allocate resources. | oag-ccb-report-4, eu-pef-2021 |\n| shared_accommodation_and_ict | provider operations and facilities | Use direct actual workload or occupied area-hours for matching office space, measured compute or transmitted usage for hosts and actual print activity for production. Reconcile all users, across programmes and unresolved work as applicable, and reconcile electricity and bundled supplier boundaries. | eu-pef-2021, itu-l1410-2024 |\n| capex_multi_provider | shared office, processing and print capital | Use total measured or evidenced full-life comparable utilisation as basis, across users. Distinguish CRA, PSPC and external assets. Assign each profile once and report useful life, repair treatment and gaps. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -965,12 +1008,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28533
-              line: 460
+              offset: 32112
+              line: 503
               column: 1
             end:
-              offset: 28574
-              line: 460
+              offset: 32153
+              line: 503
               column: 42
           text: "## 7. Allocation and Co-product Treatment"
           depth: 2
@@ -985,16 +1028,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41381"
+    - unit_id: "normative_44960"
       family: "validation"
       span:
         start:
-          offset: 41381
-          line: 503
+          offset: 44960
+          line: 546
           column: 1
         end:
-          offset: 42783
-          line: 511
+          offset: 46362
+          line: 554
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| eligible_first_release_only | reference product | Reject an output without a verifiable eligible recipient and newly approved CCB entitlement pair, dated approval and issuer evidence of the first valid release. In shared custody, reconcile each recipient’s entitlement separately. Reject child-only or household-only keys and counts based on existing-entitlement updates, programme aggregates, later instalments, duplicates, failed issues or notices without effective release. | canada-income-tax-act-eligible-individual, canada-income-tax-act-shared-custody-payment, oag-ccb-report-4, cra-ccb-payment |\n| physical_cf_reconciliation | all-use physical inventory and supplier boundary | Reject per-item results without a positive N, a compatible all-use denominator or distinct provider records. Reject overlapping inventory and supplier stages, and reject dollars or elapsed days used as physical exchange quantities. | eu-pef-2021, itu-l1410-2024 |\n| scope_and_privacy | programme, period and case evidence | Reject an initial-administration inventory that includes post-issue risk validation, lacks de-identified cohort or actual route evidence, or publishes personal case details. Use aggregate application service statistics only as programme context. | oag-ccb-report-4, cra-ccb-service-standards |\n\n"
       headings:
@@ -1013,12 +1056,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41381
-              line: 503
+              offset: 44960
+              line: 546
               column: 1
             end:
-              offset: 41403
-              line: 503
+              offset: 44982
+              line: 546
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1089,93 +1132,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "case_before_batch_sharing"
       identity_kind: "explicit"
-      unit_id: "normative_28533"
+      unit_id: "normative_32112"
       source_span:
         start:
-          offset: 28647
-          line: 464
+          offset: 32226
+          line: 507
           column: 1
         end:
-          offset: 29109
-          line: 464
+          offset: 32688
+          line: 507
           column: 463
     - pointer: "/allocation_rules/1"
       rule_id: "all_issuer_batch_uses"
       identity_kind: "explicit"
-      unit_id: "normative_28533"
+      unit_id: "normative_32112"
       source_span:
         start:
-          offset: 29110
-          line: 465
+          offset: 32689
+          line: 508
           column: 1
         end:
-          offset: 29591
-          line: 465
+          offset: 33170
+          line: 508
           column: 482
     - pointer: "/allocation_rules/2"
       rule_id: "shared_accommodation_and_ict"
       identity_kind: "explicit"
-      unit_id: "normative_28533"
+      unit_id: "normative_32112"
       source_span:
         start:
-          offset: 29592
-          line: 466
+          offset: 33171
+          line: 509
           column: 1
         end:
-          offset: 29993
-          line: 466
+          offset: 33572
+          line: 509
           column: 402
     - pointer: "/allocation_rules/3"
       rule_id: "capex_multi_provider"
       identity_kind: "explicit"
-      unit_id: "normative_28533"
+      unit_id: "normative_32112"
       source_span:
         start:
-          offset: 29994
-          line: 467
+          offset: 33573
+          line: 510
           column: 1
         end:
-          offset: 30304
-          line: 467
+          offset: 33883
+          line: 510
           column: 311
     - pointer: "/validation_rules/0"
       rule_id: "eligible_first_release_only"
       identity_kind: "explicit"
-      unit_id: "normative_41381"
+      unit_id: "normative_44960"
       source_span:
         start:
-          offset: 41476
-          line: 507
+          offset: 45055
+          line: 550
           column: 1
         end:
-          offset: 42081
-          line: 507
+          offset: 45660
+          line: 550
           column: 606
     - pointer: "/validation_rules/1"
       rule_id: "physical_cf_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_41381"
+      unit_id: "normative_44960"
       source_span:
         start:
-          offset: 42082
-          line: 508
+          offset: 45661
+          line: 551
           column: 1
         end:
-          offset: 42427
-          line: 508
+          offset: 46006
+          line: 551
           column: 346
     - pointer: "/validation_rules/2"
       rule_id: "scope_and_privacy"
       identity_kind: "explicit"
-      unit_id: "normative_41381"
+      unit_id: "normative_44960"
       source_span:
         start:
-          offset: 42428
-          line: 509
+          offset: 46007
+          line: 552
           column: 1
         end:
-          offset: 42781
-          line: 509
+          offset: 46360
+          line: 552
           column: 354
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1204,27 +1247,27 @@ normative_context:
           column: 203
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28533"
+      unit_id: "normative_32112"
       source_span:
         start:
-          offset: 28533
-          line: 460
+          offset: 32112
+          line: 503
           column: 1
         end:
-          offset: 28574
-          line: 460
+          offset: 32153
+          line: 503
           column: 42
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41381"
+      unit_id: "normative_44960"
       source_span:
         start:
-          offset: 41381
-          line: 503
+          offset: 44960
+          line: 546
           column: 1
         end:
-          offset: 41403
-          line: 503
+          offset: 44982
+          line: 546
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1233,5 +1276,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:90a7ed555882361a82f2b7554e040e2970acf40e3577f9efab7f253499b2a8d6"
-  generated_content_sha256: "sha256:4ea2357e5fa0c952db8dbcbfd41f50929576513ba3ae6d8ac00e25306553a84e"
+    sha256: "sha256:dbd2daa0f9cb28db7d0da3d6d88dc1667f40884aabf8d76198d179c3ce7c9265"
+  generated_content_sha256: "sha256:06d01406112d241efe423566ec14c634a5bb9859af6f766260b13a8400b657e6"

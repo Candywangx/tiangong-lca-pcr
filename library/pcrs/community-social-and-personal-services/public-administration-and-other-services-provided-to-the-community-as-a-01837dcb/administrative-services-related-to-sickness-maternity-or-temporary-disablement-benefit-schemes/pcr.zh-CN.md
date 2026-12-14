@@ -210,6 +210,15 @@ DE 429D 等福利计算通知提供初步给付信息，资格判定与 DE 2500E
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_media`
 - 来源：`edd-document-management-2024`, `edd-di-claim-process`, `eu-pef-2021`
+- 数量范围：验收扫描件交付核对
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：page/page
+  - 基准：将初始州计划伤残保险办件中委托的扫描的归属交付页数除以同一经开票或验收批次的正值交付总页数，分子分母使用同一页数口径。去除重发，并单独保留计费尝试次数及供应方设备边界。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### DI 作业和通知实际所用未涂布美国信纸规格办公纸（`initial_di_document_paper`）
 
@@ -240,6 +249,14 @@ DE 429D 等福利计算通知提供初步给付信息，资格判定与 DE 2500E
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_media`
 - 来源：`edd-document-management-2024`, `eu-pef-2021`
+- 数量范围：黑白印面黑色干墨粉耗量暂定筛查
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：2e-05
+  - 上限：0.0002
+  - 单位：kg/impression
+  - 基准：每个接近硒鼓额定覆盖率的普通办公黑白文本实际印面。暂按净干墨粉 60–200 g 除以 1,000–3,000 印面计算。核实所用设备净耗量和产量，排除硒鼓外壳；重印与已交付页分别记录。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估计（`reasoned_estimate`）
 
 ###### 有据 DI 首次付款所用未签发纸质福利支票库存（`initial_di_check_stock`）
 
@@ -360,6 +377,15 @@ DE 429D 等福利计算通知提供初步给付信息，资格判定与 DE 2500E
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_site`
 - 来源：`edd-document-management-2024`, `eu-pef-2021`, `itu-l1410-2024`
+- 数量范围：归属用量与上级表计余量核对
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：已计量或单独分配的初始伤残保险场地余量电量的归属量（kWh），除以覆盖工作负荷时间段的已核实州计划伤残保险现场电表的正值计量余量（kWh）。先扣除同一上级表计、同一时段已单独归属的用量。保留其他相容份额及未归属用量，并在计量不确定性内闭合余量平衡。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### DI 初始申请流程托管虚拟算力时间（`initial_di_hosted_case_processing`）
 
@@ -469,6 +495,14 @@ DE 429D 等福利计算通知提供初步给付信息，资格判定与 DE 2500E
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_media`
 - 来源：`edd-document-management-2024`, `eu-pef-2021`
+- 数量范围：经核实普通办公纸单张质量的暂定值
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：0.00422
+  - 上限：0.00604
+  - 单位：kg/sheet
+  - 基准：以有记录的弃置流中已识别普通办公纸的干燥整张等效量计。混合纸级、含水变化、附加物或其他物料应去皮称重，另行核实接收路径。 暂定换算为 0.2159 × 0.2794 m 的面积乘以 70–100 g/m²。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估计（`reasoned_estimate`）
 
 ###### 交付有据电子产品处理的废办公笔记本电脑（`initial_di_laptop_retirement`）
 
@@ -484,6 +518,14 @@ DE 429D 等福利计算通知提供初步给付信息，资格判定与 DE 2500E
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`edd-document-management-2024`, `eu-pef-2021`, `itu-l1410-2024`
+- 数量范围：完整办公笔记本电脑弃置质量暂定筛查
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：0.8
+  - 上限：3.5
+  - 单位：kg/item
+  - 基准：每台完整弃置的便携翻盖式办公笔记本电脑，含装机电池，不含单独回收的配件或包装。暂按整机硬件 0.8–3.5 kg 筛查。按实际弃置组合去皮称重、计数并确认独立处理路径。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估计（`reasoned_estimate`）
 
 ## 7. 分配与共产品处理
 
