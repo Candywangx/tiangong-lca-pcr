@@ -33,7 +33,7 @@ system_boundary:
 boundary_abstraction:
   declared_starting_condition: "All producer-owned finished goods enter the lot account once at the same site before contractual release. They undergo no physical transformation in this foreground."
   starting_condition_role: "foreground_start"
-  product_classification_scope: "Only the externally documented CPC 3.0 44720 subset in section 2. No classification inference or substitution from neighbouring categories."
+  product_classification_scope: "Require a prior independent CPC 3.0 44720 determination for this same closed procurement lot. Cover a single grade of new, complete, non-energetic goods owned by the producer until physical release. Exclude 44730, mixed or disputed lots, separate accessories, services and resale. Missing or conflicting records block use."
   recursive_input_rule: "Close the input at the prior finished-stock gate. Never feed released output back into the starting stock dataset. A repeated review is an event inside the lot."
   upstream_dataset_requirement: "For an extended study link the exact earlier production inventory for all incoming mass, with matching period, state and cut. Check electricity, packaging supply, transport and waste treatment links for gaps and overlap."
   disclosure: "Report this partial inventory separately. Earlier production, capital goods, external logistics, off-site treatment and subsequent life stages lie outside this gate."
@@ -310,7 +310,7 @@ dataset_production:
       process_id: "release"
       flow_role: "Packaging and losses"
       record_type: "Issue ledger and scales"
-      raw_fields: "Opening, receipts, closing, unused returns, shipped tare, waste weight and destination"
+      raw_fields: "Opening, receipts, closing including internal returns still on hand, unused returns outside this stock account, shipped tare, waste weight and destination"
       collection_method: "Reconcile dedicated stock and weighed outbound streams on the same moisture basis"
       unit: "kg"
       frequency: "Each movement"
@@ -350,7 +350,7 @@ dataset_production:
         - ilcd-allocation
     - id: carton_balance
       applies_to: "carton_input, carton_waste"
-      rule: "C = opening + receipts − unused returns − closing. Reconcile C = shipped carton tare + W. Report C / A and W / A. Record outbound tare separately without a second input."
+      rule: "C = opening + receipts − unused returns leaving this account − closing. Count internal returns still on hand only in closing stock. Reconcile C = shipped carton tare + W. Report C / A and W / A. Record outbound tare separately without a second input."
       inputs:
         - cp_carton
         - cp_release
@@ -420,7 +420,7 @@ data_sources:
     used_for: "European Commission Recommendation (EU) 2021/2279, corrected Annex I, p. 79, sections 4.4.9.1–2. First use and production mass per use only. This partial account cannot establish PEF conformity."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1b8e84f647f74710484d802c12c49894ef59b7c37112fbb4a6a95af69b553523"
+  source_sha256: "sha256:18468bc76f8f42e94c663f7def56169e90c25ccbc63d132bdc9918680d1682c5"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4245"
@@ -431,10 +431,10 @@ normative_context:
           line: 57
           column: 1
         end:
-          offset: 6248
+          offset: 6431
           line: 76
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | All producer-owned finished goods enter the lot account once at the same site before contractual release. They undergo no physical transformation in this foreground. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Only the externally documented CPC 3.0 44720 subset in section 2. No classification inference or substitution from neighbouring categories. |\n| recursive_input_rule | Close the input at the prior finished-stock gate. Never feed released output back into the starting stock dataset. A repeated review is an event inside the lot. |\n| upstream_dataset_requirement | For an extended study link the exact earlier production inventory for all incoming mass, with matching period, state and cut. Check electricity, packaging supply, transport and waste treatment links for gaps and overlap. |\n| disclosure | Report this partial inventory separately. Earlier production, capital goods, external logistics, off-site treatment and subsequent life stages lie outside this gate. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| lot_boundary | lot_account | Require complete paired title, acceptance and disposition records. Hold open lots across reporting periods until no pending stock remains. Include all attributable site burdens throughout that interval. | |\n| gate_boundary | release | Cover the electricity-only site route with optional corrugated cartons and internal wooden pallets. Inventory any additional exchange individually before extending scope. Unaccounted discharges, other materials or processing invalidate this route. | |\n| pool_boundary | pallet_share | Include only dedicated on-site rotations with a closed life record. Link acquisition burden once through the material share. Record any cleaning or return burden separately. Exclude the route if those burdens are missing from the ledger. | eu-pef |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | All producer-owned finished goods enter the lot account once at the same site before contractual release. They undergo no physical transformation in this foreground. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Require a prior independent CPC 3.0 44720 determination for this same closed procurement lot. Cover a single grade of new, complete, non-energetic goods owned by the producer until physical release. Exclude 44730, mixed or disputed lots, separate accessories, services and resale. Missing or conflicting records block use. |\n| recursive_input_rule | Close the input at the prior finished-stock gate. Never feed released output back into the starting stock dataset. A repeated review is an event inside the lot. |\n| upstream_dataset_requirement | For an extended study link the exact earlier production inventory for all incoming mass, with matching period, state and cut. Check electricity, packaging supply, transport and waste treatment links for gaps and overlap. |\n| disclosure | Report this partial inventory separately. Earlier production, capital goods, external logistics, off-site treatment and subsequent life stages lie outside this gate. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| lot_boundary | lot_account | Require complete paired title, acceptance and disposition records. Hold open lots across reporting periods until no pending stock remains. Include all attributable site burdens throughout that interval. | |\n| gate_boundary | release | Cover the electricity-only site route with optional corrugated cartons and internal wooden pallets. Inventory any additional exchange individually before extending scope. Unaccounted discharges, other materials or processing invalidate this route. | |\n| pool_boundary | pallet_share | Include only dedicated on-site rotations with a closed life record. Link acquisition burden once through the material share. Record any cleaning or return burden separately. Exclude the route if those burdens are missing from the ledger. | eu-pef |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -471,15 +471,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_11127"
+    - unit_id: "normative_11310"
       family: "allocation"
       span:
         start:
-          offset: 11127
+          offset: 11310
           line: 207
           column: 1
         end:
-          offset: 12084
+          offset: 12267
           line: 215
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| sole_output | all inventory rows | The two ledgers describe one foreground system. Carry the accepted balance internally to release without another purchase or sale. Charge the lot's full effort, including failed reviews and losses, to the sole accepted output. A saleable secondary output or a return to another lot requires separate review. | |\n| energy_split | lot_power | First subdivide by meter and interval. For a shared residual require evidence of comparable loads and a causal time basis across all users. Document why subdivision cannot go further. Stop if a material residual has no defensible driver. | ilcd-allocation |\n| packaging_share | pallet_share | A use counts once, including the first use. Never charge the full pallet anew on each rotation. Keep waste transfers gross and grant no avoided-product credits. | eu-pef |\n\n"
@@ -499,11 +499,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 11127
+              offset: 11310
               line: 207
               column: 1
             end:
-              offset: 11167
+              offset: 11350
               line: 207
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -519,15 +519,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_16465"
+    - unit_id: "normative_16797"
       family: "validation"
       span:
         start:
-          offset: 16465
+          offset: 16797
           line: 244
           column: 1
         end:
-          offset: 17584
+          offset: 17916
           line: 254
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| eligibility | lot_account | Reject missing, inconsistent or proxy classification, third-party services and mismatched title, grade or release records. | |\n| physical_closure | released_goods | Reject duplicate releases, nonpositive A, unresolved stock, missing terminal receipts or unexplained mass differences. Keep all packaging outside A. | |\n| meter_closure | lot_power | Require nonnegative residuals and complete interval coverage. Recombine all users to the parent reading. A time share cannot change physical product yield. | ilcd-allocation |\n| packaging_closure | release | Verify carton closure, and reconcile opening pallet count plus additions to retirements plus closing count. Across all lots, allocations for a retired pallet must sum to its initial mass. | eu-pef |\n| completeness | all inventory rows | Reject an omitted applicable exchange, unsupported zero, repeated normalization or duplicated upstream burden. Withhold a final dataset until unresolved identities and supplier links are checked. | |\n\n"
@@ -547,11 +547,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 16465
+              offset: 16797
               line: 244
               column: 1
             end:
-              offset: 16487
+              offset: 16819
               line: 244
               column: 23
           text: "## 9. Validation Rules"
@@ -574,11 +574,11 @@ normative_context:
       unit_id: "normative_4245"
       source_span:
         start:
-          offset: 5447
+          offset: 5630
           line: 72
           column: 1
         end:
-          offset: 5684
+          offset: 5867
           line: 72
           column: 238
     - pointer: "/system_boundary/rules/1"
@@ -587,11 +587,11 @@ normative_context:
       unit_id: "normative_4245"
       source_span:
         start:
-          offset: 5685
+          offset: 5868
           line: 73
           column: 1
         end:
-          offset: 5964
+          offset: 6147
           line: 73
           column: 280
     - pointer: "/system_boundary/rules/2"
@@ -600,115 +600,115 @@ normative_context:
       unit_id: "normative_4245"
       source_span:
         start:
-          offset: 5965
+          offset: 6148
           line: 74
           column: 1
         end:
-          offset: 6246
+          offset: 6429
           line: 74
           column: 282
     - pointer: "/allocation_rules/0"
       rule_id: "sole_output"
       identity_kind: "explicit"
-      unit_id: "normative_11127"
+      unit_id: "normative_11310"
       source_span:
         start:
-          offset: 11240
+          offset: 11423
           line: 211
           column: 1
         end:
-          offset: 11588
+          offset: 11771
           line: 211
           column: 349
     - pointer: "/allocation_rules/1"
       rule_id: "energy_split"
       identity_kind: "explicit"
-      unit_id: "normative_11127"
+      unit_id: "normative_11310"
       source_span:
         start:
-          offset: 11589
+          offset: 11772
           line: 212
           column: 1
         end:
-          offset: 11875
+          offset: 12058
           line: 212
           column: 287
     - pointer: "/allocation_rules/2"
       rule_id: "packaging_share"
       identity_kind: "explicit"
-      unit_id: "normative_11127"
+      unit_id: "normative_11310"
       source_span:
         start:
-          offset: 11876
+          offset: 12059
           line: 213
           column: 1
         end:
-          offset: 12082
+          offset: 12265
           line: 213
           column: 207
     - pointer: "/validation_rules/0"
       rule_id: "eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_16465"
+      unit_id: "normative_16797"
       source_span:
         start:
-          offset: 16560
+          offset: 16892
           line: 248
           column: 1
         end:
-          offset: 16716
+          offset: 17048
           line: 248
           column: 157
     - pointer: "/validation_rules/1"
       rule_id: "physical_closure"
       identity_kind: "explicit"
-      unit_id: "normative_16465"
+      unit_id: "normative_16797"
       source_span:
         start:
-          offset: 16717
+          offset: 17049
           line: 249
           column: 1
         end:
-          offset: 16907
+          offset: 17239
           line: 249
           column: 191
     - pointer: "/validation_rules/2"
       rule_id: "meter_closure"
       identity_kind: "explicit"
-      unit_id: "normative_16465"
+      unit_id: "normative_16797"
       source_span:
         start:
-          offset: 16908
+          offset: 17240
           line: 250
           column: 1
         end:
-          offset: 17113
+          offset: 17445
           line: 250
           column: 206
     - pointer: "/validation_rules/3"
       rule_id: "packaging_closure"
       identity_kind: "explicit"
-      unit_id: "normative_16465"
+      unit_id: "normative_16797"
       source_span:
         start:
-          offset: 17114
+          offset: 17446
           line: 251
           column: 1
         end:
-          offset: 17344
+          offset: 17676
           line: 251
           column: 231
     - pointer: "/validation_rules/4"
       rule_id: "completeness"
       identity_kind: "explicit"
-      unit_id: "normative_16465"
+      unit_id: "normative_16797"
       source_span:
         start:
-          offset: 17345
+          offset: 17677
           line: 252
           column: 1
         end:
-          offset: 17582
+          offset: 17914
           line: 252
           column: 238
   diagnostics:
@@ -733,31 +733,31 @@ normative_context:
           line: 61
           column: 1
         end:
-          offset: 5374
+          offset: 5557
           line: 68
           column: 183
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_11127"
+      unit_id: "normative_11310"
       source_span:
         start:
-          offset: 11127
+          offset: 11310
           line: 207
           column: 1
         end:
-          offset: 11167
+          offset: 11350
           line: 207
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_16465"
+      unit_id: "normative_16797"
       source_span:
         start:
-          offset: 16465
+          offset: 16797
           line: 244
           column: 1
         end:
-          offset: 16487
+          offset: 16819
           line: 244
           column: 23
 projection_metadata:
@@ -767,5 +767,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1b8e84f647f74710484d802c12c49894ef59b7c37112fbb4a6a95af69b553523"
-  generated_content_sha256: "sha256:ec4c3c4584a396e683bc5619608aad1bbc52a245e30f89d45bdef66ef6192cd0"
+    sha256: "sha256:18468bc76f8f42e94c663f7def56169e90c25ccbc63d132bdc9918680d1682c5"
+  generated_content_sha256: "sha256:c77108c9299b80ff0024424350bbfc1e3fd9e585bf7eee3ccbdaab11ce3b987b"
