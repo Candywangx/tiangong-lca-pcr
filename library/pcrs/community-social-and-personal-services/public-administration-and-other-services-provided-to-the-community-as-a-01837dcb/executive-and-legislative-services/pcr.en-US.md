@@ -278,9 +278,9 @@ Include if used to prepare or restore the chamber. Quantify the supplied formula
 
 ###### R-134a refrigerant (`r134a_recharge`)
 
-Record actual R-134a top-up delivered to a controlled cooling system if that refrigerant is installed. New initial charge from asset installation belongs with that asset's inventory.
+Record actual R-134a top-up delivered to a controlled cooling system if that refrigerant is installed. New initial charge from asset installation belongs with that asset's inventory. Use the specified at-plant product for 1,1,1,2-tetrafluoroethane on a kg basis. Account separately for delivery or packaging when outside the linked supply boundary. Determine the direct air release independently through the circuit balance and record any recovered refrigerant through its actual route.
 
-- Selected flow: R-134a refrigerant
+- Selected flow: refrigerant, R134a (tetrafluoroethane) `210b4222-adda-4097-9e79-f2c9a6c172e4`
 - Flow property / unit: Mass / kg
 - Amount rule: Collection-protocol attribution and positive completed-sitting denominator
 - Value mode: Calculated value (`calculated_value`)

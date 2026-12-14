@@ -219,9 +219,9 @@ Where used, count letters actually handed to the postal provider, including repe
 
 ###### Motor gasoline (`vehicle_gasoline`)
 
-For fuel-combusting vehicles with directly modelled petrol use, measure the fuel attributable to allocated tour legs. Identify the actual grade and blend.
+For fuel-combusting vehicles with directly modelled petrol use, measure the fuel attributable to allocated tour legs. Identify the actual grade and blend. Use the specified point-of-use product only for verified unleaded motor gasoline and retain the actual grade and blend in the fuel ledger. Match supply and delivery to the point of use, including each transport stage once. Account for tailpipe emissions separately and exclude duplicate combustion from the upstream supply inventory.
 
-- Selected flow: Motor gasoline
+- Selected flow: Petrol `1611d42e-3a3f-46ff-b994-466fa33ca65d`
 - Flow property / unit: Volume / L
 - Amount rule: Use fuel-card and vehicle fuel logs to identify litres of the actual gasoline blend consumed. Reconcile fills to consumption over the tour interval and apply the documented route-leg attribution in `cp_tour`. Divide attributable litres by eligible releases.
 - Value mode: `foreground_record`

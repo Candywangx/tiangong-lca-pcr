@@ -299,10 +299,12 @@ process_inventory:
       product:
         - row_id: vehicle_gasoline
           role: "Motor gasoline"
-          name: "Motor gasoline"
+          name: "Petrol"
           flow_type: "product"
+          flow_ref:
+            uuid: "1611d42e-3a3f-46ff-b994-466fa33ca65d"
           property_unit: "Volume / L"
-          description: "For fuel-combusting vehicles with directly modelled petrol use, measure the fuel attributable to allocated tour legs. Identify the actual grade and blend."
+          description: "For fuel-combusting vehicles with directly modelled petrol use, measure the fuel attributable to allocated tour legs. Identify the actual grade and blend. Use the specified point-of-use product only for verified unleaded motor gasoline and retain the actual grade and blend in the fuel ledger. Match supply and delivery to the point of use, including each transport stage once. Account for tailpipe emissions separately and exclude duplicate combustion from the upstream supply inventory."
           amount:
             expression: "Use fuel-card and vehicle fuel logs to identify litres of the actual gasoline blend consumed. Reconcile fills to consumption over the tour interval and apply the documented route-leg attribution in cp_tour. Divide attributable litres by eligible releases."
             value_mode: "foreground_record"
@@ -1190,7 +1192,7 @@ data_sources:
     used_for: "Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:69aa303925dd7bc3248dc7457ca6d3c9664b23a25e73edfe3e83fe00f769bacb"
+  source_sha256: "sha256:b363e6c97be1de4b5c18f270d5923a4d0d2e9984546b821c23d6004413a248c5"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5745"
@@ -1241,15 +1243,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43491"
+    - unit_id: "normative_43856"
       family: "allocation"
       span:
         start:
-          offset: 43491
+          offset: 43856
           line: 740
           column: 1
         end:
-          offset: 46988
+          offset: 47353
           line: 751
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_one_product | Output and add-on statistics | Directly assign core release work and add-on work where task/job records or meters permit subdivision. The release’s tables, indicators, language versions and formats share one release key. An independently specified supplement with its own deliverable remains a separate service. Keep its work in the denominator of any shared resource pool and retain the residual share outside this release. | statcan-lfs-method, ec-pef-2021 |\n| a_shared_contacts | Co-collected core and supplements | Use attributable interview minutes including documented follow-up and mode-specific handling to split shared operator/device runtime across the core and distinct supplements. Use actual job energy for separable estimation. Assign opening contact overhead to the services served by that contact using supported interview-workload shares. Preserve unresolved common overhead in the reconciliation and disclose its allocation basis. Do not allocate by survey person weights, response rates, publication views or revenue. | statcan-lfs-method, ec-pef-2021 |\n| a_tours | Shared field tours | Trace solely attributable legs first, including empty return or failed stops. Partition truly shared legs by logged leg distance apportioned among documented survey purposes using the activity that caused the leg. If multi-stop route attribution is ambiguous, record a reproducible routing allocation and test reasonable alternatives. Reconcile the allocated distances and energy to the full tour, including the portion outside this release. | ec-pef-2021 |\n| a_hosts | Hosting and supplier coverage | Tag workloads to preparation, collection, estimation or staging, then prefer matched workload energy or measured dedicated resources. For a disaggregated hosting facility, allocate residual facility electricity using workload shares of measured IT electricity within the same pool and interval. Apply a cooling-water share only if the driver reflects the same cooling circuit and water type. Do not turn total facility energy into grid electricity where fuels or other supplies are included. For bundled work, reconcile supplier coverage of upstream inputs, direct operations, hardware and retirement before adding uncovered exchanges. | eu-dc-2024, ec-pef-2021 |\n| a_residual | Shared rooms and durable assets | For an undivided pool use a causal numerator and full eligible driver denominator. Attribute shared site utilities separately from project-metered use. For each durable asset, divide release driver use by lifetime driver use over all releases, supplements and other purposes, including independently justified idle or reserved capacity treatment. Retain remaining lifetime shares for those other services, future use or a justified overhead pool. Reconcile realised and remaining shares to the complete asset and disclose retirement, replacement, forecast and sensitivity assumptions. Count the equipment and treatment share once per asset. | ec-pef-2021 |\n| a_no_credit | Data and end-of-life disposition | Results may inform policy but carry no avoided policy impacts. Show tangible wastes as treatment flows and identify recipients. Use no speculative credits for reuse of labour data or the resale or recovery of equipment. Any programme-specific treatment convention must be explicitly identified and applied consistently. | ec-pef-2021 |\n\n"
@@ -1269,11 +1271,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43491
+              offset: 43856
               line: 740
               column: 1
             end:
-              offset: 43531
+              offset: 43896
               line: 740
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1289,15 +1291,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_57341"
+    - unit_id: "normative_57706"
       family: "validation"
       span:
         start:
-          offset: 57341
+          offset: 57706
           line: 784
           column: 1
         end:
-          offset: 59341
+          offset: 59706
           line: 793
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | Reference and authority | Reject a missing or duplicated core release key, a nonpublic or draft output, independent supplement-only output, a missing target universe or geography, or a package lacking the declared labour-force outputs or authority clearance. Do not use the sample size or number of published series as output. | un-cpc3-2025, statcan-lfs-method, statcan-lfs-nov-2025 |\n| v_timing | Temporal boundary and efforts | Reject unmatched activity windows, omitted material follow-up or preparation and unexplained missing routes. A signed-off delayed release can only close on actual public availability. An abandoned wave counts zero items. Preserve its spent effort and carry it forward only when later completion of the same wave is documented. Keep other abandoned effort separately reported without dilution into unrelated releases. | statcan-lfs-method, statcan-lfs-nov-2025 |\n| v_pool | Resources and mass, energy or count relationships | Reject nonfinite values, negative physical use, nonpositive or mismatched denominators, allocations above the measured pool, a lifetime ledger that exceeds the complete asset, or unrelated assets grouped without equivalence. Test that release and outside shares reconcile, and that facility, provider and output representations do not duplicate physical flows. Reject volume entered in either kg wastewater row and overlapping mass and volume representations of one discharge. | ec-pef-2021, eu-dc-2024 |\n| v_gaps | Verification and confidentiality | Record an evidenced absence for zero, identify material missing evidence as unavailable, and withhold a complete inventory claim where primary quantities or upstream coverage remain unresolved. Publish only aggregated activity evidence or redacted references. Keep respondent identities, confidential addresses and microdata out of the LCA dataset. | statcan-lfs-method, ec-pef-2021 |\n\n"
@@ -1317,11 +1319,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 57341
+              offset: 57706
               line: 784
               column: 1
             end:
-              offset: 57363
+              offset: 57728
               line: 784
               column: 23
           text: "## 9. Validation Rules"
@@ -1393,131 +1395,131 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_one_product"
       identity_kind: "explicit"
-      unit_id: "normative_43491"
+      unit_id: "normative_43856"
       source_span:
         start:
-          offset: 43604
+          offset: 43969
           line: 744
           column: 1
         end:
-          offset: 44082
+          offset: 44447
           line: 744
           column: 479
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared_contacts"
       identity_kind: "explicit"
-      unit_id: "normative_43491"
+      unit_id: "normative_43856"
       source_span:
         start:
-          offset: 44083
+          offset: 44448
           line: 745
           column: 1
         end:
-          offset: 44694
+          offset: 45059
           line: 745
           column: 612
     - pointer: "/allocation_rules/2"
       rule_id: "a_tours"
       identity_kind: "explicit"
-      unit_id: "normative_43491"
+      unit_id: "normative_43856"
       source_span:
         start:
-          offset: 44695
+          offset: 45060
           line: 746
           column: 1
         end:
-          offset: 45185
+          offset: 45550
           line: 746
           column: 491
     - pointer: "/allocation_rules/3"
       rule_id: "a_hosts"
       identity_kind: "explicit"
-      unit_id: "normative_43491"
+      unit_id: "normative_43856"
       source_span:
         start:
-          offset: 45186
+          offset: 45551
           line: 747
           column: 1
         end:
-          offset: 45893
+          offset: 46258
           line: 747
           column: 708
     - pointer: "/allocation_rules/4"
       rule_id: "a_residual"
       identity_kind: "explicit"
-      unit_id: "normative_43491"
+      unit_id: "normative_43856"
       source_span:
         start:
-          offset: 45894
+          offset: 46259
           line: 748
           column: 1
         end:
-          offset: 46599
+          offset: 46964
           line: 748
           column: 706
     - pointer: "/allocation_rules/5"
       rule_id: "a_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_43491"
+      unit_id: "normative_43856"
       source_span:
         start:
-          offset: 46600
+          offset: 46965
           line: 749
           column: 1
         end:
-          offset: 46986
+          offset: 47351
           line: 749
           column: 387
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_57341"
+      unit_id: "normative_57706"
       source_span:
         start:
-          offset: 57436
+          offset: 57801
           line: 788
           column: 1
         end:
-          offset: 57833
+          offset: 58198
           line: 788
           column: 398
     - pointer: "/validation_rules/1"
       rule_id: "v_timing"
       identity_kind: "explicit"
-      unit_id: "normative_57341"
+      unit_id: "normative_57706"
       source_span:
         start:
-          offset: 57834
+          offset: 58199
           line: 789
           column: 1
         end:
-          offset: 58340
+          offset: 58705
           line: 789
           column: 507
     - pointer: "/validation_rules/2"
       rule_id: "v_pool"
       identity_kind: "explicit"
-      unit_id: "normative_57341"
+      unit_id: "normative_57706"
       source_span:
         start:
-          offset: 58341
+          offset: 58706
           line: 790
           column: 1
         end:
-          offset: 58908
+          offset: 59273
           line: 790
           column: 568
     - pointer: "/validation_rules/3"
       rule_id: "v_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_57341"
+      unit_id: "normative_57706"
       source_span:
         start:
-          offset: 58909
+          offset: 59274
           line: 791
           column: 1
         end:
-          offset: 59339
+          offset: 59704
           line: 791
           column: 431
   diagnostics:
@@ -1547,26 +1549,26 @@ normative_context:
           column: 203
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43491"
+      unit_id: "normative_43856"
       source_span:
         start:
-          offset: 43491
+          offset: 43856
           line: 740
           column: 1
         end:
-          offset: 43531
+          offset: 43896
           line: 740
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_57341"
+      unit_id: "normative_57706"
       source_span:
         start:
-          offset: 57341
+          offset: 57706
           line: 784
           column: 1
         end:
-          offset: 57363
+          offset: 57728
           line: 784
           column: 23
 projection_metadata:
@@ -1576,5 +1578,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:69aa303925dd7bc3248dc7457ca6d3c9664b23a25e73edfe3e83fe00f769bacb"
-  generated_content_sha256: "sha256:31c6ce2c0b369de8c8df7636f358fa735a1233b3346df815fd43ccf9fa814e84"
+    sha256: "sha256:b363e6c97be1de4b5c18f270d5923a4d0d2e9984546b821c23d6004413a248c5"
+  generated_content_sha256: "sha256:19e658eb740b95ce5b89df985a455ba290179a8d179736aa6a306a3ee91ae753"

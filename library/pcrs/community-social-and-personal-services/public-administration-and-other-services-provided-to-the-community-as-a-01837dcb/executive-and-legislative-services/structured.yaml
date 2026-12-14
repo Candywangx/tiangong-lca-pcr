@@ -351,10 +351,12 @@ process_inventory:
             ranges: []
         - row_id: r134a_recharge
           role: "R-134a refrigerant"
-          name: "R-134a refrigerant"
+          name: "refrigerant, R134a (tetrafluoroethane)"
           flow_type: "product"
+          flow_ref:
+            uuid: "210b4222-adda-4097-9e79-f2c9a6c172e4"
           property_unit: "Mass / kg"
-          description: "Record actual R-134a top-up delivered to a controlled cooling system if that refrigerant is installed. New initial charge from asset installation belongs with that asset's inventory."
+          description: "Record actual R-134a top-up delivered to a controlled cooling system if that refrigerant is installed. New initial charge from asset installation belongs with that asset's inventory. Use the specified at-plant product for 1,1,1,2-tetrafluoroethane on a kg basis. Account separately for delivery or packaging when outside the linked supply boundary. Determine the direct air release independently through the circuit balance and record any recovered refrigerant through its actual route."
           amount:
             expression: "Collection-protocol attribution and positive completed-sitting denominator"
             value_mode: "calculated_value"
@@ -1066,7 +1068,7 @@ data_sources:
     used_for: "Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b74d1e293ccb4956fa8e651f11c291d2c253bed9453ee923be02cfb0163ae09b"
+  source_sha256: "sha256:c8807272d6dea71b0f1915896e02dbd83ddc3d4313aae769b8ca1f828644096f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6136"
@@ -1117,15 +1119,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38425"
+    - unit_id: "normative_38788"
       family: "allocation"
       span:
         start:
-          offset: 38425
+          offset: 38788
           line: 583
           column: 1
         end:
-          offset: 41693
+          offset: 42056
           line: 593
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_direct_first` | Operating inventories | Use meter or work-order subdivision first. Tag raw intervals, materials, transfers and service events by chamber and role. Deduct directly assigned quantities from each matched parent pool before splitting its remainder. Never add an attributed child load to the same parent load. Account for every balance with the meter's or record's documented uncertainty. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_variable` | Common building and digital pools | Partition by matching site, zone, period and operating regime. Allocate variable cooling and heating by measured delivered thermal energy or a calibrated load model. For common lighting or ventilation use controlled zone power or energy weighted by enabled intervals. Use person-hours of all users only for occupancy-driven water or sanitary services after checking the relationship with metering. Use measured workload energy, or calibrated resource-time and cooling for digital shared processing. Count each denominator across all beneficiary uses, including other chambers, committees and visitors where served. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_readiness` | Standing load and unsuccessful work | Keep background plant demand, protective conditioning, shutdown periods and common staging in explicitly identified pools. Assign standing load by evidenced reserved service capacity or load responsibility, with all other uses and unassigned idle capacity retained in the parent reconciliation. For dedicated readiness assigned to this service class, spread its measured load, including eligible cancellations, across the completed sittings in the covered class. Keep unrelated idle load outside the sitting numerator with a documented disposition. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_capital` | Construction, fit-out, equipment and replacement | For each distinct asset cohort and life-cycle component, use the expected full supported service life with observed elapsed use and evidenced remaining use. Follow capacity reserved over time for dedicated or shared zones and workload/capacity time for equipment; separate service classes, non-plenary uses and unassigned idle capacity. Document any allocation of idle shares to beneficiaries and keep a balancing remainder for outside uses. Reconcile all assigned shares plus that remainder to 1 over the complete useful life, including previous, current and future periods. Apply independent service lives to replacements and prevent overlap with maintenance, purchased services and waste treatment. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_no_credits` | Output and discards | Report one reference service. Agendas, records, decision notices and vote counts inside the boundary are components of that service. Keep purchased provider outputs and separately sold services distinct. Record recovered paper and other discards as routed waste with treatment once. No default revenue allocation, avoided-production credit or monetary share is allowed for the target service. | `eu-jrc-ilcd-2010`, `ca-commons-sitting-362` |\n\n"
@@ -1145,11 +1147,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38425
+              offset: 38788
               line: 583
               column: 1
             end:
-              offset: 38465
+              offset: 38828
               line: 583
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1165,15 +1167,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55374"
+    - unit_id: "normative_55737"
       family: "validation"
       span:
         start:
-          offset: 55374
+          offset: 55737
           line: 631
           column: 1
         end:
-          offset: 57955
+          offset: 58318
           line: 641
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_count` | Reference output and denominator | Reject zero or missing completed count, ambiguous chamber and date/time zone, unverified official record handoff under `sb_handoff`, duplicate sittings, unlinked resource periods and hybrid or other out-of-scope outputs. Detect an unresolved shared record spanning facilities before counting it. Distinguish custody of the written record from downstream distribution. | `ca-commons-sitting-362` |\n| `val_closure` | Utilities, operations and allocation | Reject material mismatches between child and parent, negative residuals or flows presented as valid without investigated correction, time-zone or meter overlap, a missing driver with a material shared pool, and allocation driven by total parliamentary budgets or annual estate totals divided solely by chamber sittings. Reconcile occupied, reserved and idle conditions across all beneficiaries, direct quantities and documented exclusions. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `val_asset` | Whole-life status | Reject a claim of complete lifecycle inventory if material components or supplier stages, expected life and utilization evidence, retirement or replacement boundary, or lifetime share reconciliation is absent. Reject non-finite, negative or above-one shares and a material overlap with other assets, supplier inventories or waste processing. Maintain a documented tolerance grounded in recorded uncertainty without leaving a material residual. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `val_flows` | Physical flow and treatment | Reject corporate impact totals as physical exchanges and unreconciled energy, water or refrigerant balances. Check the heating basis, electrical delivery geography, gas stack species, water intake and wastewater route, mass and treatment of individual waste streams, and the traceable supplier and treatment boundaries. Require disjoint sources for controlled emissions and background factors. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `val_comparison` | Comparative use | Compare only declared equivalent administrative functions, record scope, operating mode, chamber venue, duration and occupancy strata, utility seasonality and ancillary services, boundary and capital coverage. Document remaining differences and their influence. The inventory cannot establish comparative performance of policies, elected members or legislative outcomes. | `ca-commons-sitting-362`, `uk-commons-accounts-2025` |\n\n"
@@ -1193,11 +1195,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55374
+              offset: 55737
               line: 631
               column: 1
             end:
-              offset: 55396
+              offset: 55759
               line: 631
               column: 23
           text: "## 9. Validation Rules"
@@ -1269,131 +1271,131 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_direct_first"
       identity_kind: "explicit"
-      unit_id: "normative_38425"
+      unit_id: "normative_38788"
       source_span:
         start:
-          offset: 38538
+          offset: 38901
           line: 587
           column: 1
         end:
-          offset: 38997
+          offset: 39360
           line: 587
           column: 460
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_variable"
       identity_kind: "explicit"
-      unit_id: "normative_38425"
+      unit_id: "normative_38788"
       source_span:
         start:
-          offset: 38998
+          offset: 39361
           line: 588
           column: 1
         end:
-          offset: 39720
+          offset: 40083
           line: 588
           column: 723
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_readiness"
       identity_kind: "explicit"
-      unit_id: "normative_38425"
+      unit_id: "normative_38788"
       source_span:
         start:
-          offset: 39721
+          offset: 40084
           line: 589
           column: 1
         end:
-          offset: 40380
+          offset: 40743
           line: 589
           column: 660
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_capital"
       identity_kind: "explicit"
-      unit_id: "normative_38425"
+      unit_id: "normative_38788"
       source_span:
         start:
-          offset: 40381
+          offset: 40744
           line: 590
           column: 1
         end:
-          offset: 41204
+          offset: 41567
           line: 590
           column: 824
     - pointer: "/allocation_rules/4"
       rule_id: "alloc_no_credits"
       identity_kind: "explicit"
-      unit_id: "normative_38425"
+      unit_id: "normative_38788"
       source_span:
         start:
-          offset: 41205
+          offset: 41568
           line: 591
           column: 1
         end:
-          offset: 41691
+          offset: 42054
           line: 591
           column: 487
     - pointer: "/validation_rules/0"
       rule_id: "val_count"
       identity_kind: "explicit"
-      unit_id: "normative_55374"
+      unit_id: "normative_55737"
       source_span:
         start:
-          offset: 55469
+          offset: 55832
           line: 635
           column: 1
         end:
-          offset: 55916
+          offset: 56279
           line: 635
           column: 448
     - pointer: "/validation_rules/1"
       rule_id: "val_closure"
       identity_kind: "explicit"
-      unit_id: "normative_55374"
+      unit_id: "normative_55737"
       source_span:
         start:
-          offset: 55917
+          offset: 56280
           line: 636
           column: 1
         end:
-          offset: 56464
+          offset: 56827
           line: 636
           column: 548
     - pointer: "/validation_rules/2"
       rule_id: "val_asset"
       identity_kind: "explicit"
-      unit_id: "normative_55374"
+      unit_id: "normative_55737"
       source_span:
         start:
-          offset: 56465
+          offset: 56828
           line: 637
           column: 1
         end:
-          offset: 56995
+          offset: 57358
           line: 637
           column: 531
     - pointer: "/validation_rules/3"
       rule_id: "val_flows"
       identity_kind: "explicit"
-      unit_id: "normative_55374"
+      unit_id: "normative_55737"
       source_span:
         start:
-          offset: 56996
+          offset: 57359
           line: 638
           column: 1
         end:
-          offset: 57486
+          offset: 57849
           line: 638
           column: 491
     - pointer: "/validation_rules/4"
       rule_id: "val_comparison"
       identity_kind: "explicit"
-      unit_id: "normative_55374"
+      unit_id: "normative_55737"
       source_span:
         start:
-          offset: 57487
+          offset: 57850
           line: 639
           column: 1
         end:
-          offset: 57953
+          offset: 58316
           line: 639
           column: 467
   diagnostics:
@@ -1423,26 +1425,26 @@ normative_context:
           column: 233
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38425"
+      unit_id: "normative_38788"
       source_span:
         start:
-          offset: 38425
+          offset: 38788
           line: 583
           column: 1
         end:
-          offset: 38465
+          offset: 38828
           line: 583
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55374"
+      unit_id: "normative_55737"
       source_span:
         start:
-          offset: 55374
+          offset: 55737
           line: 631
           column: 1
         end:
-          offset: 55396
+          offset: 55759
           line: 631
           column: 23
 projection_metadata:
@@ -1452,5 +1454,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b74d1e293ccb4956fa8e651f11c291d2c253bed9453ee923be02cfb0163ae09b"
-  generated_content_sha256: "sha256:5b4ecb0050a7c982f6cf9909c29d4162ea84a59afe331c59f22c6790d262a460"
+    sha256: "sha256:c8807272d6dea71b0f1915896e02dbd83ddc3d4313aae769b8ca1f828644096f"
+  generated_content_sha256: "sha256:de7fbc1b8972265054262c25bbf6876dff52510da1db7c0cc1b0a15c3fbbe32f"

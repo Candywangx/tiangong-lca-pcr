@@ -197,9 +197,9 @@ A supplier provides in-scope managed packet transmission, from the declared hand
 
 ###### HFC-134a refrigerant (`host_refrigerant_charge`)
 
-This refrigerant enters the cooling equipment during attributable service events.
+This refrigerant enters the cooling equipment during attributable service events. Use the specified at-plant product for 1,1,1,2-tetrafluoroethane on a kg basis. Account separately for delivery or packaging when outside the linked supply boundary. Determine the direct air release independently through the circuit balance and record any recovered refrigerant through its actual route.
 
-- Selected flow: HFC-134a refrigerant
+- Selected flow: refrigerant, R134a (tetrafluoroethane) `210b4222-adda-4097-9e79-f2c9a6c172e4`
 - Flow property / unit: Mass / kg
 - Amount rule: If installed, record purchased HFC-134a transferred into attributable cooling equipment. Distinguish initial charge already in capital inventory from maintenance charge and reconcile additions, recovery, retained mass and losses.
 - Value mode: Calculated value (`calculated_value`)

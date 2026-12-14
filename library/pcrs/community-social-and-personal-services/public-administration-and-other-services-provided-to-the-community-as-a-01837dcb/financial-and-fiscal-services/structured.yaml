@@ -271,10 +271,12 @@ process_inventory:
             ranges: []
         - row_id: host_refrigerant_charge
           role: "HFC-134a refrigerant"
-          name: "HFC-134a refrigerant"
+          name: "refrigerant, R134a (tetrafluoroethane)"
           flow_type: "product"
+          flow_ref:
+            uuid: "210b4222-adda-4097-9e79-f2c9a6c172e4"
           property_unit: "Mass / kg"
-          description: "This refrigerant enters the cooling equipment during attributable service events."
+          description: "This refrigerant enters the cooling equipment during attributable service events. Use the specified at-plant product for 1,1,1,2-tetrafluoroethane on a kg basis. Account separately for delivery or packaging when outside the linked supply boundary. Determine the direct air release independently through the circuit balance and record any recovered refrigerant through its actual route."
           amount:
             expression: "If installed, record purchased HFC-134a transferred into attributable cooling equipment. Distinguish initial charge already in capital inventory from maintenance charge and reconcile additions, recovery, retained mass and losses."
             value_mode: "calculated_value"
@@ -1085,7 +1087,7 @@ data_sources:
     used_for: "Published Tier 1 factor uncertainties for applicable fuel classes on a net calorific basis. The factor intervals are per unit of fuel energy."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:54b848525c0f2ee41bf78b2b477e8052496c9a46643f2511293bdb8c4eb1ccfb"
+  source_sha256: "sha256:8d43ac8ac982e81cb7820fa57ccd777d6a03a545760c25d76641e5304fa4e8bc"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5532"
@@ -1136,15 +1138,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43152"
+    - unit_id: "normative_43513"
       family: "allocation"
       span:
         start:
-          offset: 43152
+          offset: 43513
           line: 680
           column: 1
         end:
-          offset: 46237
+          offset: 46598
           line: 689
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| attempt_allocation | intake, validation and acknowledgment | Assign directly tagged activity to its route whenever traceable. Include attributable in-route resubmissions, rejected attempts and duplicate traffic, including attempts that never yield an accepted return. Keep rejected and retransmitted attempts in the same original-return lineage when supported by records, and track amended filings in their separate route. For traffic with unknown route identity, retain an explicit unresolved pool. Allocate shared pre-routing traffic only with a documented causal activity split and uncertainty, and reject a material unresolvable share. Route specialized exception adjudication separately when it begins. A negative or exception result produces no reference output. | irs-mef-4164-2025, itu-l1410-2024 |\n| pool_allocation | shared operational resources | Submeter or subdivide first. For each residual interval and meter boundary subtract directly assigned quantities before allocating. For variable loads prefer measured workload energy, metered compute or storage use, and measured packet traffic or verified access time for networks as applicable. Use committed capacity-time or identified reservation for baseline and standby loads, including idle intervals. Allocate cooling or UPS losses against synchronized IT load when the relationship is verified, with a separate baseline driver if needed. For shared offices use occupied area-hours or staff-hours tied to the relevant activity. Use transaction count for a shared workload pool only after showing comparable transactions and load relation. | itu-l1410-2024 |\n| asset_allocation | facilities and equipment | Allocate the physical life-cycle quantity of each asset or homogeneous asset cohort across all users and its entire service life. Use a demand-relevant lifetime driver such as reserved equipment-capacity-hours or occupied area-hours, with observed history and a documented estimate of future use. Include transferred second-life service if it is included in the asset lifetime model. Account for dedicated reserves and assign unreserved idle periods to their documented beneficiaries or expose a separate residual with a defensible disposition. Reconcile in-window, other-period and other-service shares to the lifetime total. Treat replacement assets and decommissioning once, and keep operating exchanges and separately modeled maintenance out of duplicated asset datasets. | itu-l1410-2024 |\n| separate_products | filing route and shared pools | The completed service is the single product. Receipts, acknowledgments already counted, rejected results, taxes owed or received, and refunds are not additional product outputs or allocation drivers. Treat distinct public services as other recipients of shared physical burdens. Route discarded assets and materials to actual treatment, and document any reuse accounting consistently with the linked inventory. | irs-mef-4164-2025, itu-l1410-2024 |\n\n"
@@ -1164,11 +1166,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43152
+              offset: 43513
               line: 680
               column: 1
             end:
-              offset: 43192
+              offset: 43553
               line: 680
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1184,15 +1186,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_57356"
+    - unit_id: "normative_57717"
       family: "validation"
       span:
         start:
-          offset: 57356
+          offset: 57717
           line: 720
           column: 1
         end:
-          offset: 59041
+          offset: 59402
           line: 729
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| reject_wrong_output | reference flow | Reject when the service is not assigned to a public revenue authority or authorized operator, lacks proof of an equivalent original individual e-file route, or counts unvalidated transmissions, duplicate or later downloads, rejected or exception outcomes, amended returns, or other forms as the reference output. | irs-mef-4164-2025, unsd-cpc3-2025 |\n| reject_inconsistent_window | service records | Reject N ≤ 0, mixed or missing windows, unaligned stage records, unresolved material unknown-route workload, missing peak or standby coverage for the claimed period, and materially unreconciled boundary work. Check dates, status and returns against the authority's authoritative definitions. | irs-mef-4164-2025, itu-l1410-2024 |\n| reject_bad_inventory | physical exchanges | Reject missing material direct or supplier exchanges, unspecified unit conversions, unverified absent flows, negative quantities without an explained balance or an explicitly documented treatment credit, or meter and service inventory overlap. Reject positive residual pools with no defensible driver and any asset ledger with nonpositive lifetime denominator or shares unmatched to the entire asset total. | itu-l1410-2024 |\n| reject_false_comparison | downstream claims | Compare datasets only with equivalent acceptance endpoint, rule and form scope, geography/time representation, and documented treatment of attempts, standby, providers and capital. Reject interpretation as whole return completion or avoided taxpayer activity. | irs-mef-4164-2025, itu-l1410-2024 |\n\n"
@@ -1212,11 +1214,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 57356
+              offset: 57717
               line: 720
               column: 1
             end:
-              offset: 57378
+              offset: 57739
               line: 720
               column: 23
           text: "## 9. Validation Rules"
@@ -1275,105 +1277,105 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "attempt_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_43152"
+      unit_id: "normative_43513"
       source_span:
         start:
-          offset: 43265
+          offset: 43626
           line: 684
           column: 1
         end:
-          offset: 44073
+          offset: 44434
           line: 684
           column: 809
     - pointer: "/allocation_rules/1"
       rule_id: "pool_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_43152"
+      unit_id: "normative_43513"
       source_span:
         start:
-          offset: 44074
+          offset: 44435
           line: 685
           column: 1
         end:
-          offset: 44889
+          offset: 45250
           line: 685
           column: 816
     - pointer: "/allocation_rules/2"
       rule_id: "asset_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_43152"
+      unit_id: "normative_43513"
       source_span:
         start:
-          offset: 44890
+          offset: 45251
           line: 686
           column: 1
         end:
-          offset: 45732
+          offset: 46093
           line: 686
           column: 843
     - pointer: "/allocation_rules/3"
       rule_id: "separate_products"
       identity_kind: "explicit"
-      unit_id: "normative_43152"
+      unit_id: "normative_43513"
       source_span:
         start:
-          offset: 45733
+          offset: 46094
           line: 687
           column: 1
         end:
-          offset: 46235
+          offset: 46596
           line: 687
           column: 503
     - pointer: "/validation_rules/0"
       rule_id: "reject_wrong_output"
       identity_kind: "explicit"
-      unit_id: "normative_57356"
+      unit_id: "normative_57717"
       source_span:
         start:
-          offset: 57451
+          offset: 57812
           line: 724
           column: 1
         end:
-          offset: 57842
+          offset: 58203
           line: 724
           column: 392
     - pointer: "/validation_rules/1"
       rule_id: "reject_inconsistent_window"
       identity_kind: "explicit"
-      unit_id: "normative_57356"
+      unit_id: "normative_57717"
       source_span:
         start:
-          offset: 57843
+          offset: 58204
           line: 725
           column: 1
         end:
-          offset: 58221
+          offset: 58582
           line: 725
           column: 379
     - pointer: "/validation_rules/2"
       rule_id: "reject_bad_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_57356"
+      unit_id: "normative_57717"
       source_span:
         start:
-          offset: 58222
+          offset: 58583
           line: 726
           column: 1
         end:
-          offset: 58693
+          offset: 59054
           line: 726
           column: 472
     - pointer: "/validation_rules/3"
       rule_id: "reject_false_comparison"
       identity_kind: "explicit"
-      unit_id: "normative_57356"
+      unit_id: "normative_57717"
       source_span:
         start:
-          offset: 58694
+          offset: 59055
           line: 727
           column: 1
         end:
-          offset: 59039
+          offset: 59400
           line: 727
           column: 346
   diagnostics:
@@ -1403,26 +1405,26 @@ normative_context:
           column: 264
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43152"
+      unit_id: "normative_43513"
       source_span:
         start:
-          offset: 43152
+          offset: 43513
           line: 680
           column: 1
         end:
-          offset: 43192
+          offset: 43553
           line: 680
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_57356"
+      unit_id: "normative_57717"
       source_span:
         start:
-          offset: 57356
+          offset: 57717
           line: 720
           column: 1
         end:
-          offset: 57378
+          offset: 57739
           line: 720
           column: 23
 projection_metadata:
@@ -1432,5 +1434,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:54b848525c0f2ee41bf78b2b477e8052496c9a46643f2511293bdb8c4eb1ccfb"
-  generated_content_sha256: "sha256:fdb4b049b1e244a68df9110f80f3a5bf05cad88ac3a05bbcbb53fe6d86860d0d"
+    sha256: "sha256:8d43ac8ac982e81cb7820fa57ccd777d6a03a545760c25d76641e5304fa4e8bc"
+  generated_content_sha256: "sha256:e785d69d4991ad69e1f9c487ef80f4889c5a3c4eb626bd2e49521d86ebbc4eed"
