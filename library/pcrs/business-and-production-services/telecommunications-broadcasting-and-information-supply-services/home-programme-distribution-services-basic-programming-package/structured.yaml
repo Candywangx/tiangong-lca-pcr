@@ -1251,11 +1251,11 @@ dataset_production:
       aggregation_rule: "per declared reference flow"
       quality_evidence: "Calibrated records, source/coverage/terminal-state checks and complete all-use reconciliation; unsupported entries remain unresolved"
     - protocol_id: cp_refrigerant
-      process_id: "operations"
+      process_id: "operations_capital"
       flow_role: "Each actual refrigerant species"
       record_type: "Equipment/bulk stock, charge, recovery and release record"
-      raw_fields: "species; opening/closing bulk/charge; factory precharge in/out; makeup; transfers; charged exit; extracted bulk; releases; compartment"
-      collection_method: "Reconcile measured or evidenced species mass at equipment and site boundaries; retain unauthorized/accidental releases. Attribution procedure: Apply calc_balances with internal transfers cancelling and no double output/purchase"
+      raw_fields: "species; opening/closing bulk/charge; factory precharge in/out; makeup; transfers; charged exit; extracted bulk; releases; compartment Equipment ID, recovery lot, handoff time, recipient and mass by route."
+      collection_method: "Reconcile measured or evidenced species mass at equipment and site boundaries; retain unauthorized/accidental releases. Attribution procedure: Apply calc_balances with internal transfers cancelling and no double output/purchase Link operations and capital by one handoff ID. Post extracted product sent for reclamation once as recovered_r134a in capital, excluding charge in departing equipment, waste and on-site recharge."
       unit: "kg"
       frequency: "Each service/charge/transfer/exit/release"
       temporal_coverage: "Complete actual stock window with historical precharge boundary"
@@ -1463,7 +1463,7 @@ data_sources:
     used_for: "Dated upstream programme production resource/measurement checklist only; explicitly excludes broadcast/distribution and supplies no universal resource factors"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3ddcd815b55bd543e2ea8348f5cdce782dbb97f8df26d76eff4a30a4266c9c41"
+  source_sha256: "sha256:5dbcbdadbe67d9a8e4b9dfd116b80487241943dc03e1c3e10a82f524128484cb"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5730"
@@ -1562,15 +1562,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_79896"
+    - unit_id: "normative_80172"
       family: "validation"
       span:
         start:
-          offset: 79896
+          offset: 80172
           line: 989
           column: 1
         end:
-          offset: 82052
+          offset: 82328
           line: 993
           column: 1
       markdown: "## 9. Validation Rules\n\nReject an incomplete reference signature, purchased/future entitlement masquerading as actual supply, unmatched outage/rights/support closure, heterogeneous period aggregation, a failed/partial period counted as a full success, or zero-burden inference from N_K=0/zero viewing. For complete-cohort claims, require every member's real terminal state plus matched complete resource calendars; unknown states and cutoff-only closure fail. Validate every inventory card's atomic identity and actual applicability, common bases, complete all-use denominators, historical resource/beneficiary bridges, asset intersections, actual mass conversions, supplier overlap removal, stock/release balances and optional viewing boundary. Water must close in component-water kg using evidenced native mass or volume/density and water fraction once, preserving full native tap/wastewater exchanges and separately tracking all carrier-water stocks/transfers. Food/material/product/waste-bound water and unknown residuals are not evaporation; only actual evidenced water vapour to the actual air compartment is. Unknown composition/quantity/compartment or unclosed balance requires unresolved/manual review and blocks the affected complete claim, never a fabricated vapour, zero or freshwater substitute. Check metadata-only/DVB evidence is not used to assert fulfilment or conformity. Missing material resources, identities, unit support or quantities remain explicit review gaps and block the corresponding completeness claim. Numeric gate: relevant raw quantities, masses, stocks and durations must be finite nonnegative; every actually used N_K (or N_K,Y), L, all-use allocation denominator, density and unit-conversion factor must be finite strictly positive. Every fraction must be finite in [0,1], with complete conserved partitions. An empty held-window intersection may have zero duration. Unknown/nonfinite/negative inputs, unsupported units or unclosed balances require unresolved/manual review and block the affected unit intensity/completeness; no invented substitute values. N_K=0 retains resource totals but provides no unit intensity.\n\n"
@@ -1590,11 +1590,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 79896
+              offset: 80172
               line: 989
               column: 1
             end:
-              offset: 79918
+              offset: 80194
               line: 989
               column: 23
           text: "## 9. Validation Rules"
@@ -1718,14 +1718,14 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_79896"
+      unit_id: "normative_80172"
       source_span:
         start:
-          offset: 79920
+          offset: 80196
           line: 991
           column: 1
         end:
-          offset: 82050
+          offset: 82326
           line: 991
           column: 2131
   diagnostics:
@@ -1767,14 +1767,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_79896"
+      unit_id: "normative_80172"
       source_span:
         start:
-          offset: 79896
+          offset: 80172
           line: 989
           column: 1
         end:
-          offset: 79918
+          offset: 80194
           line: 989
           column: 23
 projection_metadata:
@@ -1784,5 +1784,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3ddcd815b55bd543e2ea8348f5cdce782dbb97f8df26d76eff4a30a4266c9c41"
-  generated_content_sha256: "sha256:b8ab0f978f6e8ab32e1c9661e18dd6c7dc4cee8dd1ff1fecc5d8d453df5081e8"
+    sha256: "sha256:5dbcbdadbe67d9a8e4b9dfd116b80487241943dc03e1c3e10a82f524128484cb"
+  generated_content_sha256: "sha256:ee8c0e2adce2219c6f799f6be1ebc6b3e120ebdecff9e60b522ee9516deede4c"
