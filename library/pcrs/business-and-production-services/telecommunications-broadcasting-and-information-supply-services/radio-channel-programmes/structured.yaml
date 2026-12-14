@@ -2435,7 +2435,7 @@ dataset_production:
       process_id: "lineup_assembly_asset_support"
       flow_role: "Actual consumables and waste"
       record_type: "Stock/mass/formulation records"
-      raw_fields: "paper/toner species; opening/receipts/closing/returns; sheets/duplex/failed/spoilage/area/grammage/kg per sheet; actual treatment transport or modeled cohort EOL; other actual chemicals/gaps"
+      raw_fields: "paper/toner species; opening/receipts/closing/returns; sheets/duplex/failed/spoilage/area/grammage/kg per sheet; actual treatment transport or modeled cohort EOL; other actual chemicals/gaps Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
       collection_method: "Mass or evidenced sheets*area*grammage/1000 once; actual-period and modeled future waste are alternatives for same material/stage, not both current year."
       unit: "kg; m2; g/m2; sheets"
       frequency: "Event/state and calendar reconciliation"
@@ -2667,7 +2667,7 @@ dataset_production:
         - ebu-tech3367-2014
     - id: calc_materials
       applies_to: "Actual consumables and waste"
-      rule: "Use actual measured mass/stock/formulation for toner and programme-schedule paper outside complete supplies. Paper kg=actual sheets*area_m2*grammage_g_m2/1000 or evidenced kg/sheet; duplex/failed pages are not automatically sheet counts. Reconcile opening+receipts-closing-returns to use/spoilage/waste; dry/wet/additive/area bridges require actual composition/geometry. Actual-period waste and modeled future EOL of cohort-consumed/delivered materials are alternatives for the same material/stage; do not call modeled future disposal current-year, add both or infer actual support fulfilment from that model. Missing other actual treatment chemicals/species/packaging need atomic rows or gaps. Allocate correct history/period/task contribution and D once."
+      rule: "Use actual measured mass/stock/formulation for toner and programme-schedule paper outside complete supplies. Paper kg=actual sheets*area_m2*grammage_g_m2/1000 or evidenced kg/sheet; duplex/failed pages are not automatically sheet counts. Reconcile opening+receipts+unused transfers in-closing-returns-unused transfers out to use/spoilage/waste; dry/wet/additive/area bridges require actual composition/geometry. Actual-period waste and modeled future EOL of cohort-consumed/delivered materials are alternatives for the same material/stage; do not call modeled future disposal current-year, add both or infer actual support fulfilment from that model. Missing other actual treatment chemicals/species/packaging need atomic rows or gaps. Allocate correct history/period/task contribution and D once.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary."
       inputs:
         - cp_materials
         - "stocks/mass/formulation/sheets/area/grammage"
@@ -2731,6 +2731,13 @@ validation_rules:
       - unsd-cpc3-2025
       - ebu-tech3401-2023
       - itu-l1410-2024
+  - rule_id: verify_stock_transfers
+    applies_to: "calc_materials"
+    rule: "Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses."
+    source_ids:
+      - unsd-cpc3-2025
+      - ebu-tech3401-2023
+      - itu-l1410-2024
 published_dataset_profile:
   dataset_role: "Complete qualified daily radio channel assembly lifecycle inventory with explicit full actual cohort or annual throughput frame"
   downstream_use: "secondary_dataset; background_dataset"
@@ -2758,7 +2765,7 @@ data_sources:
     used_for: "ICT-only annual scenario, goods/software/service lifecycle and allocation context. Daily completeness/time/content/resource formulas are declared author foreground methods, not whole-radio operational conformity or universal factors"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:584134e5f7c5d3223562feebc6f0734bb466107e437e8f4764d9eb65d2d6d03f"
+  source_sha256: "sha256:51afc5d0c87754985d22b6ef81743ee289efbd8a6f7d9471032d9d889354b947"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8368"
@@ -2857,18 +2864,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_155248"
+    - unit_id: "normative_155732"
       family: "validation"
       span:
         start:
-          offset: 155248
+          offset: 155732
           line: 1713
           column: 1
         end:
-          offset: 158159
-          line: 1726
+          offset: 158861
+          line: 1727
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| vr_reference | Qualified daily assembly | Require one actual complete homogeneous station/service/day/variant/quality/rights/handoff and fixed1 Item(s). No programme/file/recipient/retry/audience multiplier,24h default or unqualified day equivalence. Reference product UUID remains unverified. | `unsd-cpc3-2025` |\n| vr_time | Actual daily timeline | Resolve local-day/UTC/DST/fold mapping and actual complete required slots/live legs/assets/cues, plan substitutions/intentional gaps and actual duration. Arbitrary available fragments, booked feeds or transport receipt alone cannot pass the full-day gate. | `unsd-cpc3-2025`; `ebu-tech3401-2023` |\n| vr_frames | Actual outcomes and frame closure | Full C every actual member terminal and required support closed; cutoff/unknown not failure/completion, supplier LCI/future predictions not performance. Annual W-only resources/completions/annual content-capital shares have carry/WIP and are not full cohort lifecycle. D zero/unknown totals only. | `itu-l1410-2024` |\n| vr_history | Creation, reuse and calendar conservation | Require true historical raw Y_c before finite reuse with complete all-function beneficiaries/carry/U, plus every pre/between-job/idle reservation pool entering unit numerator. No historic production equipment replaced by current W, infinite original life, invented future plays or duplicate whole original per repeat. Missing material scope/history/time blocks complete coverage. | `ebu-tech3367-2014`; `itu-l1410-2024` |\n| vr_units | Finite native resources and stages | All quantities/shares finite and used D, year/life/reuse/conversion/density/occupancy/all-use/load denominators positive finite; fractions[0,1]. Native bytes/retention, physical mass/area and supplier stages match once. Observed-held stock slices, initial capital freight versus actual repair and same asset/stage modeled EOL versus actual disposal are distinct. | `itu-l1410-2024` |\n| vr_releases | Actual fluids and releases | Check equipment/storage/precharge refrigerant stocks and stream-specific water-component mass, including actual liquid drift/vapour/wastewater/material-carried water and other transfers. Actual unauthorized/accidental releases included; unknown species/amount/compartment remains unresolved, not zero/freshwater/evaporation. | `ebu-tech3367-2014`; `itu-l1410-2024` |\n| vr_claims | Claims and source limits | Structural checks/technical metadata do not establish scientific/legal/EBU/ITU approval, exact category from a technical workflow, daily completion from arbitrary bytes, actual broadcasting or human listening. Sources provide scoped context, not universal audio-quality/power/reuse/life factors. Unverified UUID/history/quality/support/resource gaps remain explicit. | `unsd-cpc3-2025`; `ebu-tech3401-2023`; `itu-l1410-2024` |\n\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| vr_reference | Qualified daily assembly | Require one actual complete homogeneous station/service/day/variant/quality/rights/handoff and fixed1 Item(s). No programme/file/recipient/retry/audience multiplier,24h default or unqualified day equivalence. Reference product UUID remains unverified. | `unsd-cpc3-2025` |\n| vr_time | Actual daily timeline | Resolve local-day/UTC/DST/fold mapping and actual complete required slots/live legs/assets/cues, plan substitutions/intentional gaps and actual duration. Arbitrary available fragments, booked feeds or transport receipt alone cannot pass the full-day gate. | `unsd-cpc3-2025`; `ebu-tech3401-2023` |\n| vr_frames | Actual outcomes and frame closure | Full C every actual member terminal and required support closed; cutoff/unknown not failure/completion, supplier LCI/future predictions not performance. Annual W-only resources/completions/annual content-capital shares have carry/WIP and are not full cohort lifecycle. D zero/unknown totals only. | `itu-l1410-2024` |\n| vr_history | Creation, reuse and calendar conservation | Require true historical raw Y_c before finite reuse with complete all-function beneficiaries/carry/U, plus every pre/between-job/idle reservation pool entering unit numerator. No historic production equipment replaced by current W, infinite original life, invented future plays or duplicate whole original per repeat. Missing material scope/history/time blocks complete coverage. | `ebu-tech3367-2014`; `itu-l1410-2024` |\n| vr_units | Finite native resources and stages | All quantities/shares finite and used D, year/life/reuse/conversion/density/occupancy/all-use/load denominators positive finite; fractions[0,1]. Native bytes/retention, physical mass/area and supplier stages match once. Observed-held stock slices, initial capital freight versus actual repair and same asset/stage modeled EOL versus actual disposal are distinct. | `itu-l1410-2024` |\n| vr_releases | Actual fluids and releases | Check equipment/storage/precharge refrigerant stocks and stream-specific water-component mass, including actual liquid drift/vapour/wastewater/material-carried water and other transfers. Actual unauthorized/accidental releases included; unknown species/amount/compartment remains unresolved, not zero/freshwater/evaporation. | `ebu-tech3367-2014`; `itu-l1410-2024` |\n| vr_claims | Claims and source limits | Structural checks/technical metadata do not establish scientific/legal/EBU/ITU approval, exact category from a technical workflow, daily completion from arbitrary bytes, actual broadcasting or human listening. Sources provide scoped context, not universal audio-quality/power/reuse/life factors. Unverified UUID/history/quality/support/resource gaps remain explicit. | `unsd-cpc3-2025`; `ebu-tech3401-2023`; `itu-l1410-2024` |\n| verify_stock_transfers | calc_materials | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. | `unsd-cpc3-2025`; `ebu-tech3401-2023`; `itu-l1410-2024` |\n\n\n"
       headings:
         - kind: "heading"
           span:
@@ -2885,11 +2892,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 155248
+              offset: 155732
               line: 1713
               column: 1
             end:
-              offset: 155270
+              offset: 155754
               line: 1713
               column: 23
           text: "## 9. Validation Rules"
@@ -3143,94 +3150,107 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "vr_reference"
       identity_kind: "explicit"
-      unit_id: "normative_155248"
+      unit_id: "normative_155732"
       source_span:
         start:
-          offset: 155343
+          offset: 155827
           line: 1717
           column: 1
         end:
-          offset: 155659
+          offset: 156143
           line: 1717
           column: 317
     - pointer: "/validation_rules/1"
       rule_id: "vr_time"
       identity_kind: "explicit"
-      unit_id: "normative_155248"
+      unit_id: "normative_155732"
       source_span:
         start:
-          offset: 155660
+          offset: 156144
           line: 1718
           column: 1
         end:
-          offset: 155993
+          offset: 156477
           line: 1718
           column: 334
     - pointer: "/validation_rules/2"
       rule_id: "vr_frames"
       identity_kind: "explicit"
-      unit_id: "normative_155248"
+      unit_id: "normative_155732"
       source_span:
         start:
-          offset: 155994
+          offset: 156478
           line: 1719
           column: 1
         end:
-          offset: 156361
+          offset: 156845
           line: 1719
           column: 368
     - pointer: "/validation_rules/3"
       rule_id: "vr_history"
       identity_kind: "explicit"
-      unit_id: "normative_155248"
+      unit_id: "normative_155732"
       source_span:
         start:
-          offset: 156362
+          offset: 156846
           line: 1720
           column: 1
         end:
-          offset: 156842
+          offset: 157326
           line: 1720
           column: 481
     - pointer: "/validation_rules/4"
       rule_id: "vr_units"
       identity_kind: "explicit"
-      unit_id: "normative_155248"
+      unit_id: "normative_155732"
       source_span:
         start:
-          offset: 156843
+          offset: 157327
           line: 1721
           column: 1
         end:
-          offset: 157276
+          offset: 157760
           line: 1721
           column: 434
     - pointer: "/validation_rules/5"
       rule_id: "vr_releases"
       identity_kind: "explicit"
-      unit_id: "normative_155248"
+      unit_id: "normative_155732"
       source_span:
         start:
-          offset: 157277
+          offset: 157761
           line: 1722
           column: 1
         end:
-          offset: 157688
+          offset: 158172
           line: 1722
           column: 412
     - pointer: "/validation_rules/6"
       rule_id: "vr_claims"
       identity_kind: "explicit"
-      unit_id: "normative_155248"
+      unit_id: "normative_155732"
       source_span:
         start:
-          offset: 157689
+          offset: 158173
           line: 1723
           column: 1
         end:
-          offset: 158156
+          offset: 158640
           line: 1723
           column: 468
+    - pointer: "/validation_rules/7"
+      rule_id: "verify_stock_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_155732"
+      source_span:
+        start:
+          offset: 158641
+          line: 1724
+          column: 1
+        end:
+          offset: 158858
+          line: 1724
+          column: 218
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -3270,14 +3290,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_155248"
+      unit_id: "normative_155732"
       source_span:
         start:
-          offset: 155248
+          offset: 155732
           line: 1713
           column: 1
         end:
-          offset: 155270
+          offset: 155754
           line: 1713
           column: 23
 projection_metadata:
@@ -3287,5 +3307,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:584134e5f7c5d3223562feebc6f0734bb466107e437e8f4764d9eb65d2d6d03f"
-  generated_content_sha256: "sha256:afe09853fa2d0d98f15853d063d8240fb1940aa7136fab90b63280057b48613e"
+    sha256: "sha256:51afc5d0c87754985d22b6ef81743ee289efbd8a6f7d9471032d9d889354b947"
+  generated_content_sha256: "sha256:38f7feef7ac655b114e4e301f05789293291dc8424e31edc53c6a38199767468"

@@ -1874,7 +1874,7 @@ dataset_production:
       process_id: "support_assembly"
       flow_role: "Paper/toner/tape/catering/waste"
       record_type: "Native mass/stock/provider ledger"
-      raw_fields: "paper sheets/area/grammage or kg/sheet; toner kg; exact video tape type/length/roll/mass/reuse; actual meal/menu/portion/packaging and water; receipts/open/close/returns/use/waste/moisture; material/EOL supplier stages"
+      raw_fields: "paper sheets/area/grammage or kg/sheet; toner kg; exact video tape type/length/roll/mass/reuse; actual meal/menu/portion/packaging and water; receipts/open/close/returns/use/waste/moisture; material/EOL supplier stages Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history."
       collection_method: "Actual native quantities and stage-specific life/disposal alternatives. Whole supplier meal/processing replaces contained food/water/waste. Material moisture exported/stored remains transfer, not evaporation; extra actual materials/chemicals separate atomic rows/gaps."
       unit: "kg; m2; g/m2; Item(s)"
       frequency: "Actual events/state changes and period reconciliation"
@@ -2002,7 +2002,7 @@ dataset_production:
         - itu-l1410-2024
     - id: materials_balance
       applies_to: "Paper/toner/video tape/meal/waste"
-      rule: "Native material used=opening+external receipts-closing-returns with documented spoilage/reuse/storage and matching waste. Paper kg=sheets*actual area_m2*grammage_g_m2/1000 or measured kg/sheet; duplex image pages not two sheets. Video tape uses exact type/length/roll mass, no universal roll weight or photographic-film factor. Whole supplied meal/service covers only documented ingredients/material/water/waste; contained moisture carried in materials/products/food/waste is recorded separately in water transfer balance. Actual-period material disposal and modelled future lifecycle EOL are alternatives for same material/stage, not added or misdated. Extra actual inputs/chemicals/packaging/wastes require separate atomic cards/gaps. Final native quantities attributed/divided once."
+      rule: "Native material used=opening+external receipts+unused transfers in-closing-returns-unused transfers out with documented spoilage/reuse/storage and matching waste. Paper kg=sheets*actual area_m2*grammage_g_m2/1000 or measured kg/sheet; duplex image pages not two sheets. Video tape uses exact type/length/roll mass, no universal roll weight or photographic-film factor. Whole supplied meal/service covers only documented ingredients/material/water/waste; contained moisture carried in materials/products/food/waste is recorded separately in water transfer balance. Actual-period material disposal and modelled future lifecycle EOL are alternatives for same material/stage, not added or misdated. Extra actual inputs/chemicals/packaging/wastes require separate atomic cards/gaps. Final native quantities attributed/divided once.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary."
       inputs:
         - cp_materials
         - "stocks/native mass/area/roll/menu/waste"
@@ -2088,6 +2088,11 @@ validation_rules:
     rule: "Do not filter actual releases by compliance or misplace treatment wastewater as product input. Full charge and common water-component balances include actual material/storage transfers; unknown residual is not evaporation. Actual receiving compartments required; unknown mass/compartment unresolved, not zero/freshwater. Extra actual material/chemical/asset/species exchanges require their own specific cards/gaps."
     source_ids:
       - itu-l1410-2024
+  - rule_id: verify_stock_transfers
+    applies_to: "materials_balance"
+    rule: "Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses."
+    source_ids:
+      - itu-l1410-2024
 published_dataset_profile:
   dataset_role: "Specified complete television channel-day assembly, real closed cohort or explicitly qualified annual throughput"
   downstream_use: "secondary_dataset; background_dataset"
@@ -2115,7 +2120,7 @@ data_sources:
     used_for: "Conditional HTTP-file partial-response combination/cache-validation distinctions only; not live timing, programme completeness/all-recipient acceptance or energy factors"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0a4b7932e55c16864558c791541a96b4555aeda7d562f94e7e50d0eae2d71aea"
+  source_sha256: "sha256:691f3772b9911c69cacdab39968baa25c9f6998b002549febc250fc166fe245d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5699"
@@ -2214,18 +2219,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_117898"
+    - unit_id: "normative_118382"
       family: "validation"
       span:
         start:
-          offset: 117898
+          offset: 118382
           line: 1437
           column: 1
         end:
-          offset: 119934
-          line: 1448
+          offset: 120598
+          line: 1449
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validation_day | Complete channel-day actual gate | Require true local/UTC operational day/DST/off-air windows, complete programme/ad/repeat/continuity/live manifest and actual all-promised-recipient quality/acceptance/mandatory support. Fixed1 Item(s), unlike edition/day duration/quality not automatically comparable. Schedule/rights/byte receipt/future slot/copy cannot substitute complete assembly; file example proves neither live nor current universal conformity. | unsd-cpc30-tv-channel; bbc-file-quality-2020; rfc9111-2022 |\n| validation_frames | C/P_C; W; calendar pools | Full C every member terminal and mandatory support actually closed; cutoff/unknown/admin close/LCI/forecast not closure. Annual W throughput separately qualified and bridges carry/WIP/support; relevant unresolved calendar/source pools block full lifecycle even D>0. Modelled device EOL independent. | itu-l1410-2024 |\n| validation_once | Conserved finite once-only quantities | All native quantities finite/nonnegative, all used denominators/lifetimes/densities/conversion drivers positive finite, fractions[0,1] with closed complete partitions. Real stock-date intersections, source-history versus new production, supplier/assembly substitutions and one final normalization must reconcile. No future airings/viewers to dilute target assembly work or automatic avoided-production/broadcast/substitution credit; separate evidenced scenario required. | itu-l1410-2024 |\n| validation_release | Actual species/waste/water | Do not filter actual releases by compliance or misplace treatment wastewater as product input. Full charge and common water-component balances include actual material/storage transfers; unknown residual is not evaporation. Actual receiving compartments required; unknown mass/compartment unresolved, not zero/freshwater. Extra actual material/chemical/asset/species exchanges require their own specific cards/gaps. | itu-l1410-2024 |\n\n\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validation_day | Complete channel-day actual gate | Require true local/UTC operational day/DST/off-air windows, complete programme/ad/repeat/continuity/live manifest and actual all-promised-recipient quality/acceptance/mandatory support. Fixed1 Item(s), unlike edition/day duration/quality not automatically comparable. Schedule/rights/byte receipt/future slot/copy cannot substitute complete assembly; file example proves neither live nor current universal conformity. | unsd-cpc30-tv-channel; bbc-file-quality-2020; rfc9111-2022 |\n| validation_frames | C/P_C; W; calendar pools | Full C every member terminal and mandatory support actually closed; cutoff/unknown/admin close/LCI/forecast not closure. Annual W throughput separately qualified and bridges carry/WIP/support; relevant unresolved calendar/source pools block full lifecycle even D>0. Modelled device EOL independent. | itu-l1410-2024 |\n| validation_once | Conserved finite once-only quantities | All native quantities finite/nonnegative, all used denominators/lifetimes/densities/conversion drivers positive finite, fractions[0,1] with closed complete partitions. Real stock-date intersections, source-history versus new production, supplier/assembly substitutions and one final normalization must reconcile. No future airings/viewers to dilute target assembly work or automatic avoided-production/broadcast/substitution credit; separate evidenced scenario required. | itu-l1410-2024 |\n| validation_release | Actual species/waste/water | Do not filter actual releases by compliance or misplace treatment wastewater as product input. Full charge and common water-component balances include actual material/storage transfers; unknown residual is not evaporation. Actual receiving compartments required; unknown mass/compartment unresolved, not zero/freshwater. Extra actual material/chemical/asset/species exchanges require their own specific cards/gaps. | itu-l1410-2024 |\n| verify_stock_transfers | materials_balance | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. | itu-l1410-2024 |\n\n\n\n"
       headings:
         - kind: "heading"
           span:
@@ -2242,11 +2247,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 117898
+              offset: 118382
               line: 1437
               column: 1
             end:
-              offset: 117920
+              offset: 118404
               line: 1437
               column: 23
           text: "## 9. Validation Rules"
@@ -2422,55 +2427,68 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_day"
       identity_kind: "explicit"
-      unit_id: "normative_117898"
+      unit_id: "normative_118382"
       source_span:
         start:
-          offset: 117993
+          offset: 118477
           line: 1441
           column: 1
         end:
-          offset: 118527
+          offset: 119011
           line: 1441
           column: 535
     - pointer: "/validation_rules/1"
       rule_id: "validation_frames"
       identity_kind: "explicit"
-      unit_id: "normative_117898"
+      unit_id: "normative_118382"
       source_span:
         start:
-          offset: 118528
+          offset: 119012
           line: 1442
           column: 1
         end:
-          offset: 118894
+          offset: 119378
           line: 1442
           column: 367
     - pointer: "/validation_rules/2"
       rule_id: "validation_once"
       identity_kind: "explicit"
-      unit_id: "normative_117898"
+      unit_id: "normative_118382"
       source_span:
         start:
-          offset: 118895
+          offset: 119379
           line: 1443
           column: 1
         end:
-          offset: 119444
+          offset: 119928
           line: 1443
           column: 550
     - pointer: "/validation_rules/3"
       rule_id: "validation_release"
       identity_kind: "explicit"
-      unit_id: "normative_117898"
+      unit_id: "normative_118382"
       source_span:
         start:
-          offset: 119445
+          offset: 119929
           line: 1444
           column: 1
         end:
-          offset: 119930
+          offset: 120414
           line: 1444
           column: 486
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_stock_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_118382"
+      source_span:
+        start:
+          offset: 120415
+          line: 1445
+          column: 1
+        end:
+          offset: 120594
+          line: 1445
+          column: 180
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -2510,14 +2528,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_117898"
+      unit_id: "normative_118382"
       source_span:
         start:
-          offset: 117898
+          offset: 118382
           line: 1437
           column: 1
         end:
-          offset: 117920
+          offset: 118404
           line: 1437
           column: 23
 projection_metadata:
@@ -2527,5 +2545,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0a4b7932e55c16864558c791541a96b4555aeda7d562f94e7e50d0eae2d71aea"
-  generated_content_sha256: "sha256:ae0c39d9819a725429e611f5066b8c8c7583850ee07da435c3bf68ccbcc5df64"
+    sha256: "sha256:691f3772b9911c69cacdab39968baa25c9f6998b002549febc250fc166fe245d"
+  generated_content_sha256: "sha256:32e90cd4aca432b218ddcf3d7cb4d6ef2926327549ff5b57d303024fddc35b4b"
