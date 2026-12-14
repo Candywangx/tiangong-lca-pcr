@@ -113,9 +113,9 @@ sync_with: pcr.en-US.md
 
 ###### 课堂教学用未涂布复印纸（`classroom_copy_paper`）
 
-记录可归属科目的有日期课堂印刷，区分考试及无关活动。
+记录可归属科目的有日期课堂印刷，区分考试及无关活动。该质量流适用于纸厂出厂的非涂布打印纸或复印纸。若所选数据集止于纸厂且其他环节尚未计入配送，另计实际场址配送。
 
-- 选定流：课堂教学用未涂布复印纸
+- 选定流：复印纸 `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - 流属性/单位：Mass / kg
 - 数量规则：每参考流可归属的实物交换量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -270,6 +270,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_lab_power`
 - 来源：`ocr-h432`, `hills-prospectus`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：将分配给化学实验台的电网用电除以电网供电的实验室分区实测总电量，分列实验台、排风机和其余末端用电之前。统一期间、场址、能源和计量基准。要求可分配总量为正，并在声明的测量不确定度内核对分列用量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 实验室局部排风设施用电网电力（`lab_exhaust_electricity`）
 
@@ -285,6 +294,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_lab_power`
 - 来源：`hills-prospectus`, `dfe-estate`, `eu-pef-2021`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：将分配给局部排风设备的电网用电除以分出局部排风前的同一实验室电网分区电表读数。统一期间、场址、能源和计量基准。要求可分配总量为正，并在声明的测量不确定度内核对分列用量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ### 过程：器材清洗与废物交接（`laboratory_residues`）
 
@@ -409,9 +427,9 @@ sync_with: pcr.en-US.md
 
 ###### 用于笔试试卷和答卷的未涂布纸（`written_exam_paper`）
 
-按考生类型和场次归属有记录的印刷和答卷用纸质量，保留合理便利所需副本。
+按考生类型和场次归属有记录的印刷和答卷用纸质量，保留合理便利所需副本。该质量流适用于纸厂出厂的非涂布打印纸或复印纸。若所选数据集止于纸厂且其他环节尚未计入配送，另计实际场址配送。
 
-- 选定流：用于笔试试卷和答卷的未涂布纸
+- 选定流：复印纸 `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - 流属性/单位：Mass / kg
 - 数量规则：每参考流可归属的实物交换量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -470,6 +488,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_exam`
 - 来源：`hills-separate-exams`, `ocr-h432`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：将单独收集的输出质量除以相同物理基准下独立记录的进入同一考试存档批次保管流程的纸量，核对留存和转移的纸张千克数。检查分母为正，核对其他去向和相关库存变动。剔除外来物，适用时按相同含水状态比较。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ### 过程：校园公用设施及共享学习支持（`campus_resources`）
 
@@ -491,12 +518,21 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_site`
 - 来源：`hills-financials`, `hills-study-centre`
+- 数量范围：实测总量平衡校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：将归属公共空间的电网用电除以电网购入总量扣除化学实验室及其他独立使用方可核对的直接电网用电后的电量。统一期间、场址、能源和计量基准。要求可分配总量为正，并在声明的测量不确定度内核对分列用量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 校区空间供暖用管道天然气（`site_pipeline_gas`）
 
-采用确认的气体体积，或说明计量单位换算至体积的依据和实际供暖区域边界。
+采用确认的气体体积，或说明计量单位换算至体积的依据和实际供暖区域边界。按供应过程声明的条件使用管道交接体积。在作体积、质量或能量换算前，记录一致的温度、压力、组分、热值和密度。
 
-- 选定流：校区空间供暖用管道天然气
+- 选定流：天然气，气态 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume / m3
 - 数量规则：每参考流可归属的实物交换量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -574,6 +610,15 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_site`
 - 来源：`hills-financials`, `eu-pef-2021`
+- 数量范围：IPCC 固定源天然气排放因子筛选
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：54300
+  - 上限：58300
+  - 单位：kg/TJ
+  - 基准：每 TJ 归属的化石天然气实际在商业或机构固定燃烧设备中燃烧时的 CO2 千克数，按低位热值计。按同一参比条件下供应商低位热值换算匹配的结算体积。限于本设备和燃料路线，有核实的当地因子或实测时优先使用。
+  - 基准类型：燃料清单（`fuel_inventory`）
+  - 证据类型：外部来源（`external_source`）
+  - 来源：`ipcc-energy-combustion-2006`
 
 ### 过程：校园及实验室设备资产（`programme_assets`）
 
@@ -782,3 +827,4 @@ sync_with: pcr.en-US.md
 | `ea-waste-classification` | official_guidance | [英国环境署及环境食品与农村事务部，废物分类](https://www.gov.uk/guidance/classify-different-types-of-waste-your-legal-responsibilities), 分类及废物转移或委运章节 | 按实际活动识别废物流并核实交接，不指定实验室默认处置 |
 | `dfe-estate` | official_guidance | [英国教育部，校园设施良好管理：健康与安全](https://www.gov.uk/guidance/good-estate-management-for-schools/health-and-safety), 通风及局部排风章节 | 按实际存在情况核算通风及排风边界和使用驱动量，不假定 Hills Road 配置。 |
 | `eu-pef-2021` | official_guidance | [欧盟委员会建议 (EU) 2021/2279 附件 I 产品环境足迹](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), 第 3.2.1、4.4.4、4.5 节 | 功能单位、资本品相关性及细分或物理分配原则。全寿命归属和路径计数为本 PCR 方法。 |
+| `ipcc-energy-combustion-2006` | method_factor | [IPCC《2006 年国家温室气体清单指南》第 2 卷《能源》](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf)，表 2.4，印刷页 2.20–2.21 | 为明确指定的燃料及燃烧类别提供按低位热值计算的公开因子上下限。 |

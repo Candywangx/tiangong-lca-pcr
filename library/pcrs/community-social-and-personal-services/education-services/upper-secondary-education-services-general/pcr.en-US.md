@@ -113,9 +113,9 @@ Measure study workbooks issued for the declared portfolio, excluding returns and
 
 ###### Uncoated office copy paper for teaching (`classroom_copy_paper`)
 
-Record dated classroom print jobs attributable to the portfolio, separate from examinations and unrelated activities.
+Record dated classroom print jobs attributable to the portfolio, separate from examinations and unrelated activities. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated office copy paper for teaching
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -270,6 +270,15 @@ Include verified instrument, controlled heating, preparation and reset loads. Re
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_lab_power`
 - Sources: `ocr-h432`, `hills-prospectus`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide grid electricity assigned to chemistry benches by grid-fed laboratory zone measurement before partition into benches, extractor and remaining end uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Grid electricity for laboratory local exhaust ventilation (`lab_exhaust_electricity`)
 
@@ -285,6 +294,15 @@ Report separately only if local extraction exists and its attributable electrici
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_lab_power`
 - Sources: `hills-prospectus`, `dfe-estate`, `eu-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide grid electricity assigned to the extractor by same grid-fed laboratory zone meter before disaggregating local extraction. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Equipment washing and custody of laboratory waste (`laboratory_residues`)
 
@@ -409,9 +427,9 @@ Weigh recorded broken glass and confirm waste character and treatment. Returnabl
 
 ###### Uncoated paper for written examination scripts (`written_exam_paper`)
 
-Allocate recorded issued printing and script weights by candidate type and sitting; retain attributable copies for approved accommodation.
+Allocate recorded issued printing and script weights by candidate type and sitting; retain attributable copies for approved accommodation. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated paper for written examination scripts
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -470,6 +488,15 @@ Record discarded copies after the controlled retention period if this managed di
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_exam`
 - Sources: `hills-separate-exams`, `ocr-h432`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the separated outgoing mass by the independently recorded kg of paper entering controlled handling for the same examination archive vintage, after reconciliation of retained and transferred sheets on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Campus utilities and shared study provision (`campus_resources`)
 
@@ -491,12 +518,21 @@ Reconcile grid import and separate logged lab loads, common equipment and onsite
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site`
 - Sources: `hills-financials`, `hills-study-centre`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide attributed common grid electricity by gross grid import less independently tracked direct grid uses, including the chemistry lab and any separate site users. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Pipeline natural gas for campus space heating (`site_pipeline_gas`)
 
-Use confirmed gas volume or state the compatible billing-to-volume conversion and the actual thermal network boundary.
+Use confirmed gas volume or state the compatible billing-to-volume conversion and the actual thermal network boundary. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion.
 
-- Selected flow: Pipeline natural gas for campus space heating
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -574,6 +610,15 @@ Derive the applicable direct species exchange from actual combustion and compati
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site`
 - Sources: `hills-financials`, `eu-pef-2021`
+- Range: IPCC stationary natural gas factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ### Process: Estate and laboratory equipment assets (`programme_assets`)
 
@@ -782,3 +827,4 @@ The named flows describe individually identifiable exchanges that are conditiona
 | `ea-waste-classification` | official_guidance | [Environment Agency and Defra, Classify different types of waste](https://www.gov.uk/guidance/classify-different-types-of-waste-your-legal-responsibilities), Classification and waste transfer or consignment sections | Conditional stream identity and authenticated waste handoff, without assigning a default laboratory treatment |
 | `dfe-estate` | official_guidance | [DfE, Good estate management for schools: Health and safety](https://www.gov.uk/guidance/good-estate-management-for-schools/health-and-safety), Ventilation, local exhaust ventilation | Conditional physical ventilation and extraction boundaries and occupancy drivers. No specific Hills Road extraction configuration is assumed. |
 | `eu-pef-2021` | official_guidance | [Commission Recommendation (EU) 2021/2279, Annex I PEF](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§3.2.1, 4.4.4, 4.5 | Functional unit, capital relevance and subdivision or physical allocation. Full-life sharing and pathway counting are choices of this PCR. |
+| `ipcc-energy-combustion-2006` | method_factor | [IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf), Table 2.4, printed pp. 2.20–2.21 | Published lower and upper factors on the net calorific basis for the explicitly specified fuel and combustion category. |

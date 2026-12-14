@@ -169,10 +169,12 @@ process_inventory:
             ranges: []
         - row_id: classroom_copy_paper
           role: "Uncoated office copy paper for teaching"
-          name: "Uncoated office copy paper for teaching"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Record dated classroom print jobs attributable to the portfolio, separate from examinations and unrelated activities."
+          description: "Record dated classroom print jobs attributable to the portfolio, separate from examinations and unrelated activities. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
           amount:
             expression: "Attributable physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -382,7 +384,16 @@ process_inventory:
               source_ids:
                 - ocr-h432
                 - hills-prospectus
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide grid electricity assigned to chemistry benches by grid-fed laboratory zone measurement before partition into benches, extractor and remaining end uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: lab_exhaust_electricity
           role: "Grid electricity for laboratory local exhaust ventilation"
           name: "Grid electricity for laboratory local exhaust ventilation"
@@ -403,7 +414,16 @@ process_inventory:
                 - hills-prospectus
                 - dfe-estate
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide grid electricity assigned to the extractor by same grid-fed laboratory zone meter before disaggregating local extraction. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       waste:
         []
       elementary:
@@ -575,10 +595,12 @@ process_inventory:
       product:
         - row_id: written_exam_paper
           role: "Uncoated paper for written examination scripts"
-          name: "Uncoated paper for written examination scripts"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Allocate recorded issued printing and script weights by candidate type and sitting; retain attributable copies for approved accommodation."
+          description: "Allocate recorded issued printing and script weights by candidate type and sitting; retain attributable copies for approved accommodation. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
           amount:
             expression: "Attributable physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -660,7 +682,16 @@ process_inventory:
               source_ids:
                 - hills-separate-exams
                 - ocr-h432
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the separated outgoing mass by the independently recorded kg of paper entering controlled handling for the same examination archive vintage, after reconciliation of retained and transferred sheets on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       elementary:
         []
   - id: campus_resources
@@ -686,13 +717,24 @@ process_inventory:
               source_ids:
                 - hills-financials
                 - hills-study-centre
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide attributed common grid electricity by gross grid import less independently tracked direct grid uses, including the chemistry lab and any separate site users. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: site_pipeline_gas
           role: "Pipeline natural gas for campus space heating"
-          name: "Pipeline natural gas for campus space heating"
+          name: "Natural gas, gaseous"
           flow_type: "product"
+          flow_ref:
+            uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Use confirmed gas volume or state the compatible billing-to-volume conversion and the actual thermal network boundary."
+          description: "Use confirmed gas volume or state the compatible billing-to-volume conversion and the actual thermal network boundary. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion."
           amount:
             expression: "Attributable physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -796,7 +838,16 @@ process_inventory:
               source_ids:
                 - hills-financials
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "54300"
+                upper: "58300"
+                unit: "kg/TJ"
+                basis: "kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-combustion-2006
   - id: programme_assets
     label: "Estate and laboratory equipment assets"
     inputs:
@@ -1289,9 +1340,13 @@ data_sources:
     type: "official_guidance"
     reference: "[Commission Recommendation (EU) 2021/2279, Annex I PEF](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§3.2.1, 4.4.4, 4.5"
     used_for: "Functional unit, capital relevance and subdivision or physical allocation. Full-life sharing and pathway counting are choices of this PCR."
+  - id: "ipcc-energy-combustion-2006"
+    type: "method_factor"
+    reference: "[IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf), Table 2.4, printed pp. 2.20–2.21"
+    used_for: "Published lower and upper factors on the net calorific basis for the explicitly specified fuel and combustion category."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1cae3cce68232d0a73fe881f8ea79e34ee5d33e8f8023bfed15f094eca26fc04"
+  source_sha256: "sha256:84eac64f5c6331253873abeae48bab928a9cf523b6fa1ef8a8b71266e40b149c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6380"
@@ -1342,16 +1397,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38843"
+    - unit_id: "normative_42537"
       family: "allocation"
       span:
         start:
-          offset: 38843
-          line: 698
+          offset: 42537
+          line: 743
           column: 1
         end:
-          offset: 42154
-          line: 708
+          offset: 45848
+          line: 753
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `practical_event_shares` | Practical classes, preparation and laboratory stocking | Directly assign dated stock issues, trained observation, technician support and equipment operation to the actual event, where distinguishable. Assign shared preparation batches using measured quantities issued to all participating groups and other uses, including retained stock and waste. Record a shared bench or demonstration once physically while preserving distinct individual participation evidence. | `ocr-h432`, `hills-prospectus`, `eu-pef-2021` |\n| `split_room_services` | Laboratories, classrooms and learning spaces | Assign metered electricity and water before partitioning common ventilation, heat and study support. Use drivers that represent each service, such as actual equipment runtime and load, served zone and measured airflow-time, or occupied or committed floor-area-time. Match drivers to actual laboratory and campus operations, including other subjects, assessment, unrelated users, preparation, closures and idle capacity. Reconcile attributed, directly used and documented residual quantities to metered totals. | `hills-financials`, `hills-study-centre`, `dfe-estate`, `eu-pef-2021` |\n| `split_exam_users` | College candidate and outside exam-centre services | Assign scripts, adaptations and courier parcels directly where traceable. Allocate attendance-dependent workload by evidenced candidate sittings or scripts for all beneficiaries, and common room overhead by actual room bookings and candidate occupancy where physically causal. Externally bought marking or assessment is accounted for once. Exam-only and carried-forward endorsement records contribute no complete pathway. | `ocr-h432`, `hills-separate-exams`, `eu-pef-2021` |\n| `allocate_usable_life` | Estate, laboratory equipment, classroom ICT and furnishings | Define component inventory, the complete expected or observed lifetime and commissioning, maintenance, replacement and exit boundaries. Allocate the cohort's share using its physical use or committed capacity divided by the same driver over the entire life across all users and periods. Record past and future courses, other college uses, reuse, idle or retained capacity and any residual. Verify that all lifetime shares sum to the complete asset burden and avoid duplicate construction or treatment after transfer. | `hills-prospectus`, `hills-study-centre`, `eu-pef-2021` |\n| `preserve_output_role` | Teaching demonstration outputs and independently supplied products | Ordinary samples, corrected scripts and student projects remain educational activities and outcomes. Treat exported electricity or a separately marketed output only if a verified transfer and separate function are documented. Subdivide dedicated activity and apply justified physical allocation to residual common burdens. Never infer revenue, material substitution or credits from a held result, recovered component or unavailable data. Allocate verified onsite generation assets to own use or separately transferred electricity by the established physical service data; report onsite use, grid import and export distinctly. | `hills-chemistry`, `hills-financials`, `eu-pef-2021` |\n\n"
       headings:
@@ -1370,12 +1425,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38843
-              line: 698
+              offset: 42537
+              line: 743
               column: 1
             end:
-              offset: 38883
-              line: 698
+              offset: 42577
+              line: 743
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1390,16 +1445,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56363"
+    - unit_id: "normative_60057"
       family: "validation"
       span:
         start:
-          offset: 56363
-          line: 743
+          offset: 60057
+          line: 788
           column: 1
         end:
-          offset: 58459
-          line: 753
+          offset: 62153
+          line: 798
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `check_level_and_subject` | Product scope | Require actual full-time in-person academic A-level delivery and verified H432 practical provision, including programme-level ISCED 344 evidence. Exclude occupational upper secondary and separate testing services even at the same provider. | `un-cpc3-2025`, `oecd-isced-344`, `hills-chemistry`, `dfe-t-levels` |\n| `reject_ineligible_count` | Denominator | Reject missing, zero, negative, fractional or non-finite D and unresolved duplicate attendance, absent terminal or practical evidence or unlinked prior work. Timetables, campus scans, funding, examinations entered or passed and practical endorsements awarded cannot replace verified delivered pathways. | `hills-enrolment`, `dfe-planned-hours`, `ocr-h432`, `hills-separate-exams` |\n| `check_waste_and_unit` | Lab supply, measured releases and waste | Require source-specific concentration, physical form and units for substances where relevant. Reject incompatible stock counts, negative unexplained balance, unsupported waste transfer or assumed routine sewer discharge. Quantities remain conditional on documented processes. | `ocr-h432`, `ea-waste-classification`, `eu-pef-2021` |\n| `check_burden_reconciliation` | Site split and asset lifetime | Reject overlapping known or unknown beneficiary claims, nonpositive or non-finite driver totals, unbounded occupancy or lifecycle assumptions, and shares outside zero to one. Reconcile parent totals and distinguish missing data from measured zero. | `hills-financials`, `hills-study-centre`, `eu-pef-2021` |\n| `check_equivalent_programme` | Comparability | Disclose subject portfolio, actual teaching and laboratory mix, scope of examination, calendar, campus and procurement boundaries. Compare only where equivalent educational service, resource allocation and data completeness are demonstrated. Scores and qualifications are described independently of environmental results. | `oecd-isced-344`, `ofsted-hills-2025`, `ocr-h432`, `eu-pef-2021` |\n\n"
       headings:
@@ -1418,12 +1473,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56363
-              line: 743
+              offset: 60057
+              line: 788
               column: 1
             end:
-              offset: 56385
-              line: 743
+              offset: 60079
+              line: 788
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1507,132 +1562,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "practical_event_shares"
       identity_kind: "explicit"
-      unit_id: "normative_38843"
+      unit_id: "normative_42537"
       source_span:
         start:
-          offset: 38956
-          line: 702
+          offset: 42650
+          line: 747
           column: 1
         end:
-          offset: 39498
-          line: 702
+          offset: 43192
+          line: 747
           column: 543
     - pointer: "/allocation_rules/1"
       rule_id: "split_room_services"
       identity_kind: "explicit"
-      unit_id: "normative_38843"
+      unit_id: "normative_42537"
       source_span:
         start:
-          offset: 39499
-          line: 703
+          offset: 43193
+          line: 748
           column: 1
         end:
-          offset: 40155
-          line: 703
+          offset: 43849
+          line: 748
           column: 657
     - pointer: "/allocation_rules/2"
       rule_id: "split_exam_users"
       identity_kind: "explicit"
-      unit_id: "normative_38843"
+      unit_id: "normative_42537"
       source_span:
         start:
-          offset: 40156
-          line: 704
+          offset: 43850
+          line: 749
           column: 1
         end:
-          offset: 40707
-          line: 704
+          offset: 44401
+          line: 749
           column: 552
     - pointer: "/allocation_rules/3"
       rule_id: "allocate_usable_life"
       identity_kind: "explicit"
-      unit_id: "normative_38843"
+      unit_id: "normative_42537"
       source_span:
         start:
-          offset: 40708
-          line: 705
+          offset: 44402
+          line: 750
           column: 1
         end:
-          offset: 41373
-          line: 705
+          offset: 45067
+          line: 750
           column: 666
     - pointer: "/allocation_rules/4"
       rule_id: "preserve_output_role"
       identity_kind: "explicit"
-      unit_id: "normative_38843"
+      unit_id: "normative_42537"
       source_span:
         start:
-          offset: 41374
-          line: 706
+          offset: 45068
+          line: 751
           column: 1
         end:
-          offset: 42152
-          line: 706
+          offset: 45846
+          line: 751
           column: 779
     - pointer: "/validation_rules/0"
       rule_id: "check_level_and_subject"
       identity_kind: "explicit"
-      unit_id: "normative_56363"
+      unit_id: "normative_60057"
       source_span:
         start:
-          offset: 56458
-          line: 747
+          offset: 60152
+          line: 792
           column: 1
         end:
-          offset: 56815
-          line: 747
+          offset: 60509
+          line: 792
           column: 358
     - pointer: "/validation_rules/1"
       rule_id: "reject_ineligible_count"
       identity_kind: "explicit"
-      unit_id: "normative_56363"
+      unit_id: "normative_60057"
       source_span:
         start:
-          offset: 56816
-          line: 748
+          offset: 60510
+          line: 793
           column: 1
         end:
-          offset: 57241
-          line: 748
+          offset: 60935
+          line: 793
           column: 426
     - pointer: "/validation_rules/2"
       rule_id: "check_waste_and_unit"
       identity_kind: "explicit"
-      unit_id: "normative_56363"
+      unit_id: "normative_60057"
       source_span:
         start:
-          offset: 57242
-          line: 749
+          offset: 60936
+          line: 794
           column: 1
         end:
-          offset: 57643
-          line: 749
+          offset: 61337
+          line: 794
           column: 402
     - pointer: "/validation_rules/3"
       rule_id: "check_burden_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_56363"
+      unit_id: "normative_60057"
       source_span:
         start:
-          offset: 57644
-          line: 750
+          offset: 61338
+          line: 795
           column: 1
         end:
-          offset: 58017
-          line: 750
+          offset: 61711
+          line: 795
           column: 374
     - pointer: "/validation_rules/4"
       rule_id: "check_equivalent_programme"
       identity_kind: "explicit"
-      unit_id: "normative_56363"
+      unit_id: "normative_60057"
       source_span:
         start:
-          offset: 58018
-          line: 751
+          offset: 61712
+          line: 796
           column: 1
         end:
-          offset: 58457
-          line: 751
+          offset: 62151
+          line: 796
           column: 440
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1661,27 +1716,27 @@ normative_context:
           column: 254
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38843"
+      unit_id: "normative_42537"
       source_span:
         start:
-          offset: 38843
-          line: 698
+          offset: 42537
+          line: 743
           column: 1
         end:
-          offset: 38883
-          line: 698
+          offset: 42577
+          line: 743
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56363"
+      unit_id: "normative_60057"
       source_span:
         start:
-          offset: 56363
-          line: 743
+          offset: 60057
+          line: 788
           column: 1
         end:
-          offset: 56385
-          line: 743
+          offset: 60079
+          line: 788
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1690,5 +1745,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1cae3cce68232d0a73fe881f8ea79e34ee5d33e8f8023bfed15f094eca26fc04"
-  generated_content_sha256: "sha256:deb8997f016900c2be53a2a1c652c8037893fbaec84b588ccb6bda9069fedd96"
+    sha256: "sha256:84eac64f5c6331253873abeae48bab928a9cf523b6fa1ef8a8b71266e40b149c"
+  generated_content_sha256: "sha256:9ef071143d525a7e5ad2c8bae07f57abdb1dae1feece640286c7a457c2f62a28"
