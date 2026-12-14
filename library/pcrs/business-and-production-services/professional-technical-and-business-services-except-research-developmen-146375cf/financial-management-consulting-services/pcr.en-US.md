@@ -98,7 +98,7 @@ The service UUID is unresolved. Supporting count/property objects do not establi
 
 Meter or measured power-duration and site meter reconciliation.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × metered kWh assigned to analysis / Q; retain meter boundary
 - Value mode: foreground_record
@@ -206,7 +206,7 @@ Tickets, route distance and passenger roster; add separate cards for other actua
 
 Record meeting room/equipment power, duration and users; avoid electricity already included in host/venue supplier service.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × metered or reconciled client-session kWh / Q; include training or system demonstration only when actually delivered
 - Value mode: foreground_record
@@ -302,7 +302,7 @@ Repair work order, battery chemistry, weighed mass and asset ID; separate remove
 
 Site total meter minus separately metered process uses; physical driver for shared interval, finite future support scenario separately versioned.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × reconciled facilities/archive/support kWh / Q of responsible service cohort, separate from analysis and delivery
 - Value mode: foreground_record

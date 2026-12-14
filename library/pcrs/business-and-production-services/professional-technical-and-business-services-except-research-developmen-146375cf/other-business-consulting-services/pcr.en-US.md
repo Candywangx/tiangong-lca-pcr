@@ -186,7 +186,7 @@ Office and provider-controlled remote-work electricity: 3.6 times measured kWh a
 
 Mandatory quantity derivation and state restrictions: Office and provider-controlled remote-work electricity: 3.6 times measured kWh after event_partition; normalize_once. Record grid location, voltage, supplier and losses separately; this flow does not select a supplier dataset.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; unit group `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Calculated value (`calculated_value`)
@@ -630,7 +630,7 @@ If this actual receiving plant and technology are confirmed: completed m3 with t
 
 Only for provider-operated treatment not covered by purchased treatment service: 3.6 times measured treatment kWh, allocation by actual treated lot, then original Q. Treatment event receives no automatic asset-lifetime fraction.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; unit group `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Only for provider-operated treatment not covered by purchased treatment service: 3.6 times measured treatment kWh, allocation by actual treated lot, then original Q. Treatment event receives no automatic asset-lifetime fraction.
 - Value mode: Calculated value (`calculated_value`)

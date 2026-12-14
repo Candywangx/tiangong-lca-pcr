@@ -98,7 +98,7 @@ Operations electricity is an atomic exchange owned by `management` and collected
 
 Mandatory quantity derivation and state restrictions: Record metered management computing, consoles, network probes and security appliances; apply energy_conversion, pool_assignment and normalize_once.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Energy / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Calculated value (`calculated_value`)
@@ -218,7 +218,7 @@ Attributable facility electricity is an atomic exchange owned by `facilities` an
 
 Mandatory quantity derivation and state restrictions: Collect cooling, UPS losses and lighting separately from IT meters; reconcile parent/submeters and supplier inclusions; apply energy_conversion, pool_assignment and normalize_once.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Energy / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Calculated value (`calculated_value`)
@@ -287,7 +287,7 @@ Internal follow-up electricity is an atomic exchange owned by `followup` and col
 
 Mandatory quantity derivation and state restrictions: Only actual internal event resources linked to original cohort; use energy_conversion, event_settlement, pool_assignment and normalize_once; associated asset/network work uses linked actual resource rows, not fictitious purchased sessions.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Energy / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Calculated value (`calculated_value`)

@@ -276,7 +276,7 @@ process_inventory:
       product:
         - row_id: hub_electricity
           role: "Alternating current"
-          name: "Alternating current"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
@@ -406,7 +406,7 @@ process_inventory:
       product:
         - row_id: user_electricity
           role: "Alternating current"
-          name: "Alternating current"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
@@ -1385,7 +1385,7 @@ data_sources:
     used_for: "One cordless dry-sander example: removable Li-ion battery/charger, replaceable sanding sheets, material-specific dust extraction, maintenance and historic separate collection. Not evidence for NMC/alumina chemistry, actual treatment or universal/current law; no technical number adopted"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8c75557fa89c900ea72efd21fadd74d45cedbb8a1369d92b9f84f5c5e15635aa"
+  source_sha256: "sha256:074ae2b79c7eb90c8aea1c51fb95343f4833cc0687accdd58e27281fde5b29f4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6501"
@@ -1436,15 +1436,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51195"
+    - unit_id: "normative_51221"
       family: "allocation"
       span:
         start:
-          offset: 51195
+          offset: 51221
           line: 839
           column: 1
         end:
-          offset: 54793
+          offset: 54819
           line: 850
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_native | all inventory rows | Keep native acquired quantity N0 (Item(s)/kg), remaining R and supplier reference separately from expanded environmental vector V. Allocate native quantities first and then expand V with an identified compatible dataset, or allocate an already expanded vector with conserved history; do not add both. Normalize each attributable amount/vector by Q exactly once. Record any supplier boundary omissions before expansion. |  |\n| allocation_assets | tools, packs, chargers, reusable parts | For every serial/functional cohort record original N0, original evidenced capacity L0, previously posted native shares A_hist, R=N0-sum(A_hist), phase capacity/history and remaining capacity L. Phase draw A=R_before*d/L_before, 0<=d<=L_before, consumes d of the matched capacity. d includes all capacity consumed by successful, failed, idle, maintenance and non-rental own-use beneficiaries; keep their attribution explicit. Same-cohort idle/failed overhead is assigned to that cohort’s delivered H, never counted as service; other owners/non-rental users retain their shares. At Q=0 carry/identify the attributable burden without division. Revisions change remaining L and prospective rate only, conserve R/V and never reset historical shares. At retirement assign remaining residual R/V once to the documented lifetime beneficiaries through a versioned correction; no silent unallocated residual or fabricated future service. N0=sum(posted A)+R must close in original units for every phase. |  |\n| allocation_stock | existing stock, consumables and component changes | Carry original stock quantities/vector separately from already posted shares. Reuse transfers remaining burden only; consumption or irreversible unused discard posts its unposted remainder once. F_new is actual external fresh supply; H_stock/R_stock is inherited physical stock/unposted burden, not repurchase. Unused reusable U/K carries its remainder; drained used oil W_drain or captured waste petrol is waste, not unused return, and cannot credit original material manufacture. Measure combustion/use, spill/leak, waste and future usable stock separately. A new replacement has its own N0/R; removal cannot erase residue or manufacture it again. Unknown historical burden/capacity remains an exact gap and bounded scenario, not zero. |  |\n| allocation_events | current operations versus durable obligations | Current cleaning, charging, actual use and treatment belong to their actual generating service pool; they never acquire lifetime shares solely because an asset is durable. A genuinely independent evidenced durable maintenance or lifetime treatment obligation requires its own native L0/R, original quantity, history, remaining capacity and matched beneficiary ledger; do not reuse the tool lifetime for it. |  |\n| allocation_waste | generation through completion | Retain generation, storage, dispatch, receipt, actual completion and pending/scenario as different events. Every waste lot retains its generating responsibility and original Q across periods/owners. Dispatch/receipt do not establish completion. Actual treatment replaces the matching scenario or posts one versioned delta; never add actual and the already posted full scenario. Current processing of old stored waste uses its old Q, not current service Q. No automatic avoided-production or recycling credit: physical co-products/exports require an explicit evidenced allocation/substitution study. |  |\n\n\n"
@@ -1464,11 +1464,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51195
+              offset: 51221
               line: 839
               column: 1
             end:
-              offset: 51235
+              offset: 51261
               line: 839
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1484,15 +1484,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_84528"
+    - unit_id: "normative_84554"
       family: "validation"
       span:
         start:
-          offset: 84528
+          offset: 84554
           line: 912
           column: 1
         end:
-          offset: 86268
+          offset: 86294
           line: 923
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | classification/identity | Confirm actual home/garden or amateur/hobby role, operator absence and full class coverage. Service UUID remains unresolved until a verified official service object matches this meaning; count support alone is insufficient. | un-cpc3-2025 |\n| validate_basis | all inventory rows | Require non-overlapping qualified H, compatible stratum, Q=H/24>0, separate active/idle/failed records and one normalization. No direct conversion from rent-days/nameplate/area to operation or energy. |  |\n| validate_conservation | assets, stock and obligations | Check N0=sum posted shares+R and carried V, original L0 and phase histories, future capacity revisions, all beneficiaries and retirement residual. Reject repeated manufacture or excluded unused irreversible loss. Independent durable obligations need separate native ledger. |  |\n| validate_events | waste/treatment | Require lot-specific mass and event closure, original generating Q, actual completion evidence and scenario replacement/delta version. Receipt or dispatch cannot become completion; old waste cannot inherit current Q or tool-life shares. Unknown actual route/chemistry is inconclusive, not generic disposal. |  |\n| validate_physical | native inputs, expanded inventories and emissions | Every actual exchange has an atomic localized identity, process-owned protocol, units/conversions and primary support. Supplier-reference and expanded alternatives cannot overlap. CO2 carbon balance cannot quantify other species. Retain all unverified UUID and source gaps; a complete mechanical check is not scientific or translation approval. |  |\n\n\n"
@@ -1512,11 +1512,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 84528
+              offset: 84554
               line: 912
               column: 1
             end:
-              offset: 84550
+              offset: 84576
               line: 912
               column: 23
           text: "## 9. Validation Rules"
@@ -1575,131 +1575,131 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_native"
       identity_kind: "explicit"
-      unit_id: "normative_51195"
+      unit_id: "normative_51221"
       source_span:
         start:
-          offset: 51308
+          offset: 51334
           line: 843
           column: 1
         end:
-          offset: 51774
+          offset: 51800
           line: 843
           column: 467
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_assets"
       identity_kind: "explicit"
-      unit_id: "normative_51195"
+      unit_id: "normative_51221"
       source_span:
         start:
-          offset: 51775
+          offset: 51801
           line: 844
           column: 1
         end:
-          offset: 52835
+          offset: 52861
           line: 844
           column: 1061
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_stock"
       identity_kind: "explicit"
-      unit_id: "normative_51195"
+      unit_id: "normative_51221"
       source_span:
         start:
-          offset: 52836
+          offset: 52862
           line: 845
           column: 1
         end:
-          offset: 53651
+          offset: 53677
           line: 845
           column: 816
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_events"
       identity_kind: "explicit"
-      unit_id: "normative_51195"
+      unit_id: "normative_51221"
       source_span:
         start:
-          offset: 53652
+          offset: 53678
           line: 846
           column: 1
         end:
-          offset: 54133
+          offset: 54159
           line: 846
           column: 482
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_waste"
       identity_kind: "explicit"
-      unit_id: "normative_51195"
+      unit_id: "normative_51221"
       source_span:
         start:
-          offset: 54134
+          offset: 54160
           line: 847
           column: 1
         end:
-          offset: 54790
+          offset: 54816
           line: 847
           column: 657
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_84528"
+      unit_id: "normative_84554"
       source_span:
         start:
-          offset: 84623
+          offset: 84649
           line: 916
           column: 1
         end:
-          offset: 84908
+          offset: 84934
           line: 916
           column: 286
     - pointer: "/validation_rules/1"
       rule_id: "validate_basis"
       identity_kind: "explicit"
-      unit_id: "normative_84528"
+      unit_id: "normative_84554"
       source_span:
         start:
-          offset: 84909
+          offset: 84935
           line: 917
           column: 1
         end:
-          offset: 85154
+          offset: 85180
           line: 917
           column: 246
     - pointer: "/validation_rules/2"
       rule_id: "validate_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_84528"
+      unit_id: "normative_84554"
       source_span:
         start:
-          offset: 85155
+          offset: 85181
           line: 918
           column: 1
         end:
-          offset: 85491
+          offset: 85517
           line: 918
           column: 337
     - pointer: "/validation_rules/3"
       rule_id: "validate_events"
       identity_kind: "explicit"
-      unit_id: "normative_84528"
+      unit_id: "normative_84554"
       source_span:
         start:
-          offset: 85492
+          offset: 85518
           line: 919
           column: 1
         end:
-          offset: 85841
+          offset: 85867
           line: 919
           column: 350
     - pointer: "/validation_rules/4"
       rule_id: "validate_physical"
       identity_kind: "explicit"
-      unit_id: "normative_84528"
+      unit_id: "normative_84554"
       source_span:
         start:
-          offset: 85842
+          offset: 85868
           line: 920
           column: 1
         end:
-          offset: 86265
+          offset: 86291
           line: 920
           column: 424
   diagnostics:
@@ -1729,26 +1729,26 @@ normative_context:
           column: 169
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51195"
+      unit_id: "normative_51221"
       source_span:
         start:
-          offset: 51195
+          offset: 51221
           line: 839
           column: 1
         end:
-          offset: 51235
+          offset: 51261
           line: 839
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_84528"
+      unit_id: "normative_84554"
       source_span:
         start:
-          offset: 84528
+          offset: 84554
           line: 912
           column: 1
         end:
-          offset: 84550
+          offset: 84576
           line: 912
           column: 23
 projection_metadata:
@@ -1758,5 +1758,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8c75557fa89c900ea72efd21fadd74d45cedbb8a1369d92b9f84f5c5e15635aa"
-  generated_content_sha256: "sha256:8c5628010ba8e2eba80df957aee45c7e52bee986481a3ececf5df0ef07edd005"
+    sha256: "sha256:074ae2b79c7eb90c8aea1c51fb95343f4833cc0687accdd58e27281fde5b29f4"
+  generated_content_sha256: "sha256:89a015ca253497550cb41c72425f670b942642f6a2418a36e2af0bcf67a8921c"

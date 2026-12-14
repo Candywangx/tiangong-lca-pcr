@@ -105,7 +105,7 @@ sync_with: pcr.en-US.md
 
 完整采集与归一化限定：原批次Q中每1 Item(s)已验收人力资源咨询任务
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：3.6 × 已分配原生kWh / Q；cp_electricity_evidence记录互斥电表/区间/驱动及供应商覆盖排除
 - 数值来源模式：计算值（`calculated_value`）
@@ -145,7 +145,7 @@ sync_with: pcr.en-US.md
 
 完整采集与归一化限定：原批次Q中每1 Item(s)已验收人力资源咨询任务
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：3.6 × 已分配原生kWh / Q；cp_electricity_design记录互斥电表/区间/驱动及供应商覆盖排除
 - 数值来源模式：计算值（`calculated_value`）
@@ -185,7 +185,7 @@ sync_with: pcr.en-US.md
 
 完整采集与归一化限定：原批次Q中每1 Item(s)已验收人力资源咨询任务
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：3.6 × 已分配原生kWh / Q；cp_electricity_dialogue记录互斥电表/区间/驱动及供应商覆盖排除
 - 数值来源模式：计算值（`calculated_value`）
@@ -269,7 +269,7 @@ sync_with: pcr.en-US.md
 
 完整采集与归一化限定：原批次Q中每1 Item(s)已验收人力资源咨询任务
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：3.6 × 已分配原生kWh / Q；cp_electricity_support记录互斥电表/区间/驱动及供应商覆盖排除
 - 数值来源模式：计算值（`calculated_value`）
@@ -364,7 +364,7 @@ sync_with: pcr.en-US.md
 
 完整采集与归一化限定：原批次Q中每1 Item(s)已验收人力资源咨询任务
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：3.6 × 已分配原生kWh / Q；cp_electricity_delivery记录互斥电表/区间/驱动及供应商覆盖排除
 - 数值来源模式：计算值（`calculated_value`）

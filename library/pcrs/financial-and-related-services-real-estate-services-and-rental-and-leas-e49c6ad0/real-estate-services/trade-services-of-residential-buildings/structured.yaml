@@ -237,7 +237,7 @@ process_inventory:
       product:
         - row_id: holding_electricity
           role: "Alternating current"
-          name: "Alternating current"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
@@ -444,7 +444,7 @@ process_inventory:
             ranges: []
         - row_id: transaction_electricity
           role: "Alternating current"
-          name: "Alternating current"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
@@ -1006,7 +1006,7 @@ data_sources:
     used_for: "Carbon-method support for new assets/site works, strip-out and refurbishment, retained elements versus new manufacture and separately reported modules. Applied here as a declared partial transfer-cycle adaptation; no RICS numerical defaults, prescribed resale formula or full WLCA conformity claimed"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7b060093b488e5260c5194935fc981daca0d744431c7473af7b3729f6d4838c9"
+  source_sha256: "sha256:496587b85584e908422ad2222306a87b53c97e4c9b1caee90b909990b5e4251d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7727"
@@ -1057,15 +1057,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39004"
+    - unit_id: "normative_39030"
       family: "allocation"
       span:
         start:
-          offset: 39004
+          offset: 39030
           line: 647
           column: 1
         end:
-          offset: 42254
+          offset: 42280
           line: 656
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| attribution_first | all inventory rows | Subdivide by object, supplier and task before sharing. Direct or already allocated quantities enter B unchanged. For a genuine shared pool x, allocate native amount by d_target/D_all, where D_all includes all relevant products/beneficiaries, failed work and idle capacity. Failed attempts linked to eventual completion remain with the cohort; unlinked irrecoverable failed work is transparently assigned to the relevant service stratum using measured work/capacity. Never use successful count alone as the denominator of an operational work share. Assign idle driver capacity to benefiting functions using evidenced reserved capacity or another declared causal basis; d_target includes its assigned idle equivalent and the assigned drivers sum to D_all. If no defensible idle assignment exists, retain an explicit unresolved idle pool and do not claim the inventory complete. | ghg-product-2011 |\n| mixed_property | property_stock | Separate residential/non-residential and new/retained portions using direct element quantities, then justified physical drivers. For a whole-building dataset V at original R m2, a sold unit's building/common share is derived from measured private and common entitlement and usage, reconciled across all units including unsold units. Native attributed B m2 divided by original R expands the vector once. No full block vector per apartment. | rics-wlca-2024; ghg-product-2011 |\n| capital_conservation | office_building; laptop_computer | Keep original A0, original supplier R and full lifecycle vector. At each versioned phase opening fix remaining burden fraction F_p and evidenced positive remaining-capacity C_p in one specified service-capacity unit. Neither changes within that phase; capacity consumption intervals and all-function/idle assignment are non-overlapping. Derive every posted fraction under capital_remaining, never an assumed current fraction. A prospective life revision closes the phase including every current posting, then fixes a new residual and new positive remaining capacity for later intervals only. Alternatively restate ALL prior allocations under a separately versioned basis; never mix methods. At retirement subtract every prior/current posting and assign the residual once using an evidenced positive terminal driver across all benefiting functions. Already attributed asset B bypasses native_attribution sharing. Unknown/zero C_p, missing idle/terminal drivers, over-consumption or negative residual blocks normalisation, not a zero-burden result. Do not amortize the building being sold as own office capital. | ghg-product-2011 |\n| cost_and_credits | all inventory rows | Avoid allocation where possible; otherwise establish an underlying physical relationship, then justify any other relationship and sensitivity. Sale price is not a universal physical driver. Keep sale proceeds, deposits, taxes and financing transfers as metadata. No avoided manufacture or recycling credit solely because an existing building is resold; downstream module D, if provided, stays separately reported. | ghg-product-2011; rics-wlca-2024 |\n\n"
@@ -1085,11 +1085,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39004
+              offset: 39030
               line: 647
               column: 1
             end:
-              offset: 39044
+              offset: 39070
               line: 647
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1105,15 +1105,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_68077"
+    - unit_id: "normative_68103"
       family: "validation"
       span:
         start:
-          offset: 68077
+          offset: 68103
           line: 699
           column: 1
         end:
-          offset: 70529
+          offset: 70555
           line: 710
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | residential_transfer | Require one linked output with 1 Item(s), positive audited Q, complete qualifiers and valid stock status; reject price-to-count/area conversion, double block/flat counting and comparisons across incompatible strata. | unsd-cpc3-2025; ghg-product-2011 |\n| validate_stages | all inventory rows | Check raw/native/share/B/Q/vector dimensions and single owners, original R, disjoint shares and all-beneficiary denominators. Unknown Q, R, drivers or unsupported conversion prevents normalisation; do not replace missing data with zero. | ghg-product-2011 |\n| validate_property | property_stock; land_occupation | Require building/land scope, new/retained history treatment and actual site/works records; no repeat manufacture at resale, omitted current works or repeated whole-building vectors. Reconcile all sold/unsold common shares and upstream overlap. | rics-wlca-2024 |\n| validate_time_assets | all inventory rows | Check cycle/horizon and clipping, WIP/reversal conservation, fixed phase-opening F_p/C_p, measured capacity units and disjoint intervals, all-function/idle assignments, cumulative capacity/fraction caps, revision closeout and retirement residual including current postings. Reject a second use share on already attributed asset B. Check duty forecast replacement and treatment ownership. Quantitative examples test dimensions/conservation only, not measured quantities or full automatic semantic validation. | ghg-product-2011 |\n| validate_paper_protocols | office_paper; all inventory rows | Verify exactly one paper-consumption path, direct C unaffected by unused returns, complete stock balance and consumed-child/upstream posting conservation; keep waste dispatch independent. Every parsed protocol process_id must name one real process, and each flow card must bind to a protocol owned by that same process; reject invalid composite process IDs or missing bindings. Check U and separately evidenced L, both measurement paths, complete child posting/vector conservation and no fresh expansion of H. | ghg-product-2011 |\n| validate_gaps | all inventory rows | Report performed and skipped checks, findings, completeness, unresolved identities and methodology uncertainty. Automated finite-check manual_review is unresolved review, never a pass or methodology approval. | ghg-product-2011 |\n\n"
@@ -1133,11 +1133,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 68077
+              offset: 68103
               line: 699
               column: 1
             end:
-              offset: 68099
+              offset: 68125
               line: 699
               column: 23
           text: "## 9. Validation Rules"
@@ -1222,131 +1222,131 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "attribution_first"
       identity_kind: "explicit"
-      unit_id: "normative_39004"
+      unit_id: "normative_39030"
       source_span:
         start:
-          offset: 39117
+          offset: 39143
           line: 651
           column: 1
         end:
-          offset: 40056
+          offset: 40082
           line: 651
           column: 940
     - pointer: "/allocation_rules/1"
       rule_id: "mixed_property"
       identity_kind: "explicit"
-      unit_id: "normative_39004"
+      unit_id: "normative_39030"
       source_span:
         start:
-          offset: 40057
+          offset: 40083
           line: 652
           column: 1
         end:
-          offset: 40568
+          offset: 40594
           line: 652
           column: 512
     - pointer: "/allocation_rules/2"
       rule_id: "capital_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_39004"
+      unit_id: "normative_39030"
       source_span:
         start:
-          offset: 40569
+          offset: 40595
           line: 653
           column: 1
         end:
-          offset: 41759
+          offset: 41785
           line: 653
           column: 1191
     - pointer: "/allocation_rules/3"
       rule_id: "cost_and_credits"
       identity_kind: "explicit"
-      unit_id: "normative_39004"
+      unit_id: "normative_39030"
       source_span:
         start:
-          offset: 41760
+          offset: 41786
           line: 654
           column: 1
         end:
-          offset: 42252
+          offset: 42278
           line: 654
           column: 493
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_68077"
+      unit_id: "normative_68103"
       source_span:
         start:
-          offset: 68172
+          offset: 68198
           line: 703
           column: 1
         end:
-          offset: 68470
+          offset: 68496
           line: 703
           column: 299
     - pointer: "/validation_rules/1"
       rule_id: "validate_stages"
       identity_kind: "explicit"
-      unit_id: "normative_68077"
+      unit_id: "normative_68103"
       source_span:
         start:
-          offset: 68471
+          offset: 68497
           line: 704
           column: 1
         end:
-          offset: 68769
+          offset: 68795
           line: 704
           column: 299
     - pointer: "/validation_rules/2"
       rule_id: "validate_property"
       identity_kind: "explicit"
-      unit_id: "normative_68077"
+      unit_id: "normative_68103"
       source_span:
         start:
-          offset: 68770
+          offset: 68796
           line: 705
           column: 1
         end:
-          offset: 69088
+          offset: 69114
           line: 705
           column: 319
     - pointer: "/validation_rules/3"
       rule_id: "validate_time_assets"
       identity_kind: "explicit"
-      unit_id: "normative_68077"
+      unit_id: "normative_68103"
       source_span:
         start:
-          offset: 69089
+          offset: 69115
           line: 706
           column: 1
         end:
-          offset: 69663
+          offset: 69689
           line: 706
           column: 575
     - pointer: "/validation_rules/4"
       rule_id: "validate_paper_protocols"
       identity_kind: "explicit"
-      unit_id: "normative_68077"
+      unit_id: "normative_68103"
       source_span:
         start:
-          offset: 69664
+          offset: 69690
           line: 707
           column: 1
         end:
-          offset: 70258
+          offset: 70284
           line: 707
           column: 595
     - pointer: "/validation_rules/5"
       rule_id: "validate_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_68077"
+      unit_id: "normative_68103"
       source_span:
         start:
-          offset: 70259
+          offset: 70285
           line: 708
           column: 1
         end:
-          offset: 70527
+          offset: 70553
           line: 708
           column: 269
   diagnostics:
@@ -1376,26 +1376,26 @@ normative_context:
           column: 336
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39004"
+      unit_id: "normative_39030"
       source_span:
         start:
-          offset: 39004
+          offset: 39030
           line: 647
           column: 1
         end:
-          offset: 39044
+          offset: 39070
           line: 647
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_68077"
+      unit_id: "normative_68103"
       source_span:
         start:
-          offset: 68077
+          offset: 68103
           line: 699
           column: 1
         end:
-          offset: 68099
+          offset: 68125
           line: 699
           column: 23
 projection_metadata:
@@ -1405,5 +1405,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7b060093b488e5260c5194935fc981daca0d744431c7473af7b3729f6d4838c9"
-  generated_content_sha256: "sha256:c181a16ddc3da76a7c10dc59fd9919a39e3705427a2f5805ce4de646a7787d05"
+    sha256: "sha256:496587b85584e908422ad2222306a87b53c97e4c9b1caee90b909990b5e4251d"
+  generated_content_sha256: "sha256:94b11c8a3ece61685cbb1e3591fdb59eddedba09f99a7ac550bc162c1e5bf90c"

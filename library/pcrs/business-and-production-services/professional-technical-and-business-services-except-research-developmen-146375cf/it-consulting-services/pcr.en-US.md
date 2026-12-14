@@ -99,7 +99,7 @@ Required qualifiers must be declared in the foreground data package. Count prope
 
 Metered attributable analysis IT electricity; convert measured kWh × 3.6; allocate with alloc_shared, then divide by original Q once.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered attributable analysis IT electricity; convert measured kWh × 3.6; allocate with alloc_shared, then divide by original Q once.
 - Value mode: `calculated_value`
@@ -278,7 +278,7 @@ Unexpanded native-eligible manufacture fraction of the actual demonstration appl
 
 Attributable test/demo electricity from metering and declared baseline; kWh × 3.6, remove supplier-included power and normalize once.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable test/demo electricity from metering and declared baseline; kWh × 3.6, remove supplier-included power and normalize once.
 - Value mode: `calculated_value`
@@ -339,7 +339,7 @@ Measured net toner consumption or traceable cartridge net-content balance; cartr
 
 Actual attributable report preparation, peer checking and expert testimony communication electricity, including failed drafts and retests, kWh × 3.6 and alloc_shared.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual attributable report preparation, peer checking and expert testimony communication electricity, including failed drafts and retests, kWh × 3.6 and alloc_shared.
 - Value mode: `calculated_value`
@@ -387,7 +387,7 @@ Actual attributable report preparation, peer checking and expert testimony commu
 
 Actual electricity consumed by internal clarification/review events attached to original cohort, using cp_followup_energy; scenario and actual settlement under calc_duty, never purchased support-session substitution.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual internal clarification/review-event electricity from cp_followup_energy: attributable collected kWh multiplied by 3.6 MJ/kWh, divided by immutable original Q once per reference flow. Keep actual/scenario settlement and pending scope separate; no purchased support-session substitution.
 - Value mode: `calculated_value`

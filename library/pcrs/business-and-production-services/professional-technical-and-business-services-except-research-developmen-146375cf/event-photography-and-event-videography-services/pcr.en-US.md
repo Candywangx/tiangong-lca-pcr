@@ -158,7 +158,7 @@ Mandatory quantity method and protocol linkage for this row (original Amount rul
 
 Execute that method as a requirement and retain its raw fields and original cohort ID and Q through `cp_capture_electricity`; mandatory calculation-rule links: `pool_share`, `cohort_result`. Original rule scopes, complete formulas, guards and preconditions remain mandatory; apply `pool_share` first when an actual shared pool exists. The amount field below only reports the derived per-reference display of the native quantity obtained by this complete method and never replaces it.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: a_cohort is the original responsible cohort's attributable native electrical energy, recorded in MJ; a_display=a_cohort/Q is stored separately as the per-reference display. Only eligible raw cohort inputs enter supplier expansion; never expand that display or divide it by Q again in the final cohort vector.
 - Value mode: `calculated_value`
@@ -221,7 +221,7 @@ Mandatory quantity method and protocol linkage for this row (original Amount rul
 
 Execute that method as a requirement and retain its raw fields and original cohort ID and Q through `cp_post_electricity`; mandatory calculation-rule links: `pool_share`, `cohort_result`. Original rule scopes, complete formulas, guards and preconditions remain mandatory; apply `pool_share` first when an actual shared pool exists. The amount field below only reports the derived per-reference display of the native quantity obtained by this complete method and never replaces it.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: a_cohort is the original responsible cohort's attributable native electrical energy, recorded in MJ; a_display=a_cohort/Q is stored separately as the per-reference display. Only eligible raw cohort inputs enter supplier expansion; never expand that display or divide it by Q again in the final cohort vector.
 - Value mode: `calculated_value`

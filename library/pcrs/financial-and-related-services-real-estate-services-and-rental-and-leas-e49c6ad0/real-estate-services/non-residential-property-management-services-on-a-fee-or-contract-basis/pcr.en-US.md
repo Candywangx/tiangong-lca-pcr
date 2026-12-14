@@ -108,7 +108,7 @@ Original collection and normalization context: per reference flow
 
 Include management office and directly metered on-site management electricity. Subtract no tenant electricity by assumption; isolate measured tenant circuits and supplier-contained electricity.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
@@ -296,7 +296,7 @@ Original collection and normalization context: per reference flow
 
 Only equipment operation actually delivered within this management component, disjoint from admin_electricity and purchased service vectors.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)

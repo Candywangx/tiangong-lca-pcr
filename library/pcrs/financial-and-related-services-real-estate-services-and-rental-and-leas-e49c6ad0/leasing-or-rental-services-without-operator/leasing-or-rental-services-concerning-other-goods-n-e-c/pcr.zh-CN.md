@@ -283,7 +283,7 @@ sync_with: pcr.en-US.md
 
 计量检查/维修/卫生实际用电；千瓦时乘3.6换算兆焦；应用period_allocation与normalize_once。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式：`calculated_value`
@@ -541,7 +541,7 @@ sync_with: pcr.en-US.md
 
 仅实际培育/储存照明、泵送或可归属调温；按植物批次/空间时间分表，并检查供应商是否含温室范围；千瓦时乘3.6。 应用plant_balance与normalize_once。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式：`calculated_value`
@@ -579,7 +579,7 @@ sync_with: pcr.en-US.md
 
 仅实际物品充电/运行及已分配租赁基础设施用电；客户付费使用亦带归属标记纳入。分表或以验证功率乘实际模式/时间记录，不用铭牌/默认工况。应用period_allocation与normalize_once。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式：`calculated_value`

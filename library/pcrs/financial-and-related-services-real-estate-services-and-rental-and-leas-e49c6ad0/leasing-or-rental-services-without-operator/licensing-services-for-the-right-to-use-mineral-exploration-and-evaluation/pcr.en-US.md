@@ -163,7 +163,7 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 
 This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Meter interpretation, evaluation and original-data preparation separately from field supplier electricity; convert kWh × 3.6 and allocate the original edition using cp_origin.
 - Value mode: calculated_value (`calculated_value`)
@@ -318,7 +318,7 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 
 This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Meter contract preparation, provenance/quality validation, secure delivery and archived access according to cp_grant; include attributable shared facility share and normalize once.
 - Value mode: calculated_value (`calculated_value`)
@@ -411,7 +411,7 @@ This atomic exchange crosses its named process boundary under the amount-rule co
 
 This atomic exchange crosses its named process boundary under the amount-rule condition; its process-owned protocol establishes quantity and attribution.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Actual contracted interpretation queries, corrections, redelivery and updates: metered event electricity from cp_support. Pending/scenario future events remain separately identified with the original grant Q and versioned replacement.
 - Value mode: calculated_value (`calculated_value`)

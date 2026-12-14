@@ -251,7 +251,7 @@ Original collection and normalization context: per reference flow
 
 Store, booking, fitting and responsible storage electricity; separate from cleaning submeter to avoid overlap.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
@@ -300,7 +300,7 @@ Original collection and normalization context: per reference flow
 
 Actual washing, drying, pressing, solvent recovery or accessory/footwear device; include failed and repeat batches.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)

@@ -107,7 +107,7 @@ Actual attributable client-system electricity, including operations, updates, mo
 
 Mandatory quantity derivation and state restrictions: Actual attributable client-system electricity, including operations, updates, monitoring and idle/reserved duties; apply c_energy, c_pool and c_normalize. Exclude only amounts already inside a selected supplier.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Foreground record (`foreground_record`)
@@ -270,7 +270,7 @@ Attributable operator management-console, monitoring, patching, deployment/testi
 
 Mandatory quantity derivation and state restrictions: Attributable operator management-console, monitoring, patching, deployment/testing and office electricity; c_energy, c_pool, c_normalize.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Foreground record (`foreground_record`)
@@ -378,7 +378,7 @@ Actual separately metered backup storage, restore tests, offsite disaster readin
 
 Mandatory quantity derivation and state restrictions: Actual separately metered backup storage, restore tests, offsite disaster readiness, UPS losses and cooling electricity not in other suppliers; c_energy, c_pool, c_normalize.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Foreground record (`foreground_record`)
@@ -543,7 +543,7 @@ Actual internal finite post-period restore/reconfiguration duty energy; c_event,
 
 Mandatory quantity derivation and state restrictions: Actual internal finite post-period restore/reconfiguration duty energy; c_event, c_energy, c_normalize using original Q, including pending forecasts kept separate.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Foreground record (`foreground_record`)

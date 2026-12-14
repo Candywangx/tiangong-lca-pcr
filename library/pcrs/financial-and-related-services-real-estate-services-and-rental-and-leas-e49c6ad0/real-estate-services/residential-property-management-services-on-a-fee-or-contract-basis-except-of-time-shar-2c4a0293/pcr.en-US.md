@@ -105,7 +105,7 @@ Original collection and normalization context: per reference flow
 
 Metered office/equipment electricity after disjoint attribution; exclude supplier-contained electricity. Use native B from native_posting and B/Q once via normalize_service.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
@@ -303,7 +303,7 @@ Original collection and normalization context: per reference flow
 
 Metered actual provider-operated common lighting/pump electricity; separate tenant meters and cleaning-supplier electricity already included in purchased service. Use native B from native_posting and B/Q once via normalize_service.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)

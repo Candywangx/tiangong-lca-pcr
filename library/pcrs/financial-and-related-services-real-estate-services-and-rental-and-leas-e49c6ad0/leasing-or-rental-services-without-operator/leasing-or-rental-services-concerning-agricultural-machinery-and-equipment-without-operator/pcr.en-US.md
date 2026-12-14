@@ -319,7 +319,7 @@ Original collection and normalization context: Per one defined one-hour availabi
 
 Record only this actual exchange in the named process and boundary.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Meter the specific process and actual charging/standby losses at the declared point; convert kWh*3.6=MJ before disjoint attribution to B. Exclude electricity already in the selected asset, freight, maintenance or treatment supplier vector. Electricity identity specifies neither voltage nor regional generation factor. q=B/Q once, then expand q*V/R once with compatible native units; no further share or Q.
 - Value mode: Calculated from collection (`calculated_value`)
@@ -509,7 +509,7 @@ Original collection and normalization context: Per one defined one-hour availabi
 
 Record only this actual exchange in the named process and boundary.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Meter the specific process and actual charging/standby losses at the declared point; convert kWh*3.6=MJ before disjoint attribution to B. Exclude electricity already in the selected asset, freight, maintenance or treatment supplier vector. Electricity identity specifies neither voltage nor regional generation factor. q=B/Q once, then expand q*V/R once with compatible native units; no further share or Q.
 - Value mode: Calculated from collection (`calculated_value`)
@@ -1123,7 +1123,7 @@ Original collection and normalization context: Per one defined one-hour availabi
 
 Record only this actual exchange in the named process and boundary.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Meter the specific process and actual charging/standby losses at the declared point; convert kWh*3.6=MJ before disjoint attribution to B. Exclude electricity already in the selected asset, freight, maintenance or treatment supplier vector. Electricity identity specifies neither voltage nor regional generation factor. q=B/Q once, then expand q*V/R once with compatible native units; no further share or Q.
 - Value mode: Calculated from collection (`calculated_value`)

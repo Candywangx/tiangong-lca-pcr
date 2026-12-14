@@ -95,7 +95,7 @@ sync_with: pcr.en-US.md
 
 已核对支持单位组：能量 `93a60a57-a3c8-11da-a746-0800200c9a66`；参考单位MJ；kWh因子3.6。
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则: 已分配计量千瓦时乘3.6；按cp_heritage_electricity包括调查充电、设计、现场记录及实际有限后续服务。
 - 数值来源模式: `calculated_value`

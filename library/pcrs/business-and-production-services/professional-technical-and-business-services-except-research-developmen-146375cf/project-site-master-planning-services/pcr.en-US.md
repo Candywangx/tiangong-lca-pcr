@@ -167,7 +167,7 @@ Use calibrated submeter interval readings; if power-time integration is used ret
 
 Mandatory quantity derivation and state restrictions: Allocated measured design/coordination electricity, converted from kWh by multiplying 3.6, / Q; exclude separately metered printing and follow-up power. Apply native_expand only after allocation.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Foreground record (`foreground_record`)
@@ -282,7 +282,7 @@ Use supplier powder fill records and calibrated cartridge mass balance; keep har
 
 Use a calibrated plug meter including evidenced standby allocation; reconcile draft/failed/accepted jobs and exclude energy already included in an outsourced printing service.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Printer measured electricity attributable to all draft, failed and accepted printing / Q after overlap deduction, kWh*3.6 MJ/kWh.
 - Value mode: Foreground record (`foreground_record`)
@@ -322,7 +322,7 @@ Weigh segregated paper waste on calibrated scales at generation; conserve custod
 
 Link event register to actual performing workstation logs and calibrated power records; allocate shared sessions and preserve pending versus completed status; asset draw also reaches its original asset protocol.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual internal clarification/correction electricity linked to finite event IDs / original Q, converted kWh*3.6, replacing matched scenarios once; internal labour is not purchased support-session activity.
 - Value mode: Foreground record (`foreground_record`)

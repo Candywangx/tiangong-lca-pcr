@@ -92,7 +92,7 @@ Count support does not establish service-flow identity. Declare every required q
 
 Actual capture lighting, camera charging and microscopy electricity; disjoint meter intervals, excluding supplier-included operation.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Meter end-start in kWh times 3.6; or logged W*h/1000 times 3.6; allocate cohort MJ before expansion.
 - Value mode: `calculated_value`
@@ -230,7 +230,7 @@ Conditional declared silver-halide polyester film product; no inferred silver fr
 
 Actual local processing, delivery and finite follow-up intervals; hosting and network outside this meter require separate supplier evidence or named gaps.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Disjoint kWh times 3.6 including cp_followup actual intervals; retain each forecast/actual version separately.
 - Value mode: `calculated_value`

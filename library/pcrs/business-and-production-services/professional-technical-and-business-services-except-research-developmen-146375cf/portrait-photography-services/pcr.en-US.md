@@ -93,7 +93,7 @@ Every qualifier is mandatory metadata. Count property and unit support do not es
 
 This single exchange is conditional on the actual route and uses its own process-owned protocol.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Attribute capture, preparation, charging and lighting meter intervals including failed attempts; convert kWh*3.6 to MJ, normalize once and exclude any identical supplier-inclusive interval.
 - Value mode: `foreground_record`
@@ -234,7 +234,7 @@ This single exchange is conditional on the actual route and uses its own process
 
 Mandatory calculation and attribution requirements for this row (preserved verbatim): Meter actual selection, editing, colour management and internal correction intervals; use energy_pool including standby responsibility and exclude supplier-inclusive print/hosting electricity.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Final per-reference quantity derived from original-cohort native records; all calculation, conservation and attribution requirements in this row description and its owned collection protocol are mandatory.
 - Value mode: `foreground_record`

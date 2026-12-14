@@ -156,7 +156,7 @@ Read acquisition/component histories and receiver session logs; separate batteri
 
 Use calibrated submeter differences or measured power-time integration W*h/1000; reconcile charging losses within declared boundary and parent meter, never infer a generation mix.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Allocated own site equipment charging and operation kWh*3.6 / Q; exclude electricity included in purchased survey/test suppliers.
 - Value mode: Foreground record (`foreground_record`)
@@ -177,7 +177,7 @@ Use calibrated submeter differences or measured power-time integration W*h/1000;
 
 Reconcile calibrated workstation/printer/model-printer submeter intervals and parent bills; residual shared operation requires evidenced drivers across all beneficiaries.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Allocated design, drawing, model fabrication and included office operation kWh*3.6 / Q, including responsible rework/idle; separate site_power and follow_power.
 - Value mode: Foreground record (`foreground_record`)
@@ -311,7 +311,7 @@ Reconcile calibrated scrap weights with filament/model mass ledger and custody I
 
 Use actual performing workstation session and calibrated submeter records; reconcile asset hours under desktop_manufacture, and exclude design_power overlap.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual internal finite clarification/correction power kWh*3.6 / original Q, linked to cp_events; replace matched forecast once.
 - Value mode: Foreground record (`foreground_record`)

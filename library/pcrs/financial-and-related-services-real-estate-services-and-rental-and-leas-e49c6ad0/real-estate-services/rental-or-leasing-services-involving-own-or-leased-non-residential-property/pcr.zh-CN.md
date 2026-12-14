@@ -257,7 +257,7 @@ sync_with: pcr.en-US.md
 
 计量及归属电量依次经energy_convert、native_attribution及normalize_once，分离承租人生产负载和供应商内含用电。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导交换数量
 - 数值来源模式：计算值（`calculated_value`）

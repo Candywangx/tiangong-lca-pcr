@@ -330,7 +330,7 @@ Original collection and normalization context: b=B/Q native units per 1 referenc
 
 All strata when electricity is used, including customer-side operation, standby, test and attributable storage power. Meter kWh*3.6 becomes native MJ. Submeter directly; shared facility supply uses complete causal drivers once. Separate machine, turnaround and cooling meters without overlap; if supplier service already includes electricity do not repost.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Meter kWh*3.6 becomes native MJ. Submeter directly; shared facility supply uses complete causal drivers once. Separate machine, turnaround and cooling meters without overlap; if supplier service already includes electricity do not repost.
 - Value mode: Calculated value (`calculated_value`)

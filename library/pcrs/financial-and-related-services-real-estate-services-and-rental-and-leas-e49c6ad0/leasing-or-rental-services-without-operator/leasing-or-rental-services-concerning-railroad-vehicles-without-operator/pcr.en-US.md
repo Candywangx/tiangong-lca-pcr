@@ -266,7 +266,7 @@ When this exact configuration occurs; otherwise document absence.
 
 When this exact configuration occurs; otherwise document absence.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Convert raw record to native MJ; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components.
 - Value mode: Foreground record (`foreground_record`)
@@ -359,7 +359,7 @@ One evidenced compatible vehicle for one elapsed hour of maintained contractual 
 
 When this exact configuration occurs; otherwise document absence.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Convert raw record to native MJ; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components.
 - Value mode: Foreground record (`foreground_record`)
@@ -662,7 +662,7 @@ When this exact configuration occurs; otherwise document absence.
 
 When this exact configuration occurs; otherwise document absence.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Convert raw record to native MJ; B=direct assigned quantity or pool*target/complete_all_beneficiary_driver once. Previously attributed quantity bypasses sharing. Expand I=B*V/(Q*R) once with compatible finite supplier R>0; never normalize I again. Supply posting covers consumed child quantities and unposted irreversible losses; no duplicate supplier-contained components.
 - Value mode: Foreground record (`foreground_record`)

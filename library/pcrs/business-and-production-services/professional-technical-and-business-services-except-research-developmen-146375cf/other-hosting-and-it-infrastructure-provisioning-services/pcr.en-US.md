@@ -95,7 +95,7 @@ The service product-flow UUID remains unverified. The verified count property an
 
 Submeter task and internal correction/restore/delete-verification activity, including failed attempts and standby; attribute to original cohort then divide by Q. Do not substitute purchased support sessions.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submeter task and internal correction/restore/delete-verification activity, including failed attempts and standby; attribute to original cohort then divide by Q. Do not substitute purchased support sessions.
 - Value mode: Foreground record (`foreground_record`)
@@ -119,7 +119,7 @@ Submeter task and internal correction/restore/delete-verification activity, incl
 
 Use interval IT/network meters for actual selected function and replicas, idle/reserved/failure load; allocate native MJ before expansion and divide by Q. Exclude separately metered cooling from this row.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Use interval IT/network meters for actual selected function and replicas, idle/reserved/failure load; allocate native MJ before expansion and divide by Q. Exclude separately metered cooling from this row.
 - Value mode: Foreground record (`foreground_record`)
@@ -291,7 +291,7 @@ Weigh actual sealed spent VRLA batteries, track electrolyte containment and gene
 
 Meter chiller/pumps/towers and UPS losses as separately bounded intervals; reconcile facility minus IT subtotal without double counting. Use heat/load/capacity/reservation evidence to allocate; divide by Q. No universal PUE factor is supplied.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Meter chiller/pumps/towers and UPS losses as separately bounded intervals; reconcile facility minus IT subtotal without double counting. Use heat/load/capacity/reservation evidence to allocate; divide by Q. No universal PUE factor is supplied.
 - Value mode: Foreground record (`foreground_record`)

@@ -104,7 +104,7 @@ Acceptance counts delivery of the rights grant, not completion of every continui
 
 Only metered research, design, synthesis, prototyping, testing or cultivation causally belonging to the named original vintage. Distinguish original creation from current contracted development.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: cp_original_electricity retains measured native purchase x and compatible supplier R; route x_kr=x beta_kr before exactly one B_kr=(x_kr/R)V expansion. Original routes enter J_v only and use a_original remaining withdrawals; current-duty routes enter only their own ledgers. Normalize each disjoint final owned contribution by its own Q once.
 - Value mode: Foreground record (`foreground_record`)
@@ -264,7 +264,7 @@ Only actual cultivar research waste, retaining moisture, biomass, agar and biolo
 
 Only actual entitlement, documentation transfer and acceptance jobs; count unsuccessful transfer energy in the numerator while failed grants do not enlarge Q.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: cp_grant_electricity retains measured native purchase x and compatible supplier R; route x_kr=x beta_kr before exactly one B_kr=(x_kr/R)V expansion. Original routes enter J_v only and use a_original remaining withdrawals; current-duty routes enter only their own ledgers. Normalize each disjoint final owned contribution by its own Q once.
 - Value mode: Foreground record (`foreground_record`)
@@ -319,7 +319,7 @@ Output Q counts accepted comparable licensing packages for the declared inventio
 
 Only actual contract-owned training, test assistance, documentation updates, new release delivery or preservation monitoring. Future included duties remain separately scenario/pending through duty_end.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: cp_support_electricity retains measured native purchase x and compatible supplier R; route x_kr=x beta_kr before exactly one B_kr=(x_kr/R)V expansion. Original routes enter J_v only and use a_original remaining withdrawals; current-duty routes enter only their own ledgers. Normalize each disjoint final owned contribution by its own Q once.
 - Value mode: Foreground record (`foreground_record`)
@@ -355,7 +355,7 @@ Only actual staff journeys for included technology training/support, using passe
 
 Only measured shared laboratory, office, preservation-room or IT electricity; subtract submeter scope overlap before allocation, not all departmental energy to licensing.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: cp_infra_electricity retains measured native purchase x and compatible supplier R; route x_kr=x beta_kr before exactly one B_kr=(x_kr/R)V expansion. Original routes enter J_v only and use a_original remaining withdrawals; current-duty routes enter only their own ledgers. Normalize each disjoint final owned contribution by its own Q once.
 - Value mode: Foreground record (`foreground_record`)

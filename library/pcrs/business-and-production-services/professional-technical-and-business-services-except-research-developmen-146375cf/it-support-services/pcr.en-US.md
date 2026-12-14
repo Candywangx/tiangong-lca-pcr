@@ -103,7 +103,7 @@ Count support does not establish a service-flow identity. Product UUID remains u
 
 Metered diagnostic, patch, test and audit work including unsuccessful attempts.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Metered diagnostic, patch, test and audit work including unsuccessful attempts; allocated native quantity/Q in this unit; supplier expansion or direct vector posting obeys b_supplier and a_history
 - Value mode: `calculated_value`
@@ -174,7 +174,7 @@ Q accepted homogeneous contract-periods, not tickets or guaranteed repairs; acce
 
 Repair bench and cleaning equipment energy net of separately metered recovery and facility loads.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Repair bench and cleaning equipment energy net of separately metered recovery and facility loads; allocated native quantity/Q in this unit; supplier expansion or direct vector posting obeys b_supplier and a_history
 - Value mode: `calculated_value`
@@ -349,7 +349,7 @@ Measured/modelled evaporation after paired retained/recovered/waste solvent bala
 
 Active recovery, standby, test and failover server/storage electricity including zero-activation reserve periods.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Active recovery, standby, test and failover server/storage electricity including zero-activation reserve periods; allocated native quantity/Q in this unit; supplier expansion or direct vector posting obeys b_supplier and a_history
 - Value mode: `calculated_value`
@@ -418,7 +418,7 @@ Duplicate software entitlement-period actually maintained offsite; supplier refe
 
 Measured support-office and offsite cooling/power-overhead electricity; add only loads outside supplier-inclusive boundaries.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Measured support-office and offsite cooling/power-overhead electricity; add only loads outside supplier-inclusive boundaries; allocated native quantity/Q in this unit; supplier expansion or direct vector posting obeys b_supplier and a_history
 - Value mode: `calculated_value`
@@ -457,7 +457,7 @@ Actual purchased facility heat when present with delivery boundary; do not repla
 
 Actual internal contractual follow-up test/support electricity tied to original duty event and Q.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Actual internal contractual follow-up test/support electricity tied to original duty event and Q; allocated native quantity/Q in this unit; supplier expansion or direct vector posting obeys b_supplier and a_history
 - Value mode: `calculated_value`

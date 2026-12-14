@@ -100,7 +100,7 @@ Mandatory quantity derivation and state restrictions: 3.6 times attributable met
 
 Complete collection and normalization conditions: per reference flow; attributed to original accepted cohort Q
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: `calculated_value`
@@ -334,7 +334,7 @@ Only actual internal correction, handover or finite records retention; register 
 
 Complete collection and normalization conditions: per reference flow; attributed to original accepted cohort Q
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Actual internal finite follow-up kWh times3.6 / original Q; replace matched forecast once under boundary_events.
 - Value mode: `calculated_value`

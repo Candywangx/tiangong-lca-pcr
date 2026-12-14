@@ -107,7 +107,7 @@ sync_with: pcr.en-US.md
 
 不重叠归属后的办公和设备计量用电；排除供应商已包含电力。由native_posting取得原生B，再通过normalize_service仅作一次B/Q。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66`；能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导交换数量
 - 数值来源模式：前景记录（`foreground_record`）
@@ -305,7 +305,7 @@ sync_with: pcr.en-US.md
 
 计量服务商实际运行的公共照明或水泵电力；分开租户计量和已纳入采购清洁服务的供应商电力。由native_posting取得原生B，再通过normalize_service仅作一次B/Q。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66`；能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导交换数量
 - 数值来源模式：前景记录（`foreground_record`）

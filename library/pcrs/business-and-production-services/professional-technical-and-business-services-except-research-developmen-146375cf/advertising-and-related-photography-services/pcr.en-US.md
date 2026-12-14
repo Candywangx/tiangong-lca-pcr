@@ -106,7 +106,7 @@ Declare every required qualifier in the dataset; a count support identity does n
 
 Briefing and planning workstation/meter intervals.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Sum attributable metered kWh or integral(W*hours)/1000; convert kWh*3.6 to MJ, allocate before division by original Q.
 - Value mode: Foreground record (`foreground_record`)
@@ -139,7 +139,7 @@ Briefing and planning workstation/meter intervals.
 
 Camera charging, actual LED circuits and job-specific auxiliary equipment; exclude already included supplier electricity.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Sum attributable metered kWh or integral(W*hours)/1000; convert kWh*3.6 to MJ, allocate before division by original Q.
 - Value mode: Foreground record (`foreground_record`)
@@ -247,7 +247,7 @@ Actual rail journeys for site scouting, capture or correction; not a default for
 
 Editing, colour checking, retouching, actual corrections and quality approval; task intervals must not overlap the briefing meter pool.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Sum attributable metered kWh or integral(W*hours)/1000; convert kWh*3.6 to MJ, allocate before division by original Q.
 - Value mode: Foreground record (`foreground_record`)
@@ -310,7 +310,7 @@ Actual image hosting/archive including finite correction periods; unknown underl
 
 Local packaging/transfer administration and finite delivery corrections not included in post-production meters or suppliers.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Sum attributable metered kWh or integral(W*hours)/1000; convert kWh*3.6 to MJ, allocate before division by original Q.
 - Value mode: Foreground record (`foreground_record`)

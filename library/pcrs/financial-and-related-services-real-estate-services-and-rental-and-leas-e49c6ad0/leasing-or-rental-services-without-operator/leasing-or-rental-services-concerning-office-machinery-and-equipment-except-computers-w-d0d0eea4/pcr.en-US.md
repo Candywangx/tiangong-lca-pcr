@@ -364,7 +364,7 @@ metered storage/idle and handling electricity outside supplier asset/service sco
 
 Authored conditional foreground candidate; no retained external source is claimed to establish its exact material/chemistry/technology or quantity. Keep supplier/route evidence unresolved until actually collected under cp_delivery.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Raw records undergo native unit/stock conversion and disjoint attribution to native B; direct/already-attributed amounts bypass another share; after B/Q expand once against positive compatible R. Consumables post actual consumption and previously unposted irreversible loss, preserving prior-posting lot state.
 - Value mode: `foreground_record`
@@ -404,7 +404,7 @@ actual operating, ready, sleep/off and powered furniture/safe electricity; condi
 
 JRC imaging is linked only for the relevant imaging lifecycle-stage principle, not proof of this exact material, quantity, treatment technology or applicability to non-imaging strata. Exact occurrence, supplier scope and route require cp_operation evidence.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Raw records undergo native unit/stock conversion and disjoint attribution to native B; direct/already-attributed amounts bypass another share; after B/Q expand once against positive compatible R. Consumables post actual consumption and previously unposted irreversible loss, preserving prior-posting lot state.
 - Value mode: `foreground_record`
@@ -752,7 +752,7 @@ actual workshop repair/refurbishment energy outside complete repair suppliers.
 
 JRC imaging is linked only for the relevant imaging lifecycle-stage principle, not proof of this exact material, quantity, treatment technology or applicability to non-imaging strata. Exact occurrence, supplier scope and route require cp_maintenance evidence.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Raw records undergo native unit/stock conversion and disjoint attribution to native B; direct/already-attributed amounts bypass another share; after B/Q expand once against positive compatible R. Consumables post actual consumption and previously unposted irreversible loss, preserving prior-posting lot state.
 - Value mode: `foreground_record`
@@ -836,7 +836,7 @@ own administration metered attribution outside booking supplier.
 
 Authored conditional foreground candidate; no retained external source is claimed to establish its exact material/chemistry/technology or quantity. Keep supplier/route evidence unresolved until actually collected under cp_administration.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Raw records undergo native unit/stock conversion and disjoint attribution to native B; direct/already-attributed amounts bypass another share; after B/Q expand once against positive compatible R. Consumables post actual consumption and previously unposted irreversible loss, preserving prior-posting lot state.
 - Value mode: `foreground_record`

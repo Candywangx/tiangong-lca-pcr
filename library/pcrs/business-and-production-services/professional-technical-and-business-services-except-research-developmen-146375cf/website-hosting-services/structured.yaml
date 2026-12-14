@@ -117,7 +117,7 @@ process_inventory:
       product:
         - row_id: it_electricity
           role: "Alternating current"
-          name: "Alternating current"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
@@ -138,7 +138,7 @@ process_inventory:
             ranges: []
         - row_id: facility_electricity
           role: "Alternating current"
-          name: "Alternating current"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
@@ -475,7 +475,7 @@ process_inventory:
       product:
         - row_id: bundle_electricity
           role: "Alternating current"
-          name: "Alternating current"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
@@ -530,7 +530,7 @@ process_inventory:
       product:
         - row_id: support_electricity
           role: "Alternating current"
-          name: "Alternating current"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
@@ -1210,7 +1210,7 @@ data_sources:
     used_for: "Function/quantity/quality/duration; disclosure and allocation hierarchy; GHG scope only, not complete multi-impact factor evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5ea6e9d337cb9fa23909b725e6f9d695588813e6bca382c772406de910fe6c15"
+  source_sha256: "sha256:1a471f5f9e9c6341a243d6e0f040c1a5f77d94e786b477ab4a4cb6c7cac81816"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5597"
@@ -1261,15 +1261,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36136"
+    - unit_id: "normative_36188"
       family: "allocation"
       span:
         start:
-          offset: 36136
+          offset: 36188
           line: 542
           column: 1
         end:
-          offset: 43499
+          offset: 43551
           line: 554
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_order | Subdivide measured activities first, then justify pool-specific physical drivers. For each positive pool P, weights w_j must be finite nonnegative with finite D=sum(w_j)>0; attributed P_j=P*w_j/D and sum P_j=P. Known zero P bypasses division; unknown P or D is not zero. Use consistent recipients for associated inventory. Subscription, transaction, traffic or capacity drivers need measured causal/functional justification and sensitivity; no single CPU/GB driver represents every hosting resource. | itu-l1410-2024; ghg-product-2011 |\n| idle_and_failures | Split load-dependent work from fixed/reserved capacity and overhead. Include redundancy, powered idle, unused reserved capacity, failed builds/migrations, cancelled deployment and rework. Assign their resources to actual accepted responsible cohorts by documented contracts, reservation windows and causal failure responsibility. A zero-output job is never the final burden sink; if no finite positive responsible Q is evidenced, retain an unresolved responsibility gap. Do not shift all idle to busy users or allocate every shared resource by bytes without evidence. | itu-l1410-2024 |\n| asset_history | Retain original physical asset quantity N0 and configuration; for each manufacture portion separately retain its original native manufacturing equivalent N_initial, own unit/supplier stage and production reference, phases, original capacity C0, all historical recipients and postings, remaining capacity C and remaining native eligible N or carried vector V. A portion is mutually exclusively finalized, unexpanded native eligible, or already-expanded carried vector. Native draw=N_remaining*d/C; carried draw=V_remaining*d/C directly in its component units; d must not exceed C; native manufacture draw cannot exceed remaining N, and carried vector draw obeys the componentwise fraction/conservation rule below. C, physical N0 and original manufacturing equivalent N_initial are distinct. Physical stock/asset transfers with finalized or carried manufacture are nonexpandable. Different actual manufacture phases may have different states, with disjoint ledgers. Before any draw, physical N0, original manufacturing equivalent N_initial and C0 must be known finite nonnegative in their own units, and remaining N and C known finite nonnegative in their declared phase units. Initial C0=0 permits no capacity-based draw; positive remaining burden requires evidenced prospective capacity establishment/revision or retirement settlement. Each phase begins at C0 and every later capacity version must reconcile remaining C to that version's authorized capacity minus all subsequent draws; never rewrite original C0 or historical use. For an actual draw require finite C>0 and finite 0<=d<=C. Reject unknown, negative or nonfinite C0/N0/N_initial/C/N/d operands; unknown is an unresolved gap, not zero. Known d=0 produces zero native/vector draw without division and preserves balances; C=0,d=0 with native N=0 and carried vector V=0 is exhausted/no-draw, with no 0/0 calculation. C=0 with remaining burden blocks draw until evidenced prospective revision or retirement settlement. Environmental V components must be finite but may be signed: multiply each by f=d/C in [0,1], update V_remaining=(1-f)*V_remaining and preserve component sign and exact conservation; do not require environmental components nonnegative or compare their signed numeric order as physical stock. Native manufacturing-equivalent N remains nonnegative and cannot be overdrawn. For each native portion enforce 0<=N_remaining<=N_initial and N_initial=sum(historical finalized native-equivalent draws)+N_remaining; for a carried portion enforce original V0=sum(historical posted vectors)+V_remaining component by component. A current remaining C exceeding the active evidenced capacity version less its subsequent draws is invalid; unknown history cannot establish a valid bound. Physical N0 comes from asset count/configuration records; N_initial comes from the original supplier requirement and traced boundary of that manufacture portion. Do not assume equality or compare unlike units; a link needs compatible conversion and portion evidence. N_initial is the full original portion, not the current eligible remainder after historical postings; history plus current remaining reconciles that original value. An already-expanded portion continues only through V0 vector conservation and never creates an extra expansion through N_initial. | itu-l1410-2024 |\n| prospective_capacity | Revise remaining capacity only prospectively using new documented evidence; conserve remaining N/V and preserve all prior draws and original Q. If C=0 while burden remains, no new draw is permitted before evidenced prospective revision or retirement settlement. At actual retirement settle every remaining portion to evidenced original responsible output cohorts; disclose an unresolved gap rather than write off residual or manufacture a zero-output sink. No default service life or inferred machine mass. | itu-l1410-2024 |\n| once_only_expansion | Only eligible upstream product/service INPUTS can call a compatible supplier: L_i=(q_native,i/S_i)*E_i, with finite positive S_i in the same flow/property/unit and declared complete supplier boundary; q_native,i is after allocation and divided once by original Q. E_i is the supplier inventory vector per S_i, distinct from carried vector V. Post V_allocated/Q directly once; never pass V through q_native/S. Direct elementary emissions, waste generation outputs, reference output and physical movements with finalized/carried manufacture make zero supplier calls. Actual completed treatment is a separate product-service input. Do not select suppliers by names or unit compatibility alone. | itu-l1410-2024 |\n| chemical_history | Separate unused virgin stock, circuit charge, reusable recovered stock, sample/storage, waste and evidenced emissions by chemistry. Preserve manufacture already posted, native eligible portions and carried vectors for consumed or irreversibly lost stock. Recovered recharge is a paired physical transfer with zero new manufacture. Balance additions and all exits/closing stocks; unknown residual is an uncertainty/gap rather than assumed air emission. Direct species emissions use species-specific measurements/models; a CO2 carbon formula cannot supply NOx/N2O or refrigerant emissions. | itu-l1410-2024 |\n| event_obligations | Finite contractual support and actual waste treatment are event obligations with original cohort Q and actual resource ownership; never durable asset-lifetime shares. Internal follow-up is a nonexchange event register linked to actual support electricity/equipment and protocols, not a purchased session. Track actual, pending and scenario versions by event/portion keys. Replace matched forecasts with actuals or post a versioned delta once; retain pending scope separately. Treatment generation, storage, dispatch, receipt and completion are different events; custody alone does not establish completed treatment. Prior stored waste keeps historical generating Q. Match supplier completed-input/received-input reference and residual responsibility. No unproven recycling credit. | itu-l1410-2024; ghg-product-2011 |\n\n"
@@ -1289,11 +1289,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36136
+              offset: 36188
               line: 542
               column: 1
             end:
-              offset: 36176
+              offset: 36228
               line: 542
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1309,15 +1309,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_79008"
+    - unit_id: "normative_79060"
       family: "validation"
       span:
         start:
-          offset: 79008
+          offset: 79060
           line: 628
           column: 1
         end:
-          offset: 80784
+          offset: 80836
           line: 637
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| qualifier_gate | Reject functional comparison until annual interval, software ownership, bundle functions, security/reliability/traffic acceptance and finite positive Q are known. | un-cpc3-2025; ghg-product-2011 |\n| balance_gate | Require pool conservation, no zero-output final sink, C/d/remaining bounds, manufacture history conservation, compartment mass/fate balances, once-only supplier expansion and original-Q settlement. Unknown identities, fates, suppliers or support scope prevent complete validation. Validate original capacity C0, physical N0, manufacture-portion N_initial and versioned remaining C/N as known finite nonnegative quantities in their own units; unknown, negative and nonfinite C0/N0/N_initial/C/N/d operands block capacity calculation. Check finite C>0 and finite 0<=d<=C before division, zero-draw/no-division and exhausted C=0,N=0,V=0 handling; block zero-capacity positive-residual draws pending evidenced revision/retirement. Check signed finite vector components by f in [0,1] and component conservation, not a nonnegative-emission assumption. Check N_initial=historical native-equivalent draws+current native remainder; physical N0 is reconciled only in the separate configuration/physical ledger. | itu-l1410-2024 |\n| completion_gate | Separate actual versus pending/scenario by event and portion; recheck supplier S and full coverage before each expansion. Receipt does not establish completed treatment. No scientific or translation approval follows from parser or arithmetic checks. | itu-l1410-2024 |\n| verify_fossil_origin | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | itu-l1410-2024 |\n\n"
@@ -1337,11 +1337,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 79008
+              offset: 79060
               line: 628
               column: 1
             end:
-              offset: 79030
+              offset: 79082
               line: 628
               column: 23
           text: "## 9. Validation Rules"
@@ -1400,144 +1400,144 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_order"
       identity_kind: "explicit"
-      unit_id: "normative_36136"
+      unit_id: "normative_36188"
       source_span:
         start:
-          offset: 36230
+          offset: 36282
           line: 546
           column: 1
         end:
-          offset: 36787
+          offset: 36839
           line: 546
           column: 558
     - pointer: "/allocation_rules/1"
       rule_id: "idle_and_failures"
       identity_kind: "explicit"
-      unit_id: "normative_36136"
+      unit_id: "normative_36188"
       source_span:
         start:
-          offset: 36788
+          offset: 36840
           line: 547
           column: 1
         end:
-          offset: 37396
+          offset: 37448
           line: 547
           column: 609
     - pointer: "/allocation_rules/2"
       rule_id: "asset_history"
       identity_kind: "explicit"
-      unit_id: "normative_36136"
+      unit_id: "normative_36188"
       source_span:
         start:
-          offset: 37397
+          offset: 37449
           line: 548
           column: 1
         end:
-          offset: 40744
+          offset: 40796
           line: 548
           column: 3348
     - pointer: "/allocation_rules/3"
       rule_id: "prospective_capacity"
       identity_kind: "explicit"
-      unit_id: "normative_36136"
+      unit_id: "normative_36188"
       source_span:
         start:
-          offset: 40745
+          offset: 40797
           line: 549
           column: 1
         end:
-          offset: 41295
+          offset: 41347
           line: 549
           column: 551
     - pointer: "/allocation_rules/4"
       rule_id: "once_only_expansion"
       identity_kind: "explicit"
-      unit_id: "normative_36136"
+      unit_id: "normative_36188"
       source_span:
         start:
-          offset: 41296
+          offset: 41348
           line: 550
           column: 1
         end:
-          offset: 42029
+          offset: 42081
           line: 550
           column: 734
     - pointer: "/allocation_rules/5"
       rule_id: "chemical_history"
       identity_kind: "explicit"
-      unit_id: "normative_36136"
+      unit_id: "normative_36188"
       source_span:
         start:
-          offset: 42030
+          offset: 42082
           line: 551
           column: 1
         end:
-          offset: 42657
+          offset: 42709
           line: 551
           column: 628
     - pointer: "/allocation_rules/6"
       rule_id: "event_obligations"
       identity_kind: "explicit"
-      unit_id: "normative_36136"
+      unit_id: "normative_36188"
       source_span:
         start:
-          offset: 42658
+          offset: 42710
           line: 552
           column: 1
         end:
-          offset: 43497
+          offset: 43549
           line: 552
           column: 840
     - pointer: "/validation_rules/0"
       rule_id: "qualifier_gate"
       identity_kind: "explicit"
-      unit_id: "normative_79008"
+      unit_id: "normative_79060"
       source_span:
         start:
-          offset: 79084
+          offset: 79136
           line: 632
           column: 1
         end:
-          offset: 79300
+          offset: 79352
           line: 632
           column: 217
     - pointer: "/validation_rules/1"
       rule_id: "balance_gate"
       identity_kind: "explicit"
-      unit_id: "normative_79008"
+      unit_id: "normative_79060"
       source_span:
         start:
-          offset: 79301
+          offset: 79353
           line: 633
           column: 1
         end:
-          offset: 80337
+          offset: 80389
           line: 633
           column: 1037
     - pointer: "/validation_rules/2"
       rule_id: "completion_gate"
       identity_kind: "explicit"
-      unit_id: "normative_79008"
+      unit_id: "normative_79060"
       source_span:
         start:
-          offset: 80338
+          offset: 80390
           line: 634
           column: 1
         end:
-          offset: 80626
+          offset: 80678
           line: 634
           column: 289
     - pointer: "/validation_rules/3"
       rule_id: "verify_fossil_origin"
       identity_kind: "explicit"
-      unit_id: "normative_79008"
+      unit_id: "normative_79060"
       source_span:
         start:
-          offset: 80627
+          offset: 80679
           line: 635
           column: 1
         end:
-          offset: 80782
+          offset: 80834
           line: 635
           column: 156
   diagnostics:
@@ -1567,26 +1567,26 @@ normative_context:
           column: 187
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36136"
+      unit_id: "normative_36188"
       source_span:
         start:
-          offset: 36136
+          offset: 36188
           line: 542
           column: 1
         end:
-          offset: 36176
+          offset: 36228
           line: 542
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_79008"
+      unit_id: "normative_79060"
       source_span:
         start:
-          offset: 79008
+          offset: 79060
           line: 628
           column: 1
         end:
-          offset: 79030
+          offset: 79082
           line: 628
           column: 23
 projection_metadata:
@@ -1596,5 +1596,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5ea6e9d337cb9fa23909b725e6f9d695588813e6bca382c772406de910fe6c15"
-  generated_content_sha256: "sha256:b58e1269369d43a825d8fcb854843a2a6aae3576845e2035a174e023703f4207"
+    sha256: "sha256:1a471f5f9e9c6341a243d6e0f040c1a5f77d94e786b477ab4a4cb6c7cac81816"
+  generated_content_sha256: "sha256:c41814d7f45b30f641bf3f47742d2bffc39f5e2a2fd59065de082f48f934e08e"
