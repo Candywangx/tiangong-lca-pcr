@@ -296,10 +296,12 @@ process_inventory:
             ranges: []
         - row_id: administrative_approval_paper
           role: "Uncoated office copy paper"
-          name: "Uncoated office copy paper"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Include only actual agency paper use linked to preparing, authenticating or recording the approval through the gate. Distinguish administrative spoilage and retain evidence of whether later notifications or communications are beyond this gate."
+          description: "Include only actual agency paper use linked to preparing, authenticating or recording the approval through the gate. Distinguish administrative spoilage and retain evidence of whether later notifications or communications are beyond this gate. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade."
           amount:
             expression: "Attributable quantity calculated from cp_award per reference flow."
             value_mode: "calculated_value"
@@ -313,7 +315,15 @@ process_inventory:
               source_ids:
                 - mbie-tif-applicant-guide
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For award approval papers only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       waste:
         []
       elementary:
@@ -367,7 +377,16 @@ process_inventory:
               collection_protocol_id: cp_premises
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Use for the administrative estate serving MBIE award processing. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: administrative_tap_water
           role: "Potable tap water"
           name: "Potable tap water"
@@ -386,7 +405,15 @@ process_inventory:
               collection_protocol_id: cp_premises
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.0045"
+                upper: "0.012"
+                unit: "m³/visit"
+                basis: "For observed uses of a conventional plumbed washroom in the administrative award office outside the funded amenity, assume one 4–9 L flush plus one 0.5–3 L handwash. Multiply by attributed fixture-use counts. Measure actual flush and basin draw and account for clean-up, drinking and other loads separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: dossier_network_exchange
           role: "Packet data transmission service"
           name: "Packet data transmission service"
@@ -426,7 +453,16 @@ process_inventory:
               source_ids:
                 - itu-l1410-2024
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide the attributed residual kWh of the explicitly included award portal and dossier compute boundary by its positive measured residual over the same rack or site and metering period. First remove directly assigned loads. Reconcile measured shared idle and other users using compatible workload and storage accounting. Do not apply facility overhead where the same overhead is included in the parent meter or a purchased service."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: administrative_notebook_asset
           role: "Notebook computer"
           name: "Notebook computer"
@@ -446,7 +482,16 @@ process_inventory:
               source_ids:
                 - itu-l1410-2024
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "For a tagged administrative notebook allocated to award work, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via compatible active service-hours over that notebook’s positive full-life total. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: administrative_office_asset
           role: "Office building"
           name: "Office building"
@@ -512,7 +557,15 @@ process_inventory:
               collection_protocol_id: cp_waste
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For segregated administrative paper discards only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
 allocation_rules:
@@ -770,7 +823,7 @@ data_sources:
     used_for: "ITU-T L.1410 November 2024, §§7.1.5, 7.2.3.5 and 7.3.3.9. Supports relevant ICT use, physical resource boundaries and long-life attribution, without supplying historical programme data."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c2743cd315481bbe9c2c744b9df54f3e882e17b59e27393261936e00887b4dc2"
+  source_sha256: "sha256:2b867dda8adcdf9acc21b797ec235fce52bad693cf8dae5c4317d9f351c9c17e"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6772"
@@ -821,16 +874,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25973"
+    - unit_id: "normative_30383"
       family: "allocation"
       span:
         start:
-          offset: 25973
-          line: 383
+          offset: 30383
+          line: 434
           column: 1
         end:
-          offset: 27950
-          line: 391
+          offset: 32360
+          line: 442
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_stage_link | case and supplier activity | Separate actual case-specific exchanges first. Link any shared shortlist or decision-package work using its evidenced scope. Use case-linked specialist work either as a matching supplier service inventory or as attributable component exchanges. Retain contractor overlaps and any excluded recipient-side project activity in the reconciliation. | mbie-tif-eligibility, eu-pef-2021 |\n| round_capacity_and_all_users | batch assessment, panel room, host and office pools | Use a compatible causal driver for each physical pool. Allocate a physical meeting resource by actual case discussion time where separable, then assign any genuinely common residual using a documented usage driver for every relevant agenda use. Use all actual users in each matching pool, including failed or ineligible cases, general work, other programmes and open dossiers. Keep non-award work in a status ledger. Attach earlier corrective work to the same eventual award only if the lineage and work are established. Assign shared Round 7 overhead only where it genuinely served that case cohort. Leave untied, failed-only and unmatched work in its reported ledger, carry work on open cases forward once, and never impose another round's work on an awarded case. | mbie-tif-applicant-guide, mbie-tif-eligibility, eu-pef-2021, itu-l1410-2024 |\n| durable_administrative_assets | building, endpoints and hosted equipment | Use the attributed case asset use divided by all compatible usable lifetime asset use. Match area-hours for offices and service-hours for relevant devices and servers. Confirm whether hosted services and room hire already include capital, operations, replacement or retirement. Identify life or denominator as a gap when unsupported and report sensitivity to evidence-based assumptions. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -849,12 +902,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25973
-              line: 383
+              offset: 30383
+              line: 434
               column: 1
             end:
-              offset: 26013
-              line: 383
+              offset: 30423
+              line: 434
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -869,16 +922,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38553"
+    - unit_id: "normative_42963"
       family: "validation"
       span:
         start:
-          offset: 38553
-          line: 424
+          offset: 42963
+          line: 475
           column: 1
         end:
-          offset: 39875
-          line: 432
+          offset: 44285
+          line: 483
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| valid_authoritative_case | reference product | Reject an output without a distinct eligible dossier, an operative positive decision by the competent authority and evidence of its first authoritative recording. Reject a panel recommendation, separate campground planning, cash transfer, duplicate publicity or a subsequent grant agreement counted as an approval. | mbie-tif-applicant-guide, mbie-round7-recipients, kaipara-dec-camper |\n| auditable_pool_and_cohort | normalization and physical shares | Reject a per-approval inventory without a traceable positive count for the declared cohort, compatible resource periods and units, or a physical allocation denominator covering all users of each pool. Reconcile duplicate cases, unsuccessful work and unknown balances before using the result. | eu-pef-2021 |\n| actual_administrative_exchanges | inputs and waste | Reject material exchanges without traceable records of authority activity or a scoped supplier inventory. Reject quantities inferred from award value or from funded construction, recipient work or routine amenity operation. Attribute only materially relevant resource use evidenced within the administrative boundary. | mbie-tif-applicant-guide, eu-pef-2021 |\n\n"
       headings:
@@ -897,12 +950,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38553
-              line: 424
+              offset: 42963
+              line: 475
               column: 1
             end:
-              offset: 38575
-              line: 424
+              offset: 42985
+              line: 475
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -973,80 +1026,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_stage_link"
       identity_kind: "explicit"
-      unit_id: "normative_25973"
+      unit_id: "normative_30383"
       source_span:
         start:
-          offset: 26086
-          line: 387
+          offset: 30496
+          line: 438
           column: 1
         end:
-          offset: 26518
-          line: 387
+          offset: 30928
+          line: 438
           column: 433
     - pointer: "/allocation_rules/1"
       rule_id: "round_capacity_and_all_users"
       identity_kind: "explicit"
-      unit_id: "normative_25973"
+      unit_id: "normative_30383"
       source_span:
         start:
-          offset: 26519
-          line: 388
+          offset: 30929
+          line: 439
           column: 1
         end:
-          offset: 27452
-          line: 388
+          offset: 31862
+          line: 439
           column: 934
     - pointer: "/allocation_rules/2"
       rule_id: "durable_administrative_assets"
       identity_kind: "explicit"
-      unit_id: "normative_25973"
+      unit_id: "normative_30383"
       source_span:
         start:
-          offset: 27453
-          line: 389
+          offset: 31863
+          line: 440
           column: 1
         end:
-          offset: 27948
-          line: 389
+          offset: 32358
+          line: 440
           column: 496
     - pointer: "/validation_rules/0"
       rule_id: "valid_authoritative_case"
       identity_kind: "explicit"
-      unit_id: "normative_38553"
+      unit_id: "normative_42963"
       source_span:
         start:
-          offset: 38648
-          line: 428
+          offset: 43058
+          line: 479
           column: 1
         end:
-          offset: 39084
-          line: 428
+          offset: 43494
+          line: 479
           column: 437
     - pointer: "/validation_rules/1"
       rule_id: "auditable_pool_and_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_38553"
+      unit_id: "normative_42963"
       source_span:
         start:
-          offset: 39085
-          line: 429
+          offset: 43495
+          line: 480
           column: 1
         end:
-          offset: 39458
-          line: 429
+          offset: 43868
+          line: 480
           column: 374
     - pointer: "/validation_rules/2"
       rule_id: "actual_administrative_exchanges"
       identity_kind: "explicit"
-      unit_id: "normative_38553"
+      unit_id: "normative_42963"
       source_span:
         start:
-          offset: 39459
-          line: 430
+          offset: 43869
+          line: 481
           column: 1
         end:
-          offset: 39873
-          line: 430
+          offset: 44283
+          line: 481
           column: 415
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1075,27 +1128,27 @@ normative_context:
           column: 204
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25973"
+      unit_id: "normative_30383"
       source_span:
         start:
-          offset: 25973
-          line: 383
+          offset: 30383
+          line: 434
           column: 1
         end:
-          offset: 26013
-          line: 383
+          offset: 30423
+          line: 434
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38553"
+      unit_id: "normative_42963"
       source_span:
         start:
-          offset: 38553
-          line: 424
+          offset: 42963
+          line: 475
           column: 1
         end:
-          offset: 38575
-          line: 424
+          offset: 42985
+          line: 475
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1104,5 +1157,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c2743cd315481bbe9c2c744b9df54f3e882e17b59e27393261936e00887b4dc2"
-  generated_content_sha256: "sha256:3f210fb6c45a81d076293623a3a8ea8fd888abd6e508e0d0cc79c14eee2c8e2e"
+    sha256: "sha256:2b867dda8adcdf9acc21b797ec235fce52bad693cf8dae5c4317d9f351c9c17e"
+  generated_content_sha256: "sha256:153c356e1d4c39e0fd49d9145a277cf9619cebf3f990d7e39a1e628c7ae029ee"

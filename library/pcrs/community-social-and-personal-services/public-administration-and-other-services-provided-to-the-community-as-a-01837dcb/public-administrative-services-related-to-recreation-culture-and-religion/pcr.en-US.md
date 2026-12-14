@@ -331,7 +331,7 @@ Where the scheme controls a petrol vehicle and actual fuel is available for a le
   - Lower: 4
   - Upper: 16
   - Unit: L/100 vehicle-km
-  - Basis: For the scheme-operated compact or mid-size conventional petrol inspection car, assume 25–6.25 vehicle-km/L for ordinary moving operation, equivalent to 4–16 L per 100 actual vehicle-km. Use matching fuel and odometer records and account for idle fuel, cold operation and deadhead in observed route totals. Apply to neither purchased transport nor electric legs.
+  - Basis: For the scheme-operated compact or mid-size conventional petrol inspection car, assume 6.25–25 vehicle-km/L for ordinary moving operation, equivalent to 4–16 L per 100 actual vehicle-km. Use matching fuel and odometer records and account for idle fuel, cold operation and deadhead in observed route totals. Apply to neither purchased transport nor electric legs.
   - Basis kind: Transport service (`transport_service`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
@@ -354,7 +354,7 @@ Where the scheme controls a diesel vehicle and actual fuel is available for a le
   - Lower: 3.5
   - Upper: 14
   - Unit: L/100 vehicle-km
-  - Basis: For a scheme-operated compact or mid-size conventional diesel inspection car in ordinary moving operation, assume approximately 28.6–7.14 km/L, equivalent to about 3.5–14 L per 100 actual vehicle-km. Verify class, duty cycle and fuel from matched route records and account for idle fuel separately where it is not included.
+  - Basis: For a scheme-operated compact or mid-size conventional diesel inspection car in ordinary moving operation, assume approximately 7.14–28.6 km/L, equivalent to about 3.5–14 L per 100 actual vehicle-km. Verify class, duty cycle and fuel from matched route records and account for idle fuel separately where it is not included.
   - Basis kind: Transport service (`transport_service`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
@@ -571,7 +571,7 @@ Use allocated residual shared building electricity after metered direct workstat
   - Lower: 0
   - Upper: 1
   - Unit: kWh/kWh
-  - Basis: Use for the shared Welsh assessment or panel office circuits. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. Keep power covered by another supplier profile outside both terms.
+  - Basis: Use for the shared Welsh assessment or panel office circuits. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `pef-physical-causality`
@@ -666,7 +666,7 @@ Use the cohort's reconciled lifetime share of laptop manufacturing, maintenance,
   - Lower: 0
   - Upper: 1
   - Unit: item/item
-  - Basis: For tagged assessment laptop stock, divide attributable item-equivalents or apportioned waste mass by positive starting item stock of the same unit. Allocate via active device use in the capacity unit chosen for that device. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
+  - Basis: For tagged assessment laptop stock, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via active device use in the capacity unit chosen for that device. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `pef-physical-causality`
@@ -690,7 +690,7 @@ If controlled and measured, use the lifetime compute-use share attributable to t
   - Lower: 0
   - Upper: 1
   - Unit: item/item
-  - Basis: For a tagged authority-controlled server with separately scoped hosting, divide attributable item-equivalents or apportioned waste mass by positive starting item stock of the same unit. Allocate via comparable compute-use units over that same server’s service life. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
+  - Basis: For a tagged authority-controlled server with separately scoped hosting, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via comparable compute-use units over that same server’s service life. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `pef-physical-causality`
@@ -701,12 +701,12 @@ For material own or leased office space, multiply usable floor area by the attri
 
 - Selected flow: Office building usable floor-space service
 - Flow property / unit: Floor area-time / m²·year
-- Amount rule: Use attributable quantity per reference flow from `cp_assets`.
-- Value mode: `foreground_record`
+- Amount rule: Use `cp_assets` to sum attributable usable floor area times occupied years and divide by the positive cohort reference count. Report the area-time per reference flow.
+- Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
-- Evidence kind: `collected_record`
+- Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `wales-environmental-data-guide`, `pef-physical-causality`
 
@@ -757,7 +757,7 @@ Use measured retired laptop mass and licensed treatment records across the attri
   - Lower: 0
   - Upper: 1
   - Unit: kg/kg
-  - Basis: For one retired assessment laptop whose treatment is outside the asset profile, divide attributable item-equivalents or apportioned waste mass by positive the independently weighed net discard mass of the same unit. Allocate via compatible lifetime device use associated with the tagged discarded unit. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
+  - Basis: For one retired assessment laptop whose treatment is outside the asset profile, divide apportioned waste mass by positive the independently weighed net discard mass of the same unit. Allocate via compatible lifetime device use associated with the tagged discarded unit. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `pef-physical-causality`

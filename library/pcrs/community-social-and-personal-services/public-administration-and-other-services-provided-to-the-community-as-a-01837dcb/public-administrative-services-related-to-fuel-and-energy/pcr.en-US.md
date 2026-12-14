@@ -218,9 +218,9 @@ Record attributable transfer for verified first provision of the decision and gr
 
 ###### Uncoated office printing paper (`first_grant_paper`)
 
-Use only for actual in-boundary print work or evidenced physical provision. Match direct mass or the actual paper format and grammage. Paper in a delivered instrument is not producer waste.
+Use only for actual in-boundary print work or evidenced physical provision. Match direct mass or the actual paper format and grammage. Paper in a delivered instrument is not producer waste. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade.
 
-- Selected flow: Uncoated office printing paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable recorded or calculated quantity from `cp_media` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -230,6 +230,14 @@ Use only for actual in-boundary print work or evidenced physical provision. Matc
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `ofgem-licence-guide-2026`, `eu-pef-2021`
+- Range: Provisional dry A4 sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: For first Ofgem grant printing only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Black printer toner (`licence_print_toner`)
 
@@ -281,6 +289,14 @@ Treat only measured paper waste from the document production pool as waste. Reco
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `eu-pef-2021`
+- Range: Provisional dry A4 sheet mass
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: For discarded grant-office prints only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Licensing physical, platform and capital support (`shared_support`)
 
@@ -302,6 +318,15 @@ Use direct meters or an eligible occupied workplace pool with verified relevant 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_workplace`
 - Sources: `ofgem-accounts-2025-26`, `eu-pef-2021`
+- Range: Allocated residual share of a matched electricity meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Use for occupied Ofgem workplace circuits excluding separately supplied hosting. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Delivered district heat (`office_district_heat`)
 
@@ -317,6 +342,15 @@ Use this carrier only if actually supplied to in-scope premises and not embedded
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_workplace`
 - Sources: `ofgem-accounts-2025-26`, `eu-pef-2021`
+- Range: Matched thermal supply subdivision
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: MJ/MJ
+  - Basis: Divide assigned residual purchased delivered heat at the Ofgem delivery meter by positive residual metered supply after subtracting direct assignments at the same meter and over the same delivery period. Check closure among other served spaces and direct assignments, the case cohort and any unassigned residual. Keep separately supplied heat, boiler fuel and electricity in their respective pools.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Potable mains water (`office_mains_water`)
 
@@ -332,6 +366,14 @@ Meter or physically attribute matched occupied office water only. Reconcile dire
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_workplace`
 - Sources: `ofgem-accounts-2025-26`, `eu-pef-2021`
+- Range: Provisional washroom draw per observed visit
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.0045
+  - Upper: 0.012
+  - Unit: m³/visit
+  - Basis: For observed uses of a conventional plumbed washroom in the occupied Ofgem office, assume one 4–9 L flush plus one 0.5–3 L handwash. Multiply by attributed fixture-use counts. Measure actual flush and basin draw and account for clean-up, drinking and other loads separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Hosted virtual compute service (`case_hosted_compute`)
 
@@ -399,9 +441,9 @@ Allocate relevant premises capital by documented occupancy and facility life. Ga
 
 ###### Sanitary wastewater sent to municipal treatment (`office_sanitary_wastewater`)
 
-Use matched measured office wastewater or a reconciled site water balance with consumption and treatment pathways documented. Report only the retained office share.
+Use matched measured office wastewater or a reconciled site water balance with consumption and treatment pathways documented. Report only the retained office share. Use the listed exchange for untreated municipal wastewater at the receiving plant inlet, where that volume and the office discharge can be reconciled. Verify the receiving route, attribute the inlet quantity to the office and count conveyance and treatment once.
 
-- Selected flow: Sanitary wastewater sent to municipal treatment
+- Selected flow: Untreated municipal wastewater influent `41eb8873-6852-40fe-8b5d-b792fe4d4754`
 - Flow property / unit: Volume / m³
 - Amount rule: Attributable recorded or calculated quantity from `cp_workplace` per reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -411,6 +453,15 @@ Use matched measured office wastewater or a reconciled site water balance with c
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_workplace`
 - Sources: `eu-pef-2021`
+- Range: Matched single-outlet sanitary water balance
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: For Ofgem office wastewater routed to the matched receiving works, divide measured sewer flow by positive total liquid input plus documented net storage depletion. Match site, time, physical allocation scope and volumetric conditions. Include all contributing mains and other liquid inputs, and reconcile other outlets, losses and metering uncertainty. At a treatment inlet use only the reconciled site-attributable volume. If the balance cannot close, use individual discharge records.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Discarded office laptop computer (`licensing_retired_laptop`)
 
@@ -426,6 +477,15 @@ Use documented retirement and treatment with the same asset life and compatible 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ofgem-accounts-2025-26`, `eu-pef-2021`
+- Range: Tagged asset ledger reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: item/item
+  - Basis: For a tagged Ofgem laptop recorded as discarded outside the asset profile, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via the positive lifetime driver used for the same notebook’s fabrication share. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ## 7. Allocation and Co-product Handling
 

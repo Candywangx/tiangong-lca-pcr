@@ -293,10 +293,12 @@ process_inventory:
             ranges: []
         - row_id: first_grant_paper
           role: "Uncoated office printing paper"
-          name: "Uncoated office printing paper"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Use only for actual in-boundary print work or evidenced physical provision. Match direct mass or the actual paper format and grammage. Paper in a delivered instrument is not producer waste."
+          description: "Use only for actual in-boundary print work or evidenced physical provision. Match direct mass or the actual paper format and grammage. Paper in a delivered instrument is not producer waste. Use the specified at-plant product for matching uncoated copy stock. Verify the grade and model delivery beyond the plant once. Track other stock separately by its actual grade."
           amount:
             expression: "Attributable recorded or calculated quantity from cp_media per reference flow."
             value_mode: "calculated_value"
@@ -310,7 +312,15 @@ process_inventory:
               source_ids:
                 - ofgem-licence-guide-2026
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For first Ofgem grant printing only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: licence_print_toner
           role: "Black printer toner"
           name: "Black printer toner"
@@ -376,7 +386,15 @@ process_inventory:
               collection_protocol_id: cp_media
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "For discarded grant-office prints only where the actual stock is dry uncoated A4 (210 × 297 mm) and provisional grammage is 70–100 g/m². Multiply by the attributable physical sheet count or evidenced whole-sheet equivalents of cuttings. Weigh actual net mass or use purchase specifications for other sizes and grades. Exclude sheets still stored, delivered or sent to a different waste route from discarded counts."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
   - id: shared_support
@@ -402,7 +420,16 @@ process_inventory:
               source_ids:
                 - ofgem-accounts-2025-26
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Use for occupied Ofgem workplace circuits excluding separately supplied hosting. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: office_district_heat
           role: "Delivered district heat"
           name: "Delivered district heat"
@@ -422,7 +449,16 @@ process_inventory:
               source_ids:
                 - ofgem-accounts-2025-26
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "MJ/MJ"
+                basis: "Divide assigned residual purchased delivered heat at the Ofgem delivery meter by positive residual metered supply after subtracting direct assignments at the same meter and over the same delivery period. Check closure among other served spaces and direct assignments, the case cohort and any unassigned residual. Keep separately supplied heat, boiler fuel and electricity in their respective pools."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: office_mains_water
           role: "Potable mains water"
           name: "Potable mains water"
@@ -442,7 +478,15 @@ process_inventory:
               source_ids:
                 - ofgem-accounts-2025-26
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.0045"
+                upper: "0.012"
+                unit: "m³/visit"
+                basis: "For observed uses of a conventional plumbed washroom in the occupied Ofgem office, assume one 4–9 L flush plus one 0.5–3 L handwash. Multiply by attributed fixture-use counts. Measure actual flush and basin draw and account for clean-up, drinking and other loads separately."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: case_hosted_compute
           role: "Hosted virtual compute service"
           name: "Hosted virtual compute service"
@@ -533,10 +577,12 @@ process_inventory:
       waste:
         - row_id: office_sanitary_wastewater
           role: "Sanitary wastewater sent to municipal treatment"
-          name: "Sanitary wastewater sent to municipal treatment"
+          name: "Untreated municipal wastewater influent"
           flow_type: "waste"
+          flow_ref:
+            uuid: "41eb8873-6852-40fe-8b5d-b792fe4d4754"
           property_unit: "Volume / m³"
-          description: "Use matched measured office wastewater or a reconciled site water balance with consumption and treatment pathways documented. Report only the retained office share."
+          description: "Use matched measured office wastewater or a reconciled site water balance with consumption and treatment pathways documented. Report only the retained office share. Use the listed exchange for untreated municipal wastewater at the receiving plant inlet, where that volume and the office discharge can be reconciled. Verify the receiving route, attribute the inlet quantity to the office and count conveyance and treatment once."
           amount:
             expression: "Attributable recorded or calculated quantity from cp_workplace per reference flow."
             value_mode: "calculated_value"
@@ -549,7 +595,16 @@ process_inventory:
               collection_protocol_id: cp_workplace
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "For Ofgem office wastewater routed to the matched receiving works, divide measured sewer flow by positive total liquid input plus documented net storage depletion. Match site, time, physical allocation scope and volumetric conditions. Include all contributing mains and other liquid inputs, and reconcile other outlets, losses and metering uncertainty. At a treatment inlet use only the reconciled site-attributable volume. If the balance cannot close, use individual discharge records."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: licensing_retired_laptop
           role: "Discarded office laptop computer"
           name: "Discarded office laptop computer"
@@ -569,7 +624,16 @@ process_inventory:
               source_ids:
                 - ofgem-accounts-2025-26
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "For a tagged Ofgem laptop recorded as discarded outside the asset profile, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via the positive lifetime driver used for the same notebook’s fabrication share. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       elementary:
         []
 allocation_rules:
@@ -813,7 +877,7 @@ data_sources:
     used_for: "ITU-T L.1410, edition 11/2024, §§7.2.3.5 and 7.3.3.9. ICT equipment, network and service coverage."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e5c62f0092d3b0feda54e701b81be1b4bc5794dba63b69df2815625c14acbdb7"
+  source_sha256: "sha256:4ba94873495197601681baf039d6cdf05d2765acc0f4276754293b4d344e89d9"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6083"
@@ -864,16 +928,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28047"
+    - unit_id: "normative_33459"
       family: "allocation"
       span:
         start:
-          offset: 28047
-          line: 430
+          offset: 33459
+          line: 490
           column: 1
         end:
-          offset: 30410
-          line: 439
+          offset: 35822
+          line: 499
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| licence_scope_split | shared or combined applications | Separate distinct licence types, legally distinct grants and separately metered work by actual record before allocating. Attribute common intake or cross-supplier support to the shipper licence only on an evidenced physical workload basis, keeping all actual users. Fees, licence pages and corporate ownership confer no default weights. Where the gas shipper portion cannot be isolated, declare the limitation and do not assert an equivalent eligible inventory. | gas-act-section-7a, ofgem-licence-guide-2026, eu-pef-2021 |\n| shared_physical_pool | office, case platforms, contracted assessment or dispatch | Allocate a resource total Q using Q × x / X for compatible actual case driver x and a positive total X covering all users of the same resource, period and unit. Subdivide before allocation. Include compatible use by other licence types and by refused, withdrawn, incomplete and other zero-output cases. Keep unassigned resource, idle capacity and any unsupported share visible. Reconcile the whole pool before taking the eligible share. | eu-pef-2021, itu-l1410-2024 |\n| capital_and_disposal | relevant equipment and premises | Attribute actual manufacture, maintenance, replacement and end-of-life profiles over a single matching asset life. Record case or cohort use and the same compatible user measure across the full life, including shared or unassigned capacity. Operating resources and disposal may be booked separately only when omitted from the corresponding supplier or capital profile. | eu-pef-2021, itu-l1410-2024 |\n| closed_cohort | different dates and non-output cases | Maintain linked opening, newly received, completed first deliveries, closed without delivery and closing open dossiers. Do not redirect direct case burden to an unrelated first delivery or to a later licence. Retain non-delivering work in a separate reconciliation and include it in a declared closed-cohort service burden only if the work belongs to that population and is not counted elsewhere. Close or carry forward work using dated evidence for the same lineage. If no eligible delivery exists, report quantities with no defined per-licence result. | ofgem-licence-guide-2026, eu-pef-2021 |\n\n"
       headings:
@@ -892,12 +956,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28047
-              line: 430
+              offset: 33459
+              line: 490
               column: 1
             end:
-              offset: 28087
-              line: 430
+              offset: 33499
+              line: 490
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -912,16 +976,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38856"
+    - unit_id: "normative_44268"
       family: "validation"
       span:
         start:
-          offset: 38856
-          line: 470
+          offset: 44268
+          line: 530
           column: 1
         end:
-          offset: 40015
-          line: 478
+          offset: 45427
+          line: 538
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_lineage | reference output | Confirm one delivered original section 7A(2) shipper licence. A public grant notice is evidence of grant, and by itself does not qualify as a first applicant delivery. Retain grant and delivery dates as separate fields. | gas-act-section-7a, gas-act-section-7b, ofgem-ep-grant-2025, ofgem-grant-web-2025, ofgem-licence-guide-2026 |\n| validate_route | case stages and physical activity | Align cases to the historical procedure and correct licence family. Require traceable case-end evidence and qualifying actual process activities. Reject applicant supply, physical gas/network operation and post-grant administration from the service scope. | unsd-cpc-3-2025, ofgem-licence-guide-2026, gas-act-section-7a |\n| validate_pool | inventory and comparison | Require compatible scope, complete beneficiary set, reproducible cohort attribution and nonzero documented divisors. Resolve flow identities for validated dataset use. Report all material coverage gaps separately from confirmed absence. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -940,12 +1004,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38856
-              line: 470
+              offset: 44268
+              line: 530
               column: 1
             end:
-              offset: 38878
-              line: 470
+              offset: 44290
+              line: 530
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1016,93 +1080,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "licence_scope_split"
       identity_kind: "explicit"
-      unit_id: "normative_28047"
+      unit_id: "normative_33459"
       source_span:
         start:
-          offset: 28160
-          line: 434
+          offset: 33572
+          line: 494
           column: 1
         end:
-          offset: 28741
-          line: 434
+          offset: 34153
+          line: 494
           column: 582
     - pointer: "/allocation_rules/1"
       rule_id: "shared_physical_pool"
       identity_kind: "explicit"
-      unit_id: "normative_28047"
+      unit_id: "normative_33459"
       source_span:
         start:
-          offset: 28742
-          line: 435
+          offset: 34154
+          line: 495
           column: 1
         end:
-          offset: 29295
-          line: 435
+          offset: 34707
+          line: 495
           column: 554
     - pointer: "/allocation_rules/2"
       rule_id: "capital_and_disposal"
       identity_kind: "explicit"
-      unit_id: "normative_28047"
+      unit_id: "normative_33459"
       source_span:
         start:
-          offset: 29296
-          line: 436
+          offset: 34708
+          line: 496
           column: 1
         end:
-          offset: 29755
-          line: 436
+          offset: 35167
+          line: 496
           column: 460
     - pointer: "/allocation_rules/3"
       rule_id: "closed_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_28047"
+      unit_id: "normative_33459"
       source_span:
         start:
-          offset: 29756
-          line: 437
+          offset: 35168
+          line: 497
           column: 1
         end:
-          offset: 30408
-          line: 437
+          offset: 35820
+          line: 497
           column: 653
     - pointer: "/validation_rules/0"
       rule_id: "validate_lineage"
       identity_kind: "explicit"
-      unit_id: "normative_38856"
+      unit_id: "normative_44268"
       source_span:
         start:
-          offset: 38951
-          line: 474
+          offset: 44363
+          line: 534
           column: 1
         end:
-          offset: 39322
-          line: 474
+          offset: 44734
+          line: 534
           column: 372
     - pointer: "/validation_rules/1"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_38856"
+      unit_id: "normative_44268"
       source_span:
         start:
-          offset: 39323
-          line: 475
+          offset: 44735
+          line: 535
           column: 1
         end:
-          offset: 39699
-          line: 475
+          offset: 45111
+          line: 535
           column: 377
     - pointer: "/validation_rules/2"
       rule_id: "validate_pool"
       identity_kind: "explicit"
-      unit_id: "normative_38856"
+      unit_id: "normative_44268"
       source_span:
         start:
-          offset: 39700
-          line: 476
+          offset: 45112
+          line: 536
           column: 1
         end:
-          offset: 40013
-          line: 476
+          offset: 45425
+          line: 536
           column: 314
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1131,27 +1195,27 @@ normative_context:
           column: 208
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28047"
+      unit_id: "normative_33459"
       source_span:
         start:
-          offset: 28047
-          line: 430
+          offset: 33459
+          line: 490
           column: 1
         end:
-          offset: 28087
-          line: 430
+          offset: 33499
+          line: 490
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38856"
+      unit_id: "normative_44268"
       source_span:
         start:
-          offset: 38856
-          line: 470
+          offset: 44268
+          line: 530
           column: 1
         end:
-          offset: 38878
-          line: 470
+          offset: 44290
+          line: 530
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1160,5 +1224,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e5c62f0092d3b0feda54e701b81be1b4bc5794dba63b69df2815625c14acbdb7"
-  generated_content_sha256: "sha256:913d0a25cdd9f4c21c0c51de552c4e2dfca52a5ab6b60ddace4e73847b7335d3"
+    sha256: "sha256:4ba94873495197601681baf039d6cdf05d2765acc0f4276754293b4d344e89d9"
+  generated_content_sha256: "sha256:eea438a537383806131fb9b86213b126c7ed83f957676846d1e78213c51e12ba"

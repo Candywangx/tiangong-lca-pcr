@@ -457,7 +457,7 @@ process_inventory:
                 lower: "4"
                 upper: "16"
                 unit: "L/100 vehicle-km"
-                basis: "For the scheme-operated compact or mid-size conventional petrol inspection car, assume 25–6.25 vehicle-km/L for ordinary moving operation, equivalent to 4–16 L per 100 actual vehicle-km. Use matching fuel and odometer records and account for idle fuel, cold operation and deadhead in observed route totals. Apply to neither purchased transport nor electric legs."
+                basis: "For the scheme-operated compact or mid-size conventional petrol inspection car, assume 6.25–25 vehicle-km/L for ordinary moving operation, equivalent to 4–16 L per 100 actual vehicle-km. Use matching fuel and odometer records and account for idle fuel, cold operation and deadhead in observed route totals. Apply to neither purchased transport nor electric legs."
                 basis_kind: "transport_service"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
@@ -485,7 +485,7 @@ process_inventory:
                 lower: "3.5"
                 upper: "14"
                 unit: "L/100 vehicle-km"
-                basis: "For a scheme-operated compact or mid-size conventional diesel inspection car in ordinary moving operation, assume approximately 28.6–7.14 km/L, equivalent to about 3.5–14 L per 100 actual vehicle-km. Verify class, duty cycle and fuel from matched route records and account for idle fuel separately where it is not included."
+                basis: "For a scheme-operated compact or mid-size conventional diesel inspection car in ordinary moving operation, assume approximately 7.14–28.6 km/L, equivalent to about 3.5–14 L per 100 actual vehicle-km. Verify class, duty cycle and fuel from matched route records and account for idle fuel separately where it is not included."
                 basis_kind: "transport_service"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
@@ -770,7 +770,7 @@ process_inventory:
                 lower: "0"
                 upper: "1"
                 unit: "kWh/kWh"
-                basis: "Use for the shared Welsh assessment or panel office circuits. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. Keep power covered by another supplier profile outside both terms."
+                basis: "Use for the shared Welsh assessment or panel office circuits. Divide the assigned residual kWh by positive independently metered parent kWh after subtracting every directly assigned kWh on those same circuits and intervals. Reconcile assigned uses plus idle or unassigned residual to the parent within metering uncertainty. When a bundled supplier profile already covers a load inside the parent meter, deduct its matched submeter quantity once. Otherwise confirm that the supplier load is outside the meter boundary."
                 basis_kind: "process_output"
                 evidence_kind: "method_formula"
                 source_ids:
@@ -885,7 +885,7 @@ process_inventory:
                 lower: "0"
                 upper: "1"
                 unit: "item/item"
-                basis: "For tagged assessment laptop stock, divide attributable item-equivalents or apportioned waste mass by positive starting item stock of the same unit. Allocate via active device use in the capacity unit chosen for that device. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis: "For tagged assessment laptop stock, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via active device use in the capacity unit chosen for that device. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
                 basis_kind: "process_output"
                 evidence_kind: "method_formula"
                 source_ids:
@@ -914,7 +914,7 @@ process_inventory:
                 lower: "0"
                 upper: "1"
                 unit: "item/item"
-                basis: "For a tagged authority-controlled server with separately scoped hosting, divide attributable item-equivalents or apportioned waste mass by positive starting item stock of the same unit. Allocate via comparable compute-use units over that same server’s service life. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis: "For a tagged authority-controlled server with separately scoped hosting, divide attributable item-equivalents by positive starting item stock of the same unit. Allocate via comparable compute-use units over that same server’s service life. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
                 basis_kind: "process_output"
                 evidence_kind: "method_formula"
                 source_ids:
@@ -926,14 +926,14 @@ process_inventory:
           property_unit: "Floor area-time / m²·year"
           description: "For material own or leased office space, multiply usable floor area by the attributable occupied time and sum the resulting m²·years. When office space is represented as an area-time service, record the observed area-time directly. The service already uses m²·years as its reference unit. If the available profile represents whole-building capital instead, use the capital route and report m²-equivalents or the apportioned lifecycle exchanges in their original units. Choose one representation and reconcile its coverage with utilities, rental and hosting services."
           amount:
-            expression: "Use attributable quantity per reference flow from cp_assets."
-            value_mode: "foreground_record"
+            expression: "Use cp_assets to sum attributable usable floor area times occupied years and divide by the positive cohort reference count. Report the area-time per reference flow."
+            value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
               text: "per reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "collected_record"
+              kind: "calculated_from_collection"
               collection_protocol_id: cp_assets
               source_ids:
                 - wales-environmental-data-guide
@@ -1000,7 +1000,7 @@ process_inventory:
                 lower: "0"
                 upper: "1"
                 unit: "kg/kg"
-                basis: "For one retired assessment laptop whose treatment is outside the asset profile, divide attributable item-equivalents or apportioned waste mass by positive the independently weighed net discard mass of the same unit. Allocate via compatible lifetime device use associated with the tagged discarded unit. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
+                basis: "For one retired assessment laptop whose treatment is outside the asset profile, divide apportioned waste mass by positive the independently weighed net discard mass of the same unit. Allocate via compatible lifetime device use associated with the tagged discarded unit. Reconcile assigned shares, other documented uses and any residual, with each asset or treatment handover booked once. A reused unit remains in the service ledger until its verified retirement."
                 basis_kind: "process_output"
                 evidence_kind: "method_formula"
                 source_ids:
@@ -1292,7 +1292,7 @@ data_sources:
     used_for: "CO₂ factor uncertainty for matched fuel and combustion categories on a net calorific value basis."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ddcc8d76858527f5adbe2e0f388fcbdef7cd63fc81d25ac95a10a7dceafd9c3c"
+  source_sha256: "sha256:47705a638aed93199d7fc3e7463b2a1cdf9021854d17ed1b7206b070f52d5749"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6179"
@@ -1343,15 +1343,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50055"
+    - unit_id: "normative_50210"
       family: "allocation"
       span:
         start:
-          offset: 50055
+          offset: 50210
           line: 791
           column: 1
         end:
-          offset: 53493
+          offset: 53648
           line: 801
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_cohort | Cohort denominator and traceable application history | Group entrants by a declared intake window, authority and declared route. Include all same-service initial entries after receipt, including entries ultimately closed without an eligible delivered notice. Let their attributable qualifying work or unsuccessful pursuit remain in that cohort. Trace repeat submissions to the same venue using prior case keys and dates. No duplicate output for revised submissions, corrected letters, duplicated channels, deferred panel reappearances or a subsequently issued certificate. A later genuinely different venue is assessed separately. | uk-first-application, pef-physical-causality |\n| a_group | One group file and multiple venues | When group policy or a national operator's service-wide evidence is reviewed centrally, identify the activity once, link each venue actually receiving it and allocate the common part by documented compatible record review or support workload. Keep each venue's site visit and specific review direct. Retain both in-scope and other actual beneficiaries in the driver denominator. For each counted venue, match the group decision’s award scope and the dated first-notice evidence to that venue. | uk-first-application, pef-physical-causality |\n| a_panel | Committee and supporting shared resources | Assign logged venue-specific reading, moderation and discussion directly where possible. Subdivide fixed meeting time, room demand and platform use wherever supported. Allocate the remaining common activity by compatible minutes or other documented physical demand across every actual case and purpose in that pool, including deferrals, unsuccessful cases, later returns, provisional reviews and cases from other jurisdictions if present. Allocate one shared leg or trip once to its actual purposes before allocating to cases. Pay, grant amounts or count of favorable decisions are unsuitable driver substitutes. | uk-first-application, welsh-assessment-procurement, pef-physical-causality |\n| a_relation | Utility, device and supplier pools | Where direct measurements are absent, connect the pool to its underlying use. Use occupied area-time for HVAC or office allocations where supported, device usage for terminals, and measurable compute/storage/network drivers for hosted work. Treat an outsourced package as the reporting basis or subdivide by supplier records. Shared resource denominator covers its full measuring window and all physical uses, without output eligibility restriction. Reconcile direct allocations, residual shares and any measured idle/unassigned residual to the original total. | wales-environmental-data-guide, pef-physical-causality |\n| a_assets | Asset life and office area-time | For an office area-time service, use one usable floor-area and period definition and reconcile studied, other and unoccupied uses to the available area-time during that period. For capital stock or full asset lifecycle inventory, define a positive compatible total useful-life driver and reconcile cohort, other uses, supported future use and explicit residual. Register replacement, maintenance, renovation, transfer, retirement and collection once when observed. Disclose unsupported service life or material residuals and review completeness. | pef-physical-causality |\n\n"
@@ -1371,11 +1371,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50055
+              offset: 50210
               line: 791
               column: 1
             end:
-              offset: 50095
+              offset: 50250
               line: 791
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1391,15 +1391,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_65918"
+    - unit_id: "normative_66073"
       family: "validation"
       span:
         start:
-          offset: 65918
+          offset: 66073
           line: 831
           column: 1
         end:
-          offset: 68170
+          offset: 68325
           line: 840
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_identity | Output gate | Verify one venue identifier, eligibility link, dated application receipt and documented completion against the applicable 2018 Standard. Match that venue to the scope of the final Full Accreditation decision and dated dispatch or portal evidence of its first official notification. If documentary evidence conflicts, hold the output count until reconciled. Use the public register and recipient announcements as corroboration of accreditation status. | uk-first-application, wales-accreditation-register |\n| v_counts | Cohort closure | Reject duplicate venue-level outputs, or a numerator compiled from a different intake cohort or route. Count exactly zero for unsuccessful or unresolved outcomes. Reconcile closure or carry-forward for every initial application, including activities before and after a pending year boundary. A cohort with no positive outputs can report burdens only and must not report a per-reference inventory. | uk-first-application, pef-physical-causality |\n| v_resource | Physical closure | Reject negative residuals, nonpositive shared driver totals for allocated activities, duplicated supplier inputs, mismatched driver units and unsupported zero trip or supplier values. Reconcile office space service on the recorded area-time basis and verify that the capital route closes on its compatible lifetime driver and native inventory units. Reject conversion of m²-equivalents to m²·years by relabelling and simultaneous booking of the same office service and capital stock. Record material unresolved allocations. A negative or unknown amount remains unresolved rather than being substituted by zero. | wales-environmental-data-guide, pef-physical-causality |\n| v_modes | Casework comparability | Verify report and data marking the assessment and panel modes as actually delivered. Report evidence for a desk/onsite mix if applicable and disclose strata, hours, trip coverage and providers separately. Reassess applicability if the case follows a revised procedure, is a return, or offers an unverified partial or positive status surrogate. | uk-site-visit-protocol, uk-2026-transition-announcement |\n\n"
@@ -1419,11 +1419,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 65918
+              offset: 66073
               line: 831
               column: 1
             end:
-              offset: 65940
+              offset: 66095
               line: 831
               column: 23
           text: "## 9. Validation Rules"
@@ -1521,118 +1521,118 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_50055"
+      unit_id: "normative_50210"
       source_span:
         start:
-          offset: 50168
+          offset: 50323
           line: 795
           column: 1
         end:
-          offset: 50860
+          offset: 51015
           line: 795
           column: 693
     - pointer: "/allocation_rules/1"
       rule_id: "a_group"
       identity_kind: "explicit"
-      unit_id: "normative_50055"
+      unit_id: "normative_50210"
       source_span:
         start:
-          offset: 50861
+          offset: 51016
           line: 796
           column: 1
         end:
-          offset: 51451
+          offset: 51606
           line: 796
           column: 591
     - pointer: "/allocation_rules/2"
       rule_id: "a_panel"
       identity_kind: "explicit"
-      unit_id: "normative_50055"
+      unit_id: "normative_50210"
       source_span:
         start:
-          offset: 51452
+          offset: 51607
           line: 797
           column: 1
         end:
-          offset: 52199
+          offset: 52354
           line: 797
           column: 748
     - pointer: "/allocation_rules/3"
       rule_id: "a_relation"
       identity_kind: "explicit"
-      unit_id: "normative_50055"
+      unit_id: "normative_50210"
       source_span:
         start:
-          offset: 52200
+          offset: 52355
           line: 798
           column: 1
         end:
-          offset: 52871
+          offset: 53026
           line: 798
           column: 672
     - pointer: "/allocation_rules/4"
       rule_id: "a_assets"
       identity_kind: "explicit"
-      unit_id: "normative_50055"
+      unit_id: "normative_50210"
       source_span:
         start:
-          offset: 52872
+          offset: 53027
           line: 799
           column: 1
         end:
-          offset: 53491
+          offset: 53646
           line: 799
           column: 620
     - pointer: "/validation_rules/0"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_65918"
+      unit_id: "normative_66073"
       source_span:
         start:
-          offset: 66013
+          offset: 66168
           line: 835
           column: 1
         end:
-          offset: 66547
+          offset: 66702
           line: 835
           column: 535
     - pointer: "/validation_rules/1"
       rule_id: "v_counts"
       identity_kind: "explicit"
-      unit_id: "normative_65918"
+      unit_id: "normative_66073"
       source_span:
         start:
-          offset: 66548
+          offset: 66703
           line: 836
           column: 1
         end:
-          offset: 67023
+          offset: 67178
           line: 836
           column: 476
     - pointer: "/validation_rules/2"
       rule_id: "v_resource"
       identity_kind: "explicit"
-      unit_id: "normative_65918"
+      unit_id: "normative_66073"
       source_span:
         start:
-          offset: 67024
+          offset: 67179
           line: 837
           column: 1
         end:
-          offset: 67727
+          offset: 67882
           line: 837
           column: 704
     - pointer: "/validation_rules/3"
       rule_id: "v_modes"
       identity_kind: "explicit"
-      unit_id: "normative_65918"
+      unit_id: "normative_66073"
       source_span:
         start:
-          offset: 67728
+          offset: 67883
           line: 838
           column: 1
         end:
-          offset: 68168
+          offset: 68323
           line: 838
           column: 441
   diagnostics:
@@ -1662,26 +1662,26 @@ normative_context:
           column: 162
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50055"
+      unit_id: "normative_50210"
       source_span:
         start:
-          offset: 50055
+          offset: 50210
           line: 791
           column: 1
         end:
-          offset: 50095
+          offset: 50250
           line: 791
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_65918"
+      unit_id: "normative_66073"
       source_span:
         start:
-          offset: 65918
+          offset: 66073
           line: 831
           column: 1
         end:
-          offset: 65940
+          offset: 66095
           line: 831
           column: 23
 projection_metadata:
@@ -1691,5 +1691,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ddcc8d76858527f5adbe2e0f388fcbdef7cd63fc81d25ac95a10a7dceafd9c3c"
-  generated_content_sha256: "sha256:15fb7717c6fe826de80ba4f765d552b4bcb29a6bc89fd2b4b229bef0a0b07064"
+    sha256: "sha256:47705a638aed93199d7fc3e7463b2a1cdf9021854d17ed1b7206b070f52d5749"
+  generated_content_sha256: "sha256:d96c807d0c3d40faebe9a817e6b7ec73b9f7021906bf7ca8799d4d2f96bf6e4d"
