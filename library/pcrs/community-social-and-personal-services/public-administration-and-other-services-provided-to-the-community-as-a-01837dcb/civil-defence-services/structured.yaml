@@ -197,7 +197,16 @@ process_inventory:
               source_ids:
                 - nema-exercise-guideline
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "h/h"
+                basis: "Actual room-hours within eligible national-core sessions divided by positive independently evidenced hours supplied under the same booking for the same room. Reconcile amendments, unused time and other users; check each room before summing any quantities."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: exercise_passenger_flight
           role: "Domestic passenger air transport"
           name: "Domestic passenger air transport"
@@ -228,7 +237,7 @@ process_inventory:
           name: "Completed NEMA Tier 4 natural-hazard civil defence core exercise"
           flow_type: "product"
           property_unit: "Count / item"
-          description: "Record one verified completed core event for the identified national exercise. Link all actual delivery sessions without duplicating the reference product."
+          description: "Record one verified completed core event for the identified national exercise. Link all actual delivery sessions without duplicating the reference product. Exactly one item per verified distinct coordinated national core exercise completed. Multiple regions, days and linked preparation or closure activities remain connected to that output."
           amount:
             expression: "1 item"
             value_mode: "foreground_record"
@@ -307,10 +316,12 @@ process_inventory:
       product:
         - row_id: exercise_office_copy_paper
           role: "Uncoated office copy paper"
-          name: "Uncoated office copy paper"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Count actual paper consumed by exercise planning, delivery or first closure. Weigh or calculate from the observed sheet count, area and grammage. Distinguish paper retained, used and discarded."
+          description: "Count actual paper consumed by exercise planning, delivery or first closure. Weigh or calculate from the observed sheet count, area and grammage. Distinguish paper retained, used and discarded. Use the specified at-plant supply flow for verified uncoated copy stock measured in kg. Account for delivery beyond the plant once when needed. Record other grades separately."
           amount:
             expression: "Attributable quantity calculated from cp_media per reference flow."
             value_mode: "calculated_value"
@@ -323,7 +334,15 @@ process_inventory:
               collection_protocol_id: cp_media
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per whole sheet of confirmed plain uncoated copy stock. Multiply by measured attributable net sheet consumption with actual grade and size; log spoilage without counting discarded stock as a second material input. The provisional conversion multiplies 0.210 × 0.297 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
         - row_id: provider_office_electricity
           role: "Provider office grid electricity"
           name: "Provider office grid electricity"
@@ -342,7 +361,16 @@ process_inventory:
               collection_protocol_id: cp_venue
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Exercise-attributed office and venue electricity kWh divided by the positive residual kWh of the shared occupied offices and venues with assigned exercise activity. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: exercise_venue_tap_water
           role: "Potable tap water"
           name: "Potable tap water"
@@ -361,7 +389,16 @@ process_inventory:
               collection_protocol_id: cp_venue
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "Exercise-attributed distinct venue water m3 divided by the positive residual m3 of the venue potable water meter during the eligible event use window. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: exercise_host_electricity
           role: "Data centre grid electricity"
           name: "Data centre grid electricity"
@@ -381,7 +418,16 @@ process_inventory:
               source_ids:
                 - itu-l1410-2024
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Electricity allocated to observed linked exercise workload kWh divided by the positive residual kWh of the independently metered shared platform zone serving the identified exercise. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
         - row_id: exercise_data_transmission
           role: "Packet data transmission service"
           name: "Packet data transmission service"
@@ -421,7 +467,16 @@ process_inventory:
               source_ids:
                 - itu-l1410-2024
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "h/h"
+                basis: "Divide device-hours actually linked to eligible exercise stages for one identified exercise notebook by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
         - row_id: exercise_office_building
           role: "Administrative office building"
           name: "Administrative office building"
@@ -487,7 +542,15 @@ process_inventory:
               collection_protocol_id: cp_media
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.00436"
+                upper: "0.00624"
+                unit: "kg/sheet"
+                basis: "Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.210 × 0.297 m by 70–100 g/m²."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
 allocation_rules:
@@ -734,7 +797,7 @@ data_sources:
     used_for: "ITU-T Recommendation L.1410 November 2024 §§7.1.5, 7.2.3.5 and 7.3.3.9. ICT use, matching service boundaries and lifetime attribution. No event-specific communications or energy is determined."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:df3e215175b3a2300ef1d35e3a4fbe1e7280aa3cfa9c9ddf364c07a3d34d9a75"
+  source_sha256: "sha256:206e6f2ec4bd23ba535b8160eef482e24189e7c04dd22cec730af6782171ca9a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6833"
@@ -785,16 +848,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25209"
+    - unit_id: "normative_29870"
       family: "allocation"
       span:
         start:
-          offset: 25209
-          line: 368
+          offset: 29870
+          line: 429
           column: 1
         end:
-          offset: 26817
-          line: 376
+          offset: 31478
+          line: 437
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| trace_actual_roles | provider and participant roles | Assign actual resource uses to the organiser, commissioned supplier, delegated host or other in-scope participation role once. Trace dedicated work to the event first. Retain separate actor and supplier scopes so that duplicate agency reporting or a bundled venue or ICT inventory does not add the same resource twice. | nema-exercise-guideline, eu-pef-2021 |\n| common_resource_users | facility, transport, communications and administrative support | Allocate residual shared physical support by a causal driver with matching time, unit, service and participating users. Include every benefiting use, such as other programme events, general agency work and failed, rescheduled or undelivered exercises, in the relevant pool denominator. Keep failed or unassigned work in the status ledger. Include earlier retries only when demonstrably part of the same event lineage, and carry confirmed open work forward once. | eu-pef-2021, itu-l1410-2024 |\n| asset_lifetime_boundary | facility and equipment capital | Use comparable attributable area-hours over all usable lifetime area-hours for an administrative building. Use attributable service-hours over all compatible lifetime service-hours for endpoints or servers. Include capital, replacement and retirement once on the appropriate scope. Keep any unresolved asset-use basis explicit and test sensitivity to documented alternative service-life assumptions. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -813,12 +876,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25209
-              line: 368
+              offset: 29870
+              line: 429
               column: 1
             end:
-              offset: 25249
-              line: 368
+              offset: 29910
+              line: 429
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -833,16 +896,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36941"
+    - unit_id: "normative_41602"
       family: "validation"
       span:
         start:
-          offset: 36941
-          line: 409
+          offset: 41602
+          line: 470
           column: 1
         end:
-          offset: 37990
-          line: 417
+          offset: 42651
+          line: 478
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| one_national_event | reference count | Require a completed Tier 4 national core exercise for the defined organizer and natural-hazard scope. Reject separate counts for days, hosts, courses, supporting phases, attendance or debriefs. | nema-annual-2024-25, otago-cdem-2026, unsd-cpc-3-2025 |\n| quantified_real_use | physical inventory | Require measured or adequately evidenced exercise resource use. Reject simulated physical quantities, resources for real emergency response, and estimates inferred solely from an earlier exercise or unverified headcounts. | nema-exercise-guideline, rangitikei-annual-2025-26, eu-pef-2021 |\n| reconcile_coverage | case chronology and shared burdens | Reject normalization if documented phases or physical units mismatch, relevant pool users are omitted, allocations overlap or the eligible count is nonpositive. Disclose gaps in closure or resource evidence. | nema-exercise-guideline, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -861,12 +924,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36941
-              line: 409
+              offset: 41602
+              line: 470
               column: 1
             end:
-              offset: 36963
-              line: 409
+              offset: 41624
+              line: 470
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -937,80 +1000,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "trace_actual_roles"
       identity_kind: "explicit"
-      unit_id: "normative_25209"
+      unit_id: "normative_29870"
       source_span:
         start:
-          offset: 25322
-          line: 372
+          offset: 29983
+          line: 433
           column: 1
         end:
-          offset: 25737
-          line: 372
+          offset: 30398
+          line: 433
           column: 416
     - pointer: "/allocation_rules/1"
       rule_id: "common_resource_users"
       identity_kind: "explicit"
-      unit_id: "normative_25209"
+      unit_id: "normative_29870"
       source_span:
         start:
-          offset: 25738
-          line: 373
+          offset: 30399
+          line: 434
           column: 1
         end:
-          offset: 26322
-          line: 373
+          offset: 30983
+          line: 434
           column: 585
     - pointer: "/allocation_rules/2"
       rule_id: "asset_lifetime_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_25209"
+      unit_id: "normative_29870"
       source_span:
         start:
-          offset: 26323
-          line: 374
+          offset: 30984
+          line: 435
           column: 1
         end:
-          offset: 26815
-          line: 374
+          offset: 31476
+          line: 435
           column: 493
     - pointer: "/validation_rules/0"
       rule_id: "one_national_event"
       identity_kind: "explicit"
-      unit_id: "normative_36941"
+      unit_id: "normative_41602"
       source_span:
         start:
-          offset: 37036
-          line: 413
+          offset: 41697
+          line: 474
           column: 1
         end:
-          offset: 37328
-          line: 413
+          offset: 41989
+          line: 474
           column: 293
     - pointer: "/validation_rules/1"
       rule_id: "quantified_real_use"
       identity_kind: "explicit"
-      unit_id: "normative_36941"
+      unit_id: "normative_41602"
       source_span:
         start:
-          offset: 37329
-          line: 414
+          offset: 41990
+          line: 475
           column: 1
         end:
-          offset: 37663
-          line: 414
+          offset: 42324
+          line: 475
           column: 335
     - pointer: "/validation_rules/2"
       rule_id: "reconcile_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_36941"
+      unit_id: "normative_41602"
       source_span:
         start:
-          offset: 37664
-          line: 415
+          offset: 42325
+          line: 476
           column: 1
         end:
-          offset: 37988
-          line: 415
+          offset: 42649
+          line: 476
           column: 325
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1039,27 +1102,27 @@ normative_context:
           column: 241
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25209"
+      unit_id: "normative_29870"
       source_span:
         start:
-          offset: 25209
-          line: 368
+          offset: 29870
+          line: 429
           column: 1
         end:
-          offset: 25249
-          line: 368
+          offset: 29910
+          line: 429
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36941"
+      unit_id: "normative_41602"
       source_span:
         start:
-          offset: 36941
-          line: 409
+          offset: 41602
+          line: 470
           column: 1
         end:
-          offset: 36963
-          line: 409
+          offset: 41624
+          line: 470
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1068,5 +1131,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:df3e215175b3a2300ef1d35e3a4fbe1e7280aa3cfa9c9ddf364c07a3d34d9a75"
-  generated_content_sha256: "sha256:15d950aa6989625eb8a85a0392ab03710322b1a557611a87a76f46ae387dbc56"
+    sha256: "sha256:206e6f2ec4bd23ba535b8160eef482e24189e7c04dd22cec730af6782171ca9a"
+  generated_content_sha256: "sha256:0c4d08e99ec00485107e4b45e07c605e2ccf77073a413db34248d2fe93234fa9"

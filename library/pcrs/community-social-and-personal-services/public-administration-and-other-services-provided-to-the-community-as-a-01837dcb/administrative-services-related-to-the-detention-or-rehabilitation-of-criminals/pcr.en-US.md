@@ -138,7 +138,7 @@ Match the same admission dossier on first receipt for central case planning. Rou
 
 ###### Prepared initial Correctional Plan review dossier (`case_preapproval_plan_dossier`)
 
-Transfer one case-linked plan review package after documented preparation and consultation. Keep early drafts linked to the same initial version lineage.
+Transfer one case-linked plan review package after documented preparation and consultation. Keep early drafts linked to the same initial version lineage. Count one linked initial reviewed plan package per distinct authoritative case lineage where this specific stage is evidenced as reached. Deduplicate amendments, re-uploads and repeat transmissions. Keep distinct cases without a final output; this stage identity does not constrain their cohort total per final output.
 
 - Selected flow: Prepared initial Correctional Plan review dossier
 - Flow property / unit: Number of items / item
@@ -266,6 +266,15 @@ Only use when this service is externally purchased and linked to case consultati
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_meeting`
 - Sources: `csc-directive-705-6`, `csc-sustainable-development-report`, `eu-pef-2021`
+- Range: Contracted room occupancy attribution check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m²·h/m²·h
+  - Basis: Actual contracted area-hours attributed to eligible initial-plan consultation or review divided by positive area-hours of the same shared room hire after removing excluded bookings and directly assigned portions. Use a compatible floor-area convention and mutually exclusive room intervals or disjoint spatial shares where concurrent users occupy the room.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Grid electricity delivered to office space serving initial plan casework (`initial_plan_office_grid_electricity`)
 
@@ -281,6 +290,15 @@ Allocate actual measured electricity for recorded office activity under the corr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `csc-sustainable-development-report`, `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Office electricity attributed to initial plan work by eligible operated area-hours or measured use kWh divided by the positive residual kWh of the separately defined casework office meter, excluding residential detention and unrelated services. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Metered municipal drinking water supplied to casework office space (`initial_plan_office_water`)
 
@@ -296,6 +314,15 @@ Allocate verified supply volume actually serving offices. Require the site's obs
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `csc-sustainable-development-report`, `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: Potable office water attributed to initial plan work m³ divided by the positive residual m³ of the separately verified potable office-supply meter, excluding detention space. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Uncoated A4 office paper used for initial plan case records (`plan_a4_working_paper`)
 
@@ -326,6 +353,14 @@ Verify actual printer route and attributable consumed toner mass after separatin
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `csc-sustainable-development-report`, `eu-pef-2021`
+- Range: Provisional dry black toner per monochrome impression
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 2e-05
+  - Upper: 0.0002
+  - Unit: kg/impression
+  - Basis: Per actually printed side of standard monochrome office text near rated cartridge coverage. The provisional calculation divides 60–200 g net dry toner by 1,000–3,000 printed sides. Check net consumable and actual yields for the device and exclude cartridge housing. Observe reprints separately from delivered pages.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Supplied fixed-network voice calling for actual initial plan casework (`initial_plan_office_voice`)
 
@@ -356,6 +391,15 @@ Measure the hosted workload only if this way of delivery is used. State whether 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ict`
 - Sources: `csc-case-management-evaluation`, `itu-l1410-2024`
+- Range: Hosted compute workload reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: vCPU·h/vCPU·h
+  - Basis: Divide vCPU-hours logged for initial Correctional Plan workloads by positive independently recorded all-user vCPU-hours on that same provider billing pool and interval, using the same execution or reservation definition for both. Exclude separately metered pools and reconcile all other workloads and the unassigned remainder.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
 
 ###### Hosted record storage service for case file through first plan availability (`initial_plan_storage`)
 
@@ -450,10 +494,18 @@ Distinguish retained administrative files and discarded paper. Count this recycl
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `csc-sustainable-development-report`, `eu-pef-2021`
+- Range: Provisional mass per verified plain office sheet
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00436
+  - Upper: 0.00624
+  - Unit: kg/sheet
+  - Basis: Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.210 × 0.297 m by 70–100 g/m².
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Waste laptop computer delivered for documented electronics treatment (`initial_plan_retired_laptop`)
 
-Only attribute an electronics waste treatment stage when the equipment and disposal path are observed or traceably specified. Exclude life stages already included in the device or provider dataset.
+Link each retired laptop or counted homogeneous batch to the verified electronics treatment route. Record net kg of the hardware delivered to the receiving treatment boundary, with packaging tare deducted. Include installed parts as delivered and record separately routed accessories or components separately. Allocate the compatible net mass once using the documented case share of asset use. If a separately declared prospective scenario is used, substantiate net mass for the same device configuration and match the evidenced receiving route. Keep unresolved mass or route explicit.
 
 - Selected flow: Waste laptop computer delivered for documented electronics treatment
 - Flow property / unit: Mass / kg
@@ -489,7 +541,7 @@ Only attribute an electronics waste treatment stage when the equipment and dispo
 | cp_site | plan_support | Administrative sites' electricity and municipal water | Site utility and administrative occupancy or job log | Meter period, kWh and supply type/volume, all measured mixed users/areas, time-of-use and physical workload, building and utilities boundaries including unrelated institution work | Resolve dedicated office or metered room use and shared building pools from matching periods. Report full relevant usage basis and method to distinguish other occupants and detention operations. Measure linked office water only with verified source and attributable usage. Leave material inseparable loads unresolved. | kWh; m³; m²·h | Each observed in-scope event or reconciled reporting interval | Matching actual resource reporting and administrative use interval | Relevant CSC office or actual directed supplier premise, by compatible data region | per reference flow | Meter and occupancy reconciliation with observed CSC activity and stage coverage |
 | cp_media | plan_support | Actual case document carrier and office waste | Issue/return stock log, consumed material or print records and offsite disposition | Actual route, material and retained version; sheets, gram weight and area or measured mass, toner consumed, duplicate use, retained/waste split, actual recipient and destination | Reconcile all physically issued and consumed media with returned stock, retained records and actual discarded categories. Report treatment only where evidenced, otherwise separate disposal destination or unresolved gap. Distinguish printing and media quantity without recording plan contents. | sheet; kg | Each observed in-scope event or reconciled reporting interval | Actual media and collection during preparation and first availability | Authorized office print/media operations and observed waste receiver | per reference flow | Carrier records plus physical stock and waste-route evidence |
 | cp_ict | plan_support | Separate actual case processing, data retention and communications services | Masked operational transaction telemetry and carrier/provider scope records | Stage and workload token, actual compute time, storage size/time, transmission bytes and fixed-line minutes, provider stages and regions, physical all-users and idle/active loads | Use aggregate workload/time and verify route and marginal or shared resources. Reconcile all current users and idle capacity and split case storage and actual communication under disjoint provider or site datasets. Exclude stored personal details and any control architecture from the public evidence and environmental model. | vCPU·h; GB·h; GB; min | Each observed in-scope event or reconciled reporting interval | Observed linked ICT use and storage to first authorized access | Actual internal office or region-specific contracted supplier | per reference flow | Disjoint provider stage declaration and audited activity/pool totals |
-| cp_assets | plan_support | Complete-life office equipment and premises purposes | Asset register with use and treatment records | Asset type and owner, manufacture, useful life, case/all use and idle, other operations, replacement and upkeep, disposal treatment and mass with stage limits | Use traced actual device workload or appropriate occupancy/space across all users and full life. Reconcile ownership and membership of purchased ICT or venue stages. Attribute manufacture, in-use stages, replacement, upkeep and treatment once, using observed or justified expected asset life and disposal assumptions. | item; m²; m²·h; use-hour; kg | Each observed in-scope event or reconciled reporting interval | Actual gate usage in numerator and documented complete useful life in denominator | Observed office asset holder, equipment supplier and receiving treatment stage | per reference flow | Asset use with observed or justified useful life work records and treatment provenance |
+| cp_assets | plan_support | Complete-life office equipment and premises purposes | Asset register with use and treatment records | Asset type and owner, manufacture, useful life, case/all use and idle, other operations, replacement and upkeep, disposal treatment and mass with stage limits | Use traced actual device workload or appropriate occupancy/space across all users and full life. Reconcile ownership and membership of purchased ICT or venue stages. Attribute manufacture, in-use stages, replacement, upkeep and treatment once, using observed or justified expected asset life and disposal assumptions. For retired laptops, record device configuration or batch and item count, net kg with the tare measurement, and the corresponding treatment receipt or traceable configuration and receiving-route evidence for a declared scenario. | item; m²; m²·h; use-hour; kg | Each observed in-scope event or reconciled reporting interval | Actual gate usage in numerator and documented complete useful life in denominator | Observed office asset holder, equipment supplier and receiving treatment stage | per reference flow | Asset use with observed or justified useful life work records and treatment provenance |
 
 ### Calculation Rules
 

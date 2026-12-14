@@ -210,6 +210,15 @@ For actual externally supplied scanning use measured scanned images/pages and li
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `edd-document-management-2024`, `edd-di-claim-process`, `eu-pef-2021`
+- Range: Accepted scan delivery reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: page/page
+  - Basis: Divide attributable delivered page count for scanning commissioned for initial State Plan DI casework by the positive total delivered pages of the same invoiced or accepted scan batch, with the same interpretation of a page for both. Deduplicate retransmissions and keep chargeable attempts and provider equipment scope separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Uncoated US letter-size office paper for actual DI work and notices (`initial_di_document_paper`)
 
@@ -240,6 +249,14 @@ Record evidence of actual printing and attributable toner consumed. Exclude casi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `edd-document-management-2024`, `eu-pef-2021`
+- Range: Provisional dry black toner per monochrome impression
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 2e-05
+  - Upper: 0.0002
+  - Unit: kg/impression
+  - Basis: Per actually printed side of standard monochrome office text near rated cartridge coverage. The provisional calculation divides 60–200 g net dry toner by 1,000–3,000 printed sides. Check net consumable and actual yields for the device and exclude cartridge housing. Observe reprints separately from delivered pages.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Unissued paper benefit check stock for a documented initial DI payment (`initial_di_check_stock`)
 
@@ -360,6 +377,15 @@ Meter observed in-scope site load and attribute its relevant physical share by m
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `edd-document-management-2024`, `eu-pef-2021`, `itu-l1410-2024`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Electricity attributed to initial DI from eligible shared site operations kWh divided by the positive residual kWh of the verified State Plan DI site meter over the workload interval. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Hosted virtual compute time for the initial DI claim workflow (`initial_di_hosted_case_processing`)
 
@@ -469,10 +495,18 @@ Distinguish retained documents, actual discards and receiving treatment. Only us
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `edd-document-management-2024`, `eu-pef-2021`
+- Range: Provisional mass per verified plain office sheet
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0.00422
+  - Upper: 0.00604
+  - Unit: kg/sheet
+  - Basis: Per dry whole-sheet equivalent of identified plain office stock in the recorded discard stream. Use actual tared weight for mixed grades, altered moisture, attachments or other material, and verify the receiving route separately. The provisional conversion multiplies 0.2159 × 0.2794 m by 70–100 g/m².
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Waste office laptop delivered for evidenced electronics treatment (`initial_di_laptop_retirement`)
 
-Allocate applicable disjoint end-of-life quantity with actual treatment record or a traceably applicable life-use scenario. Keep production and treatment scopes separate from purchased services.
+Link each retired laptop or counted homogeneous batch to the verified electronics treatment route. Record net kg of the hardware delivered to the receiving treatment boundary, with packaging tare deducted. Include installed parts as delivered and record separately routed accessories or components separately. Allocate the compatible net mass once using the documented case share of asset use. If a separately declared prospective scenario is used, substantiate net mass for the same device configuration and match the evidenced receiving route. Keep unresolved mass or route explicit.
 
 - Selected flow: Waste office laptop delivered for evidenced electronics treatment
 - Flow property / unit: Mass / kg
@@ -508,7 +542,7 @@ Allocate applicable disjoint end-of-life quantity with actual treatment record o
 | cp_contact | first_payment_support | Attributable authority or supplier contact workload | Masked actual contact event and supplier acceptance records | Role, contact type and channel, actual duration or ordered interpretation mode, date and intake/evidence verification gate, overlap provider boundaries | Record actual case-specific clarification work separately from a claimant's baseline contact, healthcare or later service. If a telephone platform already includes contracted administration or interpretation time, retain only disjoint physical exchanges and never retain personally identifying data. | min; task-hour | Each observed case event or reconciled interval | Actual up-to-execution casework contact period | Actual EDD or directed operator communicating region | per reference flow | Accepted role-appropriate service record and measured contact work |
 | cp_site | first_payment_support | Metered DI administration facility shares | Utility and physical space/workload measurements by site | Location, facility role and scope, kWh interval, dedicated or shared area and time, other operators and programmes, actual meter or allocation assignment, idle or baseload | Reconcile measured total site load and documented dedicated quantities. Use measured all-user work-space occupation or matched time/load to partition DI support. Confirm applicable grid and full period. Do not count provider-embedded utility or unlinked facility functions. | kWh; m²·h | Each observed case event or reconciled interval | Matching real meter and actual work periods | Actual EDD case facility and supplier-owned spaces as applicable | per reference flow | Meter and reconcilable physical basis for complete relevant occupancy |
 | cp_ict | first_payment_support | In-scope hosted and stored case information workflow | Service inventory and observed case workload/activity telemetry | Authority/referral role, authorised provider and actual geographic/technical scope, measured compute and storage-time, shared platform stages including active and idle usage and all served programmes, distinct payment processor scope | Confirm actual local work or external hosting and allocate observed activity by comparable real workloads. Separate externally supplied payment, scan or telephony from platform and record stock. Keep later claim maintenance, downstream payment activity and access details outside. Match geographic dataset and phases. | vCPU·h; GB·h; page | Each observed case event or reconciled interval | Observed first-claim handling and first-payment preparation intervals | Site-specific EDD activity and actual provider operating region | per reference flow | Directly collected or provider-confirmed workload and complete shared physical scope |
-| cp_assets | first_payment_support | Disjoint whole-life office, document equipment and treatment | Equipment operation, maintenance, ownership and treatment records | Asset identification by type, observed utilization, service life and complete use, other-purpose usage and idle share, manufacturer/owner and actual treatment stage or applicable scenario | Allocate actual evidence-backed equipment activity for each separate life stage across all users and relevant life. Match physical unit and stage coverage for operator, facility and supplier procurement. A first-paid claim count does not replace physical full-life data. Do not include an asset already within a purchased provider inventory. | item; use-hour; kg | Each observed case event or reconciled interval | Actual linked use; full documented lifetime for capital attribution | Observed asset owner, supplier and treatment provider regions | per reference flow | Asset use and full-life basis, replacement and treatment coverage map |
+| cp_assets | first_payment_support | Disjoint whole-life office, document equipment and treatment | Equipment operation, maintenance, ownership and treatment records | Asset identification by type, observed utilization, service life and complete use, other-purpose usage and idle share, manufacturer/owner and actual treatment stage or applicable scenario | Allocate actual evidence-backed equipment activity for each separate life stage across all users and relevant life. Match physical unit and stage coverage for operator, facility and supplier procurement. A first-paid claim count does not replace physical full-life data. Do not include an asset already within a purchased provider inventory. For retired laptops, record device configuration or batch and item count, net kg with the tare measurement, and the corresponding treatment receipt or traceable configuration and receiving-route evidence for a declared scenario. | item; use-hour; kg | Each observed case event or reconciled interval | Actual linked use; full documented lifetime for capital attribution | Observed asset owner, supplier and treatment provider regions | per reference flow | Asset use and full-life basis, replacement and treatment coverage map |
 
 ### Calculation Rules
 

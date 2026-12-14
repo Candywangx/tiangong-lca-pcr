@@ -146,6 +146,15 @@ Use actual provider fossil diesel consumed when evidenced. Match aggregate fuel 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fleet`
 - Sources: `epa-ghg-hub-2024`, `eu-pef-2021`
+- Range: Shared diesel volume stock reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: L/L
+  - Basis: Case-linked litres attributed from a shared fossil diesel stock divided by the positive unassigned litres actually consumed from that same stock and period, after netting opening stock, receipts, closing stock, transfers, measured non-combustion losses and separately assigned withdrawals. Match temperature basis and fuel grade. Keep the remaining vehicle uses and unexplained differences visible.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Grid electricity for vehicle charging (`provider_fleet_charging`)
 
@@ -161,6 +170,15 @@ If actual fleet charging is traceable, use metered delivered electricity and doc
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fleet`
 - Sources: `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Charging electricity assigned to the actual response at the same delivery point after other separately assigned withdrawals kWh divided by the positive residual kWh of an independently metered aggregate of compatible charger output during observed charge-to-use records. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Potable tap water for fire response (`actual_response_tap_water`)
 
@@ -176,6 +194,15 @@ Use actual measured FDNY-attributable municipal potable water used for the respo
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_response_water`
 - Sources: `eu-pef-2021`, `nyc-fy2024-definitions`
+- Range: Metered municipal response water share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m3/m3
+  - Basis: Divide the response-attributed municipal potable draw by the positive metered supplied volume at the same connection and interval after removing separately logged draws. Use only where the provider draw is reconciled against this common supply, with losses and unassigned volume disclosed.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 #### Outputs
 
@@ -183,7 +210,7 @@ Use actual measured FDNY-attributable municipal potable water used for the respo
 
 ###### Carbon dioxide, fossil to air (`direct_fleet_fossil_co2`)
 
-This exchange records fossil CO₂ to air from in-scope provider vehicle combustion. Use measured emissions or actual fuel consumed and a compatible factor. For each other applicable emission, check whether a complete provider process already covers it, a separate elementary exchange is required, or evidence establishes inapplicability. Check at least CH₄ and N₂O and assess other relevant combustion emissions within the study scope. Separate upstream supply from direct combustion and avoid duplicate coverage. Keep releases from the affected property outside the provider inventory. Use the selected Tiangong flow when the inventory supports classifying the release as emissions to air, unspecified. Where the case records substantiate a more specific air compartment, select and document the corresponding verified Tiangong flow for the produced dataset.
+This exchange records fossil CO₂ to air from in-scope provider vehicle combustion. Use measured emissions or actual fuel consumed and a compatible factor. For each other applicable emission, check whether a complete provider process already covers it, a separate elementary exchange is required, or evidence establishes inapplicability. Check at least CH₄ and N₂O and assess other relevant combustion emissions within the study scope. Separate upstream supply from direct combustion and avoid duplicate coverage. Keep releases from the affected property outside the provider inventory. Use the selected Tiangong flow when the inventory supports classifying the release as a direct release to non-long-term air with no supported finer compartment. Where the case records substantiate a more specific air compartment, select and document the corresponding verified Tiangong flow for the produced dataset.
 
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
@@ -195,6 +222,15 @@ This exchange records fossil CO₂ to air from in-scope provider vehicle combust
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fleet`
 - Sources: `epa-ghg-hub-2024`, `eu-pef-2021`
+- Range: On-road fossil diesel CO₂ factor uncertainty
+  - Range role: Uncertainty interval (`uncertainty_range`)
+  - Lower: 72600
+  - Upper: 74800
+  - Unit: kg/TJ
+  - Basis: Per TJ net calorific value of verified fossil gas/diesel oil actually combusted in applicable provider road vehicles, from IPCC 2006 Volume 2 Table 3.2.1. Multiply by independently established compatible fossil fuel energy only when applying that method; use more specific compatible measured or supplier data where available. Separate electricity, non-fossil blend components, other fuels and other release compartments.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-2006`
 
 ##### Product flows
 
@@ -248,6 +284,15 @@ Record actual metered potable water used in separate response-linked equipment o
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_clean`
 - Sources: `eu-pef-2021`
+- Range: Matched cleaning-batch potable water share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m3/m3
+  - Basis: Divide the case-linked cleaning potable water by the positive separately measured all-use cleaning batch total. Use only where the batch meter covers the same potable water as the linked cleaning work. Track other cases, exclude separately supplied cleaning and keep total volume and differences.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Liquid laundry detergent (`measured_laundry_detergent`)
 
@@ -282,6 +327,15 @@ Measure only a verified collected equipment cleaning wastewater stream and its r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_clean`
 - Sources: `eu-pef-2021`
+- Range: Collected cleaning effluent share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m3/m3
+  - Basis: Divide attributed m³ by the positive total collected washwater volume from the same batch at the same boundary. Measure volume directly or divide net effluent mass in kg after container tare by verified density in kg/m³ for that effluent under matching measurement conditions. Preserve volumes from other jobs and any unexplained balance. Keep the treatment receipt and reconcile any conveyance losses or added water separately.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ##### Product flows
 
@@ -320,6 +374,15 @@ Use an actual metered scope of administrative and readiness functions. Separate 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_station`
 - Sources: `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Station electricity attributed to the documented response after removing fleet charging on that meter kWh divided by the positive residual kWh of the station electricity meter with documented administrative or readiness scope. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Potable tap water for station operation (`station_tap_water`)
 
@@ -335,6 +398,15 @@ Use a compatible facility boundary and occupancy basis for actual metered statio
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_station`
 - Sources: `eu-pef-2021`
+- Range: Allocated quantity against the reconciled parent meter
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m3/m3
+  - Basis: Station water attributed to the eligible station functions after removing separately recorded response and wash draws on the same meter m3 divided by the positive residual m3 of the matched station potable supply meter. Subtract all separately assigned draws on that same parent meter and period first. Preserve the other compatible shares and the unassigned quantity and close the residual balance within measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Packet data transmission service (`provider_network_use`)
 
@@ -350,6 +422,15 @@ Measure only actual in-scope aggregated digital administrative case service, and
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_digital`
 - Sources: `itu-l1410-2024`, `eu-pef-2021`
+- Range: Case data against compatible aggregated network transfer
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: GB/GB
+  - Basis: Divide actual case-associated transferred decimal GB by positive aggregate decimal GB for the same network provider service boundary, interval, directions and byte-count convention. Include other cases and uncategorized traffic in the balance. Where provider traffic counters cannot describe the scoped aggregate, leave the amount unresolved.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `itu-l1410-2024`
 
 ###### Diesel fire service road vehicle (`fire_response_vehicle_capital`)
 
@@ -365,6 +446,15 @@ Use a matching actual in-scope vehicle asset profile for manufacture and lifetim
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `eu-pef-2021`
+- Range: Per-asset lifetime attribution reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: h/h
+  - Basis: Divide case-linked operating hours, if hours are the compatible lifetime basis for one verified provider vehicle by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Fire station building (`station_building_capital`)
 
@@ -395,6 +485,15 @@ Include the actually used reusable clothing asset with compatible lifetime use e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `eu-pef-2021`
+- Range: Per-asset lifetime attribution reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: wear-cycle/wear-cycle
+  - Basis: Divide attributable wear cycles using the same cycle definition for one verified reusable jacket by positive whole-life use of the same asset, with the same unit and boundaries and all users covered. Apply the fraction to that one asset and sum across covered assets.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ## 7. Allocation and Co-product Handling
 
@@ -414,7 +513,7 @@ Include the actually used reusable clothing asset with compatible lifetime use e
 | cp_fleet | public_fire_response | Measured vehicle energy and direct provider combustion | Aggregate fuel or charging and environmental record | De-identified case linkage, actual fuel consumed and blend, vehicle category and applicable model-year group, measured charging boundary, measured activity in the factor unit, factor source and period, and provider coverage per emission | Reconcile actual fuel or charging and any use-pool allocation against stock and the aligned period. Match evidence and factor bases to each combustion emission. Use vehicle activity separately only when required by the factor or a validated allocation driver. Retain aggregate evidence and suppress vehicle movements and operational details in public outputs. | L, kWh, kg per emission and the documented factor or driver unit | Each evidenced response-linked measure or actual metered resource interval | Actual response-linked fleet use through closure | Scoped FDNY or contracted fleet aggregate | per reference flow | Meter, reconciled fuel consumption, matched activity and factor or measured emissions, and per-emission coverage record |
 | cp_response_water | public_fire_response | Confirmed actual provider water use | De-identified facility or response consumption and supplier records | Event key, water source class, actual volume, meter or attributable draw, separately known losses and provider coverage | Use metered or otherwise directly evidenced final provider volume and record actual source classification for the selected water flow. Distinguish the other response and utility draws in the same balance and retain unknowns. | m3 | Each recorded actual supply interval | Actual response scope through closure | FDNY and participating utility aggregate | per reference flow | Verified volume and source evidence |
 | cp_close | closure_record | Definitive eligible incident closure | FDNY case closure and confirming linkage | De-identified incident key, final status, known reopenings, recorded closure precedence, actual response record and classification confirmation | Associate the endorsed closure record with the same authoritative final case ID. Verify eligible response separately. Keep known retrospective reopening or duplicate correction in the same linkage, and hold unresolved closure outside measured reference outputs. | item and event dates | Each closure and identified record revision | Completed response through final recorded closure | FDNY or authorised equivalent response record | per reference flow | Recorded closure matched to performed eligible fire work |
-| cp_clean | closure_record | Attributable cleaning and collected wastewater | Actual job, material measurement and treatment records | Event and allocated batch, actual separately measured water and detergent, mass of dry cleaned material if measured, waste origin and documented wastewater volume and receipt coverage | Link actual eligible cleaning provider activities and separately measured real washing to the closed response where supported. Use a matching supplier service or its input exchanges, not both. Measure collected wastewater and trace treatment without inferring unobserved runoff or pollutant composition. | m3, kg and actual service units | Each evidenced use and treatment batch | Case activity before final closure and verified receiving-treatment boundary | FDNY or documented contracted cleaning and treatment | per reference flow | Meter, material issue, provider scope and treatment receipt |
+| cp_clean | closure_record | Attributable cleaning and collected wastewater | Actual job, material measurement and treatment records | Event and allocated batch, actual separately measured water and detergent, mass of dry cleaned material if measured, waste origin and documented wastewater volume and receipt coverage | Link actual eligible cleaning provider activities and separately measured real washing to the closed response where supported. Use a matching supplier service or its input exchanges, not both. Measure collected wastewater and trace treatment without inferring unobserved runoff or pollutant composition. Record measured volume or the tare, net effluent mass and verified density used for the volume conversion. | m3, kg and actual service units | Each evidenced use and treatment batch | Case activity before final closure and verified receiving-treatment boundary | FDNY or documented contracted cleaning and treatment | per reference flow | Meter, material issue, provider scope and treatment receipt |
 | cp_station | station_and_capital | Station operation and common readiness | Aggregated utility meter and facility-usage ledger | Station-scope meter total kWh or m3, interval, relevant served use class, total and assigned compatible driver, measured electric fleet charging already inside, shared readiness boundary | Separate verified actual duty use from baseline station scope. Quantify to the actual permitted meter boundary and choose causal drivers that can cover all beneficiaries. Match readiness to other FDNY uses and avoid duplication of separately measured incident resources. | kWh, m3 and compatible measure of use | Each eligible facility meter window | Operating and readiness windows matched to study cohort | Aggregated FDNY administration and supporting facilities | per reference flow | Evidence of submeter or meter scope, verified all-use measures and credited exclusions |
 | cp_digital | station_and_capital | Actual aggregate administrative data exchange | Operator usage ledger and system boundary | Provider service category, aggregate actual traffic or compatible physical workload, matched total traffic, service period and embedded provider area, duplicated system scopes | Use measured attributable digital activity with compatible supplier boundary. Convert observed bytes to decimal GB dividing by 10^9 as applicable. Use aggregated anonymized quantities, no physical or logical communications arrangement details. | GB and matched usage-driver units | Each evidenced use period | Eligible incident response and administrative closure windows | FDNY or verified compliant provider aggregate | per reference flow | Usage ledger and temporary or shared coverage evidence |
 | cp_assets | station_and_capital | Relevant buildings, fleet assets and reusable equipment | Provider asset and use records with non-sensitive aggregation | Asset category and unit, supported physical use metric, stock entry and retirement, compatible lifetime actual use denominator, attributable use and maintenance scope | Match actual case-linked activity and any shared beneficial readiness to covered provider assets. Derive compatible lifetime use and attributable service shares. Check for embedded life cycle in contracted profiles. Do not identify assets or locations in shared output. | item, m2, h, m2 h or verified use cycles | Asset register or documented period | Full relevant life cycles and assigned incident windows | FDNY or covered supplier aggregate | per reference flow | Asset record and documented life/use basis and exclusions |
@@ -469,3 +568,4 @@ Include the actually used reusable clothing asset with compatible lifetime use e
 | epa-ghg-hub-2024 | method_factor | https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf | US EPA Emission Factors for Greenhouse Gas Inventories, 5 June 2024, PDF p. 2 Table 2 and p. 3 Tables 4–5. Table 2 supports fuel-specific tank-to-wheel CO₂ quantities. Table 4 expresses on-road diesel and alternative-fuel CH₄ and N₂O per vehicle-mile and Table 5 lists non-road bases per gallon. Apply only to an evidenced compatible fuel, vehicle category, geography, period and denominator. The tables cover direct combustion. |
 | eu-pef-2021 | method_factor | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | Recommendation (EU) 2021/2279 Annex I §§4.4.3–4.5 for actual physical transport, major assets and allocation with compatible measures. |
 | itu-l1410-2024 | standard | https://www.itu.int/rec/T-REC-L.1410-202411-I/en | Recommendation ITU-T L.1410, November 2024, §§7.1.5, 7.2.3.5 and 7.3.3.9, general ICT resource, lifetime and compatible physical allocation principles. Supplies no incident observations or response metrics. |
+| ipcc-energy-2006 | method_factor | https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf | IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Table 3.2.1 (printed p. 3.16). Published direct fossil CO₂ factor uncertainty for applicable road gas/diesel oil, per TJ net calorific value. |
