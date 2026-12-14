@@ -27,14 +27,14 @@ system_boundary:
         - fujian-trade
     - rule_id: factory_gate
       applies_to: "Production"
-      rule: "Include receipt, handling, setup, final assembly, checks, attributable idle time, failed attempts, rework, any actual packing and handback. Exclude upstream fabrication, external carriage, subsequent use, post-acceptance repair and off-site treatment. Record internal waste handling up to actual transfer."
+      rule: "Include receipt, handling, setup, final assembly, checks, attributable idle time, failed attempts, rework, any actual packing and handback. Exclude upstream fabrication, external carriage, subsequent use, post-acceptance repair and off-site treatment. Record internal waste handling up to actual transfer. Use only applicable cards. Record every additional part, utility, package, residual and direct resource withdrawal individually. Track usable returns by part and lot. Separate direct releases by substance and compartment. Attribute off-site treatment emissions to treatment. Prove absence from the bill, shop records and waste survey. Keep missing measurements open."
       source_ids:
         - casio-line
         - sharp-design
         - ilcd-2010
     - rule_id: configuration
       applies_to: "Physical inputs"
-      rule: "Select one documented architecture per lot. Require both board and display on the separate route or one processor-bearing display on the integrated route. Never charge a constituent already inside a received assembly. Check the cell against the model revision."
+      rule: "Select one documented architecture per lot. Require both board and display on the separate route or one processor-bearing display on the integrated route. Never charge a constituent already inside a received assembly. Check the cell against the model revision. Require dry final assembly with an LCD, integral keypad, two plastic case halves and an installed button cell. An order including wet cleaning falls outside this scope."
       source_ids:
         - sharp-design
         - sharp-cells
@@ -113,7 +113,7 @@ process_inventory:
           flow_ref:
             uuid: "19e4057c-9e0d-5f65-a453-3b31d6396865"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Separate route only. Match the received, tested surface-mount board to the lot. Exclude bare boards and any display fitted later."
+          description: "Separate route only. For this at-plant production mix require evidence of solder paste printing, component placement, reflow soldering and testing for the received boards. Match the lot, exclude bare boards and displays fitted later, and record other or unverified routes separately without this identity."
           amount:
             expression: "Net mass of boards received / N."
             value_mode: "calculated_value"
@@ -368,7 +368,7 @@ process_inventory:
           flow_ref:
             uuid: "19e4057c-9e0d-5f65-a453-3b31d6396865"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "On the separate route record unused, serviceable boards actually returned. Preserve lot identity and exclude them from consumed supply."
+          description: "On the separate route record only unused, serviceable boards actually returned from a lot verified for the same at-plant production mix of solder paste printing, component placement, reflow soldering and testing. Exclude returns from consumed supply. Record other or unverified routes separately without this identity."
           amount:
             expression: "Net mass of usable boards returned / N."
             value_mode: "calculated_value"
@@ -546,7 +546,7 @@ dataset_production:
       frequency: "Each release and settlement"
       temporal_coverage: "Entire order through reconciliation"
       site_scope: "Factory gate"
-      aggregation_rule: "Net mass of accepted handbacks / accepted items of the same configuration"
+      aggregation_rule: "Count unique accepted physical handbacks of the same configuration as N after reversals. Require N > 0. Report assembly_service as N/N = 1 item and calculator_out as accepted net kg/N."
       quality_evidence: "Signed agreement, test sheet, payment reference, dispatch and recipient acknowledgment"
     - protocol_id: cp_exits
       process_id: "calculator_order"
@@ -691,7 +691,7 @@ data_sources:
     used_for: "Collection, balance checks, subdivision and physical causality. Lot controls and the meter calculation are specific to this PCR"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:50c3fa10f4c064325ae5993502b36a37dfc0d1059c3a6a5c0a92f78aaf97ad48"
+  source_sha256: "sha256:964f1839ce3ab4c9476aad30e6dcec5ef766ace3e07c3770153584c216119279"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5771"
@@ -702,10 +702,10 @@ normative_context:
           line: 57
           column: 1
         end:
-          offset: 8251
+          offset: 8787
           line: 76
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt at the assembly site of identified customer-owned prepared calculator parts under a conversion order. |\n| starting_condition_role | Opens custody and activity accounting. Record prior component production separately. |\n| product_classification_scope | Only the declared subset of fee-paid office machinery manufacturing on inputs owned by others, ending at first accepted factory handback. |\n| recursive_input_rule | Keep same-lot transfers, rework and retests inside the process. Do not purchase the same assembly service from itself. Separate any outsourced stage with its own gate and remove overlaps. |\n| upstream_dataset_requirement | Preserve linkable quantities for actual component supply, purchased consumables, power and packaging. In a product study connect each supply once and avoid overlapping finished-calculator production. |\n| disclosure | Declare the two parties, title provisions, lot dates and boundary, included operations, meter coverage, handback evidence, unresolved flows and separate transport and treatment links. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `order_title` | Order eligibility | Match signed terms to receipts, stock issues, work in progress, accepted output, dispatch and paid processing invoice on the same order and lot. Follow title through every stage. Require traceable allocation of a bulk payment to the order. Exclude a transfer of finished goods ownership by the assembler. Customer tooling, a design, a supplied accessory or a price difference alone cannot establish eligibility. | `un-cpc3`, `processing-1981`, `safe-2022`, `fujian-trade` |\n| `factory_gate` | Production | Include receipt, handling, setup, final assembly, checks, attributable idle time, failed attempts, rework, any actual packing and handback. Exclude upstream fabrication, external carriage, subsequent use, post-acceptance repair and off-site treatment. Record internal waste handling up to actual transfer. | `casio-line`, `sharp-design`, `ilcd-2010` |\n| `configuration` | Physical inputs | Select one documented architecture per lot. Require both board and display on the separate route or one processor-bearing display on the integrated route. Never charge a constituent already inside a received assembly. Check the cell against the model revision. | `sharp-design`, `sharp-cells`, `casio-line` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt at the assembly site of identified customer-owned prepared calculator parts under a conversion order. |\n| starting_condition_role | Opens custody and activity accounting. Record prior component production separately. |\n| product_classification_scope | Only the declared subset of fee-paid office machinery manufacturing on inputs owned by others, ending at first accepted factory handback. |\n| recursive_input_rule | Keep same-lot transfers, rework and retests inside the process. Do not purchase the same assembly service from itself. Separate any outsourced stage with its own gate and remove overlaps. |\n| upstream_dataset_requirement | Preserve linkable quantities for actual component supply, purchased consumables, power and packaging. In a product study connect each supply once and avoid overlapping finished-calculator production. |\n| disclosure | Declare the two parties, title provisions, lot dates and boundary, included operations, meter coverage, handback evidence, unresolved flows and separate transport and treatment links. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `order_title` | Order eligibility | Match signed terms to receipts, stock issues, work in progress, accepted output, dispatch and paid processing invoice on the same order and lot. Follow title through every stage. Require traceable allocation of a bulk payment to the order. Exclude a transfer of finished goods ownership by the assembler. Customer tooling, a design, a supplied accessory or a price difference alone cannot establish eligibility. | `un-cpc3`, `processing-1981`, `safe-2022`, `fujian-trade` |\n| `factory_gate` | Production | Include receipt, handling, setup, final assembly, checks, attributable idle time, failed attempts, rework, any actual packing and handback. Exclude upstream fabrication, external carriage, subsequent use, post-acceptance repair and off-site treatment. Record internal waste handling up to actual transfer. Use only applicable cards. Record every additional part, utility, package, residual and direct resource withdrawal individually. Track usable returns by part and lot. Separate direct releases by substance and compartment. Attribute off-site treatment emissions to treatment. Prove absence from the bill, shop records and waste survey. Keep missing measurements open. | `casio-line`, `sharp-design`, `ilcd-2010` |\n| `configuration` | Physical inputs | Select one documented architecture per lot. Require both board and display on the separate route or one processor-bearing display on the integrated route. Never charge a constituent already inside a received assembly. Check the cell against the model revision. Require dry final assembly with an LCD, integral keypad, two plastic case halves and an installed button cell. An order including wet cleaning falls outside this scope. | `sharp-design`, `sharp-cells`, `casio-line` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -742,15 +742,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20971"
+    - unit_id: "normative_21866"
       family: "allocation"
       span:
         start:
-          offset: 20971
+          offset: 21866
           line: 380
           column: 1
         end:
-          offset: 22110
+          offset: 23005
           line: 388
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sole_service` | Ownership and outputs | Assign assembly burdens to the accepted service. The returned calculator, unused parts and returnable packaging document custody. They earn no co-product credit. Subdivide any independently sold output or hold the lot for a separate multifunctionality assessment. | `un-cpc3`, `ilcd-2010` |\n| `pool_power` | Shared resources | Separate dedicated consumption first. Allocate only the remaining common load using a documented physical driver for all users in the same interval. Use runtime alone only with evidence of comparable loads. A fee, product price or physical yield cannot substitute for that driver. | `ilcd-2010` |\n| `retained_losses` | Failed work | Retain the attributable burdens of scrap, failed tests, replacements and repeat work. Keep physical movements gross. In a linked study charge usable stock returned unchanged only when consumed, and charge packaging production across documented uses only once. Apply no automatic avoided-production credit. | `ilcd-2010` |\n\n"
@@ -770,11 +770,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20971
+              offset: 21866
               line: 380
               column: 1
             end:
-              offset: 21011
+              offset: 21906
               line: 380
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -790,15 +790,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28673"
+    - unit_id: "normative_29679"
       family: "validation"
       span:
         start:
-          offset: 28673
+          offset: 29679
           line: 417
           column: 1
         end:
-          offset: 30005
+          offset: 31011
           line: 426
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `check_title` | Eligibility | Reject provider-owned production, bought-in goods resale, component-only work and repair. Hold any lot with missing evidence of continued customer ownership, fee settlement, conformity or physical handback. | `un-cpc3`, `un-isic2817`, `safe-2022` |\n| `check_count` | Denominator | Rebuild N independently. A retest followed by one accepted handback counts once. An accepted unit awaiting shipment, a rejected return and a discarded calculator each add zero. Verify the same N on every row. | `un-cpc3`, `ilcd-2010` |\n| `check_closure` | Physical account | Check exclusive architectures, actual cell fitment, packaging tare, opening and closing quantities and disjoint dispositions. Investigate differences beyond documented measurement uncertainty. Never force a residual into waste or assume missing data equal zero. | `sharp-design`, `sharp-cells`, `ilcd-2010` |\n| `check_burden` | Allocation and linkage | Reconcile dedicated loads plus shares to each parent and verify one energy conversion. Block duplicate assembly, component supply, packaging or waste treatment. Report unverified bindings and incomplete checks. Leave affected results incomplete until material gaps are resolved. | `ilcd-2010` |\n\n"
@@ -818,11 +818,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28673
+              offset: 29679
               line: 417
               column: 1
             end:
-              offset: 28695
+              offset: 29701
               line: 417
               column: 23
           text: "## 9. Validation Rules"
@@ -862,111 +862,111 @@ normative_context:
           line: 73
           column: 1
         end:
-          offset: 7902
+          offset: 8269
           line: 73
-          column: 384
+          column: 751
     - pointer: "/system_boundary/rules/2"
       rule_id: "configuration"
       identity_kind: "explicit"
       unit_id: "normative_5771"
       source_span:
         start:
-          offset: 7903
+          offset: 8270
           line: 74
           column: 1
         end:
-          offset: 8249
+          offset: 8785
           line: 74
-          column: 347
+          column: 516
     - pointer: "/allocation_rules/0"
       rule_id: "sole_service"
       identity_kind: "explicit"
-      unit_id: "normative_20971"
+      unit_id: "normative_21866"
       source_span:
         start:
-          offset: 21084
+          offset: 21979
           line: 384
           column: 1
         end:
-          offset: 21417
+          offset: 22312
           line: 384
           column: 334
     - pointer: "/allocation_rules/1"
       rule_id: "pool_power"
       identity_kind: "explicit"
-      unit_id: "normative_20971"
+      unit_id: "normative_21866"
       source_span:
         start:
-          offset: 21418
+          offset: 22313
           line: 385
           column: 1
         end:
-          offset: 21750
+          offset: 22645
           line: 385
           column: 333
     - pointer: "/allocation_rules/2"
       rule_id: "retained_losses"
       identity_kind: "explicit"
-      unit_id: "normative_20971"
+      unit_id: "normative_21866"
       source_span:
         start:
-          offset: 21751
+          offset: 22646
           line: 386
           column: 1
         end:
-          offset: 22108
+          offset: 23003
           line: 386
           column: 358
     - pointer: "/validation_rules/0"
       rule_id: "check_title"
       identity_kind: "explicit"
-      unit_id: "normative_28673"
+      unit_id: "normative_29679"
       source_span:
         start:
-          offset: 28768
+          offset: 29774
           line: 421
           column: 1
         end:
-          offset: 29048
+          offset: 30054
           line: 421
           column: 281
     - pointer: "/validation_rules/1"
       rule_id: "check_count"
       identity_kind: "explicit"
-      unit_id: "normative_28673"
+      unit_id: "normative_29679"
       source_span:
         start:
-          offset: 29049
+          offset: 30055
           line: 422
           column: 1
         end:
-          offset: 29316
+          offset: 30322
           line: 422
           column: 268
     - pointer: "/validation_rules/2"
       rule_id: "check_closure"
       identity_kind: "explicit"
-      unit_id: "normative_28673"
+      unit_id: "normative_29679"
       source_span:
         start:
-          offset: 29317
+          offset: 30323
           line: 423
           column: 1
         end:
-          offset: 29664
+          offset: 30670
           line: 423
           column: 348
     - pointer: "/validation_rules/3"
       rule_id: "check_burden"
       identity_kind: "explicit"
-      unit_id: "normative_28673"
+      unit_id: "normative_29679"
       source_span:
         start:
-          offset: 29665
+          offset: 30671
           line: 424
           column: 1
         end:
-          offset: 30003
+          offset: 31009
           line: 424
           column: 339
   diagnostics:
@@ -996,26 +996,26 @@ normative_context:
           column: 201
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20971"
+      unit_id: "normative_21866"
       source_span:
         start:
-          offset: 20971
+          offset: 21866
           line: 380
           column: 1
         end:
-          offset: 21011
+          offset: 21906
           line: 380
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28673"
+      unit_id: "normative_29679"
       source_span:
         start:
-          offset: 28673
+          offset: 29679
           line: 417
           column: 1
         end:
-          offset: 28695
+          offset: 29701
           line: 417
           column: 23
 projection_metadata:
@@ -1025,5 +1025,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:50c3fa10f4c064325ae5993502b36a37dfc0d1059c3a6a5c0a92f78aaf97ad48"
-  generated_content_sha256: "sha256:ccde3d7cb4ac8975ab6d2367959dbbb4e390ff59416ab408550f4d1c93e9ca34"
+    sha256: "sha256:964f1839ce3ab4c9476aad30e6dcec5ef766ace3e07c3770153584c216119279"
+  generated_content_sha256: "sha256:d68b63ed7ca43d35c62075229649f453a88f5186089bec5506488a934dcdb4dc"
