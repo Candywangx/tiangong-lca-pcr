@@ -745,7 +745,7 @@ sync_with: pcr.en-US.md
 | `v_inventory` | 所有清单行 | 混合交换标签、不支持UUID、无归属行、不相容R_s单位或重复供应覆盖时拒绝。缺物种/现场职责为未解决，不是零。 | unsd-cpc3-2025; ghg-product-2011 |
 | `v_ledger` | 所有清单行 | 要求全部来源/存货/保管/转化平衡、全部受益者及既往入账。历史修正、有限义务及退休保留原Q、事件版本及唯一结算；发运/接收不能结清处理。 | unsd-cpc3-2025; ghg-product-2011 |
 | `v_review` | 所有清单行 | 披露缺失身份/供应/前景证据及方法不确定性；不支持的定向检查关系保持manual_review。已撰写候选及翻译对齐不意味着科学批准或发布。 | unsd-cpc3-2025; ghg-product-2011 |
-| verify_fossil_origin | p03_co2_air | 缺少化石来源证据时将化石 CO2 数量标为未解决，不得把未分源总量全部记为化石排放。 | unsd-cpc3-2025; ghg-product-2011 |
+| verify_fossil_origin | p03_co2_air | 本 PCR 自定校验规则。缺少化石来源证据时将化石 CO2 数量标为未解决，不得把未分源总量全部记为化石排放。 |  |
 
 ## 10. 发布数据集画像
 
