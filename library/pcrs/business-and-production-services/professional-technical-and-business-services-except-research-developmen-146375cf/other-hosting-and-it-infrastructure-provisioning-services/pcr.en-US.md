@@ -101,7 +101,7 @@ Submeter task and internal correction/restore/delete-verification activity, incl
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_planning_power`
 - Sources: `itu-l1410-2024`
@@ -125,7 +125,7 @@ Use interval IT/network meters for actual selected function and replicas, idle/r
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_host_power`
 - Sources: `itu-l1410-2024`
@@ -140,7 +140,7 @@ Record compatible contracted VM service episodes from actual provisioned/reserve
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_iaas`
 - Sources: `itu-l1410-2024`
@@ -155,7 +155,7 @@ Collect transmitted bytes including replication, retries and recovery on identif
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_network`
 - Sources: `itu-l1410-2024`
@@ -174,7 +174,7 @@ Collect transmitted bytes including replication, retries and recovery on identif
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_service`
 - Sources: `itu-l1410-2024`
@@ -196,7 +196,7 @@ For this exact server configuration use eligible native manufacture draw R*d/C a
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_server`
 - Sources: `itu-l1410-2024`
@@ -211,7 +211,7 @@ Use only a separately inventoried drive not included in the complete server supp
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_disk`
 - Sources: `itu-l1410-2024`
@@ -226,7 +226,7 @@ Draw eligible native R*d/C with actual port/capacity-time and idle-reservation b
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_switch`
 - Sources: `itu-l1410-2024`
@@ -241,7 +241,7 @@ Use actual VRLA chemistry/capacity and standby/cycle retirement history; draw na
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_battery`
 - Sources: `itu-l1410-2024`
@@ -260,7 +260,7 @@ Weigh actual discarded drives excluding packaging, reconcile original asset/secu
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_disk_waste`
 - Sources: `itu-l1410-2024`
@@ -275,7 +275,7 @@ Weigh actual sealed spent VRLA batteries, track electrolyte containment and gene
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_battery_waste`
 - Sources: `itu-l1410-2024`
@@ -297,7 +297,7 @@ Meter chiller/pumps/towers and UPS losses as separately bounded intervals; recon
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cool_power`
 - Sources: `itu-l1410-2024`
@@ -312,7 +312,7 @@ Conditional on actual supplied potable grade: measured volume times measured/dec
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
 - Sources: `itu-l1410-2024`
@@ -327,7 +327,7 @@ Only if this actual grade is dosed; weigh formulation withdrawn and irreversibly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_biocide`
 - Sources: `itu-l1410-2024`
@@ -342,7 +342,7 @@ Use eligible unexpanded virgin stock consumed or irreversibly lost, with previou
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `itu-l1410-2024`
@@ -357,7 +357,7 @@ Record paired recovered-store-to-circuit transfer divided by Q as physical recon
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `itu-l1410-2024`
@@ -376,7 +376,7 @@ Record actual discharged mass and measured chemistry at outlet, storage and cust
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blowdown`
 - Sources: `itu-l1410-2024`
@@ -391,7 +391,7 @@ Record identified non-reusable contaminated R134a compartment and waste-lot cust
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `itu-l1410-2024`
@@ -408,7 +408,7 @@ Species-specific leak test, measured release and evidenced fate balance across u
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `itu-l1410-2024`
@@ -423,7 +423,7 @@ Use validated tower heat/mass model or measured evaporation, not the unexplained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
 - Sources: `itu-l1410-2024`
@@ -445,7 +445,7 @@ Only for evidenced manual depollution/dismantling: starts at identified operator
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_disk_treatment`
 - Sources: `itu-l1410-2024`
@@ -460,7 +460,7 @@ Conditional actual enclosed crushing/separation operator: receipt and safe stora
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_battery_treatment`
 - Sources: `itu-l1410-2024`
@@ -475,7 +475,7 @@ Only when actual operator demonstrates sodium-bisulfite dechlorination: inlet ch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blowdown_treatment`
 - Sources: `itu-l1410-2024`
@@ -490,7 +490,7 @@ Only actual R134a distillation: identified lot receipt/storage, filtration/dryin
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_r134a_treatment`
 - Sources: `itu-l1410-2024`

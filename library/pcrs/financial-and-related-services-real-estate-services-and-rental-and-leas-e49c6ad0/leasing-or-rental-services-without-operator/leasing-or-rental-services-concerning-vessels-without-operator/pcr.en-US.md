@@ -107,7 +107,7 @@ Original configured hull and permanently fitted non-overlapping equipment; diffe
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_asset`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -127,7 +127,7 @@ Combustion-engine stratum only; separate auxiliary engines and replacement engin
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_asset`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -147,7 +147,7 @@ Only this chemistry/configuration when installed; other batteries, motors and fu
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_asset`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -167,7 +167,7 @@ Only attributed supporting berth capital not contained in a port service dataset
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_asset`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -195,7 +195,7 @@ Metered shore charging, hotel, port or office load; separate by voltage/provider
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -215,7 +215,7 @@ Diesel propulsion or generator configuration.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -235,7 +235,7 @@ Heavy-fuel configuration with actual sulfur/abatement specification.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -255,7 +255,7 @@ LNG configuration including boil-off and methane-slip reconciliation.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -275,7 +275,7 @@ Methanol configuration; retain fossil/biogenic provenance separately.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -295,7 +295,7 @@ Hydrogen configuration; actual production and compression source.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -315,7 +315,7 @@ Actual potable/cleaning supply, excluding water already in purchased service.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -335,7 +335,7 @@ Towed/unpowered vessel or actual manoeuvring assistance; supplier tug operation 
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -355,7 +355,7 @@ Actual port/berth procurement with explicit electricity/capital/treatment conten
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -379,7 +379,7 @@ Actual dispatched bilge stream with oil content.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -399,7 +399,7 @@ Actual collected sewage and transfer destination.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -419,7 +419,7 @@ Only installed scrubber configuration; water discharge needs separate chemistry-
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -441,7 +441,7 @@ Actual fossil carbon oxidized to CO2; no duplicate measured exhaust.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -461,7 +461,7 @@ Only evidenced biogenic fuel carbon oxidized to CO2, reported separately.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -481,7 +481,7 @@ Combustion slip, boil-off release or measured leakage by source.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -501,7 +501,7 @@ Combustion exhaust; retain NO/NO2 measurement conversion evidence.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -521,7 +521,7 @@ Sulfur balance or measured net stack exhaust after actual abatement.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -541,7 +541,7 @@ Measured or evidenced size fraction; no assumed universal factor.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -561,7 +561,7 @@ Carbon-bearing exhaust reconciled separately from CO2.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -581,7 +581,7 @@ Actual dissolved/released antifouling copper; not total purchased paint copper.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -607,7 +607,7 @@ Actual repair/refit plate grade and mass, outside original hull supplier coverag
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -627,7 +627,7 @@ Actual formulated paint specification and coating event.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -647,7 +647,7 @@ Actual new lubricant supply outside purchased repair coverage.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -667,7 +667,7 @@ Only installed R134a equipment; other refrigerants need specific cards.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -687,7 +687,7 @@ Only actual or separately tagged prospective overhaul with specified supplier co
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -711,7 +711,7 @@ Actual separately collected used oil.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -731,7 +731,7 @@ Actual removed coating/abrasive stream, tested composition.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -753,7 +753,7 @@ Evidenced air release from separate unused-stock, installed-equipment and recove
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -779,7 +779,7 @@ Actual bilge mass treated with oil separation; require downstream oil/sludge cov
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -799,7 +799,7 @@ Conditional candidate for actual segregated vessel domestic sewage accepted at a
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -819,7 +819,7 @@ Conditional candidate for separately collected used marine lubricating oil accep
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -839,7 +839,7 @@ Only documented actual stabilization/landfill route.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -859,7 +859,7 @@ Actual scrubber sludge route; no automatic equivalence to blasting waste.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -879,7 +879,7 @@ Conditional candidate for identified sorted ferrous vessel scrap accepted by an 
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -899,7 +899,7 @@ Actual matching pack chemistry and hydrometallurgical route; close residues.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -919,7 +919,7 @@ Actual destruction service with residual gas and fluorinated-residue coverage.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -939,7 +939,7 @@ Actual/prospective original configured hull dismantling with explicit scrap/trea
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -963,7 +963,7 @@ Actual dispatched steel outside supplier-owned dismantling/treatment coverage.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -983,7 +983,7 @@ Actual retired pack of specified chemistry; supplier-covered pack not duplicated
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -1003,7 +1003,7 @@ Actual recovered gas leaving recovery stock; no presumed atmospheric emission.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-maritime-2022`; `ghg-product-2011`
@@ -1031,7 +1031,7 @@ Accepted contractual availability, one eligible vessel and stratum.
 - Value mode: `fixed_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_rental`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`

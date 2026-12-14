@@ -108,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_design_electricity`
 - 来源: `ghg-product-2011`
@@ -127,7 +127,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_paper_input`
 - 来源: `ghg-product-2011`
@@ -146,7 +146,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_model_board`
 - 来源: `ghg-product-2011`
@@ -165,7 +165,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_cloud_cpu`
 - 来源: `ghg-product-2011`
@@ -184,7 +184,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_district_heat`
 - 来源: `ghg-product-2011`
@@ -203,7 +203,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_potable_water`
 - 来源: `ghg-product-2011`
@@ -226,7 +226,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_drawing_sheets`
 - 来源: `ghg-product-2011`
@@ -253,7 +253,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_rail_travel`
 - 来源: `ghg-product-2011`
@@ -272,7 +272,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_survey_service`
 - 来源: `ghg-product-2011`
@@ -299,7 +299,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_desktop_manufacture`
 - 来源: `ghg-product-2011`
@@ -326,7 +326,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_followup_electricity`
 - 来源: `ghg-product-2011`
@@ -353,7 +353,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_paper_recycling`
 - 来源: `ghg-product-2011`
@@ -372,7 +372,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_wastewater_treatment`
 - 来源: `ghg-product-2011`
@@ -395,7 +395,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_paper_waste`
 - 来源: `ghg-product-2011`
@@ -414,7 +414,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_sanitary_wastewater`
 - 来源: `ghg-product-2011`
@@ -441,7 +441,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: `foreground_record`
 - 适用范围: `site_specific`
 - 归一化基准: 每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `collected_record`
 - 采集协议: `cp_residential_service`
 - 来源: `ghg-product-2011`

@@ -111,7 +111,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_property
 - 来源: ghg-product-2011, rics-wlc-2024
@@ -131,7 +131,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_works
 - 来源: ghg-product-2011, rics-wlc-2024
@@ -151,7 +151,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_operation
 - 来源: ghg-product-2011, rics-wlc-2024
@@ -171,7 +171,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_operation
 - 来源: ghg-product-2011, rics-wlc-2024
@@ -191,7 +191,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_operation
 - 来源: ghg-product-2011, rics-wlc-2024
@@ -221,7 +221,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_operation
 - 来源: ghg-product-2011, rics-wlc-2024
@@ -249,7 +249,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_capital
 - 来源: ghg-product-2011
@@ -269,7 +269,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_trade
 - 来源: ghg-product-2011
@@ -289,7 +289,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_paper
 - 来源: ghg-product-2011
@@ -309,7 +309,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_trade
 - 来源: ghg-product-2011
@@ -329,7 +329,7 @@ CPU 供应未捆绑存储时，单独购入的块存储保存交易数据。cp_t
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_trade
 - 来源: ghg-product-2011
@@ -349,7 +349,7 @@ CPU 供应未捆绑存储时，单独购入的块存储保存交易数据。cp_t
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_trade
 - 来源: ghg-product-2011
@@ -377,7 +377,7 @@ CPU 供应未捆绑存储时，单独购入的块存储保存交易数据。cp_t
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_transfer
 - 来源: ghg-product-2011
@@ -399,7 +399,7 @@ CPU 供应未捆绑存储时，单独购入的块存储保存交易数据。cp_t
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_waste
 - 来源: ghg-product-2011

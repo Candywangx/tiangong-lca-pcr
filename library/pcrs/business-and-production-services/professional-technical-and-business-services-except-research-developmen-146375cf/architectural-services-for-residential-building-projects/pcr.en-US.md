@@ -108,7 +108,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_design_electricity`
 - Sources: `ghg-product-2011`
@@ -127,7 +127,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_input`
 - Sources: `ghg-product-2011`
@@ -146,7 +146,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_model_board`
 - Sources: `ghg-product-2011`
@@ -165,7 +165,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_cloud_cpu`
 - Sources: `ghg-product-2011`
@@ -184,7 +184,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_district_heat`
 - Sources: `ghg-product-2011`
@@ -203,7 +203,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_potable_water`
 - Sources: `ghg-product-2011`
@@ -226,7 +226,7 @@ Complete collection and normalization conditions: per reference flow; physical a
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_drawing_sheets`
 - Sources: `ghg-product-2011`
@@ -253,7 +253,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_rail_travel`
 - Sources: `ghg-product-2011`
@@ -272,7 +272,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_survey_service`
 - Sources: `ghg-product-2011`
@@ -299,7 +299,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_desktop_manufacture`
 - Sources: `ghg-product-2011`
@@ -326,7 +326,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_followup_electricity`
 - Sources: `ghg-product-2011`
@@ -353,7 +353,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_recycling`
 - Sources: `ghg-product-2011`
@@ -372,7 +372,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_wastewater_treatment`
 - Sources: `ghg-product-2011`
@@ -395,7 +395,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
@@ -414,7 +414,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_sanitary_wastewater`
 - Sources: `ghg-product-2011`
@@ -441,7 +441,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_residential_service`
 - Sources: `ghg-product-2011`

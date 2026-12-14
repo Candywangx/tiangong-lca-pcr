@@ -111,7 +111,7 @@ dry enclosed configuration.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ghg-product-2011`
@@ -126,7 +126,7 @@ powered refrigeration configuration; complete original unit includes box and ini
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ec-reefer-2020`
@@ -141,7 +141,7 @@ matching tank material, capacity, pressure, cargo compatibility and lining; othe
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ghg-product-2011`
@@ -156,7 +156,7 @@ open-top configuration.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ghg-product-2011`
@@ -171,7 +171,7 @@ flat-rack configuration.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ghg-product-2011`
@@ -186,7 +186,7 @@ dry-bulk configuration.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ghg-product-2011`
@@ -201,7 +201,7 @@ unpowered insulation; heated-only equipment is a separate explicit configuration
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ghg-product-2011`
@@ -216,7 +216,7 @@ actual multi-mode interchangeable container; eligibility and original configurat
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ghg-product-2011`
@@ -239,7 +239,7 @@ actual road repositioning, delivery or return leg; match supplier reference mass
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_logistics`
 - Sources: `ghg-product-2011`
@@ -254,7 +254,7 @@ actual rail leg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_logistics`
 - Sources: `ghg-product-2011`
@@ -269,7 +269,7 @@ actual sea leg; supplier mass/TEU-distance bases must be evidenced separately.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_logistics`
 - Sources: `ghg-product-2011`
@@ -284,7 +284,7 @@ actual lifting; do not add if contained in freight dataset.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_logistics`
 - Sources: `ghg-product-2011`
@@ -307,7 +307,7 @@ actual cleaning or test water, including tank changeover.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
@@ -322,7 +322,7 @@ only actual sodium hydroxide cleaning; strength and solution conversion measured
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
@@ -337,7 +337,7 @@ actual dry-box steel patch; exclude supplier-contained replacement components.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
@@ -352,7 +352,7 @@ actual EPDM gasket chemistry only; other elastomers need own cards.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ec-reefer-2020`
@@ -367,7 +367,7 @@ actual configuration-compatible new or remanufactured compressor, state and scop
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ec-reefer-2020`
@@ -382,7 +382,7 @@ actual whole replacement assembly; mutually exclusive with its contained compres
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ec-reefer-2020`
@@ -402,7 +402,7 @@ actual R134a chemistry only; other pure refrigerants and blends remain within ca
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
@@ -417,7 +417,7 @@ Conditional candidate only when the actual documented plant uses sulfuric-acid n
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
@@ -432,7 +432,7 @@ actual incineration of matching oil_residue with downstream ash coverage; other 
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
@@ -451,7 +451,7 @@ Actual measured dispatched aqueous sodium-hydroxide washing wastewater; record w
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
@@ -466,7 +466,7 @@ only evidenced mineral-oil previous cargo; customer cargo product is outside, ac
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
@@ -487,7 +487,7 @@ actual refrigeration, heating, tests or auxiliary electric consumption; customer
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ec-reefer-2020`
@@ -502,7 +502,7 @@ actual self-powered refrigeration genset use only; purchased operated transport 
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
@@ -521,7 +521,7 @@ measured net fossil CO2 exhaust or reconciled oxidized carbon calculation.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
@@ -536,7 +536,7 @@ actual combustion methane.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
@@ -551,7 +551,7 @@ actual combustion carbon monoxide.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
@@ -566,7 +566,7 @@ actual combustion nitrogen oxides with species convention.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
@@ -581,7 +581,7 @@ actual PM2.5; do not substitute total particulate matter.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
@@ -596,7 +596,7 @@ Independently evidenced R134a air releases from all unused-cylinder/issued-unins
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
@@ -617,7 +617,7 @@ Conditional candidate only for documented electric-arc-furnace remelting of the 
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
@@ -632,7 +632,7 @@ only actual appropriate incineration with blowing-agent destruction/residual cov
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
@@ -647,7 +647,7 @@ actual matching electronic waste dismantling with downstream recovery/residue co
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
@@ -662,7 +662,7 @@ actual reclamation only; actual destruction requires another specific card and r
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
@@ -681,7 +681,7 @@ actual measured dispatch; stainless tank scrap needs a separate steel-grade card
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
@@ -696,7 +696,7 @@ actual separated polyurethane insulation; blowing agent fate separately identifi
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
@@ -711,7 +711,7 @@ actual electronic controller dispatch.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
@@ -726,7 +726,7 @@ actual non-emitted R134a sent to licensed matching route; internal recovered reu
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
@@ -747,7 +747,7 @@ actual owned depot building original complete size and matching supplier scope; 
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_admin`
 - Sources: `ghg-product-2011`
@@ -762,7 +762,7 @@ actual depot/administration electricity excluding p_use meters.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_admin`
 - Sources: `ghg-product-2011`
@@ -777,7 +777,7 @@ actual rental-administration cloud service with positive compatible supplier ref
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_admin`
 - Sources: `ghg-product-2011`
@@ -792,7 +792,7 @@ actual necessary incremental service inspection trip only; other actual modes ne
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_admin`
 - Sources: `ghg-product-2011`
@@ -811,7 +811,7 @@ reference output of one qualified container duty for24h, not a physical box sale
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_admin`
 - Sources: `ghg-product-2011`

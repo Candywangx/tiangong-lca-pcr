@@ -106,7 +106,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `nlr-dlr-aviation-2025`
@@ -126,7 +126,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `nlr-dlr-aviation-2025`
@@ -146,7 +146,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `nlr-dlr-aviation-2025`
@@ -194,7 +194,7 @@ Office and rental-control electricity only; excludes separately metered ground, 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rental`
 - Sources: `nlr-dlr-aviation-2025`
@@ -214,7 +214,7 @@ Actual subrental of the same explicitly qualified service quantum only; supplier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rental`
 - Sources: `nlr-dlr-aviation-2025`
@@ -234,7 +234,7 @@ Actual purchased ferry flight with its specified aircraft, route and supplier re
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rental`
 - Sources: `nlr-dlr-aviation-2025`
@@ -266,7 +266,7 @@ All fulfilled qualified duty intervals, including a rented aircraft kept ready b
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rental`
 - Sources: `nlr-dlr-aviation-2025`
@@ -300,7 +300,7 @@ Only the actual propulsion or auxiliary configuration and evidenced fuel lot; fo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -320,7 +320,7 @@ Only the actual propulsion or auxiliary configuration and evidenced fuel lot; fo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -340,7 +340,7 @@ Only the actual propulsion or auxiliary configuration and evidenced fuel lot; fo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -360,7 +360,7 @@ Aircraft charging and separately metered ground equipment only; actual source an
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -380,7 +380,7 @@ Where an actual deicing product contains this measured constituent; water, other
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -420,7 +420,7 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -440,7 +440,7 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -460,7 +460,7 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -480,7 +480,7 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -500,7 +500,7 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -520,7 +520,7 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -540,7 +540,7 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -560,7 +560,7 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -580,7 +580,7 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -600,7 +600,7 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -620,7 +620,7 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -640,7 +640,7 @@ Only measured/evidenced direct discharge of propylene glycol to freshwater from 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
@@ -666,7 +666,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -686,7 +686,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -706,7 +706,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -726,7 +726,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -746,7 +746,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -766,7 +766,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -786,7 +786,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -806,7 +806,7 @@ Metered hangar and maintenance equipment consumption not included in purchased m
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -826,7 +826,7 @@ Only installed equipment using this exact substance; retain unused stock, instal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -846,7 +846,7 @@ Only installed equipment using this exact substance; retain unused stock, instal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -866,7 +866,7 @@ Actual purchased inspection with explicit configuration/task and supplier refere
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -906,7 +906,7 @@ Only independently evidenced releases of this exact substance from unused stock 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -926,7 +926,7 @@ Only independently evidenced releases of this exact substance from unused stock 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -952,7 +952,7 @@ Conditional candidate only when the actual facility confirms vacuum distillation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -972,7 +972,7 @@ Candidate route only when actual receipt confirms chemistry, pack/component scop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -992,7 +992,7 @@ Candidate route only when actual receipt confirms chemistry, pack/component scop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1012,7 +1012,7 @@ Candidate route only when actual receipt confirms chemistry, pack/component scop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1032,7 +1032,7 @@ Candidate route only when actual receipt confirms chemistry, pack/component scop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1052,7 +1052,7 @@ Candidate route only when actual receipt confirms chemistry, pack/component scop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1072,7 +1072,7 @@ Conditional candidate only when actual manifests and plant records identify rota
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1092,7 +1092,7 @@ Candidate route only when actual receipt confirms chemistry, pack/component scop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1112,7 +1112,7 @@ Conditional actual aerobic biological wastewater treatment only when facility ac
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1144,7 +1144,7 @@ Only an actually recovered identified propylene-glycol product meeting evidenced
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1166,7 +1166,7 @@ Actual identified non-emitted stream; distinguish reusable certified components 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1186,7 +1186,7 @@ Actual identified non-emitted stream; distinguish reusable certified components 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1206,7 +1206,7 @@ Actual identified non-emitted stream; distinguish reusable certified components 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1226,7 +1226,7 @@ Actual identified non-emitted stream; distinguish reusable certified components 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1246,7 +1246,7 @@ Actual identified non-emitted stream; distinguish reusable certified components 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1266,7 +1266,7 @@ Actual identified non-emitted stream; distinguish reusable certified components 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1286,7 +1286,7 @@ Actual identified non-emitted stream; distinguish reusable certified components 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1306,7 +1306,7 @@ Only actually collected deicing runoff dispatched as waste. W is total measured 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
