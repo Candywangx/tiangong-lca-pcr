@@ -1258,8 +1258,8 @@ dataset_production:
       process_id: "use"
       flow_role: "operation"
       record_type: "Vehicle meters, consist, fuel-lot and exhaust records"
-      raw_fields: "vehicle_id; consist_id; trip_id; duty; meter_import_export; fuel_open_receipt_close_return; lot_prior_posted; burned_mass; spill_mass; carbon_oxidized_to_CO2; carbon_in_CH4_CO_residue_capture; measured_exhaust; all_beneficiary_driver; supplier_scope"
-      collection_method: "Read traction/auxiliary meters and fuel stocks; separate storage losses from burned fuel, electric braking export and regenerated energy; reconcile consist allocation and laboratory exhaust evidence. Mandatory derivation and reconciliation before delivery: B is direct assigned quantity or one measured pool times target/complete driver sum. Unpowered stock retains assigned external traction. Net supply=burned+irreversible unused loss after stock and paired transfers; opening lot posting state governs upstream supply. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      raw_fields: "vehicle_id; consist_id; trip_id; duty; meter_import_export; fuel_open_receipt_close_return; lot_prior_posted; burned_mass; spill_mass; carbon_oxidized_to_CO2; carbon_in_CH4_CO_residue_capture; measured_exhaust; all_beneficiary_driver; supplier_scope Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence."
+      collection_method: "Read traction/auxiliary meters and fuel stocks; separate storage losses from burned fuel, electric braking export and regenerated energy; reconcile consist allocation and laboratory exhaust evidence. Mandatory derivation and reconciliation before delivery: B is direct assigned quantity or one measured pool times target/complete driver sum. Unpowered stock retains assigned external traction. Net supply=burned+irreversible unused loss after stock and paired transfers; opening lot posting state governs upstream supply. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. Reconcile source-specific releases with the net total on the same boundary."
       unit: "kWh; MJ; kg; vehicle-km"
       frequency: "Per event plus period reconciliation"
       temporal_coverage: "Observed window plus explicit full-life scenarios"
@@ -1330,7 +1330,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_carbon
       applies_to: "direct fossil CO2"
-      rule: "E_CO2=measured net CO2 OR C_oxidized_to_CO2*44/12; reconcile fuel carbon separately to CH4, CO, other carbon, residuals and capture. Complete oxidation needs evidence; measured net exhaust is not reduced again. Upstream supply mass and burned mass are distinct."
+      rule: "E_CO2=measured net CO2 OR C_oxidized_to_CO2*44/12; reconcile fuel carbon separately to CH4, CO, other carbon, residuals and capture. Complete oxidation needs evidence; measured net exhaust is not reduced again. Upstream supply mass and burned mass are distinct. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
       inputs:
         - "measured exhaust"
         - "oxidized carbon"
@@ -1414,6 +1414,11 @@ validation_rules:
     rule: "Unresolved identity, missing actual-use/infrastructure/future route evidence or unsupported measurement relationships remain findings/manual review and block complete-use claims. Structural check does not establish scientific approval, translation review or all-impact LCA conformity."
     source_ids:
       - ghg-product-2011
+  - rule_id: verify_fossil_origin
+    applies_to: "foreground_dataset_conformance"
+    rule: "Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids:
+      - ghg-product-2011
 published_dataset_profile:
   dataset_role: "Foreground railroad-vehicle rental availability lifecycle inventory."
   downstream_use: "secondary_dataset; background_dataset"
@@ -1437,7 +1442,7 @@ data_sources:
     used_for: "As-delivered rolling-stock end-of-life route/BOM and pretreatment/dismantling/shredding/residue checks. Not ISO full text, actual recovery evidence or full lifecycle authority. Maintenance exclusions not imported; no lifespan/recovery factors/credits adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d22f5926992b6740528d00884fe246a9ebcd473d13e198e357124fc66ec09bac"
+  source_sha256: "sha256:ea157b564826d4ba8aa18eefbda0749eb14207a9d511b8c7095518fff9f459fc"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6288"
@@ -1536,18 +1541,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_83460"
+    - unit_id: "normative_84125"
       family: "validation"
       span:
         start:
-          offset: 83460
+          offset: 84125
           line: 1021
           column: 1
         end:
-          offset: 84368
-          line: 1029
+          offset: 85193
+          line: 1030
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_reference | Require complete qualifiers, finite Q>0, no duplicated same-duty/substitute availability or double-booked vehicle, accepted function/quality and correct original trainset conversion. | `ghg-product-2011` |\n| validate_typed | Check raw/native/attribution/B/Q/R/vector stage units, finite bounded all-beneficiary shares, phase residual conservation and no duplicate supplier coverage. Check direct emissions, inherited vectors and waste ledgers separately. | `ghg-product-2011` |\n| validate_evidence | Unresolved identity, missing actual-use/infrastructure/future route evidence or unsupported measurement relationships remain findings/manual review and block complete-use claims. Structural check does not establish scientific approval, translation review or all-impact LCA conformity. | `ghg-product-2011` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_reference | Require complete qualifiers, finite Q>0, no duplicated same-duty/substitute availability or double-booked vehicle, accepted function/quality and correct original trainset conversion. | `ghg-product-2011` |\n| validate_typed | Check raw/native/attribution/B/Q/R/vector stage units, finite bounded all-beneficiary shares, phase residual conservation and no duplicate supplier coverage. Check direct emissions, inherited vectors and waste ledgers separately. | `ghg-product-2011` |\n| validate_evidence | Unresolved identity, missing actual-use/infrastructure/future route evidence or unsupported measurement relationships remain findings/manual review and block complete-use claims. Structural check does not establish scientific approval, translation review or all-impact LCA conformity. | `ghg-product-2011` |\n| verify_fossil_origin | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | `ghg-product-2011` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1564,11 +1569,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 83460
+              offset: 84125
               line: 1021
               column: 1
             end:
-              offset: 83482
+              offset: 84147
               line: 1021
               column: 23
           text: "## 9. Validation Rules"
@@ -1666,42 +1671,55 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_83460"
+      unit_id: "normative_84125"
       source_span:
         start:
-          offset: 83536
+          offset: 84201
           line: 1025
           column: 1
         end:
-          offset: 83764
+          offset: 84429
           line: 1025
           column: 229
     - pointer: "/validation_rules/1"
       rule_id: "validate_typed"
       identity_kind: "explicit"
-      unit_id: "normative_83460"
+      unit_id: "normative_84125"
       source_span:
         start:
-          offset: 83765
+          offset: 84430
           line: 1026
           column: 1
         end:
-          offset: 84036
+          offset: 84701
           line: 1026
           column: 272
     - pointer: "/validation_rules/2"
       rule_id: "validate_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_83460"
+      unit_id: "normative_84125"
       source_span:
         start:
-          offset: 84037
+          offset: 84702
           line: 1027
           column: 1
         end:
-          offset: 84366
+          offset: 85031
           line: 1027
           column: 330
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_84125"
+      source_span:
+        start:
+          offset: 85032
+          line: 1028
+          column: 1
+        end:
+          offset: 85191
+          line: 1028
+          column: 160
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1741,14 +1759,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_83460"
+      unit_id: "normative_84125"
       source_span:
         start:
-          offset: 83460
+          offset: 84125
           line: 1021
           column: 1
         end:
-          offset: 83482
+          offset: 84147
           line: 1021
           column: 23
 projection_metadata:
@@ -1758,5 +1776,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d22f5926992b6740528d00884fe246a9ebcd473d13e198e357124fc66ec09bac"
-  generated_content_sha256: "sha256:121e042aa25d71b1fcd0102b2d79218bfdc87704605f692d63dcfa9ecc25a6e7"
+    sha256: "sha256:ea157b564826d4ba8aa18eefbda0749eb14207a9d511b8c7095518fff9f459fc"
+  generated_content_sha256: "sha256:17ef93ed53661dde3da5d67a85e3180251686174a60cd4fb92c5abc419ce08df"

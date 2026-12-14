@@ -2133,8 +2133,8 @@ dataset_production:
       process_id: "network"
       flow_role: "backup diesel and each exhaust species"
       record_type: "tanks and generators"
-      raw_fields: "opening/closing stock; external receipts/exports; density; mass; model/load/control/hours; species factor/unit or measurement"
-      collection_method: "Reconcile fuel mass and run logs, using actual positive density for volume conversion; calculate each unallocated combustion species from matched evidence, then allocate/normalize once"
+      raw_fields: "opening/closing stock; external receipts/exports; density; mass; model/load/control/hours; species factor/unit or measurement Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence."
+      collection_method: "Reconcile fuel mass and run logs, using actual positive density for volume conversion; calculate each unallocated combustion species from matched evidence, then allocate/normalize once Reconcile source-specific releases with the net total on the same boundary."
       unit: "kg; h; kg pollutant/kg fuel"
       frequency: "Each receipt/run and annual balance"
       temporal_coverage: "Same complete year"
@@ -2308,7 +2308,7 @@ dataset_production:
         - itu-l1410-2024
     - id: combustion_species
       applies_to: "diesel_co2, diesel_nox, diesel_pm25"
-      rule: "Raw fuel consumed=opening stock+external receipts-closing stock-non-generator external exports, with actual density for volume conversion. Each species uses measured total or actual engine/load/control-specific factor with traceable unit; no universal factor supplied. Form raw annual species before one allocation and one normalization."
+      rule: "Raw fuel consumed=opening stock+external receipts-closing stock-non-generator external exports, with actual density for volume conversion. Each species uses measured total or actual engine/load/control-specific factor with traceable unit; no universal factor supplied. Form raw annual species before one allocation and one normalization. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
       inputs:
         - cp_fuel
         - "density/mass"
@@ -2417,6 +2417,11 @@ validation_rules:
     rule: "Verify exact flow/property/group, unit and official bilingual identity before identity-complete release. Candidate mechanical checks do not establish complete identity, scientific approval or publication authority."
     source_ids:
       - itu-l1410-2024
+  - rule_id: verify_fossil_origin
+    applies_to: "foreground_dataset_conformance"
+    rule: "Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids:
+      - itu-l1410-2024
 published_dataset_profile:
   dataset_role: "Attributional annual narrowband ISP account-service inventory with actual rate/SLA, session/traffic, lifecycle/date and bundle profile"
   downstream_use: "secondary_dataset; background_dataset"
@@ -2444,7 +2449,7 @@ data_sources:
     used_for: "Conditional satellite space/launch/ground boundary and impact-method gaps"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0ad9f33a2d27969806671a3e463cf9cb7b5a8adc69f34df4c96524c5ecc34734"
+  source_sha256: "sha256:08b6038ba6efaccd63378ac5fb9309aeda0003e7bdaf0f810561b325e535a70f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_11304"
@@ -2543,18 +2548,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_136162"
+    - unit_id: "normative_136827"
       family: "validation"
       span:
         start:
-          offset: 136162
+          offset: 136827
           line: 1634
           column: 1
         end:
-          offset: 138783
-          line: 1645
+          offset: 139604
+          line: 1646
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validation_scope | Require complete reference qualifiers and proven offered positive downstream profile below256kbit/s; exclude256and higher and84133 mobile data. Preserve the full actual optional-feature list and remote/roaming distinctions. No modern threshold substitution or transient-slow-test relabelling. | unsd-cpc30-narrowband |\n| validation_supply | Validate W/H/A/U, primary account keys and interval union; valid entitlement includes fault/idle/repair while rights remain, while actual dated contractual cancellation/suspension is separate. Alias/login/mailbox duplication cannot inflate A; genuinely distinct service instances remain separate. Operational availability and connected time are not the entitlement denominator. Preserve annual zero-session/data and idle/off/failure burdens. Fixed output stays1 Item(s); raw resource allocation occurs once and U division once, only for positive U. | itu-l1410-2024 |\n| validation_dates | Asset overlap uses actual entry/exit and study dates; ongoing status is evidenced, unknown dates/life are not invented, and known age/life conflicts require review. Modelled EOL equivalent and actual retirement events are labelled separately; observed events outside the year cannot be passed as this year's waste and the same EOL stage is never charged twice. | itu-l1410-2024 |\n| validation_boundaries | Reconcile physical device IDs, integrated CPE/server parts, own/purchased bundles, supplier full versus baseline/variable modes, user-side software and EOL to avoid duplicated lifecycle. Preserve unavailable baseline/data as gaps, not zeros. | itu-l1410-2024 |\n| validation_numeric | All amounts, rates, dates/durations, drivers, densities, lives, composition and metrics must be finite; quantities/weights nonnegative. H,U,L_h and applicable driver totals/densities are strictly positive. Availability/overlap/allocation/retrieval/treatment/water/species fractions lie in[0,1], and complete released-mixture species reconcile to1 with documented uncertainty. Date intervals are ordered; negative stock/water residuals, absent denominators or unknown scope trigger error/manual review. Optional data/session ratios require positive compatible counters; zero use retains annual inventory. | itu-l1410-2024; nist-binary-prefixes |\n| validation_identity | Verify exact flow/property/group, unit and official bilingual identity before identity-complete release. Candidate mechanical checks do not establish complete identity, scientific approval or publication authority. | itu-l1410-2024 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validation_scope | Require complete reference qualifiers and proven offered positive downstream profile below256kbit/s; exclude256and higher and84133 mobile data. Preserve the full actual optional-feature list and remote/roaming distinctions. No modern threshold substitution or transient-slow-test relabelling. | unsd-cpc30-narrowband |\n| validation_supply | Validate W/H/A/U, primary account keys and interval union; valid entitlement includes fault/idle/repair while rights remain, while actual dated contractual cancellation/suspension is separate. Alias/login/mailbox duplication cannot inflate A; genuinely distinct service instances remain separate. Operational availability and connected time are not the entitlement denominator. Preserve annual zero-session/data and idle/off/failure burdens. Fixed output stays1 Item(s); raw resource allocation occurs once and U division once, only for positive U. | itu-l1410-2024 |\n| validation_dates | Asset overlap uses actual entry/exit and study dates; ongoing status is evidenced, unknown dates/life are not invented, and known age/life conflicts require review. Modelled EOL equivalent and actual retirement events are labelled separately; observed events outside the year cannot be passed as this year's waste and the same EOL stage is never charged twice. | itu-l1410-2024 |\n| validation_boundaries | Reconcile physical device IDs, integrated CPE/server parts, own/purchased bundles, supplier full versus baseline/variable modes, user-side software and EOL to avoid duplicated lifecycle. Preserve unavailable baseline/data as gaps, not zeros. | itu-l1410-2024 |\n| validation_numeric | All amounts, rates, dates/durations, drivers, densities, lives, composition and metrics must be finite; quantities/weights nonnegative. H,U,L_h and applicable driver totals/densities are strictly positive. Availability/overlap/allocation/retrieval/treatment/water/species fractions lie in[0,1], and complete released-mixture species reconcile to1 with documented uncertainty. Date intervals are ordered; negative stock/water residuals, absent denominators or unknown scope trigger error/manual review. Optional data/session ratios require positive compatible counters; zero use retains annual inventory. | itu-l1410-2024; nist-binary-prefixes |\n| validation_identity | Verify exact flow/property/group, unit and official bilingual identity before identity-complete release. Candidate mechanical checks do not establish complete identity, scientific approval or publication authority. | itu-l1410-2024 |\n| verify_fossil_origin | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | itu-l1410-2024 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -2571,11 +2576,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 136162
+              offset: 136827
               line: 1634
               column: 1
             end:
-              offset: 136184
+              offset: 136849
               line: 1634
               column: 23
           text: "## 9. Validation Rules"
@@ -2751,81 +2756,94 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_scope"
       identity_kind: "explicit"
-      unit_id: "normative_136162"
+      unit_id: "normative_136827"
       source_span:
         start:
-          offset: 136238
+          offset: 136903
           line: 1638
           column: 1
         end:
-          offset: 136577
+          offset: 137242
           line: 1638
           column: 340
     - pointer: "/validation_rules/1"
       rule_id: "validation_supply"
       identity_kind: "explicit"
-      unit_id: "normative_136162"
+      unit_id: "normative_136827"
       source_span:
         start:
-          offset: 136578
+          offset: 137243
           line: 1639
           column: 1
         end:
-          offset: 137167
+          offset: 137832
           line: 1639
           column: 590
     - pointer: "/validation_rules/2"
       rule_id: "validation_dates"
       identity_kind: "explicit"
-      unit_id: "normative_136162"
+      unit_id: "normative_136827"
       source_span:
         start:
-          offset: 137168
+          offset: 137833
           line: 1640
           column: 1
         end:
-          offset: 137568
+          offset: 138233
           line: 1640
           column: 401
     - pointer: "/validation_rules/3"
       rule_id: "validation_boundaries"
       identity_kind: "explicit"
-      unit_id: "normative_136162"
+      unit_id: "normative_136827"
       source_span:
         start:
-          offset: 137569
+          offset: 138234
           line: 1641
           column: 1
         end:
-          offset: 137855
+          offset: 138520
           line: 1641
           column: 287
     - pointer: "/validation_rules/4"
       rule_id: "validation_numeric"
       identity_kind: "explicit"
-      unit_id: "normative_136162"
+      unit_id: "normative_136827"
       source_span:
         start:
-          offset: 137856
+          offset: 138521
           line: 1642
           column: 1
         end:
-          offset: 138523
+          offset: 139188
           line: 1642
           column: 668
     - pointer: "/validation_rules/5"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_136162"
+      unit_id: "normative_136827"
       source_span:
         start:
-          offset: 138524
+          offset: 139189
           line: 1643
           column: 1
         end:
-          offset: 138781
+          offset: 139446
           line: 1643
           column: 258
+    - pointer: "/validation_rules/6"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_136827"
+      source_span:
+        start:
+          offset: 139447
+          line: 1644
+          column: 1
+        end:
+          offset: 139602
+          line: 1644
+          column: 156
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -2865,14 +2883,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_136162"
+      unit_id: "normative_136827"
       source_span:
         start:
-          offset: 136162
+          offset: 136827
           line: 1634
           column: 1
         end:
-          offset: 136184
+          offset: 136849
           line: 1634
           column: 23
 projection_metadata:
@@ -2882,5 +2900,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0ad9f33a2d27969806671a3e463cf9cb7b5a8adc69f34df4c96524c5ecc34734"
-  generated_content_sha256: "sha256:a90b3c46d6b039e2e8b50af2bc6d3298f6e040df8c1651ec70386895d9dfc444"
+    sha256: "sha256:08b6038ba6efaccd63378ac5fb9309aeda0003e7bdaf0f810561b325e535a70f"
+  generated_content_sha256: "sha256:caa74b743e53356edd3baa37bf161e31300f66d73150c1b14c5886538137a9e9"

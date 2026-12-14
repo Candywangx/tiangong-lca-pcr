@@ -1985,8 +1985,8 @@ dataset_production:
       process_id: "platform"
       flow_role: "diesel and combustion species"
       record_type: "fuel stock/meter and stack/engine records"
-      raw_fields: "opening/in/out/closing kg; actual tests/load/hours; species-specific measured mass or factors; control/engine scope; upstream included emissions"
-      collection_method: "Reconcile actual diesel burned and test/outage operation. Each direct species uses measured emission or applicable species-specific factor times actual fuel once; no carbon mass toCO2e shortcut or duplicated upstream generation"
+      raw_fields: "opening/in/out/closing kg; actual tests/load/hours; species-specific measured mass or factors; control/engine scope; upstream included emissions Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence."
+      collection_method: "Reconcile actual diesel burned and test/outage operation. Each direct species uses measured emission or applicable species-specific factor times actual fuel once; no carbon mass toCO2e shortcut or duplicated upstream generation Reconcile source-specific releases with the net total on the same boundary."
       unit: "kg; h"
       frequency: "Each fuel/operating event; annual closure"
       temporal_coverage: "Same resource windows"
@@ -2119,7 +2119,7 @@ dataset_production:
         - itu-l1410-2024
     - id: combustion_species
       applies_to: "diesel_co2, diesel_nox, diesel_pm25"
-      rule: "Direct species mass is measured stack mass or actual diesel burned*applicable engine/load/control-specific kg species/kg diesel factor, once. Preserve fuel tests/outages; factor uncertainty/units and any carbon-toCO2 conversion evidence are required. No invented universal combustion factors or duplicate upstream electricity generation emissions."
+      rule: "Direct species mass is measured stack mass or actual diesel burned*applicable engine/load/control-specific kg species/kg diesel factor, once. Preserve fuel tests/outages; factor uncertainty/units and any carbon-toCO2 conversion evidence are required. No invented universal combustion factors or duplicate upstream electricity generation emissions. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
       inputs:
         - cp_fuel
         - "actual burn and species evidence"
@@ -2180,6 +2180,13 @@ validation_rules:
       - itu-l1410-2024
       - rfc9317-media
       - rfc9111-cache
+  - rule_id: verify_fossil_origin
+    applies_to: "foreground_dataset_conformance"
+    rule: "Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids:
+      - itu-l1410-2024
+      - rfc9317-media
+      - rfc9111-cache
 published_dataset_profile:
   dataset_role: "Profile-specific streamed-video content inventory including required content/ICT/user/support lifecycle"
   downstream_use: "secondary_dataset; background_dataset"
@@ -2207,7 +2214,7 @@ data_sources:
     used_for: "Streaming/endpoints/live/on-demand, cache/preload/truncation, adaptive renditions/tracks and advertising insertion. High-bitrate technical examples do not restrict the category or give energy/viewing factors"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:cd6c220df865164ec27268422cab651f9aa6eba6f13bce42122358077f389251"
+  source_sha256: "sha256:724296f244fb9aca9b11ba9cab74c3bc26e3b73b7f63a1f249fd96b9c7198a5c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_9736"
@@ -2306,18 +2313,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_114816"
+    - unit_id: "normative_115481"
       family: "validation"
       span:
         start:
-          offset: 114816
+          offset: 115481
           line: 1490
           column: 1
         end:
-          offset: 117143
-          line: 1499
+          offset: 117994
+          line: 1500
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validation_profile | Require one profile, homogeneous actual term/quality and positive U; ACCEPTED_MEDIA media-hours differ from wall time/watching, AVAILABILITY never equates month/year/unlike rights as1. Fixed video_service stays1 Item(s). Complete cohorts require each member true terminal outcome and mandatory support completed or compatible full-inventory coverage; cutoff is not failure. Open members/obligations or relevant unresolved pools permit only bounded partial/period or separately labelled estimate, never invented future output. | unsd-cpc30-video; itu-l1410-2024; rfc9317-media |\n| validation_conservation | Reconcile resources/versions, recipient/range/duplicate counters, cohort temporal bridge, supplier stage matrix, complete sharing drivers, calendar_pool_reconciliation equality and stock/water/species mass balances. Relevant unresolved calendar pools block complete lifecycle delivery results, including when selected-profile U is positive; an unproven other-output bucket cannot hide target-applicable baseline. Do not add both ends of transfer or included supplier/assembly stages. | itu-l1410-2024; rfc9317-media; rfc9111-cache |\n| validation_numeric | All amounts, dates/durations, powers, loads, counters, lives, weights, densities and factors must be finite; quantities/weights nonnegative; every used denominator U,L_h,actual full native-term duration,media timebase conversion,total sharing driver, conversion density or intensity counter is strictly positive. Fractions are finite in[0,1]; complete species/destination mixtures close to1. Invalid negative residuals, missing measurements, unmatched unit/temporal scopes or unknown denominators trigger error/manual review. Empty date overlap may be zero without deleting valid annual/idle resources. | itu-l1410-2024; rfc9317-media; rfc9111-cache |\n| validation_scope | All physical extra devices/fuels/chemicals/media and constituents are specific atomic exchanges if actually present; omission is evidenced, not assumed from illustrative inventory. Official low-voltage flow only for actual compatible end-use supply. No invented UUID, range, generic intensity, viewing-completion or scientific-approval claim. | itu-l1410-2024; rfc9317-media; rfc9111-cache |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validation_profile | Require one profile, homogeneous actual term/quality and positive U; ACCEPTED_MEDIA media-hours differ from wall time/watching, AVAILABILITY never equates month/year/unlike rights as1. Fixed video_service stays1 Item(s). Complete cohorts require each member true terminal outcome and mandatory support completed or compatible full-inventory coverage; cutoff is not failure. Open members/obligations or relevant unresolved pools permit only bounded partial/period or separately labelled estimate, never invented future output. | unsd-cpc30-video; itu-l1410-2024; rfc9317-media |\n| validation_conservation | Reconcile resources/versions, recipient/range/duplicate counters, cohort temporal bridge, supplier stage matrix, complete sharing drivers, calendar_pool_reconciliation equality and stock/water/species mass balances. Relevant unresolved calendar pools block complete lifecycle delivery results, including when selected-profile U is positive; an unproven other-output bucket cannot hide target-applicable baseline. Do not add both ends of transfer or included supplier/assembly stages. | itu-l1410-2024; rfc9317-media; rfc9111-cache |\n| validation_numeric | All amounts, dates/durations, powers, loads, counters, lives, weights, densities and factors must be finite; quantities/weights nonnegative; every used denominator U,L_h,actual full native-term duration,media timebase conversion,total sharing driver, conversion density or intensity counter is strictly positive. Fractions are finite in[0,1]; complete species/destination mixtures close to1. Invalid negative residuals, missing measurements, unmatched unit/temporal scopes or unknown denominators trigger error/manual review. Empty date overlap may be zero without deleting valid annual/idle resources. | itu-l1410-2024; rfc9317-media; rfc9111-cache |\n| validation_scope | All physical extra devices/fuels/chemicals/media and constituents are specific atomic exchanges if actually present; omission is evidenced, not assumed from illustrative inventory. Official low-voltage flow only for actual compatible end-use supply. No invented UUID, range, generic intensity, viewing-completion or scientific-approval claim. | itu-l1410-2024; rfc9317-media; rfc9111-cache |\n| verify_fossil_origin | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | itu-l1410-2024; rfc9317-media; rfc9111-cache |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -2334,11 +2341,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 114816
+              offset: 115481
               line: 1490
               column: 1
             end:
-              offset: 114838
+              offset: 115503
               line: 1490
               column: 23
           text: "## 9. Validation Rules"
@@ -2462,55 +2469,68 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_profile"
       identity_kind: "explicit"
-      unit_id: "normative_114816"
+      unit_id: "normative_115481"
       source_span:
         start:
-          offset: 114892
+          offset: 115557
           line: 1494
           column: 1
         end:
-          offset: 115492
+          offset: 116157
           line: 1494
           column: 601
     - pointer: "/validation_rules/1"
       rule_id: "validation_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_114816"
+      unit_id: "normative_115481"
       source_span:
         start:
-          offset: 115493
+          offset: 116158
           line: 1495
           column: 1
         end:
-          offset: 116053
+          offset: 116718
           line: 1495
           column: 561
     - pointer: "/validation_rules/2"
       rule_id: "validation_numeric"
       identity_kind: "explicit"
-      unit_id: "normative_114816"
+      unit_id: "normative_115481"
       source_span:
         start:
-          offset: 116054
+          offset: 116719
           line: 1496
           column: 1
         end:
-          offset: 116728
+          offset: 117393
           line: 1496
           column: 675
     - pointer: "/validation_rules/3"
       rule_id: "validation_scope"
       identity_kind: "explicit"
-      unit_id: "normative_114816"
+      unit_id: "normative_115481"
       source_span:
         start:
-          offset: 116729
+          offset: 117394
           line: 1497
           column: 1
         end:
-          offset: 117141
+          offset: 117806
           line: 1497
           column: 413
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_115481"
+      source_span:
+        start:
+          offset: 117807
+          line: 1498
+          column: 1
+        end:
+          offset: 117992
+          line: 1498
+          column: 186
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -2550,14 +2570,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_114816"
+      unit_id: "normative_115481"
       source_span:
         start:
-          offset: 114816
+          offset: 115481
           line: 1490
           column: 1
         end:
-          offset: 114838
+          offset: 115503
           line: 1490
           column: 23
 projection_metadata:
@@ -2567,5 +2587,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:cd6c220df865164ec27268422cab651f9aa6eba6f13bce42122358077f389251"
-  generated_content_sha256: "sha256:e97bbe4143c2514226a9c43e6a9529cae6900f71838dbef291328c9a74824280"
+    sha256: "sha256:724296f244fb9aca9b11ba9cab74c3bc26e3b73b7f63a1f249fd96b9c7198a5c"
+  generated_content_sha256: "sha256:8d5b483514dc68b010b140a47c856f0b10ce8e92e73016045a8119e114a3b31e"
