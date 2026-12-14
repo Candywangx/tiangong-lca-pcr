@@ -64,16 +64,16 @@ CPC 3.0 子类 88720 引用第 88 大类的说明。服务方对他人所有的�
 | --- | --- |
 | declared_starting_condition | 全部合格委托在接收时已有客户权属和服务方保管记录。期初、期末均无该范围内的跨期未完工业务。 |
 | starting_condition_role | 由此开始核算服务。委托方的实物另记保管账。 |
-| product_classification_scope | 仅限第 1 节限定条件下的服务。 |
+| product_classification_scope | 限预定单一场址和期间内全部符合 CPC 3.0 88720 的委托。排除自营生产、货物销售、局部委托、后续服务和无法拆分的混合合同。 |
 | recursive_input_rule | 内部移交仅合并一次。无法分离重叠服务时停止核算。禁止将本组服务作为自身投入。 |
 | upstream_dataset_requirement | 在更大范围的模型中各关联一次匹配的外部供应与处理数据。受托实物的上游负担由客户模型另计。 |
 | disclosure | 保留可审阅的受限清单。仅披露获准的汇总结果，并说明覆盖范围、详细程度及局限。 |
 
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| service_gate | service_account | 纳入从接收保管到首次验收交还期间可归属的场址负担，包括共用支持服务、损失及验收前的重复工作。排除接收前及交还后的外部运输、后续活动及无关职能。 | unsd-cpc3, ilcd-2010 |
+| service_gate | service_account | 纳入从接收保管到首次验收交还期间可归属的场址负担，包括共用支持服务、损失及验收前的重复工作。排除接收前及交还后的外部运输、后续活动及无关职能。须为全新产品的完整制造服务，服务费单独结清。主要实物投入和产出直至首次验收交还始终归同一客户所有。 | unsd-cpc3, ilcd-2010 |
 | custody_gate | service_account | 在服务交换之外核对受托保管移交。受托实物不计作采购，交还不另计销售。保留损失及废物管理产生的环境负担。 | unsd-cpc3, ilcd-2010 |
-| complete_register | service_account | 依据完整的场址受限台账核对所有外购、库存变化、资源取用、废物移交与直接排放。按 cp_register 将流卡以外每项适用交换逐行补入数据集，注明方向、类型、流身份、属性、单位及证据。保密或未知的数量不得填零。 | ilcd-2010 |
+| complete_register | service_account | 依据完整的场址受限台账核对所有外购、库存变化、资源取用、废物移交与直接排放。按 cp_register 将流卡以外每项适用交换逐行补入数据集，注明方向、类型、流身份、属性、单位及证据。保密或未知的数量不得填零。服务产出必填。四张环境流卡仅在实际发生且身份相符时分别采用。须区分有据未发生、实测为零和数据缺失。身份不同的交换按 cp_register 另列。 | ilcd-2010 |
 
 ## 6. 过程清单结构
 
@@ -198,7 +198,7 @@ CPC 3.0 子类 88720 引用第 88 大类的说明。服务方对他人所有的�
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| qualify | accepted_portfolio | 整组服务非空且已对账，期初期末均无未完工业务，无欠费、重复验收或待定资格。范围内存在未结委托时整期暂停核算，不得剔除该委托后结账。否则暂缓出具结果。 | cp_accepted_portfolio | 1 item | unsd-cpc3, ilcd-2010 |
+| qualify | accepted_portfolio | 整组服务非空且已对账，期初期末均无未完工业务，无欠费、重复验收或待定资格。范围内存在未结委托时整期暂停核算，不得剔除该委托后结账。任一条件不满足即暂缓出具结果。 | cp_accepted_portfolio | 1 item | unsd-cpc3, ilcd-2010 |
 | attribute | 全部环境交换 | 使用 cp_register 和各行适用的协议。对每项环境交换 i（含补充行）计算 A_i = D_i + sum_j(P_ij × d_ij / T_ij)。D 为专属总量。对各互不重叠的共用量 P，d 为本组服务的分配依据值，T 为所有使用方该项依据值的正数总和。无共用量时仅取 D。A_i 已对应一整组服务。 | cp_register, cp_grid_power, cp_tap_water, cp_sanitary_out, cp_fossil_air | 每参考流的 A_i，保留原单位 | ilcd-2010 |
 | balance | 场址账与保管账 | 对同一口径的各守恒量，按下式核算残差。残差 = 期初库存 + 进入量 − 期末库存 − 交还量 − 其他流出量 − 损失量。每项流出仅计一次。独立核对水源、储量、移交及消耗，不以费用推算。 | cp_register | 各平衡项的带符号残差 | ilcd-2010 |
 
@@ -214,7 +214,7 @@ CPC 3.0 子类 88720 引用第 88 大类的说明。服务方对他人所有的�
 
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| admissibility | accepted_portfolio | 核对同一委托下的服务资格与权属，确认报告期完整且只输出一组服务。仅有通用合同条款或费用不足以证明资格。 | unsd-cpc3 |
+| admissibility | accepted_portfolio | 逐项核实全新产品的完整制造服务、同一客户对主要实物投入及产出的连续所有权、首次验收交还和服务费单独结清。局部服务与货物销售即使结清也应排除。须覆盖完整期间且只输出一组服务。仅有通用条款或费用不足以证明资格。 | unsd-cpc3 |
 | conservation | service_account | 各项交换按方向记录，数量非负且互不重叠，单位兼容，各方分配份额介于零和一之间且合计为一，并在有据的容差内与全场总量一致。使用前解决缺流、未解释的重复核算及平衡失败。 | ilcd-2010 |
 | evidence | service_account | 要求独立审阅者能查阅底稿并对每项纳入的交换出具结论。禁止披露的结果保持受限。即使总量看似合理，证据无法核验时也须停止使用。关联数据库前核对原生流身份、属性和单位。 | ilcd-2010 |
 

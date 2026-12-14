@@ -64,16 +64,16 @@ For an applied inventory, an authorized reviewer must check each engagement agai
 | --- | --- |
 | declared_starting_condition | Customer title and provider custody are documented at entry for all eligible work. No qualifying unfinished work crosses either period boundary. |
 | starting_condition_role | Opens the service account. The principal's goods remain in a separate custody account. |
-| product_classification_scope | Service only under the restricted conditions of section 1. |
+| product_classification_scope | All qualifying CPC 3.0 88720 engagements in one predefined site and period. Exclude own-account production, goods sales, partial work, subsequent services and inseparable mixed contracts. |
 | recursive_input_rule | Consolidate internal transfers once. Stop if an overlapping service cannot be separated. Never feed the portfolio into itself. |
 | upstream_dataset_requirement | Link matching external supplies and treatment once in the wider model. The customer's model carries upstream burdens of entrusted goods separately. |
 | disclosure | Keep a reviewable restricted inventory. Disclose only authorized aggregates with their coverage, resolution and limitations. |
 
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| service_gate | service_account | Include attributable site burdens from custody through first accepted handback, including common support, losses and repeat work before acceptance. Exclude external transport before receipt and after return, subsequent activity and unrelated functions. | unsd-cpc3, ilcd-2010 |
+| service_gate | service_account | Include attributable site burdens from custody through first accepted handback, including common support, losses and repeat work before acceptance. Exclude external transport before receipt and after return, subsequent activity and unrelated functions. Require complete new manufacture for a separately settled service fee. The same customer must continuously own the principal physical inputs and resulting output through first accepted handback. | unsd-cpc3, ilcd-2010 |
 | custody_gate | service_account | Reconcile custody transfers outside the service exchanges. Neither book the entrusted goods as purchases nor count handback as a second sale. Retain the environmental burdens of losses and waste handling. | unsd-cpc3, ilcd-2010 |
-| complete_register | service_account | Reconcile all external purchases, stock changes, resource withdrawals, waste transfers and direct releases against the full restricted site register. Add each applicable exchange beyond the cards as a separate dataset row under cp_register with direction, type, identity, property, unit and evidence. Withheld or unknown amounts cannot be entered as zero. | ilcd-2010 |
+| complete_register | service_account | Reconcile all external purchases, stock changes, resource withdrawals, waste transfers and direct releases against the full restricted site register. Add each applicable exchange beyond the cards as a separate dataset row under cp_register with direction, type, identity, property, unit and evidence. Withheld or unknown amounts cannot be entered as zero. Require the service output. Apply each of the four environmental cards only to an actual matching exchange. Distinguish documented absence, measured zero and missing data. Record different identities separately under cp_register. | ilcd-2010 |
 
 ## 6. Process Inventory Structure
 
@@ -198,7 +198,7 @@ Use only current direct releases to unspecified air where no finer outdoor compa
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| qualify | accepted_portfolio | Require a nonempty reconciled population with no open work at either boundary and no outstanding fees, duplicate acceptances or unresolved eligibility. An open engagement within scope blocks the whole period. Do not drop it to close the portfolio. Otherwise withhold the result. | cp_accepted_portfolio | 1 item | unsd-cpc3, ilcd-2010 |
+| qualify | accepted_portfolio | Require a nonempty reconciled population with no open work at either boundary and no outstanding fees, duplicate acceptances or unresolved eligibility. An open engagement within scope blocks the whole period. Do not drop it to close the portfolio. Withhold the result if any requirement fails. | cp_accepted_portfolio | 1 item | unsd-cpc3, ilcd-2010 |
 | attribute | all environmental exchanges | Use cp_register and the applicable row protocols. For each environmental exchange i including extra rows use A_i = D_i + sum_j(P_ij × d_ij / T_ij). D is the dedicated total. Each disjoint pool P uses the portfolio driver d and the positive total T for all recipients in that pool. With no pools use D alone. A_i already covers one portfolio. | cp_register, cp_grid_power, cp_tap_water, cp_sanitary_out, cp_fossil_air | A_i in the original unit per reference flow | ilcd-2010 |
 | balance | site and custody accounts | For each conserved quantity on the same basis calculate residual = opening stock + entries − closing stock − returns − other exits − losses. Count each exit once. Reconcile water sources, storage, transfers and consumption independently of fees. | cp_register | signed residual by balance | ilcd-2010 |
 
@@ -214,7 +214,7 @@ Use only current direct releases to unspecified air where no finer outdoor compa
 
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| admissibility | accepted_portfolio | Verify qualifying service and title on the same engagement, a complete period and exactly one portfolio output. A general contract clause or a fee alone cannot establish eligibility. | unsd-cpc3 |
+| admissibility | accepted_portfolio | For each engagement verify complete new manufacture, continuous title to principal physical inputs and resulting output by the same customer, first accepted handback and separate fee settlement. Reject partial services and goods sales even when settled. Verify a complete period and exactly one portfolio output. A general clause or fee alone is insufficient. | unsd-cpc3 |
 | conservation | service_account | Specify direction separately and require nonnegative disjoint exchange magnitudes, compatible units, driver shares between zero and one summing to one across recipients, and reconciliation to site totals within justified tolerance. Resolve missing flows, unexplained double counting and balance failures before use. | ilcd-2010 |
 | evidence | service_account | Require independent access to the underlying evidence and a conclusion covering every included exchange. Suppressed results remain restricted. Unverifiable evidence blocks use, even if the totals look plausible. Verify native flow identity, property and unit before database linkage. | ilcd-2010 |
 

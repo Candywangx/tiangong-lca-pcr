@@ -19,7 +19,7 @@ system_boundary:
   rules:
     - rule_id: service_gate
       applies_to: "service_account"
-      rule: "Include attributable site burdens from custody through first accepted handback, including common support, losses and repeat work before acceptance. Exclude external transport before receipt and after return, subsequent activity and unrelated functions."
+      rule: "Include attributable site burdens from custody through first accepted handback, including common support, losses and repeat work before acceptance. Exclude external transport before receipt and after return, subsequent activity and unrelated functions. Require complete new manufacture for a separately settled service fee. The same customer must continuously own the principal physical inputs and resulting output through first accepted handback."
       source_ids:
         - unsd-cpc3
         - ilcd-2010
@@ -31,13 +31,13 @@ system_boundary:
         - ilcd-2010
     - rule_id: complete_register
       applies_to: "service_account"
-      rule: "Reconcile all external purchases, stock changes, resource withdrawals, waste transfers and direct releases against the full restricted site register. Add each applicable exchange beyond the cards as a separate dataset row under cp_register with direction, type, identity, property, unit and evidence. Withheld or unknown amounts cannot be entered as zero."
+      rule: "Reconcile all external purchases, stock changes, resource withdrawals, waste transfers and direct releases against the full restricted site register. Add each applicable exchange beyond the cards as a separate dataset row under cp_register with direction, type, identity, property, unit and evidence. Withheld or unknown amounts cannot be entered as zero. Require the service output. Apply each of the four environmental cards only to an actual matching exchange. Distinguish documented absence, measured zero and missing data. Record different identities separately under cp_register."
       source_ids:
         - ilcd-2010
 boundary_abstraction:
   declared_starting_condition: "Customer title and provider custody are documented at entry for all eligible work. No qualifying unfinished work crosses either period boundary."
   starting_condition_role: "Opens the service account. The principal's goods remain in a separate custody account."
-  product_classification_scope: "Service only under the restricted conditions of section 1."
+  product_classification_scope: "All qualifying CPC 3.0 88720 engagements in one predefined site and period. Exclude own-account production, goods sales, partial work, subsequent services and inseparable mixed contracts."
   recursive_input_rule: "Consolidate internal transfers once. Stop if an overlapping service cannot be separated. Never feed the portfolio into itself."
   upstream_dataset_requirement: "Link matching external supplies and treatment once in the wider model. The customer's model carries upstream burdens of entrusted goods separately."
   disclosure: "Keep a reviewable restricted inventory. Disclose only authorized aggregates with their coverage, resolution and limitations."
@@ -300,7 +300,7 @@ dataset_production:
   calculation_rules:
     - id: qualify
       applies_to: "accepted_portfolio"
-      rule: "Require a nonempty reconciled population with no open work at either boundary and no outstanding fees, duplicate acceptances or unresolved eligibility. An open engagement within scope blocks the whole period. Do not drop it to close the portfolio. Otherwise withhold the result."
+      rule: "Require a nonempty reconciled population with no open work at either boundary and no outstanding fees, duplicate acceptances or unresolved eligibility. An open engagement within scope blocks the whole period. Do not drop it to close the portfolio. Withhold the result if any requirement fails."
       inputs:
         - cp_accepted_portfolio
       output: "1 item"
@@ -343,7 +343,7 @@ dataset_production:
 validation_rules:
   - rule_id: admissibility
     applies_to: "accepted_portfolio"
-    rule: "Verify qualifying service and title on the same engagement, a complete period and exactly one portfolio output. A general contract clause or a fee alone cannot establish eligibility."
+    rule: "For each engagement verify complete new manufacture, continuous title to principal physical inputs and resulting output by the same customer, first accepted handback and separate fee settlement. Reject partial services and goods sales even when settled. Verify a complete period and exactly one portfolio output. A general clause or fee alone is insufficient."
     source_ids:
       - unsd-cpc3
   - rule_id: conservation
@@ -375,7 +375,7 @@ data_sources:
     used_for: "Inventory completeness, scaling, confidential review, subdivision and physical attribution. The portfolio unit, conditional rows and formulas are PCR decisions."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:17cb7f5595cce90c69332cf75ebc24c085563e2512e94b5d9a92f85b19416443"
+  source_sha256: "sha256:26ce3dff6a8a5caa285bf5257fdb4782aa289471ea1e373cbf99ed311ad12439"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4417"
@@ -386,10 +386,10 @@ normative_context:
           line: 59
           column: 1
         end:
-          offset: 6428
+          offset: 6982
           line: 78
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer title and provider custody are documented at entry for all eligible work. No qualifying unfinished work crosses either period boundary. |\n| starting_condition_role | Opens the service account. The principal's goods remain in a separate custody account. |\n| product_classification_scope | Service only under the restricted conditions of section 1. |\n| recursive_input_rule | Consolidate internal transfers once. Stop if an overlapping service cannot be separated. Never feed the portfolio into itself. |\n| upstream_dataset_requirement | Link matching external supplies and treatment once in the wider model. The customer's model carries upstream burdens of entrusted goods separately. |\n| disclosure | Keep a reviewable restricted inventory. Disclose only authorized aggregates with their coverage, resolution and limitations. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| service_gate | service_account | Include attributable site burdens from custody through first accepted handback, including common support, losses and repeat work before acceptance. Exclude external transport before receipt and after return, subsequent activity and unrelated functions. | unsd-cpc3, ilcd-2010 |\n| custody_gate | service_account | Reconcile custody transfers outside the service exchanges. Neither book the entrusted goods as purchases nor count handback as a second sale. Retain the environmental burdens of losses and waste handling. | unsd-cpc3, ilcd-2010 |\n| complete_register | service_account | Reconcile all external purchases, stock changes, resource withdrawals, waste transfers and direct releases against the full restricted site register. Add each applicable exchange beyond the cards as a separate dataset row under cp_register with direction, type, identity, property, unit and evidence. Withheld or unknown amounts cannot be entered as zero. | ilcd-2010 |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer title and provider custody are documented at entry for all eligible work. No qualifying unfinished work crosses either period boundary. |\n| starting_condition_role | Opens the service account. The principal's goods remain in a separate custody account. |\n| product_classification_scope | All qualifying CPC 3.0 88720 engagements in one predefined site and period. Exclude own-account production, goods sales, partial work, subsequent services and inseparable mixed contracts. |\n| recursive_input_rule | Consolidate internal transfers once. Stop if an overlapping service cannot be separated. Never feed the portfolio into itself. |\n| upstream_dataset_requirement | Link matching external supplies and treatment once in the wider model. The customer's model carries upstream burdens of entrusted goods separately. |\n| disclosure | Keep a reviewable restricted inventory. Disclose only authorized aggregates with their coverage, resolution and limitations. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| service_gate | service_account | Include attributable site burdens from custody through first accepted handback, including common support, losses and repeat work before acceptance. Exclude external transport before receipt and after return, subsequent activity and unrelated functions. Require complete new manufacture for a separately settled service fee. The same customer must continuously own the principal physical inputs and resulting output through first accepted handback. | unsd-cpc3, ilcd-2010 |\n| custody_gate | service_account | Reconcile custody transfers outside the service exchanges. Neither book the entrusted goods as purchases nor count handback as a second sale. Retain the environmental burdens of losses and waste handling. | unsd-cpc3, ilcd-2010 |\n| complete_register | service_account | Reconcile all external purchases, stock changes, resource withdrawals, waste transfers and direct releases against the full restricted site register. Add each applicable exchange beyond the cards as a separate dataset row under cp_register with direction, type, identity, property, unit and evidence. Withheld or unknown amounts cannot be entered as zero. Require the service output. Apply each of the four environmental cards only to an actual matching exchange. Distinguish documented absence, measured zero and missing data. Record different identities separately under cp_register. | ilcd-2010 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -426,15 +426,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_10718"
+    - unit_id: "normative_11272"
       family: "allocation"
       span:
         start:
-          offset: 10718
+          offset: 11272
           line: 177
           column: 1
         end:
-          offset: 11515
+          offset: 12069
           line: 184
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| divide_first | service_account | Subdivide the accounts and use dedicated records first. For each remaining shared exchange document why further separation is infeasible. Use a measured driver only if it physically determines that exchange across all recipients. Reject an unsupported split, including any based solely on fees. | ilcd-2010 |\n| single_function | service_account | Retain the environmental burdens of failed attempts attributable to completed service. Keep unrelated losses separate. Exclude cases with unresolved joint products or independently marketed co-products. Assign no credit for return to the owner, exports or presumed recycling. | unsd-cpc3, ilcd-2010 |\n\n"
@@ -454,11 +454,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 10718
+              offset: 11272
               line: 177
               column: 1
             end:
-              offset: 10758
+              offset: 11312
               line: 177
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -474,18 +474,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_16299"
+    - unit_id: "normative_16868"
       family: "validation"
       span:
         start:
-          offset: 16299
+          offset: 16868
           line: 213
           column: 1
         end:
-          offset: 17325
+          offset: 18071
           line: 221
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| admissibility | accepted_portfolio | Verify qualifying service and title on the same engagement, a complete period and exactly one portfolio output. A general contract clause or a fee alone cannot establish eligibility. | unsd-cpc3 |\n| conservation | service_account | Specify direction separately and require nonnegative disjoint exchange magnitudes, compatible units, driver shares between zero and one summing to one across recipients, and reconciliation to site totals within justified tolerance. Resolve missing flows, unexplained double counting and balance failures before use. | ilcd-2010 |\n| evidence | service_account | Require independent access to the underlying evidence and a conclusion covering every included exchange. Suppressed results remain restricted. Unverifiable evidence blocks use, even if the totals look plausible. Verify native flow identity, property and unit before database linkage. | ilcd-2010 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| admissibility | accepted_portfolio | For each engagement verify complete new manufacture, continuous title to principal physical inputs and resulting output by the same customer, first accepted handback and separate fee settlement. Reject partial services and goods sales even when settled. Verify a complete period and exactly one portfolio output. A general clause or fee alone is insufficient. | unsd-cpc3 |\n| conservation | service_account | Specify direction separately and require nonnegative disjoint exchange magnitudes, compatible units, driver shares between zero and one summing to one across recipients, and reconciliation to site totals within justified tolerance. Resolve missing flows, unexplained double counting and balance failures before use. | ilcd-2010 |\n| evidence | service_account | Require independent access to the underlying evidence and a conclusion covering every included exchange. Suppressed results remain restricted. Unverifiable evidence blocks use, even if the totals look plausible. Verify native flow identity, property and unit before database linkage. | ilcd-2010 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -502,11 +502,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 16299
+              offset: 16868
               line: 213
               column: 1
             end:
-              offset: 16321
+              offset: 16890
               line: 213
               column: 23
           text: "## 9. Validation Rules"
@@ -529,24 +529,24 @@ normative_context:
       unit_id: "normative_4417"
       source_span:
         start:
-          offset: 5439
+          offset: 5568
           line: 74
           column: 1
         end:
-          offset: 5751
+          offset: 6075
           line: 74
-          column: 313
+          column: 508
     - pointer: "/system_boundary/rules/1"
       rule_id: "custody_gate"
       identity_kind: "explicit"
       unit_id: "normative_4417"
       source_span:
         start:
-          offset: 5752
+          offset: 6076
           line: 75
           column: 1
         end:
-          offset: 6016
+          offset: 6340
           line: 75
           column: 265
     - pointer: "/system_boundary/rules/2"
@@ -555,76 +555,76 @@ normative_context:
       unit_id: "normative_4417"
       source_span:
         start:
-          offset: 6017
+          offset: 6341
           line: 76
           column: 1
         end:
-          offset: 6426
+          offset: 6980
           line: 76
-          column: 410
+          column: 640
     - pointer: "/allocation_rules/0"
       rule_id: "divide_first"
       identity_kind: "explicit"
-      unit_id: "normative_10718"
+      unit_id: "normative_11272"
       source_span:
         start:
-          offset: 10831
+          offset: 11385
           line: 181
           column: 1
         end:
-          offset: 11174
+          offset: 11728
           line: 181
           column: 344
     - pointer: "/allocation_rules/1"
       rule_id: "single_function"
       identity_kind: "explicit"
-      unit_id: "normative_10718"
+      unit_id: "normative_11272"
       source_span:
         start:
-          offset: 11175
+          offset: 11729
           line: 182
           column: 1
         end:
-          offset: 11513
+          offset: 12067
           line: 182
           column: 339
     - pointer: "/validation_rules/0"
       rule_id: "admissibility"
       identity_kind: "explicit"
-      unit_id: "normative_16299"
+      unit_id: "normative_16868"
       source_span:
         start:
-          offset: 16394
+          offset: 16963
           line: 217
           column: 1
         end:
-          offset: 16629
+          offset: 17375
           line: 217
-          column: 236
+          column: 413
     - pointer: "/validation_rules/1"
       rule_id: "conservation"
       identity_kind: "explicit"
-      unit_id: "normative_16299"
+      unit_id: "normative_16868"
       source_span:
         start:
-          offset: 16630
+          offset: 17376
           line: 218
           column: 1
         end:
-          offset: 16994
+          offset: 17740
           line: 218
           column: 365
     - pointer: "/validation_rules/2"
       rule_id: "evidence"
       identity_kind: "explicit"
-      unit_id: "normative_16299"
+      unit_id: "normative_16868"
       source_span:
         start:
-          offset: 16995
+          offset: 17741
           line: 219
           column: 1
         end:
-          offset: 17323
+          offset: 18069
           line: 219
           column: 329
   diagnostics:
@@ -649,31 +649,31 @@ normative_context:
           line: 63
           column: 1
         end:
-          offset: 5366
+          offset: 5495
           line: 70
           column: 142
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_10718"
+      unit_id: "normative_11272"
       source_span:
         start:
-          offset: 10718
+          offset: 11272
           line: 177
           column: 1
         end:
-          offset: 10758
+          offset: 11312
           line: 177
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_16299"
+      unit_id: "normative_16868"
       source_span:
         start:
-          offset: 16299
+          offset: 16868
           line: 213
           column: 1
         end:
-          offset: 16321
+          offset: 16890
           line: 213
           column: 23
 projection_metadata:
@@ -683,5 +683,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:17cb7f5595cce90c69332cf75ebc24c085563e2512e94b5d9a92f85b19416443"
-  generated_content_sha256: "sha256:b20fe09365dd91df375d1bd62e38623f9ce15f74ca20bcc47f13f98c19c7810a"
+    sha256: "sha256:26ce3dff6a8a5caa285bf5257fdb4782aa289471ea1e373cbf99ed311ad12439"
+  generated_content_sha256: "sha256:042d491f0d2b17fd83012cec976f987aa621d918c190d51db5336529079a2989"
