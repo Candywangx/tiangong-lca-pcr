@@ -183,9 +183,9 @@ Gross metered grid electricity imported for attributable classroom and support l
 
 ###### Pipeline natural gas (`pipeline_gas`)
 
-Metered gas fed to site heating equipment, if installed, at reported reference conditions.
+Metered gas fed to site heating equipment, if installed, at reported reference conditions. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion.
 
-- Selected flow: Pipeline natural gas
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Attributable physical quantity divided by eligible delivered units.
 - Value mode: Foreground record (`foreground_record`)
@@ -228,9 +228,9 @@ Metered intake attributable to the programme. Tag toilet, handwash, cleaning, ki
 
 ###### R-32 refrigerant (`r32_added`)
 
-Service fill from maintenance records if the equipment nameplate confirms the use of R-32.
+Service fill from maintenance records if the equipment nameplate confirms the use of R-32. Use the plant-gate product only for kilograms of separately supplied R-32, as verified against the equipment and service record. Account for unbundled delivery and keep actual atmospheric losses in the separate elementary exchange.
 
-- Selected flow: R-32 refrigerant
+- Selected flow: Difluoromethane refrigerant, R32 `7a62f5d4-1037-46ec-b1af-52418a986c4b`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity divided by eligible delivered units.
 - Value mode: Foreground record (`foreground_record`)
@@ -263,9 +263,9 @@ Metered gross export where present, maintained separately as the generator co-ou
 
 ###### Difluoromethane to air (`r32_release`)
 
-Direct R-32 loss determined by refrigerant charge and recovery balance where this refrigerant is installed. Distinguish recovered mass from released mass.
+Direct R-32 loss determined by refrigerant charge and recovery balance where this refrigerant is installed. Distinguish recovered mass from released mass. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.
 
-- Selected flow: Difluoromethane to air
+- Selected flow: HFC-32 `4d9a8790-3ddd-11dd-9ca4-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity divided by eligible delivered units.
 - Value mode: Foreground record (`foreground_record`)
@@ -274,6 +274,15 @@ Direct R-32 loss determined by refrigerant charge and recovery balance where thi
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hvac`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For active R-32 equipment, divide kg released by measured kg of the same species available in the same equipment boundary and period: opening installed charge plus all additions and transfers in. Reconcile closing charge and documented transfers out including recovery. Apply only with a positive denominator and test zero release against the records.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `epa-refrigerant-balance-2023`
 
 ###### Fossil carbon dioxide to air (`fossil_co2`)
 
@@ -289,12 +298,21 @@ Direct carbon dioxide from attributed on-site gas combustion with a fuel- and eq
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion`
 - Sources: `ec-pef-2021`
+- Range: IPCC stationary natural gas factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ###### Fossil methane to air (`fossil_methane`)
 
-Direct methane from attributed on-site combustion, supported by fuel and equipment-specific evidence where applicable.
+Direct methane from attributed on-site combustion, supported by fuel and equipment-specific evidence where applicable. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.
 
-- Selected flow: Fossil methane to air
+- Selected flow: methane (fossil) `08a91e70-3ddc-11dd-9610-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity divided by eligible delivered units.
 - Value mode: Foreground record (`foreground_record`)
@@ -304,12 +322,21 @@ Direct methane from attributed on-site combustion, supported by fuel and equipme
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion`
 - Sources: `ec-pef-2021`
+- Range: IPCC stationary natural gas factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1.5
+  - Upper: 15
+  - Unit: kg/TJ
+  - Basis: kg CH4 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ###### Nitrous oxide to air (`combustion_n2o`)
 
-Direct nitrous oxide from attributed on-site combustion, supported by fuel and equipment-specific evidence where applicable.
+Direct nitrous oxide from attributed on-site combustion, supported by fuel and equipment-specific evidence where applicable. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.
 
-- Selected flow: Nitrous oxide to air
+- Selected flow: nitrous oxide `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity divided by eligible delivered units.
 - Value mode: Foreground record (`foreground_record`)
@@ -319,6 +346,15 @@ Direct nitrous oxide from attributed on-site combustion, supported by fuel and e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion`
 - Sources: `ec-pef-2021`
+- Range: IPCC stationary natural gas factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0.03
+  - Upper: 0.3
+  - Unit: kg/TJ
+  - Basis: kg N2O per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ### Process: Classroom hygiene and waste handoff (`hygiene`)
 
@@ -492,9 +528,9 @@ Purchased packaging mass attributable to beverages actually served, where the id
 
 ###### Separately collected food waste (`separate_food_waste`)
 
-Weighed kitchen and plate food waste in its collected wet condition where a distinct stream is collected.
+Weighed kitchen and plate food waste in its collected wet condition where a distinct stream is collected. Use this UUID for separately collected discarded food intended for human consumption at the handoff before treatment. Keep packaging, nonfood components and the receiving treatment distinct.
 
-- Selected flow: Separately collected food waste
+- Selected flow: Food Debris `55feef47-26fa-48d1-bcf5-1eb581143bd7`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity divided by eligible delivered units.
 - Value mode: Foreground record (`foreground_record`)
@@ -519,6 +555,15 @@ Mass of emptied beverage cartons transferred to a verified separate route where 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_meal`
 - Sources: `ec-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the separated outgoing mass by the independently recorded kg of empty beverage cartons issued to the matched meal batches on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `ec-pef-2021`
 
 ### Process: Building, playground and learning equipment (`capital`)
 
@@ -674,12 +719,21 @@ Direct carbon dioxide from operator-run diesel bus combustion where modelled fro
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transport`
 - Sources: `ec-pef-2021`
+- Range: IPCC road diesel factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 72600
+  - Upper: 74800
+  - Unit: kg/TJ
+  - Basis: kg CO2 per TJ of verified road-diesel fuel use on a net calorific basis. Reconcile actual matched fuel with run records and the appropriate supplier energy basis. Use only for the pure fossil road diesel component actually combusted in the operated vehicle. Separate renewable components and account for their factors once.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ###### Nitrous oxide to air (`bus_n2o`)
 
-Direct nitrous oxide from operator-run diesel bus combustion when a vehicle- and fuel-matched estimate or measurement is available.
+Direct nitrous oxide from operator-run diesel bus combustion when a vehicle- and fuel-matched estimate or measurement is available. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.
 
-- Selected flow: Nitrous oxide to air
+- Selected flow: nitrous oxide `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity divided by eligible delivered units.
 - Value mode: Foreground record (`foreground_record`)
@@ -691,6 +745,15 @@ Direct nitrous oxide from operator-run diesel bus combustion when a vehicle- and
 - Sources: `ec-pef-2021`
 
 The flow cards identify specific possible exchanges. A product example is applicable only when the site's measured carrier, material, formulation or disposal route matches it. Record each additional material, refrigerant, emission, packaging component or treatment route that occurs as its own physical exchange. Document the reason for every material exclusion. A blank record is an evidence gap, distinct from a demonstrated absence. Use site records for quantities.
+- Range: IPCC road diesel factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1.3
+  - Upper: 12
+  - Unit: kg/TJ
+  - Basis: kg N2O per TJ of verified road-diesel fuel use on a net calorific basis. Reconcile actual matched fuel with run records and the appropriate supplier energy basis. Table 3.2.2 derives this reference from a European heavy-duty diesel truck. Use the interval as a fallback screen only when evidence supports comparability of the actual bus technology and duty; prefer the vehicle-specific factor or measurement and use it whenever this comparison fails.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ## 7. Allocation and Co-product Handling
 
@@ -775,3 +838,5 @@ The flow cards identify specific possible exchanges. A product example is applic
 | `djusd-spark` | official_guidance | [Davis Joint Unified School District S.P.A.R.K. After-School Programs](https://www.djusd.k12.ca.us/instruction/programs/DJUSDSPARK), TK S.P.A.R.K. | Distinct care services surrounding the educational timetable |
 | `kousovista-kindergarten-2025` | literature | [Kousovista et al., Applied Sciences 15(5), 2330](https://doi.org/10.3390/app15052330), sections 3.1–3.2 and 4.1.1 and Tables 2–3 | Kindergarten building component and HVAC descriptions and case-specific analysis of energy and idle loads |
 | `ec-pef-2021` | official_guidance | [Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), PEF Method sections 3.2.1, 4.4.4 and 4.5 | Relevance of infrastructure and allocation hierarchy; the classroom denominator, activity drivers and reconciliation are specific to this PCR |
+| `epa-refrigerant-balance-2023` | official_guidance | [US EPA, Direct Fugitive Emissions from Refrigeration, Air Conditioning, Fire Suppression, and Industrial Gases, December 2023](https://www.epa.gov/sites/default/files/2020-12/documents/fugitiveemissions.pdf), §2.3, equations 4–5 | Species-specific mass conservation across the refrigerant charge boundary. Use actual charge records for the equipment-level balance where available. |
+| `ipcc-energy-combustion-2006` | method_factor | [IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf), Table 2.4, printed pp. 2.20–2.21 and road diesel tables 3.2.1–3.2.2, printed pp. 3.16 and 3.21 | Published lower and upper factors on the net calorific basis for the explicitly specified fuel and combustion category. |
