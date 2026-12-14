@@ -64,7 +64,7 @@ For an applied inventory, an authorized reviewer must check each engagement agai
 | --- | --- |
 | declared_starting_condition | Customer title and provider custody are documented at entry for all eligible work. No qualifying unfinished work crosses either period boundary. |
 | starting_condition_role | Opens the service account. The principal's goods remain in a separate custody account. |
-| product_classification_scope | All qualifying CPC 3.0 88720 engagements in one predefined site and period. Exclude own-account production, goods sales, partial work, subsequent services and inseparable mixed contracts. |
+| product_classification_scope | All qualifying CPC 3.0 88720 engagements in one predefined site and period. Exclude own-account production, goods sales, partial work, subsequent services and inseparable mixed contracts. Require complete new manufacture, continuous ownership of principal inputs and output by the same customer through first accepted handback and separate fee settlement. Require the service output. The four environmental rows are conditional on matching exchanges. Document absence, distinguish measured zero from missing data and add other exchanges individually. |
 | recursive_input_rule | Consolidate internal transfers once. Stop if an overlapping service cannot be separated. Never feed the portfolio into itself. |
 | upstream_dataset_requirement | Link matching external supplies and treatment once in the wider model. The customer's model carries upstream burdens of entrusted goods separately. |
 | disclosure | Keep a reviewable restricted inventory. Disclose only authorized aggregates with their coverage, resolution and limitations. |
