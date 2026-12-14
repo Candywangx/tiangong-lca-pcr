@@ -113,9 +113,9 @@ Include gathering/interviews/recording/verification/editing/corrections, unsucce
 
 ###### Gathering/investigation electricity (`gathering_electricity`)
 
-Actual reporting/investigation/photography/interview/verification work, including unsuccessful leads, unselected images, corrections and idle readiness. Establish true production W_prod,c and raw Y_c before reuse; remove complete subcontractor stages once.
+Actual reporting/investigation/photography/interview/verification work, including unsuccessful leads, unselected images, corrections and idle readiness. Establish true production W_prod,c and raw Y_c before reuse; remove complete subcontractor stages once. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Final native amount attributable to one fulfilled provision of the selected profile in the selected accounting frame; per declared reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -663,9 +663,9 @@ Same actual device and configuration; modeled lifecycle EOL uses its measured kg
 
 ###### Editing and verification electricity (`editorial_electricity`)
 
-Actual verification/review/captioning/translation/version/correction, rights administration and news-desk support including rejected work, failed jobs and idle reservation. Work already in raw Y_c or suppliers is substituted, not repeated.
+Actual verification/review/captioning/translation/version/correction, rights administration and news-desk support including rejected work, failed jobs and idle reservation. Work already in raw Y_c or suppliers is substituted, not repeated. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Final native amount attributable to one fulfilled provision of the selected profile in the selected accounting frame; per declared reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -853,9 +853,9 @@ Same actual device and configuration; modeled lifecycle EOL uses its measured kg
 
 ###### Storage and dispatch electricity (`dispatch_electricity`)
 
-Actual newsroom repository/origin/router, holding/cache/backups, digital dispatch/resend and paper/photo preparation outside complete suppliers, including no-request idle and rejected/unselected material.
+Actual newsroom repository/origin/router, holding/cache/backups, digital dispatch/resend and paper/photo preparation outside complete suppliers, including no-request idle and rejected/unselected material. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Final native amount attributable to one fulfilled provision of the selected profile in the selected accounting frame; per declared reference flow.
 - Value mode: Calculated value (`calculated_value`)
@@ -1193,9 +1193,9 @@ Actual matching consumed/retired tape mass and disposal scope. Reconcile reuse/s
 
 ###### Recipient handoff electricity (`handoff_electricity`)
 
-Actual contracted receiving/readability/decode/quality/rights checks and required news-supply support at the radio/TV/movie client interface. Subsequent programme/film editing/production, broadcasting/distribution and audience use are separate downstream work unless expressly contracted and scoped; no adoption/broadcast/audience use inferred.
+Actual contracted receiving/readability/decode/quality/rights checks and required news-supply support at the radio/TV/movie client interface. Subsequent programme/film editing/production, broadcasting/distribution and audience use are separate downstream work unless expressly contracted and scoped; no adoption/broadcast/audience use inferred. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Final native amount attributable to one fulfilled provision of the selected profile in the selected accounting frame; per declared reference flow.
 - Value mode: Calculated value (`calculated_value`)

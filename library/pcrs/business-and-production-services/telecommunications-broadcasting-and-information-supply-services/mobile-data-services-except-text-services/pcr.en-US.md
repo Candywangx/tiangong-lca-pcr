@@ -98,9 +98,9 @@ The reference counts one complete already-defined annual service-delivery unit (
 
 ###### Terrestrial mobile site electricity (`radio_electricity`)
 
-Meter all radio modes, backhaul and site cooling/power losses without duplicate overhead; calc_energy.
+Meter all radio modes, backhaul and site cooling/power losses without duplicate overhead; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow, derived from the linked collection protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -281,9 +281,9 @@ Purchased mobile satellite segment only; supplier data must cover spacecraft man
 
 ###### Satellite gateway electricity (`gateway_electricity`)
 
-Terrestrial gateway energy only when operated within this boundary; no fictitious grid electricity is assigned to orbit; calc_energy.
+Terrestrial gateway energy only when operated within this boundary; no fictitious grid electricity is assigned to orbit; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow, derived from the linked collection protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -389,9 +389,9 @@ Conditional on a purchased available/reserved service, including zero-payload pe
 
 ###### Mobile packet core electricity (`core_electricity`)
 
-Meter core, transport and attributable network data-centre overhead once; calc_energy.
+Meter core, transport and attributable network data-centre overhead once; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow, derived from the linked collection protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -482,9 +482,9 @@ Conditional on a purchased available/reserved service, including zero-payload pe
 
 ###### Mobile terminal charging electricity (`terminal_electricity`)
 
-Measure charger input with active, idle, sleep and charging losses; allocate only mobile-data share and separate Wi-Fi/voice/SMS/offline use; calc_energy.
+Measure charger input with active, idle, sleep and charging losses; allocate only mobile-data share and separate Wi-Fi/voice/SMS/offline use; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow, derived from the linked collection protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -590,9 +590,9 @@ Satellite mobile endpoint only; specified antenna/power configuration and actual
 
 ###### Data service support electricity (`support_electricity`)
 
-Meter attributable billing, customer support and engineering energy; software development/support allocation included where material, not content production; calc_energy.
+Meter attributable billing, customer support and engineering energy; software development/support allocation included where material, not content production; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow, derived from the linked collection protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)

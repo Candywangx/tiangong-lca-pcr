@@ -103,9 +103,9 @@ Measure traffic at declared source/receiving handovers and protocol layers. Offe
 
 ###### Network low-voltage electricity (`network_power_lv`)
 
-Calculation rules: `normalize_account`. Only actual end-use supply below1kV with compatible geography/year/consumption mix. Included MV-LV/distribution losses are not added again. Preserve idle, access/authentication, routing and cooling/UPS in disjoint pools.
+Calculation rules: `normalize_account`. Only actual end-use supply below1kV with compatible geography/year/consumption mix. Included MV-LV/distribution losses are not added again. Preserve idle, access/authentication, routing and cooling/UPS in disjoint pools. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` (Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`) / MJ
 - Amount rule: Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model.
 - Value mode: Calculated value (`calculated_value`)
@@ -1222,9 +1222,9 @@ Calculation rules: `asset_overlap_equivalents`; `normalize_account`. Actual port
 
 ###### User host and CPE electricity (`user_power`)
 
-Calculation rules: `normalize_account`. Measure complete actual input/socket demand and active/idle states; divide shared host functions using evidenced use/availability, never the whole device independently for every feature. Include power-supply losses once.
+Calculation rules: `normalize_account`. Measure complete actual input/socket demand and active/idle states; divide shared host functions using evidenced use/availability, never the whole device independently for every feature. Include power-supply losses once. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` (Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`) / MJ
 - Amount rule: Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model.
 - Value mode: Calculated value (`calculated_value`)
@@ -1397,9 +1397,9 @@ Calculation rules: `asset_overlap_equivalents`; `normalize_account`. Actual own-
 
 ###### Own bundle hosting electricity (`bundle_power`)
 
-Calculation rules: `normalize_account`. Own email/webspace/tools/chat/security hosting/development power outside network/user/support meters and purchased providers. Retain reserved storage/idle; do not multiply an already whole-site meter by overhead again.
+Calculation rules: `normalize_account`. Own email/webspace/tools/chat/security hosting/development power outside network/user/support meters and purchased providers. Retain reserved storage/idle; do not multiply an already whole-site meter by overhead again. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` (Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`) / MJ
 - Amount rule: Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model.
 - Value mode: Calculated value (`calculated_value`)
@@ -1512,9 +1512,9 @@ Calculation rules: `asset_overlap_equivalents`; `normalize_account`. Default is 
 
 ###### Support electricity (`support_power`)
 
-Calculation rules: `normalize_account`. Separate actual provisioning/technical-support/software/billing/office power; keep network/user/bundle/cloud power pools disjoint.
+Calculation rules: `normalize_account`. Separate actual provisioning/technical-support/software/billing/office power; keep network/user/bundle/cloud power pools disjoint. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` (Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`) / MJ
 - Amount rule: Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model.
 - Value mode: Calculated value (`calculated_value`)

@@ -116,9 +116,9 @@ The reference counts one complete already-defined annual service-delivery unit (
 
 ###### Telecommunications service management electricity (`management_electricity`)
 
-Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy.
+Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -317,9 +317,9 @@ Notification SMS route only: actual transmitted segments including multipart spl
 
 ###### Tracking and telemetry station electricity (`tracking_electricity`)
 
-Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy.
+Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -440,9 +440,9 @@ Only actual calibration equipment used for this station, with logs and shared-us
 
 ###### Radar station electricity (`radar_electricity`)
 
-Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy.
+Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -533,9 +533,9 @@ Actual detection/track processing and service output delivery hardware. Annualiz
 
 ###### Satellite terminal station electricity (`terminal_electricity`)
 
-Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy.
+Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -626,9 +626,9 @@ Actual terrestrial network interconnection port/configuration and external carri
 
 ###### Notification platform electricity (`notification_electricity`)
 
-Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy.
+Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -656,9 +656,9 @@ Actual trigger handling, template rendering, queue, send/retry and status-log ha
 
 ###### Notification receiving terminal electricity (`notification_receiving_electricity`)
 
-Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy.
+Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)

@@ -123,12 +123,12 @@ process_inventory:
       product:
         - row_id: electricity_lv
           role: "Low-voltage grid electricity"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value / MJ"
-          description: "Calculation rules: normalize_service. For purchased end-use supply below 1 kV only; meter switching, transmission, cooling, UPS and standby demand in disjoint pools. Match supply geography, year, consumption mix and end-use delivery to the actual site; the selected identity already includes MV-LV transformer and terminal distribution losses, which must not be added again. It supplies no universal emissions factor."
+          description: "Calculation rules: normalize_service. For purchased end-use supply below 1 kV only; meter switching, transmission, cooling, UPS and standby demand in disjoint pools. Match supply geography, year, consumption mix and end-use delivery to the actual site; the selected identity already includes MV-LV transformer and terminal distribution losses, which must not be added again. It supplies no universal emissions factor. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
           amount:
             expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
             value_mode: "calculated_value"
@@ -608,12 +608,12 @@ process_inventory:
       product:
         - row_id: support_power
           role: "Support electricity"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value / MJ"
-          description: "Calculation rules: normalize_service. Include low-voltage provisioning, settlement, software development and office meters outside network energy pools."
+          description: "Calculation rules: normalize_service. Include low-voltage provisioning, settlement, software development and office meters outside network energy pools. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
           amount:
             expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
             value_mode: "calculated_value"
@@ -933,7 +933,7 @@ data_sources:
     used_for: "Satellite supplier boundary: space, launch and ground segments; a complete supplier inventory must disclose these segments, lifetime/capacity allocation and unresolved impact coverage."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:84895481c88cf2d764818bded6a9a95f62d5cedef96ba057bbe461e2bf08cef9"
+  source_sha256: "sha256:1082c168896b1672a2af89e2aef405c4a5ab16ee529550bb22a82ab1664f2b40"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6332"
@@ -984,15 +984,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31428"
+    - unit_id: "normative_31914"
       family: "allocation"
       span:
         start:
-          offset: 31428
+          offset: 31914
           line: 576
           column: 1
         end:
-          offset: 33852
+          offset: 34338
           line: 586
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_disaggregate | First separate directly metered equipment/segments and supplier services. Pool only disjoint annual burdens. Include wholesale and retail traffic, owner use and all other users sharing the pool in its allocation denominator. An interconnection settlement payment is not a physical co-product. | itu-l1410-2024 |\n| allocation_active | For circuit-switched shared control/access use active service time; for packet-switched resources use carried traffic where the load dependency is supported. Separate measured load-independent power where appropriate and allocate it using availability/use-time supported by the service scenario. Transmission shared resources use carried traffic. Keep failed-call, signalling and idle burdens in a reconciled pool, never make them vanish when output is low. | itu-l1410-2024 |\n| allocation_capacity | For an exclusive circuit allocate its dedicated assets and reserved capacity over the contracted availability period, even when traffic is zero. For shared poles use engineering-justified occupied space or structural capacity multiplied by occupancy duration, covering the owner's and every tenant's demand. State the constraining physical resource and distribute unassigned spare infrastructure consistently across users. These are declared foreground allocation implementations, not numeric factors supplied by the standard; test an alternative physical driver. | itu-l1410-2024; unsd-cpc30-carrier |\n| allocation_support | Allocate shared service-provider support by measured subscriptions/users or transactions appropriate to the actual work; separate billing transactions from transport traffic. If no defensible physical basis is possible, disclose and justify an economic fallback using same-year revenues for the same disjoint pool, and show a physical-driver sensitivity. Do not use price as the reference output. | itu-l1410-2024 |\n| allocation_endoflife | Record supplier recycling allocation, recycled content and treatment boundaries. Use one consistent allocation convention with sensitivity for materially different alternatives; never add a separate avoided-primary-material credit to an asset dataset already containing that benefit. Declare whether end-of-life is included in asset input or modelled as a waste treatment output. | itu-l1410-2024 |\n\n"
@@ -1012,11 +1012,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31428
+              offset: 31914
               line: 576
               column: 1
             end:
-              offset: 31468
+              offset: 31954
               line: 576
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1032,15 +1032,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47011"
+    - unit_id: "normative_47497"
       family: "validation"
       span:
         start:
-          offset: 47011
+          offset: 47497
           line: 620
           column: 1
         end:
-          offset: 49129
+          offset: 49615
           line: 632
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validation_service | Require one declared service stratum, one annual reference output and complete physical delivery/SLA qualifiers. Reject pooled cross-stratum intensities, monetary functional units and duplicate ingress/egress counts. | unsd-cpc30-carrier; itu-l1410-2024 |\n| validation_balance | Reconcile electricity hierarchy, fuel stocks, water/refrigerant balances, asset life and end-of-life fractions, and allocation shares to complete pools. Investigate negative amounts and zero denominators; preserve outage/idle/test burdens. | itu-l1410-2024 |\n| validation_boundary | Verify each purchased upstream segment, asset LCI and cloud service for disjoint life stages. Require explicit evidence for all cut-offs, including passive facilities; no automatic recycling credits or avoided-emission claims. | itu-l1410-2024 |\n| validation_identity | Verify UUID identity, reference property, unit compatibility and bilingual names from direct database reads before a usable inventory is released. Keep unresolved service flow identities explicit. Neither this candidate PCR nor mechanical checks establish scientific approval. | itu-l1410-2024 |\n| validation_numeric | Require every measured/modelled amount, weight, factor, life, fraction and intensity to be finite. Quantities and weights are nonnegative; useful lives, total allocation weights and optional intensity denominators must be strictly positive. Year-in-service, allocation, retrieval and treatment fractions are within 0–1 and reconcile. Reject NaN, infinity, negative stock-derived releases, inconsistent units and missing denominators; retain an explicit error or manual-review outcome until investigated. | itu-l1410-2024 |\n| verify_fossil_origin | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | itu-l1410-2024 |\n| verify_fuel_draw | Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved. | itu-l1410-2024 |\n\n"
@@ -1060,11 +1060,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47011
+              offset: 47497
               line: 620
               column: 1
             end:
-              offset: 47033
+              offset: 47519
               line: 620
               column: 23
           text: "## 9. Validation Rules"
@@ -1123,157 +1123,157 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_disaggregate"
       identity_kind: "explicit"
-      unit_id: "normative_31428"
+      unit_id: "normative_31914"
       source_span:
         start:
-          offset: 31522
+          offset: 32008
           line: 580
           column: 1
         end:
-          offset: 31861
+          offset: 32347
           line: 580
           column: 340
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_active"
       identity_kind: "explicit"
-      unit_id: "normative_31428"
+      unit_id: "normative_31914"
       source_span:
         start:
-          offset: 31862
+          offset: 32348
           line: 581
           column: 1
         end:
-          offset: 32360
+          offset: 32846
           line: 581
           column: 499
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_capacity"
       identity_kind: "explicit"
-      unit_id: "normative_31428"
+      unit_id: "normative_31914"
       source_span:
         start:
-          offset: 32361
+          offset: 32847
           line: 582
           column: 1
         end:
-          offset: 32987
+          offset: 33473
           line: 582
           column: 627
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_support"
       identity_kind: "explicit"
-      unit_id: "normative_31428"
+      unit_id: "normative_31914"
       source_span:
         start:
-          offset: 32988
+          offset: 33474
           line: 583
           column: 1
         end:
-          offset: 33426
+          offset: 33912
           line: 583
           column: 439
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_endoflife"
       identity_kind: "explicit"
-      unit_id: "normative_31428"
+      unit_id: "normative_31914"
       source_span:
         start:
-          offset: 33427
+          offset: 33913
           line: 584
           column: 1
         end:
-          offset: 33850
+          offset: 34336
           line: 584
           column: 424
     - pointer: "/validation_rules/0"
       rule_id: "validation_service"
       identity_kind: "explicit"
-      unit_id: "normative_47011"
+      unit_id: "normative_47497"
       source_span:
         start:
-          offset: 47087
+          offset: 47573
           line: 624
           column: 1
         end:
-          offset: 47365
+          offset: 47851
           line: 624
           column: 279
     - pointer: "/validation_rules/1"
       rule_id: "validation_balance"
       identity_kind: "explicit"
-      unit_id: "normative_47011"
+      unit_id: "normative_47497"
       source_span:
         start:
-          offset: 47366
+          offset: 47852
           line: 625
           column: 1
         end:
-          offset: 47647
+          offset: 48133
           line: 625
           column: 282
     - pointer: "/validation_rules/2"
       rule_id: "validation_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_47011"
+      unit_id: "normative_47497"
       source_span:
         start:
-          offset: 47648
+          offset: 48134
           line: 626
           column: 1
         end:
-          offset: 47917
+          offset: 48403
           line: 626
           column: 270
     - pointer: "/validation_rules/3"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_47011"
+      unit_id: "normative_47497"
       source_span:
         start:
-          offset: 47918
+          offset: 48404
           line: 627
           column: 1
         end:
-          offset: 48237
+          offset: 48723
           line: 627
           column: 320
     - pointer: "/validation_rules/4"
       rule_id: "validation_numeric"
       identity_kind: "explicit"
-      unit_id: "normative_47011"
+      unit_id: "normative_47497"
       source_span:
         start:
-          offset: 48238
+          offset: 48724
           line: 628
           column: 1
         end:
-          offset: 48783
+          offset: 49269
           line: 628
           column: 546
     - pointer: "/validation_rules/5"
       rule_id: "verify_fossil_origin"
       identity_kind: "explicit"
-      unit_id: "normative_47011"
+      unit_id: "normative_47497"
       source_span:
         start:
-          offset: 48784
+          offset: 49270
           line: 629
           column: 1
         end:
-          offset: 48939
+          offset: 49425
           line: 629
           column: 156
     - pointer: "/validation_rules/6"
       rule_id: "verify_fuel_draw"
       identity_kind: "explicit"
-      unit_id: "normative_47011"
+      unit_id: "normative_47497"
       source_span:
         start:
-          offset: 48940
+          offset: 49426
           line: 630
           column: 1
         end:
-          offset: 49127
+          offset: 49613
           line: 630
           column: 188
   diagnostics:
@@ -1303,26 +1303,26 @@ normative_context:
           column: 174
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31428"
+      unit_id: "normative_31914"
       source_span:
         start:
-          offset: 31428
+          offset: 31914
           line: 576
           column: 1
         end:
-          offset: 31468
+          offset: 31954
           line: 576
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47011"
+      unit_id: "normative_47497"
       source_span:
         start:
-          offset: 47011
+          offset: 47497
           line: 620
           column: 1
         end:
-          offset: 47033
+          offset: 47519
           line: 620
           column: 23
 projection_metadata:
@@ -1332,5 +1332,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:84895481c88cf2d764818bded6a9a95f62d5cedef96ba057bbe461e2bf08cef9"
-  generated_content_sha256: "sha256:4418db140fe14de484e618cb43382401979259747fd2eb4354d4796401a8718b"
+    sha256: "sha256:1082c168896b1672a2af89e2aef405c4a5ab16ee529550bb22a82ab1664f2b40"
+  generated_content_sha256: "sha256:83d0e52a0c0168e7847b5f41499d78849ed4b42a23c92826a084e5ebb1ca88c6"

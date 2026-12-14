@@ -102,9 +102,9 @@ The count property and unit group are verified identities; item is the normalize
 
 Calculation rules: `normalize_sms`.
 
-Use only purchased end-use supply below 1 kV with compatible geography, year and consumption mix. The identity includes MV-LV transformer and terminal distribution losses; do not add them again. Include SMS radio/control/SMSC/storage, cooling, UPS and standby in disjoint meter pools.
+Use only purchased end-use supply below 1 kV with compatible geography, year and consumption mix. The identity includes MV-LV transformer and terminal distribution losses; do not add them again. Include SMS radio/control/SMSC/storage, cooling, UPS and standby in disjoint meter pools. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` (Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`) / MJ
 - Amount rule: Calculated attributable quantity per reference flow from the linked collection protocol.
 - Value mode: Calculated value (`calculated_value`)
@@ -804,9 +804,9 @@ Only a physical charger outside an included device sales package; retain its own
 
 Calculation rules: `normalize_sms`.
 
-Use wall-socket charging measurements with device/charger losses counted once. Split SMS active and standby/availability contributions; keep both endpoints and all other functions in the allocation register without duplicating supplier-included endpoints.
+Use wall-socket charging measurements with device/charger losses counted once. Split SMS active and standby/availability contributions; keep both endpoints and all other functions in the allocation register without duplicating supplier-included endpoints. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` (Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`) / MJ
 - Amount rule: Calculated attributable quantity per reference flow from the linked collection protocol.
 - Value mode: Calculated value (`calculated_value`)
@@ -967,9 +967,9 @@ Derive prospective end-of-life mass from the same unallocated annual asset equiv
 
 Calculation rules: `normalize_sms`.
 
-Include separately metered low-voltage billing, provisioning, software and office work, excluding all network and endpoint meter pools and purchased cloud electricity.
+Include separately metered low-voltage billing, provisioning, software and office work, excluding all network and endpoint meter pools and purchased cloud electricity. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` (Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`) / MJ
 - Amount rule: Calculated attributable quantity per reference flow from the linked collection protocol.
 - Value mode: Calculated value (`calculated_value`)

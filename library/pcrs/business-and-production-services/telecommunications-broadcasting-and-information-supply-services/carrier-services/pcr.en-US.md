@@ -94,9 +94,9 @@ The reference is the actual contracted annual service bundle, not an abstract eq
 
 Calculation rules: `normalize_service`.
 
-For purchased end-use supply below 1 kV only; meter switching, transmission, cooling, UPS and standby demand in disjoint pools. Match supply geography, year, consumption mix and end-use delivery to the actual site; the selected identity already includes MV-LV transformer and terminal distribution losses, which must not be added again. It supplies no universal emissions factor.
+For purchased end-use supply below 1 kV only; meter switching, transmission, cooling, UPS and standby demand in disjoint pools. Match supply geography, year, consumption mix and end-use delivery to the actual site; the selected identity already includes MV-LV transformer and terminal distribution losses, which must not be added again. It supplies no universal emissions factor. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Calculated attributable quantity per reference flow from the linked collection protocol.
 - Value mode: Calculated value (`calculated_value`)
@@ -524,9 +524,9 @@ Link licensed treatment and collection route without adding end-of-life already 
 
 Calculation rules: `normalize_service`.
 
-Include low-voltage provisioning, settlement, software development and office meters outside network energy pools.
+Include low-voltage provisioning, settlement, software development and office meters outside network energy pools. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Calculated attributable quantity per reference flow from the linked collection protocol.
 - Value mode: Calculated value (`calculated_value`)

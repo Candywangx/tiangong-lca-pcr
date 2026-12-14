@@ -94,9 +94,9 @@ The reference counts one complete already-defined annual service-delivery unit (
 
 ###### Electricity, alternating current, low voltage (`network_electricity`)
 
-Allocated metered electricity including access standby, switching, rectifier losses and site cooling; use calc_energy.
+Allocated metered electricity including access standby, switching, rectifier losses and site cooling; use calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Allocated annual amount per reference flow, derived from the linked collection protocol and the calculation rule applicable to this row in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -277,9 +277,9 @@ Annualized installed lead-acid backup battery quantity; use calc_assets; only th
 
 ###### Electricity, alternating current, low voltage (`endpoint_electricity`)
 
-Measured endpoint and termination electricity including standby, allocated to this service; use calc_energy; do not add mains electricity for a line-powered passive telephone.
+Measured endpoint and termination electricity including standby, allocated to this service; use calc_energy; do not add mains electricity for a line-powered passive telephone. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Allocated annual amount per reference flow, derived from the linked collection protocol and the calculation rule applicable to this row in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -370,9 +370,9 @@ Annualized fixed-location radio customer terminal quantity; use calc_assets; fix
 
 ###### Electricity, alternating current, low voltage (`platform_electricity`)
 
-Metered service-platform and attributable support electricity including cooling overhead exactly once; use calc_energy.
+Metered service-platform and attributable support electricity including cooling overhead exactly once; use calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Allocated annual amount per reference flow, derived from the linked collection protocol and the calculation rule applicable to this row in section 8.
 - Value mode: Calculated value (`calculated_value`)
