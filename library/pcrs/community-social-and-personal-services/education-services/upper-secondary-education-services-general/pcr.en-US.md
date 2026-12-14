@@ -113,9 +113,9 @@ Measure study workbooks issued for the declared portfolio, excluding returns and
 
 ###### Uncoated office copy paper for teaching (`classroom_copy_paper`)
 
-Record dated classroom print jobs attributable to the portfolio, separate from examinations and unrelated activities.
+Record dated classroom print jobs attributable to the portfolio, separate from examinations and unrelated activities. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated office copy paper for teaching
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -270,6 +270,15 @@ Include verified instrument, controlled heating, preparation and reset loads. Re
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_lab_power`
 - Sources: `ocr-h432`, `hills-prospectus`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide grid electricity assigned to chemistry benches by grid-fed laboratory zone measurement before partition into benches, extractor and remaining end uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Grid electricity for laboratory local exhaust ventilation (`lab_exhaust_electricity`)
 
@@ -285,6 +294,15 @@ Report separately only if local extraction exists and its attributable electrici
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_lab_power`
 - Sources: `hills-prospectus`, `dfe-estate`, `eu-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide grid electricity assigned to the extractor by same grid-fed laboratory zone meter before disaggregating local extraction. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Equipment washing and custody of laboratory waste (`laboratory_residues`)
 
@@ -409,9 +427,9 @@ Weigh recorded broken glass and confirm waste character and treatment. Returnabl
 
 ###### Uncoated paper for written examination scripts (`written_exam_paper`)
 
-Allocate recorded issued printing and script weights by candidate type and sitting; retain attributable copies for approved accommodation.
+Allocate recorded issued printing and script weights by candidate type and sitting; retain attributable copies for approved accommodation. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated paper for written examination scripts
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -470,6 +488,15 @@ Record discarded copies after the controlled retention period if this managed di
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_exam`
 - Sources: `hills-separate-exams`, `ocr-h432`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the separated outgoing mass by the independently recorded kg of paper entering controlled handling for the same examination archive vintage, after reconciliation of retained and transferred sheets on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Campus utilities and shared study provision (`campus_resources`)
 
@@ -491,12 +518,21 @@ Reconcile grid import and separate logged lab loads, common equipment and onsite
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site`
 - Sources: `hills-financials`, `hills-study-centre`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide attributed common grid electricity by gross grid import less independently tracked direct grid uses, including the chemistry lab and any separate site users. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Pipeline natural gas for campus space heating (`site_pipeline_gas`)
 
-Use confirmed gas volume or state the compatible billing-to-volume conversion and the actual thermal network boundary.
+Use confirmed gas volume or state the compatible billing-to-volume conversion and the actual thermal network boundary. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion.
 
-- Selected flow: Pipeline natural gas for campus space heating
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -574,6 +610,15 @@ Derive the applicable direct species exchange from actual combustion and compati
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site`
 - Sources: `hills-financials`, `eu-pef-2021`
+- Range: IPCC stationary natural gas factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ### Process: Estate and laboratory equipment assets (`programme_assets`)
 
@@ -678,7 +723,7 @@ Model the installed module type only when its equipment documentation, lifetime 
 
 ###### Discarded electronic laboratory data logger (`discarded_logger`)
 
-Bind retirement or transfer to an actual receiver and count the documented exit stage once over the asset life.
+Reconcile discarded devices in the laboratory data logger cohort to retirement, continued use, repair, reuse and transfers. Use this count exchange only when the verified receiving treatment is specified per matching device. For a receiving treatment specified by mass, use a matching waste exchange in kg in place of the count exchange for those units. Obtain net received kg by matching the cohort to receiver scale tickets, excluding tare and components or accessories treated separately. For a documented prospective route, use evidence for the same device specification and received configuration. Apply the existing course portfolio lifetime use share to the matched quantity and include treatment once, only where the acquisition or asset profile excludes it. Keep the exchange unresolved when the quantity or receiving route lacks support.
 
 - Selected flow: Discarded electronic laboratory data logger
 - Flow property / unit: Number of items / Item(s)
@@ -719,7 +764,7 @@ The named flows describe individually identifiable exchanges that are conditiona
 | `collect_lab_waste` | `laboratory_residues` | Classified solid and liquid laboratory residues | Stock inventory, actual residue and consignment note | event, container and waste identity, wet mass and composition or classification, relevant contamination, any inventory transfer and final recorded receiver and operation | Use verified weight (tare removed), composition and approved route for each collected stream. Reconcile reusable stock and actual separation before downstream modelling. Do not apply a hazardous waste code or sewer path to an unidentified stream. Distinguish direct releases only when evidenced. | kg by stream or species | Each accumulation, use and pickup or processing response | Cohort and assigned downstream handover | Campus laboratory and qualified waste or discharge receiver | per reference flow | Actual classification and consignment or discharge proof, closed stock balance and documented uncertainty |
 | `collect_exam` | `terminal_assessment` | In-centre and outsourced examination flows | Candidate seating, paper dispatch and contracted scope | sitting, programme and private status, attendance, support or accessibility, room, invigilator service, scripts and paper weighted stock, secured shipment and actual carrier route, marking scope | Join actual candidate counts and rooms to print and dispatch records. Distinguish copy and return stock and school and external providers, exam-only entries, resit or accommodation. Record actual deliveries and only one boundary for each outsourced operation. | kg by paper and packaging, tkm and room or candidate time | At each sitting and shipment | Exam preparation, actual sessions, marking and retention disposal attributable to cohort | College and contracted assessment or dispatch sites | per reference flow | Exam registers, dated room and dispatch logs, material and supplier coverage records |
 | `collect_site` | `campus_resources` | Common facility operation and site-emission routing | Billing, meter, site-use and combustion record | meter lineage and interval, energy supplier and location, matching on-site generation/use/export, gas and operating unit, water and separate uses, academic and other beneficiaries, directly served rooms and common baseline | Build cohort-aligned ledger from actual meter dates. Reconcile import, onsite generation, export and separately metered use. Attribute the common pool from actual service windows and all site users. Verify pollutant-specific direct site emissions when material with compatible measurements or documented scope-specific source data. | kWh, physical gas unit, m3 and kg by species | Meter interval or bill, reconciled by term and year | Applicable full teaching years and associated breaks and closed-period baseload | Relevant estate and exact meter coverage | per reference flow | Utility readings, schedules, accepted supply and direct emission sources, chronology and allocation closure |
-| `collect_assets` | `programme_assets` | Full-life attributable capital exchanges | Asset register, bills of quantities, bookings and retirement | asset and component ID, material and scope, install, lifetime, served area or capacity, assignments across all user phases, history and future use, maintenance, replacement and actual exit | Reconcile procured and retained stock and all expected use phases. Choose use-time, durable capacity or appropriate area-time for the physical service the component provides. Test all user shares and closure, system-boundary leakage and replacement coverage. | Asset count and physical materials plus documented use drivers | Acquisition, yearly use review, service, transfer and retirement | Complete actual or supported projected asset lifetime covering both required delivery years | Campus, laboratory, external services where separately counted and end of use | per reference flow | Physical asset trace, maintenance and allocation driver evidence and applicable destination |
+| `collect_assets` | `programme_assets` | Full-life attributable capital exchanges | Asset register, bills of quantities, bookings and retirement | asset and component ID, material and scope, install, lifetime, served area or capacity, assignments across all user phases, history and future use, maintenance, replacement and actual exit. Record for the laboratory data logger cohort: device or lot identity, discarded versus reused or transferred state, receiving process, native treatment unit, net received kg, tare, separately handled components and any documented prospective configuration. | Reconcile procured and retained stock and all expected use phases. Choose use-time, durable capacity or appropriate area-time for the physical service the component provides. Test all user shares and closure, system-boundary leakage and replacement coverage. Reconcile retirements and destinations. Use count for verified per-device treatment and match net kg to receiver scale tickets or a supported prospective specification for mass-based treatment. Use the existing course portfolio lifetime use share and check acquisition or asset profile overlaps. Leave unsupported quantity or route unresolved. | Asset count and physical materials plus documented use drivers. Retirement uses matching item count or net received kg according to the actual receiver. | Acquisition, yearly use review, service, transfer and retirement | Complete actual or supported projected asset lifetime covering both required delivery years | Campus, laboratory, external services where separately counted and end of use | per reference flow | Physical asset trace, maintenance and allocation driver evidence and applicable destination. Retain scale and tare records or a compatible prospective device specification and treatment record. |
 
 ### Calculation Rules
 
@@ -782,3 +827,4 @@ The named flows describe individually identifiable exchanges that are conditiona
 | `ea-waste-classification` | official_guidance | [Environment Agency and Defra, Classify different types of waste](https://www.gov.uk/guidance/classify-different-types-of-waste-your-legal-responsibilities), Classification and waste transfer or consignment sections | Conditional stream identity and authenticated waste handoff, without assigning a default laboratory treatment |
 | `dfe-estate` | official_guidance | [DfE, Good estate management for schools: Health and safety](https://www.gov.uk/guidance/good-estate-management-for-schools/health-and-safety), Ventilation, local exhaust ventilation | Conditional physical ventilation and extraction boundaries and occupancy drivers. No specific Hills Road extraction configuration is assumed. |
 | `eu-pef-2021` | official_guidance | [Commission Recommendation (EU) 2021/2279, Annex I PEF](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§3.2.1, 4.4.4, 4.5 | Functional unit, capital relevance and subdivision or physical allocation. Full-life sharing and pathway counting are choices of this PCR. |
+| `ipcc-energy-combustion-2006` | method_factor | [IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf), Table 2.4, printed pp. 2.20–2.21 | Published lower and upper factors on the net calorific basis for the explicitly specified fuel and combustion category. |

@@ -176,10 +176,12 @@ process_inventory:
             ranges: []
         - row_id: copy_paper
           role: "Uncoated office copy paper"
-          name: "Uncoated office copy paper"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Copy paper physically consumed by teaching handouts and curriculum assessment. Reconcile print and stores records."
+          description: "Copy paper physically consumed by teaching handouts and curriculum assessment. Reconcile print and stores records. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
           amount:
             expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
             value_mode: "foreground_record"
@@ -250,8 +252,10 @@ process_inventory:
           role: "Sodium chloride"
           name: "Sodium chloride"
           flow_type: "product"
+          flow_ref:
+            uuid: "a413ea86-0887-42c8-be77-3bee86d5863b"
           property_unit: "Mass / kg"
-          description: "Record the mass of identified sodium chloride allocated from stock to eligible science work where actually used."
+          description: "Record the mass of identified sodium chloride allocated from stock to eligible science work where actually used. Use this plant-gate product when the laboratory stock matches the declared solid sodium chloride purity of at least 99.5%. Quantify the dry supplied mass, then track solution preparation water separately."
           amount:
             expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
             value_mode: "foreground_record"
@@ -455,8 +459,10 @@ process_inventory:
           role: "Wheat flour"
           name: "Wheat flour"
           flow_type: "product"
+          flow_ref:
+            uuid: "f87532de-91ec-4971-8cde-7cb05b236b0f"
           property_unit: "Mass / kg"
-          description: "Record flour issued to a food and nutrition teaching project where used, distinguishing class work from the school canteen."
+          description: "Record flour issued to a food and nutrition teaching project where used, distinguishing class work from the school canteen. Use this flow for conventionally milled wheat flour at plant gate. Confirm the flour specification and add the unaccounted delivery leg to the actual workshop."
           amount:
             expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
             value_mode: "foreground_record"
@@ -497,7 +503,16 @@ process_inventory:
               source_ids:
                 - wilmslow-ks3
                 - ec-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the separated outgoing mass by the independently recorded kg of aluminium sheet stock issued net of reusable returns to the matched fabrication batches on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - ec-pef-2021
         - row_id: pmma_offcut
           role: "Discarded polymethyl methacrylate offcut"
           name: "Discarded polymethyl methacrylate offcut"
@@ -517,7 +532,16 @@ process_inventory:
               source_ids:
                 - wilmslow-ks3
                 - ec-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the separated outgoing mass by the independently recorded kg of PMMA sheet stock issued net of reusable returns to the matched cutting batches on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - ec-pef-2021
         - row_id: extracted_wood_dust
           role: "Collected pine wood machining dust"
           name: "Collected pine wood machining dust"
@@ -537,13 +561,24 @@ process_inventory:
               source_ids:
                 - dfe-school-estates
                 - ec-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the separated outgoing mass by the independently recorded kg of dry pine entering the matched wood-machining operation on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - ec-pef-2021
         - row_id: food_class_organic_waste
           role: "Source-separated food preparation waste"
-          name: "Source-separated food preparation waste"
+          name: "Food Debris"
           flow_type: "waste"
+          flow_ref:
+            uuid: "55feef47-26fa-48d1-bcf5-1eb581143bd7"
           property_unit: "Mass / kg"
-          description: "Measure wet discarded preparation residues from eligible food teaching if separately routed from mixed waste."
+          description: "Measure wet discarded preparation residues from eligible food teaching if separately routed from mixed waste. Use this UUID for separately collected discarded food intended for human consumption at the handoff before treatment. Keep packaging, nonfood components and the receiving treatment distinct."
           amount:
             expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
             value_mode: "foreground_record"
@@ -586,10 +621,12 @@ process_inventory:
             ranges: []
         - row_id: campus_natural_gas
           role: "Pipeline natural gas"
-          name: "Pipeline natural gas"
+          name: "Natural gas, gaseous"
           flow_type: "product"
+          flow_ref:
+            uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Fuel measured at the metered boundary and stated reference conditions. Separate actual carrier users including options that never operated."
+          description: "Fuel measured at the metered boundary and stated reference conditions. Separate actual carrier users including options that never operated. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion."
           amount:
             expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
             value_mode: "foreground_record"
@@ -624,10 +661,12 @@ process_inventory:
             ranges: []
         - row_id: campus_r32
           role: "R-32 refrigerant"
-          name: "R-32 refrigerant"
+          name: "Difluoromethane refrigerant, R32"
           flow_type: "product"
+          flow_ref:
+            uuid: "7a62f5d4-1037-46ec-b1af-52418a986c4b"
           property_unit: "Mass / kg"
-          description: "Added charge of explicitly identified R-32 from equipment maintenance or repair. Separate the initial charge where included in asset supply."
+          description: "Added charge of explicitly identified R-32 from equipment maintenance or repair. Separate the initial charge where included in asset supply. Use the plant-gate product only for kilograms of separately supplied R-32, as verified against the equipment and service record. Account for unbundled delivery and keep actual atmospheric losses in the separate elementary exchange."
           amount:
             expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
             value_mode: "foreground_record"
@@ -692,13 +731,24 @@ process_inventory:
               source_ids:
                 - jain-burntwood-2020
                 - ec-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "54300"
+                upper: "58300"
+                unit: "kg/TJ"
+                basis: "kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-combustion-2006
         - row_id: direct_n2o
           role: "Nitrous oxide to air"
-          name: "Nitrous oxide to air"
+          name: "nitrous oxide"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Direct stationary nitrous oxide for the identified combustion activity, based on compatible site evidence."
+          description: "Direct stationary nitrous oxide for the identified combustion activity, based on compatible site evidence. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment."
           amount:
             expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
             value_mode: "foreground_record"
@@ -711,13 +761,24 @@ process_inventory:
               collection_protocol_id: cp_service_emissions
               source_ids:
                 - ec-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0.03"
+                upper: "0.3"
+                unit: "kg/TJ"
+                basis: "kg N2O per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available."
+                basis_kind: "fuel_inventory"
+                evidence_kind: "external_source"
+                source_ids:
+                  - ipcc-energy-combustion-2006
         - row_id: r32_air
           role: "Difluoromethane to air"
-          name: "Difluoromethane to air"
+          name: "HFC-32"
           flow_type: "elementary"
+          flow_ref:
+            uuid: "4d9a8790-3ddd-11dd-9ca4-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Unrecovered R-32 loss to air, calculated per confirmed unit and linked zone."
+          description: "Unrecovered R-32 loss to air, calculated per confirmed unit and linked zone. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment."
           amount:
             expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
             value_mode: "foreground_record"
@@ -730,7 +791,16 @@ process_inventory:
               collection_protocol_id: cp_service_emissions
               source_ids:
                 - ec-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "For active R-32 equipment, divide kg released by measured kg of the same species available in the same equipment boundary and period: opening installed charge plus all additions and transfers in. Reconcile closing charge and documented transfers out including recovery. Apply only with a positive denominator and test zero release against the records."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - epa-refrigerant-balance-2023
   - id: support_services
     label: "Canteen and provider-arranged pupil travel"
     inputs:
@@ -784,10 +854,12 @@ process_inventory:
       waste:
         - row_id: canteen_food_waste
           role: "Source-separated canteen food waste"
-          name: "Source-separated canteen food waste"
+          name: "Food Debris"
           flow_type: "waste"
+          flow_ref:
+            uuid: "55feef47-26fa-48d1-bcf5-1eb581143bd7"
           property_unit: "Mass / kg"
-          description: "Record catering preparation and serving waste where collected separately. Differentiate practical food-line waste from this stream."
+          description: "Record catering preparation and serving waste where collected separately. Differentiate practical food-line waste from this stream. Use this UUID for separately collected discarded food intended for human consumption at the handoff before treatment. Keep packaging, nonfood components and the receiving treatment distinct."
           amount:
             expression: "Attributable annual exchange quantity per delivered subject-teaching unit."
             value_mode: "foreground_record"
@@ -1277,9 +1349,17 @@ data_sources:
     type: "official_guidance"
     reference: "[Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§3.2.1, 4.4.4 and 4.5"
     used_for: "Functional unit, documented capital relevance and physical allocation. Subject unit and lifetime ledger are PCR-specific choices."
+  - id: "epa-refrigerant-balance-2023"
+    type: "official_guidance"
+    reference: "[US EPA, Direct Fugitive Emissions from Refrigeration, Air Conditioning, Fire Suppression, and Industrial Gases, December 2023](https://www.epa.gov/sites/default/files/2020-12/documents/fugitiveemissions.pdf), §2.3, equations 4–5"
+    used_for: "Species-specific mass conservation across the refrigerant charge boundary. Use actual charge records for the equipment-level balance where available."
+  - id: "ipcc-energy-combustion-2006"
+    type: "method_factor"
+    reference: "[IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf), Table 2.4, printed pp. 2.20–2.21"
+    used_for: "Published lower and upper factors on the net calorific basis for the explicitly specified fuel and combustion category."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ac04090faff674efc408d77c2fb20848343d8f787fb34f4c87c4df3ba1d4d4f4"
+  source_sha256: "sha256:18940933c3e46ed3d4a21eaedd465c684744b6f28762f58e648e8834cc31c1e6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6847"
@@ -1330,16 +1410,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38917"
+    - unit_id: "normative_44706"
       family: "allocation"
       span:
         start:
-          offset: 38917
-          line: 681
+          offset: 44706
+          line: 735
           column: 1
         end:
-          offset: 42733
-          line: 692
+          offset: 48522
+          line: 746
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `room_and_batch` | directly attributable teaching exchanges | Assign curriculum stock issues, pupil-project material, assessment copies and lesson prep to the actual subject group or documented intended group where the batch was prepared but not taught. Account for shared prep batches with weighed issues or returned material. Record consumable contributions to both practical and theory without multiplying them by the number of pupil hours. | `wilmslow-ks3`, `ec-pef-2021` |\n| `specialist_loads` | variable campus heat, lighting and extraction | First separate physical submeters and dedicated loads. Reconcile remaining pumps, fans, fume cupboards and heat to whole-zone or campus supply. Allocate machine and extract electricity by logged operating modes and metered or verified load by mode. For make-up air heating or cooling, use measured air volume and matched temperature or enthalpy difference where necessary. Normal occupancy alone is not a proxy for specialist ventilation. | `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `banked_baseload` | shared service kept available during nonteaching time | Assign controls, storage, standby extract, security and frost protection to the served zones and retained beneficiary capacity. If a separately maintained zone supports multiple programme stages or an after-hours user, identify beneficiary reservations in the same period before dividing that metered residual. Account for preparation, cleanup and cancellations even with low attendance, using the booked purpose unless measured physical evidence assigns them elsewhere. | `wilmslow-school-day`, `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `asset_use_and_wear` | specialist equipment, fixtures and buildings | Establish each asset cohort's complete lifecycle exchange amounts, time boundaries and all beneficiaries for its expected useful life. For wear-limited machines use verified effective machine cycles or runtime by mode and assign maintenance-causing checks where evidenced. For room fit-out, building fabric and kept-ready cabinets use occupied and reserved service-area/time data appropriate to the asset. Use one consistent driver within each cohort or coverage phase, track reuse and other users, and assign retained capacity during idle periods to its beneficiaries. Re-evaluate remaining use and retirements on evidence and reconcile to the whole-life cohort. | `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `separate_food_and_travel` | mixed catering and pupil travel | Allocate kitchen supplies by direct batch, equivalent served portion or verified physical preparation workload. Partition journeys using actual pupil passenger-distance by segment for mixed service or verified exclusive group booking, plus the associated empty operation. Separately identify curricular trips and journeys serving excluded activities. Do not attribute service based on assessed grades, school charges or nominal places. | `wilmslow-catering`, `wilmslow-visits`, `ec-pef-2021` |\n| `material_exits` | outputs other than attended curriculum delivery | Count reusable workpieces and unused material on store return, and reduce net consumption only by the verified reusable return. Do not count student projects as an independent product simply because the student can take them home. Disclose measured output, actual downstream use and grade allocation if a separately supplied product exists. Subdivide any power export and use gross grid supply, assigning shared export generation equipment by verified lifetime physical output. No substituted-material or avoided-electricity credit is permitted here. | `wilmslow-ks3`, `ec-pef-2021` |\n\n"
       headings:
@@ -1358,12 +1438,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38917
-              line: 681
+              offset: 44706
+              line: 735
               column: 1
             end:
-              offset: 38957
-              line: 681
+              offset: 44746
+              line: 735
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1378,16 +1458,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_57505"
+    - unit_id: "normative_63294"
       family: "validation"
       span:
         start:
-          offset: 57505
-          line: 729
+          offset: 63294
+          line: 783
           column: 1
         end:
-          offset: 60508
-          line: 740
+          offset: 66297
+          line: 794
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_route_stage` | education route | Require verified national ISCED 2 correspondence or equivalent documented programme classification and broad subject intent. Verify scheduled science and workshop practice. Reject a stage inferred only from age or campus name, and refuse models with inseparable upper/lower stage or general/vocational use. | `un-cpc3-2025`, `oecd-england-isced-2023`, `dfe-key-stage-3`, `wilmslow-ks3` |\n| `verify_reference_delivery` | pupil-minutes and subject mix | Require a finite positive delivered total from consistent, unique, in-scope pupil intervals. Reject uncorroborated half-day attendance extrapolation, capacity, enrolment, duplicates, unresolved overlapping records and nonteaching periods. Require positive substantiated delivery in both practical science and design/technology within the programme period. If either is absent or unmeasured, withhold use as a complete model of this route. Confirm share sum one and identify differences from planned mix. | `dfe-attendance-2026`, `wilmslow-attendance`, `wilmslow-school-day`, `wilmslow-ks3` |\n| `verify_shared_drivers` | specialist, general and idle allocation | Reject missing beneficiaries or unresolved negative residuals, inconsistent units, nonpositive or nonfinite driver totals, overlaps between fuel/electric and contractor boundaries, or allocation based only on building enrolment. Confirm the observed mode controls and retain resources consumed for shortened or cancelled delivery. | `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `verify_full_asset` | re-used or shared asset cohorts | Require evidenced service life and usage or capacity totals that account for all life intervals and beneficiaries. Reject extrapolated life or phases without evidence, double-counted replacement, common asset outputs with no assignment, or unreconciled final treatment. | `dfe-school-estates`, `jain-burntwood-2020`, `ec-pef-2021` |\n| `verify_identified_exchange` | physical product, residue and release pathways | Require one identified flow and property per exchange. Validate matching physical identities, treatment, carrier and supplier boundaries. Reject double counting a retained material as waste, a laboratory discharge already transferred as collected waste, shared ventilation included in campus supply, or travel energy included in purchased service. | `dfe-school-estates`, `wilmslow-visits`, `ec-pef-2021` |\n| `verify_comparability` | data used downstream | For comparisons require comparable subject and teaching mode mix, grades, in-person practical evidence, facility control and climate, full annual operating cycles and support scope. Declare differences and sensitivity. School learning outcomes or certified competencies are not inferred from the count of delivered units or the environmental result. | `dfe-key-stage-3`, `wilmslow-ks3`, `jain-burntwood-2020`, `ec-pef-2021` |\n\n"
       headings:
@@ -1406,12 +1486,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 57505
-              line: 729
+              offset: 63294
+              line: 783
               column: 1
             end:
-              offset: 57527
-              line: 729
+              offset: 63316
+              line: 783
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1495,158 +1575,158 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "room_and_batch"
       identity_kind: "explicit"
-      unit_id: "normative_38917"
+      unit_id: "normative_44706"
       source_span:
         start:
-          offset: 39030
-          line: 685
+          offset: 44819
+          line: 739
           column: 1
         end:
-          offset: 39509
-          line: 685
+          offset: 45298
+          line: 739
           column: 480
     - pointer: "/allocation_rules/1"
       rule_id: "specialist_loads"
       identity_kind: "explicit"
-      unit_id: "normative_38917"
+      unit_id: "normative_44706"
       source_span:
         start:
-          offset: 39510
-          line: 686
+          offset: 45299
+          line: 740
           column: 1
         end:
-          offset: 40082
-          line: 686
+          offset: 45871
+          line: 740
           column: 573
     - pointer: "/allocation_rules/2"
       rule_id: "banked_baseload"
       identity_kind: "explicit"
-      unit_id: "normative_38917"
+      unit_id: "normative_44706"
       source_span:
         start:
-          offset: 40083
-          line: 687
+          offset: 45872
+          line: 741
           column: 1
         end:
-          offset: 40717
-          line: 687
+          offset: 46506
+          line: 741
           column: 635
     - pointer: "/allocation_rules/3"
       rule_id: "asset_use_and_wear"
       identity_kind: "explicit"
-      unit_id: "normative_38917"
+      unit_id: "normative_44706"
       source_span:
         start:
-          offset: 40718
-          line: 688
+          offset: 46507
+          line: 742
           column: 1
         end:
-          offset: 41516
-          line: 688
+          offset: 47305
+          line: 742
           column: 799
     - pointer: "/allocation_rules/4"
       rule_id: "separate_food_and_travel"
       identity_kind: "explicit"
-      unit_id: "normative_38917"
+      unit_id: "normative_44706"
       source_span:
         start:
-          offset: 41517
-          line: 689
+          offset: 47306
+          line: 743
           column: 1
         end:
-          offset: 42075
-          line: 689
+          offset: 47864
+          line: 743
           column: 559
     - pointer: "/allocation_rules/5"
       rule_id: "material_exits"
       identity_kind: "explicit"
-      unit_id: "normative_38917"
+      unit_id: "normative_44706"
       source_span:
         start:
-          offset: 42076
-          line: 690
+          offset: 47865
+          line: 744
           column: 1
         end:
-          offset: 42731
-          line: 690
+          offset: 48520
+          line: 744
           column: 656
     - pointer: "/validation_rules/0"
       rule_id: "verify_route_stage"
       identity_kind: "explicit"
-      unit_id: "normative_57505"
+      unit_id: "normative_63294"
       source_span:
         start:
-          offset: 57600
-          line: 733
+          offset: 63389
+          line: 787
           column: 1
         end:
-          offset: 58030
-          line: 733
+          offset: 63819
+          line: 787
           column: 431
     - pointer: "/validation_rules/1"
       rule_id: "verify_reference_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_57505"
+      unit_id: "normative_63294"
       source_span:
         start:
-          offset: 58031
-          line: 734
+          offset: 63820
+          line: 788
           column: 1
         end:
-          offset: 58686
-          line: 734
+          offset: 64475
+          line: 788
           column: 656
     - pointer: "/validation_rules/2"
       rule_id: "verify_shared_drivers"
       identity_kind: "explicit"
-      unit_id: "normative_57505"
+      unit_id: "normative_63294"
       source_span:
         start:
-          offset: 58687
-          line: 735
+          offset: 64476
+          line: 789
           column: 1
         end:
-          offset: 59150
-          line: 735
+          offset: 64939
+          line: 789
           column: 464
     - pointer: "/validation_rules/3"
       rule_id: "verify_full_asset"
       identity_kind: "explicit"
-      unit_id: "normative_57505"
+      unit_id: "normative_63294"
       source_span:
         start:
-          offset: 59151
-          line: 736
+          offset: 64940
+          line: 790
           column: 1
         end:
-          offset: 59541
-          line: 736
+          offset: 65330
+          line: 790
           column: 391
     - pointer: "/validation_rules/4"
       rule_id: "verify_identified_exchange"
       identity_kind: "explicit"
-      unit_id: "normative_57505"
+      unit_id: "normative_63294"
       source_span:
         start:
-          offset: 59542
-          line: 737
+          offset: 65331
+          line: 791
           column: 1
         end:
-          offset: 60030
-          line: 737
+          offset: 65819
+          line: 791
           column: 489
     - pointer: "/validation_rules/5"
       rule_id: "verify_comparability"
       identity_kind: "explicit"
-      unit_id: "normative_57505"
+      unit_id: "normative_63294"
       source_span:
         start:
-          offset: 60031
-          line: 738
+          offset: 65820
+          line: 792
           column: 1
         end:
-          offset: 60506
-          line: 738
+          offset: 66295
+          line: 792
           column: 476
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1675,27 +1755,27 @@ normative_context:
           column: 268
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38917"
+      unit_id: "normative_44706"
       source_span:
         start:
-          offset: 38917
-          line: 681
+          offset: 44706
+          line: 735
           column: 1
         end:
-          offset: 38957
-          line: 681
+          offset: 44746
+          line: 735
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_57505"
+      unit_id: "normative_63294"
       source_span:
         start:
-          offset: 57505
-          line: 729
+          offset: 63294
+          line: 783
           column: 1
         end:
-          offset: 57527
-          line: 729
+          offset: 63316
+          line: 783
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1704,5 +1784,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ac04090faff674efc408d77c2fb20848343d8f787fb34f4c87c4df3ba1d4d4f4"
-  generated_content_sha256: "sha256:a5ad0859eb6286f015f399fe33d458e7232c167c28bece4955e189d6535cc391"
+    sha256: "sha256:18940933c3e46ed3d4a21eaedd465c684744b6f28762f58e648e8834cc31c1e6"
+  generated_content_sha256: "sha256:17266264b3bf3b247699d674315f5b894f4ce19a6a97119a91e953cd1cc6b5bc"

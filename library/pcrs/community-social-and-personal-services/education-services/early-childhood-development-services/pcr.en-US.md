@@ -103,9 +103,9 @@ Rows give distinct exchanges to assess. When the site uses additional fuels, foo
 
 ###### Classroom printing paper (`classroom_paper`)
 
-Print planning records or classroom materials only where physically used.
+Print planning records or classroom materials only where physically used. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Classroom printing paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable period quantity divided by the total eligible delivery unit count.
 - Value mode: Calculated (`calculated_value`)
@@ -173,9 +173,9 @@ Record electricity at the supply boundary, disaggregating classroom, kitchen, la
 
 ###### Pipeline natural gas (`site_natural_gas`)
 
-Include only where a gas-fired appliance serves the eligible operation. Use the invoice and combustion equipment log.
+Include only where a gas-fired appliance serves the eligible operation. Use the invoice and combustion equipment log. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion.
 
-- Selected flow: Pipeline natural gas
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Attributable period quantity divided by the total eligible delivery unit count.
 - Value mode: Calculated (`calculated_value`)
@@ -218,9 +218,9 @@ Capture supply to handwashing, toilets, drinking, kitchen, laundry and cleaning 
 
 ###### R-134a refrigerant (`r134a_service_fill`)
 
-Example for an appliance charged with this refrigerant. Record the purchased service refill, keeping initial charge in the asset profile when covered there.
+Example for an appliance charged with this refrigerant. Record the purchased service refill, keeping initial charge in the asset profile when covered there. Use the plant-gate product only for kilograms of separately supplied R-134a, as verified against the equipment and service record. Account for unbundled delivery and keep actual atmospheric losses in the separate elementary exchange.
 
-- Selected flow: R-134a refrigerant
+- Selected flow: refrigerant, R134a (tetrafluoroethane) `210b4222-adda-4097-9e79-f2c9a6c172e4`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable period quantity divided by the total eligible delivery unit count.
 - Value mode: Calculated (`calculated_value`)
@@ -248,12 +248,21 @@ For actual on-site fossil fuel use, use measurement or a documented equipment an
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion`
 - Sources: `ec-pef-2021`
+- Range: IPCC stationary natural gas factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ###### Fossil methane to air (`direct_fossil_methane`)
 
-Quantify the direct release for the actual on-site equipment and fuel when applicable.
+Quantify the direct release for the actual on-site equipment and fuel when applicable. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.
 
-- Selected flow: Fossil methane to air
+- Selected flow: methane (fossil) `08a91e70-3ddc-11dd-9610-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable period quantity divided by the total eligible delivery unit count.
 - Value mode: Calculated (`calculated_value`)
@@ -263,12 +272,21 @@ Quantify the direct release for the actual on-site equipment and fuel when appli
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion`
 - Sources: `ec-pef-2021`
+- Range: IPCC stationary natural gas factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1.5
+  - Upper: 15
+  - Unit: kg/TJ
+  - Basis: kg CH4 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ###### Nitrous oxide to air (`direct_n2o`)
 
-Quantify the direct release for the actual on-site equipment and fuel when applicable.
+Quantify the direct release for the actual on-site equipment and fuel when applicable. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.
 
-- Selected flow: Nitrous oxide to air
+- Selected flow: nitrous oxide `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable period quantity divided by the total eligible delivery unit count.
 - Value mode: Calculated (`calculated_value`)
@@ -278,12 +296,21 @@ Quantify the direct release for the actual on-site equipment and fuel when appli
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion`
 - Sources: `ec-pef-2021`
+- Range: IPCC stationary natural gas factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0.03
+  - Upper: 0.3
+  - Unit: kg/TJ
+  - Basis: kg N2O per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ###### R-134a to air (`direct_r134a`)
 
-Use the equipment service ledger and reconciled charge balance to quantify escaped mass. Track refrigerant sent for reclamation or treatment in its own exchange. If the asset or contractor profile already includes the same release, attribute it there once.
+Use the equipment service ledger and reconciled charge balance to quantify escaped mass. Track refrigerant sent for reclamation or treatment in its own exchange. If the asset or contractor profile already includes the same release, attribute it there once. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.
 
-- Selected flow: R-134a to air
+- Selected flow: HFC-134a `fe0acd60-3ddc-11dd-a6d2-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable period quantity divided by the total eligible delivery unit count.
 - Value mode: Calculated (`calculated_value`)
@@ -292,6 +319,15 @@ Use the equipment service ledger and reconciled charge balance to quantify escap
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerants`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For active R-134a equipment, divide kg released by measured kg of the same species available in the same equipment boundary and period: opening installed charge plus all additions and transfers in. Reconcile closing charge and documented transfers out including recovery. Apply only with a positive denominator and test zero release against the records.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `epa-refrigerant-balance-2023`
 
 ### Process: Diapering, sanitation and bedding laundry (`hygiene-laundry`)
 
@@ -301,9 +337,9 @@ Use the equipment service ledger and reconciled charge balance to quantify escap
 
 ###### Disposable infant diaper (`disposable_diaper`)
 
-Use clean net article mass and reconciled issues to eligible classrooms. Keep added moisture and excreta in the distinct waste measurement.
+Use clean net article mass and reconciled issues to eligible classrooms. Keep added moisture and excreta in the distinct waste measurement. Use this factory-gate flow for clean disposable diapers of the confirmed fluff-pulp and superabsorbent polymer construction, in kg of diapers. Separate other product constructions and count the attributable packaging and delivery once.
 
-- Selected flow: Disposable infant diaper
+- Selected flow: Disposable baby diapers and training pants (fluff pulp and SAP) `ac1ae920-8f38-5e06-ade8-2a8ee2924961`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable period quantity divided by the total eligible delivery unit count.
 - Value mode: Calculated (`calculated_value`)
@@ -662,7 +698,7 @@ Allocate attendance or teaching tablets using attributable device use, including
 
 ###### Discarded tablet computer (`retired_tablet`)
 
-Use a retired-asset treatment record or a verified prospective route when still in use. Omit the separate exchange where the asset dataset already includes matching treatment.
+Reconcile discarded devices in the tablet cohort to retirement, continued use, repair, reuse and transfers. Use this count exchange only when the verified receiving treatment is specified per matching device. For a receiving treatment specified by mass, use a matching waste exchange in kg in place of the count exchange for those units. Obtain net received kg by matching the cohort to receiver scale tickets, excluding tare and components or accessories treated separately. For a documented prospective route, use evidence for the same device specification and received configuration. Apply the centre-period eligible lifetime use share to the matched quantity and include treatment once, only where the acquisition or asset profile excludes it. Keep the exchange unresolved when the quantity or receiving route lacks support.
 
 - Selected flow: Discarded tablet computer
 - Flow property / unit: Item count / item
@@ -703,6 +739,15 @@ If applicable, maintain a manifest of recovered refrigerant and its destination.
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_asset_end`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For each retirement, divide the kg of R-134a weighed for reclamation by measured kg of R-134a present immediately before removal from that asset. Close the balance with remaining charge, verified other transfers and direct losses from the same event.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `epa-refrigerant-balance-2023`
 
 ### Process: Supply and programme-related journeys (`service-logistics`)
 
@@ -773,6 +818,15 @@ Add direct combustion for owned diesel operation if absent from the modelled tra
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transport`
 - Sources: `ec-pef-2021`
+- Range: IPCC road diesel factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 72600
+  - Upper: 74800
+  - Unit: kg/TJ
+  - Basis: kg CO2 per TJ of verified road-diesel fuel use on a net calorific basis. Reconcile actual matched fuel with run records and the appropriate supplier energy basis. Use only for the pure fossil road diesel component actually combusted in the operated vehicle. Separate renewable components and account for their factors once.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ### Process: Operational residue collection and treatment (`residue-management`)
 
@@ -827,9 +881,9 @@ Measure separately or estimate the wipe fraction of a shared stream based on rep
 
 ###### Source-separated food waste (`food_waste`)
 
-Use separately weighed preparation and plate residues when routed as food waste. Document anaerobic digestion, composting or actual destination.
+Use separately weighed preparation and plate residues when routed as food waste. Document anaerobic digestion, composting or actual destination. Use this UUID for separately collected discarded food intended for human consumption at the handoff before treatment. Keep packaging, nonfood components and the receiving treatment distinct.
 
-- Selected flow: Source-separated food waste
+- Selected flow: Food Debris `55feef47-26fa-48d1-bcf5-1eb581143bd7`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable period quantity divided by the total eligible delivery unit count.
 - Value mode: Calculated (`calculated_value`)
@@ -896,7 +950,7 @@ Use this distinct collected stream for the residual mass after removing separate
 | `cp_laundry` | `hygiene-laundry` | Contract bedding laundering | Contractor batch | Batch, textile type, dry weight, centre issue and return, route, scope of utilities and wastewater | Weigh dry loads by beneficiary. Reconcile issued and returned bedding and disaggregate off-site supplier coverage from central utility records. | kg dry textile | Per load or pickup | Full operating year | Center and documented off-site provider | per reference flow | Weigh slips, invoices, textile count, contractor profile |
 | `cp_food` | `feeding` | Ingredients, feeding and dishwashing | Stock, recipe and allocation | Food identity, unit and mass, recipe, served portions, infant bottle and kitchen logs, stock change, serving losses, cleaning issues and package use | Reconcile purchases, stocks, recipes and production with actual group portions. Record supplying boundaries, package and waste destinations. Keep kitchen meter quantities in the utilities balance. | kg | Daily by batch and monthly stock close | Full operating year | Eligible rooms and serving kitchen, including documented caterer boundary | per reference flow | Menu, receipt, portion and waste weights, documented data for outside provision |
 | `cp_assets` | `capital-service` | Infrastructure and equipment shares | Asset ledger and room schedule | Asset and component ID, measured amount, build and commissioning dates, ownership, expected and observed lifetime, reporting and prior or future beneficiary use, materials, maintenance and replacement | Reconcile plans, takeoffs and acquisition records with room, fixture or device service schedules. Maintain disjoint whole-life component intervals and test support for future use and retirement. | kg, item, asset-specific physical driver | At installation, replacement or transfer; review annually | Full asset or component life and reporting-year intersection | Used asset and all other users, including leased or shared assets | per reference flow | Bill of quantities, fit-out scope, equipment register, sources and whole-life reconciliation |
-| `cp_asset_end` | `capital-service` | Retirement and final routes | Work order and treatment manifest | Asset or component ID, removal date, removed amount, shipped fraction and receiver, actual or evidenced prospective fate, associated transport | Reconcile disposed, reclaimed and transferred quantities to one removed component and its lifetime attribution. Check treatment coverage in the upstream profile. | kg or item | Per removal, annual scenario check | Full component life and attributable reporting period | Asset and receiving route | per reference flow | Removal record, waste and recovery documents or traceable pathway scenario |
+| `cp_asset_end` | `capital-service` | Retirement and final routes | Work order and treatment manifest | Asset or component ID, removal date, removed amount, shipped fraction and receiver, actual or evidenced prospective fate, associated transport. Record for the tablet cohort: device or lot identity, discarded versus reused or transferred state, receiving process, native treatment unit, net received kg, tare, separately handled components and any documented prospective configuration. | Reconcile disposed, reclaimed and transferred quantities to one removed component and its lifetime attribution. Check treatment coverage in the upstream profile. Reconcile retirements and destinations. Use count for verified per-device treatment and match net kg to receiver scale tickets or a supported prospective specification for mass-based treatment. Use the centre-period eligible lifetime use share and check acquisition or asset profile overlaps. Leave unsupported quantity or route unresolved. | kg or item. Retirement uses matching item count or net received kg according to the actual receiver. | Per removal, annual scenario check | Full component life and attributable reporting period | Asset and receiving route | per reference flow | Removal record, waste and recovery documents or traceable pathway scenario. Retain scale and tare records or a compatible prospective device specification and treatment record. |
 | `cp_transport` | `service-logistics` | Purchased and operated journeys | Dispatch, trip and fuel records | Origin and destination, vehicle class and fuel, route distance, legs, actual cargo or passengers, allocation class, empty and return distance, fuel volume and profile coverage | Reconcile dispatch records to invoices and fuel where relevant. Use actual tonne-kilometres or passenger-kilometres and the profile's loading convention. Add empty movements outside that profile using an applicable vehicle activity record. | t km, person km, L, kg | Per trip and monthly close | Full operating year | Center, delivery partners and programme trips | per reference flow | Dispatch and load records, vehicle scope, transport factor sources |
 | `cp_discharge` | `residue-management` | Wastewater volume and load | Discharge and water balance | Meter or billed volume, total supply, consumption, retained water, non-sewer losses, storage change, discharge route, measured load where relevant | Compare meters or derive discharge from the water balance. Record actual receiving treatment and sample load where treatment requires it. | m3 | Monthly or discharge event | Full operating year | Center connection and treatment catchment | per reference flow | Utility bills, balance worksheet and destination evidence |
 | `cp_residues` | `residue-management` | Operational solid waste | Waste weighing and carrier record | Stream ID, container tare, date, wet or dry state, weight, separation or audit fraction, destination and hauler | Weigh by stream where feasible; reconcile any representative audits with actual collected loads. Record product packaging, wet waste and recoverable outputs distinctly. | kg | Per collection plus composition audits | Full operating year | Center and actual treatment route | per reference flow | Weigh tickets, weights reconciled across fractions, hauler and facility record |
@@ -953,3 +1007,5 @@ Use this distinct collected stream for the residual mass after removing separate
 | `cdss-options-inspection` | dataset | [California Department of Social Services, Options Early Head Start facility 198015784 annual inspection, 8 November 2024](https://www.ccld.dss.ca.gov/TransparencyAPI/api/FacilityReports?facNum=198015784&inx=1), report pp. 1–2 | Observed classrooms and room use, integrated meals, sleep and bedding, hygiene, digital attendance system, equipment and play facilities. |
 | `cdc-ece-hygiene-2024` | official_guidance | [CDC, How To Clean and Disinfect Early Care and Education Settings, 19 April 2024](https://www.cdc.gov/hygiene/about/how-to-clean-and-disinfect-early-care-and-education-settings.html), Overview and Reducing the spread of germs | Operational hygiene decomposition and cleaning, sanitization and disinfection distinctions. |
 | `ec-pef-2021` | method_factor | [Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§ 3.2, 4.4.3–4.4.4 and 4.5 | Functional unit, relevant transport and capital disclosure, and subdivision followed by physically causal allocation. The PCR specifies the foreground attendance and lifetime rules for this service. |
+| `epa-refrigerant-balance-2023` | official_guidance | [US EPA, Direct Fugitive Emissions from Refrigeration, Air Conditioning, Fire Suppression, and Industrial Gases, December 2023](https://www.epa.gov/sites/default/files/2020-12/documents/fugitiveemissions.pdf), §2.3, equations 4–5 | Species-specific mass conservation across the refrigerant charge boundary. Use actual charge records for the equipment-level balance where available. |
+| `ipcc-energy-combustion-2006` | method_factor | [IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf), Table 2.4, printed pp. 2.20–2.21 and road diesel tables 3.2.1–3.2.2, printed pp. 3.16 and 3.21 | Published lower and upper factors on the net calorific basis for the explicitly specified fuel and combustion category. |

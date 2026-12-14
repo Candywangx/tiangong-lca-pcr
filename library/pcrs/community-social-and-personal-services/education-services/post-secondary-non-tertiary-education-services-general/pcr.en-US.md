@@ -97,9 +97,9 @@ The count unit item corresponds to the native unit label Item(s) in the referenc
 
 ###### Uncoated office copy paper for taught Passerelle lessons (`programme_paper`)
 
-Attribute actual print, class handouts, preparation and cancelled or repeated session print. Separate assessment copies and learner personal printing.
+Attribute actual print, class handouts, preparation and cancelled or repeated session print. Separate assessment copies and learner personal printing. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated office copy paper for taught Passerelle lessons
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -145,6 +145,15 @@ Use weighed or source-supported discarded stock and actual disposal route. Keep 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_teaching_stock`
 - Sources: `kme-passerelle-programme`, `kme-riesbach`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For Passerelle teaching sessions, divide separately weighed discarded paper kg by independently recorded gross available kg of the same paper grade and stock period or traceable print batch. Gross available paper is attributable opening stock plus newly issued or supplied whole stock, counting each sheet once whether blank, printed or spoiled. Discarded paper and print spoils within the same stock boundary are included in gross available paper. Reconcile unused returns, carried stock and other transfers separately as competing fates. Exclude bound volumes, examination paper, personal study paper and other grades from both totals. Require a positive denominator, tare containers and compare the same moisture state.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Programmed self-organized learning and required independent study (`curricular_study`)
 
@@ -169,9 +178,9 @@ Model bought or issued books using actual title, edition and physical quantity. 
 
 ###### Uncoated copy paper used for required off-campus study (`personal_print_paper`)
 
-Count weighed or recorded paper specific to required study. Identify personal, school and commercial printing to prevent repeated attribution.
+Count weighed or recorded paper specific to required study. Identify personal, school and commercial printing to prevent repeated attribution. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated copy paper used for required off-campus study
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -230,6 +239,15 @@ Attribute discarded paper to study only where its amount and actual household, l
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_study`
 - Sources: `kme-passerelle-programme`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For required Passerelle off-campus study tasks, divide separately weighed discarded paper kg by independently recorded gross available kg of the same paper grade and stock period or traceable print batch. Gross available paper is attributable opening stock plus newly issued or supplied whole stock, counting each sheet once whether blank, printed or spoiled. Discarded paper and print spoils within the same stock boundary are included in gross available paper. Reconcile unused returns, carried stock and other transfers separately as competing fates. Exclude unrelated personal and campus printing and other paper grades from both totals. Require a positive denominator, tare containers and compare the same moisture state.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Integrated KME written and oral examination (`school_assessment`)
 
@@ -239,9 +257,9 @@ Attribute discarded paper to study only where its amount and actual household, l
 
 ###### Uncoated paper for the KME internal written exam (`exam_script_paper`)
 
-Record actual exam and alternative sheets, reserve batches, unused returns and accessible copies. Keep central exam and external or independent repeat sessions separate.
+Record actual exam and alternative sheets, reserve batches, unused returns and accessible copies. Keep central exam and external or independent repeat sessions separate. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated paper for the KME internal written exam
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -285,6 +303,15 @@ Use actually removed paper and verified confidential treatment, distinguishing r
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_internal_exam`
 - Sources: `sbfi-internal-schools`, `sbfi-2023-guidelines`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For the same linked internal examination campaign or traceable archive batch, divide separately weighed discarded paper kg by independently recorded gross available kg of the same paper grade and stock period or traceable print batch. Gross available paper is attributable opening stock plus newly issued or supplied whole stock, counting each sheet once whether blank, printed or spoiled. Discarded paper and print spoils within the same stock boundary are included in gross available paper. Reconcile unused returns, carried stock and other transfers separately as competing fates. Exclude envelopes, paper from separate external examinations and other paper grades from both totals. Require a positive denominator, tare containers and compare the same moisture state.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Riesbach estate, utilities and school digital facilities (`bize_site`)
 
@@ -305,7 +332,16 @@ Meter actual main and submeter use including teaching, assessment, media and eli
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site`
-- Sources: `kme-riesbach`, `zuerich-bize-connection`, `eb-zuerich-district-plant`
+- Sources: `kme-riesbach`, `eb-zuerich-district-plant`, `eu-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide grid kWh attributed to the programme by the verified parent grid meter readings for the same interval, electrical boundary and covered inside loads, after removing independently measured loads that are inside that parent boundary and separately assigned. If the parent already excludes the district energy centre or neighbouring loads, make no further deduction for them. Require a positive denominator and reconcile the programme, other users and unassigned loads within documented meter uncertainty. Establish the electricity meter boundary from equipment schedules, utility records and interval readings.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Seefeld district heat delivered to Riesbach BiZE (`bize_seefeld_heat`)
 
@@ -321,6 +357,15 @@ Use supplied heat at the actual delivery meter and study-period supplier boundar
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site`
 - Sources: `zuerich-bize-contract`, `zuerich-bize-connection`, `eb-zuerich-district-plant`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide attributed Passerelle district heat by matched BiZE delivered heat invoice, with separately metered other uses deducted once. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `zuerich-bize-contract`
 
 ###### Potable tap water for Riesbach learning facilities (`bize_sanitary_water`)
 
@@ -449,7 +494,7 @@ Record the actual tablet and useful life. Distinguish the notebook and tablet co
 
 ###### End-of-life learner notebook computer attributable to Passerelle study (`retired_personal_notebook`)
 
-Use verified device end-of-life or a supported lifetime scenario. Distinguish continued and second-hand use from electronic waste and use the actual or scenario-supported receiving process.
+Reconcile discarded devices in the learner notebook cohort to retirement, continued use, repair, reuse and transfers. Use this count exchange only when the verified receiving treatment is specified per matching device. For a receiving treatment specified by mass, use a matching waste exchange in kg in place of the count exchange for those units. Obtain net received kg by matching the cohort to receiver scale tickets, excluding tare and components or accessories treated separately. For a documented prospective route, use evidence for the same device specification and received configuration. Apply the existing Passerelle share of whole-life use, including other study and household users to the matched quantity and include treatment once, only where the acquisition or asset profile excludes it. Keep the exchange unresolved when the quantity or receiving route lacks support.
 
 - Selected flow: End-of-life learner notebook computer attributable to Passerelle study
 - Flow property / unit: Number of items / Item(s)
@@ -483,12 +528,12 @@ Verify each physical exchange for actual activities. The existence of a subject,
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `collect_pathway` | `course_delivery` | Delivered full pathways and cohort status | Admitted roster, delivery, study participation and assessment records | pseudonymous learner key, prior qualifying credential type, programme and approved edition, first eligible start, active, transferred, interrupted or withdrawn delivery, actual teaching by field and date, evidence of required study and supports, assessment participation and equivalent delivery, examinations and results, closure | Join actual learning records, support evidence and internal examination events. Deduplicate transferred or repeated observations. Record counts by actual stage and window. Bound or resolve missing material participation before per-pathway reporting. | item and min | Per learner, activity and semester and at cohort close | Two delivered semesters plus attributable preparation, internal assessment and linked closure | KME campus, actual compulsory study sites and internal examination | per reference flow | Authorized programme, pseudonymous longitudinal case reconciliation, actual task evidence and full exam records |
-| `collect_teaching_stock` | `course_delivery` | Taught materials and stock closure | Print, purchase, stock, issue and disposal ledger | subject, instruction date and group, paper grade and measured copies or mass, opening and closing stocks, supplies, net issue, transfers, returned stock, weighed discard and actual destination | Directly trace preparation and live teaching print, attribute joint stock by actual issue and reconcile separately examination and externally provided copies. Record any actual laboratory inventory only after actual activities and disposal are established. | kg and Item(s) | Per issue and stock period | Aligned preparation, delivery, closure and material storage intervals | Teaching offices, rooms, storage and print service | per reference flow | Print logs, representative sheet mass, counted inventory and treatment record |
-| `collect_study` | `curricular_study` | Curricular independent study quantities and site split | Task assignment and submissions, observed usage, access logs, anonymous physical survey, copies and shelf records | task, subject and mode, study and supply site, physical issues and circulation, learner-supported minutes, equipment identity and task energy, charging site and losses, other household device duties, incremental lighting or conditioning if relevant, sampling coverage, platform use, paper disposal | Use actual support and observed participation and a documented representative anonymous sample, grouped by activity, equipment, geography and study location. Weigh or reconcile stocks and record direct device energy or measured representative duty. Establish other device uses and baseline loads, avoid intrusive monitoring and report survey coverage and nonresponse explicitly. | min, kWh, kg or Item(s) | Per study observation and mode sample grouped over the relevant semester | Both semesters including preparation and supported retakes where part of delivery | Media library, study rooms and locations used for required independent study | per reference flow | Cohort version, task record, survey design and documented measurement or scenario support |
-| `collect_internal_exam` | `school_assessment` | Internal examination delivery and resources | Authority recognition, actual sittings, print stock, room use and disposal records | syllabus and guidelines edition, actual written and oral sessions by group, candidate participation and access arrangements, roster identity, absent or deferred status, room and staff time, print and envelopes, contracted or courier components, marking, retained scripts and treatment chain | Compare delivered exam calendar to the applicable whole internal examination requirement. Record actual attendance and written and oral format. Assign the print, rooms, assessment and closing work to linked sessions, separating standalone or non-KME services. | min, Item(s) and kg | Per actual session, stock event and resulting handling process | From examination preparation through result handling and attributable disposal | KME examination offices, rooms and verified external exam support | per reference flow | Actual administered component map, attendance, quantities and distinguishable contracted scope |
-| `collect_site` | `bize_site` | Electricity, delivered heat, water, supplies and sewage | Utility invoices, interval meters, building zone, heating supplier and site boundary evidence | site and period, meter lineage and delivery point, utility profiles and district source and backup, local meter references, common and dedicated loads, occupancy, technical served area and time, plant and external submeter users, stock, cleaning and water and waste routes | Reconcile parent and child meters, delivered district heat and associated auxiliary electricity with supplier and facility scope. Use area-time, operating state, device or measured occupant activity matched to the covered meter and interval. Verify any other heat or building and exclude future estate assets. | kWh, m3, kg and area-time | At matching meter interval and billing dates with usage logs | Preparation, active and supported idle loads within the modelled programme window | Riesbach served zones and metered site boundary, with any other verified assigned site separately | per reference flow | Meter calibration, supplier contract, zone status, physical control and documented waste route |
+| `collect_teaching_stock` | `course_delivery` | Taught materials and stock closure | Print, purchase, stock, issue and disposal ledger | subject, instruction date and group, paper grade and measured copies or mass, opening and closing stocks, supplies, net issue, transfers, returned stock, weighed discard and actual destination. Record paper grade and linked stock period or traceable print batch for Passerelle teaching sessions, including opening stock, new issues or supply, blank or printed spoils, discard weight, unused returns, closing stock and transfers. | Directly trace preparation and live teaching print, attribute joint stock by actual issue and reconcile separately examination and externally provided copies. Record any actual laboratory inventory only after actual activities and disposal are established. Count paper slips and print records against one stock ledger to avoid counting the same sheets twice. Reconcile separately weighed discards, returns, closing stock and other transfers on a matched grade and moisture basis. Exclude bound volumes, examination paper, personal study paper and other grades from both totals. | kg and Item(s) | Per issue and stock period | Aligned preparation, delivery, closure and material storage intervals | Teaching offices, rooms, storage and print service | per reference flow | Print logs, representative sheet mass, counted inventory and treatment record |
+| `collect_study` | `curricular_study` | Curricular independent study quantities and site split | Task assignment and submissions, observed usage, access logs, anonymous physical survey, copies and shelf records | task, subject and mode, study and supply site, physical issues and circulation, learner-supported minutes, equipment identity and task energy, charging site and losses, other household device duties, incremental lighting or conditioning if relevant, sampling coverage, platform use, paper disposal. Record paper grade and linked stock period or traceable print batch for required Passerelle off-campus study tasks, including opening stock, new issues or supply, blank or printed spoils, discard weight, unused returns, closing stock and transfers. | Use actual support and observed participation and a documented representative anonymous sample, grouped by activity, equipment, geography and study location. Weigh or reconcile stocks and record direct device energy or measured representative duty. Establish other device uses and baseline loads, avoid intrusive monitoring and report survey coverage and nonresponse explicitly. Count paper slips and print records against one stock ledger to avoid counting the same sheets twice. Reconcile separately weighed discards, returns, closing stock and other transfers on a matched grade and moisture basis. Exclude unrelated personal and campus printing and other paper grades from both totals. | min, kWh, kg or Item(s) | Per study observation and mode sample grouped over the relevant semester | Both semesters including preparation and supported retakes where part of delivery | Media library, study rooms and locations used for required independent study | per reference flow | Cohort version, task record, survey design and documented measurement or scenario support |
+| `collect_internal_exam` | `school_assessment` | Internal examination delivery and resources | Authority recognition, actual sittings, print stock, room use and disposal records | syllabus and guidelines edition, actual written and oral sessions by group, candidate participation and access arrangements, roster identity, absent or deferred status, room and staff time, print and envelopes, contracted or courier components, marking, retained scripts and treatment chain. Record paper grade and linked stock period or traceable print batch for the same linked internal examination campaign or traceable archive batch, including opening stock, new issues or supply, blank or printed spoils, discard weight, unused returns, closing stock and transfers. | Compare delivered exam calendar to the applicable whole internal examination requirement. Record actual attendance and written and oral format. Assign the print, rooms, assessment and closing work to linked sessions, separating standalone or non-KME services. Count paper slips and print records against one stock ledger to avoid counting the same sheets twice. Reconcile separately weighed discards, returns, closing stock and other transfers on a matched grade and moisture basis. Exclude envelopes, paper from separate external examinations and other paper grades from both totals. | min, Item(s) and kg | Per actual session, stock event and resulting handling process | From examination preparation through result handling and attributable disposal | KME examination offices, rooms and verified external exam support | per reference flow | Actual administered component map, attendance, quantities and distinguishable contracted scope |
+| `collect_site` | `bize_site` | Electricity, delivered heat, water, supplies and sewage | Utility invoices, interval meters, building zone, heating supplier and site boundary evidence | site and period, meter lineage and delivery point, utility profiles and district source and backup, local meter references, common and dedicated loads, occupancy, technical served area and time, plant and external submeter users, stock, cleaning and water and waste routes. Record the electricity meter register and matched supply interval, gross import, and child loads confirmed within the parent system. Retain district heat handover separately. | Reconcile parent and child meters, delivered district heat and associated auxiliary electricity with supplier and facility scope. Use area-time, operating state, device or measured occupant activity matched to the covered meter and interval. Verify any other heat or building and exclude future estate assets. Only for measured child loads already inside the grid parent, deduct kWh assigned elsewhere before allocating a positive residual to the programme. Reconcile the resulting remainder against common and other occupants using matched units. | kWh, m3, kg and area-time | At matching meter interval and billing dates with usage logs | Preparation, active and supported idle loads within the modelled programme window | Riesbach served zones and metered site boundary, with any other verified assigned site separately | per reference flow | Meter calibration, supplier contract, zone status, physical control and documented waste route. Retain grid meter map, electricity invoice and interval reads independently of heat invoices. |
 | `collect_travel` | `learner_travel` | Required attendance routes | Pseudonymous trip sample, actual attendance, carrier or itinerary record | attendance occasion, leg mode, trip purpose, actual route and passenger distance, actual occupancy, return and shared legs, reporting season and observation uncertainty | Join actual trips to required presence and separate modes. Map shared trips by physically attributable route segments and document route equivalence, household confidentiality and missing observations. | km and person-km | By sampled travel occasion and season | Actual campus and assessment attendance windows | Trips to verified venues only | per reference flow | Actual attendance, corroborated route and evidence for credible sample coverage |
-| `collect_assets` | `learning_assets` | Full-life school or learner-owned asset processes | Estate, equipment and device asset use, repair and disposition | asset ID, technology, included stages, acquisition, service, repairs, upgrade, retirement and transferred use, actual and projected usage and all beneficiaries, idle and reserve, supplier geography and end-of-life route | Collect physically related use driver over the entire life including other programmes and household use. Record serviceability and phase coverage or an explicit actual-versus-forecast scenario. Avoid uncounted future users or uses and overlap in bundled treatment. | Item(s), m2, kg or device-hours and area-time as appropriate | On registry and in-use change, with term reconciliation | Total elapsed and plausible remaining useful life | Verified KME estate, suppliers and actual relevant learner device assets | per reference flow | Actual phase, ownership, inclusion scope and disposal records or evidence-supported scenario |
+| `collect_assets` | `learning_assets` | Full-life school or learner-owned asset processes | Estate, equipment and device asset use, repair and disposition | asset ID, technology, included stages, acquisition, service, repairs, upgrade, retirement and transferred use, actual and projected usage and all beneficiaries, idle and reserve, supplier geography and end-of-life route. Record for the learner notebook cohort: device or lot identity, discarded versus reused or transferred state, receiving process, native treatment unit, net received kg, tare, separately handled components and any documented prospective configuration. | Collect physically related use driver over the entire life including other programmes and household use. Record serviceability and phase coverage or an explicit actual-versus-forecast scenario. Avoid uncounted future users or uses and overlap in bundled treatment. Reconcile retirements and destinations. Use count for verified per-device treatment and match net kg to receiver scale tickets or a supported prospective specification for mass-based treatment. Use the existing Passerelle share of whole-life use, including other study and household users and check acquisition or asset profile overlaps. Leave unsupported quantity or route unresolved. | Item(s), m2, kg or device-hours and area-time as appropriate. Retirement uses matching item count or net received kg according to the actual receiver. | On registry and in-use change, with term reconciliation | Total elapsed and plausible remaining useful life | Verified KME estate, suppliers and actual relevant learner device assets | per reference flow | Actual phase, ownership, inclusion scope and disposal records or evidence-supported scenario. Retain scale and tare records or a compatible prospective device specification and treatment record. |
 
 ### Calculation Rules
 

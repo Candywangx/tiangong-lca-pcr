@@ -112,9 +112,9 @@ Consumable grade workbook stock issued for the declared curriculum; distinguish 
 
 ###### Uncoated office copy paper (`assessment_paper`)
 
-Grade-assigned copy stock for worksheets and formal assessments, corrected for net paper stock and unused sheets.
+Grade-assigned copy stock for worksheets and formal assessments, corrected for net paper stock and unused sheets. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated office copy paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Annual grade-attributed quantity per delivered pupil-grade-year equivalent.
 - Value mode: Foreground record (`foreground_record`)
@@ -197,9 +197,9 @@ Import electricity serving attributable teaching, general operations and buildin
 
 ###### Pipeline natural gas (`heating_gas`)
 
-Metered gas at stated standard conditions for school boilers or other applicable stationary equipment; separate any kitchen feeds.
+Metered gas at stated standard conditions for school boilers or other applicable stationary equipment; separate any kitchen feeds. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion.
 
-- Selected flow: Pipeline natural gas
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Annual grade-attributed quantity per delivered pupil-grade-year equivalent.
 - Value mode: Foreground record (`foreground_record`)
@@ -242,9 +242,9 @@ Meter intake attributed to teaching and shared services, tracking each school me
 
 ###### R-134a refrigerant (`hfc134a_supply`)
 
-Charged R-134a during servicing where confirmed by equipment register and tickets. Identify initial charge and recoveries separately.
+Charged R-134a during servicing where confirmed by equipment register and tickets. Identify initial charge and recoveries separately. Use the plant-gate product only for kilograms of separately supplied R-134a, as verified against the equipment and service record. Account for unbundled delivery and keep actual atmospheric losses in the separate elementary exchange.
 
-- Selected flow: R-134a refrigerant
+- Selected flow: refrigerant, R134a (tetrafluoroethane) `210b4222-adda-4097-9e79-f2c9a6c172e4`
 - Flow property / unit: Mass / kg
 - Amount rule: Annual grade-attributed quantity per delivered pupil-grade-year equivalent.
 - Value mode: Foreground record (`foreground_record`)
@@ -290,12 +290,21 @@ Quantify direct stationary fuel combustion carbon dioxide from checked use or ve
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stationary_release`
 - Sources: `ec-pef-2021`
+- Range: IPCC stationary natural gas factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ###### Fossil methane to air (`stationary_ch4`)
 
-Calculate or measure the elementary methane exchange for the actual stationary fuel and equipment.
+Calculate or measure the elementary methane exchange for the actual stationary fuel and equipment. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.
 
-- Selected flow: Fossil methane to air
+- Selected flow: methane (fossil) `08a91e70-3ddc-11dd-9610-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Annual grade-attributed quantity per delivered pupil-grade-year equivalent.
 - Value mode: Foreground record (`foreground_record`)
@@ -305,12 +314,21 @@ Calculate or measure the elementary methane exchange for the actual stationary f
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stationary_release`
 - Sources: `ec-pef-2021`
+- Range: IPCC stationary natural gas factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1.5
+  - Upper: 15
+  - Unit: kg/TJ
+  - Basis: kg CH4 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ###### Nitrous oxide to air (`stationary_n2o`)
 
-Quantify nitrous oxide based on the installed equipment and operation-specific fuel or emissions evidence.
+Quantify nitrous oxide based on the installed equipment and operation-specific fuel or emissions evidence. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.
 
-- Selected flow: Nitrous oxide to air
+- Selected flow: nitrous oxide `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Annual grade-attributed quantity per delivered pupil-grade-year equivalent.
 - Value mode: Foreground record (`foreground_record`)
@@ -320,12 +338,21 @@ Quantify nitrous oxide based on the installed equipment and operation-specific f
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stationary_release`
 - Sources: `ec-pef-2021`
+- Range: IPCC stationary natural gas factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0.03
+  - Upper: 0.3
+  - Unit: kg/TJ
+  - Basis: kg N2O per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ###### 1,1,1,2-Tetrafluoroethane to air (`hfc134a_air`)
 
-Direct loss of identified R-134a unrecovered from installed systems, calculated separately from background production.
+Direct loss of identified R-134a unrecovered from installed systems, calculated separately from background production. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.
 
-- Selected flow: 1,1,1,2-Tetrafluoroethane to air
+- Selected flow: HFC-134a `fe0acd60-3ddc-11dd-a6d2-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Annual grade-attributed quantity per delivered pupil-grade-year equivalent.
 - Value mode: Foreground record (`foreground_record`)
@@ -335,6 +362,15 @@ Direct loss of identified R-134a unrecovered from installed systems, calculated 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hvac`
 - Sources: `epa-school-health`, `ec-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For active R-134a equipment, divide kg released by measured kg of the same species available in the same equipment boundary and period: opening installed charge plus all additions and transfers in. Reconcile closing charge and documented transfers out including recovery. Apply only with a positive denominator and test zero release against the records.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `epa-refrigerant-balance-2023`
 
 ### Process: School food service and meal cleanup (`school_meals`)
 
@@ -423,9 +459,9 @@ Mass of disposable trays of the named material where used. Verify if any supplie
 
 ###### Source-separated food waste (`kitchen_organic_waste`)
 
-As-collected wet mass from preparation, serving and plate residues when separately collected for confirmed treatment.
+As-collected wet mass from preparation, serving and plate residues when separately collected for confirmed treatment. Use this UUID for separately collected discarded food intended for human consumption at the handoff before treatment. Keep packaging, nonfood components and the receiving treatment distinct.
 
-- Selected flow: Source-separated food waste
+- Selected flow: Food Debris `55feef47-26fa-48d1-bcf5-1eb581143bd7`
 - Flow property / unit: Mass / kg
 - Amount rule: Annual grade-attributed quantity per delivered pupil-grade-year equivalent.
 - Value mode: Foreground record (`foreground_record`)
@@ -608,7 +644,7 @@ Furniture register count and actual construction for the specified desk design w
 
 ###### Discarded laptop computer (`retired_laptop`)
 
-Retired laptops handed to the confirmed e-waste route. Record redeployed devices as transferred service capacity rather than discarded devices.
+Reconcile discarded devices in the serial-tagged laptop cohort to retirement, continued use, repair, reuse and transfers. Use this count exchange only when the verified receiving treatment is specified per matching device. For a receiving treatment specified by mass, use a matching waste exchange in kg in place of the count exchange for those units. Obtain net received kg by matching the cohort to receiver scale tickets, excluding tare and components or accessories treated separately. For a documented prospective route, use evidence for the same device specification and received configuration. Apply the existing grade and reporting-period lifetime use share to the matched quantity and include treatment once, only where the acquisition or asset profile excludes it. Keep the exchange unresolved when the quantity or receiving route lacks support.
 
 - Selected flow: Discarded laptop computer
 - Flow property / unit: Number of items / item
@@ -690,12 +726,21 @@ Record fossil carbon dioxide from school-operated diesel buses using matched veh
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_school_routes`
 - Sources: `ec-pef-2021`
+- Range: IPCC road diesel factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 72600
+  - Upper: 74800
+  - Unit: kg/TJ
+  - Basis: kg CO2 per TJ of verified road-diesel fuel use on a net calorific basis. Reconcile actual matched fuel with run records and the appropriate supplier energy basis. Use only for the pure fossil road diesel component actually combusted in the operated vehicle. Separate renewable components and account for their factors once.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ###### Nitrous oxide to air (`bus_tailpipe_n2o`)
 
-Record direct nitrous oxide from the operated diesel bus when measured or derived from a verified emission factor matched to the vehicle and fuel.
+Record direct nitrous oxide from the operated diesel bus when measured or derived from a verified emission factor matched to the vehicle and fuel. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.
 
-- Selected flow: Nitrous oxide to air
+- Selected flow: nitrous oxide `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Annual grade-attributed quantity per delivered pupil-grade-year equivalent.
 - Value mode: Foreground record (`foreground_record`)
@@ -707,6 +752,15 @@ Record direct nitrous oxide from the operated diesel bus when measured or derive
 - Sources: `ec-pef-2021`
 
 Each listed material, utility, emission and waste stream is conditional on the documented physical route. Build the site inventory from verified identities, covering each additional ingredient, packaging component, fuel, refrigerant, combustion species and destination separately. For example, an alternative fleet drive or boiler fuel needs a corresponding exchange and emission profile, rather than quantities entered under an example fuel. Where classroom devices are loaned home, include the attributable device life-cycle share, identify any documented charged electricity modeled at school and disclose independent domestic electricity excluded from the scope. No illustrative product identifies a default amount.
+- Range: IPCC road diesel factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1.3
+  - Upper: 12
+  - Unit: kg/TJ
+  - Basis: kg N2O per TJ of verified road-diesel fuel use on a net calorific basis. Reconcile actual matched fuel with run records and the appropriate supplier energy basis. Table 3.2.2 derives this reference from a European heavy-duty diesel truck. Use the interval as a fallback screen only when evidence supports comparability of the actual bus technology and duty; prefer the vehicle-specific factor or measurement and use it whenever this comparison fails.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ## 7. Allocation and Co-product Handling
 
@@ -732,7 +786,7 @@ Each listed material, utility, emission and waste stream is conditional on the d
 | `cp_food_service` | `school_meals` | ingredients, packed meals, service and discards | kitchen procurement, point-of-service count and waste ticket | supply route, recipe or contracted meal type, ingredient and packaging masses, prepared, served and unused portions, meal programme and grade, cleanup products, measured discards | Reconcile prepared, received, served, donated, unserved and discarded quantities. Trace lunch-period grades and distinguish before-school, after-school or community operations. Subdivide a supplier meal from separately added materials and site utilities. | kg by ingredient or waste, number of comparable portions | each service day and supply route change | whole reporting cycle | campus kitchen and canteen, linked commissary and supplied route | per reference flow | tariff or contract scope, food specifications, items served reconciled to inventories and waste tickets |
 | `cp_custodial` | `custodial` | cleaning supply and associated workload | issue record and janitorial schedule | agent, formulation, consumed mass, zone, area, event and timing, staffing for the event, package inventory | Match purchase and refill records to actual cleaning rounds and serviced area. Trace contracted cleanup only once, including whether it provides supplies or uses the campus stock. | kg by material, m2-events | scheduled operation, exceptional cleaning and annual reconciliation | term and non-term periods billed to the campus | assigned grade and shared operations | per reference flow | walkthroughs, work orders, product formulation and stock records |
 | `cp_waste` | `custodial` | discharge and waste management | hauler and water balance | stream, measured discharge or weighed material, stage, grade or shared origin, destination and treatment, transport, water inflows and non-sewer losses | Reconcile hauling tickets, receiving contracts and bins. For sewer, compare measured discharge or a water balance to intake with separately identified irrigation, evaporation and water leaving as product or waste. | m3 by wastewater route, kg by waste stream | each pick-up or billing interval | annual cycle | attributable rooms, cafeteria and discharge network | per reference flow | collection and receiving manifests, balances, segregation quality and underlying route coverage |
-| `cp_assets` | `asset_service` | durable capacity and end-of-use | campus and device lifetime ledger | asset ID and material bill, commissioning, real or modeled end date, interval boundaries, grade and other uses, reserved area or device capacity, refurbishment, transfers and final treatment | Reconcile drawings or procurement, device bookings and loan records, service evidence and compatible manufacturer or engineering datasets. Attach the prospective remainder of each operating asset life and update it against measured history. Record each contributor and period once. | asset units, m2 of assemblies, kg or m3 of components, area-hours or device-days | acquisition, room reassignment, transfer, update and retirement | complete life forecast and observed history including reporting year | service campus, owned/leased devices and verified joint district assets | per reference flow | original bill of materials, evidence of durability and retirement route, full asset attribution matrix |
+| `cp_assets` | `asset_service` | durable capacity and end-of-use | campus and device lifetime ledger | asset ID and material bill, commissioning, real or modeled end date, interval boundaries, grade and other uses, reserved area or device capacity, refurbishment, transfers and final treatment. Record for the serial-tagged laptop cohort: device or lot identity, discarded versus reused or transferred state, receiving process, native treatment unit, net received kg, tare, separately handled components and any documented prospective configuration. | Reconcile drawings or procurement, device bookings and loan records, service evidence and compatible manufacturer or engineering datasets. Attach the prospective remainder of each operating asset life and update it against measured history. Record each contributor and period once. Reconcile retirements and destinations. Use count for verified per-device treatment and match net kg to receiver scale tickets or a supported prospective specification for mass-based treatment. Use the existing grade and reporting-period lifetime use share and check acquisition or asset profile overlaps. Leave unsupported quantity or route unresolved. | asset units, m2 of assemblies, kg or m3 of components, area-hours or device-days. Retirement uses matching item count or net received kg according to the actual receiver. | acquisition, room reassignment, transfer, update and retirement | complete life forecast and observed history including reporting year | service campus, owned/leased devices and verified joint district assets | per reference flow | original bill of materials, evidence of durability and retirement route, full asset attribution matrix. Retain scale and tare records or a compatible prospective device specification and treatment record. |
 | `cp_school_routes` | `school_travel` | operator-arranged transport route and propulsion | run manifest, carrier invoice and vehicle meter log | route segment, distance, grade and beneficiary counts, stops and empty segments, vehicle powertrain, charge or fuel, shifts between contracted and school fleet, direct emission basis | Use operator route logs and boarding records or comparable ride reports. Allocate mixed segments to riders and retain return or positioning mileage in the causal service pool. Reconcile purchased scope and exclude double-counted on-site charging. | vehicle-km, passenger-km, L, kWh and kg by emission | each trip, monthly reconciliation and change of provider | school cycle and actual trips | regular and curricular school transportation including carrier or depot where assigned | per reference flow | carrier specification, route and rider reconciliation, measured depot power or fuel and direct emissions basis |
 
 ### Calculation Rules
@@ -792,3 +846,5 @@ Each listed material, utility, emission and waste stream is conditional on the d
 | `sfusd-transport` | official_guidance | [SFUSD General Education Transportation Services](https://www.sfusd.edu/transportation/general-education-transportation-services), school bus enrolment and ridership | Actual operated route support and vehicle/ridership record structure |
 | `epa-school-health` | official_guidance | [U.S. EPA Model Program for the State School Environmental Health Guidelines](https://www.epa.gov/schools/appendix-model-program-state-school-environmental-health-guidelines), Appendix A, cleaning, facilities and energy/water efficiency | School operation, water and utility collection and cleaning pathways |
 | `ec-pef-2021` | official_guidance | [Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), PEF Method sections 3.2.1, 4.4.4 and 4.5 | Function/reference formulation, relevance of capital and causal subdivision/allocation. The grade-year normalization and asset capacity matrix are this PCR's choices. |
+| `epa-refrigerant-balance-2023` | official_guidance | [US EPA, Direct Fugitive Emissions from Refrigeration, Air Conditioning, Fire Suppression, and Industrial Gases, December 2023](https://www.epa.gov/sites/default/files/2020-12/documents/fugitiveemissions.pdf), §2.3, equations 4–5 | Species-specific mass conservation across the refrigerant charge boundary. Use actual charge records for the equipment-level balance where available. |
+| `ipcc-energy-combustion-2006` | method_factor | [IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf), Table 2.4, printed pp. 2.20–2.21 and road diesel tables 3.2.1–3.2.2, printed pp. 3.16 and 3.21 | Published lower and upper factors on the net calorific basis for the explicitly specified fuel and combustion category. |

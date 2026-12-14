@@ -140,10 +140,12 @@ process_inventory:
       product:
         - row_id: school_module_copy_paper
           role: "Uncoated copy paper for delivered school subjects"
-          name: "Uncoated copy paper for delivered school subjects"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Count the actual prepared and used paper for the declared subjects. Separate other programmes, training checklists and PAP print where tracked independently."
+          description: "Count the actual prepared and used paper for the declared subjects. Separate other programmes, training checklists and PAP print where tracked independently. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
           amount:
             expression: "Attributable physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -212,7 +214,16 @@ process_inventory:
               source_ids:
                 - poiares-2022-pap
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide metered electricity attributed to cars and workshop equipment by same-period total grid electricity on the serving workshop circuits including distinct end uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: school_training_engine_oil
           role: "Engine lubricating oil issued for school workshop training"
           name: "Engine lubricating oil issued for school workshop training"
@@ -287,7 +298,16 @@ process_inventory:
                 - pt-portaria-235a
                 - poiares-jep35
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide attributed FCT bay electricity by same shift and carrier at the parent bay or workshop meter after removing independently metered standalone commercial loads. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: host_training_engine_oil
           role: "Engine lubricating oil issued by an FCT host for verified training work"
           name: "Engine lubricating oil issued by an FCT host for verified training work"
@@ -344,10 +364,12 @@ process_inventory:
             ranges: []
         - row_id: pap_defence_report_paper
           role: "Uncoated paper for the PAP project report and defence"
-          name: "Uncoated paper for the PAP project report and defence"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Measure actual report and assessment print by paper class and consignment where used. Count shared print once and separate photos or electronic submission where no paper exchange occurs."
+          description: "Measure actual report and assessment print by paper class and consignment where used. Count shared print once and separate photos or electronic submission where no paper exchange occurs. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for."
           amount:
             expression: "Attributable physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -405,7 +427,16 @@ process_inventory:
               source_ids:
                 - poiares-2022-pap
                 - apa-used-oils
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the separated outgoing mass by the independently recorded kg of matched training engines’ measured opening oil charge plus additions before drain on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - apa-used-oils
         - row_id: spent_oil_filter
           role: "Discarded oil-contaminated automotive engine oil filter"
           name: "Discarded oil-contaminated automotive engine oil filter"
@@ -426,7 +457,16 @@ process_inventory:
                 - poiares-2022-pap
                 - apa-waste-streams
                 - apa-used-oils
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the separated outgoing mass by the independently recorded kg of same removed filters before draining, weighed as assemblies and excluding other debris on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - apa-used-oils
       elementary:
         []
   - id: facilities_and_assets
@@ -452,7 +492,16 @@ process_inventory:
               source_ids:
                 - poiares-vet-operations
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide shared teaching room grid electricity after programme attribution by same-period main grid import less the distinct metered workshop and other separately inventoried grid uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: school_workshop_tap_water
           role: "Potable tap water used by the school workshop"
           name: "Potable tap water used by the school workshop"
@@ -816,7 +865,7 @@ data_sources:
     used_for: "Generic transport, conditional capital relevance and subdivision or physical allocation. No quantitative transfer."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:eca21dc54f1d380c72af03a25191b979f395a4a510472cc6a45090c05cd7a4a5"
+  source_sha256: "sha256:13730f6eded0444faec52694dda414649f3a30dbd421bdb4e5100dd38f56b68b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6463"
@@ -867,16 +916,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26388"
+    - unit_id: "normative_29794"
       family: "allocation"
       span:
         start:
-          offset: 26388
-          line: 376
+          offset: 29794
+          line: 421
           column: 1
         end:
-          offset: 30163
-          line: 386
+          offset: 33569
+          line: 431
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_school_and_host` | School, FCT and PAP direct and mixed activities | Assign materials, tasks, physical measurements and equipment use directly to the contributing job and site whenever records allow. Link school oversight and separately delivered host supervision without counting common events twice. Separate preparation for other programmes, non-instructional host work and learner time on distinct simultaneous tasks. For the residual joint activity use a causal physical driver such as recorded staffed bay-time, affected parts, device duty or actual shared supervisory time matched to the resource. | `pt-portaria-235a`, `poiares-jep35`, `eu-pef-2021` |\n| `allocate_commercial_delivery` | Commercial service or externally supplied part | Separate host work orders that would occur without the training and separately meter or trace extra supervised work, practise, consumables and rework caused by training. Confirm actual goods or repair services released to an external user from job acceptance, dispatch, invoicing or documented transfer, and retain the output's physical quantity and scope. Where joint operation remains, allocate the recorded physical burden to both contributors once by evidenced affected parts, metered operation or other resource-specific drivers. Document counterfactual and uncertainty where used. If the commercial and instructional claims cannot be separated, report a joint-data gap and withhold a complete normalized education result. Do not infer sale from presence of a working item or give an automatic repair credit. | `poiares-jep35`, `poiares-2022-pap`, `eu-pef-2021` |\n| `trace_project_item` | Projects, training asset retention and waste | Record assembled, returned, reused, externally transferred, discarded and unknown fates separately. A project kept for demonstration, further learning or evaluation is not a second educational output. If documented retention creates a durable teaching asset, assign its capital-stage burden only once across the complete justified future and current uses and isolate pedagogical work completed in the original cohort. Do not burden the education system with manufacture or subsequent use of a customer-owned vehicle merely because the learner accessed it. | `poiares-jep35`, `poiares-2022-pap`, `apa-waste-streams`, `eu-pef-2021` |\n| `allocate_workshop_utility` | Mixed plant and building loads | Trace school and host parent and child meters separately. Assign directly metered events. For common loads use recorded simultaneous end-use duty, compressor operating profiles or pressure-zone usage, and served-area-time with observed operating states for shared light, heat or ventilation. Include all user groups, non-programme and commercial activity, closure, standby and unused capacity in closure. Allocate justified common idle load among actual beneficiaries once and disclose any separate residual. | `poiares-2022-pap`, `eu-pef-2021` |\n| `allocate_complete_asset_life` | Relevant buildings, tools, fixtures and vehicles | Screen which phases and assets are material under the chosen study method. Attribute each documented initial acquisition or contributed asset phase, relevant maintenance, material replacement or retirement once using complete useful-life asset hours, served-area-time or another matched driver. Include all other courses, host commercial tasks, earlier or later uses, appropriate transfer, standby and retirement; model actual and supported forecast drivers separately. Disclose the declared reuse convention and which capital phases supplier tools, transport or building profiles already cover. | `poiares-2022-pap`, `eu-pef-2021` |\n\n"
       headings:
@@ -895,12 +944,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26388
-              line: 376
+              offset: 29794
+              line: 421
               column: 1
             end:
-              offset: 26428
-              line: 376
+              offset: 29834
+              line: 421
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -915,16 +964,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43655"
+    - unit_id: "normative_47061"
       family: "validation"
       span:
         start:
-          offset: 43655
-          line: 418
+          offset: 47061
+          line: 463
           column: 1
         end:
-          offset: 45820
-          line: 427
+          offset: 49226
+          line: 472
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `check_vet_route_and_sites` | Programme route, framework and actual venue | Verify ISCED-P 354 and Poiares-specific Curso Profissional of Automotive Mechatronics, approved curriculum and actual programme boundaries in all three years. Confirm specified school workshop, host placement and PAP evidence. Reject low-level vocational, general school, other subject, post-secondary or examination-only services used as substitutes. | `unsd-cpc-92340`, `cedefop-pt-354`, `pt-portaria-235a`, `poiares-jep35` |\n| `reject_invalid_delivery_count` | Complete eligible pathway count D | Reject absent, zero, negative, fractional or non-finite D, unresolved duplicate deliveries or missing mandatory stage evidence. Admissions, designated capacity, approved FCT hours, visits, certificates, passing results and reported enrolment or school funding cannot replace actual complete delivery. Reconcile documented explicit exceptions and data gaps. | `pt-portaria-235a`, `poiares-jep35`, `poiares-vet-operations` |\n| `reject_joint_scope_or_bad_units` | Site, commerce and material attribution | Reject incompatible or zero use denominators, non-finite data, shares outside zero to one, repeated assignment, unsupported treatment or unknown material joint production scope. Reconcile stock, waste, host and school burden totals and prove independent output delivery and allocated attribution where a commercial joint output is claimed. Unresolved substantial inventories require a partial result or no eligible per-pathway result. | `poiares-2022-pap`, `apa-used-oils`, `eu-pef-2021` |\n| `check_equivalent_vet` | Comparability and dataset re-use | Compare only documented equivalent occupational provision, school and host training, compulsory placement and terminal assessment scope, version and physical reporting boundaries. Describe layout, workshop and vehicle types, shared production and actual learning periods separately. Do not compare environmental results as trade competency, performance or certification rates. | `unsd-cpc-92340`, `cedefop-pt-354`, `pt-portaria-235a` |\n\n"
       headings:
@@ -943,12 +992,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43655
-              line: 418
+              offset: 47061
+              line: 463
               column: 1
             end:
-              offset: 43677
-              line: 418
+              offset: 47083
+              line: 463
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1019,119 +1068,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_school_and_host"
       identity_kind: "explicit"
-      unit_id: "normative_26388"
+      unit_id: "normative_29794"
       source_span:
         start:
-          offset: 26501
-          line: 380
+          offset: 29907
+          line: 425
           column: 1
         end:
-          offset: 27172
-          line: 380
+          offset: 30578
+          line: 425
           column: 672
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_commercial_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_26388"
+      unit_id: "normative_29794"
       source_span:
         start:
-          offset: 27173
-          line: 381
+          offset: 30579
+          line: 426
           column: 1
         end:
-          offset: 28125
-          line: 381
+          offset: 31531
+          line: 426
           column: 953
     - pointer: "/allocation_rules/2"
       rule_id: "trace_project_item"
       identity_kind: "explicit"
-      unit_id: "normative_26388"
+      unit_id: "normative_29794"
       source_span:
         start:
-          offset: 28126
-          line: 382
+          offset: 31532
+          line: 427
           column: 1
         end:
-          offset: 28829
-          line: 382
+          offset: 32235
+          line: 427
           column: 704
     - pointer: "/allocation_rules/3"
       rule_id: "allocate_workshop_utility"
       identity_kind: "explicit"
-      unit_id: "normative_26388"
+      unit_id: "normative_29794"
       source_span:
         start:
-          offset: 28830
-          line: 383
+          offset: 32236
+          line: 428
           column: 1
         end:
-          offset: 29441
-          line: 383
+          offset: 32847
+          line: 428
           column: 612
     - pointer: "/allocation_rules/4"
       rule_id: "allocate_complete_asset_life"
       identity_kind: "explicit"
-      unit_id: "normative_26388"
+      unit_id: "normative_29794"
       source_span:
         start:
-          offset: 29442
-          line: 384
+          offset: 32848
+          line: 429
           column: 1
         end:
-          offset: 30161
-          line: 384
+          offset: 33567
+          line: 429
           column: 720
     - pointer: "/validation_rules/0"
       rule_id: "check_vet_route_and_sites"
       identity_kind: "explicit"
-      unit_id: "normative_43655"
+      unit_id: "normative_47061"
       source_span:
         start:
-          offset: 43750
-          line: 422
+          offset: 47156
+          line: 467
           column: 1
         end:
-          offset: 44255
-          line: 422
+          offset: 47661
+          line: 467
           column: 506
     - pointer: "/validation_rules/1"
       rule_id: "reject_invalid_delivery_count"
       identity_kind: "explicit"
-      unit_id: "normative_43655"
+      unit_id: "normative_47061"
       source_span:
         start:
-          offset: 44256
-          line: 423
+          offset: 47662
+          line: 468
           column: 1
         end:
-          offset: 44750
-          line: 423
+          offset: 48156
+          line: 468
           column: 495
     - pointer: "/validation_rules/2"
       rule_id: "reject_joint_scope_or_bad_units"
       identity_kind: "explicit"
-      unit_id: "normative_43655"
+      unit_id: "normative_47061"
       source_span:
         start:
-          offset: 44751
-          line: 424
+          offset: 48157
+          line: 469
           column: 1
         end:
-          offset: 45320
-          line: 424
+          offset: 48726
+          line: 469
           column: 570
     - pointer: "/validation_rules/3"
       rule_id: "check_equivalent_vet"
       identity_kind: "explicit"
-      unit_id: "normative_43655"
+      unit_id: "normative_47061"
       source_span:
         start:
-          offset: 45321
-          line: 425
+          offset: 48727
+          line: 470
           column: 1
         end:
-          offset: 45818
-          line: 425
+          offset: 49224
+          line: 470
           column: 498
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1160,27 +1209,27 @@ normative_context:
           column: 248
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26388"
+      unit_id: "normative_29794"
       source_span:
         start:
-          offset: 26388
-          line: 376
+          offset: 29794
+          line: 421
           column: 1
         end:
-          offset: 26428
-          line: 376
+          offset: 29834
+          line: 421
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43655"
+      unit_id: "normative_47061"
       source_span:
         start:
-          offset: 43655
-          line: 418
+          offset: 47061
+          line: 463
           column: 1
         end:
-          offset: 43677
-          line: 418
+          offset: 47083
+          line: 463
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1189,5 +1238,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:eca21dc54f1d380c72af03a25191b979f395a4a510472cc6a45090c05cd7a4a5"
-  generated_content_sha256: "sha256:b132bbfc12d440c5eacbfff85f32564123a823ba1e6781b9d545cfc7da7cc3d5"
+    sha256: "sha256:13730f6eded0444faec52694dda414649f3a30dbd421bdb4e5100dd38f56b68b"
+  generated_content_sha256: "sha256:5c0d15af678fd450d6f3f70a879f70b46ff905ae22774eed56f6c6d97eb4e903"

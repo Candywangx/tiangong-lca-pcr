@@ -98,9 +98,9 @@ The count unit item corresponds to the native unit label Item(s) in the referenc
 
 ###### Uncoated office copy paper (`cef_printed_paper`)
 
-Count sheets issued for lessons, placement records and practical assessment and convert using measured or specified sheet mass.
+Count sheets issued for lessons, placement records and practical assessment and convert using measured or specified sheet mass. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated office copy paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributed physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -153,9 +153,9 @@ Count a complete learner pathway only after reconciling school, workshop, placem
 
 ###### Wheat flour (`workshop_wheat_flour`)
 
-Record net wheat flour issued and used by batch, including measured flour used on benches.
+Record net wheat flour issued and used by batch, including measured flour used on benches. Use this flow for conventionally milled wheat flour at plant gate. Confirm the flour specification and add the unaccounted delivery leg to the actual workshop.
 
-- Selected flow: Wheat flour
+- Selected flow: Wheat flour `f87532de-91ec-4971-8cde-7cb05b236b0f`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributed physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -183,9 +183,9 @@ Use this row for fresh yeast only when specified by the recipe and purchase reco
 
 ###### Food-grade sodium chloride (`workshop_salt`)
 
-Count recipe salt separately as issued net mass.
+Count recipe salt separately as issued net mass. Use this plant-gate flow for edible solid sodium chloride of the confirmed supplier grade. Identify source, additives and delivery when they affect the study.
 
-- Selected flow: Food-grade sodium chloride
+- Selected flow: Edible salt `ecd146c1-be6d-4521-bf71-9c0b7fdcc0ca`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributed physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -243,7 +243,7 @@ Use actual batch records and distinguish butter from a vegetable fat formulation
 
 ###### Potable water for dough preparation (`workshop_dough_water`)
 
-Keep batch water going into dough separate from equipment wash-down and closing stocks.
+Measure the potable water actually added to each training batch and match it to the weighed flour and actual recipe. Record added water used in each stage, water carried in preferments and other ingredients, and separately metered washing water. Use measured volume or convert measured water mass on its documented density basis.
 
 - Selected flow: Potable water for dough preparation
 - Flow property / unit: Volume / m3
@@ -270,12 +270,21 @@ Integrate actual appliance load for preheat, bake, proofing, chilling, extractio
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_energy`
 - Sources: `bakery-lca-food`, `bakery-lca-italy`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide subdivided school bakery grid draw by matched gross workshop grid meter before separately metered non-training draw is allocated elsewhere. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Pipeline natural gas at the school workshop appliance (`workshop_ng`)
 
-Use only where the event and appliance records show measured supplied pipeline gas. Retain the applicable billing conditions.
+Use only where the event and appliance records show measured supplied pipeline gas. Retain the applicable billing conditions. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion.
 
-- Selected flow: Pipeline natural gas at the school workshop appliance
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Attributed physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -419,6 +428,15 @@ Record weighed discarded raw dough under the actual organic collection or dispos
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_food_destination`
 - Sources: `bakery-lca-italy`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For each attributable school workshop training batch, divide weighed kg of rejected formed unbaked wheat dough by independently weighed gross kg of all formed unbaked wheat dough at the end of forming, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `bakery-lca-italy`, `eu-pef-2021`
 
 ###### Discarded baked wheat bread (`school_rejected_bread`)
 
@@ -434,6 +452,15 @@ Record baked bread rejected after training, assessment or expiry and verify its 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_food_destination`
 - Sources: `bakery-lca-italy`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For each attributable school workshop training batch, divide weighed kg of rejected baked wheat bread by independently weighed gross kg of all baked wheat bread at the same cooling stage, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `bakery-lca-italy`, `eu-pef-2021`
 
 ###### Discarded sweet wheat pastry (`school_rejected_pastry`)
 
@@ -449,6 +476,15 @@ Record weighed discarded pastries separately from edible transfers or internal u
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_food_destination`
 - Sources: `bakery-lca-italy`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For each attributable school workshop training batch, divide weighed kg of rejected baked sweet wheat pastry by independently weighed gross kg of all baked sweet wheat pastry at the same cooling stage, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `bakery-lca-italy`, `eu-pef-2021`
 
 ###### Food grease trap residue (`school_trap_residue`)
 
@@ -473,9 +509,9 @@ Use actual removal tickets or weighed receipts where a grease trap serves the wo
 
 ###### Wheat flour used in the supervised host bakery (`host_wheat_flour`)
 
-Record flour for segregated practice or the documented training share of shared host batches.
+Record flour for segregated practice or the documented training share of shared host batches. Use this flow for conventionally milled wheat flour at plant gate. Confirm the flour specification and add the unaccounted delivery leg to the actual workshop.
 
-- Selected flow: Wheat flour used in the supervised host bakery
+- Selected flow: Wheat flour `f87532de-91ec-4971-8cde-7cb05b236b0f`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributed physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -503,9 +539,9 @@ Use host device/submeter data with actual training times, equipment and batch se
 
 ###### Pipeline natural gas at placement host equipment (`host_ng`)
 
-Record attributable natural gas at the distinct host supply or appliance boundary, if used.
+Record attributable natural gas at the distinct host supply or appliance boundary, if used. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion.
 
-- Selected flow: Pipeline natural gas at placement host equipment
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Attributed physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -596,6 +632,15 @@ Trace training-related host dough to a separate documented disposal route.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_host_food`
 - Sources: `pt-cef-framework`, `bakery-lca-italy`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For each attributable placement bakery training batch, divide weighed kg of rejected formed unbaked wheat dough by independently weighed gross kg of all formed unbaked wheat dough at the end of forming, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `bakery-lca-italy`, `eu-pef-2021`
 
 ###### Discarded baked wheat bread at placement (`host_rejected_bread`)
 
@@ -611,6 +656,15 @@ Record the rejected baked portion from attributable host work, preserving batch 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_host_food`
 - Sources: `pt-cef-framework`, `bakery-lca-italy`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For each attributable placement bakery training batch, divide weighed kg of rejected baked wheat bread by independently weighed gross kg of all baked wheat bread at the same cooling stage, before assignment to any destination. The denominator includes the rejects, the accepted portion and any stock or rework from that stage. Use the same batch, included material and moisture state for both masses. When reject weighing occurs later, reconcile moisture and withdrawals to this stage or leave the ratio unresolved. Require a positive denominator and close disposal, internal use, rework, transfers and retained stock as distinct fates.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `bakery-lca-italy`, `eu-pef-2021`
 
 ### Process: Shared school and workshop operation (`site_service`)
 
@@ -632,6 +686,15 @@ Assign common lighting, classroom ICT, ventilation and utility baseline after re
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site`
 - Sources: `eu-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide attributed common electricity by matching school grid import less bakery and other directly assigned child meters. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Tap water for general school service (`shared_site_water`)
 
@@ -647,6 +710,15 @@ Use the programme share of metered common supply after subtracting all separatel
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site`
 - Sources: `eu-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m3/m3
+  - Basis: Divide attributed ordinary school water by matching site intake less dough, wash-up and other separately metered uses. Use the same period, location, carrier and meter basis. Require positive available quantity and reconcile separate uses within stated measurement uncertainty.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 #### Outputs
 
@@ -683,6 +755,15 @@ Collect direct on-site fossil CO₂ when fuel is combusted. Keep upstream fuel p
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel`
 - Sources: `bakery-lca-italy`
+- Range: IPCC stationary natural gas factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ### Process: School and host building and equipment service (`durable_assets`)
 
@@ -756,7 +837,7 @@ Use actual drawings or quantities for the relevant structure. Keep manufacture o
 
 ###### Decommissioned electric training oven (`retired_training_oven`)
 
-Trace decommissioned equipment to an actual reuse, repair or treatment inventory and cover the exit stage once across its life.
+Reconcile discarded devices in the training oven cohort to retirement, continued use, repair, reuse and transfers. Use this count exchange only when the verified receiving treatment is specified per matching device. For a receiving treatment specified by mass, use a matching waste exchange in kg in place of the count exchange for those units. Obtain net received kg by matching the cohort to receiver scale tickets, excluding tare and components or accessories treated separately. For a documented prospective route, use evidence for the same device specification and received configuration. Apply the existing lifetime training-cohort use share to the matched quantity and include treatment once, only where the acquisition or asset profile excludes it. Keep the exchange unresolved when the quantity or receiving route lacks support.
 
 - Selected flow: Decommissioned electric training oven
 - Flow property / unit: Number of items / Item(s)
@@ -833,11 +914,11 @@ Select each actual ingredient from the cohort recipe and procurement records. Ad
 | `cp_fuel` | `site_service` | Appliance fuel and direct releases | Fuel, appliance and combustion log | supplier and fuel identity, meter/bill units and conditions, interval, equipment, species, measurement or documented factor and basis | Reconcile meters and supplier logs to the tagged appliance and education share. For direct releases use technology-specific measurements or matching species factors with documented unit conversion. Inventory all relevant species separately. | m3 for documented gas, kg by release species | Each bill and operating period | Complete course cycle and standby windows | School appliance and any applicable attributable on-site combustion | per reference flow | Invoice, meter, equipment type and source/factor match |
 | `cp_process_water` | `workshop_hygiene` | Process/cleanup water and sewer | Water meter, batch and discharge log | incoming meter, net recipe water, wash and rinse meter or tests, measured effluent, held water, evaporation, wet stock and downstream destination | Measure at water points and discharge where available. Reconcile with inventory and trace wet products and cleaning effluent to the observed routes. Check discharge permit and pretreatment when relevant. | m3 by supply or discharge | Per batch or washing event, reconciled by billing interval | Complete cycle including cancellation cleanup | School workshop supply and sewer points | per reference flow | Measured events, receiver confirmation, water-balance and uncertainty |
 | `cp_hygiene` | `workshop_hygiene` | Cleaning formulations and grease removal | Dispensing, cleaning log and waste ticket | cleaner formulation, concentration, tank/area, consumed mass, workload, grease appointment, wet removal mass and receiver | Confirm cleaning and waste records against workshop event log. Weigh or convert volume by measured product-specific density. Trace collectable solids and grease independently of sewer. | kg per formulation or waste | Each preparation, cleanup and collection | Full course cycle and shared events | Workshop and actual treatment receiver | per reference flow | Product sheet, quantity, dated ticket and receiver confirmation |
-| `cp_food_destination` | `school_batches` | School edible outputs and discarded food | Batch mass ledger and custody/treatment tickets | food identity, assessed batch, weighed wet mass, rework, internal use, transfer, sale or donation, rejects, inedible fraction, custody, receiver and disposal | Match weighing and product/stock issue to first final external destination or internal reuse. Reconcile paired transfers, moisture and after-use residues. Record status at transfer and actual treatment. | kg by food/state and destination | At batch completion, use or transfer | Whole cycle, including documented outputs after final class | Provider workshop, custody points and receiver | per reference flow | Batch logs, weighing, receiving and documented disposition |
+| `cp_food_destination` | `school_batches` | School edible outputs and discarded food | Batch mass ledger and custody/treatment tickets | food identity, assessed batch, weighed wet mass, rework, internal use, transfer, sale or donation, rejects, inedible fraction, custody, receiver and disposal. Record the school training lot, the pre-disposition gross mass independently weighed by material and stage including rejects, and the same-stage reject mass, moisture differences and each final destination. | Match weighing and product/stock issue to first final external destination or internal reuse. Reconcile paired transfers, moisture and after-use residues. Record status at transfer and actual treatment. Close gross pre-disposition kg against rejected, retained, transferred, used and reworked fates. For later reject weighings reconcile withdrawals and moisture to the matched stage and retain unsupported ratios as unresolved. | kg by food/state and destination | At batch completion, use or transfer | Whole cycle, including documented outputs after final class | Provider workshop, custody points and receiver | per reference flow | Batch logs, weighing, receiving and documented disposition |
 | `cp_host` | `host_practice` | Resource share of credited workplace activities | Signed agreement, observation and host process ledger | host/site, participant and supervisor roles, learning plan, start/end, commercial and training batch identifiers and measured co-use, ingredients, appliance times, utility and sanitation records | Validate training task and actual attendance against host and provider evidence, separate training-only and independent production. Use a transparent physical share for common activity with measured host inventory and qualify material gaps. | kg, kWh, m3 and h by physical exchange or driver | Each practical event or shift, tied to meter intervals | Actual credited placement, preparation and relevant follow-up | Each host and school coordination site | per reference flow | Agreement, host meter/recipe details, allocation and boundary coverage |
-| `cp_host_food` | `host_practice` | Host food and wash stream custody | Host batch, output, transfer and discharge record | training-linked batch, measured or authorized estimate, marketed/donated or consumed quantity, reject, reuse, discharge and receiving process | Inspect throughput and output custody with host. Match batch and disposal or stocking documents. Apply the same segregation to host cleaning, waste water and rejected material as to school records. | kg by material and m3 by discharge | During each evidenced shift and transfer | Complete contingent placement and relevant onward transfers | Host dispatch and wastewater points and receiver | per reference flow | Host lot records, custody receipts, effluent evidence and coverage gaps |
+| `cp_host_food` | `host_practice` | Host food and wash stream custody | Host batch, output, transfer and discharge record | training-linked batch, measured or authorized estimate, marketed/donated or consumed quantity, reject, reuse, discharge and receiving process. Record the host training lot, the pre-disposition gross mass independently weighed by material and stage including rejects, and the same-stage reject mass, moisture differences and each final destination. | Inspect throughput and output custody with host. Match batch and disposal or stocking documents. Apply the same segregation to host cleaning, waste water and rejected material as to school records. Close gross pre-disposition kg against rejected, retained, transferred, used and reworked fates. For later reject weighings reconcile withdrawals and moisture to the matched stage and retain unsupported ratios as unresolved. | kg by material and m3 by discharge | During each evidenced shift and transfer | Complete contingent placement and relevant onward transfers | Host dispatch and wastewater points and receiver | per reference flow | Host lot records, custody receipts, effluent evidence and coverage gaps |
 | `cp_site` | `site_service` | Shared utility allocation and effluent | Main/submeter, bills and room-use records | meter, end-use, time periods, unit, programme-specific load, floor/served area, reservation, non-course uses, available closure and heat source | Reconcile direct workshop load and remaining operational areas. Determine a causal split with submeter or documented observations. Confirm general-supply water and sewer scope separately from workshop use. | kWh and m3 with separate per-use drivers | Meter interval and annual balance | All periods overlapping the cohort course and its attributable facility baseline | Relevant school and host facilities | per reference flow | Site meter and room coverage, omitted users and residuals |
-| `cp_assets` | `durable_assets` | Complete asset lifetime goods and treatment | Asset register, bills of quantity and lifetime use ledger | asset and material, manufacture and installation scope, dates, expected service life and usage at each period, maintenance, replace/transfer, each beneficiary and idle/reserved capacity, retirement | Verify physical quantities and durability basis, reconcile actual lifetime past and projected remaining use across each beneficiary. Use compatible equipment inventories and trace retirement and ownership transitions. | Item(s), kg, m3 and documented physical drivers | Asset commissioning, annual review, transactions and retirement | Lifetime history and projection covering all overlapping cohort cycles | School and host sites and maintenance and retirement routes | per reference flow | Asset identity, usage and lifetime model, split total and supplier coverage check |
+| `cp_assets` | `durable_assets` | Complete asset lifetime goods and treatment | Asset register, bills of quantity and lifetime use ledger | asset and material, manufacture and installation scope, dates, expected service life and usage at each period, maintenance, replace/transfer, each beneficiary and idle/reserved capacity, retirement. Record for the training oven cohort: device or lot identity, discarded versus reused or transferred state, receiving process, native treatment unit, net received kg, tare, separately handled components and any documented prospective configuration. | Verify physical quantities and durability basis, reconcile actual lifetime past and projected remaining use across each beneficiary. Use compatible equipment inventories and trace retirement and ownership transitions. Reconcile retirements and destinations. Use count for verified per-device treatment and match net kg to receiver scale tickets or a supported prospective specification for mass-based treatment. Use the existing lifetime training-cohort use share and check acquisition or asset profile overlaps. Leave unsupported quantity or route unresolved. | Item(s), kg, m3 and documented physical drivers. Retirement uses matching item count or net received kg according to the actual receiver. | Asset commissioning, annual review, transactions and retirement | Lifetime history and projection covering all overlapping cohort cycles | School and host sites and maintenance and retirement routes | per reference flow | Asset identity, usage and lifetime model, split total and supplier coverage check. Retain scale and tare records or a compatible prospective device specification and treatment record. |
 | `cp_journeys` | `managed_journeys` | Attributable arranged transport | Carrier, travel and host record | route, purpose, distance, occupancy, modes, provider/host responsibility, empty segments, technology and dataset boundary | Trace only recorded curricular, placement or supervision journeys in the declared service. Match measured distance and beneficiaries to purchased or operated coverage once. | vehicle-km or passenger-km on the documented route | Each trip and reconciliation interval | Full declared cohort cycle with visit and assessment moves | Provider to workshop, host and approved destinations | per reference flow | Journey log, service invoice and actual mode/support route |
 
 ### Calculation Rules
@@ -899,3 +980,4 @@ Select each actual ingredient from the cohort recipe and procurement records. Ad
 | `valongo-self-evaluation` | official_guidance | [Agrupamento de Escolas de Valongo, Relatório Final de Autoavaliação 2016/17](https://aevalongo.dyndns.org/portal/pluginfile.php/131/mod_folder/content/0/Doc.%20de%20Referencia/RelatorioAutoavaliacaoAgrupamento2016-17.pdf), PDF p. 6 / printed p. 5 | Provider distinction between the Level 2 baker/pastry CEF and other culinary teaching |
 | `valongo-expoval` | official_guidance | [Municipality of Valongo, Expoval 2017 final report](https://www.cm-valongo.pt/uploads/document/file/2857/02_Relat_rio_Expoval_2017.pdf), PDF and printed p. 23, §4.1.3 | Actual school baking for a public exhibition project. The specific programme, food transfer and sales are unreported. |
 | `valongo-actual-report` | official_guidance | [Agrupamento de Escolas de Valongo, Relatório final PA 2024/2025](https://aevalongo.dyndns.org/portal/pluginfile.php/131/mod_folder/content/0/Doc.%20de%20Referencia/PARF.pdf), PDF pp. 17 and 20 / printed pp. 16 and 19 | Actual CEF vocational guidance and assessed results reported in aggregate |
+| `ipcc-energy-combustion-2006` | method_factor | [IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf), Table 2.4, printed pp. 2.20–2.21 | Published lower and upper factors on the net calorific basis for the explicitly specified fuel and combustion category. |
