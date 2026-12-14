@@ -131,6 +131,15 @@ Include measured campus or other authorized in-person study sites supporting act
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `observed_taught_and_site_load`
 - Sources: `glasgow-edd-programme`, `eu-pef-2021`
+- Range: Weekend room load reconciliation check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: observed EdD study-weekend allocation from a shared venue meter divided by the independently recorded net teaching-venue meter pool after separately modelled devices and other known direct allocations are removed for the matching interval. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Electricity supplied to a professional research host workspace (`research_host_workspace_electricity`)
 
@@ -146,6 +155,15 @@ Enable only when an approved EdD research task and actual host workspace are doc
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `observed_taught_and_site_load`
 - Sources: `glasgow-pgr-regulations`, `eu-pef-2021`
+- Range: Professional host allocated workstation-zone check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: the project-related share of observed common workspace load for verified EdD research divided by positive separately reconciled research-host zone electricity after normal employer-only task circuits or periods are split out. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Candidate, supervisor and examiner ICT (`doctoral_ict`)
 
@@ -167,6 +185,14 @@ Match actual learning, writing and other research, supervision or exam attendanc
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `edd_ict_site_records`
 - Sources: `glasgow-edd-programme`, `glasgow-pgr-regulations`
+- Range: Provisional active device energy screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0.005
+  - Upper: 0.125
+  - Unit: kWh/device-hour
+  - Basis: one measured active wall-powered hour of one portable candidate laptop without separately powered peripherals during verified writing, approved research or study, using a provisional 5–125 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Electricity supplied to an examiner endpoint (`panel_device_electricity`)
 
@@ -182,6 +208,14 @@ Attribute measured examiner reading, preparatory review and viva sessions, remot
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `edd_ict_site_records`
 - Sources: `glasgow-pgr-regulations`, `eu-pef-2021`
+- Range: Provisional active device energy screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0.008
+  - Upper: 0.12
+  - Unit: kWh/device-hour
+  - Basis: one measured active wall-powered hour of one portable examiner laptop for video and document review during actual examination or panel preparation, using a provisional 8–120 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Electricity supplied to a research supervisor endpoint (`research_supervisor_device_electricity`)
 
@@ -197,6 +231,14 @@ Use actual educational preparation, meetings, feedback and review activity attri
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `edd_ict_site_records`
 - Sources: `glasgow-edd-programme`, `glasgow-pgr-regulations`, `eu-pef-2021`
+- Range: Provisional active device energy screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0.008
+  - Upper: 0.14
+  - Unit: kWh/device-hour
+  - Basis: one measured active wall-powered hour of one portable supervisor laptop with its integral display during active supervision, feedback and file review, using a provisional 8–140 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Electricity supplied to doctoral education hosting (`doctorate_hosting_electricity`)
 
@@ -212,6 +254,15 @@ Control for actual learning system, meetings, research storage and assessment or
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `edd_ict_site_records`
 - Sources: `glasgow-pgr-regulations`, `eu-pef-2021`
+- Range: Hosted doctoral load diligence check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: doctoral teaching or submission electricity attributed within a defined provider site/workload pool divided by independently metered same-scope hosting kWh after removing separately counted providers, networks and out-of-scope retention pools. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Necessary travel and lodging (`required_participant_transport`)
 
@@ -272,9 +323,9 @@ Enable for actual verified hotel room stays necessary for programme or examinati
 
 ###### Paper used for EdD study and assessment printing (`edd_printed_document_paper`)
 
-Trace actual paper grade and issue for taught sessions, research documents and examiner material. Exclude the presumed printing of the digital submission or library deposit. Include physical copies only if measured or verified as actually supplied.
+Trace actual paper grade and issue for taught sessions, research documents and examiner material. Exclude the presumed printing of the digital submission or library deposit. Include physical copies only if measured or verified as actually supplied. Apply the linked identity only to confirmed uncoated copy paper in kg at the paper plant boundary. Document the actual paper grade and include delivery separately when it is outside the supply dataset. Track any other material print substrate separately.
 
-- Selected flow: Paper used for EdD study and assessment printing
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -303,6 +354,15 @@ Track actual discarded taught, project or examination paper by verified route. R
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `edd_physical_material_balance`
 - Sources: `glasgow-pgr-regulations`, `eu-pef-2021`
+- Range: Doctoral printing scrap reconciliation check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: eligible discarded study and assessment print dry paper mass divided by matched dry mass available from traceable issued and opening EdD print stock, after separately issued media are removed. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Material buildings and device capital (`shared_doctoral_assets`)
 
@@ -347,7 +407,7 @@ Activate exchanges only for actual evidenced activities and resources. Match act
 | `edd_path_and_exam_record` | `doctoral_instruction` | Actual EdD instruction, doctoral research and examined delivery | Academic edition, de-identified taught, supervision, progress and exam case records | Candidate key, admission and recognized credits provenance, actual core units and approved alternatives, contact date and mode, site, original research and progression stages, exam panel IDs and roles, actual viva mode, revision and electronic deposit status | Trace areas of actual instruction supplied, verified course attendance, supervised research contributions and approved progress review. Match terminal dissertation or portfolio and actual oral examination to de-identified candidate records. Reconcile exam recommendation and any corrections, repeat or exit and separate academic attainment. | item and observed hours or activity keys as field records | Each observed course, progress review, supervisory and examination event and period close | Applicable actual taught, supervisory and terminal assessment periods, with extensions separately identified | Glasgow, actual research places, candidate and examiner sites | per reference flow | Candidate episode ledger with approved alternatives, boundary matching, date and role evidence |
 | `observed_taught_and_site_load` | `study_venue_and_host` | Campus and host site operation | Site owner meter, event attendance or room use, ambient load and host task records | Meter scope and facility code, date and interval, room use or phase, actual occupants, host responsibilities, idle and scheduled space, equipment included, co-users and utility account | Check actual occupancy and episode records against relevant course, research and exam scope. Where appropriate separate site load and attributed room use by measured circulation or area-time and validate shared room driver. For host workplace identify actual educational task and measure its own load or corresponding causal share. Reconcile metered and unmetered device coverage. | kWh, W and h, or physical room area-time when used as driver | Each taught or examined venue use and material professional host interval | Actual delivery windows, preparation, reset and attributable idle or standby | University and named practice host facilities | per reference flow | Meter and booking matching, actual presence evidence, whole-site and device reconciliation |
 | `edd_ict_site_records` | `doctoral_ict` | Candidate, teacher, supervisor, examiner and hosted ICT power | Verified task or event logs, endpoint measurement, platform hosting and repository records | Pseudonymous role and actual sharing, device/power/state, session and dates, viva site or mode, electricity supply location, host scope and load, retained storage/time and network coverage | Map actual researcher study and writing, taught preparation, supervision, panel preparation or viva, recordings and repository records to distinct physical roles and attributable device states. Match wall charging and asset circuit meters. Where applicable trace actual host workload and storage retained for the approved doctorate. Separate room and covered network operations. | kWh, calibrated W and h, workload and matched GB hours as evidence only | Each documented episode or representative role, device and site stratum | Actual taught and research duration, viva and relevant supported retainment | Actual home, host faculty, examiner, platform and electricity sites | per reference flow | Scoped meters and calibrated state values, actual panel location, required mode and matched allocation |
-| `verified_edd_travel_legs` | `required_participant_transport` | Actual required passenger journeys | Observed route log, tickets or travelled itinerary and approved teaching, exam or research role | Unique trip and leg IDs, required activity and participant role, dates, origin and destination, distance and mode, observed occupancy, each passenger’s purposes and education-purpose share, and provider or bundled service coverage | Match actual movement, including any attributable return legs, to the required documented activity. Separate personal detours and deduplicate by passenger and leg. Record the reason for a fractional share for a passenger with mixed purposes. Check the operator or vehicle dataset basis and any service coverage. Use direct fuel or electricity only within a complete matching vehicle model that replaces the passenger service for that leg. | km by leg, pkm by observed mode and vehicle-km where applicable | Per actual required leg and checked claimant or group | Actual taught, approved research or examination windows | Actual origin destination, carrier and required site | per reference flow | Section-specific activity matching, observed route, occupancy and anti-duplication evidence |
+| `verified_edd_travel_legs` | `required_participant_transport` | Actual required passenger journeys | Observed route log, tickets or travelled itinerary and approved teaching, exam or research role | Unique trip and leg IDs, required activity and participant role, dates, origin and destination, distance and mode, observed occupancy, each passenger’s purposes and education-purpose share, and provider or bundled service coverage. For a relevant empty return or positioning leg, record a separate leg ID, its link to the service, dispatch purpose or shared routing, vehicle-km or route-matched fuel, and whether the selected dataset, utilization factor or bundle already includes it. | Match actual movement, including any attributable return legs, to the required documented activity. Separate personal detours and deduplicate by passenger and leg. Record the reason for a fractional share for a passenger with mixed purposes. Check the operator or vehicle dataset basis and any service coverage. Use direct fuel or electricity only within a complete matching vehicle model that replaces the passenger service for that leg. Compare dispatch and route logs with the carrier or bundle inventory. Reconcile shared attribution and record material unverified routing or coverage as an unresolved gap. | km by leg, pkm by observed mode and vehicle-km where applicable | Per actual required leg and checked claimant or group | Actual taught, approved research or examination windows | Actual origin destination, carrier and required site | per reference flow | Section-specific activity matching, observed route, occupancy and anti-duplication evidence |
 | `edd_lodging_scope` | `required_participant_transport` | Programme-required accommodation | Actual accommodation records and attended programme activities | Room nights, actual guests, site, dates, reason, links to required campus visit or in-person exam, independent purpose, any included service | Match occupied nights to actual required participation. Separate accompanying guests, vacation or other work stays using documented shared-room allocation and ordinary inputs already covered by lodging service. | room-night, guest-nights separately where needed | Each actual applicable stay | Only dates necessary and attributable to actual supplied activity | Actual accommodation site | per reference flow | Verified actual stay and shared-use exclusion and provider scope evidence |
 | `edd_physical_material_balance` | `doctoral_physical_materials` | Physical print, research supplies and waste | Actual purchase, requisition, production batch, retained material or waste and facility records | Paper type and actual weights, verified delivered units or sheets by grade and dimensions, actual purposes, associated programme phase, approved research delivery and print location, reused or archived physical copies and waste pathway | Track actual physical material, distinguish electronic contents from print, apply validated mass, and reconcile purchases/issue against stocks, documented retained work and waste. Use measured waste or substantiated residual by physical input and retention deductions, confirming actual waste fate. No assumed thesis print output or external material. | kg, raw sheet counts and size with measured basis weight | Each material issue/use and collection interval | Including actual preparation, print, exam and disposition where appropriate | Actual academic, candidate, research host or supplier site and waste handler | per reference flow | Physical mass record, material and treatment scope, inventory or evidence of reuse |
 | `edd_asset_lifetime` | `shared_doctoral_assets` | Material equipment or facilities life cycle | Asset registry, maintenance and use, replacement and treatment records | Actual asset owner, type and use timing, physical inventory, service lives and all user use, material resource repair, replacement and waste disposition, already included services | Inspect equipment identifiers, lifespan evidence, all beneficiaries and actual proportional use. Estimate remaining life with defensible source and test sensitivity. Distinguish educational remote asset, campus equipment and employer hosting asset scope; separate replacements at component level where material. | item, measured h, or physical room area-time and other validated lifetime drivers | Each materially included asset and validated period of use | Full service life over installation to treatment with actual phase differences | Actual site and ownership including university, candidate, host and provider | per reference flow | Lifetime documentation, physical user allocation and full-life reconciliation |
@@ -359,7 +419,7 @@ Activate exchanges only for actual evidenced activities and resources. Match act
 | `count_complete_edd_records` | Full delivered doctoral programme | Let D be the integer count of distinct actual eligible candidates with verified complete delivered applicable taught study, actual supervision and doctoral research, and recorded examined submissions and oral examinations. The award recommendation, grade and degree conferral do not change D. A dossier must include any approved alternative and later required examination closure in its declared period. | De-identified admission and applicable structure, actual attendance and progress, candidate supervision, examined document and viva records | Whole pathways D | `glasgow-edd-programme`, `glasgow-pgr-regulations`, `glasgow-thesis-86041` |
 | `normalize_physical_doctoral_load` | Physical quantities per EdD pathway | For every atomic exchange add dedicated and supported shared attributable physical quantities within the declared cohort. After reconciling all contributors, roles, sites, original and additional examination or late work, and unresolved scope remove overlaps and divide by D. Retain physical units and separate actual supply location and equipment type where material. | Measured physical quantities, matching original pools and shares, right time and location, D | Physical quantity per reference flow | `glasgow-edd-programme`, `glasgow-pgr-regulations`, `eu-pef-2021` |
 | `calculate_linked_viva_load` | Energy accounting by venue, examiner and actual operating state | Use measured kWh or for each relevant end-user device and state, watts times actual state hours divided by 1000. Reconcile stated room meter overlap, active and idle/charge coverage, and platform host meter or physically validated workload share across full server pool. Remote-viva participants have their own observed sites and device identities. Retain role evidence and do not multiply a single meeting’s server load by every participant. | Actual room and device measurements and state duration, hosting and event data, allocated totals | kWh by supply and attributable role per reference flow | `glasgow-pgr-regulations`, `eu-pef-2021` |
-| `calculate_actual_trip_and_lodging` | Attributable passenger travel and documented room-night | For each unique leg, multiply actual route km by the sum of each passenger’s education-purpose share. Use 1 for an education-only passenger, 0 for an unrelated passenger and a documented fraction for a passenger with mixed purposes on that leg. Exclude personal detours. A 10 km leg with one education-only passenger and one unrelated passenger contributes 10 education pkm. Use these pkm directly with a pkm-based service. For a whole-vehicle basis, apply education pkm divided by the leg’s total actual pkm once to the whole vehicle burden, 10/20 in this example. Use a single dataset basis for each leg and sum the attributable quantities by mode and basis, then divide by D. For lodging, allocate shared and mixed-purpose room-nights on their own evidenced basis and report them separately per reference flow. | Unique observed legs and activity links, actual distance, mode and occupancy, each passenger’s education-purpose share, dataset unit and coverage, and positive D, plus actual room/stay records and allocation evidence | pkm by verified mode or compatible vehicle-based quantities, per reference flow, with room-nights reported separately | `glasgow-edd-programme`, `glasgow-pgr-regulations`, `eu-pef-2021` |
+| `calculate_actual_trip_and_lodging` | Attributable passenger travel and documented room-night | For each distinct observed leg, multiply actual route km by the sum of passenger-specific education-purpose shares. Assign 1 to an education-only passenger, 0 to an unrelated passenger, and an evidenced fraction to a passenger with mixed purposes on that leg. Separate personal detours and deduplicate by passenger and leg. Use education pkm directly with a matching pkm-based passenger service. In a whole-vehicle model, divide education pkm by total actual passenger pkm for the leg only when the denominator is positive and apply the resulting share to the vehicle burden once. A 10 km leg carrying one education-only passenger and one unrelated passenger contributes 10 education pkm and receives one half of the whole-vehicle burden in a direct model. An empty leg contributes zero passenger pkm. Never divide by zero or drop an attributable empty leg from the inventory. When the selected passenger service, utilization factor or bundle already includes the return, do not add it again. Otherwise attribute measured fuel or actual vehicle-km in an appropriate complete vehicle model separately, using the evidenced dispatch and purpose. A 10 km empty return dedicated to the education service adds zero education pkm but the full vehicle burden of that leg when uncovered. For shared positioning, use a documented causal physical split among the services that required it. Record unknown purpose, routing or material coverage as unresolved. Check for overlap by leg and inventory stage. Sum attributable quantities by mode and dataset basis and divide by positive D. For lodging, allocate shared and mixed-purpose room-nights on their own evidenced basis and report them separately per reference flow. | Unique observed legs and activity links, actual distance, mode and occupancy, each passenger’s education-purpose share, dataset unit and coverage, and positive D, plus actual room/stay records and allocation evidence; empty-leg dispatch, return and dataset coverage, shared routing evidence and uncovered vehicle-km or fuel | pkm by verified mode or compatible vehicle-based quantities, per reference flow, with room-nights reported separately | `glasgow-edd-programme`, `glasgow-pgr-regulations`, `eu-pef-2021` |
 | `reconcile_actual_paper_use` | Printing and waste for taught and examining stages | Use measured paper issue and stocks or count documented actual physical sheets and multiply by actual size and paper mass per area. Determine separately documented retained stock, reuse, transfer and discarded mass. Reconcile other inputs and document returned or discarded weight and disposal. Do not convert word counts, unprinted electronic files or number of theses into paper mass. | Weighed inventory, actual physical evidence and sheet dimensions, considered retained and treated fractions, complete D | kg material input or kg waste per reference flow | `glasgow-pgr-regulations`, `eu-pef-2021` |
 
 ### Data Quality Requirements
@@ -400,4 +460,4 @@ Activate exchanges only for actual evidenced activities and resources. Match act
 | `glasgow-edd-programme` | official_guidance | [University of Glasgow Doctorate in Education (Research)](https://www.gla.ac.uk/postgraduate/research/doctorateineducation/), Education EdD online distance learning, study options, years 1–3 and years 4–5, Supervisors | Named part-time route and published Glasgow study-weekend attendance, supervised dissertation and broad operating stages. Verify actual cohort particulars. |
 | `glasgow-pgr-regulations` | official_guidance | [University of Glasgow Regulations for Postgraduate Research Awards](https://www.gla.ac.uk/myglasgow/policy/regulations-current/pgr/), §§3–5 and 6.6 EdD, §§7–9 submission, examinations, outcomes and repository deposit | Progression, approved research, independent examiners, required viva, applicable correction, resubmission and possible MSc exit. |
 | `glasgow-thesis-86041` | official_guidance | [University of Glasgow Enlighten Theses record 86041](https://theses.gla.ac.uk/86041/), Item type Thesis (Ed.D), date of award field year 2026, institutional deposit metadata | Evidence of actual Ed.D doctoral research document occurrence. Not a statement of actual delivery mode, attendance, examiner format or a conferral date. |
-| `eu-pef-2021` | official_guidance | [European Commission Recommendation 2021/2279 PEF method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), Annex I §§4.4.3, 4.4.4 and 4.5, PDF pp. 54, 59 and 87 | General travel parameters and boundaries, capital relevance and subdivision and physical allocation principles. |
+| `eu-pef-2021` | official_guidance | [European Commission Recommendation 2021/2279 PEF method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), Annex I §§4.4.3, 4.4.4 and 4.5, PDF pp. 54, 59 and 87 | General travel parameters and boundaries, capital relevance and subdivision and physical allocation principles. Annex I §4.4.3(4) on PDF p. 54 covers attributable empty-return vehicle-km and asks whether the transport dataset utilization factor already includes the return. |

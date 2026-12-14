@@ -70,7 +70,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | regulated_training_provider | 供方资格及适用课程范围 | 代表由配有相应获证 CBT 教员的 ATB 提供、受 DVSA 监管的 CBT 课程。用实证供方职责及获批实践场地。一般驾驶教员资格、供方注册、执照签发及 DVSA 考试为分立服务。课内实有考核纳入教学，不将咨询提议视为已生效。 | unsd-cpc3-2025, dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-practice-sites |
-| full_course_all_elements | 五个合规教学环节 | 纳入可归属的课堂、获批封闭场地及监督道路教学和规定课内核查。按所引 DVSA 手册第 4.6 和 4.12 节，Element E 每名学员至少接受两小时实际道路骑行训练，有经验或重修的学员同样适用。核对同轮各学员实际骑行时间，区分理论和其他活动。按角色采集实际作业、用车及能源量入清单。最低时长用于判断课程是否合格。 | dvsa-atb-course-delivery, dvsa-atb-practice-sites |
+| full_course_all_elements | 五个合规教学环节 | 纳入可归属的课堂、获批封闭场地及监督道路教学和规定课内核查。按所引 DVSA 手册第 4.6 和 4.12 节，Element E 每名学员至少接受两小时实际道路骑行训练，有经验或重修的学员同样适用。核对同轮各学员实际骑行时间，区分理论和其他活动。按角色采集实际作业、用车及能源量入清单。最低时长用于判断课程是否合格。道路训练分为独立小组，每组由一名获授权教员负责，学员最多两名。四名学员与两名教员同编一组骑行不符合要求。 | dvsa-atb-course-delivery, dvsa-atb-practice-sites |
 | complete_and_issue_once | 合格完成及原件交付 | 将全部适用环节合格完成及 Element E 时长核验与首份有效 DL196 原件关联。按 DVSA ATB 手册第 5.10 节，实施 Element E 的教员代表 ATB 填写并签署原件。纳入同期原件制作、交付及可辨供应表单介质。边界止于首次有效签发。适用时，实际耗用的原件介质处理作为分立寿命阶段核算。 | dvsa-atb-course-delivery, dvsa-atb-dl196 |
 | disjoint_assets_and_use | 自有、共享、自带及外供实物支持 | 纳入实有培训阶段摩托车、燃料或充电、获批场所和教室、实际衣物或头盔、受控纸张、通信及辅助设备使用。学员自带车辆或装备仅归课堂内使用，与供方自有台账或教学内已打包租赁分立。排除学员往返课程交通及课前后自主骑行。 | dvsa-atb-course-delivery, dvsa-atb-practice-sites, dvsa-atb-dl196, eu-pef-2021, itu-l1410-2024 |
 
@@ -134,9 +134,9 @@ sync_with: pcr.en-US.md
 
 ###### 获批场地训练耗用无铅车用汽油 （`offroad_petrol`）
 
-场地实际燃料按教员和学员角色及汽油牌号分别记录，仅在相容时合计。
+场地实际燃料按教员和学员角色及汽油牌号分别记录，仅在相容时合计。该体积标识用于已核实的使用点无铅车用汽油。关联清单要求使用 m3 时，按 1 L = 0.001 m3 换算实测升数。记录实际燃料掺混及供应过程，供应和直接燃烧按覆盖边界各计一次。
 
-- 选定流：获批场地训练耗用无铅车用汽油
+- 选定流：汽油 `1611d42e-3a3f-46ff-b994-466fa33ca65d`
 - 流属性/单位：体积 / L
 - 数量规则：按 `cp_fleet_energy` 取得每参考流的可归属量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -146,6 +146,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fleet_energy`
 - 来源：`dvsa-atb-course-delivery`, `dvsa-atb-practice-sites`, `eu-pef-2021`
+- 数量范围：小型汽油摩托车封闭场地油耗暂定筛查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0.15
+  - 上限：1.8
+  - 单位：L/engine-hour
+  - 基准：50–125 cm³ 学员摩托车在受监督低速练习中的每个实际发动机运转小时。暂定 0.15–1.8 L/h 覆盖频繁怠速至反复启停工况。采集实测用油，教员、大排量、预热待机及无关用油另列。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ###### 获批场地训练车辆表计充电电力 （`offroad_charging_electricity`）
 
@@ -161,6 +169,15 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fleet_energy`
 - 来源：`dvsa-atb-course-delivery`, `dvsa-atb-practice-sites`, `eu-pef-2021`
+- 数量范围：场内充电时段分配核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：混合用车充电区间内可归属场内训练车辆的充电电量除以同一充电电路和区间所有车辆的独立计量交流充电电量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 #### 输出
 
@@ -185,7 +202,7 @@ sync_with: pcr.en-US.md
 
 ###### 获批场地训练燃烧排放至空气的化石二氧化碳 （`offroad_tailpipe_fossil_co2`）
 
-仅在经证汽油车阶段有有效实测或来源支持的匹配燃烧量时分列。外供过程已含此排放时消除重叠。 排放至空气且未细分分区时，采用所列流。项目证据能明确空气分区时，匹配该分区的天工流。
+仅在经证汽油车阶段有有效实测或来源支持的匹配燃烧量时分列。外供过程已含此排放时消除重叠。 排放至空气且未细分分区时，采用所列流。项目证据能明确空气分区时，匹配该分区的天工流。该标识专用于以 kg 计直接排放至未细分空气的化石二氧化碳（ILCD 1.3.4）。若实证支持更具体受纳区，应选相容流并区分生物源组分。所选服务已涵盖直接排放时不得重复计入。
 
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量 / kg
@@ -197,6 +214,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_tailpipe`
 - 来源：`dvsa-atb-course-delivery`, `eu-pef-2021`
+- 数量范围：获批场地纯化石汽油完全燃烧因子暂定筛查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：2.2
+  - 上限：2.55
+  - 单位：kg CO2/L
+  - 基准：每实测升未混合生物组分的纯化石车用汽油，暂按密度 0.72–0.78 kg/L、碳质量分数 0.84–0.88 并假定完全氧化。碳质量乘 44/12 得约 2.22–2.52 kg CO₂/L，筛查范围向外取整。按实际油品组分及工况采用经核实的专用因子或实测值。
+  - 基准类型：燃料清单（`fuel_inventory`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ### 过程：后续理论与监督道路教学（`cbt_road_stage`）
 
@@ -221,9 +246,9 @@ sync_with: pcr.en-US.md
 
 ###### 监督道路教学耗用无铅车用汽油 （`road_petrol`）
 
-使用道路教学实有燃料，与场地用量、其他行驶或通勤分开。核对实际混合等级和用量。
+使用道路教学实有燃料，与场地用量、其他行驶或通勤分开。核对实际混合等级和用量。该体积标识用于已核实的使用点无铅车用汽油。关联清单要求使用 m3 时，按 1 L = 0.001 m3 换算实测升数。记录实际燃料掺混及供应过程，供应和直接燃烧按覆盖边界各计一次。
 
-- 选定流：监督道路教学耗用无铅车用汽油
+- 选定流：汽油 `1611d42e-3a3f-46ff-b994-466fa33ca65d`
 - 流属性/单位：体积 / L
 - 数量规则：按 `cp_fleet_energy` 取得每参考流的可归属量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -233,6 +258,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fleet_energy`
 - 来源：`dvsa-atb-course-delivery`, `eu-pef-2021`
+- 数量范围：小型汽油摩托车道路工况油耗暂定筛查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：2
+  - 上限：7
+  - 单位：L/100 vehicle-km
+  - 基准：50–125 cm³ 学员摩托车在常规单人骑行或受监督启停训练中的每实测 100 道路车辆公里。以每公里 0.02–0.07 L 作为初步宽范围筛查，另列长时间原地运转及其他摩托车类型。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ###### 归属监督道路教学车辆的表计充电电力 （`road_charging_electricity`）
 
@@ -272,7 +305,7 @@ sync_with: pcr.en-US.md
 
 ###### 监督道路教学燃烧排放至空气的化石二氧化碳 （`road_tailpipe_fossil_co2`）
 
-实际道路实训燃料排放按范围确定的车辆记录仅归一次。实质其他污染物或生物基碳流单独取证识别。 排放至空气且未细分分区时，采用所列流。项目证据能明确空气分区时，匹配该分区的天工流。
+实际道路实训燃料排放按范围确定的车辆记录仅归一次。实质其他污染物或生物基碳流单独取证识别。 排放至空气且未细分分区时，采用所列流。项目证据能明确空气分区时，匹配该分区的天工流。该标识专用于以 kg 计直接排放至未细分空气的化石二氧化碳（ILCD 1.3.4）。若实证支持更具体受纳区，应选相容流并区分生物源组分。所选服务已涵盖直接排放时不得重复计入。
 
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量 / kg
@@ -284,6 +317,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_tailpipe`
 - 来源：`dvsa-atb-course-delivery`, `eu-pef-2021`
+- 数量范围：道路阶段纯化石汽油完全燃烧因子暂定筛查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：2.2
+  - 上限：2.55
+  - 单位：kg CO2/L
+  - 基准：每实测升未混合生物组分的纯化石车用汽油，暂按密度 0.72–0.78 kg/L、碳质量分数 0.84–0.88 并假定完全氧化。碳质量乘 44/12 得约 2.22–2.52 kg CO₂/L，筛查范围向外取整。按实际油品组分及工况采用经核实的专用因子或实测值。
+  - 基准类型：燃料清单（`fuel_inventory`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ### 过程：首次有效 DL196 原件签发（`cbt_issue_original`）
 
@@ -405,6 +446,15 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_venue`
 - 来源：`dvsa-atb-practice-sites`, `eu-pef-2021`
+- 数量范围：场馆非充电电表对账核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：共用场馆电路内分给 CBT 教室及场地辅助作业的电量除以同期间独立实测电路总量扣除另行实测训练充电及其他不重叠直接负荷。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 汽油训练摩托车资产 （`petrol_training_motorcycle_asset`）
 
@@ -420,6 +470,15 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`dvsa-atb-course-delivery`, `eu-pef-2021`
+- 数量范围：汽油训练车寿命用量核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：vehicle-hour/vehicle-hour
+  - 基准：观测资产分给此课程群体的合格汽油车实际运行小时除以同一资产全部角色和其他用途的正全寿命运行小时。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 电池电动训练摩托车资产 （`electric_training_motorcycle_asset`）
 
@@ -495,6 +554,15 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_gear`
 - 来源：`dvsa-atb-course-delivery`, `eu-pef-2021`
+- 数量范围：防护服全寿命佩戴量核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：wear-hour/wear-hour
+  - 基准：指定防护服的课程合格实佩小时除以同一防护服含其他租用及私人使用的有据正全寿命实佩小时。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 教学对讲耳机资产 （`cbt_helmet_headset`）
 
@@ -589,12 +657,21 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_media`
 - 来源：`dvsa-atb-dl196`, `eu-pef-2021`
+- 数量范围：普通课程纸张实物回收平衡核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：有记录交付指定回收方的 CBT 普通纸干质量除以匹配时段的期初库存及新发用纸中确可废弃且纸种一致的 CBT 普通纸干质量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 有据交处理的报废训练摩托车轮胎 （`cbt_retired_tyre_treatment`）
 
-仅在车队支持或维护未包含时，将实测废轮胎质量归属有据实际处理。
+仅在车队支持或维护未包含时，将实测废轮胎质量归属有据实际处理。该标识用于接收设施已经收集、尚未处理的报废充气橡胶轮胎，按 kg 计量。核实该状态及实际处理方。关联废物处理清单未涵盖归属收运时才单列。
 
-- 选定流：有据交处理的报废训练摩托车轮胎
+- 选定流：废旧轮胎 `f24cbd06-38a5-47ec-8f7a-748a52bf9a88`
 - 流属性/单位：质量 / kg
 - 数量规则：按 `cp_assets` 取得每参考流的可归属量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -604,6 +681,15 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`eu-pef-2021`
+- 数量范围：报废轮胎批次交付对账核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：处理设施入厂核实的合格报废训练轮胎批次质量除以排除非轮胎部件后，同一训练车队待交付报废轮胎批次相同状态的独立实测质量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ## 7. 分配与共产品处理
 
@@ -622,7 +708,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_entry | cbt_entry_theory | ATB 起始课程活动及学员轮次 | 匿名报名及教员作业台账 | 匿名学员和课程键、ATB 及教员资格、实有起始理论、教员备课及学员作业时间、日期、场次序号和状态 | 将首次可归属备课或报名与实有教学匹配同一独立轮次。跟踪退课及未发证开课，不推定完成。 | item; instructor-hour; learner-hour | 每个有据场次或事件，或匹配的实测区间 | 首次关联备课或报名至起始教课 | 获批培训机构及有据实有教学环境 | 每参考流 | 匿名轮次和供方教员权限及实测时间 |
 | cp_offroad | cbt_approved_site_training | 获批场地教学及实际训练资源 | 获批场地、学员与设备时量台账 | 环节、场地批准、占用及实测时数、未完成或接续状态、师生车辆角色、实际训练用量及匹配组成 | 记录实有练习及达成环节，不录训练动作或线路细节。匹配各场次、实物因子及同轮接续，缺规定环节不计完成。 | item; vehicle-hour; km; m²·h | 每个有据场次或事件，或匹配的实测区间 | 获批场地教学期及同轮关联续训场次 | 实际经 DVSA 批准的实践场地类别 | 每参考流 | 批准及实有车辆场所使用记录 |
-| cp_road | cbt_road_stage | 理论准备及实际监督道路教学 | 匹配道路教学活动及全环节完成台账 | 匿名学员课程键及 Element E 教员键、适用手册版本、各学员分场次 Element E 实际骑行时间、分列理论及准备时间、车辆角色、实际距离和能源凭证、重复或未完成状态 | 将各环节合格完成与同一轮课程关联。加总该学员该轮不重叠的已核实 Element E 实际道路骑行时间，按所引版本核实是否达到两小时。按角色分别计量实际实物作业。 | item; instructor-hour; learner-hour; vehicle-hour; km | 每个有据场次或事件，或匹配的实测区间 | 实际后续理论至实证全课合格 | 获准教学场景及广义道路使用类别 | 每参考流 | 各环节完成、经核实的实际道路骑行时间及 Element E 教员匿名关联记录 |
+| cp_road | cbt_road_stage | 理论准备及实际监督道路教学 | 匹配道路教学活动及全环节完成台账 | 匿名学员课程键、教员键及其授权、适用手册版本、场次及独立组别标识、各组与每次成员或教员变更的实际起止时间、逐时段的实际人员名册及学员和教员角色、各学员 Element E 实际骑行时间、分列的理论及准备时间、车辆角色、实际距离和能源凭证、重复或未完成状态 | 将各环节合格完成与同一轮课程关联。加总各学员同轮各不重叠时段内经核实的 Element E 实际道路骑行时间，核实至少两小时。按每个实际时段核实每个独立小组由一名获授权教员负责且最多两名学员。两名教员带四名学员合为一组不合格。按学员课程及小组时段记录合规情况或证据缺口。场次或课程不合格、未完成或待核实，仍须按角色保留可归属的实物作业量。 | item; instructor-hour; learner-hour; vehicle-hour; km | 每个有据场次或事件，或匹配的实测区间 | 实际后续理论至实证全课合格 | 获准教学场景及广义道路使用类别 | 每参考流 | 各环节完成、各学员实际道路骑行时间，以及载有时段并将各学员与负责的获授权 Element E 教员关联的小组及成员记录 |
 | cp_certificate | cbt_issue_original | DL196 首份原件及受控介质 | 匿名课程证书及受控表单库存台账 | 已完成课程键、实际首份原件和签发日、匿名 Element E 教员键、原件签署人键和权限、关联更正、供应套型、留存、作废、复本及处置状态 | 核实该轮 Element E 的获授权教员填写并签署了首份有效原件。独立五环节重修单列，补换、无效和复本表单关联原案。采用实际介质耗用，真实证书留在受保护案卷。 | item; form-set; sheet; kg | 每个有据场次或事件，或匹配的实测区间 | 首发作业及可归属原件介质寿命阶段 | ATB 和授权教员及有据上游表单供方 | 每参考流 | Element E 教员和首份原件签署人的匹配、有效签发及实际表单留存作废平衡 |
 | cp_fleet_energy | cbt_shared_support | 分阶段实有车辆使用及能源 | 车辆角色用量、油箱平衡或充电表计 | 角色、车种质量类别、实际牌号配比或电力、实测里程和使用时数、分配环节、期初加注期末燃料、供电表计 kWh 及其测点、独立覆盖供方能源 | 先确定实有相容燃料或电量再归属阶段。标记场地和道路用量，区分师生车辆。共用充注按完整关联期核对，含界外及空闲使用。不仅凭距离或大纲时长推定耗用。 | L; kWh; km; vehicle-hour | 每个有据场次或事件，或匹配的实测区间 | 课堂内实训教学运行及相容测量区间 | 实有训练车队或独立经证外供车辆及能源 | 每参考流 | 匹配表计或物料收支、实际车辆类别并无阶段重复 |
 | cp_tailpipe | cbt_shared_support | 实际课程车辆直接排放 | 实测燃料或排放研究及经证技术阶段覆盖 | 燃料种类、化石份额或适用系数资料、发动机与运行类别、实测合格 L 及单位或实测质量、阶段及供应过程覆盖、有证据支持的空气分区 | 采用实测或实际有效系数及单位支持的相容燃烧模型。该流 CO₂ 只含化石碳。适用时另列相关生物源或其他污染物及非尾气磨损。供方数据已包含的用车不重复。 | kg; L | 每个有据场次或事件，或匹配的实测区间 | 所代表实际运行期间及设备范围 | 训练场地或受监督道路使用，按大类 | 每参考流 | 实证测量或匹配因子，明确上游至运行及尾气范围 |
@@ -656,7 +742,7 @@ sync_with: pcr.en-US.md
 
 | rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
-| validate_reference_gate | ATB 课程和原始证书 | 核实一名学员在获批 ATB 完成一轮独立且各环节合格的课程。按 DVSA ATB 手册第 4.6 和 4.12 节核查 Element E 每名学员至少两小时实际道路骑行。按第 5.10 节核实获授权的 Element E 教员填写并签署首份有效 DL196 原件。时长或签署人证据未决的课程待核实后方可计入 N。重修须另行完成全课并有独立首份原件。 | dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-dl196 |
+| validate_reference_gate | ATB 课程和原始证书 | 核实一名学员在获批 ATB 完成一轮独立且各环节合格的课程。按 DVSA ATB 手册第 4.6 和 4.12 节核查该学员 Element E 至少两小时实际道路骑行。逐骑行时段核实独立组别标识、时间、实际学员及负责的获授权教员。每一独立小组限一名教员负责最多两名学员。四名学员和两名教员合成一组骑行，即使总人数比为 2:1，也不合格。按第 5.10 节核实获授权的 Element E 教员完成课程签署及首份有效 DL196 原件的签名。时长、小组独立性、组员或教员归属、小组规模或签署人缺少证据时，待核实后方可计入 N。不合格课程不计入 N，仍须在清单中保留不合格、未完成和待核实课程的可归属作业量。重修须另行完成全课并有独立首份原件。 | dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-dl196 |
 | validate_stage_and_scope | 训练资源及分立监管服务 | 匹配三处内部记录传递及实际起始、实训、道路教学、受控首发和可归属支持。核实监督教学与正式驾照考试或签发及独立休闲练习的区别。核实师生实车、场所和外供服务，不要求道路课操作细节。 | unsd-cpc3-2025, dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-practice-sites, dvsa-atb-dl196 |
 | validate_physical_pools | 实测资产、运行、纸及排放 | 核对按角色实测燃料、充电及表计、化学品级及阶段排放、实有纸张库存和去向、道路车辆资产及装备范围。审查相容全用途与全寿命物理分母，消除供方、表计与使用阶段重叠。注明须采集的实质未决流。 | dvsa-atb-course-delivery, dvsa-atb-dl196, eu-pef-2021, itu-l1410-2024 |
 | validate_reported_repeats | 历史全国报告及研究群 | 核对咨询议题 6 原件、脚注 7、期间及其报告学员口径。文载比率和证书量不能用于更窄分母或个案负荷。实有未达标、在办、接续及独立重修各状态核对，实际合格签发前不形成参考件。 | dvsa-cbt-consultation-2026, dvsa-atb-course-delivery, dvsa-atb-dl196 |
@@ -680,7 +766,7 @@ sync_with: pcr.en-US.md
 | unsd-cpc3-2025 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 冻结联合国原件 PDF 第 505 页。CPC 3.0 92919 明列摩托车驾照培训，区别 92912 休闲运动教学。 |
 | dvsa-atb-authorized-training | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/1-introduction | DVSA ATB 手册第 1 章引言。CBT 由获授权摩托车 ATB 的相应获证教员交付；供方与监管边界。 |
 | dvsa-atb-practice-sites | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/3-getting-your-site-approved-for-compulsory-basic-training-cbt | DVSA ATB 手册第 3 章 3.1 节及实践场地审批上下文。实际实物面积和活动须研究现场观察。 |
-| dvsa-atb-course-delivery | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/4-providing-compulsory-basic-training-cbt-courses | DVSA ATB 手册第 4 章第 4.4–4.7 和 4.12 节。五个必修环节，Element E 每名学员至少两小时实际道路骑行训练，曾受训者同样适用。实物清单采用实测作业量。 |
+| dvsa-atb-course-delivery | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/4-providing-compulsory-basic-training-cbt-courses | DVSA ATB 手册第 4 章第 4.4–4.7 和 4.12 节。五个必修环节，Element E 每名学员至少两小时实际道路骑行训练，曾受训者同样适用。实物清单采用实测作业量。第 4.12 节另要求 Element E 分为独立小组，每组由一名教员指导最多两名学员。四名学员和两名教员不能合成一组。 |
 | dvsa-atb-dl196 | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/5-certificates-of-completion-dl196s | DVSA ATB 手册第 5 章第 5.1、5.3–5.10 和 5.16–5.19 节。第 5.10 节要求 Element E 教员填写及签署原件。采用实有受控表单发放、存货、留存联及复本状态。 |
 | dvsa-cbt-consultation-2026 | official_guidance | https://www.gov.uk/government/consultations/improving-moped-and-motorcycle-training-testing-and-licensing/improving-moped-and-motorcycle-training-testing-and-licensing | 2026 年政府咨询议题 6 及脚注 7。按内部 DL196 回报，出版文本报告 2023 年 3 月至 2025 年 3 月有 77,000 名学员重修 CBT。不采用附带的比例与证书量。 |
 | eu-pef-2021 | standard | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | 建议 2021/2279 更正版附件 I 第 3.2.1、4.4.3–4.4.4 和 4.5 节。服务单位、运输与资本边界和物理分配；不导入实际课程量。 |
