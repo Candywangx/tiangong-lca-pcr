@@ -2293,8 +2293,8 @@ dataset_production:
       process_id: "facilities"
       flow_role: "purchased heat, actual fuels and combustion"
       record_type: "heat/gas/fuel meters, stock and carbon/stack records"
-      raw_fields: "district heat MJ and supply/return boundary; gas/diesel original mass/volume and actual pressure/temperature/composition/density; fuel opening/receipts/closing/transfers; own boiler/generator versus purchased supply; fossil carbon/oxidation or measured stack kg; all pollutant and share records"
-      collection_method: "Reconcile real metered heat and gas/fuel mass balance, one evidenced volume-to-mass conversion if needed. Own fuel combustion versus bought heat/electricity disjoint; no default density/carbon/oxidation/emission factor. Carbon dioxide measured or specific carbon balance, other actual pollutants separate cards"
+      raw_fields: "district heat MJ and supply/return boundary; gas/diesel original mass/volume and actual pressure/temperature/composition/density; fuel opening/receipts/closing/transfers; own boiler/generator versus purchased supply; fossil carbon/oxidation or measured stack kg; all pollutant and share records Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence."
+      collection_method: "Reconcile real metered heat and gas/fuel mass balance, one evidenced volume-to-mass conversion if needed. Own fuel combustion versus bought heat/electricity disjoint; no default density/carbon/oxidation/emission factor. Carbon dioxide measured or specific carbon balance, other actual pollutants separate cards Reconcile source-specific releases with the net total on the same boundary."
       unit: "MJ; kg; m3"
       frequency: "each meter/fuel event and actual-period reconciliation"
       temporal_coverage: "True work/copy/source and selected observation/service windows; all-period complete events or labelled partial same-W ratio; samples/gaps explicit"
@@ -2414,7 +2414,7 @@ dataset_production:
         - ifla-green-libraries-2026
     - id: calc_utilities
       applies_to: "purchased_heat; natural_gas; backup_diesel; combustion_co2"
-      rule: "Purchased heat input=actual metered MJ×one share/D, disjoint from own fuel heat. Each gas/diesel use=opening+receipts-closing-external transfers, measured kg or original volume×evidenced actual-state density once; input×one share/D. CO2 to air=sum chosen measured stack kg OR each fuel kg×evidenced fossil-carbon fraction×oxidation fraction×44/12, then one share/D; select non-overlapping sources/methods.44/12 is CO2/C stoichiometric mass derivation, not an IFLA/ITU emission factor. No purchased generated electricity plus its same fuel, actual other pollutants separate cards."
+      rule: "Purchased heat input=actual metered MJ×one share/D, disjoint from own fuel heat. Each gas/diesel use=opening+receipts-closing-external transfers, measured kg or original volume×evidenced actual-state density once; input×one share/D. CO2 to air=sum chosen measured stack kg OR each fuel kg×evidenced fossil-carbon fraction×oxidation fraction×44/12, then one share/D; select non-overlapping sources/methods.44/12 is CO2/C stoichiometric mass derivation, not an IFLA/ITU emission factor. No purchased generated electricity plus its same fuel, actual other pollutants separate cards. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
       inputs:
         - cp_utilities
         - cp_function
@@ -2492,6 +2492,12 @@ validation_rules:
     source_ids:
       - ifla-green-libraries-2026
       - epa-refrigerant-2020
+  - rule_id: verify_fossil_origin
+    applies_to: "combustion_co2"
+    rule: "Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids:
+      - ifla-green-libraries-2026
+      - epa-refrigerant-2020
 published_dataset_profile:
   dataset_role: "Attributional actual physical/digital library service in one declared profile"
   downstream_use: "secondary_dataset; background_dataset"
@@ -2523,7 +2529,7 @@ data_sources:
     used_for: "Chemical stock/acquisition/disposition records only; complete actual contained/precharge and water balances authored, no default leakage/GWP factors"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:59a81af946428428d1e5bbf21c443cd33abe30afcaf8a305b354a4eed0858f61"
+  source_sha256: "sha256:d26b9882123bda11321eddeffaf70ef3ebb1327c5d0576374a2e1f1f80ee4f58"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_11480"
@@ -2622,18 +2628,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_141266"
+    - unit_id: "normative_141931"
       family: "validation"
       span:
         start:
-          offset: 141266
+          offset: 141931
           line: 1763
           column: 1
         end:
-          offset: 144683
-          line: 1773
+          offset: 145558
+          line: 1774
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | reference and library profiles | Require fixed1Item(s), one homogeneous actual library profile and all qualifiers. Care P uses actual unit/duty interval unions and no loans needed; loan cycle needs actual handover/return or digital enforcement/restoration and support, not clicks/due dates; inquiry/retrieval and actual place occupancy have their own predicates. Holdings/title/copy/rights/seat/visit/loan/read are non-additive, unlike formats/periods/quality not automatically equivalent. Actual period/calendar homogeneous with real UTC boundaries, no month/year mixing or fixed365days. Explicitly match all physical/digital comparison boundaries and actual function; no automatic lower digital impact. | `unsd-cpc3-2025`; `ifla-green-libraries-2026` |\n| `validate_history` | original, copy, observed period and support | Verify B_w/copy-manufacture/library-B_c stage coverage once and true historic resource windows before reuse, no current-P clipping or new copy/original per loan. Actual care P and due duties finite/evidenced, persistent holdings/premises preservation remain at zero loans. Complete events require every real terminal/mandatory return/support fulfilled, not forecast/cutoff/provider LCI; missing/open/censored duties partial/scenario only. All-period event numerator/D versus partial same-W ratio with carry-over/in-progress bridge. Whole calendar pools to all actual functions/residuals, no invented future loans/lifetime to erase stock or baseline. | `ifla-green-libraries-2026`; `itu-l1410-2024` |\n| `validate_finite` | all physical and functional calculations | All raw quantities finite nonnegative; resource/reuse/composition/carbon/oxidation/fate shares finite[0,1] with complete weights/fates reconciled. D, actual P/window/term/month/year durations, all calendar lives, actual floor/reference area when used as denominator, measured gas/water density and kg/item/kg/m bridges, allocation totals and every divisor finite strictly positive. Missing/nonfinite/zero-negative denominators or unsupported unit/time/mass/function conversions fail or remain explicit review, never default/pass. No zero-visit/loan intensity; keep actual care/facility resource inventory. | `ifla-green-libraries-2026`; `itu-l1410-2024` |\n| `validate_lifecycle` | suppliers, physical preservation and fate | Verify actual material collection, building/BOM and whole-versus-component manufacture/operation/transport/EOL coverage; actual heat/gas/lighting/HVAC/water/ICT boundaries disjoint. Same asset/stage model EOL and actual-period disposal never summed, reusable donations/product transfers not automatically waste/credit, no unspecific mixed building waste or generic mass/area. Actual releases included irrespective permission including accidental, compliance separate, unknown amount/medium gap not zero/freshwater. Water component versus solution, external treatment versus direct release, full equipment-plus-store chemical stocks/contained precharge versus duplicate bulk purchase or equipment-export/recovered-gas duplication remain distinct; internal recovery cancels. Negative/unclosed/unknown balances do not pass; no fixed climate/life/loan count, offset/digital-greener/reading/productivity/scientific-approval claim. | `ifla-green-libraries-2026`; `epa-refrigerant-2020` |\n\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | reference and library profiles | Require fixed1Item(s), one homogeneous actual library profile and all qualifiers. Care P uses actual unit/duty interval unions and no loans needed; loan cycle needs actual handover/return or digital enforcement/restoration and support, not clicks/due dates; inquiry/retrieval and actual place occupancy have their own predicates. Holdings/title/copy/rights/seat/visit/loan/read are non-additive, unlike formats/periods/quality not automatically equivalent. Actual period/calendar homogeneous with real UTC boundaries, no month/year mixing or fixed365days. Explicitly match all physical/digital comparison boundaries and actual function; no automatic lower digital impact. | `unsd-cpc3-2025`; `ifla-green-libraries-2026` |\n| `validate_history` | original, copy, observed period and support | Verify B_w/copy-manufacture/library-B_c stage coverage once and true historic resource windows before reuse, no current-P clipping or new copy/original per loan. Actual care P and due duties finite/evidenced, persistent holdings/premises preservation remain at zero loans. Complete events require every real terminal/mandatory return/support fulfilled, not forecast/cutoff/provider LCI; missing/open/censored duties partial/scenario only. All-period event numerator/D versus partial same-W ratio with carry-over/in-progress bridge. Whole calendar pools to all actual functions/residuals, no invented future loans/lifetime to erase stock or baseline. | `ifla-green-libraries-2026`; `itu-l1410-2024` |\n| `validate_finite` | all physical and functional calculations | All raw quantities finite nonnegative; resource/reuse/composition/carbon/oxidation/fate shares finite[0,1] with complete weights/fates reconciled. D, actual P/window/term/month/year durations, all calendar lives, actual floor/reference area when used as denominator, measured gas/water density and kg/item/kg/m bridges, allocation totals and every divisor finite strictly positive. Missing/nonfinite/zero-negative denominators or unsupported unit/time/mass/function conversions fail or remain explicit review, never default/pass. No zero-visit/loan intensity; keep actual care/facility resource inventory. | `ifla-green-libraries-2026`; `itu-l1410-2024` |\n| `validate_lifecycle` | suppliers, physical preservation and fate | Verify actual material collection, building/BOM and whole-versus-component manufacture/operation/transport/EOL coverage; actual heat/gas/lighting/HVAC/water/ICT boundaries disjoint. Same asset/stage model EOL and actual-period disposal never summed, reusable donations/product transfers not automatically waste/credit, no unspecific mixed building waste or generic mass/area. Actual releases included irrespective permission including accidental, compliance separate, unknown amount/medium gap not zero/freshwater. Water component versus solution, external treatment versus direct release, full equipment-plus-store chemical stocks/contained precharge versus duplicate bulk purchase or equipment-export/recovered-gas duplication remain distinct; internal recovery cancels. Negative/unclosed/unknown balances do not pass; no fixed climate/life/loan count, offset/digital-greener/reading/productivity/scientific-approval claim. | `ifla-green-libraries-2026`; `epa-refrigerant-2020` |\n| verify_fossil_origin | combustion_co2 | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | `ifla-green-libraries-2026`; `epa-refrigerant-2020` |\n\n\n"
       headings:
         - kind: "heading"
           span:
@@ -2650,11 +2656,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 141266
+              offset: 141931
               line: 1763
               column: 1
             end:
-              offset: 141288
+              offset: 141953
               line: 1763
               column: 23
           text: "## 9. Validation Rules"
@@ -2804,55 +2810,68 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_function"
       identity_kind: "explicit"
-      unit_id: "normative_141266"
+      unit_id: "normative_141931"
       source_span:
         start:
-          offset: 141361
+          offset: 142026
           line: 1767
           column: 1
         end:
-          offset: 142139
+          offset: 142804
           line: 1767
           column: 779
     - pointer: "/validation_rules/1"
       rule_id: "validate_history"
       identity_kind: "explicit"
-      unit_id: "normative_141266"
+      unit_id: "normative_141931"
       source_span:
         start:
-          offset: 142140
+          offset: 142805
           line: 1768
           column: 1
         end:
-          offset: 142908
+          offset: 143573
           line: 1768
           column: 769
     - pointer: "/validation_rules/2"
       rule_id: "validate_finite"
       identity_kind: "explicit"
-      unit_id: "normative_141266"
+      unit_id: "normative_141931"
       source_span:
         start:
-          offset: 142909
+          offset: 143574
           line: 1769
           column: 1
         end:
-          offset: 143629
+          offset: 144294
           line: 1769
           column: 721
     - pointer: "/validation_rules/3"
       rule_id: "validate_lifecycle"
       identity_kind: "explicit"
-      unit_id: "normative_141266"
+      unit_id: "normative_141931"
       source_span:
         start:
-          offset: 143630
+          offset: 144295
           line: 1770
           column: 1
         end:
-          offset: 144680
+          offset: 145345
           line: 1770
           column: 1051
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_141931"
+      source_span:
+        start:
+          offset: 145346
+          line: 1771
+          column: 1
+        end:
+          offset: 145555
+          line: 1771
+          column: 210
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -2892,14 +2911,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_141266"
+      unit_id: "normative_141931"
       source_span:
         start:
-          offset: 141266
+          offset: 141931
           line: 1763
           column: 1
         end:
-          offset: 141288
+          offset: 141953
           line: 1763
           column: 23
 projection_metadata:
@@ -2909,5 +2928,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:59a81af946428428d1e5bbf21c443cd33abe30afcaf8a305b354a4eed0858f61"
-  generated_content_sha256: "sha256:ee4cba2258b14599d3c9f763e16c9246c70cc3452535e7312fcf203c68d8787a"
+    sha256: "sha256:d26b9882123bda11321eddeffaf70ef3ebb1327c5d0576374a2e1f1f80ee4f58"
+  generated_content_sha256: "sha256:15a351a568a24b6d6fa4e2a9571ca5cf2b97de3effa4fa4c11f36091376d9223"

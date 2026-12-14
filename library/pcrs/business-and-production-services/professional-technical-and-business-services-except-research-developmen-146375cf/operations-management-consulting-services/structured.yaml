@@ -865,8 +865,8 @@ dataset_production:
       process_id: "p_field"
       flow_role: "carbon_dioxide"
       record_type: "event ledger"
-      raw_fields: "fuel kg, carbon fraction, oxidation fraction, retained/unburned carbon, exhaust measurement, source-specific model; common owned fields above"
-      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records"
+      raw_fields: "fuel kg, carbon fraction, oxidation fraction, retained/unburned carbon, exhaust measurement, source-specific model; common owned fields above Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence."
+      collection_method: "Reconcile signed source records, meters/weighing or actual operator receipts/completion records Reconcile source-specific releases with the net total on the same boundary."
       unit: "kg"
       frequency: "each event; monthly close"
       temporal_coverage: "full original contract and later settlement intervals"
@@ -1090,7 +1090,7 @@ dataset_production:
         - ghg-product-2011
     - id: c_emission
       applies_to: "carbon_dioxide; nitrous_oxide; nitrate_water; ethanol_air"
-      rule: "CO2 carbon model: fuel mass*carbon fraction*oxidized fraction*44/12 with retained carbon reconciled. N2O uses species flux integral; N2O-N converts by 44/28 only when assay basis is N. Nitrate uses concentration*water volume; nitrate-N converts by 62/14 only when assay basis is N. Ethanol follows compound mass balance. Each result divided by Q once; no universal factor."
+      rule: "CO2 carbon model: fuel mass*carbon fraction*oxidized fraction*44/12 with retained carbon reconciled. N2O uses species flux integral; N2O-N converts by 44/28 only when assay basis is N. Nitrate uses concentration*water volume; nitrate-N converts by 62/14 only when assay basis is N. Ethanol follows compound mass balance. Each result divided by Q once; no universal factor. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
       inputs:
         - "species measurements"
         - units
@@ -1180,6 +1180,11 @@ validation_rules:
     rule: "Missing flow UUID, support identity, primary quantity, species model, transformation evidence or responsibility boundary requires manual review. No zero substitution, universal default or methodological approval follows from parser/check success."
     source_ids:
       - ghg-product-2011
+  - rule_id: verify_fossil_origin
+    applies_to: "carbon_dioxide"
+    rule: "Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids:
+      - ghg-product-2011
 published_dataset_profile:
   dataset_role: "secondary_dataset; background_dataset after independent study qualification"
   downstream_use: "Compatible qualified consulting engagements with explicit function/site/period"
@@ -1199,7 +1204,7 @@ data_sources:
     used_for: "General GHG principles only, not current law, all-impact approval, default intensities or detailed authored event/asset/stock formulas."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:04ce4b414d5c5f3e1b22416874433c366f8cc2f39b212a965442c84e6136c63c"
+  source_sha256: "sha256:12b4d731fe0d7b4c8588bbb93560b0b9d033c079333dd302fd2e7487da762fd9"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6391"
@@ -1298,18 +1303,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_79906"
+    - unit_id: "normative_80571"
       family: "validation"
       span:
         start:
-          offset: 79906
+          offset: 80571
           line: 632
           column: 1
         end:
-          offset: 80899
-          line: 641
+          offset: 81739
+          line: 642
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_acceptance | reference; accepted_engagement | Require positive Q, documented equivalence, complete acceptance qualifiers and explicit remaining finite duties. Hours/revenue/recommendations cannot silently replace accepted output. | un-cpc3-2025 |\n| v_conservation | all processes | Verify native event allocation sums, supplier R_s compatibility, one Q normalization, every asset phase/retirement and separate physical/posting stock balances. Reconcile all custody and completed-transformation intervals. Prevent supplier/direct emission overlap and duplicate scenario settlement. | ghg-product-2011 |\n| v_gaps | all rows | Missing flow UUID, support identity, primary quantity, species model, transformation evidence or responsibility boundary requires manual review. No zero substitution, universal default or methodological approval follows from parser/check success. | ghg-product-2011 |\n\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_acceptance | reference; accepted_engagement | Require positive Q, documented equivalence, complete acceptance qualifiers and explicit remaining finite duties. Hours/revenue/recommendations cannot silently replace accepted output. | un-cpc3-2025 |\n| v_conservation | all processes | Verify native event allocation sums, supplier R_s compatibility, one Q normalization, every asset phase/retirement and separate physical/posting stock balances. Reconcile all custody and completed-transformation intervals. Prevent supplier/direct emission overlap and duplicate scenario settlement. | ghg-product-2011 |\n| v_gaps | all rows | Missing flow UUID, support identity, primary quantity, species model, transformation evidence or responsibility boundary requires manual review. No zero substitution, universal default or methodological approval follows from parser/check success. | ghg-product-2011 |\n| verify_fossil_origin | carbon_dioxide | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | ghg-product-2011 |\n\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1326,11 +1331,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 79906
+              offset: 80571
               line: 632
               column: 1
             end:
-              offset: 79928
+              offset: 80593
               line: 632
               column: 23
           text: "## 9. Validation Rules"
@@ -1428,42 +1433,55 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "v_acceptance"
       identity_kind: "explicit"
-      unit_id: "normative_79906"
+      unit_id: "normative_80571"
       source_span:
         start:
-          offset: 80001
+          offset: 80666
           line: 636
           column: 1
         end:
-          offset: 80251
+          offset: 80916
           line: 636
           column: 251
     - pointer: "/validation_rules/1"
       rule_id: "v_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_79906"
+      unit_id: "normative_80571"
       source_span:
         start:
-          offset: 80252
+          offset: 80917
           line: 637
           column: 1
         end:
-          offset: 80606
+          offset: 81271
           line: 637
           column: 355
     - pointer: "/validation_rules/2"
       rule_id: "v_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_79906"
+      unit_id: "normative_80571"
       source_span:
         start:
-          offset: 80607
+          offset: 81272
           line: 638
           column: 1
         end:
-          offset: 80896
+          offset: 81561
           line: 638
           column: 290
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_80571"
+      source_span:
+        start:
+          offset: 81562
+          line: 639
+          column: 1
+        end:
+          offset: 81736
+          line: 639
+          column: 175
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1503,14 +1521,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_79906"
+      unit_id: "normative_80571"
       source_span:
         start:
-          offset: 79906
+          offset: 80571
           line: 632
           column: 1
         end:
-          offset: 79928
+          offset: 80593
           line: 632
           column: 23
 projection_metadata:
@@ -1520,5 +1538,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:04ce4b414d5c5f3e1b22416874433c366f8cc2f39b212a965442c84e6136c63c"
-  generated_content_sha256: "sha256:fe2329270c10e8a27ec16426e59834f99198dc900f60a20b8294250ec88257dc"
+    sha256: "sha256:12b4d731fe0d7b4c8588bbb93560b0b9d033c079333dd302fd2e7487da762fd9"
+  generated_content_sha256: "sha256:eeecf737b8d7bf06ca08fd054ec6232b6ffc48614eaa7e63a1d9b2048871fdf0"

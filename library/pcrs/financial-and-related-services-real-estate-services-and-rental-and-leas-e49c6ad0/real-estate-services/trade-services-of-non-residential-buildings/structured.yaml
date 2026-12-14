@@ -735,8 +735,8 @@ dataset_production:
       process_id: "hold"
       flow_role: "natural gas and each combustion/leakage emission"
       record_type: "Fuel lot/child stock, upstream-posting, combustion-species and capture records"
-      raw_fields: "lot/child ID and upstream-posting state; opening/receipts/returned-in; combustor-feed/precombustion-loss/disposed; unused-return/external-transfer/closing; origin and carried total J by phase/child; gas composition; native units and pressure/temperature/density; C_feed; CO2-formed/air/captured kgC; CO/CH4/other exhaust/residual carbon; precombustion versus exhaust CH4; capture species and kgC/kgCO2; measured net/gross exhaust flag"
-      collection_method: "Reconcile measured physical gas by lot after traceable unit conversion; verify prior-posting and vector provenance before fresh expansion. Measure feed/species/capture or use tested component-specific carbon data; reconcile carbon, expose unknown history and model uncertainty Mandatory derivation and reconciliation before delivery: calc_fuel; fresh P versus carried H conserved per child; supply versus feed distinguished; CO2/CO/CH4/other/residual/capture carbon closes; net exhaust bypasses capture subtraction Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion."
+      raw_fields: "lot/child ID and upstream-posting state; opening/receipts/returned-in; combustor-feed/precombustion-loss/disposed; unused-return/external-transfer/closing; origin and carried total J by phase/child; gas composition; native units and pressure/temperature/density; C_feed; CO2-formed/air/captured kgC; CO/CH4/other exhaust/residual carbon; precombustion versus exhaust CH4; capture species and kgC/kgCO2; measured net/gross exhaust flag Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence."
+      collection_method: "Reconcile measured physical gas by lot after traceable unit conversion; verify prior-posting and vector provenance before fresh expansion. Measure feed/species/capture or use tested component-specific carbon data; reconcile carbon, expose unknown history and model uncertainty Mandatory derivation and reconciliation before delivery: calc_fuel; fresh P versus carried H conserved per child; supply versus feed distinguished; CO2/CO/CH4/other/residual/capture carbon closes; net exhaust bypasses capture subtraction Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. Reconcile source-specific releases with the net total on the same boundary."
       unit: "kg gas/child; kgC by species/residual; kgCO2; kg CO; kg CH4; carried vector units separate"
       frequency: "Supply/stock and measured combustion intervals"
       temporal_coverage: "Whole W plus opening prior-posting and burden history; holding/service premises separate"
@@ -945,7 +945,7 @@ dataset_production:
         - rics-wlca-2024
     - id: calc_fuel
       applies_to: "natural_gas; co2_air; methane_air"
-      rule: "Track each fuel lot/child on one kg boundary: S_open+receipts+returned_in=combustor_feed+precombustion_loss+disposed+unused_return+external_transfer+S_close. Net supplied to current consumption is the left side minus closing/unused_return/external_transfer; it is not all combustor feed or completely oxidized fuel. Each opening/receipt/return/transfer/consumed/lost/closing child records upstream-posting state and burden origin. Only attributable consumed/lost/disposed mass not previously posted forms fresh B_fuel in P. Previously posted child mass carries its documented expanded total vector J: conserve J_open+J_received=J_consumed_lost+J_unused_return+J_external_transfer+J_close and route only attributable consumed/lost J to H, without fresh manufacture. Unused unposted stock retains unposted origin through transfer; unknown opening history blocks completeness. Net supply that already deducts unused returns gets no second return credit. For combustion define C_feed from measured combustor-feed mass/composition, excluding precombustion leakage. Reconcile C_feed=C_CO2_formed+C_CO_exhaust+C_CH4_exhaust+C_other_carbon_exhaust+C_residual, with C_CO2_formed=C_CO2_air+C_CO2_captured, all kgC. Convert measured CO mass by12/28 and exhaust CH4 by12/16; identify each other species/residual and add actual atomic exchange rows as necessary. Carbon specifically oxidized to CO2 is C_CO2_formed, not all feed carbon; E_CO2_air=C_CO2_formed*44/12-captured_CO2_kg, converting captured kgC by44/12 first. A complete-oxidation shortcut requires affirmative evidence that non-CO2 exhaust/residual carbon is absent, never an empirical default. Measured net CO2 exhaust bypasses capture subtraction and is used once. Precombustion CH4 leakage and unburned exhaust CH4 are disjoint records; only exhaust carbon participates in the combustion balance. Apply calc_stage to native quantities and calc_vector typed P/H/E paths."
+      rule: "Track each fuel lot/child on one kg boundary: S_open+receipts+returned_in=combustor_feed+precombustion_loss+disposed+unused_return+external_transfer+S_close. Net supplied to current consumption is the left side minus closing/unused_return/external_transfer; it is not all combustor feed or completely oxidized fuel. Each opening/receipt/return/transfer/consumed/lost/closing child records upstream-posting state and burden origin. Only attributable consumed/lost/disposed mass not previously posted forms fresh B_fuel in P. Previously posted child mass carries its documented expanded total vector J: conserve J_open+J_received=J_consumed_lost+J_unused_return+J_external_transfer+J_close and route only attributable consumed/lost J to H, without fresh manufacture. Unused unposted stock retains unposted origin through transfer; unknown opening history blocks completeness. Net supply that already deducts unused returns gets no second return credit. For combustion define C_feed from measured combustor-feed mass/composition, excluding precombustion leakage. Reconcile C_feed=C_CO2_formed+C_CO_exhaust+C_CH4_exhaust+C_other_carbon_exhaust+C_residual, with C_CO2_formed=C_CO2_air+C_CO2_captured, all kgC. Convert measured CO mass by12/28 and exhaust CH4 by12/16; identify each other species/residual and add actual atomic exchange rows as necessary. Carbon specifically oxidized to CO2 is C_CO2_formed, not all feed carbon; E_CO2_air=C_CO2_formed*44/12-captured_CO2_kg, converting captured kgC by44/12 first. A complete-oxidation shortcut requires affirmative evidence that non-CO2 exhaust/residual carbon is absent, never an empirical default. Measured net CO2 exhaust bypasses capture subtraction and is used once. Precombustion CH4 leakage and unburned exhaust CH4 are disjoint records; only exhaust carbon participates in the combustion balance. Apply calc_stage to native quantities and calc_vector typed P/H/E paths. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
       inputs:
         - cp_fuel
         - "child quantities and upstream-posting state"
@@ -1101,6 +1101,13 @@ validation_rules:
       - un-cpc3-2025
       - rics-wlca-2024
       - ghg-product-2011
+  - rule_id: verify_fossil_origin
+    applies_to: "co2_air"
+    rule: "Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids:
+      - un-cpc3-2025
+      - rics-wlca-2024
+      - ghg-product-2011
 published_dataset_profile:
   dataset_role: "Qualified property trading service and physical-asset-to-handover data; candidate-method output requires independent review"
   downstream_use: "secondary_dataset; background_dataset"
@@ -1124,7 +1131,7 @@ data_sources:
     used_for: "General carbon-accounting principles for function/reference amount, service scope, complete/partial-lifecycle disclosure, capital/overhead scope and avoiding/physically relating allocation; no category empirical quantities or all-impact indicators. Specific ledger formulas are authored design."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:739fbc2a052e364101057afac021c969536187c54dd9fb3347aca774b9ba3f1c"
+  source_sha256: "sha256:8a1bcfaba42022e4b29d2a7d3525ff2b7881fb654d361fa428a0a3cb20f9689e"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8690"
@@ -1243,18 +1250,18 @@ normative_context:
               line: 12
               column: 1
           markdown: "# Trade services of non-residential buildings\n\nAll rules apply to own-account non-residential building-and-associated-land transfers from seller trading stock, covering factories, offices, warehouses, theatres, hotels, primarily non-residential mixed uses and agricultural/forestry/similar properties with buildings. Stratify freehold/leasehold, whole building/qualified unit and new/retained/refurbished history. Fixed-asset disposal, vacant-land-only, primarily residential, time-share and fee/contract reference products are outside this category. The result covers the complete trading service and physical property stage to handover; independent downstream building-use/end-of-life scenarios remain separate.\n\n"
-    - unit_id: "normative_83528"
+    - unit_id: "normative_84193"
       family: "validation"
       span:
         start:
-          offset: 83528
+          offset: 84193
           line: 706
           column: 1
         end:
-          offset: 86313
-          line: 715
+          offset: 87182
+          line: 716
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_identity | all foreground packages | Reject missing qualifying building/right, trading-stock evidence, primary-use classification, land boundary, Q, dates or mandatory qualifiers. Reject mixed incompatible strata and silent office-only claims. Unresolved product or support UUID must remain explicit; no semantic equivalence inferred from matching count units. | `un-cpc3-2025`, `rics-wlca-2024`, `ghg-product-2011` |\n| validate_stages | all foreground packages | Check each quantity raw-to-native-to-disjoint attribution before its declared P/T/E/H path. Verify fresh product B and owned actual treatment A alone receive compatible supplier R expansion; direct elementary L and reference output never receive it. Carried already-expanded cohort-total J enters H once without native feedback or re-expansion. Exclude reference output, dispatch and internal transfers from environmental summation while retaining physical ledgers. Each environmental contribution divides by Q once; pending treatment scenario is separate and replaced by actual. Missing/nonpositive Q or raw driver capacity blocks normalization; zero-output windows retain real stock/failed/idle burden, never zero intensity. | `un-cpc3-2025`, `rics-wlca-2024`, `ghg-product-2011` |\n| validate_conservation | all foreground packages | Reconcile property/component stock, unposted burden, capital remaining fraction, fuel, refrigerant and waste independently. Measured dispatch is primary; stock balance is only a reconciliation. Verify each supplier-contained component, downstream treatment and obligation has one owner. Every conditional absence needs actual evidence; unknown is not absent. For fuel, verify posted/unposted child stock and carried J conservation across windows, distinguishing supply, combustor feed and precombustion loss. Carbon must close across formed/air/captured CO2, CO, exhaust CH4, other carbon species and residuals; precombustion CH4 is outside combustor-feed carbon. Do not assign all feed carbon to CO2 and then add unburned carbon species. Measured net CO2 gets no second capture subtraction. Resolve every cp_* reference to a declared process-owned protocol, including treatment/refrigerant evidence. | `un-cpc3-2025`, `rics-wlca-2024`, `ghg-product-2011` |\n| validate_claims | all foreground packages | Retain performed/skipped checks, errors, warnings, manual-review algebra, source scope/uncertainty and remaining methodological gaps. Passing projection or finite checks is not scientific approval, UUID availability, empirical validation or RICS/GHG compliance. Independent review is required before comparative use. | `un-cpc3-2025`, `rics-wlca-2024`, `ghg-product-2011` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_identity | all foreground packages | Reject missing qualifying building/right, trading-stock evidence, primary-use classification, land boundary, Q, dates or mandatory qualifiers. Reject mixed incompatible strata and silent office-only claims. Unresolved product or support UUID must remain explicit; no semantic equivalence inferred from matching count units. | `un-cpc3-2025`, `rics-wlca-2024`, `ghg-product-2011` |\n| validate_stages | all foreground packages | Check each quantity raw-to-native-to-disjoint attribution before its declared P/T/E/H path. Verify fresh product B and owned actual treatment A alone receive compatible supplier R expansion; direct elementary L and reference output never receive it. Carried already-expanded cohort-total J enters H once without native feedback or re-expansion. Exclude reference output, dispatch and internal transfers from environmental summation while retaining physical ledgers. Each environmental contribution divides by Q once; pending treatment scenario is separate and replaced by actual. Missing/nonpositive Q or raw driver capacity blocks normalization; zero-output windows retain real stock/failed/idle burden, never zero intensity. | `un-cpc3-2025`, `rics-wlca-2024`, `ghg-product-2011` |\n| validate_conservation | all foreground packages | Reconcile property/component stock, unposted burden, capital remaining fraction, fuel, refrigerant and waste independently. Measured dispatch is primary; stock balance is only a reconciliation. Verify each supplier-contained component, downstream treatment and obligation has one owner. Every conditional absence needs actual evidence; unknown is not absent. For fuel, verify posted/unposted child stock and carried J conservation across windows, distinguishing supply, combustor feed and precombustion loss. Carbon must close across formed/air/captured CO2, CO, exhaust CH4, other carbon species and residuals; precombustion CH4 is outside combustor-feed carbon. Do not assign all feed carbon to CO2 and then add unburned carbon species. Measured net CO2 gets no second capture subtraction. Resolve every cp_* reference to a declared process-owned protocol, including treatment/refrigerant evidence. | `un-cpc3-2025`, `rics-wlca-2024`, `ghg-product-2011` |\n| validate_claims | all foreground packages | Retain performed/skipped checks, errors, warnings, manual-review algebra, source scope/uncertainty and remaining methodological gaps. Passing projection or finite checks is not scientific approval, UUID availability, empirical validation or RICS/GHG compliance. Independent review is required before comparative use. | `un-cpc3-2025`, `rics-wlca-2024`, `ghg-product-2011` |\n| verify_fossil_origin | co2_air | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | `un-cpc3-2025`, `rics-wlca-2024`, `ghg-product-2011` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1271,11 +1278,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 83528
+              offset: 84193
               line: 706
               column: 1
             end:
-              offset: 83550
+              offset: 84215
               line: 706
               column: 23
           text: "## 9. Validation Rules"
@@ -1383,55 +1390,68 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_83528"
+      unit_id: "normative_84193"
       source_span:
         start:
-          offset: 83623
+          offset: 84288
           line: 710
           column: 1
         end:
-          offset: 84051
+          offset: 84716
           line: 710
           column: 429
     - pointer: "/validation_rules/1"
       rule_id: "validate_stages"
       identity_kind: "explicit"
-      unit_id: "normative_83528"
+      unit_id: "normative_84193"
       source_span:
         start:
-          offset: 84052
+          offset: 84717
           line: 711
           column: 1
         end:
-          offset: 84881
+          offset: 85546
           line: 711
           column: 830
     - pointer: "/validation_rules/2"
       rule_id: "validate_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_83528"
+      unit_id: "normative_84193"
       source_span:
         start:
-          offset: 84882
+          offset: 85547
           line: 712
           column: 1
         end:
-          offset: 85891
+          offset: 86556
           line: 712
           column: 1010
     - pointer: "/validation_rules/3"
       rule_id: "validate_claims"
       identity_kind: "explicit"
-      unit_id: "normative_83528"
+      unit_id: "normative_84193"
       source_span:
         start:
-          offset: 85892
+          offset: 86557
           line: 713
           column: 1
         end:
-          offset: 86311
+          offset: 86976
           line: 713
           column: 420
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_84193"
+      source_span:
+        start:
+          offset: 86977
+          line: 714
+          column: 1
+        end:
+          offset: 87180
+          line: 714
+          column: 204
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1471,14 +1491,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_83528"
+      unit_id: "normative_84193"
       source_span:
         start:
-          offset: 83528
+          offset: 84193
           line: 706
           column: 1
         end:
-          offset: 83550
+          offset: 84215
           line: 706
           column: 23
 projection_metadata:
@@ -1488,5 +1508,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:739fbc2a052e364101057afac021c969536187c54dd9fb3347aca774b9ba3f1c"
-  generated_content_sha256: "sha256:62f64b86601ba8df68d2df55471ed67b5b3b8b35c0f6eecd1e46b7945d8f348b"
+    sha256: "sha256:8a1bcfaba42022e4b29d2a7d3525ff2b7881fb654d361fa428a0a3cb20f9689e"
+  generated_content_sha256: "sha256:58c3410b483b0f183cb8597f3843c301916bf5bde410b68d94c95893a9d632b2"

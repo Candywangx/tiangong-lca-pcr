@@ -1433,8 +1433,8 @@ dataset_production:
       process_id: "use"
       flow_role: "functional use and direct combustion"
       record_type: "Use meters, duty logs and fuel/carbon ledger"
-      raw_fields: "promise_id; stratum/configuration; duty; kWh; water kg or volume/density; propane lot mass and postings; burned mass; fuel carbon; CH4/CO/other carbon/residual/captured carbon; measured gross/net exhaust; included supplier cut; all users"
-      collection_method: "Meter actual function-specific energy/water, distinguish standby and other household uses. Reconcile fuel supply, stock, burn and carbon speciation; missing non-CO2 emissions are evidence gaps requiring separate atomic cards, not zero. Mandatory derivation and reconciliation before delivery: cr_lots; cr_shared; cr_carbon; supplier products cr_supplier, direct emissions B/Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      raw_fields: "promise_id; stratum/configuration; duty; kWh; water kg or volume/density; propane lot mass and postings; burned mass; fuel carbon; CH4/CO/other carbon/residual/captured carbon; measured gross/net exhaust; included supplier cut; all users Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence."
+      collection_method: "Meter actual function-specific energy/water, distinguish standby and other household uses. Reconcile fuel supply, stock, burn and carbon speciation; missing non-CO2 emissions are evidence gaps requiring separate atomic cards, not zero. Mandatory derivation and reconciliation before delivery: cr_lots; cr_shared; cr_carbon; supplier products cr_supplier, direct emissions B/Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. Reconcile source-specific releases with the net total on the same boundary."
       unit: "kWh; MJ; kg; kgC; kgCO2"
       frequency: "each duty and meter/fuel event"
       temporal_coverage: "observed use; future use separately scenario-tagged"
@@ -1568,7 +1568,7 @@ dataset_production:
         - ghg-product-2011
     - id: cr_carbon
       applies_to: "direct propane CO2"
-      rule: "Define C_air as carbon actually emitted as CO2 and C_cap as independently captured carbon; kgC_in=C_air+kgC_in_CH4+kgC_in_CO+kgC_other_exhaust+kgC_residual+C_cap with disjoint destinations. Direct fossil CO2=C_air*44/12. If instead using separately measured pre-capture gross CO2, subtract C_cap*44/12 once; never subtract captured kgC directly from kgCO2. Measured net exhaust is posted directly without a second capture subtraction. Additional actual CH4/CO/other emissions need separate cards and identity evidence."
+      rule: "Define C_air as carbon actually emitted as CO2 and C_cap as independently captured carbon; kgC_in=C_air+kgC_in_CH4+kgC_in_CO+kgC_other_exhaust+kgC_residual+C_cap with disjoint destinations. Direct fossil CO2=C_air*44/12. If instead using separately measured pre-capture gross CO2, subtract C_cap*44/12 once; never subtract captured kgC directly from kgCO2. Measured net exhaust is posted directly without a second capture subtraction. Additional actual CH4/CO/other emissions need separate cards and identity evidence. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
       inputs:
         - "fuel carbon kgC"
         - "disjoint carbon destinations"
@@ -1664,6 +1664,11 @@ validation_rules:
     rule: "Report performed, skipped, errors, warnings and unresolved identities/routes/future burden. Missing alternate strata data, actual non-CO2 combustion emissions, battery/chemical chains or downstream residues makes relevant full-life scope incomplete. Manual algebra review is not scientific approval, semantic validation or publication."
     source_ids:
       - ghg-product-2011
+  - rule_id: verify_fossil_origin
+    applies_to: "co2_air"
+    rule: "Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids:
+      - ghg-product-2011
 published_dataset_profile:
   dataset_role: "secondary_dataset"
   downstream_use: "background_dataset"
@@ -1691,7 +1696,7 @@ data_sources:
     used_for: "PDF1-2,5-9,19-26: research context/limitations, material/component production, packaging, distribution, functional energy/water/detergent, repair and separate end-of-life systems. Historical EU research not full EF compliance or full UN subclass. No BOM, 1% replacement, geography/transport/use/life/collection/recycling default, landfill assumption or automatic credit adopted; actual route cards are authored conditional candidates"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:64073dee74359343934b93511df724768e72627c7be5d256092c81405c9e4b61"
+  source_sha256: "sha256:29221405fcdd885869ef54a050124b88c4ad421367ffb817bc37fa00f9c67672"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5812"
@@ -1790,18 +1795,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_146497"
+    - unit_id: "normative_147162"
       family: "validation"
       span:
         start:
-          offset: 146497
+          offset: 147162
           line: 1466
           column: 1
         end:
-          offset: 148145
-          line: 1475
+          offset: 148978
+          line: 1476
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| va_reference | reference output | Reject missing required qualifiers, nonpositive/unknown normalization Q, incompatible pooled functions, duplicate promised duty, capacity overbooking or unavailable hours counted as delivered. Zero-output burdens remain visible. | ghg-product-2011 |\n| va_inventory | every card and protocol | Require specific atomic exchanges, correct process-owned cp references, chemical/functional occurrence evidence and exact identity gaps. Verify no duplicated supplier stages, owned/subrental slice overlap, double share, double Q division, waste-output supplier expansion or inherited-vector expansion. | ghg-product-2011 |\n| va_conservation | stocks capital refrigerant and treatment | Reject negative/nonfinite phase residuals, incomplete beneficiary capacity or unmatched frozen remainder/capacity; check original and current-phase postings independently. Require all four chemical ledgers with paired events, independent air/nonair destinations and one release owner. Measured dispatch is unchanged by reconciliation; pending/actual treatment and future obligations reconcile without duplication. | ghg-product-2011 |\n| va_completeness | study claim and output | Report performed, skipped, errors, warnings and unresolved identities/routes/future burden. Missing alternate strata data, actual non-CO2 combustion emissions, battery/chemical chains or downstream residues makes relevant full-life scope incomplete. Manual algebra review is not scientific approval, semantic validation or publication. | ghg-product-2011 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| va_reference | reference output | Reject missing required qualifiers, nonpositive/unknown normalization Q, incompatible pooled functions, duplicate promised duty, capacity overbooking or unavailable hours counted as delivered. Zero-output burdens remain visible. | ghg-product-2011 |\n| va_inventory | every card and protocol | Require specific atomic exchanges, correct process-owned cp references, chemical/functional occurrence evidence and exact identity gaps. Verify no duplicated supplier stages, owned/subrental slice overlap, double share, double Q division, waste-output supplier expansion or inherited-vector expansion. | ghg-product-2011 |\n| va_conservation | stocks capital refrigerant and treatment | Reject negative/nonfinite phase residuals, incomplete beneficiary capacity or unmatched frozen remainder/capacity; check original and current-phase postings independently. Require all four chemical ledgers with paired events, independent air/nonair destinations and one release owner. Measured dispatch is unchanged by reconciliation; pending/actual treatment and future obligations reconcile without duplication. | ghg-product-2011 |\n| va_completeness | study claim and output | Report performed, skipped, errors, warnings and unresolved identities/routes/future burden. Missing alternate strata data, actual non-CO2 combustion emissions, battery/chemical chains or downstream residues makes relevant full-life scope incomplete. Manual algebra review is not scientific approval, semantic validation or publication. | ghg-product-2011 |\n| verify_fossil_origin | co2_air | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | ghg-product-2011 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1818,11 +1823,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 146497
+              offset: 147162
               line: 1466
               column: 1
             end:
-              offset: 146519
+              offset: 147184
               line: 1466
               column: 23
           text: "## 9. Validation Rules"
@@ -1946,55 +1951,68 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "va_reference"
       identity_kind: "explicit"
-      unit_id: "normative_146497"
+      unit_id: "normative_147162"
       source_span:
         start:
-          offset: 146592
+          offset: 147257
           line: 1470
           column: 1
         end:
-          offset: 146877
+          offset: 147542
           line: 1470
           column: 286
     - pointer: "/validation_rules/1"
       rule_id: "va_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_146497"
+      unit_id: "normative_147162"
       source_span:
         start:
-          offset: 146878
+          offset: 147543
           line: 1471
           column: 1
         end:
-          offset: 147243
+          offset: 147908
           line: 1471
           column: 366
     - pointer: "/validation_rules/2"
       rule_id: "va_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_146497"
+      unit_id: "normative_147162"
       source_span:
         start:
-          offset: 147244
+          offset: 147909
           line: 1472
           column: 1
         end:
-          offset: 147741
+          offset: 148406
           line: 1472
           column: 498
     - pointer: "/validation_rules/3"
       rule_id: "va_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_146497"
+      unit_id: "normative_147162"
       source_span:
         start:
-          offset: 147742
+          offset: 148407
           line: 1473
           column: 1
         end:
-          offset: 148143
+          offset: 148808
           line: 1473
           column: 402
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_147162"
+      source_span:
+        start:
+          offset: 148809
+          line: 1474
+          column: 1
+        end:
+          offset: 148976
+          line: 1474
+          column: 168
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -2034,14 +2052,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_146497"
+      unit_id: "normative_147162"
       source_span:
         start:
-          offset: 146497
+          offset: 147162
           line: 1466
           column: 1
         end:
-          offset: 146519
+          offset: 147184
           line: 1466
           column: 23
 projection_metadata:
@@ -2051,5 +2069,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:64073dee74359343934b93511df724768e72627c7be5d256092c81405c9e4b61"
-  generated_content_sha256: "sha256:182658550a6def048d18b7ffb3c398f8b186db07be4f2c72bb5cb93362d9aced"
+    sha256: "sha256:29221405fcdd885869ef54a050124b88c4ad421367ffb817bc37fa00f9c67672"
+  generated_content_sha256: "sha256:534b82ccfe88f694cdea5806f5cfeac8cd404ac00d812e11f257230ba4a8eaa5"

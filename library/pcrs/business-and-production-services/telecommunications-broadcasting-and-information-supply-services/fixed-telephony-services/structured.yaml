@@ -719,8 +719,8 @@ dataset_production:
       process_id: "maintenance_end_of_life"
       flow_role: "support transport, diesel and waste"
       record_type: "work orders, stock balances, waste manifests"
-      raw_fields: "job id; route vehicle-km; diesel opening/purchases/closing stock; waste mass/chemistry; treatment; fuel carbon; oxidation; share"
-      collection_method: "Reconcile work orders, odometers, generator meters and signed waste transfer records; verify fuel certificates or measured emissions"
+      raw_fields: "job id; route vehicle-km; diesel opening/purchases/closing stock; waste mass/chemistry; treatment; fuel carbon; oxidation; share Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence."
+      collection_method: "Reconcile work orders, odometers, generator meters and signed waste transfer records; verify fuel certificates or measured emissions Reconcile source-specific releases with the net total on the same boundary."
       unit: "vehicle-km; kg"
       frequency: "each event, annual reconciliation"
       temporal_coverage: "complete observation year and disclosed representative sampling"
@@ -774,7 +774,7 @@ dataset_production:
         - itu-l1410-2024
     - id: calc_combustion
       applies_to: "diesel_co2"
-      rule: "Fossil CO2 per reference flow = attributable diesel kg × documented fossil carbon mass fraction × documented oxidation fraction × 44/12 / D, or measured attributable stack CO2 / D. The 44/12 ratio is the PCR carbon mass-balance derivation from nominal molar masses of CO2 (44) and C (12), not an ITU emission factor. Retain carbon source, biogenic share and missing pollutant gaps; no default numerical fuel factor."
+      rule: "Fossil CO2 per reference flow = attributable diesel kg × documented fossil carbon mass fraction × documented oxidation fraction × 44/12 / D, or measured attributable stack CO2 / D. The 44/12 ratio is the PCR carbon mass-balance derivation from nominal molar masses of CO2 (44) and C (12), not an ITU emission factor. Retain carbon source, biogenic share and missing pollutant gaps; no default numerical fuel factor. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
       inputs:
         - cp_maintenance
         - cp_service
@@ -810,6 +810,11 @@ validation_rules:
     rule: "Require original activity evidence, supplier boundaries and disclosed lifecycle/identity gaps. A mechanical PCR check does not establish scientific approval, numerical plausibility, complete TIDAS schema validation or comparability of unlike service profiles."
     source_ids:
       - itu-l1410-2024
+  - rule_id: verify_fossil_origin
+    applies_to: "diesel_co2"
+    rule: "Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids:
+      - itu-l1410-2024
 published_dataset_profile:
   dataset_role: "Attributional fixed telephony service production inventory"
   downstream_use: "secondary_dataset; background_dataset"
@@ -829,7 +834,7 @@ data_sources:
     used_for: "ICT lifecycle/service boundary and annual functional basis; conditional physical allocation; PCR operationalizes with foreground protocols and supplies no numerical defaults"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f484a3023c78a5654d2a9e84201ab09f1dad53996263c4bc44519f79ac777f81"
+  source_sha256: "sha256:02c2479d5ce0d90b1ebdf4e6dfa8469a9c5444cff576a25a3981c04257696065"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5758"
@@ -928,18 +933,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38747"
+    - unit_id: "normative_39412"
       family: "validation"
       span:
         start:
-          offset: 38747
+          offset: 39412
           line: 575
           column: 1
         end:
-          offset: 40272
-          line: 583
+          offset: 41108
+          line: 584
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | fixed_service | Require all reference qualifiers and one reference output. D and the actual days in the declared observation year must be finite and strictly positive. Reject scope mixing of fixed telephony, standalone Internet, mobile service or private lines; feature-only and payphone profiles must be separately declared. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `validate_accounts` | inventory and allocation | Require a consistent per-reference-flow denominator, finite nonnegative physical quantities, traced conversion units and finite shares in [0,1] summing to one for each shared resource. Every divisor, including D, physical lifetime, days in the observation year and each allocation-weight total, must be finite and strictly positive. A missing or nonfinite quantity, missing allocation evidence, or zero/nonpositive lifetime or divisor must fail validation or remain explicitly pending review; never substitute a default or report a pass. Reconcile network segments and capital/waste accounting; missing data must not be encoded as measured zero. | `itu-l1410-2024` |\n| `validate_completion` | data package | Require original activity evidence, supplier boundaries and disclosed lifecycle/identity gaps. A mechanical PCR check does not establish scientific approval, numerical plausibility, complete TIDAS schema validation or comparability of unlike service profiles. | `itu-l1410-2024` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | fixed_service | Require all reference qualifiers and one reference output. D and the actual days in the declared observation year must be finite and strictly positive. Reject scope mixing of fixed telephony, standalone Internet, mobile service or private lines; feature-only and payphone profiles must be separately declared. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `validate_accounts` | inventory and allocation | Require a consistent per-reference-flow denominator, finite nonnegative physical quantities, traced conversion units and finite shares in [0,1] summing to one for each shared resource. Every divisor, including D, physical lifetime, days in the observation year and each allocation-weight total, must be finite and strictly positive. A missing or nonfinite quantity, missing allocation evidence, or zero/nonpositive lifetime or divisor must fail validation or remain explicitly pending review; never substitute a default or report a pass. Reconcile network segments and capital/waste accounting; missing data must not be encoded as measured zero. | `itu-l1410-2024` |\n| `validate_completion` | data package | Require original activity evidence, supplier boundaries and disclosed lifecycle/identity gaps. A mechanical PCR check does not establish scientific approval, numerical plausibility, complete TIDAS schema validation or comparability of unlike service profiles. | `itu-l1410-2024` |\n| verify_fossil_origin | diesel_co2 | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | `itu-l1410-2024` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -956,11 +961,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38747
+              offset: 39412
               line: 575
               column: 1
             end:
-              offset: 38769
+              offset: 39434
               line: 575
               column: 23
           text: "## 9. Validation Rules"
@@ -1058,42 +1063,55 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_function"
       identity_kind: "explicit"
-      unit_id: "normative_38747"
+      unit_id: "normative_39412"
       source_span:
         start:
-          offset: 38842
+          offset: 39507
           line: 579
           column: 1
         end:
-          offset: 39230
+          offset: 39895
           line: 579
           column: 389
     - pointer: "/validation_rules/1"
       rule_id: "validate_accounts"
       identity_kind: "explicit"
-      unit_id: "normative_38747"
+      unit_id: "normative_39412"
       source_span:
         start:
-          offset: 39231
+          offset: 39896
           line: 580
           column: 1
         end:
-          offset: 39948
+          offset: 40613
           line: 580
           column: 718
     - pointer: "/validation_rules/2"
       rule_id: "validate_completion"
       identity_kind: "explicit"
-      unit_id: "normative_38747"
+      unit_id: "normative_39412"
       source_span:
         start:
-          offset: 39949
+          offset: 40614
           line: 581
           column: 1
         end:
-          offset: 40270
+          offset: 40935
           line: 581
           column: 322
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_39412"
+      source_span:
+        start:
+          offset: 40936
+          line: 582
+          column: 1
+        end:
+          offset: 41106
+          line: 582
+          column: 171
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1133,14 +1151,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38747"
+      unit_id: "normative_39412"
       source_span:
         start:
-          offset: 38747
+          offset: 39412
           line: 575
           column: 1
         end:
-          offset: 38769
+          offset: 39434
           line: 575
           column: 23
 projection_metadata:
@@ -1150,5 +1168,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f484a3023c78a5654d2a9e84201ab09f1dad53996263c4bc44519f79ac777f81"
-  generated_content_sha256: "sha256:1f342ef788a67834574d119609f46e3db05248357456625dd0de373e598de7ac"
+    sha256: "sha256:02c2479d5ce0d90b1ebdf4e6dfa8469a9c5444cff576a25a3981c04257696065"
+  generated_content_sha256: "sha256:2a3f803f86e865b9c910b5422d30187d209f56ff0135872b9e45ea81c7e68c6d"

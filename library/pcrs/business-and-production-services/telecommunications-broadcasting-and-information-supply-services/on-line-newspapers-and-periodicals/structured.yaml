@@ -1744,8 +1744,8 @@ dataset_production:
       process_id: "facilities"
       flow_role: "backup fuel and emissions"
       record_type: "fuel stock, generator meter and stack/carbon evidence"
-      raw_fields: "opening/receipts/closing/external transfers; diesel kg; generated electricity boundary; fossil carbon fraction/oxidation or measured stack kg; share"
-      collection_method: "Reconcile all stock transfers and measured use, no assumed emission/carbon fractions. Generated electricity is not added again as purchased supply"
+      raw_fields: "opening/receipts/closing/external transfers; diesel kg; generated electricity boundary; fossil carbon fraction/oxidation or measured stack kg; share Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence."
+      collection_method: "Reconcile all stock transfers and measured use, no assumed emission/carbon fractions. Generated electricity is not added again as purchased supply Reconcile source-specific releases with the net total on the same boundary."
       unit: "kg; kWh"
       frequency: "each fuel/use event and W balance"
       temporal_coverage: "Complete profile-specific resource windows: eligible W entitlement intervals, full single-grant term, W-only period throughput or matched all-period event cohort; explicit sampling/gaps"
@@ -1836,7 +1836,7 @@ dataset_production:
         - itu-l1410-2024
     - id: calc_utilities
       applies_to: "backup_diesel; combustion_co2"
-      rule: "Fuel use=opening+external receipts-closing-external transfers, reconciled to actual generator use. Diesel input=fuel use×one share/D. FossilCO2=(measured stack kg OR fuel kg×evidenced fossil-carbon mass fraction×evidenced oxidation fraction×44/12)×one share/D; choose one method.44/12 follows CO2/C molecular-mass balance, not a sourced ITU default emission factor. Other actual combustion pollutants require separate cards/evidence. No fuel-plus-purchased-generated-electricity overlap."
+      rule: "Fuel use=opening+external receipts-closing-external transfers, reconciled to actual generator use. Diesel input=fuel use×one share/D. FossilCO2=(measured stack kg OR fuel kg×evidenced fossil-carbon mass fraction×evidenced oxidation fraction×44/12)×one share/D; choose one method.44/12 follows CO2/C molecular-mass balance, not a sourced ITU default emission factor. Other actual combustion pollutants require separate cards/evidence. No fuel-plus-purchased-generated-electricity overlap. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
       inputs:
         - cp_utilities
         - cp_function
@@ -1903,6 +1903,11 @@ validation_rules:
     rule: "Comparisons require matched profile, title/content scope, quality, term/version/rights, endpoint, usage scenario and lifecycle. No universal kWh/GB, request-to-reading or automatic avoided-print/recycling credit. Report incomplete supplier/content/receipt/retirement and UUID gaps. A mechanical PCR check is not TIDAS validation, scientific approval, authentication or permission to publish."
     source_ids:
       - itu-l1410-2024
+  - rule_id: verify_fossil_origin
+    applies_to: "combustion_co2"
+    rule: "Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids:
+      - itu-l1410-2024
 published_dataset_profile:
   dataset_role: "Attributional recurring online publication service for one declared profile"
   downstream_use: "secondary_dataset; background_dataset"
@@ -1934,7 +1939,7 @@ data_sources:
     used_for: "Chemical stock/transfer record principles only; complete site and water-component balance are authored application, no default leakage/GWP factor"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e700baacb2e999997997023c5fd47a84b455107b7291c5b6dff6471de20b291b"
+  source_sha256: "sha256:7373af2585f9c88c0d5d3a8d4c0d55eea8dfef1bd21406570c6494a5d1c339e1"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_10683"
@@ -2033,18 +2038,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_103829"
+    - unit_id: "normative_104494"
       family: "validation"
       span:
         start:
-          offset: 103829
+          offset: 104494
           line: 1339
           column: 1
         end:
-          offset: 106708
-          line: 1349
+          offset: 107548
+          line: 1350
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | reference and profiles | Require1Item(s) reference with one selected normative profile, all qualifiers, matched positive finite D and window/cohort. Count property does not validate a generic hosting/telecom flow as this publication. Check subscription valid-interval unions and actual term denominators; single-sale accepted grants and coherent full-term support; event delivery completeness/unique-recipient policies. No heterogeneous sum, duplicate session, parent-plus-portion or unknown receipt promoted to complete. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `validate_finite` | all calculations | All raw physical quantities finite nonnegative, all shares/composition/carbon/oxidation/fate fractions finite[0,1]; allocation totals reconcile across every beneficiary. D, every actual W/year/month/term duration, calendar useful life, measured density, kg/Item(s) or kg/m bridge, allocation-weight sum and every other divisor must be finite strictly positive. Missing/nonfinite/zero-negative denominators and unsupported conversion fail or remain explicit review; no default ones/zeros or pass. | `itu-l1410-2024` |\n| `validate_lifecycle` | content, supplier, asset and material accounts | Require one declared event temporal mode and coherent all-period cohort versus same-W partial-ratio resources; original/incremental B_c must retain actual historical production dates/meters/calendar assets before reuse allocation, without present-W clipping/double amortization. Reconcile pre-request/inter-event/cache/idle pools across complete, unfinished/future and other beneficiaries with residuals explicit. Require content/reuse evidence, complete provider scope and no package/constituent duplication. Keep failed/idle/cache work numerator separate from completed output. Match observed capital calendar T/L and measured native EOL mass bridges/mode; distinguish real W maintenance from initial deployment and recovery. Verify water-component versus solution, vapour/drift and receiving media, waste-treatment transfer, and whole R134a stocks/external batches with internal cancellation, no equipment-LCI factory-charge plus bulk-purchase duplication or equipment-export plus recovered-bulk duplication. Unknown/negative/unclosed accounts do not pass. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n| `validate_claims` | comparisons and status | Comparisons require matched profile, title/content scope, quality, term/version/rights, endpoint, usage scenario and lifecycle. No universal kWh/GB, request-to-reading or automatic avoided-print/recycling credit. Report incomplete supplier/content/receipt/retirement and UUID gaps. A mechanical PCR check is not TIDAS validation, scientific approval, authentication or permission to publish. | `itu-l1410-2024` |\n\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | reference and profiles | Require1Item(s) reference with one selected normative profile, all qualifiers, matched positive finite D and window/cohort. Count property does not validate a generic hosting/telecom flow as this publication. Check subscription valid-interval unions and actual term denominators; single-sale accepted grants and coherent full-term support; event delivery completeness/unique-recipient policies. No heterogeneous sum, duplicate session, parent-plus-portion or unknown receipt promoted to complete. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `validate_finite` | all calculations | All raw physical quantities finite nonnegative, all shares/composition/carbon/oxidation/fate fractions finite[0,1]; allocation totals reconcile across every beneficiary. D, every actual W/year/month/term duration, calendar useful life, measured density, kg/Item(s) or kg/m bridge, allocation-weight sum and every other divisor must be finite strictly positive. Missing/nonfinite/zero-negative denominators and unsupported conversion fail or remain explicit review; no default ones/zeros or pass. | `itu-l1410-2024` |\n| `validate_lifecycle` | content, supplier, asset and material accounts | Require one declared event temporal mode and coherent all-period cohort versus same-W partial-ratio resources; original/incremental B_c must retain actual historical production dates/meters/calendar assets before reuse allocation, without present-W clipping/double amortization. Reconcile pre-request/inter-event/cache/idle pools across complete, unfinished/future and other beneficiaries with residuals explicit. Require content/reuse evidence, complete provider scope and no package/constituent duplication. Keep failed/idle/cache work numerator separate from completed output. Match observed capital calendar T/L and measured native EOL mass bridges/mode; distinguish real W maintenance from initial deployment and recovery. Verify water-component versus solution, vapour/drift and receiving media, waste-treatment transfer, and whole R134a stocks/external batches with internal cancellation, no equipment-LCI factory-charge plus bulk-purchase duplication or equipment-export plus recovered-bulk duplication. Unknown/negative/unclosed accounts do not pass. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n| `validate_claims` | comparisons and status | Comparisons require matched profile, title/content scope, quality, term/version/rights, endpoint, usage scenario and lifecycle. No universal kWh/GB, request-to-reading or automatic avoided-print/recycling credit. Report incomplete supplier/content/receipt/retirement and UUID gaps. A mechanical PCR check is not TIDAS validation, scientific approval, authentication or permission to publish. | `itu-l1410-2024` |\n| verify_fossil_origin | combustion_co2 | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | `itu-l1410-2024` |\n\n\n"
       headings:
         - kind: "heading"
           span:
@@ -2061,11 +2066,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 103829
+              offset: 104494
               line: 1339
               column: 1
             end:
-              offset: 103851
+              offset: 104516
               line: 1339
               column: 23
           text: "## 9. Validation Rules"
@@ -2202,55 +2207,68 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_function"
       identity_kind: "explicit"
-      unit_id: "normative_103829"
+      unit_id: "normative_104494"
       source_span:
         start:
-          offset: 103924
+          offset: 104589
           line: 1343
           column: 1
         end:
-          offset: 104508
+          offset: 105173
           line: 1343
           column: 585
     - pointer: "/validation_rules/1"
       rule_id: "validate_finite"
       identity_kind: "explicit"
-      unit_id: "normative_103829"
+      unit_id: "normative_104494"
       source_span:
         start:
-          offset: 104509
+          offset: 105174
           line: 1344
           column: 1
         end:
-          offset: 105066
+          offset: 105731
           line: 1344
           column: 558
     - pointer: "/validation_rules/2"
       rule_id: "validate_lifecycle"
       identity_kind: "explicit"
-      unit_id: "normative_103829"
+      unit_id: "normative_104494"
       source_span:
         start:
-          offset: 105067
+          offset: 105732
           line: 1345
           column: 1
         end:
-          offset: 106245
+          offset: 106910
           line: 1345
           column: 1179
     - pointer: "/validation_rules/3"
       rule_id: "validate_claims"
       identity_kind: "explicit"
-      unit_id: "normative_103829"
+      unit_id: "normative_104494"
       source_span:
         start:
-          offset: 106246
+          offset: 106911
           line: 1346
           column: 1
         end:
-          offset: 106705
+          offset: 107370
           line: 1346
           column: 460
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_104494"
+      source_span:
+        start:
+          offset: 107371
+          line: 1347
+          column: 1
+        end:
+          offset: 107545
+          line: 1347
+          column: 175
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -2290,14 +2308,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_103829"
+      unit_id: "normative_104494"
       source_span:
         start:
-          offset: 103829
+          offset: 104494
           line: 1339
           column: 1
         end:
-          offset: 103851
+          offset: 104516
           line: 1339
           column: 23
 projection_metadata:
@@ -2307,5 +2325,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e700baacb2e999997997023c5fd47a84b455107b7291c5b6dff6471de20b291b"
-  generated_content_sha256: "sha256:ec9f812db17c3e4b1f6396868bad38a271be7ea9e93272ea2020d6ab01e835cb"
+    sha256: "sha256:7373af2585f9c88c0d5d3a8d4c0d55eea8dfef1bd21406570c6494a5d1c339e1"
+  generated_content_sha256: "sha256:cee83c6eead187f7ba1f0fa202b45b19fa2add6fc7cb988cb61be8e618fd3da5"

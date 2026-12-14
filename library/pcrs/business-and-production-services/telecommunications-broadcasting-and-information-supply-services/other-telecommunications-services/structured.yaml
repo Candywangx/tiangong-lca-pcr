@@ -1798,8 +1798,8 @@ dataset_production:
       process_id: "utilities_retirement"
       flow_role: "transport, diesel and combustion"
       record_type: "work orders, stock and emissions records"
-      raw_fields: "job/route; vehicle-km; diesel opening/receipts/closing/transfers; fossil carbon/oxidation; measured stack CO2; share"
-      collection_method: "Reconcile odometers, installation/repair/calibration work and generator fuel balance; fuel carbon/oxidation requires actual evidence, not a PCR numeric default"
+      raw_fields: "job/route; vehicle-km; diesel opening/receipts/closing/transfers; fossil carbon/oxidation; measured stack CO2; share Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence."
+      collection_method: "Reconcile odometers, installation/repair/calibration work and generator fuel balance; fuel carbon/oxidation requires actual evidence, not a PCR numeric default Reconcile source-specific releases with the net total on the same boundary."
       unit: "vehicle-km; kg"
       frequency: "each event and annual balance"
       temporal_coverage: "complete declared observation year and disclosed representative sampling"
@@ -1927,7 +1927,7 @@ dataset_production:
         - itu-l1410-2024
     - id: calc_carbon
       applies_to: "fossil_co2"
-      rule: "Fossil CO2 per reference flow = diesel consumed × evidenced fossil carbon mass fraction × evidenced oxidation fraction ×44/12 × attributable share / D, or measured attributable stack CO2 / D. 44/12 is the PCR carbon mass-balance derivation from nominal CO2/C molar masses, not a fuel emission factor supplied by ITU."
+      rule: "Fossil CO2 per reference flow = diesel consumed × evidenced fossil carbon mass fraction × evidenced oxidation fraction ×44/12 × attributable share / D, or measured attributable stack CO2 / D. 44/12 is the PCR carbon mass-balance derivation from nominal CO2/C molar masses, not a fuel emission factor supplied by ITU. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation."
       inputs:
         - cp_maintenance
         - cp_service
@@ -1988,6 +1988,12 @@ validation_rules:
     source_ids:
       - ietf-rfc5438
       - itu-l1410-2024
+  - rule_id: verify_fossil_origin
+    applies_to: "fossil_co2"
+    rule: "Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids:
+      - ietf-rfc5438
+      - itu-l1410-2024
 published_dataset_profile:
   dataset_role: "Attributional inventory for one explicitly named other-telecommunications functional profile"
   downstream_use: "secondary_dataset; background_dataset"
@@ -2023,7 +2029,7 @@ data_sources:
     used_for: "Refrigerant inventory/stock/transfer principles; no default leak or GWP factors. Water balance is authored conservation, not an EPA equation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ef02dafc4295e0c68dfcf42532db6cdbffb338cd88a30287d35225f29a69db39"
+  source_sha256: "sha256:19803c76fa4ee9c81b3b7a915fc09bae982c1f92bbdde034f9d89e8098ba8a9c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8597"
@@ -2122,18 +2128,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_105304"
+    - unit_id: "normative_105969"
       family: "validation"
       span:
         start:
-          offset: 105304
+          offset: 105969
           line: 1412
           column: 1
         end:
-          offset: 107434
-          line: 1420
+          offset: 108286
+          line: 1421
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | other_telecom_service | Require exactly one profile/entity definition, all qualifiers and one1 serviceyear reference output. Reject mixed profile denominators, unexplained agency/resale role or absent specialised-station/application route. D, actual year days, every calendar life, all allocation-weight totals, conversion densities and every other divisor must be finite and strictly positive; missing/nonfinite/zero or negative values fail or remain explicitly pending review, never default/pass. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `validate_accounting` | physical, supplier and utility accounting | Raw physical quantities must be finite/nonnegative; shares, carbon/oxidation fractions and each liquid water mass fraction finite in[0,1], with reconciled service shares summing to one for each resource. Preserve reserved zero-use inputs, single share/normalization, non-overlapping provider/owned assets, kg water/chemical balances and measured item-to-kg retirement. Unclosed/negative balances and missing measurements do not pass. No duplicate internal refrigerant recovery or waste-versus-elementary discharge typing. Distinguish usable refrigerant product returns from waste batches, solution mass from water-component mass, liquid drift from vapour, and hosted-provider from embedded owned energy/capital. D requires same-entity same-quality interval unions and must retain contract-valid idle/outage without duplicate parallel sessions. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n| `validate_claims` | delivery and reuse claims | Notification success needs evidenced state, not just submitted/accepted count. Supplementary per-activity denominators must be positive finite and functional-profile consistent; zero-activity annual services have no per-activity average. Missing upstream space/network stages, identities and scientific decisions remain disclosed. A PCR check is not TIDAS schema approval or proof that different profile-years are comparable. | `ietf-rfc5438`; `itu-l1410-2024` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | other_telecom_service | Require exactly one profile/entity definition, all qualifiers and one1 serviceyear reference output. Reject mixed profile denominators, unexplained agency/resale role or absent specialised-station/application route. D, actual year days, every calendar life, all allocation-weight totals, conversion densities and every other divisor must be finite and strictly positive; missing/nonfinite/zero or negative values fail or remain explicitly pending review, never default/pass. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `validate_accounting` | physical, supplier and utility accounting | Raw physical quantities must be finite/nonnegative; shares, carbon/oxidation fractions and each liquid water mass fraction finite in[0,1], with reconciled service shares summing to one for each resource. Preserve reserved zero-use inputs, single share/normalization, non-overlapping provider/owned assets, kg water/chemical balances and measured item-to-kg retirement. Unclosed/negative balances and missing measurements do not pass. No duplicate internal refrigerant recovery or waste-versus-elementary discharge typing. Distinguish usable refrigerant product returns from waste batches, solution mass from water-component mass, liquid drift from vapour, and hosted-provider from embedded owned energy/capital. D requires same-entity same-quality interval unions and must retain contract-valid idle/outage without duplicate parallel sessions. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n| `validate_claims` | delivery and reuse claims | Notification success needs evidenced state, not just submitted/accepted count. Supplementary per-activity denominators must be positive finite and functional-profile consistent; zero-activity annual services have no per-activity average. Missing upstream space/network stages, identities and scientific decisions remain disclosed. A PCR check is not TIDAS schema approval or proof that different profile-years are comparable. | `ietf-rfc5438`; `itu-l1410-2024` |\n| verify_fossil_origin | fossil_co2 | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | `ietf-rfc5438`; `itu-l1410-2024` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -2150,11 +2156,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 105304
+              offset: 105969
               line: 1412
               column: 1
             end:
-              offset: 105326
+              offset: 105991
               line: 1412
               column: 23
           text: "## 9. Validation Rules"
@@ -2356,42 +2362,55 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_function"
       identity_kind: "explicit"
-      unit_id: "normative_105304"
+      unit_id: "normative_105969"
       source_span:
         start:
-          offset: 105399
+          offset: 106064
           line: 1416
           column: 1
         end:
-          offset: 105960
+          offset: 106625
           line: 1416
           column: 562
     - pointer: "/validation_rules/1"
       rule_id: "validate_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_105304"
+      unit_id: "normative_105969"
       source_span:
         start:
-          offset: 105961
+          offset: 106626
           line: 1417
           column: 1
         end:
-          offset: 106919
+          offset: 107584
           line: 1417
           column: 959
     - pointer: "/validation_rules/2"
       rule_id: "validate_claims"
       identity_kind: "explicit"
-      unit_id: "normative_105304"
+      unit_id: "normative_105969"
       source_span:
         start:
-          offset: 106920
+          offset: 107585
           line: 1418
           column: 1
         end:
-          offset: 107432
+          offset: 108097
           line: 1418
           column: 513
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_105969"
+      source_span:
+        start:
+          offset: 108098
+          line: 1419
+          column: 1
+        end:
+          offset: 108284
+          line: 1419
+          column: 187
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -2431,14 +2450,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_105304"
+      unit_id: "normative_105969"
       source_span:
         start:
-          offset: 105304
+          offset: 105969
           line: 1412
           column: 1
         end:
-          offset: 105326
+          offset: 105991
           line: 1412
           column: 23
 projection_metadata:
@@ -2448,5 +2467,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ef02dafc4295e0c68dfcf42532db6cdbffb338cd88a30287d35225f29a69db39"
-  generated_content_sha256: "sha256:2e96d98a48fa342102692aff62a12b3cb540ada46b1e7b41690962c50795067d"
+    sha256: "sha256:19803c76fa4ee9c81b3b7a915fc09bae982c1f92bbdde034f9d89e8098ba8a9c"
+  generated_content_sha256: "sha256:f382b4b757bebb8793d57f91d866ed769e2dee4f20be33cdecd0d0640f50da3a"
