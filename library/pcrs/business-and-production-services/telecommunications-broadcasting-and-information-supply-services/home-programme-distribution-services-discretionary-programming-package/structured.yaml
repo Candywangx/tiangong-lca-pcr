@@ -1317,11 +1317,11 @@ dataset_production:
       aggregation_rule: "per declared reference flow"
       quality_evidence: "Calibrated records, source/coverage/terminal-state checks and complete all-use reconciliation; unsupported entries remain unresolved"
     - protocol_id: cp_refrigerant
-      process_id: "operations"
+      process_id: "operations_capital"
       flow_role: "Each actual refrigerant species"
       record_type: "Equipment/bulk stock, charge, recovery and release record"
-      raw_fields: "species; opening/closing bulk/charge; factory precharge in/out; makeup; transfers; charged exit; extracted bulk; releases; compartment"
-      collection_method: "Calculation links: calc_balances; calc_pool. Reconcile measured or evidenced species mass at equipment and site boundaries; retain unauthorized/accidental releases. Attribution procedure: Apply calc_balances with internal transfers cancelling and no double output/purchase"
+      raw_fields: "species; opening/closing bulk/charge; factory precharge in/out; makeup; transfers; charged exit; extracted bulk; releases; compartment Equipment ID, recovery lot, handoff time, recipient and mass by route."
+      collection_method: "Calculation links: calc_balances; calc_pool. Reconcile measured or evidenced species mass at equipment and site boundaries; retain unauthorized/accidental releases. Attribution procedure: Apply calc_balances with internal transfers cancelling and no double output/purchase Link operations and capital by one handoff ID. Post extracted product sent for reclamation once as recovered_r134a in capital, excluding charge in departing equipment, waste and on-site recharge."
       unit: "kg"
       frequency: "Each service/charge/transfer/exit/release"
       temporal_coverage: "Complete actual stock window with historical precharge boundary"
@@ -1550,7 +1550,7 @@ data_sources:
     used_for: "Dated upstream programme production resource/measurement checklist only; explicitly excludes broadcast/distribution and supplies no universal resource factors"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:89849fe3137cda04b7fb3035befb44252698d53259f7e15622b550d529c888a9"
+  source_sha256: "sha256:2291dfc9152873ddd99ef5194e617f23b303c4ca0dc6001448f4b567f28b08af"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6774"
@@ -1649,15 +1649,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_98821"
+    - unit_id: "normative_99097"
       family: "validation"
       span:
         start:
-          offset: 98821
+          offset: 99097
           line: 1152
           column: 1
         end:
-          offset: 101220
+          offset: 101496
           line: 1158
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validation_discretionary | All declared discretionary periods and foreground exchanges | Reject an incomplete reference signature, purchased/future entitlement masquerading as actual supply, unmatched outage/rights/support closure, heterogeneous period aggregation, a failed/partial period counted as a full success, or zero-burden inference from N_K=0/zero viewing. For complete-cohort claims, require every member's real terminal state plus matched complete resource calendars; unknown states and cutoff-only closure fail. Validate every inventory card's atomic identity and actual applicability, common bases, complete all-use denominators, historical resource/beneficiary bridges, asset intersections, actual mass conversions, supplier overlap removal, stock/release balances and optional viewing boundary. Water must close in component-water kg using evidenced native mass or volume/density and water fraction once, preserving full native tap/wastewater exchanges and separately tracking all carrier-water stocks/transfers. Food/material/product/waste-bound water and unknown residuals are not evaporation; only actual evidenced water vapour to the actual air compartment is. Unknown composition/quantity/compartment or unclosed balance requires unresolved/manual review and blocks the affected complete claim, never a fabricated vapour, zero or freshwater substitute. Check metadata-only/DVB evidence is not used to assert fulfilment or conformity. Missing material resources, identities, unit support or quantities remain explicit review gaps and block the corresponding completeness claim. Numeric gate: relevant raw quantities, masses, stocks and durations must be finite nonnegative; every actually used N_K (or N_K,Y), L, all-use allocation denominator, density and unit-conversion factor must be finite strictly positive. Every fraction must be finite in [0,1], with complete conserved partitions. An empty held-window intersection may have zero duration. Unknown/nonfinite/negative inputs, unsupported units or unclosed balances require unresolved/manual review and block the affected unit intensity/completeness; no invented substitute values. N_K=0 retains resource totals but provides no unit intensity. | un-home-discretionary-package-2025; itu-ict-lifecycle-2024; etsi-dvb-si-2025 |\n\n"
@@ -1677,11 +1677,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 98821
+              offset: 99097
               line: 1152
               column: 1
             end:
-              offset: 98843
+              offset: 99119
               line: 1152
               column: 23
           text: "## 9. Validation Rules"
@@ -1831,14 +1831,14 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_discretionary"
       identity_kind: "explicit"
-      unit_id: "normative_98821"
+      unit_id: "normative_99097"
       source_span:
         start:
-          offset: 98916
+          offset: 99192
           line: 1156
           column: 1
         end:
-          offset: 101218
+          offset: 101494
           line: 1156
           column: 2303
   diagnostics:
@@ -1880,14 +1880,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_98821"
+      unit_id: "normative_99097"
       source_span:
         start:
-          offset: 98821
+          offset: 99097
           line: 1152
           column: 1
         end:
-          offset: 98843
+          offset: 99119
           line: 1152
           column: 23
 projection_metadata:
@@ -1897,5 +1897,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:89849fe3137cda04b7fb3035befb44252698d53259f7e15622b550d529c888a9"
-  generated_content_sha256: "sha256:54ac2313788467735a7c8c421e1c8cda529d172a34b9a3edc04980e5333f8b40"
+    sha256: "sha256:2291dfc9152873ddd99ef5194e617f23b303c4ca0dc6001448f4b567f28b08af"
+  generated_content_sha256: "sha256:36c95ba4ab7497bb7e42ed2c2bbedbf2d66b5374db3a407fa656a7ca8809a70d"
