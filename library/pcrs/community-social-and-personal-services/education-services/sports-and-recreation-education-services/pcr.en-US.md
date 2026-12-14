@@ -129,6 +129,15 @@ Measure water from a verified potable supply used to replenish this basin. Separ
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `basin_water_period_balance`
 - Sources: `ymcanyc-adult-swim`, `nyc-bathing-health-code`
+- Range: Fresh make-up branch attribution check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m3/m3
+  - Basis: verified lesson share of potable make-up water exclusive of first fill and separate shower use divided by independently measured positive fresh make-up volume on the matching basin circuit and dates, free of internal recirculation. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Potable water supplied for first fill of the pool basin (`pool_potable_first_fill_water`)
 
@@ -159,6 +168,14 @@ Use for actual observed showers directly associated with taught users where mate
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `basin_water_period_balance`
 - Sources: `nyc-bathing-health-code`, `eu-pef-2021`
+- Range: Provisional occupied single shower flow screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 5
+  - Upper: 20
+  - Unit: L/shower-minute
+  - Basis: one observed water-on minute from a single standard shower fitting. Provisional 5–20 L/min spans low-flow to unrestricted fixtures. Apply to actual attributable flow-on times only, excluding adjacent fixtures, recirculation and water left running for cleaning.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 #### Outputs
 
@@ -178,6 +195,15 @@ Enable only for actual filter backwashing and verify physical volume and treatme
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `basin_water_period_balance`
 - Sources: `nyc-bathing-health-code`, `eu-pef-2021`
+- Range: NYC verified sand-filter backwash operating option
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 12
+  - Upper: 15
+  - Unit: US gal/(min·ft2)
+  - Basis: per running minute and square foot of verified sand-filter area during actual backwash under NYC Health Code §165.29(f)(1)(C), where the facility follows that band rather than the alternative manufacturer design rate. Multiply observed backwash rate, active filter area and actual duration, convert US gallons to m3 and check the discharge balance.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `nyc-bathing-health-code`
 
 ###### Wastewater from lesson-related showers (`lesson_shower_wastewater`)
 
@@ -193,6 +219,15 @@ Use measured or reconciled discharge from verified lesson-associated shower usag
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `basin_water_period_balance`
 - Sources: `nyc-bathing-health-code`, `eu-pef-2021`
+- Range: Matched sanitary shower outlet balance check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m3/m3
+  - Basis: verified shower-only sanitary discharge from actual lesson shower use divided by positive measured shower water supplied to the matching exclusive drain catchment and interval including separately measured cold and hot streams, conditional on no extra inflow or stock release. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Basin heat, circulation and indoor hall operation (`thermal_and_circulation_operation`)
 
@@ -214,6 +249,14 @@ Record actual net heat at the basin boundary or match interval flow and temperat
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `pool_heat_metering`
 - Sources: `ymcanyc-adult-swim`, `nyc-bathing-health-code`, `eu-pef-2021`
+- Range: Provisional clean-water heat-meter coefficient screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 4.12
+  - Upper: 4.21
+  - Unit: MJ/(m3·K)
+  - Basis: per cubic metre and kelvin for verified non-glycol clean water at about 10–45 °C. The provisional water density band 990–1000 kg/m3 times heat capacity 4.17–4.20 kJ/(kg·K), expressed in MJ, gives approximately 4.13–4.20. Use measured delivered heat, or actual loop water properties and synchronized temperature difference and flow.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Grid electricity for the pool recirculation pump (`pool_recirculation_grid_electricity`)
 
@@ -229,6 +272,15 @@ Include verified pump circuit electricity at actual operating loads. Assign nece
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `pool_power_and_hall`
 - Sources: `nyc-bathing-health-code`, `eu-pef-2021`
+- Range: Verified circulation electrical circuit check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: eligible lesson recirculation electricity attributed to a measured basin or common pump channel divided by independently metered matched pump circuit electricity over the same actual circulation interval across all served basins and users. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Electricity for pool hall dehumidification (`pool_hall_dehumidifier_electricity`)
 
@@ -359,5 +411,5 @@ Collect inventory for the verified YMCA branch and basin serving the lesson. Use
 | `ymcanyc-adult-swim` | official_guidance | [YMCA of Greater New York Adult Swim Lessons](https://ymcanyc.org/programs/swimming-ymca/swim-lessons/adult-swim-lessons), Adult Swim Lessons, Stages 1–6 overview and individual stage details | Published coached adult class structure, location-dependent duration and the progression stages. No branch utility quantities or actual attendance. |
 | `ymcanyc-aquatics-2024` | official_guidance | [YMCA of Greater New York Aquatics Center for Excellence 2024 results](https://ymcanyc.org/sites/default/files/2025-03/YGNY24_Aquatics_Center.pdf), PDF p. 1, The Y’s Impact in 2024 | Institution’s record of actual adult swim lessons as provider activity. Not a denominator or site record. |
 | `ymcanyc-community-2024` | official_guidance | [YMCA of Greater New York 2024 Community Benefit report](https://ymcanyc.org/sites/default/files/2025-03/2024_Community_BenefitAO_FINAL.pdf), PDF p. 2, Teaching New Yorkers to Swim; Training Lifeguards | Cross-checks the repeated adult lesson count and distinguishes participants, youth, school and lifeguard services. |
-| `nyc-bathing-health-code` | official_guidance | [New York City Health Code Article 165, Bathing Establishments](https://home4.nyc.gov/assets/doh/downloads/pdf/about/healthcode/health-code-article165.pdf), §§165.29, 165.31, 165.33 and 165.39, PDF pp. 20–24 | Circulation, product handling, water and waste separation and pool operating records as contextual boundaries. No branch equipment, recipe, operational limit or measured foreground assumption. |
+| `nyc-bathing-health-code` | official_guidance | [New York City Health Code Article 165, Bathing Establishments](https://home4.nyc.gov/assets/doh/downloads/pdf/about/healthcode/health-code-article165.pdf), §§165.29, 165.31, 165.33 and 165.39, PDF pp. 20–24 | Records and operating conditions for circulation, water supply and waste separation. §165.29(f)(1)(C), PDF p. 21, gives the sand-filter backwash flow band or the manufacturer design alternative. Verify the installed equipment, selected operating basis and actual foreground values. |
 | `eu-pef-2021` | official_guidance | [European Commission Recommendation 2021/2279 PEF method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), Annex I PDF pp. 59 and 87 | General capital relevance and physical allocation principles, not swimming pool defaults. |

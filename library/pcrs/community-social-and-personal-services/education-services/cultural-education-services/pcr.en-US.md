@@ -130,6 +130,15 @@ Measure actual as-received clay grade, mass and moisture or supported dry solids
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_studio_stock`
 - Sources: `gardiner-single-class`, `gardiner-studio-policies`
+- Range: Gardiner Single Class clay allowance check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 2.5
+  - Unit: kg
+  - Basis: as-supplied new clay issued to one participant during one Single Class governed by the cited 2.5 kg use allowance. Zero is possible where instruction uses a prior piece or reclaimed clay. Weigh actual issue and separate returns and reclaimed clay.
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `gardiner-studio-policies`
 
 ###### Commercial brushing glaze supplied for eligible studio instruction (`commercial_brushing_glaze`)
 
@@ -160,6 +169,15 @@ Use recorded extra work and cleanup water attributable to the declared service, 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_studio_stock`
 - Sources: `gardiner-studio-policies`, `eu-pef-2021`
+- Range: Matched ceramics studio water supply check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m3/m3
+  - Basis: actual class-attributed potable workshop or cleaning water divided by positive independently metered fresh potable water in the same workshop supply branches and prep-through-cleanup interval. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Included firing and handling of eligible pieces (`included_kiln_cycle`)
 
@@ -181,6 +199,15 @@ Activate only if an electric kiln is actually used. Measure the whole relevant r
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_firing`
 - Sources: `gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021`
+- Range: Full kiln cycle attribution check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: part of the independently metered grid electricity allocated to verified pieces from the eligible class for the recorded kiln charge divided by total actual grid electricity of that same full kiln cycle including warm-up, measured soak and covered idle for all pieces and origins. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Tracked educational pieces, return and disposal (`piece_and_waste_fates`)
 
@@ -234,6 +261,15 @@ Use only documented waste after separately accounting for clay returned to stock
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_fates`
 - Sources: `gardiner-studio-policies`, `eu-pef-2021`
+- Range: Unfired clay dry-solids conservation check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: dry solids in verified discarded unfired clay before adding other workshop waste divided by dry solids in the complete matching as-supplied and reclaimed clay stocks available to that class batch, including verified carry-ins. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Separated discarded fired earthenware from studio activity (`discarded_fired_earthenware`)
 
@@ -264,6 +300,15 @@ Record actual separately collected residue, physical form, identified contaminat
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_fates`
 - Sources: `gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021`
+- Range: Segregated glaze-solids stock check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: dry solids in documented separately collected glaze waste from the actual session divided by matching documented dry glaze solids available from opening stock, actual issue and additions for that session. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Ceramics studio washwater delivered to a verified sewer route (`sewered_studio_washwater`)
 
@@ -300,6 +345,15 @@ Use documented studio meter scope. Separate actual lighting, applicable ventilat
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site`
 - Sources: `gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021`
+- Range: Studio operation residual after kiln metering
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: shared load attributable to the eligible clay studio session excluding separately recorded kiln electricity divided by matched independently metered studio grid pool minus the disjoint meter or supplier kWh for separately modelled included cycles and unrelated facilities. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Long-lived studio and kiln assets (`studio_asset_life`)
 
@@ -395,5 +449,5 @@ Activate each discrete exchange from actual classroom, kiln, studio and custody 
 | `unsd-cpc-92911` | official_guidance | [United Nations Statistics Division, CPC Version 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), June 2025, PDF pp. 504–505 | Art instruction and exclusion for professional qualification-oriented formal instruction |
 | `gardiner-annual-2024` | official_guidance | [Gardiner Museum, 2024 Annual Report](https://www.gardinermuseum.on.ca/wp-content/uploads/2024-Annual-Report-FINAL.pdf), PDF p. 23, Adult Clay Classes and Drop-In Classes | Operation of broader two-hour class family with only aggregate participation |
 | `gardiner-single-class` | official_guidance | [Gardiner Museum, Single Class: Hand Building & Glazing](https://www.gardinermuseum.on.ca/single-class-hand-building-glazing/), Class description, age and accompaniment, included firing, glazing and pickup | Named two-hour instructor-led class, published 14+ minimum and ticketed adult accompaniment under age 18, allowed learning modes, one included firing entitlement, extra work, and the two-month follow-up booking and retained-piece conditions |
-| `gardiner-studio-policies` | official_guidance | [Gardiner Museum, Museum Policies](https://www.gardinermuseum.on.ca/the-museum/policies/), Clay Studio Policies and Additional Policies for Single Classes | Studio setup and cleanup, the two-month glazing deadline and continuous custody for prior pieces, piece labelling, reclaim and the unfired take-home option |
+| `gardiner-studio-policies` | official_guidance | [Gardiner Museum, Museum Policies](https://www.gardinermuseum.on.ca/the-museum/policies/), Clay Studio Policies and Additional Policies for Single Classes | Studio setup and cleanup, the two-month glazing deadline and continuous custody for prior pieces, piece labelling, reclaim and the unfired take-home option. The cited Single Class policy limits clay use to 2.5 kg per participant per class. |
 | `eu-pef-2021` | official_guidance | [European Commission Recommendation (EU) 2021/2279, PEF Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§4.4.4 and 4.5, PDF pp. 59 and 87 | Generic conditional relevance of capital and physical allocation methodology |

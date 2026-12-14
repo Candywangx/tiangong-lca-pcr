@@ -97,9 +97,9 @@ Edinburgh College 2026 届记录在技术剧场与制作艺术 HND 下列出毕�
 
 ###### 技术作业用非涂布复印纸（`hnd_technical_print_paper`）
 
-制备纸质材料时采用实际打印、绘图或作品集凭据。公开门票或其他课程所用纸张库存单列。
+制备纸质材料时采用实际打印、绘图或作品集凭据。公开门票或其他课程所用纸张库存单列。仅对已核实未涂布复印纸按 kg 采用此标识，边界为造纸厂。记录实际纸种，供应数据未含运输时另行纳入运输。其他实质性印刷基材另计。
 
-- 选定流：技术作业用非涂布复印纸
+- 选定流：复印纸 `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - 流属性/单位：质量 / kg
 - 数量规则：每参考流所归属的实物量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -124,6 +124,14 @@ Edinburgh College 2026 届记录在技术剧场与制作艺术 HND 下列出毕�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_pathway`
 - 来源：`edinburgh-technical-arts-hnd`, `edinburgh-pass-venue`, `eu-pef-2021`
+- 数量范围：有功终端电耗暂定筛查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0.035
+  - 上限：0.5
+  - 单位：kWh/device-hour
+  - 基准：实际媒体或设计任务时段内，一台技术作业台式编辑终端及其内置或单台外置显示器每个实际市电有功设备小时。以暂定的 35–500 W 墙端功率带除以 1000。另列仅充电或待机时段，实际量使用计量电量。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 #### 输出
 
@@ -213,6 +221,15 @@ Edinburgh College 2026 届记录在技术剧场与制作艺术 HND 下列出毕�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_scenic_fate`
 - 来源：`theatre-green-book-v2`
+- 数量范围：布景胶合板边角料平衡核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：合格胶合板库存实测产生的边角料干质量除以尚未扣除留存和再用部件、同等级同批次实际可用于施工的期初及新发胶合板干质量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 符合范围制作产生的废液态布景涂料残余（`discarded_scenic_paint`）
 
@@ -228,6 +245,15 @@ Edinburgh College 2026 届记录在技术剧场与制作艺术 HND 下列出毕�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_scenic_fate`
 - 来源：`theatre-green-book-v2`
+- 数量范围：布景漆固体平衡核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：混合前已识别废弃涂料批次的干固体量除以实测期初及新发涂料与可归属施工的追加量中同产品的可用涂料固体量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ### 过程：音响、灯光及舞台技术运行（`technical_production`）
 
@@ -249,6 +275,15 @@ Edinburgh College 2026 届记录在技术剧场与制作艺术 HND 下列出毕�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_stage`
 - 来源：`edinburgh-technical-arts-hnd`, `edinburgh-pass-dance-festival`, `edinburgh-pass-venue`, `eu-pef-2021`
+- 数量范围：舞台灯光馈线对账核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：该电路内与实际指令关联的 HND 布置、运行及撤场灯光用电除以含其他演出角色及实测待机的同段独立灯光馈线电量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 舞台音响设备使用的电网电力（`stage_sound_grid_energy`）
 
@@ -264,6 +299,15 @@ Edinburgh College 2026 届记录在技术剧场与制作艺术 HND 下列出毕�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_stage`
 - 来源：`edinburgh-technical-arts-hnd`, `edinburgh-pass-dance-festival`, `edinburgh-pass-venue`, `eu-pef-2021`
+- 数量范围：舞台音响电路核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：实际排练与演出音响用电中分给 HND 技术训练的电量除以同一运行、布置和待机期间音响电路全体用户的独立计量电量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ### 过程：受监督实习及外部场馆技术学习（`industry_practice`）
 
@@ -321,6 +365,15 @@ Edinburgh College 2026 届记录在技术剧场与制作艺术 HND 下列出毕�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_site`
 - 来源：`edinburgh-pass-venue`, `eu-pef-2021`
+- 数量范围：PASS 共用场馆公用电力余量核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：识别独立舞台及租用等活动后分配给项目的共用场馆电量除以剔除独立灯光、音响和其他直接仪表范围后，同时段独立实测场馆池余量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### Granton 场馆服务用自来水（`shared_building_tap_water`）
 
@@ -336,6 +389,15 @@ Edinburgh College 2026 届记录在技术剧场与制作艺术 HND 下列出毕�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_site`
 - 来源：`edinburgh-pass-venue`, `eu-pef-2021`
+- 数量范围：PASS 进水账户分配核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：m3/m3
+  - 基准：从共用建筑供水分给项目的实际自来水量除以扣除独立供水流以后，同场址及区间同边界的正独立交付饮用水表量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 #### 输出
 
@@ -391,6 +453,15 @@ Edinburgh College 2026 届记录在技术剧场与制作艺术 HND 下列出毕�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_assets`
 - 来源：`edinburgh-pass-venue`, `edinburgh-technical-arts-hnd`, `eu-pef-2021`
+- 数量范围：调音台全寿命使用核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：desk-hour/desk-hour
+  - 基准：实际调音台资产可归属技术教学的运行小时除以同一台设备在教学、排练、租借及商业演出中有据的正全寿命运行小时。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 投入教学资产池的可回用布景框架（`reused_scenery_frame`）
 

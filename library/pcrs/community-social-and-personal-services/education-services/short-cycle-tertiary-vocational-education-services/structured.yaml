@@ -138,10 +138,12 @@ process_inventory:
       product:
         - row_id: hnd_technical_print_paper
           role: "Uncoated copy paper for technical assignments"
-          name: "Uncoated copy paper for technical assignments"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Use actual print, drawing or portfolio evidence where a paper version is prepared. Separate paper stock used for public tickets or other courses."
+          description: "Use actual print, drawing or portfolio evidence where a paper version is prepared. Separate paper stock used for public tickets or other courses. Apply the linked identity only to confirmed uncoated copy paper in kg at the paper plant boundary. Document the actual paper grade and include delivery separately when it is outside the supply dataset. Track any other material print substrate separately."
           amount:
             expression: "Attributable physical quantity per reference flow."
             value_mode: "foreground_record"
@@ -175,7 +177,15 @@ process_inventory:
                 - edinburgh-technical-arts-hnd
                 - edinburgh-pass-venue
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0.035"
+                upper: "0.5"
+                unit: "kWh/device-hour"
+                basis: "one measured active wall-powered hour of one technical coursework desktop editing terminal and its integral or single external monitor during actual media or design assignment, using a provisional 35–500 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       waste:
         []
       elementary:
@@ -297,7 +307,16 @@ process_inventory:
               collection_protocol_id: collect_scenic_fate
               source_ids:
                 - theatre-green-book-v2
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "measured offcut dry mass from verified eligible plywood stock divided by initial and newly issued same-grade and same-batch plywood dry mass available to the build, before subtracting retained and reused pieces. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: discarded_scenic_paint
           role: "Discarded liquid scenic paint residue from an eligible build"
           name: "Discarded liquid scenic paint residue from an eligible build"
@@ -316,7 +335,16 @@ process_inventory:
               collection_protocol_id: collect_scenic_fate
               source_ids:
                 - theatre-green-book-v2
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "dry solids of the identified discarded paint batch before waste mixing divided by same product paint solids available from measured opening and newly issued paint and additions attributable to the build. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       elementary:
         []
   - id: technical_production
@@ -344,7 +372,16 @@ process_inventory:
                 - edinburgh-pass-dance-festival
                 - edinburgh-pass-venue
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "verified HND lighting energy from cue-linked setup, running and strike in the circuit divided by same-interval independent active lighting feeder kWh including other show roles and measured standby. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: stage_sound_grid_energy
           role: "Grid electricity for stage sound equipment"
           name: "Grid electricity for stage sound equipment"
@@ -366,7 +403,16 @@ process_inventory:
                 - edinburgh-pass-dance-festival
                 - edinburgh-pass-venue
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "actual rehearsal and production sound kWh assigned to HND technical use divided by independently measured all-user electricity on the sound circuit for the same operating, setup and standby period. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       waste:
         []
       elementary:
@@ -457,7 +503,16 @@ process_inventory:
               source_ids:
                 - edinburgh-pass-venue
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "the verified programme share of shared venue electricity after identifying independent stage and hire activities divided by the same-interval independently metered venue pool residual after separate lighting, sound and other direct meter scopes. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: shared_building_tap_water
           role: "Potable tap water for Granton venue services"
           name: "Potable tap water for Granton venue services"
@@ -477,7 +532,16 @@ process_inventory:
               source_ids:
                 - edinburgh-pass-venue
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m3/m3"
+                basis: "observed programme tap-water uptake assigned from shared building supply divided by positive independently metered same-boundary potable delivery volume for the matched site and interval, after subtracting other independently supplied streams. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       waste:
         []
       elementary:
@@ -553,7 +617,16 @@ process_inventory:
                 - edinburgh-pass-venue
                 - edinburgh-technical-arts-hnd
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "desk-hour/desk-hour"
+                basis: "eligible technical programme sound-desk operating hours for the observed asset divided by positive full lifetime of documented operating hours of that same desk across teaching, rehearsals, hire and commercial productions. Calculate only for a matched positive pool after excluding meter overlap."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: reused_scenery_frame
           role: "Reusable scenery frame introduced to the teaching asset pool"
           name: "Reusable scenery frame introduced to the teaching asset pool"
@@ -873,7 +946,7 @@ data_sources:
     used_for: "Transport, conditional capital relevance and physical allocation. No technical theatre coefficients."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7d62799cea685c3c3073dde9172e8fc7be4bc4363822d52d49ddc0bc8b6f8972"
+  source_sha256: "sha256:d652cba2ca5027e5916bd6d465119f996441219c6fd33443ae56dd9c358b6042"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6712"
@@ -924,16 +997,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29506"
+    - unit_id: "normative_34330"
       family: "allocation"
       span:
         start:
-          offset: 29506
-          line: 433
+          offset: 34330
+          line: 504
           column: 1
         end:
-          offset: 33328
-          line: 443
+          offset: 38152
+          line: 514
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `partition_technical_events` | Shared crew, stage tasks and learners | Identify task purpose and actual provider before allocation. Assign directly traced studio work, material issue, supervision and stage cues to the appropriate service. Keep one physical lighting or sound event across all learner and artistic groups and assign individual participation separately. Document all production roles, accessible technical assignments, supporting departments and host operators. Allocate residual shared tasks only on a causal physical basis matched to actual contribution or supported capacity. | `edinburgh-technical-arts-hnd`, `edinburgh-pass-dance-festival`, `eu-pef-2021` |\n| `partition_stage_and_market` | Training practice, public production and independently sold service | Separate stand-alone rental, performing work, host employment and other externally supplied work orders. Only record a joint market output when the actual run or delivered technical service, the supplying party and contractual acceptance, transaction or venue handover are verified. Keep the output quantity on its own actual show or service basis. Where unavoidable shared events remain, split measured setup, rehearsal, performance, close and standby by metered equipment duty, specific stock, circuit runtime or a documented served zone basis appropriate to that exchange. Reconcile every partner and audience-serving use. A public presentation alone does not prove a sale. Material unsplit burdens block a complete education inventory. | `edinburgh-pass-venue`, `edinburgh-pass-dance-festival`, `theatre-green-book-v2`, `eu-pef-2021` |\n| `allocate_scene_returns` | Sets, scenic stock, held props and waste | Specify the physical material source and route of each set, prop and panel after strike. Separate return, continued reuse, storage for another event, actual external supply and documented waste. Trace acquisition and manufacture as one burden over actual and defensible forecast uses when the long-lived item is retained. Keep original cohort-only fabrication or practice consumables separately. Do not treat lending or return as new production or automatically award substitution credits. | `edinburgh-technical-arts-hnd`, `theatre-green-book-v2`, `eu-pef-2021` |\n| `allocate_common_room_loads` | Common venue utilities and reserve time | Deduct all directly assigned meter children from matched parent totals before allocation. Use actual served area-time for shared room ventilation or heat, documented electric load state for technical supply and end-use or applicable occupancy for water. Separate campus and external actual supply and include all production partners, hire users, actors, technicians, class groups, applicable seat-area uses and justified blank or idle periods. Report common standby once and residual unallocated load independently. | `edinburgh-pass-venue`, `theatre-green-book-v2`, `eu-pef-2021` |\n| `allocate_complete_use_life` | Owned and hired technical and venue assets | Screen material capital under the declared study method, then match assigned shares to the complete useful life of verified workshop, lighting, sound, IT or scenic and room assets. Include historical and appropriately documented future work by all operators, distinct training and commercial shows, hires, idle or reserve and continued uses. Record actual or supported lifetime, supplier coverage, maintenance, replacements and final treatment. Apply the same lifetime scope to direct and shared use. Separate the useful life from the ownership or rental period and avoid double counting with capital already covered by an actual service profile. | `edinburgh-pass-venue`, `theatre-green-book-v2`, `eu-pef-2021` |\n\n"
       headings:
@@ -952,12 +1025,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29506
-              line: 433
+              offset: 34330
+              line: 504
               column: 1
             end:
-              offset: 29546
-              line: 433
+              offset: 34370
+              line: 504
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -972,16 +1045,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46599"
+    - unit_id: "normative_51423"
       family: "validation"
       span:
         start:
-          offset: 46599
-          line: 475
+          offset: 51423
+          line: 546
           column: 1
         end:
-          offset: 48736
-          line: 484
+          offset: 53560
+          line: 555
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `check_hnd_route` | Education and market boundary | Require Edinburgh College full Year 1–2 Technical Theatre and Production Arts HND, SCQF 8 and ISCED 5, with actual programme delivery, placement and assessment. Reject HNC-only, top-up, bachelor's level, independent assessment, recreational art instruction and commercially supplied stage production or venue hire substituted as the education product. | `unsd-cpc-92512`, `scotland-hnd-isced5`, `edinburgh-technical-arts-hnd` |\n| `reject_ineligible_pathway_count` | Denominator D and course pathway | Reject missing, zero, negative, fractional or non-finite D, unresolved duplicate learners, missing required actual participation, incomplete linked placement or unknown assessment scope. Registered students, entry or exit awards, signed offers, performance dates and student or audience tickets cannot replace a verified full delivery. | `edinburgh-technical-arts-hnd`, `edinburgh-class-2026` |\n| `reject_incomplete_resource_scope` | Stocks, physical assignments and roles | Reject incompatible units or bases, nonpositive or non-finite divisors, shares outside zero to one, duplicated power charges or asset stages, unexplained inventory discrepancy, and unverifiable independent product claims or treatment. Where the relevant educational, commercial or venue-hire share is materially unclear, disclose the verified partial inventory and withhold the complete result. | `edinburgh-pass-venue`, `theatre-green-book-v2`, `eu-pef-2021` |\n| `check_equivalent_hnd_delivery` | Comparability of pathway and venue delivery | Compare only complete and demonstrably equivalent HND occupation scope, actual taught and supervised practical delivery, placement and portfolio or practical assessments and matched stock, venue, asset and market activity boundaries. Identify stage configuration, site, energy and programme differences. Do not rank student or event performance from an environmental result. | `unsd-cpc-92512`, `edinburgh-technical-arts-hnd`, `edinburgh-pass-venue`, `eu-pef-2021` |\n\n"
       headings:
@@ -1000,12 +1073,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46599
-              line: 475
+              offset: 51423
+              line: 546
               column: 1
             end:
-              offset: 46621
-              line: 475
+              offset: 51445
+              line: 546
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1076,119 +1149,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "partition_technical_events"
       identity_kind: "explicit"
-      unit_id: "normative_29506"
+      unit_id: "normative_34330"
       source_span:
         start:
-          offset: 29619
-          line: 437
+          offset: 34443
+          line: 508
           column: 1
         end:
-          offset: 30296
-          line: 437
+          offset: 35120
+          line: 508
           column: 678
     - pointer: "/allocation_rules/1"
       rule_id: "partition_stage_and_market"
       identity_kind: "explicit"
-      unit_id: "normative_29506"
+      unit_id: "normative_34330"
       source_span:
         start:
-          offset: 30297
-          line: 438
+          offset: 35121
+          line: 509
           column: 1
         end:
-          offset: 31239
-          line: 438
+          offset: 36063
+          line: 509
           column: 943
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_scene_returns"
       identity_kind: "explicit"
-      unit_id: "normative_29506"
+      unit_id: "normative_34330"
       source_span:
         start:
-          offset: 31240
-          line: 439
+          offset: 36064
+          line: 510
           column: 1
         end:
-          offset: 31876
-          line: 439
+          offset: 36700
+          line: 510
           column: 637
     - pointer: "/allocation_rules/3"
       rule_id: "allocate_common_room_loads"
       identity_kind: "explicit"
-      unit_id: "normative_29506"
+      unit_id: "normative_34330"
       source_span:
         start:
-          offset: 31877
-          line: 440
+          offset: 36701
+          line: 511
           column: 1
         end:
-          offset: 32534
-          line: 440
+          offset: 37358
+          line: 511
           column: 658
     - pointer: "/allocation_rules/4"
       rule_id: "allocate_complete_use_life"
       identity_kind: "explicit"
-      unit_id: "normative_29506"
+      unit_id: "normative_34330"
       source_span:
         start:
-          offset: 32535
-          line: 441
+          offset: 37359
+          line: 512
           column: 1
         end:
-          offset: 33326
-          line: 441
+          offset: 38150
+          line: 512
           column: 792
     - pointer: "/validation_rules/0"
       rule_id: "check_hnd_route"
       identity_kind: "explicit"
-      unit_id: "normative_46599"
+      unit_id: "normative_51423"
       source_span:
         start:
-          offset: 46694
-          line: 479
+          offset: 51518
+          line: 550
           column: 1
         end:
-          offset: 47175
-          line: 479
+          offset: 51999
+          line: 550
           column: 482
     - pointer: "/validation_rules/1"
       rule_id: "reject_ineligible_pathway_count"
       identity_kind: "explicit"
-      unit_id: "normative_46599"
+      unit_id: "normative_51423"
       source_span:
         start:
-          offset: 47176
-          line: 480
+          offset: 52000
+          line: 551
           column: 1
         end:
-          offset: 47643
-          line: 480
+          offset: 52467
+          line: 551
           column: 468
     - pointer: "/validation_rules/2"
       rule_id: "reject_incomplete_resource_scope"
       identity_kind: "explicit"
-      unit_id: "normative_46599"
+      unit_id: "normative_51423"
       source_span:
         start:
-          offset: 47644
-          line: 481
+          offset: 52468
+          line: 552
           column: 1
         end:
-          offset: 48185
-          line: 481
+          offset: 53009
+          line: 552
           column: 542
     - pointer: "/validation_rules/3"
       rule_id: "check_equivalent_hnd_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_46599"
+      unit_id: "normative_51423"
       source_span:
         start:
-          offset: 48186
-          line: 482
+          offset: 53010
+          line: 553
           column: 1
         end:
-          offset: 48734
-          line: 482
+          offset: 53558
+          line: 553
           column: 549
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1217,27 +1290,27 @@ normative_context:
           column: 248
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29506"
+      unit_id: "normative_34330"
       source_span:
         start:
-          offset: 29506
-          line: 433
+          offset: 34330
+          line: 504
           column: 1
         end:
-          offset: 29546
-          line: 433
+          offset: 34370
+          line: 504
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46599"
+      unit_id: "normative_51423"
       source_span:
         start:
-          offset: 46599
-          line: 475
+          offset: 51423
+          line: 546
           column: 1
         end:
-          offset: 46621
-          line: 475
+          offset: 51445
+          line: 546
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1246,5 +1319,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7d62799cea685c3c3073dde9172e8fc7be4bc4363822d52d49ddc0bc8b6f8972"
-  generated_content_sha256: "sha256:b225b5d5ec6c4d43cc7b6717e4ee9ad130b22302116d08a3df8a25cf5818f83b"
+    sha256: "sha256:d652cba2ca5027e5916bd6d465119f996441219c6fd33443ae56dd9c358b6042"
+  generated_content_sha256: "sha256:f030d891a936e85ecf18a2da4f4a9b7c4d6f9d04643e84a5998ba6498b1b44ed"

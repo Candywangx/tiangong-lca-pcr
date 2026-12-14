@@ -130,6 +130,15 @@ Measure actual room lighting, facility operation and applicable common-service l
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `exam_room_and_device_power`
 - Sources: `ets-itp-handbook`, `juntendo-itp-campus-2025`, `eu-pef-2021`
+- Range: Proctoring facility residual meter check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: assigned Level 1 room electricity from shared building use after separately collected exam endpoints divided by independently metered positive building pool residual after compatible endpoint and other direct meters are deducted for the same exam-related interval. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Electricity used by the actual digital exam endpoint (`exam_candidate_endpoint_electricity`)
 
@@ -145,6 +154,14 @@ Enable only for actual digital use with measured devices and valid room/terminal
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `exam_room_and_device_power`
 - Sources: `ets-itp-administration`, `ets-itp-handbook`, `eu-pef-2021`
+- Range: Provisional active device energy screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0.005
+  - Upper: 0.15
+  - Unit: kWh/device-hour
+  - Basis: one measured active wall-powered hour of one active candidate laptop or compact all-in-one terminal for the digital sitting during actual supervised digital testing, using a provisional 5–150 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Printed assessment, handling and first report material (`physical_assessment_media`)
 
@@ -215,6 +232,15 @@ Record actual paper collected for a verified confidential handling or disposal s
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `assessment_media_custody`
 - Sources: `ets-itp-handbook`, `eu-pef-2021`
+- Range: Authorized assessment-paper custody check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: documented waste paper mass from the declared testing batch, excluding nonpaper packaging divided by same-basis available assessment-paper mass from attributable booklets, answer sheets and report papers issued plus opening stock, net of transfers already accounted elsewhere. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Actual physical test and report shipments (`authorized_material_logistics`)
 
@@ -257,6 +283,14 @@ Enable only when actual workflow includes measured paper-to-digital scanning for
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `scoring_provider_activity`
 - Sources: `ets-itp-administration`, `ets-itp-handbook`, `juntendo-itp-campus-2025`
+- Range: Provisional document-scanner active operation screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0.01
+  - Upper: 0.25
+  - Unit: kWh/scanner-hour
+  - Basis: one elapsed active hour for a standalone powered sheet-feed scanner, with screening input power 10–250 W divided by 1000. Log idle, workstation use, scanning and separate supplier services independently.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ###### Electricity supplied to scoring computation (`authorized_scoring_compute_electricity`)
 
@@ -272,6 +306,15 @@ Use provider-specific electricity linked to actual accepted scoring workload. Se
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `scoring_provider_activity`
 - Sources: `ets-itp-handbook`, `juntendo-itp-campus-2025`, `eu-pef-2021`
+- Range: Scoring compute tenant-load check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: attributable authorized scoring task kWh from a scoped compute pool divided by positive metered scoring compute pool kWh for the same processing period and site, excluding separately metered intake and first report hosting. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Electricity supplied to first official report hosting (`first_report_hosting_electricity`)
 

@@ -130,6 +130,15 @@ Gardiner Museum 2024 年年报记载，两小时随到课程共有约 2,000 人�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_studio_stock`
 - 来源：`gardiner-single-class`, `gardiner-studio-policies`
+- 数量范围：Gardiner 单次课程黏土使用定额核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：2.5
+  - 单位：kg
+  - 基准：采用所引 2.5 kg 使用限制的单次课程中，单名参与者每课实际领用的新黏土供货态质量。仅用先前作品或再生黏土时可为零。称量实际领用，退回料及回收料另列。
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：外部来源（`external_source`）
+  - 来源：`gardiner-studio-policies`
 
 ###### 符合范围工作室教学供给的商用刷涂釉料（`commercial_brushing_glaze`）
 
@@ -160,6 +169,15 @@ Gardiner Museum 2024 年年报记载，两小时随到课程共有约 2,000 人�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_studio_stock`
 - 来源：`gardiner-studio-policies`, `eu-pef-2021`
+- 数量范围：陶艺工位供水配对核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：m3/m3
+  - 基准：实际归属该课的工位及清洗自来水量除以自准备至清洁同一时段内相同工作区供水支路的正独立新增自来水计量量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ### 过程：合格作品的随课烧制及处理（`included_kiln_cycle`）
 
@@ -181,6 +199,15 @@ Gardiner Museum 2024 年年报记载，两小时随到课程共有约 2,000 人�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_firing`
 - 来源：`gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021`
+- 数量范围：完整窑炉周期归属核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：实际窑炉装载中由独立电表量得、分给符合范围且经核验课程作品的电量除以同一窑炉完整周期内覆盖不同来源全部作品的实际总电量，含预热、实测保温及适用待机。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ### 过程：追踪教学作品、退回及处置（`piece_and_waste_fates`）
 
@@ -234,6 +261,15 @@ Gardiner Museum 2024 年年报记载，两小时随到课程共有约 2,000 人�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_fates`
 - 来源：`gardiner-studio-policies`, `eu-pef-2021`
+- 数量范围：未烧黏土干固体守恒核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：混入其他作坊废物前已核实废弃未烧黏土的干固体量除以对应课程批次可用的供货态及回收黏土库存的干固体总量，含已核实转入。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 工作室活动产生的分流废弃已烧陶器（`discarded_fired_earthenware`）
 
@@ -264,6 +300,15 @@ Gardiner Museum 2024 年年报记载，两小时随到课程共有约 2,000 人�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_fates`
 - 来源：`gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021`
+- 数量范围：分隔釉料干固体库存核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg
+  - 基准：实际课堂中单独收集且有记录的釉料废物干固体量除以该次课堂的期初库存、实际领用与新增釉料中有记录且可用的干固体总量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ###### 送入核实下水道路线的陶艺室清洗废水（`sewered_studio_washwater`）
 
@@ -300,6 +345,15 @@ Gardiner Museum 2024 年年报记载，两小时随到课程共有约 2,000 人�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_site`
 - 来源：`gardiner-single-class`, `gardiner-studio-policies`, `eu-pef-2021`
+- 数量范围：扣除窑炉电量后的作坊用电核查
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kWh/kWh
+  - 基准：剔除另计窑炉用电后分给合格陶艺课堂的共用负荷除以匹配的独立实测作坊电量池减去互不重叠、单独建模的窑炉周期及不相关场地计量或供商电量。先排除计量重叠，仅在匹配资源池为正时计算。
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`eu-pef-2021`
 
 ### 过程：耐用工作室及窑炉资产（`studio_asset_life`）
 
@@ -395,5 +449,5 @@ Gardiner Museum 2024 年年报记载，两小时随到课程共有约 2,000 人�
 | `unsd-cpc-92911` | official_guidance | [联合国统计司，CPC 3.0 解释性说明](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), 2025 年 6 月，PDF 第 504–505 页 | 艺术指导及以专业资质为目的的正规教育排除 |
 | `gardiner-annual-2024` | official_guidance | [Gardiner Museum，2024 年年报](https://www.gardinermuseum.on.ca/wp-content/uploads/2024-Annual-Report-FINAL.pdf), PDF 第 23 页，成人陶艺课及随到课程 | 两小时课程系列实际运营，参与人数仅为合计 |
 | `gardiner-single-class` | official_guidance | [Gardiner Museum，手工成型与施釉单节课](https://www.gardinermuseum.on.ca/single-class-hand-building-glazing/), 课程描述、年龄及陪同、随课烧制、施釉及领取 | 具名两小时教师指导课、年满 14 岁且未满 18 岁须有持票成人陪同的条件、适用教学方式、一次随课烧制权益、额外作业及两个月内预约与作品留馆条件 |
-| `gardiner-studio-policies` | official_guidance | [Gardiner Museum，博物馆规程](https://www.gardinermuseum.on.ca/the-museum/policies/), 陶艺工作室规程及单节课程附加规则 | 工作室准备及清理、先前作品的两个月施釉期限及持续留馆条件、作品标记、回用及未烧制作品可带回的选项 |
+| `gardiner-studio-policies` | official_guidance | [Gardiner Museum，博物馆规程](https://www.gardinermuseum.on.ca/the-museum/policies/), 陶艺工作室规程及单节课程附加规则 | 工作室准备及清理、先前作品的两个月施釉期限及持续留馆条件、作品标记、回用及未烧制作品可带回的选项。所引单次课程规程限制每位参与者每课使用黏土最多 2.5 kg。 |
 | `eu-pef-2021` | official_guidance | [欧盟委员会建议 (EU) 2021/2279，PEF 附件 I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), 第 4.4.4 和 4.5 节，PDF 第 59、87 页 | 资本品附条件重要性和通用实物分配方法 |

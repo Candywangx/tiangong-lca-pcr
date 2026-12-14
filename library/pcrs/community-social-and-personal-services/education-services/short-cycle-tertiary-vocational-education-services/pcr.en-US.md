@@ -97,9 +97,9 @@ The count unit item corresponds to the native unit label Item(s) in the referenc
 
 ###### Uncoated copy paper for technical assignments (`hnd_technical_print_paper`)
 
-Use actual print, drawing or portfolio evidence where a paper version is prepared. Separate paper stock used for public tickets or other courses.
+Use actual print, drawing or portfolio evidence where a paper version is prepared. Separate paper stock used for public tickets or other courses. Apply the linked identity only to confirmed uncoated copy paper in kg at the paper plant boundary. Document the actual paper grade and include delivery separately when it is outside the supply dataset. Track any other material print substrate separately.
 
-- Selected flow: Uncoated copy paper for technical assignments
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -124,6 +124,14 @@ Attribute the recorded device duty for actual technical design, editing and asse
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_pathway`
 - Sources: `edinburgh-technical-arts-hnd`, `edinburgh-pass-venue`, `eu-pef-2021`
+- Range: Provisional active device energy screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0.035
+  - Upper: 0.5
+  - Unit: kWh/device-hour
+  - Basis: one measured active wall-powered hour of one technical coursework desktop editing terminal and its integral or single external monitor during actual media or design assignment, using a provisional 35–500 W wall-input band divided by 1000. Record charge-only and standby separately and use metered energy for actual quantities.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 #### Outputs
 
@@ -213,6 +221,15 @@ Record weighed waste and actual route, distinguishing painted or treated materia
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_scenic_fate`
 - Sources: `theatre-green-book-v2`
+- Range: Scenic plywood offcut balance check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: measured offcut dry mass from verified eligible plywood stock divided by initial and newly issued same-grade and same-batch plywood dry mass available to the build, before subtracting retained and reused pieces. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Discarded liquid scenic paint residue from an eligible build (`discarded_scenic_paint`)
 
@@ -228,6 +245,15 @@ Record identified residual paint category, chemical form, mass and actual destin
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_scenic_fate`
 - Sources: `theatre-green-book-v2`
+- Range: Scenic paint solids check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: dry solids of the identified discarded paint batch before waste mixing divided by same product paint solids available from measured opening and newly issued paint and additions attributable to the build. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Sound, lighting and stage technical operations (`technical_production`)
 
@@ -249,6 +275,15 @@ Observe actual task-linked circuits and events, including documented setup, rehe
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_stage`
 - Sources: `edinburgh-technical-arts-hnd`, `edinburgh-pass-dance-festival`, `edinburgh-pass-venue`, `eu-pef-2021`
+- Range: Stage-lighting feeder reconciliation check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: verified HND lighting energy from cue-linked setup, running and strike in the circuit divided by same-interval independent active lighting feeder kWh including other show roles and measured standby. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Grid electricity for stage sound equipment (`stage_sound_grid_energy`)
 
@@ -264,6 +299,15 @@ Use recorded audio check, rehearsal, mixing and live operating data with the act
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_stage`
 - Sources: `edinburgh-technical-arts-hnd`, `edinburgh-pass-dance-festival`, `edinburgh-pass-venue`, `eu-pef-2021`
+- Range: Stage-sound circuit check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: actual rehearsal and production sound kWh assigned to HND technical use divided by independently measured all-user electricity on the sound circuit for the same operating, setup and standby period. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ### Process: Supervised placement and external-venue technical learning (`industry_practice`)
 
@@ -321,6 +365,15 @@ Use actual electricity billed and metered residuals after removing separately tr
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site`
 - Sources: `edinburgh-pass-venue`, `eu-pef-2021`
+- Range: PASS common utility residual check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: the verified programme share of shared venue electricity after identifying independent stage and hire activities divided by the same-interval independently metered venue pool residual after separate lighting, sound and other direct meter scopes. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Potable tap water for Granton venue services (`shared_building_tap_water`)
 
@@ -336,6 +389,15 @@ Include actual separately attributed venue water, including measured hygiene or 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_site`
 - Sources: `edinburgh-pass-venue`, `eu-pef-2021`
+- Range: PASS water-account intake split check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m3/m3
+  - Basis: observed programme tap-water uptake assigned from shared building supply divided by positive independently metered same-boundary potable delivery volume for the matched site and interval, after subtracting other independently supplied streams. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 #### Outputs
 
@@ -391,6 +453,15 @@ Match the distinct sound asset model and physically attributable use through all
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_assets`
 - Sources: `edinburgh-pass-venue`, `edinburgh-technical-arts-hnd`, `eu-pef-2021`
+- Range: Sound desk full life use check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: desk-hour/desk-hour
+  - Basis: eligible technical programme sound-desk operating hours for the observed asset divided by positive full lifetime of documented operating hours of that same desk across teaching, rehearsals, hire and commercial productions. Calculate only for a matched positive pool after excluding meter overlap.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Reusable scenery frame introduced to the teaching asset pool (`reused_scenery_frame`)
 
