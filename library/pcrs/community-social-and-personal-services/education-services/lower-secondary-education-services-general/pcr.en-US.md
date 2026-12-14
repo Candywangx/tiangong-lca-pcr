@@ -112,9 +112,9 @@ Net mass issued by the actual subject departments, after returns and stock adjus
 
 ###### Uncoated office copy paper (`copy_paper`)
 
-Copy paper physically consumed by teaching handouts and curriculum assessment. Reconcile print and stores records.
+Copy paper physically consumed by teaching handouts and curriculum assessment. Reconcile print and stores records. Use this mass flow for uncoated printing or copy paper supplied at the mill gate. Add delivery to the actual site if the chosen dataset ends at the mill and delivery is otherwise unaccounted for.
 
-- Selected flow: Uncoated office copy paper
+- Selected flow: Copy paper `55cda1f2-ac5d-4505-af3a-58d6eec9a409`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable annual exchange quantity per delivered subject-teaching unit.
 - Value mode: Foreground record (`foreground_record`)
@@ -167,9 +167,9 @@ Water of this specification provided to the lab from purchased stock, distinct f
 
 ###### Sodium chloride (`sodium_chloride`)
 
-Record the mass of identified sodium chloride allocated from stock to eligible science work where actually used.
+Record the mass of identified sodium chloride allocated from stock to eligible science work where actually used. Use this plant-gate product when the laboratory stock matches the declared solid sodium chloride purity of at least 99.5%. Quantify the dry supplied mass, then track solution preparation water separately.
 
-- Selected flow: Sodium chloride
+- Selected flow: Sodium chloride `a413ea86-0887-42c8-be77-3bee86d5863b`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable annual exchange quantity per delivered subject-teaching unit.
 - Value mode: Foreground record (`foreground_record`)
@@ -327,9 +327,9 @@ Mass of the specified insulated wire consumed by project work, after returns. Tr
 
 ###### Wheat flour (`food_class_flour`)
 
-Record flour issued to a food and nutrition teaching project where used, distinguishing class work from the school canteen.
+Record flour issued to a food and nutrition teaching project where used, distinguishing class work from the school canteen. Use this flow for conventionally milled wheat flour at plant gate. Confirm the flour specification and add the unaccounted delivery leg to the actual workshop.
 
-- Selected flow: Wheat flour
+- Selected flow: Wheat flour `f87532de-91ec-4971-8cde-7cb05b236b0f`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable annual exchange quantity per delivered subject-teaching unit.
 - Value mode: Foreground record (`foreground_record`)
@@ -358,6 +358,15 @@ Weigh aluminium offcuts sent to external recovery after separating store returns
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residues`
 - Sources: `wilmslow-ks3`, `ec-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the separated outgoing mass by the independently recorded kg of aluminium sheet stock issued net of reusable returns to the matched fabrication batches on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `ec-pef-2021`
 
 ###### Discarded polymethyl methacrylate offcut (`pmma_offcut`)
 
@@ -373,6 +382,15 @@ Weigh the specific polymer offcuts and record their actual collection and route.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residues`
 - Sources: `wilmslow-ks3`, `ec-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the separated outgoing mass by the independently recorded kg of PMMA sheet stock issued net of reusable returns to the matched cutting batches on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `ec-pef-2021`
 
 ###### Collected pine wood machining dust (`extracted_wood_dust`)
 
@@ -388,12 +406,21 @@ Register separately collected dust from documented pine-only work. For a physica
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residues`
 - Sources: `dfe-school-estates`, `ec-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the separated outgoing mass by the independently recorded kg of dry pine entering the matched wood-machining operation on the same physical basis. Check a positive denominator, other destinations and relevant stock changes. Exclude any foreign matter and compare like moisture states where applicable.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `ec-pef-2021`
 
 ###### Source-separated food preparation waste (`food_class_organic_waste`)
 
-Measure wet discarded preparation residues from eligible food teaching if separately routed from mixed waste.
+Measure wet discarded preparation residues from eligible food teaching if separately routed from mixed waste. Use this UUID for separately collected discarded food intended for human consumption at the handoff before treatment. Keep packaging, nonfood components and the receiving treatment distinct.
 
-- Selected flow: Source-separated food preparation waste
+- Selected flow: Food Debris `55feef47-26fa-48d1-bcf5-1eb581143bd7`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable annual exchange quantity per delivered subject-teaching unit.
 - Value mode: Foreground record (`foreground_record`)
@@ -427,9 +454,9 @@ Gross electricity imported. Submeter subject equipment, lab extract, workshop ex
 
 ###### Pipeline natural gas (`campus_natural_gas`)
 
-Fuel measured at the metered boundary and stated reference conditions. Separate actual carrier users including options that never operated.
+Fuel measured at the metered boundary and stated reference conditions. Separate actual carrier users including options that never operated. Use the pipeline handover volume at the conditions declared by the supplying process. Document matching temperature, pressure, composition, heating value and density before any volume, mass or energy conversion.
 
-- Selected flow: Pipeline natural gas
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Attributable annual exchange quantity per delivered subject-teaching unit.
 - Value mode: Foreground record (`foreground_record`)
@@ -457,9 +484,9 @@ Campus potable supply, separating measured lab, sanitation, workshop and caterin
 
 ###### R-32 refrigerant (`campus_r32`)
 
-Added charge of explicitly identified R-32 from equipment maintenance or repair. Separate the initial charge where included in asset supply.
+Added charge of explicitly identified R-32 from equipment maintenance or repair. Separate the initial charge where included in asset supply. Use the plant-gate product only for kilograms of separately supplied R-32, as verified against the equipment and service record. Account for unbundled delivery and keep actual atmospheric losses in the separate elementary exchange.
 
-- Selected flow: R-32 refrigerant
+- Selected flow: Difluoromethane refrigerant, R32 `7a62f5d4-1037-46ec-b1af-52418a986c4b`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable annual exchange quantity per delivered subject-teaching unit.
 - Value mode: Foreground record (`foreground_record`)
@@ -505,12 +532,21 @@ Direct stationary carbon dioxide measured or derived from assigned gas use and a
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_service_emissions`
 - Sources: `jain-burntwood-2020`, `ec-pef-2021`
+- Range: IPCC stationary natural gas factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 54300
+  - Upper: 58300
+  - Unit: kg/TJ
+  - Basis: kg CO2 per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ###### Nitrous oxide to air (`direct_n2o`)
 
-Direct stationary nitrous oxide for the identified combustion activity, based on compatible site evidence.
+Direct stationary nitrous oxide for the identified combustion activity, based on compatible site evidence. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.
 
-- Selected flow: Nitrous oxide to air
+- Selected flow: nitrous oxide `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable annual exchange quantity per delivered subject-teaching unit.
 - Value mode: Foreground record (`foreground_record`)
@@ -520,12 +556,21 @@ Direct stationary nitrous oxide for the identified combustion activity, based on
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_service_emissions`
 - Sources: `ec-pef-2021`
+- Range: IPCC stationary natural gas factor screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0.03
+  - Upper: 0.3
+  - Unit: kg/TJ
+  - Basis: kg N2O per TJ of attributable fossil natural gas actually combusted in the commercial or institutional stationary equipment on a net calorific basis. Convert matching billed volume with supplier-specific net calorific value at matching reference conditions. Apply only to this equipment and fuel route and use verified local factors or measurements where available.
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: External source (`external_source`)
+  - Sources: `ipcc-energy-combustion-2006`
 
 ###### Difluoromethane to air (`r32_air`)
 
-Unrecovered R-32 loss to air, calculated per confirmed unit and linked zone.
+Unrecovered R-32 loss to air, calculated per confirmed unit and linked zone. Use the selected UUID only for a direct release to non-long-term air with no finer known receiving-air class (1.3.4). Use the matching flow for a verified more specific compartment.
 
-- Selected flow: Difluoromethane to air
+- Selected flow: HFC-32 `4d9a8790-3ddd-11dd-9ca4-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable annual exchange quantity per delivered subject-teaching unit.
 - Value mode: Foreground record (`foreground_record`)
@@ -535,6 +580,15 @@ Unrecovered R-32 loss to air, calculated per confirmed unit and linked zone.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_service_emissions`
 - Sources: `ec-pef-2021`
+- Range: Measured pool reconciliation
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: For active R-32 equipment, divide kg released by measured kg of the same species available in the same equipment boundary and period: opening installed charge plus all additions and transfers in. Reconcile closing charge and documented transfers out including recovery. Apply only with a positive denominator and test zero release against the records.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `epa-refrigerant-balance-2023`
 
 ### Process: Canteen and provider-arranged pupil travel (`support_services`)
 
@@ -578,9 +632,9 @@ Confirm actual school venue, booked journey class and supporting carrier scope. 
 
 ###### Source-separated canteen food waste (`canteen_food_waste`)
 
-Record catering preparation and serving waste where collected separately. Differentiate practical food-line waste from this stream.
+Record catering preparation and serving waste where collected separately. Differentiate practical food-line waste from this stream. Use this UUID for separately collected discarded food intended for human consumption at the handoff before treatment. Keep packaging, nonfood components and the receiving treatment distinct.
 
-- Selected flow: Source-separated canteen food waste
+- Selected flow: Food Debris `55feef47-26fa-48d1-bcf5-1eb581143bd7`
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable annual exchange quantity per delivered subject-teaching unit.
 - Value mode: Foreground record (`foreground_record`)
@@ -765,3 +819,5 @@ The cards specify potential exchanges, each requiring local identity and route e
 | `wilmslow-catering` | official_guidance | [Wilmslow High School, Catering and Menus](https://www.wilmslowhigh.com/catering-menus/), campus catering points | Actual supporting canteen and lunch arrangement. No standard portion or quantity is derived. |
 | `wilmslow-visits` | official_guidance | [Wilmslow High School, Educational Visits Key Information for Parents](https://www.wilmslowhigh.com/wp-content/uploads/2025/06/Educational-Visits-Key-Information-for-parents.pdf), p. 2, coach and minibus section | School-related coach or minibus transport, without representative vehicle quantities |
 | `ec-pef-2021` | official_guidance | [Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230), §§3.2.1, 4.4.4 and 4.5 | Functional unit, documented capital relevance and physical allocation. Subject unit and lifetime ledger are PCR-specific choices. |
+| `epa-refrigerant-balance-2023` | official_guidance | [US EPA, Direct Fugitive Emissions from Refrigeration, Air Conditioning, Fire Suppression, and Industrial Gases, December 2023](https://www.epa.gov/sites/default/files/2020-12/documents/fugitiveemissions.pdf), §2.3, equations 4–5 | Species-specific mass conservation across the refrigerant charge boundary. Use actual charge records for the equipment-level balance where available. |
+| `ipcc-energy-combustion-2006` | method_factor | [IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy](https://beta.ghg.inergy.vn/upload/others/2025/03/27/Vol%202%20-%20IPCC%202006%20-%20Energy%20-%20B%E1%BA%A3n%20%C4%91%E1%BA%A7y%20%C4%91%E1%BB%A7-ed024a64-eec2-4c39-a541-15fe744889cd.pdf), Table 2.4, printed pp. 2.20–2.21 | Published lower and upper factors on the net calorific basis for the explicitly specified fuel and combustion category. |
