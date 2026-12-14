@@ -219,10 +219,12 @@ process_inventory:
             ranges: []
         - row_id: authority_office_copy_paper
           role: "Uncoated office copy paper"
-          name: "Uncoated office copy paper"
+          name: "Copy paper"
           flow_type: "product"
+          flow_ref:
+            uuid: "55cda1f2-ac5d-4505-af3a-58d6eec9a409"
           property_unit: "Mass / kg"
-          description: "Include paper actually consumed in preparing or filing the authorised version before initial official donor disclosure. Measure print stocks or actual sheets, including spoilage. Do not translate a publicly available PDF page to a printed sheet amount."
+          description: "Include paper actually consumed in preparing or filing the authorised version before initial official donor disclosure. Measure print stocks or actual sheets, including spoilage. Do not translate a publicly available PDF page to a printed sheet amount. Link this mass flow only for actual uncoated copy stock procured for the case. Check the supplier paper grade and use the plant production boundary. Include delivery separately when outside the linked dataset."
           amount:
             expression: "Attributable quantity calculated from cp_paper per reference flow."
             value_mode: "calculated_value"
@@ -236,7 +238,15 @@ process_inventory:
               source_ids:
                 - mofa-osa-guidelines-2023
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "0.004223"
+                upper: "0.006237"
+                unit: "kg/sheet"
+                basis: "Per blank A4 or US Letter office sheet, assuming ordinary copy stock of 70–100 g/m² and using sheet area times grammage divided by 1,000. Verify actual area and stock grammage or weigh sheets. Count physical sheets regardless of printed sides."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       waste:
         []
       elementary:
@@ -364,7 +374,16 @@ process_inventory:
               collection_protocol_id: cp_office
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide the allocated shared electricity kWh within each administrative-office or publisher-office meter scope by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: office_tap_water
           role: "Potable tap water"
           name: "Potable tap water"
@@ -383,7 +402,16 @@ process_inventory:
               collection_protocol_id: cp_office
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "m³/m³"
+                basis: "Divide the allocated shared administrative office potable volume in the disclosure cohort period, partitioned by water meter by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
         - row_id: administrative_data_transmission
           role: "Packet data transmission service"
           name: "Packet data transmission service"
@@ -423,7 +451,17 @@ process_inventory:
               source_ids:
                 - itu-l1410-2024
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide the allocated shared provider-metered initial-disclosure host electricity by matching physical use window by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - itu-l1410-2024
+                  - eu-pef-2021
         - row_id: authority_notebook_capital
           role: "Notebook computer"
           name: "Notebook computer"
@@ -443,7 +481,17 @@ process_inventory:
               source_ids:
                 - itu-l1410-2024
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "Attributed items per verified administrative notebook for this separate stage. Use actual cohort device-service hours divided by positive, compatible full-life all-user device-service hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+                  - itu-l1410-2024
         - row_id: authority_office_capital
           role: "Office building"
           name: "Office building"
@@ -509,7 +557,16 @@ process_inventory:
               collection_protocol_id: cp_paper
               source_ids:
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the verified discarded fraction of administrative grant authorization and first disclosure paper by independently reconciled matching paper issued to the same work, on a common dry paper substrate basis. Include opening paper actually used, exclude returns and reconcile retained and sent records. Weigh or adjust separately for added toner, moisture, binding or contamination. Numeric zero requires a confirmed non-discard disposition."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
       elementary:
         []
 allocation_rules:
@@ -764,7 +821,7 @@ data_sources:
     used_for: "ITU-T L.1410 November 2024 §§7.1.5, 7.2.3.5 and 7.3.3.9. General ICT capital and operating-scope boundary and allocation using physical use. Does not give case technology or resource data."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d7bc0e2c7bee5d8235184d6eab27191724afae6dad062d29c6f8043b7e4ec700"
+  source_sha256: "sha256:508d4e7e0db0a0222f745118dc1a8a1cc45c5f7eb980bbdd7e1ed18db1855626"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7723"
@@ -815,16 +872,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26944"
+    - unit_id: "normative_31165"
       family: "allocation"
       span:
         start:
-          offset: 26944
-          line: 389
+          offset: 31165
+          line: 442
           column: 1
         end:
-          offset: 28678
-          line: 397
+          offset: 32899
+          line: 450
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| trace_publication_and_languages | administrative workflows and commissioned services | Subdivide documented case-specific resources before allocating a remaining service. Link actual grant and version work, competent filing and publisher workflow physically. Where a contracted language, collaboration or publishing profile covers the same components, account for the verified profile or its measured constituents once. Language or document count gives no power or staffing amount by itself. | mofa-osa-guidelines-2023, eu-pef-2021, itu-l1410-2024 |\n| use_complete_pools | common institutional work and other grants | Share a common resource only among compatible actual users, including other grants, closed or open cases, unsuccessful work and non-programme activities using the same facilities or systems. Measure case-specific active review or use where possible. Case-linked failed edits or attempted publication remain in the real activity ledger. Keep unsuccessful, unrelated and unresolved work visible and carry reusable open work forward once. Allocate based on observed activity across the complete pool of actual users. | eu-pef-2021, itu-l1410-2024 |\n| separate_durable_support | capital supplied to the authority or publisher | For relevant capital use matching physical asset coverage and its compatible lifetime service or floor-area-hours. Reconcile facilities, endpoint and server operations with upstream supplier asset coverage. Where lifetime or beneficiary use is unresolved, report data gap and show evidence-based sensitivity rather than inventing case amounts. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -843,12 +900,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26944
-              line: 389
+              offset: 31165
+              line: 442
               column: 1
             end:
-              offset: 26984
-              line: 389
+              offset: 31205
+              line: 442
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -863,16 +920,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39022"
+    - unit_id: "normative_43243"
       family: "validation"
       span:
         start:
-          offset: 39022
-          line: 430
+          offset: 43243
+          line: 483
           column: 1
         end:
-          offset: 40322
-          line: 438
+          offset: 44543
+          line: 491
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| eligible_original_act | reference product | Count only an eligible original grant of the donor central government with documented signed execution and matching first official donor disclosure. Reject proposals, undisclosed signatures, revisions, duplicates and grants with only an embassy or recipient notice. Reject implementation evidence as a substitute for the original disclosure. | unsd-cpc-3-91230, mofa-osa-guidelines-2023, mofa-fiji-osa-2026 |\n| administrative_only_inventory | physical scope | Require records of actual donor administrative or initial publishing work for every included quantity. Reject transfers, aid implementation and physical aid items, and reject quantities inferred from programme remit or grant amount. Verify case quantities against physical activity records. | mofa-osa-guidelines-2023, mofa-osa-division-2023, eu-pef-2021 |\n| compatible_total_use | allocation and normalized footprint | Reject a normalized footprint if boundaries or physical units mismatch, the eligible count is nonpositive, shared use omits relevant users, stalled or unfinished cases are unreconciled, or purchased service and its constituent exchanges overlap. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -891,12 +948,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39022
-              line: 430
+              offset: 43243
+              line: 483
               column: 1
             end:
-              offset: 39044
-              line: 430
+              offset: 43265
+              line: 483
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -967,80 +1024,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "trace_publication_and_languages"
       identity_kind: "explicit"
-      unit_id: "normative_26944"
+      unit_id: "normative_31165"
       source_span:
         start:
-          offset: 27057
-          line: 393
+          offset: 31278
+          line: 446
           column: 1
         end:
-          offset: 27608
-          line: 393
+          offset: 31829
+          line: 446
           column: 552
     - pointer: "/allocation_rules/1"
       rule_id: "use_complete_pools"
       identity_kind: "explicit"
-      unit_id: "normative_26944"
+      unit_id: "normative_31165"
       source_span:
         start:
-          offset: 27609
-          line: 394
+          offset: 31830
+          line: 447
           column: 1
         end:
-          offset: 28222
-          line: 394
+          offset: 32443
+          line: 447
           column: 614
     - pointer: "/allocation_rules/2"
       rule_id: "separate_durable_support"
       identity_kind: "explicit"
-      unit_id: "normative_26944"
+      unit_id: "normative_31165"
       source_span:
         start:
-          offset: 28223
-          line: 395
+          offset: 32444
+          line: 448
           column: 1
         end:
-          offset: 28676
-          line: 395
+          offset: 32897
+          line: 448
           column: 454
     - pointer: "/validation_rules/0"
       rule_id: "eligible_original_act"
       identity_kind: "explicit"
-      unit_id: "normative_39022"
+      unit_id: "normative_43243"
       source_span:
         start:
-          offset: 39117
-          line: 434
+          offset: 43338
+          line: 487
           column: 1
         end:
-          offset: 39571
-          line: 434
+          offset: 43792
+          line: 487
           column: 455
     - pointer: "/validation_rules/1"
       rule_id: "administrative_only_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_39022"
+      unit_id: "normative_43243"
       source_span:
         start:
-          offset: 39572
-          line: 435
+          offset: 43793
+          line: 488
           column: 1
         end:
-          offset: 39979
-          line: 435
+          offset: 44200
+          line: 488
           column: 408
     - pointer: "/validation_rules/2"
       rule_id: "compatible_total_use"
       identity_kind: "explicit"
-      unit_id: "normative_39022"
+      unit_id: "normative_43243"
       source_span:
         start:
-          offset: 39980
-          line: 436
+          offset: 44201
+          line: 489
           column: 1
         end:
-          offset: 40320
-          line: 436
+          offset: 44541
+          line: 489
           column: 341
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1069,27 +1126,27 @@ normative_context:
           column: 218
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26944"
+      unit_id: "normative_31165"
       source_span:
         start:
-          offset: 26944
-          line: 389
+          offset: 31165
+          line: 442
           column: 1
         end:
-          offset: 26984
-          line: 389
+          offset: 31205
+          line: 442
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39022"
+      unit_id: "normative_43243"
       source_span:
         start:
-          offset: 39022
-          line: 430
+          offset: 43243
+          line: 483
           column: 1
         end:
-          offset: 39044
-          line: 430
+          offset: 43265
+          line: 483
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1098,5 +1155,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d7bc0e2c7bee5d8235184d6eab27191724afae6dad062d29c6f8043b7e4ec700"
-  generated_content_sha256: "sha256:62afbab7e29c39e695c42db72a1d064850f022b21bc2a818b276c2c5e365862c"
+    sha256: "sha256:508d4e7e0db0a0222f745118dc1a8a1cc45c5f7eb980bbdd7e1ed18db1855626"
+  generated_content_sha256: "sha256:f6b7f3b06f8f941d2bbe851ab871398c9d97b9d90ed6d067be414357db6a5055"

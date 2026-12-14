@@ -389,7 +389,17 @@ process_inventory:
                 - dnd-review-reserve-payroll-2017
                 - eu-pef-2021
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kWh/kWh"
+                basis: "Divide the allocated shared historical payroll-office electricity on administration-only submeters or a verified administrative pool by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+                  - itu-l1410-2024
         - row_id: class_a_payroll_room_service
           role: "Externally supplied office meeting-room occupancy for payroll review"
           name: "Externally supplied office meeting-room occupancy for payroll review"
@@ -491,7 +501,17 @@ process_inventory:
                 - dnd-review-reserve-payroll-2017
                 - eu-pef-2021
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "item/item"
+                basis: "Attributed items per verified historical payroll laptop for this separate stage. Use actual cohort active device-service hours divided by positive, compatible full-life all-user active device-service hours. Reconcile the total of all users each time an asset or stage is split. Multiply by each asset separately before adding case quantities."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - eu-pef-2021
+                  - itu-l1410-2024
         - row_id: class_a_office_printer
           role: "Office laser printer used for historical payroll casework"
           name: "Office laser printer used for historical payroll casework"
@@ -559,7 +579,17 @@ process_inventory:
               source_ids:
                 - dnd-review-reserve-payroll-2017
                 - eu-pef-2021
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg"
+                basis: "Divide the verified discarded fraction of historical payroll office paper by independently reconciled matching paper issued to the same work, on a common dry paper substrate basis. Include opening paper actually used, exclude returns and reconcile retained and sent records. Weigh or adjust separately for added toner, moisture, binding or contamination. Numeric zero requires a confirmed non-discard disposition."
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - dnd-review-reserve-payroll-2017
+                  - eu-pef-2021
         - row_id: class_a_retired_payroll_laptop
           role: "Waste office laptop delivered to confirmed electronics treatment"
           name: "Waste office laptop delivered to confirmed electronics treatment"
@@ -579,7 +609,15 @@ process_inventory:
               source_ids:
                 - eu-pef-2021
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: default_estimate
+                lower: "1"
+                upper: "3.5"
+                unit: "kg/item"
+                basis: "Per complete historical payroll office laptop with its integral battery and no accessories, shipment packaging or other electronics. Screening assumes a 0.2–0.6 kg battery plus 0.8–2.9 kg of display, enclosure, boards and other internals for ordinary office portables. Replace with the exact model or receiving weight. Use actual records for other device classes and separately removed batteries."
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
 allocation_rules:
@@ -845,7 +883,7 @@ data_sources:
     used_for: "ITU-T L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9. Distinct matched ICT device and provider service stages, without inferring historical system implementation."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:73412c507aa23cf553065147b0f8c82b50b1d3bc562fda86e8486a4b5fd79221"
+  source_sha256: "sha256:4068dedd009f68117aad8e6f08c5ad038b9bfbeb6d1f3ddbe871f8ac7941d93a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6944"
@@ -896,16 +934,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31210"
+    - unit_id: "normative_33973"
       family: "allocation"
       span:
         start:
-          offset: 31210
-          line: 428
+          offset: 33973
+          line: 463
           column: 1
         end:
-          offset: 34021
-          line: 437
+          offset: 36784
+          line: 472
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| actual_payroll_roles | Direct office work and provider attribution | Assign actual paid-Class-A evidence handling, transcription, reconciliation, approval and posting once by the linked historical case, office role, workload and stage. Shared central and local confirmations of the same activity are one physical event. Count supplier output and underlying workload only with mutually exclusive stages. A later pension user of the same record does not contribute to initial payroll burdens. | dnd-review-reserve-payroll-2017, dnd-reserve-pension-evidence-2020, eu-pef-2021, itu-l1410-2024 |\n| allocate_all_users | Whole administrative pool and separable uses | Subdivide actual direct office tasks, site and digital resources first. Allocate only documented shared quantities using compatible physical clerical time, office space-time, measured electricity/ICT use, material throughput or actual transport load. Include other pay routes, office users, nonpayroll uses and idle or baseload purpose shares in the applicable all-user basis, assigning their shares outside the reference service. Do not use military service time, number of signatures, headcount without equivalent workload evidence, or pay amounts as physical attribution. | dnd-review-reserve-payroll-2017, eu-pef-2021, itu-l1410-2024 |\n| closed_no_output_work | Incomplete, exception and nonposting case branches | Track held, failed, incomplete, refused and cancelled work of the regular Class A service family without adding outputs. Nonregular contingency-only or local-issued cases produce no qualifying output, and any separately identifiable nonregular branch work remains outside. Reconcile failed or abandoned regular-route effort attributable to the closed service family and actual pending eligible work across study periods. Use a complete cohort with linked earlier work or a consistent interval bridge for pending resources, without omitting or duplicating measured physical work. Disclose incomplete shared pools and leave material unsupported quantities unresolved. | dnd-review-reserve-payroll-2017, eu-pef-2021 |\n| whole_life_staff_assets | Office asset and provider full useful life | For each actual attributable capital and disposal stage use the same measured or supported full-life unit as its case-use numerator. Include administrative and other eligible uses and idle/base fractions covering full documented life. Keep asset production, upkeep, replacements, operations and separately documented treatment disjoint. An annual case count is not whole-life evidence and later observed technology is not a substitute for historical quantities. | dnd-review-reserve-payroll-2017, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -924,12 +962,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31210
-              line: 428
+              offset: 33973
+              line: 463
               column: 1
             end:
-              offset: 31250
-              line: 428
+              offset: 34013
+              line: 463
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -944,16 +982,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47976"
+    - unit_id: "normative_50739"
       family: "validation"
       span:
         start:
-          offset: 47976
-          line: 471
+          offset: 50739
+          line: 506
           column: 1
         end:
-          offset: 50003
-          line: 480
+          offset: 52766
+          line: 515
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | Eligible ordinary count | Require historical eligible paid Class A status, unique masked original individual-period case, actual administrative approval and first confirmed ordinary posting. Reject unpaid, only drafted, duplicate, only local cheque or contingency, correction-only and pensions or disbursement as original outputs. | unsd-cpc3-2025, dnd-review-reserve-payroll-2017, dnd-reserve-pension-evidence-2020 |\n| validate_actual_observation | Evidence of actual processing and edition | Confirm both matched internal dossier handoffs, actual source linkage, reconciliation and approved posting evidence per scope and applicable historical policy. A template with a signature block or one recorded signature is not proof of payroll authorization or operational attendance. Do not use the sample of 56 as a study denominator. | dnd-review-reserve-payroll-2017, dnd-reserve-pension-evidence-2020 |\n| validate_physical_boundary | Nonoverlapping office flows and supplier work | Confirm physical paper and equipment balances where applicable, real consumption and full-life use, actual operator scope, and covered case work with the complete all-user physical denominator. An unconfirmed flow identity or unmeasured quantity remains an explicit unresolved item. Model an actual administrative site share only, not defence activities or site-wide work. | dnd-review-reserve-payroll-2017, eu-pef-2021, itu-l1410-2024 |\n| validate_temporal_privacy | Historically scoped anonymous outputs | Reconcile actual nonposting and pending work, retained administrative evidence, and distinct later exception or pension stages. Check that no specific duty, personnel, fine-grained location or operational time can be reconstructed from the study report. Record actual posting case counts only for the historical deidentified interval. | dnd-review-reserve-payroll-2017, dnd-reserve-pension-evidence-2020, eu-pef-2021 |\n\n"
       headings:
@@ -972,12 +1010,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47976
-              line: 471
+              offset: 50739
+              line: 506
               column: 1
             end:
-              offset: 47998
-              line: 471
+              offset: 50761
+              line: 506
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1048,106 +1086,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "actual_payroll_roles"
       identity_kind: "explicit"
-      unit_id: "normative_31210"
+      unit_id: "normative_33973"
       source_span:
         start:
-          offset: 31323
-          line: 432
+          offset: 34086
+          line: 467
           column: 1
         end:
-          offset: 31915
-          line: 432
+          offset: 34678
+          line: 467
           column: 593
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_all_users"
       identity_kind: "explicit"
-      unit_id: "normative_31210"
+      unit_id: "normative_33973"
       source_span:
         start:
-          offset: 31916
-          line: 433
+          offset: 34679
+          line: 468
           column: 1
         end:
-          offset: 32625
-          line: 433
+          offset: 35388
+          line: 468
           column: 710
     - pointer: "/allocation_rules/2"
       rule_id: "closed_no_output_work"
       identity_kind: "explicit"
-      unit_id: "normative_31210"
+      unit_id: "normative_33973"
       source_span:
         start:
-          offset: 32626
-          line: 434
+          offset: 35389
+          line: 469
           column: 1
         end:
-          offset: 33419
-          line: 434
+          offset: 36182
+          line: 469
           column: 794
     - pointer: "/allocation_rules/3"
       rule_id: "whole_life_staff_assets"
       identity_kind: "explicit"
-      unit_id: "normative_31210"
+      unit_id: "normative_33973"
       source_span:
         start:
-          offset: 33420
-          line: 435
+          offset: 36183
+          line: 470
           column: 1
         end:
-          offset: 34019
-          line: 435
+          offset: 36782
+          line: 470
           column: 600
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_47976"
+      unit_id: "normative_50739"
       source_span:
         start:
-          offset: 48071
-          line: 475
+          offset: 50834
+          line: 510
           column: 1
         end:
-          offset: 48511
-          line: 475
+          offset: 51274
+          line: 510
           column: 441
     - pointer: "/validation_rules/1"
       rule_id: "validate_actual_observation"
       identity_kind: "explicit"
-      unit_id: "normative_47976"
+      unit_id: "normative_50739"
       source_span:
         start:
-          offset: 48512
-          line: 476
+          offset: 51275
+          line: 511
           column: 1
         end:
-          offset: 48995
-          line: 476
+          offset: 51758
+          line: 511
           column: 484
     - pointer: "/validation_rules/2"
       rule_id: "validate_physical_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_47976"
+      unit_id: "normative_50739"
       source_span:
         start:
-          offset: 48996
-          line: 477
+          offset: 51759
+          line: 512
           column: 1
         end:
-          offset: 49512
-          line: 477
+          offset: 52275
+          line: 512
           column: 517
     - pointer: "/validation_rules/3"
       rule_id: "validate_temporal_privacy"
       identity_kind: "explicit"
-      unit_id: "normative_47976"
+      unit_id: "normative_50739"
       source_span:
         start:
-          offset: 49513
-          line: 478
+          offset: 52276
+          line: 513
           column: 1
         end:
-          offset: 50001
-          line: 478
+          offset: 52764
+          line: 513
           column: 489
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1176,27 +1214,27 @@ normative_context:
           column: 303
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31210"
+      unit_id: "normative_33973"
       source_span:
         start:
-          offset: 31210
-          line: 428
+          offset: 33973
+          line: 463
           column: 1
         end:
-          offset: 31250
-          line: 428
+          offset: 34013
+          line: 463
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47976"
+      unit_id: "normative_50739"
       source_span:
         start:
-          offset: 47976
-          line: 471
+          offset: 50739
+          line: 506
           column: 1
         end:
-          offset: 47998
-          line: 471
+          offset: 50761
+          line: 506
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1205,5 +1243,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:73412c507aa23cf553065147b0f8c82b50b1d3bc562fda86e8486a4b5fd79221"
-  generated_content_sha256: "sha256:94db5ac2964e263a6c6e3bc97a11caa74f6b1bc606e30dfdf17001eaee3ebc8d"
+    sha256: "sha256:4068dedd009f68117aad8e6f08c5ad038b9bfbeb6d1f3ddbe871f8ac7941d93a"
+  generated_content_sha256: "sha256:9528540e2e4c9767d43c913389266b81c12600753958acd3cc2e859f9964aa17"

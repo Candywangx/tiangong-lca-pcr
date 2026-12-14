@@ -180,6 +180,15 @@ Record actual released returns with transfer evidence, distinguishing in-scope r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_samples`
 - Sources: `ccs-office-solutions-award`, `eu-pef-2021`
+- Range: Verified sample return fraction
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: sheet/sheet
+  - Basis: Returned unused A4 sheets divided by the independently counted positive accepted sample lot for that tender. Reconcile test consumption, retained sheets and disposal in the same lot. Exclude routine office paper and resupplied replacement lots.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `ccs-office-solutions-award`, `eu-pef-2021`
 
 ##### Waste flows
 
@@ -197,6 +206,15 @@ Measure discarded sample paper only when evidence confirms this recycling destin
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_samples`
 - Sources: `ccs-office-solutions-award`, `ccs-annual-report-2023-24`, `eu-pef-2021`
+- Range: Documented paper discard balance
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the verified discarded fraction of the separately ledgered A4 evaluation sample lot by independently reconciled matching paper issued to the same work, on a common dry paper substrate basis. Include opening paper actually used, exclude returns and reconcile retained and sent records. Weigh or adjust separately for added toner, moisture, binding or contamination. Numeric zero requires a confirmed non-discard disposition.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `ccs-office-solutions-award`, `eu-pef-2021`
 
 ### Process: Framework award approvals and initial supplier appointments (`approve_award`)
 
@@ -358,6 +376,15 @@ Use locality-specific power quantities from actual meter and matched case stage,
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `ccs-annual-report-2023-24`, `eu-pef-2021`
+- Range: Reconciled residual-pool share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kWh/kWh
+  - Basis: Divide the allocated shared central purchasing casework office kWh excluding supplier testing, rooms and ICT by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Metered mains water supplied to the central framework office (`lot_office_tap_water`)
 
@@ -373,6 +400,15 @@ Use attributable metered water with all users and the genuine occupier share. Re
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site`
 - Sources: `ccs-annual-report-2023-24`, `eu-pef-2021`
+- Range: Reconciled residual-pool share
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: m³/m³
+  - Basis: Divide the allocated shared mains water volume from the framework office meter after excluding externally supplied venue water by the independently recorded matching residual total after subtracting directly assigned uses from quantity and driver. Require a positive balance, compatible site/provider, period, stage and unit, and reconcile noncase and unassigned use. Add disjoint direct use separately. Zero means a documented zero share.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `eu-pef-2021`
 
 ###### Externally provided meeting-room service for central award moderation (`lot_meeting_room`)
 
@@ -497,6 +533,15 @@ Distinguish retained records and discarded material. Use this exchange only if t
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_media`
 - Sources: `ccs-annual-report-2023-24`, `eu-pef-2021`
+- Range: Documented paper discard balance
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg
+  - Basis: Divide the verified discarded fraction of routine tender working paper outside the sample trial stream by independently reconciled matching paper issued to the same work, on a common dry paper substrate basis. Include opening paper actually used, exclude returns and reconcile retained and sent records. Weigh or adjust separately for added toner, moisture, binding or contamination. Numeric zero requires a confirmed non-discard disposition.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `ccs-office-solutions-award`, `eu-pef-2021`
 
 ###### Waste laptop computer delivered to evidenced electrical equipment treatment (`case_laptop_e_waste`)
 
@@ -512,6 +557,14 @@ Attribute only actual or traceably specified end-of-use equipment sent for a sep
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ccs-annual-report-2023-24`, `eu-pef-2021`, `itu-l1410-2024`
+- Range: Provisional bare office laptop mass screen
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 1
+  - Upper: 3.5
+  - Unit: kg/item
+  - Basis: Per complete buyer office laptop with its integral battery and no accessories, shipment packaging or other electronics. Screening assumes a 0.2–0.6 kg battery plus 0.8–2.9 kg of display, enclosure, boards and other internals for ordinary office portables. Replace with the exact model or receiving weight. Use actual records for other device classes and separately removed batteries.
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ## 7. Allocation and Co-product Handling
 
