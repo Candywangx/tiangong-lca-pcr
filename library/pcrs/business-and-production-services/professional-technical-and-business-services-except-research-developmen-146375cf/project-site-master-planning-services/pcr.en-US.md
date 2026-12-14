@@ -107,6 +107,14 @@ Reconcile signed survey acceptance to provider activity records and georeference
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_topographic_survey`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_topographic_survey)
+  - Upper: max(H_topographic_survey)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for topographic_survey
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passenger transport by intercity electric railway (`rail_travel`)
 
@@ -177,6 +185,14 @@ Mandatory quantity derivation and state restrictions: Allocated measured design/
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_design_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_design_power)
+  - Upper: max(H_design_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for design_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### District hot-water heat delivered at the consultant building heat meter (`district_heat`)
 
@@ -192,6 +208,14 @@ Read calibrated heat meters and supplier delivery statements; convert GJ*1000 or
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_district_heat`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_district_heat)
+  - Upper: max(H_district_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for district_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Municipally supplied potable tap water (`drinking_water`)
 
@@ -207,6 +231,14 @@ Use a calibrated water meter and potable utility records; reconcile leakage and 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drinking_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_drinking_water)
+  - Upper: max(H_drinking_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for drinking_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer, complete declared configuration (`desktop_manufacture`)
 
@@ -224,6 +256,14 @@ Mandatory quantity derivation and state restrictions: Unexpanded eligible manufa
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_desktop_manufacture`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_desktop_manufacture)
+  - Upper: max(H_desktop_manufacture)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for desktop_manufacture
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### CPU virtual-machine computing service, declared configuration (`cloud_compute`)
 
@@ -239,6 +279,14 @@ Reconcile provider usage exports to actual model/simulation jobs including faile
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cloud_compute`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud_compute)
+  - Upper: max(H_cloud_compute)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud_compute
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Physical plan production (`p_print`)
 
@@ -277,6 +325,14 @@ Use supplier powder fill records and calibrated cartridge mass balance; keep har
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_black_toner`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_black_toner)
+  - Upper: max(H_black_toner)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for black_toner
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Alternating current (`print_power`)
 
@@ -292,6 +348,14 @@ Use a calibrated plug meter including evidenced standby allocation; reconcile dr
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_print_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_print_power)
+  - Upper: max(H_print_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for print_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -311,6 +375,14 @@ Weigh segregated paper waste on calibrated scales at generation; conserve custod
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Finite internal follow-up and retention (`p_follow`)
 
@@ -332,6 +404,14 @@ Link event register to actual performing workstation logs and calibrated power r
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_follow_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_follow_power)
+  - Upper: max(H_follow_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for follow_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Managed digital file storage, declared redundancy and region (`archive_storage`)
 
@@ -368,6 +448,14 @@ Reconcile operator completed-batch weighing and dry sorting/baling production re
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_sorting`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_sorting)
+  - Upper: max(H_paper_sorting)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_sorting
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Accepted planning commission (`p_delivery`)
 
@@ -391,6 +479,14 @@ Reference-output qualifications: 1 Item(s) per reference flow. One item is one a
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_plan`
 - Sources: `un-cpc3-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -437,6 +533,7 @@ Apply these authored ledger conventions after reviewing evidence; `ghg-product-2
 | asset_ledger | gnss_manufacture; desktop_manufacture | Use a_asset; physical asset use is a driver, never an additional manufactured item input. Keep original-stage manufacture totals = prior finalized + current draw + remaining/settled residual, separately for each native portion and signed environmental component. | original N0; original-stage postings; R or V; C; d; beneficiaries | native draw or directly posted vector | `ghg-product-2011` |
 | stock_ledger | paper_input; black_toner | Use the complete transfer equation below for each original lot, declared local control volume and interval; original physical N0 and actual consumption/loss histories remain immutable. Across the original lot lifecycle, reconcile N0 against cumulative actual consumption/loss and current holdings at every traced location; paired external returns move holdings, never create another N0. Manufacturing states conserve separately from physical stock. Declare the stock control volume, covered stores/users/transit, lot and common interval, with one compatible physical unit. Usable material still held within that boundary is closing stock, not consumed. Use mutually exclusive gross categories: opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing. unused_transfer_in includes unused returns from outside; unused_transfer_out includes unused supplier returns and outward reallocations. Neither is consumption, irreversible loss, waste generation or a new manufacture call. Do not also include those same events in purchase_receipts or in netted issues. For work-area issue/return records derive actual consumption from traced use and all ending stock; internal movements cancel once, and gross withdrawals minus returns alone cannot count external unused transfers as consumption. Retain dated paired counterparty/event IDs and each portion's original manufacturing status, history, units and responsible cohort/Q. Transfer unposted native equivalents and carried-vector coordinates with the unused portion rather than releasing them to current service. For each unposted native or vector coordinate separately: opening+receipts+transfer_in=posted_for_consumption_or_loss+transfer_out+closing; posted history stays immutable. Original remaining balances include traced transferred balances as well as locally held balances. This does not authorize new supplier expansion, an automatic credit/refund, or silent loss of responsibility. Unknown transfer status or signed reconciliation residual is an explicit blocking gap, never an inferred consumption or loss. | original lot; prior history; current issues/loss; closing R; manufacture state; declared stock boundary/interval; actual consumption and irreversible loss; gross purchase receipts; unused transfer_in/out including supplier returns; paired event/counterparty receipts; all local closing stocks and traced external holdings; transferred native-equivalent/vector portions with original status/history/units/Q | reconciled lot quantity and burden | `ghg-product-2011` |
 | event_settlement | follow_power; archive_storage; paper_sorting | Use a_events and cp_events; disclose actual results and unresolved pending scope separately. Label any scenario total; actual increments replace matched forecasts, never add to them. For every original waste lot retain its generating cohort and original finite positive Q. Use the same interval [t0,t1) and the same declared material, moisture/composition and input basis throughout the custody ledger. G, T and O denote mutually exclusive generator storage, transit and operator-pending states. dispatch_G counts only G-to-T transfers, receipt_O only T-to-O receipts, and return_received_G only actual T-to-G returns. Direct G-to-O or O-to-G legs use only the paired other_in/other_out terms and never these three dedicated counters. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Record each direct receipt, return, reject, cross-custodian transfer and evidenced pre-completion loss explicitly in the appropriate other_in/other_out term, with paired event IDs: an operator return via transit is O other_out/T other_in and then T return_received_G/G return_received_G, not an additional generation or a duplicated direct return. Direct generator-to-operator transfers use paired G other_out/O other_in. Each other_out term distinguishes internal transfers from actual boundary exits and pre-completion losses; retain the specific evidenced fate and continuing original-cohort responsibility for each exit. Sum the three ledgers only after cancelling paired internal transfers: total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. Dispatch/receipt logs are not additional final quantities, returned material is not generated twice, and processing a lot through successive downstream stages does not multiply this ledger completion. All measured stocks/flows must be finite nonnegative; retain each signed unresolved residual separately as a blocking reconciliation gap, never as inferred air, completed treatment or a balancing quantity. completed_input is the actual original input whose specifically named operation completed during this interval, not received quantity, pre-completion loss, or recovered-product yield. Keep treatment-stage physical inputs, water/reagents, process stocks, products, residues and species-specific losses in a separate actual process balance; if partial processing changes the material, retain original-input status equivalents separately from measured physical masses and disclose unresolved conversion. Only cumulative quantities measured from the same evidenced zero-opening lot origin may omit total_open. All custody, completion, scenario replacements and any transferred follow-on duties retain original Q; no unsupported credit or disappearance of burden is allowed.  Waste-generation output remains generation/original Q; only evidenced actual completion invokes a compatible completed-input supplier. Keep treatment products, residues and downstream routes separate; unknown is not zero. | original lot/Q; common interval; G/T/O openings and closings; generation/dispatch/receipt/returns; other inputs/outputs; pre-completion losses and fates; completed input; paired event/version; actual/pending resources | versioned actual and pending ledger | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

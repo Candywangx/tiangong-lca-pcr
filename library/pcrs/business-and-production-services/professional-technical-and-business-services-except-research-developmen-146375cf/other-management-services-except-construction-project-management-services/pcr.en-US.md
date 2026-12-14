@@ -110,6 +110,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity)
+  - Upper: max(H_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased nonconstruction project scheduling support service (`schedule_support`)
 
@@ -129,6 +137,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_schedule_support`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_schedule_support)
+  - Upper: max(H_schedule_support)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for schedule_support
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Virtual CPU computing service (`cloud_compute`)
 
@@ -148,6 +164,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_cloud_compute`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud_compute)
+  - Upper: max(H_cloud_compute)
+  - Unit: vCPU*h
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud_compute
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated woodfree printing paper (`paper`)
 
@@ -167,6 +191,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper)
+  - Upper: max(H_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Black electrophotographic printing toner (`toner`)
 
@@ -186,6 +218,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_toner`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_toner)
+  - Upper: max(H_toner)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for toner
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Laptop computer manufacture (`laptop_manufacture`)
 
@@ -203,6 +243,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_laptop_manufacture`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_laptop_manufacture)
+  - Upper: max(H_laptop_manufacture)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for laptop_manufacture
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passenger transport by intercity electric rail (`rail_travel`)
 
@@ -222,6 +270,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_rail_travel`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_rail_travel)
+  - Upper: max(H_rail_travel)
+  - Unit: passenger*km
+  - Basis: Per reference flow, independently screened by qa_matched_records for rail_travel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Municipal drinking-quality tap water (`tap_water`)
 
@@ -239,6 +295,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_tap_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tap_water)
+  - Upper: max(H_tap_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for tap_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased district hot-water heat (`district_heat`)
 
@@ -256,6 +320,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_district_heat`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_district_heat)
+  - Upper: max(H_district_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for district_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -283,6 +355,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_managed_service`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -302,6 +382,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste black printing toner (`toner_waste`)
 
@@ -319,6 +407,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_toner_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_toner_waste)
+  - Upper: max(H_toner_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for toner_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -344,6 +440,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_follow_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_follow_electricity)
+  - Upper: max(H_follow_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for follow_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -381,6 +485,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_pulping`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_pulping)
+  - Upper: max(H_paper_pulping)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_pulping
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -418,6 +530,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_laptop_dismantling`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_laptop_dismantling)
+  - Upper: max(H_laptop_dismantling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for laptop_dismantling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -445,6 +565,14 @@ Complete collection and normalization conditions: per reference flow; attributed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_laptop_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_laptop_waste)
+  - Upper: max(H_laptop_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for laptop_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -495,6 +623,7 @@ Complete collection and normalization conditions: per reference flow; attributed
 | compatible_supplier | all inventory rows | Eligible upstream product/service INPUT contribution = q_native/S * I_supplier with matching finite S>0 in native units, allocated before expansion; divide contribution once by original Q. Carried environmental vectors are posted directly. Waste generation, direct elementary emissions and final output have zero supplier calls. Actual treatment uses its own route input. | q_native; S; supplier boundary; original Q | expanded contribution per reference flow |  |
 | energy_conversion | electricity; follow_electricity | E_MJ=3.6*E_kWh; alternative E_kWh=sum(W_state*h_state)/1000 with measured power. Subtract supplier-included shares before allocation. | metered kWh; measured W; h; inclusions | MJ |  |
 | event_settlement | follow_electricity; paper_pulping; laptop_dismantling | Register event_id, original Q, forecast version, actual completion and remaining pending scope. Replace matched estimate with actual once, or post versioned delta actual-minus-matched-estimate; preserve unmatched pending scenarios separately. Never charge newly produced Q for an old obligation. | event ledger; matched scenario; actual resource record; original Q | settled actual and separately pending vectors |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

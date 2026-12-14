@@ -112,6 +112,14 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_design_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_design_electricity)
+  - Upper: max(H_design_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for design_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated woodfree printing paper (`paper_input`)
 
@@ -169,6 +177,14 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_cloud_cpu`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud_cpu)
+  - Upper: max(H_cloud_cpu)
+  - Unit: vCPU-hour
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud_cpu
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### District heating hot-water heat at office heat exchanger (`district_heat`)
 
@@ -188,6 +204,14 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_district_heat`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_district_heat)
+  - Upper: max(H_district_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for district_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Municipal potable tap water at office inlet (`potable_water`)
 
@@ -207,6 +231,14 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_potable_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_potable_water)
+  - Upper: max(H_potable_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for potable_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -276,6 +308,14 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_survey_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_survey_service)
+  - Upper: max(H_survey_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for survey_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Reusable desktop manufacture burden (`p_assets`)
 
@@ -330,6 +370,14 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_followup_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Waste custody and completed treatment procurement (`p_waste`)
 
@@ -357,6 +405,14 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_recycling`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_recycling)
+  - Upper: max(H_paper_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Completed aerobic activated-sludge treatment of office sanitary wastewater (`wastewater_treatment`)
 
@@ -376,6 +432,14 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_wastewater_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastewater_treatment)
+  - Upper: max(H_wastewater_treatment)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastewater_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -399,6 +463,14 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Office sanitary wastewater to sewer (`sanitary_wastewater`)
 
@@ -418,6 +490,14 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_sanitary_wastewater`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sanitary_wastewater)
+  - Upper: max(H_sanitary_wastewater)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for sanitary_wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Acceptance and reference output (`p_service`)
 
@@ -445,6 +525,14 @@ Complete collection and normalization conditions: per reference flow; native coh
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_residential_service`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -487,6 +575,7 @@ Complete collection and normalization conditions: per reference flow; native coh
 | cal_asset | desktop_manufacture | Validate finite physical N0,R,C,d>=0, 0<=R<=N0, original histories, and 0<=d<=C before any bypass. For phase native remaining R and finite C>0 remaining capacity, draw n=R*d/C, update R_next=R-n and C_next=C-d. For separately carried signed finite vector V, draw V*d/C and preserve V_next. Zero exhausted R or V bypasses division after validity checks. C=0 with positive R or nonzero V blocks until evidenced prospective revision or retirement settlement. A revised remaining C changes future draws only, conserves remaining R,V and leaves original N0, posted history and past capacities untouched. Retirement residual goes once to named responsible beneficiaries with positive evidenced drivers, not an unallocated retired account. | N0; R; V; C; d; phase histories; beneficiary drivers | conserved draw and remaining ledger | `ghg-product-2011` |
 | cal_event | followup_electricity | Each finite event has original cohort Q, scope/deadline, pending/partial/complete status and actual resource links. Electricity MJ=W*h/1000*3.6 or metered kWh*3.6; other internal resources require their actual cards. Reconcile actual+still-pending scope; actual replaces its matched forecast once, not adds to it. Closure requires completed resource records or explicitly unresolved obligations. | event ID; Q; W; h; kWh; versions; actual resource rows | once-only event settlement | `ghg-product-2011` |
 | cal_waste | paper_waste, paper_recycling, sanitary_wastewater, wastewater_treatment | For each original generating lot and one common accounting interval [t0,t1], use mutually exclusive finite nonnegative quantities on the same material/measurement basis. Reconcile opening_storage+generation+return_receipt=dispatch+closing_storage+storage_transfer_out+storage_loss; opening_in_transit+dispatch+operator_return_dispatch=receipt+return_receipt+closing_in_transit+transit_transfer_out+transit_loss; opening_at_operator+receipt=completed_input+operator_return_dispatch+closing_pending+operator_transfer_out+operator_loss. Opening and closing terms are stocks at t0 and t1; generation, dispatch, receipt, return and loss terms are flows during that interval. In-transit stock includes outward and return journeys; operator_return_dispatch and return_receipt are separately dated paired legs, not assumed simultaneous. Record each actual branch with unique transfer IDs, quantities, dates, endpoints and original generating cohort/Q; outward transfers retain that responsibility at the destination. operator_transfer_out means rejected or otherwise transferred material before completion, not outputs from already completed treatment. Reconcile those completed-treatment outputs separately. A branch is zero only with evidence of nonoccurrence; unexplained residuals remain unresolved and prevent a closure claim. Documented physical loss needs an evidenced destination or an explicit fate gap, never an assumed air emission. Cumulative totals may be derived only by summing nonoverlapping interval flows, preserving opening/closing stocks and matched transfer legs; do not add repeated custody snapshots or cumulative completions. Retain original generating responsibility and Q, including historical stored waste. Supplier S for these treatment cards must use completed-input basis. Separate actual completion, stored/in-transit/received pending material and scenario; replace the matched scenario once. For aqueous flows, keep three quantities distinct: independently measured supplied-water volume, actual wet mixed-wastewater volume and H2O component mass. Do not equate potable m3 with mixed-wastewater m3 or use wet-wastewater volume as H2O. Fix one control volume and interval with all water-bearing inputs, outputs and opening/closing stocks, including other materials/reagents, liquid transfers and water carried by products/solids/sludge where present. Determine each stream H2O mass as V*rho*w_H2O, with V in m3, actual state-specific density rho in kg/m3 and measured/evidenced wet-mass fraction 0<=w_H2O<=1; a directly measured wet mass m instead gives m*w_H2O. Record composition, temperature/state, sampling and uncertainty; do not assume pure water, unit density or a generic water fraction. Reconcile H2O_open+sum(H2O_in)+H2O_formed=H2O_close+sum(H2O_out)+H2O_consumed+residual_H2O, with separately evidenced reaction terms where applicable. Each actual stream appears once; missing streams or composition remain explicit gaps. residual_H2O is a signed diagnostic difference, not an exchange or an inferred evaporation, ingestion, leakage or air release; unresolved residuals prevent a water-closure claim. A total-material balance, if used instead, must include the complete wet-mixture composition, all other material inputs/outputs and stock changes; do not present its total wet mass as H2O. For aqueous custody use measured composition-compatible mass and account separately for additions, removals, stock and state changes rather than forcing wet volumes to conserve. Native sanitary_wastewater and wastewater_treatment exchanges and supplier S remain the measured actual wet-wastewater m3, with treatment restricted to completed wet input; the H2O component ledger never substitutes for that service basis. No assumed recycling yield, negative credit or generic durable-lifetime treatment duty. | lot; original Q; custody states; completion; supplier basis; versions; fate evidence | conserved custody and matched treatment records | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 These exact cohort/asset/stock/event algorithms and conditional route cards are authored candidate choices using the limited general allocation/attribution principles of the cited standard. The source does not prescribe these particular technologies, service inventory or capacity rules.
 

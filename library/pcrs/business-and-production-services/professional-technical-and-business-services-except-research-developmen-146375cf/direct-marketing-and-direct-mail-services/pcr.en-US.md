@@ -114,6 +114,14 @@ Allocated measured electricity in MJ; exclude intervals charged to other process
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_plan_electricity`
 - Sources: `ghg-product-2011`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_plan_electricity)
+  - Upper: max(H_plan_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for plan_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop personal computer, complete configured unit (`plan_desktop`)
 
@@ -163,6 +171,14 @@ Actual discarded measured configuration mass; storage awaiting redeployment is n
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_desktop_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_desktop_waste)
+  - Upper: max(H_desktop_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for desktop_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Direct-mail execution (`mail`)
 
@@ -184,6 +200,14 @@ Allocated measured electricity in MJ; exclude intervals charged to other process
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_mail_electricity`
 - Sources: `ghg-product-2011`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_mail_electricity)
+  - Upper: max(H_mail_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for mail_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated woodfree printing paper, 80 g/m2 (`letter_paper`)
 
@@ -201,6 +225,14 @@ Actual stock consumption and irreversible unused loss; this conditional grade ex
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_letter_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_letter_paper)
+  - Upper: max(H_letter_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for letter_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Unbleached kraft-paper windowless envelope (`kraft_envelope`)
 
@@ -276,6 +308,14 @@ Actual mailpieces accepted for the exact supplier transport service basis; recei
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_letter_post`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_letter_post)
+  - Upper: max(H_letter_post)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for letter_post
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -295,6 +335,14 @@ Newly discarded unprinted stock of this paper grade, including irreversible unus
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded unbleached kraft-paper envelope (`envelope_waste`)
 
@@ -310,6 +358,14 @@ Newly discarded envelope mass; keep paper and envelope streams separately identi
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_envelope_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_envelope_waste)
+  - Upper: max(H_envelope_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for envelope_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent black dry-toner cartridge with residual charge (`cartridge_waste`)
 
@@ -325,6 +381,14 @@ Actual gross discarded cartridge mass with separately measured housing and resid
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_cartridge_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cartridge_waste)
+  - Upper: max(H_cartridge_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cartridge_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded monochrome electrophotographic laser printer (`printer_waste`)
 
@@ -340,6 +404,14 @@ Actual newly discarded complete unit mass; retirement manufacture residual is se
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_printer_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_printer_waste)
+  - Upper: max(H_printer_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for printer_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Telemarketing execution (`call`)
 
@@ -361,6 +433,14 @@ Allocated measured electricity in MJ; exclude intervals charged to other process
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_call_electricity`
 - Sources: `ghg-product-2011`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_call_electricity)
+  - Upper: max(H_call_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for call_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Wired USB telephony headset, complete unit (`call_headset`)
 
@@ -410,6 +490,14 @@ Actual newly discarded headset mass, retaining included cable/control scope
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_headset_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_headset_waste)
+  - Upper: max(H_headset_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for headset_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Shared working environment (`facility`)
 
@@ -431,6 +519,14 @@ Allocated measured electricity in MJ; exclude intervals charged to other process
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_facility_electricity`
 - Sources: `ghg-product-2011`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_facility_electricity)
+  - Upper: max(H_facility_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for facility_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### District hot-water heat at customer heat exchanger (`district_heat`)
 
@@ -446,6 +542,14 @@ Actual heat meter reading, with evidenced physical heat-network conveyance/distr
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_district_heat`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_district_heat)
+  - Upper: max(H_district_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for district_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Municipally supplied potable water (`potable_water`)
 
@@ -461,6 +565,14 @@ Actual attributable delivered potable water; no default sewer ratio
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_potable_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_potable_water)
+  - Upper: max(H_potable_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for potable_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -480,6 +592,14 @@ Measured new sanitary wastewater discharge; do not infer from delivered water al
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_sanitary_wastewater`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sanitary_wastewater)
+  - Upper: max(H_sanitary_wastewater)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for sanitary_wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Finite internal correction and reconciliation (`followup`)
 
@@ -501,6 +621,14 @@ Allocated measured electricity in MJ; exclude intervals charged to other process
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_followup_electricity`
 - Sources: `ghg-product-2011`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop personal computer, complete configured unit (`followup_desktop`)
 
@@ -537,6 +665,14 @@ Actual gross mass of accepted unprinted uncoated woodfree printing-paper waste w
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_paper_shredding`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_shredding)
+  - Upper: max(H_paper_shredding)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_shredding
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aerobic activated-sludge treatment of domestic sanitary wastewater (`sanitary_treatment`)
 
@@ -552,6 +688,14 @@ Measured input volume whose defined screening, biological aeration and clarifica
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_sanitary_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sanitary_treatment)
+  - Upper: max(H_sanitary_treatment)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for sanitary_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Campaign delivery (`delivery`)
 
@@ -571,6 +715,14 @@ Measured input volume whose defined screening, biological aeration and clarifica
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_campaign_output`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 No default direct elementary emission is populated. Actual emissions require exact species/compartment cards and measurement/model evidence. Asset wastes and cartridge residues have no universal treatment route here; any actual treatment other than the two specific conditional stage cards requires its own precise input and completed-input reference. Undisclosed actual missing routes invalidate completeness.
 
@@ -636,6 +788,7 @@ Raw collection records retain unnormalized totals for each original cohort. The 
 | waste_custody | Each waste stream | onsite_close=onsite_open+G-D; transit_close=transit_open+D-Rc; operator_close=operator_open+Rc-T. Actual additional returns/transfers/losses have separate paired terms. T is exact stage-completed input, not received mass. | onsite opening; new generation G; dispatch D; transit opening; receipt Rc; operator opening; stage completion T; original generating Q; additional paired movements | Three separate closing compartments; actual T/S treatment expansion | ghg-product-2011 |
 | event_settlement | Finite follow-up events | Current=prior_actual+incremental_actual+remaining_scenario; replace only matched scenario part once, retaining actual history and original Q. Event entries are not exchanges; underlying resources supply the native quantities/vectors. | event ID; original Q; deadline; performing process; owned resource protocol IDs; actual intervals; incremental actual; matched forecast version/portion; remaining scope; unique settlement key | Actual and pending event state; conserved once-only resource posting | ghg-product-2011 |
 | delivery_status | Mail and telephone evidence | Reconcile accepted mail by actual status; connected_minutes=measured connected_seconds/60 only for a matched supplier basis. None of sent count, attempts, charged minutes, revenue or orders establishes actual consumer exposure. | accepted mail count; delivery evidence; returned count; pending count; call attempts; measured connected seconds; supplier minute definition; independently verified contact | Separate mail/call status and compatible native carriage quantity | un-cpc-2025; itu-l1410-2024 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

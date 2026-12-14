@@ -100,6 +100,14 @@ Conditional on documented occurrence in this process; absence requires evidence,
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity)
+  - Upper: max(H_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### District hot-water heat delivered (`heat`)
 
@@ -115,6 +123,14 @@ Conditional on documented occurrence in this process; absence requires evidence,
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_heat`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_heat)
+  - Upper: max(H_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Potable mains water (`water`)
 
@@ -130,6 +146,14 @@ Conditional on documented occurrence in this process; absence requires evidence,
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water)
+  - Upper: max(H_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer with included monitor (`desktop`)
 
@@ -160,6 +184,14 @@ Conditional on documented occurrence in this process; absence requires evidence,
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_cloud`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud)
+  - Upper: max(H_cloud)
+  - Unit: vCPU*h
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -179,6 +211,14 @@ This is the sole quantitative reference output: Q/Q=1; acceptance roster exclude
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_output`
 - Sources: `un-cpc-2025`; `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Field investigation and consultation (`field`)
 
@@ -266,6 +306,14 @@ Conditional on documented occurrence in this process; absence requires evidence,
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_repulp`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repulp)
+  - Upper: max(H_repulp)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for repulp
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -285,6 +333,14 @@ Conditional on documented occurrence in this process; absence requires evidence,
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -304,6 +360,14 @@ Include only on actual retirement and this route occurrence; original manufactur
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_desktop_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_desktop_waste)
+  - Upper: max(H_desktop_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for desktop_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Inputs
 
@@ -344,6 +408,14 @@ Conditional on documented occurrence in this process; absence requires evidence,
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_follow_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_follow_electricity)
+  - Upper: max(H_follow_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for follow_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -379,6 +451,7 @@ Conditional on documented occurrence in this process; absence requires evidence,
 | --- | --- | --- | --- | --- | --- |
 | calc_normalize | All rows | Allocate cohort physical/native quantities, expand eligible inputs q_native/S only, add carried vectors/direct emissions, then divide Q once; reference output=1 | q_native; S; U; V; Q | Per-engagement vector and native ledger | ghg-product-2011 |
 | calc_events | Treatment and finite follow-up | Match original event/cohort/Q and version; actual cumulative minus previously settled actual replaces matched forecast; never add both. Internal follow-up is a nonexchange obligation register linked to actual performing cards, not purchased support. Remaining pending scope is explicit. | Contract task/end; original Q; actual resource logs; prior settled/version; pending tasks | Once-only actual plus separately disclosed pending scenario | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

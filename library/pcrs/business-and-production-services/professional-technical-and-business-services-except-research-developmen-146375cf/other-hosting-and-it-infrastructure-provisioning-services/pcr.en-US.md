@@ -105,6 +105,14 @@ Submeter task and internal correction/restore/delete-verification activity, incl
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_planning_power`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_planning_electricity)
+  - Upper: max(H_planning_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for planning_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -129,6 +137,14 @@ Use interval IT/network meters for actual selected function and replicas, idle/r
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_host_power`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_host_electricity)
+  - Upper: max(H_host_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for host_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Subcontracted IaaS (`upstream_iaas`)
 
@@ -144,6 +160,14 @@ Record compatible contracted VM service episodes from actual provisioned/reserve
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_iaas`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_upstream_iaas)
+  - Upper: max(H_upstream_iaas)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for upstream_iaas
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### External network transmission (`network_transmission`)
 
@@ -264,6 +288,14 @@ Weigh actual discarded drives excluding packaging, reconcile original asset/secu
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_disk_waste`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_disk)
+  - Upper: max(H_waste_disk)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_disk
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent battery generation (`waste_vrla`)
 
@@ -279,6 +311,14 @@ Weigh actual sealed spent VRLA batteries, track electrolyte containment and gene
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_battery_waste`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_vrla)
+  - Upper: max(H_waste_vrla)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_vrla
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ### Process: Cooling, chemistry and releases (`cooling`)
@@ -301,6 +341,14 @@ Meter chiller/pumps/towers and UPS losses as separately bounded intervals; recon
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cool_power`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_electricity)
+  - Upper: max(H_cooling_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling-tower makeup water (`potable_water`)
 
@@ -316,6 +364,14 @@ Conditional on actual supplied potable grade: measured volume times measured/dec
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_potable_water)
+  - Upper: max(H_potable_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for potable_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional tower biocide (`hypochlorite`)
 
@@ -380,6 +436,14 @@ Record actual discharged mass and measured chemistry at outlet, storage and cust
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blowdown`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tower_blowdown)
+  - Upper: max(H_tower_blowdown)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tower_blowdown
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R134a waste generation (`spent_r134a`)
 
@@ -395,6 +459,14 @@ Record identified non-reusable contaminated R134a compartment and waste-lot cust
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_r134a)
+  - Upper: max(H_spent_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -412,6 +484,14 @@ Species-specific leak test, measured release and evidenced fate balance across u
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_air)
+  - Upper: max(H_r134a_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tower evaporation (`water_vapour_air`)
 
@@ -427,6 +507,14 @@ Use validated tower heat/mass model or measured evaporation, not the unexplained
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_vapour_air)
+  - Upper: max(H_water_vapour_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_vapour_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ### Process: Waste custody and completed treatment (`treatment`)
@@ -449,6 +537,14 @@ Only for evidenced manual depollution/dismantling: starts at identified operator
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_disk_treatment`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_disk_treatment)
+  - Upper: max(H_disk_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for disk_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional battery pretreatment (`battery_treatment`)
 
@@ -479,6 +575,14 @@ Only when actual operator demonstrates sodium-bisulfite dechlorination: inlet ch
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blowdown_treatment`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_blowdown_treatment)
+  - Upper: max(H_blowdown_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for blowdown_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional completed R134a reclamation (`r134a_reclamation`)
 
@@ -494,6 +598,14 @@ Only actual R134a distillation: identified lot receipt/storage, filtration/dryin
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_r134a_treatment`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_reclamation)
+  - Upper: max(H_r134a_reclamation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_reclamation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -543,6 +655,7 @@ Only actual R134a distillation: identified lot receipt/storage, filtration/dryin
 | `stock_fate` | hypochlorite; virgin_r134a; recovered_r134a; spent_r134a; r134a_air | For every compartment opening+external supply+paired incoming=consumption+paired outgoing+evidenced air+evidenced non-air loss+closing+unresolved fate. Partition manufacture histories independently; unknown fate blocks physical closure. No repeated manufacture of previously posted/carried/recovered portions. | opening; supply; transfers; air; non-air; closing; history; Q | species and manufacture ledgers | `itu-l1410-2024` |
 | `water_balance` | potable_water; hypochlorite; tower_blowdown; water_vapour_air | Use one defined cooling-system boundary and interval before Q normalization. For every aqueous input/output j retain measured whole-stream M_j=volume_m3*density_kg_per_m3 (or direct weighing), measured H2O mass fraction w_j, constituent assays, uncertainty and separate opening/closing whole mass and H2O inventories. Include potable makeup M_P/w_P, dosed formulation M_D/w_D, every other actual liquid/solid/gas input, drift M_F/w_F, wet blowdown M_B/w_B, independently measured/modelled H2O vapour E, all other actual outputs and stocks. Whole-material balance: M_open+M_P+M_D+sum(other inputs)=M_close+M_F+M_B+E+sum(other outputs)+unresolved_mass; include all actual gas/reagent/solute boundary transfers, not only water. H2O-component balance: H_open+w_P*M_P+w_D*M_D+sum(other input H2O)+evidenced reaction H2O production=H_close+w_F*M_F+w_B*M_B+E+sum(other output H2O)+evidenced reaction H2O consumption+unresolved_H2O. Use measured/qualified w_D and w_B; 12.5% active NaOCl does not establish 87.5% water, because other measured constituents may exist. Keep dissolved/entrained constituents and conserved elements in separate species/element ledgers, with evidenced reaction formation/consumption and outgoing fates; no unmeasured remainder is assumed water. Unknown fraction, reaction or fate remains an explicit gap, never inferred vapour/air. The tower_blowdown output and its treatment input retain actual whole wet wastewater M_B, not w_B*M_B; retain species-specific releases separately without duplicate supplier calls. Attribute each physical row or vector to original Q and divide once only. | M_open/M_close; H_open/H_close; M_P/w_P; M_D/w_D; M_F/w_F; M_B/w_B; E; other actual inputs/outputs; measured constituents/elements; evidenced reaction terms; uncertainty/unknowns; original Q | kg per reference flow | `itu-l1410-2024` |
 | `event_reconcile` | finite support and actual treatment | event ledger=actual completed scope+latest unmatched pending scope; each actual replaces the exact matched forecast once, or posts a versioned reconciled delta once. Event resource burden and treatment completed-input quantity use original cohort Q; keep historical postings and final actual close-out. | event/lot; original Q; actual/pending versions; completion; S | reconciled actual and pending native/vector inventories | `itu-l1410-2024` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

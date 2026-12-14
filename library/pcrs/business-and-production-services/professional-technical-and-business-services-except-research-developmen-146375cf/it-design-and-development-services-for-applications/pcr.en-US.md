@@ -106,6 +106,14 @@ Attributed office/dev-device kWh × 3.6 / Q; exclude separately posted compute/f
 - Evidence kind: calculated_from_collection
 - Collection protocol: `cp_dev_electricity`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_dev_electricity)
+  - Upper: max(H_dev_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for dev_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Portable computer (`dev_laptop`)
 
@@ -174,6 +182,14 @@ Q accepted qualified service items / Q = 1 Item(s); do not count failed builds o
 - Evidence kind: calculated_from_collection
 - Collection protocol: `cp_application_output`
 - Sources: `un-cpc-3-83141`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -199,6 +215,14 @@ On-premise attributed compute/facility electricity kWh × 3.6 / Q; only uncovere
 - Evidence kind: calculated_from_collection
 - Collection protocol: `cp_compute_electricity`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_compute_electricity)
+  - Upper: max(H_compute_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for compute_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### CPU computation service (`cpu_compute`)
 
@@ -259,6 +283,14 @@ Actual boundary-crossing GB / Q; same payload can cross distinct evidenced links
 - Evidence kind: calculated_from_collection
 - Collection protocol: `cp_data_transfer`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_data_transfer)
+  - Upper: max(H_data_transfer)
+  - Unit: GB
+  - Basis: Per reference flow, independently screened by qa_matched_records for data_transfer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Rack server (`server_asset`)
 
@@ -307,6 +339,14 @@ Actual attributable purchased heat MJ / Q, only if used and outside included ser
 - Evidence kind: calculated_from_collection
 - Collection protocol: `cp_heat`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_heat)
+  - Upper: max(H_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water (`tap_water`)
 
@@ -322,6 +362,14 @@ Actual facility/cooling tap water attributable m3 / Q; distinguish supplier-incl
 - Evidence kind: calculated_from_collection
 - Collection protocol: `cp_tap_water`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tap_water)
+  - Upper: max(H_tap_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for tap_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Rail passenger transport service (`rail_trip`)
 
@@ -385,6 +433,14 @@ Actual internally performed finite correction/test electricity kWh × 3.6 / orig
 - Evidence kind: calculated_from_collection
 - Collection protocol: `cp_correction_electricity`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_correction_electricity)
+  - Upper: max(H_correction_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for correction_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -420,6 +476,14 @@ Completed manual-dismantling input kg / original generating Q, only when this ac
 - Evidence kind: calculated_from_collection
 - Collection protocol: `cp_laptop_treatment`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_laptop_treatment)
+  - Upper: max(H_laptop_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for laptop_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Integrated hydrometallurgical treatment of discarded lithium iron phosphate lithium-ion battery (`battery_treatment`)
 
@@ -460,6 +524,14 @@ Actual generated kg / original generating Q; separate stored, dispatched, receiv
 - Evidence kind: calculated_from_collection
 - Collection protocol: `cp_laptop_waste`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_laptop_waste)
+  - Upper: max(H_laptop_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for laptop_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded lithium iron phosphate lithium-ion battery (`battery_waste`)
 
@@ -475,6 +547,14 @@ Actual separated LFP lithium-ion battery kg / original generating Q, only if the
 - Evidence kind: calculated_from_collection
 - Collection protocol: `cp_battery_waste`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_battery_waste)
+  - Upper: max(H_battery_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for battery_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -526,6 +606,7 @@ Every protocol attributes its row records to original Q and deduplicates/allocat
 | c_assets | asset native/carry stages | Apply the typed stage/history and zero-capacity guards in a_assets and a_asset_phases. For C>0 use f=u/C, native_draw=N*f and vector_draw=V*f; update N/V componentwise and C_next=C-u. Conserve each original native quantity and signed vector component against its own history/remainder. Only native input draw calls a supplier; carried V/Q posts separately once. Retirement residual goes to original responsible final cohorts. | N0; R0; N_initial; V0; C; N; V; u; Q; S; history | conserved stage burdens | gsf-sci-1-1 |
 | c_duties | finite event register | Link actual performing resource rows and cp IDs to original Q; pending=finite obligations-completed-void evidenced obligations. Scenario->actual replace once or delta=actual-prior scenario once; status is not an exchange. | event; original Q; resource records; scenario version | settled and pending scope | gsf-sci-1-1 |
 | c_waste | waste lots | For each original waste lot keep its generating cohort and original finite positive Q, one common interval [t0,t1) and a declared compatible material/moisture/input basis. G_store, T_transit and O_pending are mutually exclusive generator, transit and operator-pending states. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Every direct transfer, rejection, return and pre-completion loss has dated event IDs and an explicit direction: an operator return via transit is O other_out/T other_in, then T return_received_G/G return_received_G. A direct operator-to-generator return uses O other_out/G other_in instead; direct generator-to-operator delivery uses G other_out/O other_in. A dedicated dispatch, receipt or return_received_G event is never repeated in other_in/other_out. Split other_out into paired internal transfers, actual boundary exits and independently evidenced pre-completion losses with specific fate and continuing responsibility. Cancel paired internal legs only once before summing: total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. Gross repeated dispatch/receipt is not new generation or completion. Stocks and actual flows are finite nonnegative; retain signed unexplained residuals as blocking gaps, not inferred air, completed input or balancing quantities. completed_input is actual original input whose specifically named operation completed, not receipt, pretreatment loss or recovered-product yield. If partial processing changes physical composition, keep O_pending in evidenced original-input status equivalents including unfinished process portions, separately from measured physical stocks; an unresolved conversion blocks reconciliation. Separately reconcile the actual treatment process: physical opening stock+actual feed+auxiliary water+each other material input=physical closing stock+products+residues+species-specific releases/losses, on matched mass/constituent/moisture bases; energy retains its own units. Process feed can differ from completed input during the interval. Treatment products, residues and releases are not additional pre-completion losses or second deductions from pending status, and supplier-covered releases are not posted twice. Omitting openings requires an evidenced zero-opening lot origin over the whole cumulative interval; simple forward-only equations additionally require no reverse/other flows. Retain original Q through custody, scenario replacement and any transferred follow-on duties; successive downstream stages cannot multiply completion of the same named operation. Keep actual and pending/scenario states separate; actual evidence replaces its matched forecast or posts one delta, never adds both. Only evidenced completion calls a compatible treatment supplier using its own positive compatible reference quantity, then normalizes once by original Q. | G; custody kg; completed kg; fate; original Q; S; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual | actual treatment plus explicit pending/scenario | gsf-sci-1-1 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

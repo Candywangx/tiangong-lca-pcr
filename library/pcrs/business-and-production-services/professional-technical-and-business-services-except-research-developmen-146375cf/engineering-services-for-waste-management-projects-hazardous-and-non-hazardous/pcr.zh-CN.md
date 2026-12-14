@@ -105,6 +105,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_design_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_design_electricity)
+  - 上限：max(H_design_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 design_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 指定配置的桌面工程工作站 （`desktop_draw`）
 
@@ -143,6 +151,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_assignment_output`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -168,6 +184,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_lab_service`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lab_service)
+  - 上限：max(H_lab_service)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 lab_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 现场调查车辆用柴油 （`field_diesel`）
 
@@ -183,6 +207,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_field_diesel`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_diesel)
+  - 上限：max(H_field_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 便携式电动地下水采样泵 （`pump_draw`）
 
@@ -198,6 +230,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_pump_draw`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pump_draw)
+  - 上限：max(H_pump_draw)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 pump_draw
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 交流电 （`field_electricity`）
 
@@ -213,6 +253,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_field_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_electricity)
+  - 上限：max(H_field_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -242,6 +290,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_diesel_co2`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_co2)
+  - 上限：max(H_diesel_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：合同台架中试与内部后续工作（`pilot`）
 
@@ -263,6 +319,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_pilot_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pilot_electricity)
+  - 上限：max(H_pilot_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 pilot_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 工程台架试验用供应去离子水 （`deionized_water`）
 
@@ -280,6 +344,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_deionized_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_deionized_water)
+  - 上限：max(H_deionized_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 deionized_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氢氧化钠水溶液，质量分数 30% （`naoh_solution`）
 
@@ -320,6 +392,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_alkaline_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_alkaline_waste)
+  - 上限：max(H_alkaline_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 alkaline_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -343,6 +423,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_neutralization_service`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_neutralization_service)
+  - 上限：max(H_neutralization_service)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 neutralization_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -393,6 +481,7 @@ sync_with: pcr.en-US.md
 | calc_asset | desktop_draw; pump_draw | 在声明阶段按原生或结转分支应用 a_asset；保留 N0 和历史；分配退役剩余而不改写先前输出。 | cp_desktop_draw; cp_pump_draw | D 或 D_V 及守恒剩余容量负担 |  |
 | calc_stock | naoh_solution; alkaline_waste | 按溶液总千克及独立 NaOH 组分应用 a_stock；明确未知去向。处理完成量独立以总投入计量，不用组分质量替代。 | cp_naoh_solution; cp_deionized_water; cp_alkaline_waste | 守恒实物与阶段账本 |  |
 | calc_duties | pilot_electricity; neutralization_service | 保留非交换事件标识、原始 Q、执行过程行标识、待定估计、实际区间及匹配替换差额版本。接收不是完成；实际值替换对应情景一次。 | cp_pilot_electricity; cp_neutralization_service; cp_assignment_output | 分列实际与待定；不重复计数 |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

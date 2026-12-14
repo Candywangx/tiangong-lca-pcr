@@ -122,6 +122,14 @@ LED-backlit LCD display duty; record panel size/resolution, luminance and power 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `jrc-displays-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_led_tv)
+  - Upper: max(H_asset_led_tv)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_led_tv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### OLED television (`asset_oled_tv`)
 
@@ -142,6 +150,14 @@ OLED display duty; distinguish panel construction and ageing
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `jrc-displays-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_oled_tv)
+  - Upper: max(H_asset_oled_tv)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_oled_tv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### CRT television (`asset_crt_tv`)
 
@@ -162,6 +178,14 @@ CRT display duty; retain leaded glass and actual hazardous components
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `jrc-displays-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_crt_tv)
+  - Upper: max(H_asset_crt_tv)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_crt_tv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### CCFL-backlit LCD television (`asset_ccfl_tv`)
 
@@ -182,6 +206,14 @@ CCFL display duty; identify lamp mercury and intact/broken state
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `jrc-displays-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_ccfl_tv)
+  - Upper: max(H_asset_ccfl_tv)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_ccfl_tv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Stereo audio amplifier (`asset_amplifier`)
 
@@ -202,6 +234,14 @@ Home stereo amplification duty; record output specification and loading
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_amplifier)
+  - Upper: max(H_asset_amplifier)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_amplifier
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passive loudspeaker (`asset_speaker`)
 
@@ -222,6 +262,14 @@ Passive acoustic reproduction duty; active speakers need a separate configuratio
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_speaker)
+  - Upper: max(H_asset_speaker)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_speaker
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Home radio receiver (`asset_radio`)
 
@@ -242,6 +290,14 @@ Broadcast audio reception duty; record reception standard and powered configurat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_radio)
+  - Upper: max(H_asset_radio)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_radio
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Home audio cassette deck (`asset_tape_deck`)
 
@@ -262,6 +318,14 @@ Audio cassette reproduction/recording duty; disclose actual mechanism
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_tape_deck)
+  - Upper: max(H_asset_tape_deck)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_tape_deck
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Home video cassette recorder (`asset_vcr`)
 
@@ -282,6 +346,14 @@ Video cassette playback/recording equipment duty; rented pre-recorded video cont
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_vcr)
+  - Upper: max(H_asset_vcr)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_vcr
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Home audio compact-disc player (`asset_cd_player`)
 
@@ -302,6 +374,14 @@ Audio compact-disc playback duty; other similar players remain in scope with spe
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_cd_player)
+  - Upper: max(H_asset_cd_player)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_cd_player
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Phonograph record player (`asset_turntable`)
 
@@ -322,6 +402,14 @@ Audio record reproduction duty; record drive/pickup configuration
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_turntable)
+  - Upper: max(H_asset_turntable)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_turntable
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Pre-recorded PVC audio phonograph record (`asset_vinyl_record`)
 
@@ -342,6 +430,14 @@ Audio-content physical-media availability duty; verify actual substrate, title, 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_vinyl_record)
+  - Upper: max(H_asset_vinyl_record)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_vinyl_record
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Pre-recorded PET-backed audio cassette (`asset_audio_cassette`)
 
@@ -362,6 +458,14 @@ Audio-content physical-media availability duty; record tape coating, case and sp
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_audio_cassette)
+  - Upper: max(H_asset_audio_cassette)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_audio_cassette
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Pre-recorded polycarbonate audio compact disc (`asset_audio_cd`)
 
@@ -382,6 +486,14 @@ Audio-content physical-media availability duty; record coating and case scope; v
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_audio_cd)
+  - Upper: max(H_asset_audio_cd)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_audio_cd
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Infrared remote control (`asset_remote`)
 
@@ -402,6 +514,14 @@ Accessory necessary to the declared main duty; no extra duty output when bundled
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_remote)
+  - Upper: max(H_asset_remote)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_remote
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Insulated copper audio interconnect cable (`asset_cable`)
 
@@ -422,6 +542,14 @@ Accessory for the declared system; count original length/configuration consisten
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_cable)
+  - Upper: max(H_asset_cable)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_cable
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Rental-equipment warehouse building (`asset_warehouse`)
 
@@ -442,6 +570,14 @@ Owned storage/support building; original building reference and actual occupied/
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_warehouse)
+  - Upper: max(H_asset_warehouse)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_warehouse
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Rental-administration desktop computer (`asset_computer`)
 
@@ -462,6 +598,14 @@ Owned administration hardware; distinguish other clients and idle capacity
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_computer)
+  - Upper: max(H_asset_computer)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_computer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Contracted availability and purchased support (`service`)
 
@@ -488,6 +632,14 @@ Only externally purchased LCD television rental hours; other subrental functions
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_subrental_tv)
+  - Upper: max(H_subrental_tv)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for subrental_tv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Stereo amplifier repair service (`outsourced_repair`)
 
@@ -508,6 +660,14 @@ Only purchased amplifier repair events with an evidenced positive supplier refer
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_outsourced_repair)
+  - Upper: max(H_outsourced_repair)
+  - Unit: repair event
+  - Basis: Per reference flow, independently screened by qa_matched_records for outsourced_repair
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -532,6 +692,14 @@ One defined function at qualified performance, physically available for one elap
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_service`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Operation, cleaning, packaging and administration (`operation`)
 
@@ -558,6 +726,14 @@ Actual device on/standby/off, testing, storage and attributable administration e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_op_electricity)
+  - Upper: max(H_op_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for op_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water (`water`)
 
@@ -578,6 +754,14 @@ Only actual cleaning water crossing this boundary; cleaning wastewater is separa
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water)
+  - Upper: max(H_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Isopropyl alcohol (`isopropanol`)
 
@@ -598,6 +782,14 @@ Only actual cleaning consumption and irreversible loss/discard from previously u
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_isopropanol)
+  - Upper: max(H_isopropanol)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for isopropanol
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polyester microfibre cleaning cloth (`cloth`)
 
@@ -618,6 +810,14 @@ Reusable cleaning cloth; burden follows evidenced service capacity, actual repla
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reusable`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloth)
+  - Upper: max(H_cloth)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloth
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Corrugated cardboard carton (`carton`)
 
@@ -638,6 +838,14 @@ Trace original carton manufacture mass through repeated use; a real replacement 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reusable`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_carton)
+  - Upper: max(H_carton)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for carton
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Low-density polyethylene wrapping film (`film`)
 
@@ -658,6 +866,14 @@ Actual film consumed or irreversibly lost; separate stock and return lots.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_film)
+  - Upper: max(H_film)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for film
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -682,6 +898,14 @@ Only independently evidenced solvent evaporated across the foreground air bounda
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ipa_air)
+  - Upper: max(H_ipa_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ipa_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Component replacement (`repair`)
 
@@ -708,6 +932,14 @@ Matched replacement assembly only; no whole-television repurchase for the same r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_repair`
 - Sources: `jrc-displays-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_panel)
+  - Upper: max(H_panel)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for panel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Television replacement power circuit board (`power_board`)
 
@@ -728,6 +960,14 @@ Actual compatible board replacement; supplier assembly includes embedded compone
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_repair`
 - Sources: `jrc-displays-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_power_board)
+  - Upper: max(H_power_board)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for power_board
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Television replacement main circuit board (`main_board`)
 
@@ -748,6 +988,14 @@ Actual main-board replacement; configuration and supplier scope required.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_repair`
 - Sources: `jrc-displays-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_main_board)
+  - Upper: max(H_main_board)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for main_board
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Rubber audio-tape drive belt (`belt`)
 
@@ -768,6 +1016,14 @@ Actual tape-mechanism repair; identify elastomer and dimensions.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_repair`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_belt)
+  - Upper: max(H_belt)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for belt
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Audio compact-disc optical pickup assembly (`pickup`)
 
@@ -788,6 +1044,14 @@ Actual compatible CD-player repair.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_repair`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pickup)
+  - Upper: max(H_pickup)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for pickup
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Alkaline zinc-manganese dioxide cell (`alkaline_cell`)
 
@@ -808,6 +1072,14 @@ Actual remote/radio consumable cell; chemistry and casing scope; not a lithium-i
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_repair`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_alkaline_cell)
+  - Upper: max(H_alkaline_cell)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for alkaline_cell
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Delivery, collection and empty repositioning (`logistics`)
 
@@ -834,6 +1106,14 @@ Purchased loaded freight; record shipment mass excluding vehicle and segment dis
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_logistics`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_loaded_freight)
+  - Upper: max(H_loaded_freight)
+  - Unit: t km
+  - Basis: Per reference flow, independently screened by qa_matched_records for loaded_freight
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Empty light-van repositioning service (`empty_van`)
 
@@ -854,6 +1134,14 @@ Only actual empty van legs outside freight-supplier scope; compatible distance s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_logistics`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_empty_van)
+  - Upper: max(H_empty_van)
+  - Unit: vehicle km
+  - Basis: Per reference flow, independently screened by qa_matched_records for empty_van
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Waste custody and actual treatment (`retirement`)
 
@@ -880,6 +1168,14 @@ Authored conditional technology candidate for waste_lcd_tv; actual route evidenc
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-displays-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_lcd)
+  - Upper: max(H_treat_lcd)
+  - Unit: kg feed treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_lcd
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mercury-lamp removal and dismantling service for waste CCFL LCD television (`treat_ccfl`)
 
@@ -900,6 +1196,14 @@ Authored conditional technology candidate for waste_ccfl_tv; actual route eviden
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-displays-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_ccfl)
+  - Upper: max(H_treat_ccfl)
+  - Unit: kg feed treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_ccfl
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### CRT separation and depollution service for waste CRT television (`treat_crt`)
 
@@ -920,6 +1224,14 @@ Authored conditional technology candidate for waste_crt_tv; actual route evidenc
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-displays-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_crt)
+  - Upper: max(H_treat_crt)
+  - Unit: kg feed treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_crt
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Manual dismantling service for waste stereo amplifier (`treat_amp`)
 
@@ -940,6 +1252,14 @@ Authored conditional technology candidate for waste_amplifier; actual route evid
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_amp)
+  - Upper: max(H_treat_amp)
+  - Unit: kg feed treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_amp
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Manual dismantling service for waste home VCR (`treat_vcr`)
 
@@ -960,6 +1280,14 @@ Authored conditional technology candidate for waste_vcr; actual route evidence i
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_vcr)
+  - Upper: max(H_treat_vcr)
+  - Unit: kg feed treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_vcr
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mechanical material-recovery service for waste PVC phonograph record (`treat_vinyl`)
 
@@ -980,6 +1308,14 @@ Authored conditional technology candidate for waste_vinyl; actual route evidence
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_vinyl)
+  - Upper: max(H_treat_vinyl)
+  - Unit: kg feed treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_vinyl
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mechanical separation and polymer-recovery service for waste audio CD (`treat_cd`)
 
@@ -1000,6 +1336,14 @@ Authored conditional technology candidate for waste_audio_cd; actual route evide
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_cd)
+  - Upper: max(H_treat_cd)
+  - Unit: kg feed treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_cd
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Controlled incineration service for waste PET audio tape (`treat_tape`)
 
@@ -1020,6 +1364,14 @@ Authored conditional technology candidate for waste_cassette; actual route evide
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_tape)
+  - Upper: max(H_treat_tape)
+  - Unit: kg feed treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_tape
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Copper-smelter recovery service for waste television PCB (`treat_pcb`)
 
@@ -1040,6 +1392,14 @@ Authored conditional technology candidate for waste_pcb; actual route evidence i
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `jrc-displays-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_pcb)
+  - Upper: max(H_treat_pcb)
+  - Unit: kg feed treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_pcb
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mechanical and hydrometallurgical recovery service for waste alkaline cell (`treat_alkaline`)
 
@@ -1060,6 +1420,14 @@ Authored conditional technology candidate for waste_alkaline; actual route evide
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_alkaline)
+  - Upper: max(H_treat_alkaline)
+  - Unit: kg feed treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_alkaline
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Pulping-recycling service for waste corrugated carton (`treat_carton`)
 
@@ -1080,6 +1448,14 @@ Authored conditional technology candidate for waste_carton; actual route evidenc
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_carton)
+  - Upper: max(H_treat_carton)
+  - Unit: kg feed treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_carton
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mechanical recycling service for waste LDPE film (`treat_film`)
 
@@ -1100,6 +1476,14 @@ Authored conditional technology candidate for waste_film; actual route evidence 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_film)
+  - Upper: max(H_treat_film)
+  - Unit: kg feed treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_film
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Controlled incineration service for waste isopropyl-alcohol solution (`treat_solvent`)
 
@@ -1120,6 +1504,14 @@ Authored conditional technology candidate for waste_solvent; actual route eviden
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_solvent)
+  - Upper: max(H_treat_solvent)
+  - Unit: kg feed treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_solvent
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Activated-sludge treatment with secondary clarification service for cleaning wastewater (`treat_water`)
 
@@ -1140,6 +1532,14 @@ Authored conditional technology candidate for waste_wastewater; actual route evi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_water)
+  - Upper: max(H_treat_water)
+  - Unit: kg feed treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -1164,6 +1564,14 @@ Conditional actual dispatched stream with sampling/custody cut, composition, moi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_lcd_tv)
+  - Upper: max(H_waste_lcd_tv)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_lcd_tv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste CCFL-backlit LCD television (`waste_ccfl_tv`)
 
@@ -1184,6 +1592,14 @@ Conditional actual dispatched stream with sampling/custody cut, composition, moi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_ccfl_tv)
+  - Upper: max(H_waste_ccfl_tv)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_ccfl_tv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste CRT television (`waste_crt_tv`)
 
@@ -1204,6 +1620,14 @@ Conditional actual dispatched stream with sampling/custody cut, composition, moi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_crt_tv)
+  - Upper: max(H_waste_crt_tv)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_crt_tv
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste stereo amplifier (`waste_amplifier`)
 
@@ -1224,6 +1648,14 @@ Conditional actual dispatched stream with sampling/custody cut, composition, moi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_amplifier)
+  - Upper: max(H_waste_amplifier)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_amplifier
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste home video cassette recorder (`waste_vcr`)
 
@@ -1244,6 +1676,14 @@ Conditional actual dispatched stream with sampling/custody cut, composition, moi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_vcr)
+  - Upper: max(H_waste_vcr)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_vcr
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste PVC phonograph record (`waste_vinyl`)
 
@@ -1264,6 +1704,14 @@ Conditional actual dispatched stream with sampling/custody cut, composition, moi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_vinyl)
+  - Upper: max(H_waste_vinyl)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_vinyl
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste PET-backed audio cassette (`waste_cassette`)
 
@@ -1284,6 +1732,14 @@ Conditional actual dispatched stream with sampling/custody cut, composition, moi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_cassette)
+  - Upper: max(H_waste_cassette)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_cassette
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste polycarbonate audio compact disc (`waste_audio_cd`)
 
@@ -1304,6 +1760,14 @@ Conditional actual dispatched stream with sampling/custody cut, composition, moi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_audio_cd)
+  - Upper: max(H_waste_audio_cd)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_audio_cd
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste television printed circuit board (`waste_pcb`)
 
@@ -1324,6 +1788,14 @@ Conditional actual dispatched stream with sampling/custody cut, composition, moi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_pcb)
+  - Upper: max(H_waste_pcb)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_pcb
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste alkaline zinc-manganese dioxide cell (`waste_alkaline`)
 
@@ -1344,6 +1816,14 @@ Conditional actual dispatched stream with sampling/custody cut, composition, moi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_alkaline)
+  - Upper: max(H_waste_alkaline)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_alkaline
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste corrugated cardboard carton (`waste_carton`)
 
@@ -1364,6 +1844,14 @@ Conditional actual dispatched stream with sampling/custody cut, composition, moi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_carton)
+  - Upper: max(H_waste_carton)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_carton
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste LDPE wrapping film (`waste_film`)
 
@@ -1384,6 +1872,14 @@ Conditional actual dispatched stream with sampling/custody cut, composition, moi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_film)
+  - Upper: max(H_waste_film)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_film
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste isopropyl-alcohol cleaning solution (`waste_solvent`)
 
@@ -1404,6 +1900,14 @@ Conditional actual dispatched stream with sampling/custody cut, composition, moi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_solvent)
+  - Upper: max(H_waste_solvent)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_solvent
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cleaning wastewater (`waste_wastewater`)
 
@@ -1424,6 +1928,14 @@ Conditional actual dispatched stream with sampling/custody cut, composition, moi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_wastewater)
+  - Upper: max(H_waste_wastewater)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1446,6 +1958,14 @@ Only actual independently measured/justified release from broken CCFL lamps in o
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_mercury_air)
+  - Upper: max(H_mercury_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for mercury_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -1488,6 +2008,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | normalize_once | all inventory rows | x_ref=B/Q for native product/treatment/ledger quantity or E/Q for direct elementary quantity; H/Q only for unnormalized attributable expanded H; already normalized compatible H_ref unchanged; reference output=1 package. | B; E; H; H_ref; Q; cp_service | typed normalized quantity or retained vector | ghg-product-2011 |
 | supplier_expansion | all inventory rows | Only disjoint purchased-product and actual-treatment x_ref expand as x_ref/R*V with finite compatible R>0 and verified supplier V. Exclude direct elementary quantities, dispatch ledger, inherited expanded vectors and reference output. Apply final typed sum a_vector; no second division or vector-to-native conversion. | x_ref; R; V; cp_capital; cp_service; cp_operation; cp_reusable; cp_repair; cp_logistics; cp_retirement | I_ref by environmental exchange and compatible dimension | ghg-product-2011 |
 | reusable_mass | cloth; carton | B_kg=M0_kg*f_r*d_r/C_r; finite inputs, M0_kg>0, C_r>0, f_r in [0,1]; complete matching-dimension disjoint nonnegative drivers sum<=C_r. Phase residual=M0_kg*f_r-sum ALL current-phase B_kg; reconcile prior phases plus current allocations/residual to M0_kg. Physical loss and manufacture-burden mass-equivalent are separate; no second share. | cp_reusable; M0_kg; f_r; d_r; C_r | native manufacture-burden-equivalent B_kg and retained phase mass-equivalent | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

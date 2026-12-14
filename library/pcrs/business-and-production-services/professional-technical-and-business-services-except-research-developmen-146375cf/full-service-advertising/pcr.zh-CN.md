@@ -115,6 +115,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_plan_power`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_plan_power)
+  - 上限：max(H_plan_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 plan_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 完整配置台式计算机（`desktop_manufacture`）
 
@@ -174,6 +182,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_execute_power`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_execute_power)
+  - 上限：max(H_execute_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 execute_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 成品CMYK印刷A2未涂布化学浆基纸质广告海报（`printed_poster`）
 
@@ -191,6 +207,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_poster`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_printed_poster)
+  - 上限：max(H_printed_poster)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 printed_poster
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 印刷报纸广告刊登服务（`newspaper_insertion`）
 
@@ -225,6 +249,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tv`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tv_spot)
+  - 上限：max(H_tv_spot)
+  - 单位：s
+  - 基准：每参考流，按 qa_matched_records 独立核对 tv_spot
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 互联网展示广告交付服务（`digital_display`）
 
@@ -259,6 +291,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_photo`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_product_photo)
+  - 上限：max(H_product_photo)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 product_photo
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -284,6 +324,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_followup_power`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_power)
+  - 上限：max(H_followup_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 完整配置台式计算机（`followup_desktop`）
 
@@ -322,6 +370,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_campaign`
 - 来源：un-cpc-2025, ghg-product-2011
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：库存、废物保管与处理结算（`settle`）
 
@@ -345,6 +401,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_shredding)
+  - 上限：max(H_paper_shredding)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_shredding
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -366,6 +430,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper_waste`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃CMYK印刷未涂布化学浆纸质海报（`poster_waste`）
 
@@ -383,6 +455,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_poster_waste`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_poster_waste)
+  - 上限：max(H_poster_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 poster_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -431,6 +511,7 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 | calc_stock | paper_stock, paper_waste, printed_poster, poster_waste | 期初+入库+未用调入=未用调出+使用+不可逆未用损失+退回+期末；各阶段原生合格量=未展开使用+未展开不可逆未用损失；结转制造向量按适用消耗/损失份额一次流转。不推断空气去向。 在同一批次、计量状态和期间内，收货、退回与未用调拨互斥。完整调拨不计耗用或损失，接收方承接原数量、已记账历史及未记制造负担。控制边界内的调拨相抵。 | 物理期初; 入库; 使用; 未用损失; 退回; 期末; 阶段历史; R或V | 按阶段守恒的库存及制造 | ghg-product-2011 |
 | calc_waste | paper_waste, poster_waste, paper_shredding | 现场期末=现场期初+新产生-发运；在途期末=在途期初+发运-接收；运营方期末=运营方期初+接收-完成；其他退回/转移/损失另列。处理调用仅用相容实际完成投入；待完成预测独立版本化，匹配实际一次替换预测并保留原产生Q。不得再次发运运营方已接收物料。 | 期初各隔室; 新产生; 发运; 接收; 完成; 其他转移; 原始群组ID; 原始Q; 版本 | 分开的保管、实际处理与待完成项 | ghg-product-2011 |
 | calc_event | cp_internal_event | 对各原事件键，保留先前实际项，只以增量实际执行资源向量替换匹配剩余预测；待履行范围持续明确至最终完成。不建事件交换或资产寿命份额。 | 事件键; 原始Q; 先前实际; 增量实际; 剩余预测; 资源协议编号 | 版本化实际与待履行结算 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

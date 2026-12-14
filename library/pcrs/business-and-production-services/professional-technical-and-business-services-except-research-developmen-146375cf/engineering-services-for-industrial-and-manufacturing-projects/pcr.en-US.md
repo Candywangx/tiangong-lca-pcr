@@ -112,6 +112,14 @@ Metered office/CAD electricity allocated to the original engineering cohort; exc
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_design_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_design_electricity)
+  - Upper: max(H_design_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for design_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Engineering desktop workstation (`workstation_draw`)
 
@@ -144,6 +152,14 @@ Actual paper consumed or irreversibly lost; stock movements already carrying man
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper)
+  - Upper: max(H_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Subcontract industrial machinery mechanical engineering design service (`subdesign`)
 
@@ -159,6 +175,14 @@ Conditional purchased defined mechanical-design deliverable for an industrial ma
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_subdesign`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_subdesign)
+  - Upper: max(H_subdesign)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for subdesign
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -192,6 +216,14 @@ Conditional directly performed prototype/test electricity including attributable
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_test_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_test_electricity)
+  - Upper: max(H_test_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for test_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electromechanical universal tensile testing machine (`test_machine_draw`)
 
@@ -222,6 +254,14 @@ Only if this exact material is consumed for a contracted physical prototype; rec
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_pa6`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pa6)
+  - Upper: max(H_pa6)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pa6
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Propan-2-ol (`ipa`)
 
@@ -277,6 +317,14 @@ Actual separately weighed PA6 generation, including failed specimens, linked to 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_pa6_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pa6_waste)
+  - Upper: max(H_pa6_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pa6_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent propan-2-ol cleaning solution (`ipa_waste`)
 
@@ -292,6 +340,14 @@ Gross waste solution mass, with independently measured propan-2-ol mass fraction
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_ipa_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ipa_waste)
+  - Upper: max(H_ipa_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ipa_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -311,6 +367,14 @@ Only species-specific measured/modelled air fate; stock or solvent balance resid
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_ipa_air`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ipa_air)
+  - Upper: max(H_ipa_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ipa_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Handover and finite responsibility settlement (`settlement`)
 
@@ -332,6 +396,14 @@ Actual delivery/finite contracted internal correction electricity, charged to or
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_handover_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_handover_electricity)
+  - Upper: max(H_handover_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for handover_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Completed mechanical recycling of uncontaminated polyamide 6 scrap (`pa6_recycling`)
 
@@ -347,6 +419,14 @@ Conditional actual operator route: reception, sorting, shredding and remelting/p
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_pa6_recycling`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pa6_recycling)
+  - Upper: max(H_pa6_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pa6_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Completed distillation recovery of spent propan-2-ol cleaning solution (`ipa_recovery`)
 
@@ -362,6 +442,14 @@ Only evidenced distillation operator: reception, separation/distillation and rec
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_ipa_recovery`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ipa_recovery)
+  - Upper: max(H_ipa_recovery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ipa_recovery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -385,6 +473,14 @@ Exactly 1 qualified accepted service deliverable after original finite cohort to
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_reference_service`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -432,6 +528,7 @@ Exactly 1 qualified accepted service deliverable after original finite cohort to
 | calc_solvent | ipa; ipa_waste; ipa_air | Use one IPA-component basis: opening+new+recovered_in=closing+recovered_out+IPA_in_waste+evidenced_air+evidenced_other+unknown. IPA_in_waste=gross_solution_kg*measured_fraction. Independently reconcile water/other components and gross mixture. No unknown-to-air assumption; recovered charge has no new manufacture. | component and gross masses; fractions; species/fates | kg |  |
 | calc_events | settlement | On-site physical stock W_site_end=W_site_open+generation-dispatch-other_evidenced_site_out; in-transit stock T_end=T_open+dispatch-receipt; operator stock O_end=O_open+receipt-completed-other_evidenced_operator_out. Outstanding responsibility is the sum of these compartments; supplier treatment q uses actual completed eligible input only. Pending scenarios are separate versions. Actual matched completion replaces scenario or posts one documented delta; it does not add an additional scenario. Preserve original generating Q for historical waste. | generation/storage/dispatch/receipt/completion; original Q | actual and pending inventory |  |
 | calc_duty | handover_electricity | Join each finite internal duty ID to actual performing resources. Retain pending scenario and status; update original-cohort inventory by version replacement or delta once. Cancellation removes matched forecast, not actual consumed resources. | event IDs; actual resource quantities; original Q | original-cohort inventory |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

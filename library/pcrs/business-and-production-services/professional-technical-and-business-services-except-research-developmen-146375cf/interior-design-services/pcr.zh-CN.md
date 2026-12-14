@@ -108,6 +108,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_design_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_design_electricity)
+  - 上限：max(H_design_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 design_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式计算机 （`desktop_input`）
 
@@ -146,6 +154,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_host`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_host_input)
+  - 上限：max(H_host_input)
+  - 单位：vCPU*h
+  - 基准：每参考流，按 qa_matched_records 独立核对 host_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定线路IP数据传输服务 （`network_input`）
 
@@ -188,6 +204,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reference`
 - 来源：`un-cpc-3-2025`; `ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -217,6 +241,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_decor_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_decor_electricity)
+  - 上限：max(H_decor_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 decor_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 水性丙烯酸室内乳胶漆 （`paint_input`）
 
@@ -236,6 +268,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paint`
 - 来源：`ghg-product-2011`; `biid-circular-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paint_input)
+  - 上限：max(H_paint_input)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paint_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂覆桦木胶合板装饰板 （`plywood_input`）
 
@@ -293,6 +333,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freight`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_freight_input)
+  - 上限：max(H_freight_input)
+  - 单位：t*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 freight_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 市政饮用自来水 （`water_input`）
 
@@ -312,6 +360,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_input)
+  - 上限：max(H_water_input)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -349,6 +405,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_shred`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_plywood_shredding)
+  - 上限：max(H_plywood_shredding)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 plywood_shredding
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -378,6 +442,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paint_residue`
 - 来源：`ghg-product-2011`; `biid-circular-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paint_residue)
+  - 上限：max(H_paint_residue)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paint_residue
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂覆桦木胶合板边角料废物 （`plywood_waste`）
 
@@ -397,6 +469,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_plywood_waste`
 - 来源：`ghg-product-2011`; `biid-circular-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_plywood_waste)
+  - 上限：max(H_plywood_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 plywood_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 水性丙烯酸漆洗涤废水 （`washwater_waste`）
 
@@ -416,6 +496,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_washwater`
 - 来源：`ghg-product-2011`; `biid-circular-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_washwater_waste)
+  - 上限：max(H_washwater_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 washwater_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -464,6 +552,7 @@ GHG来源一般支持过程细分、物理关系及透明备选方案。下述�
 | calc_custody | paint_residue; plywood_waste; washwater_waste; plywood_shredding | W_s=O_s+G-D+A_s；W_t=O_t+D-R_w+A_t；W_o=O_o+R_w-F+A_o。每项实测调整具有来源、目的、方向、时间、父ID、分段ID及基数与调整排他状态；内部借贷抵消。检查每一中间仓室非负。期初、退回及转移不是新G、制造或F。最终完成不重复发运已接收物。保留原产废ID及Q。 | 当前批次ID; 原始Q; 原产废ID及Q; O_s; O_t; O_o; G; D; R_w; F; A_s; A_t; A_o; 来源及目的及方向及时间; 父ID及分段ID; 排他调整标签; 完成及匹配待履行证据 | 三个保管平衡及实际增量F | `ghg-product-2011` |
 | calc_settlement | plywood_shredding; 内部事件cp_event | 版本及原始责任标识匹配剩余预测。仅以实际增量完成范围及资源替换该预测一次，或记实际减匹配预测差额一次；保留早期实际量并单独报告未匹配待履行范围。处理采用兼容完成毛投入F/S；内部事件没有购买支持交换，采用实际执行资源协议。 | 当前批次ID; 原始Q; 原义务ID及截止日期; 执行过程; 实际增量范围及区间; 匹配预测版本及剩余数量; 既往实际入账键; 唯一结算键; 资源协议链接; 实际完成F; 供应方S及属性及单位及地域及时间及实际过程及供应方纳入范围 | 无重复结算的实际量及独立声明待履行范围 | `ghg-product-2011` |
 | calc_total | 所有清单行 | B_cohort=sum((q_native_j/S_j)*B_supplier_j)+B_direct+B_carried+B_own_prior；result=B_cohort/Q_original。仅有资格上游输入q_native_j调用有限正兼容S_j。保留原生单位及供应方属性、单位、地域、时间、过程及纳入范围；带符号环境向量须有分量身份及单位。不再第二次除以Q。历史基准或资源归属不完整时完整总量不可得。 | 当前批次ID; Q_original; q_native_j; S_j; B_supplier_j; 供应方属性及单位及地域及时间及过程及纳入范围; B_direct及物种基准; B_carried及原阶段; B_own_prior及原受益批次ID及Q及唯一入账键及因子基准及版本 | 每参考服务包的一个环境向量 | `ghg-product-2011` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

@@ -163,6 +163,14 @@ Actual premises/computation/support electricity not already in cloud or original
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grant_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_grant_power)
+  - Upper: max(H_grant_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for grant_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Virtual machine computation service (`cloud_compute`)
 
@@ -198,6 +206,14 @@ Only actual uncoated woodfree printing paper used for documentation/proof. Other
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_copy_paper)
+  - Upper: max(H_copy_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for copy_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polylactic acid resin (`pla_resin`)
 
@@ -218,6 +234,14 @@ Only an actual documented PLA model route; no universal model recipe. Other poly
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pla`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pla_resin)
+  - Upper: max(H_pla_resin)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pla_resin
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop workstation (`workstation`)
 
@@ -267,6 +291,14 @@ Only conforming accepted grants with all required qualifiers; no fictitious supp
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grant`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Retention and responsibility settlement (`events`)
 
@@ -288,6 +320,14 @@ Actual owned retention, secure deletion or return work; supplier-covered electri
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_event_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_event_power)
+  - Upper: max(H_event_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for event_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste printing-paper mechanical recycling service (`paper_treatment`)
 
@@ -303,6 +343,14 @@ Conditional on actual operator proof for this mechanical route and material acce
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_treatment)
+  - Upper: max(H_paper_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste polylactic-acid mechanical recycling service (`pla_treatment`)
 
@@ -318,6 +366,14 @@ Conditional on actual operator proof for this mechanical route and material acce
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pla_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pla_treatment)
+  - Upper: max(H_pla_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pla_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste desktop-workstation mechanical dismantling service (`computer_treatment`)
 
@@ -333,6 +389,14 @@ Conditional on actual operator proof for this mechanical route and material acce
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_computer_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_computer_treatment)
+  - Upper: max(H_computer_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for computer_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -352,6 +416,14 @@ Only actual segregated uncoated printing-paper waste; use a calibrated scale for
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Segregated polylactic acid waste (`pla_waste`)
 
@@ -367,6 +439,14 @@ Only actual segregated PLA waste; use a calibrated scale for native kg at each c
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pla_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pla_waste)
+  - Upper: max(H_pla_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pla_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste desktop workstation (`computer_waste`)
 
@@ -382,6 +462,14 @@ Actual known composition; workstation kg measured by calibrated scale with seria
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_computer_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_computer_waste)
+  - Upper: max(H_computer_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for computer_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -422,6 +510,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | original_ledger | architectural_original; engineering_original; industrial_original; workstation | Nrem=N0-H; for an evidenced remaining capacity budget Drem, current n=Nrem×d_current/Drem, with separate other/idle_failed/future/retirement shares. Freeze H. Use Brem×d_current/Drem only if supported proportional vector history; otherwise release explicitly identified carried vector. No finite budget means unresolved residual, not this formula. | N0; H; Brem; Drem; d_current; beneficiary register | current native equivalent and residual ledger | ghg-product-2011 |
 | stock_ledger | copy_paper; pla_resin | opening+receipts=useful_use+irreversible_loss+closing. Maintain native kg separately from unposted manufacturing equivalents and carried vector. New unposted kg invoke supplier; old withdrawal releases only remaining unposted equivalent or its carried vector. Apply once to use AND loss. | physical kg; native/equivalent histories; carried vector; R | closed stock and burden balances | ghg-product-2011 |
 | event_settlement | event_power; paper_waste; pla_waste; computer_waste; paper_treatment; pla_treatment; computer_treatment | Keep actual, scenario and pending vectors separate by event_id and original Q. Choose replace scenario OR post delta V_actual-V_scenario with one settlement_id, not both. Close waste ledgers separately by waste_id, original generating cohort/Q and common interval [interval_start, interval_end). With no returns/transfers: G_open+generated=dispatch+G_close; T_open+dispatch=receipt+T_close; O_open+receipt=completed+O_close. G, T and O are generator storage, transit and operator-pending stocks; each opening equals the preceding closing of the same ledger. If returns/transfers occur, add state-specific return_in+transfer_in to each left side and return_out+transfer_out to each right side; pair each actual movement across outgoing/incoming states with unique custody_transfer_id and never count it both as dispatch/receipt and another transfer. Separately reconcile completed-treatment products, emissions and residual destinations; residues are not assumed zero. Treatment is a present completed-event amount, not a lifetime-amortized obligation. | event status; original Q; scenario and actual; custody kg | once-only event posting and pending balances | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Synthetic conservation examples
 

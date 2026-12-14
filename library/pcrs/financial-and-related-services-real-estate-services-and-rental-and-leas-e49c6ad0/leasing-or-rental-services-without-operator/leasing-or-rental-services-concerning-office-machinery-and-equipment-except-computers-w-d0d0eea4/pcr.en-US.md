@@ -330,6 +330,14 @@ JRC imaging is linked only for the relevant imaging lifecycle-stage principle, n
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_delivery`
 - Sources: `jrc-imaging-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_freight)
+  - Upper: max(H_freight)
+  - Unit: t km
+  - Basis: Per reference flow, independently screened by qa_matched_records for freight
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Corrugated cardboard transport box (`box`)
 
@@ -352,6 +360,14 @@ JRC furniture is linked only for the relevant furniture lifecycle/material/repai
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_delivery`
 - Sources: `jrc-furniture-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_box)
+  - Upper: max(H_box)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for box
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Alternating current (`warehouse_electricity`)
 
@@ -374,6 +390,14 @@ Authored conditional foreground candidate; no retained external source is claime
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_delivery`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_warehouse_electricity)
+  - Upper: max(H_warehouse_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for warehouse_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -414,6 +438,14 @@ JRC imaging is linked only for the relevant imaging lifecycle-stage principle, n
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-imaging-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_operation_electricity)
+  - Upper: max(H_operation_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for operation_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated office copy paper (`copy_paper`)
 
@@ -602,6 +634,14 @@ Authored conditional foreground candidate; no retained external source is claime
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ozone_air)
+  - Upper: max(H_ozone_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ozone_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Formaldehyde to indoor air (`formaldehyde_air`)
 
@@ -624,6 +664,14 @@ JRC furniture is linked only for the relevant furniture lifecycle/material/repai
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `jrc-furniture-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_formaldehyde_air)
+  - Upper: max(H_formaldehyde_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for formaldehyde_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Cleaning repair and refurbishment (`maintenance`)
 
@@ -740,6 +788,14 @@ Authored conditional foreground candidate; no retained external source is claime
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water)
+  - Upper: max(H_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Alternating current (`repair_electricity`)
 
@@ -762,6 +818,14 @@ JRC imaging is linked only for the relevant imaging lifecycle-stage principle, n
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources: `jrc-imaging-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_electricity)
+  - Upper: max(H_repair_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -796,6 +860,14 @@ Authored conditional foreground candidate; no retained external source is claime
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_maintenance`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_isopropanol_air)
+  - Upper: max(H_isopropanol_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for isopropanol_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Rental administration (`administration`)
 
@@ -846,6 +918,14 @@ Authored conditional foreground candidate; no retained external source is claime
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_administration`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_admin_electricity)
+  - Upper: max(H_admin_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for admin_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -908,6 +988,14 @@ JRC imaging is linked only for the relevant imaging lifecycle-stage principle, n
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources: `jrc-imaging-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cartridge_recovery)
+  - Upper: max(H_cartridge_recovery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cartridge_recovery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Flotation deinking pulping treatment of discarded printed office paper (`paper_recycling`)
 
@@ -930,6 +1018,14 @@ JRC imaging is linked only for the relevant imaging lifecycle-stage principle, n
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources: `jrc-imaging-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_recycling)
+  - Upper: max(H_paper_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Incineration treatment of discarded thermal receipt paper (`thermal_incineration`)
 
@@ -974,6 +1070,14 @@ JRC furniture is linked only for the relevant furniture lifecycle/material/repai
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources: `jrc-furniture-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_panel_incineration)
+  - Upper: max(H_panel_incineration)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for panel_incineration
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electric arc furnace remelting treatment of separated office-safe steel scrap (`steel_recycling`)
 
@@ -996,6 +1100,14 @@ Authored conditional foreground candidate; no retained external source is claime
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steel_recycling)
+  - Upper: max(H_steel_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for steel_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Landfill treatment of discarded polyurethane upholstery foam (`foam_landfill`)
 
@@ -1040,6 +1152,14 @@ Authored conditional foreground candidate; no retained external source is claime
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cell_treatment)
+  - Upper: max(H_cell_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cell_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hazardous-waste incineration of spent isopropanol cleaning solvent (`solvent_incineration`)
 
@@ -1062,6 +1182,14 @@ Authored conditional foreground candidate; no retained external source is claime
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_solvent_incineration)
+  - Upper: max(H_solvent_incineration)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for solvent_incineration
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aerobic activated sludge treatment of office-equipment cleaning wastewater (`wastewater_treatment`)
 
@@ -1084,6 +1212,14 @@ Authored conditional foreground candidate; no retained external source is claime
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastewater_treatment)
+  - Upper: max(H_wastewater_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastewater_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -1116,6 +1252,14 @@ JRC imaging is linked only for the relevant imaging lifecycle-stage principle, n
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources: `jrc-imaging-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_copier)
+  - Upper: max(H_waste_copier)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_copier
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent black toner cartridge (`waste_cartridge`)
 
@@ -1138,6 +1282,14 @@ JRC imaging is linked only for the relevant imaging lifecycle-stage principle, n
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources: `jrc-imaging-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_cartridge)
+  - Upper: max(H_waste_cartridge)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_cartridge
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded printed office paper (`waste_paper`)
 
@@ -1160,6 +1312,14 @@ JRC imaging is linked only for the relevant imaging lifecycle-stage principle, n
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources: `jrc-imaging-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_paper)
+  - Upper: max(H_waste_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded thermal receipt paper (`waste_thermal`)
 
@@ -1182,6 +1342,14 @@ Authored conditional foreground candidate; no retained external source is claime
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_thermal)
+  - Upper: max(H_waste_thermal)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_thermal
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded coated wood-particleboard furniture panel (`waste_panel`)
 
@@ -1204,6 +1372,14 @@ JRC furniture is linked only for the relevant furniture lifecycle/material/repai
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources: `jrc-furniture-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_panel)
+  - Upper: max(H_waste_panel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_panel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Steel scrap from office safe (`waste_steel`)
 
@@ -1226,6 +1402,14 @@ Authored conditional foreground candidate; no retained external source is claime
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_steel)
+  - Upper: max(H_waste_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded polyurethane chair upholstery foam (`waste_foam`)
 
@@ -1248,6 +1432,14 @@ JRC furniture is linked only for the relevant furniture lifecycle/material/repai
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources: `jrc-furniture-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_foam)
+  - Upper: max(H_waste_foam)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_foam
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent primary lithium manganese dioxide button cell (`waste_cell`)
 
@@ -1270,6 +1462,14 @@ Authored conditional foreground candidate; no retained external source is claime
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_cell)
+  - Upper: max(H_waste_cell)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_cell
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent isopropanol cleaning solvent (`waste_solvent`)
 
@@ -1292,6 +1492,14 @@ Authored conditional foreground candidate; no retained external source is claime
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_solvent)
+  - Upper: max(H_waste_solvent)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_solvent
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Office-equipment cleaning wastewater (`wastewater`)
 
@@ -1314,6 +1522,14 @@ Authored conditional foreground candidate; no retained external source is claime
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_recovery`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastewater)
+  - Upper: max(H_wastewater)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1350,6 +1566,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | native_attribution | all inventory rows | Obtain native B by allocation_native, allocation_shared and allocation_capital; zero shared pool bypasses division, positive pool requires complete nonnegative drivers; freeze capital phase residual/capacity together | N0; f; C; d; P; D; cp_assets; cp_delivery; cp_operation; cp_maintenance; cp_administration | B | |
 | actual_treatment | treatment service cards | Allocate actual treated T across lifetime terminal responsibility to native B; dispatch D is ledger only and not added to T; actual replaces scenario or versioned delta | T; D; cp_recovery | B_treatment | |
 | typed_inventory | all inventory rows | I=Σ_p[(B_p/Q)/R_p*V_p]+Σ_t[(B_t/Q)/R_t*V_t]+E/Q+I_inherited. p is disjoint purchased products; t is locally responsible actual treatment, with mutually exclusive coverage; R>0 and unit-compatible. E is native direct elementary vector, no expansion. Inherited unnormalized attributable total divides by matching Q; already normalized compatible vector stays unchanged without expansion; unknown basis remains gap. Reference output and waste-dispatch ledger are excluded from I. | B_p; B_t; Q; R_p; R_t; V_p; V_t; E; I_inherited; cp_recovery | I | |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 These are PCR-authored accounting rules for physical/service attribution, not numerical equations claimed as JRC mandates.
 

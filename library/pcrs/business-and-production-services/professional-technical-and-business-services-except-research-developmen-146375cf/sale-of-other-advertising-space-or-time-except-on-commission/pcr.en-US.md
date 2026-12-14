@@ -113,6 +113,14 @@ Allocate actual qualification/verification electricity, excluding cp_followup in
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_contract_electricity`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_contract_electricity)
+  - Upper: max(H_contract_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for contract_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer (`desktop_manufacture`)
 
@@ -149,6 +157,14 @@ Eligible native manufacturing draw only from cp_desktop; carried vectors post se
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_package`
 - Sources: `un-cpc-3-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Actual display and component maintenance (`display`)
 
@@ -172,6 +188,14 @@ Actual display on/standby/testing/failed/idle attributable electricity under cp_
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_display_electricity`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_display_electricity)
+  - Upper: max(H_display_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for display_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### LED-backlit LCD monitor (`lcd_manufacture`)
 
@@ -227,6 +251,14 @@ Newly waste-designated separated board gross kg under cp_lightguide_waste, inclu
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lightguide_waste`
 - Sources: `jrc-displays-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lightguide_waste)
+  - Upper: max(H_lightguide_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for lightguide_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded LED-backlit LCD monitor (`display_waste`)
 
@@ -244,6 +276,14 @@ Newly discarded actual whole monitor gross kg and included components under cp_d
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_display_waste`
 - Sources: `jrc-displays-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_display_waste)
+  - Upper: max(H_display_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for display_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Finite internal follow-up (`followup`)
 
@@ -267,6 +307,14 @@ Only actual finite internal follow-up resource interval in cp_followup_electrici
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_followup_electricity`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Completed display dismantling (`treatment`)
 
@@ -330,6 +378,7 @@ Raw collection records retain unnormalized totals for each original cohort. The 
 | stock_balance | lightguide_input | opening+receipts=useful incorporation+process spoilage+irreversible unused loss+closing+outgoing transfers, including paired actual adjustments on one basis; segregate finalized/native/carried manufacture. | opening; receipts; useful incorporation; spoilage; unused loss; closing; transfers; stage history | stock closure and eligible manufacture | ghg-product-2011 |
 | waste_custody | lightguide_waste,display_waste,display_dismantling | onsite_close=onsite_open+generation-dispatch+A_onsite; transit_close=transit_open+dispatch-receipt+A_transit; operator_close=operator_open+receipt-completion+A_operator. G=generation and F=actual completed treatment are independently evidenced events. Every movement uses finite nonnegative measured compatible mass m; derive incidence I_c=-1 for its source, +1 for its destination and 0 for other custody compartments, so its adjustment contribution is A_c=I_c*m. Base dispatch/receipt and adjustments are mutually exclusive representations of a segment: post both incidence legs once under the unique original-ID/parent-ID/segment-ID key and never duplicate or reuse the segment across classes or actual versions. Sort actual events chronologically and check nonnegative intermediate onsite/transit/operator balances after each event, including separate departure and arrival; retain unmatched transit. Record measured external-boundary crossings separately with destination/fate evidence or an explicit unknown-fate gap; an unknown is not a balancing adjustment. Movement alone creates no manufacture, new G, air emission or actual F. Receipt never substitutes the selected treatment completion evidence. Retain original generating ID AND positive Q and compatible actual completed-input supplier S. | original generating ID; original Q; openings; generation; dispatch; receipt; completion; signed paired adjustments; version key; measured m; source/destination incidence; exclusive segment key/class; chronological event times; external-boundary evidence | separate custody and completed-input amounts | ghg-product-2011; jrc-displays-2020 |
 | followup_settlement | followup_electricity | Keep actual increments, pending remainder and original cohort ID/Q; remove only the matched remaining forecast when actual incremental work completes, using unique settlement key; performing electricity/assets remain own resource records. | event ID; original cohort ID; original Q; actual increments; pending; forecast version; resource protocols; settlement key | once-only actual resource contribution and pending scope | ghg-product-2011; itu-l1410-2024 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -110,6 +110,14 @@ This row records Alternating current at the declared process boundary. Submeter 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_plan_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_plan_power)
+  - Upper: max(H_plan_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for plan_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Survey processing desktop computer (`desktop`)
 
@@ -152,6 +160,14 @@ This row records Alternating current at the declared process boundary. Submeter 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_field_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_field_power)
+  - Upper: max(H_field_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for field_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electronic total station (`total_station`)
 
@@ -220,6 +236,14 @@ This row records Diesel-powered hydrographic survey boat at the declared process
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_survey_boat`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_survey_boat)
+  - Upper: max(H_survey_boat)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for survey_boat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Turboprop survey aircraft (`survey_aircraft`)
 
@@ -254,6 +278,14 @@ This row records Diesel-powered survey van at the declared process boundary. Rea
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_survey_van`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_survey_van)
+  - Upper: max(H_survey_van)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for survey_van
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Terrestrial topographic survey acquisition service (`terrestrial_service`)
 
@@ -271,6 +303,14 @@ This row records Terrestrial topographic survey acquisition service at the decla
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_terrestrial_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_terrestrial_service)
+  - Upper: max(H_terrestrial_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for terrestrial_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aerial photogrammetric acquisition service (`aerial_service`)
 
@@ -288,6 +328,14 @@ This row records Aerial photogrammetric acquisition service at the declared proc
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_aerial_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_aerial_service)
+  - Upper: max(H_aerial_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for aerial_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hydrographic acquisition service (`hydro_service`)
 
@@ -305,6 +353,14 @@ This row records Hydrographic acquisition service at the declared process bounda
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_hydro_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hydro_service)
+  - Upper: max(H_hydro_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for hydro_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Satellite surface-data collection service (`satellite_service`)
 
@@ -322,6 +378,14 @@ This row records Satellite surface-data collection service at the declared proce
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_satellite_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_satellite_service)
+  - Upper: max(H_satellite_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for satellite_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fossil diesel fuel (`diesel`)
 
@@ -339,6 +403,14 @@ This row records Fossil diesel fuel at the declared process boundary. Use tank/r
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_diesel`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Jet A-1 aviation turbine fuel (`jet_fuel`)
 
@@ -356,6 +428,14 @@ This row records Jet A-1 aviation turbine fuel at the declared process boundary.
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_jet_fuel`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_jet_fuel)
+  - Upper: max(H_jet_fuel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for jet_fuel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -379,6 +459,14 @@ This row records Carbon dioxide, fossil, to air at the declared process boundary
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_fossil_co2`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fossil_co2)
+  - Upper: max(H_fossil_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fossil_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrogen dioxide, to air (`no2_air`)
 
@@ -398,6 +486,14 @@ This row records Nitrogen dioxide, to air at the declared process boundary. Inte
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_no2_air`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_no2_air)
+  - Upper: max(H_no2_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for no2_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Land/property/boundary marking (`mark`)
 
@@ -421,6 +517,14 @@ This row records Alternating current at the declared process boundary. Submeter 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_mark_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_mark_power)
+  - Upper: max(H_mark_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for mark_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated carbon-steel boundary pin (`steel_pin`)
 
@@ -438,6 +542,14 @@ This row records Uncoated carbon-steel boundary pin at the declared process boun
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_steel_pin`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steel_pin)
+  - Upper: max(H_steel_pin)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for steel_pin
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Untreated sawn softwood survey stake (`timber_stake`)
 
@@ -455,6 +567,14 @@ This row records Untreated sawn softwood survey stake at the declared process bo
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_timber_stake`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_timber_stake)
+  - Upper: max(H_timber_stake)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for timber_stake
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Precast concrete boundary marker (`concrete_marker`)
 
@@ -472,6 +592,14 @@ This row records Precast concrete boundary marker at the declared process bounda
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_concrete_marker`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_concrete_marker)
+  - Upper: max(H_concrete_marker)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for concrete_marker
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -497,6 +625,14 @@ This row records Alternating current at the declared process boundary. Submeter 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_processing_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_processing_power)
+  - Upper: max(H_processing_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for processing_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -516,6 +652,14 @@ This row records Accepted surface surveying commission at the declared process b
 - Evidence kind: `source_rule`
 - Collection protocol: `cp_survey_output`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Finite duties and waste settlement (`settle`)
 
@@ -539,6 +683,14 @@ This row records Alternating current at the declared process boundary. Submeter 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_follow_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_follow_power)
+  - Upper: max(H_follow_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for follow_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mechanical sorting and cold-shearing treatment of uncoated carbon-steel pins (`steel_treatment`)
 
@@ -556,6 +708,14 @@ This row records Mechanical sorting and cold-shearing treatment of uncoated carb
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_steel_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steel_treatment)
+  - Upper: max(H_steel_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for steel_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -577,6 +737,14 @@ This row records Discarded uncoated carbon-steel boundary pins at the declared p
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_steel_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steel_waste)
+  - Upper: max(H_steel_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for steel_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded untreated softwood survey stakes (`timber_waste`)
 
@@ -594,6 +762,14 @@ This row records Discarded untreated softwood survey stakes at the declared proc
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_timber_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_timber_waste)
+  - Upper: max(H_timber_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for timber_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded precast concrete boundary markers (`concrete_waste`)
 
@@ -611,6 +787,14 @@ This row records Discarded precast concrete boundary markers at the declared pro
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_concrete_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_concrete_waste)
+  - Upper: max(H_concrete_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for concrete_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -677,6 +861,7 @@ Raw collection records retain unnormalized totals for each original cohort. The 
 | calc_custody | steel_waste; timber_waste; concrete_waste; steel_treatment | Track each original cohort through separate onsite, transit and operator accounts using allocate_waste; actual completion alone scales a compatible completed-input S. Replace matched scenarios once; separately record outlets and remaining route gaps. | original Q; onsite opening; new generation; dispatch; transit opening; receipt; operator opening; completion; returns; transfers; losses; outlet masses; version ids | generation, custody and actual completed-treatment quantities | ghg-product-2011 |
 | calc_once | all inventory rows | E_cohort=sum((q_native/S)*E_S for eligible upstream inputs)+E_direct+V_carried; E_reference=E_cohort/Q_original. Never expand direct emissions or waste generation; reference output remains exactly 1. | q_native; S; E_S; E_direct; V_carried; Q_original; cp_survey_output | inventory per 1 accepted compatible commission | ghg-product-2011 |
 | calc_duty | follow_power; desktop; field_power; diesel; jet_fuel | Record actual internal event resources with owned row/protocols and original Q; partial actual plus remaining forecast is a versioned scenario, final actual replaces the corresponding forecast once; apply calc_asset/calc_once to eligible actual resources only. | event id; contract end; original Q; performing row ids; actual native resources; supplier S; pending scope; scenario id; actual id | actual settled inventory and explicitly separate pending scope | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Synthetic conservation and non-unit reference examples
 

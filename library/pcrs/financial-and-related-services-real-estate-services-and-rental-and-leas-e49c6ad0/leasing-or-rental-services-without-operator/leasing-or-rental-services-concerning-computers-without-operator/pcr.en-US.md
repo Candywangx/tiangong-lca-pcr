@@ -182,6 +182,14 @@ Enterprise electronic data-processing stratum; rack power and cooling boundary e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_server)
+  - Upper: max(H_asset_server)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Central processing unit module (`asset_cpu`)
 
@@ -340,6 +348,14 @@ All strata when electricity is used, including customer-side operation, standby,
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_op_electricity)
+  - Upper: max(H_op_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for op_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased chilled water cooling service (`op_cooling`)
 
@@ -360,6 +376,14 @@ Enterprise or other water-cooled installation actually served by external coolin
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_op_cooling)
+  - Upper: max(H_op_cooling)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for op_cooling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -458,6 +482,14 @@ Actual independently supplied replacement with matched configuration; no default
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_turnaround`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_part_psu)
+  - Upper: max(H_part_psu)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for part_psu
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### LED-backlit LCD replacement panel (`part_display`)
 
@@ -578,6 +610,14 @@ Outsourced verified sanitization event; media and method compatible. Native comp
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_turnaround`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sanitize_service)
+  - Upper: max(H_sanitize_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for sanitize_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -610,6 +650,14 @@ Actual independently evidenced foreground evaporation. Use measured or defensibl
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_turnaround`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ipa_air)
+  - Upper: max(H_ipa_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ipa_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Delivery and retrieval (`logistics`)
 
@@ -636,6 +684,14 @@ Actual delivery, retrieval, repair and waste transport outside other supplier bo
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_logistics`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_freight)
+  - Upper: max(H_freight)
+  - Unit: t km
+  - Basis: Per reference flow, independently screened by qa_matched_records for freight
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Empty return transport service by diesel light commercial van (`freight_empty_diesel_van`)
@@ -657,6 +713,14 @@ Conditional actual empty return by a diesel light commercial van excluded from t
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_logistics`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_freight_empty_diesel_van)
+  - Upper: max(H_freight_empty_diesel_van)
+  - Unit: vehicle km
+  - Basis: Per reference flow, independently screened by qa_matched_records for freight_empty_diesel_van
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Corrugated cardboard transport box (`box`)
 
@@ -677,6 +741,14 @@ Actual separately consumed protective packaging. Use measured new consumed mater
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_logistics`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_box)
+  - Upper: max(H_box)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for box
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Low-density polyethylene protective film (`film`)
 
@@ -697,6 +769,14 @@ Actual separately consumed protective packaging. Use measured new consumed mater
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_logistics`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_film)
+  - Upper: max(H_film)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for film
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -735,6 +815,14 @@ Conditional actual desktop stream; custody cut, composition and removed componen
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_desktop)
+  - Upper: max(H_treat_desktop)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_desktop
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Depollution and mechanical recycling of discarded notebook computer (`treat_notebook`)
 
@@ -755,6 +843,14 @@ Conditional actual notebook stream; custody cut, composition and removed compone
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_notebook)
+  - Upper: max(H_treat_notebook)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_notebook
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Depollution and mechanical recycling of discarded rack server (`treat_server`)
 
@@ -775,6 +871,14 @@ Conditional actual server stream; custody cut, composition and removed component
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_server)
+  - Upper: max(H_treat_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Manual dismantling and mechanical separation of LED-backlit LCD computer monitor (`treat_monitor`)
 
@@ -797,6 +901,14 @@ Conditional only when the actual provider manually removes the LED-backlit LCD p
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_monitor)
+  - Upper: max(H_treat_monitor)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_monitor
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Pyrometallurgical copper smelting and electrolytic refining of computer printed circuit board (`treat_pcb`)
 
@@ -819,6 +931,14 @@ Conditional only for actual accepted separated computer PCB feed entering a copp
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_pcb)
+  - Upper: max(H_treat_pcb)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_pcb
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Physical destruction and metal recovery of magnetic hard disk drive (`treat_drive`)
 
@@ -839,6 +959,14 @@ Conditional actual drive stream; custody cut, composition and removed components
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_drive)
+  - Upper: max(H_treat_drive)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_drive
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dismantling and recycling of discarded optical disc reader (`treat_reader`)
 
@@ -859,6 +987,14 @@ Conditional actual reader stream; custody cut, composition and removed component
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_reader)
+  - Upper: max(H_treat_reader)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_reader
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hydrometallurgical recycling of lithium cobalt oxide battery pack (`treat_lco`)
 
@@ -879,6 +1015,14 @@ Conditional actual lco stream; custody cut, composition and removed components e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_lco)
+  - Upper: max(H_treat_lco)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_lco
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hydrometallurgical recycling of lithium nickel manganese cobalt oxide battery pack (`treat_nmc`)
 
@@ -899,6 +1043,14 @@ Conditional actual nmc stream; custody cut, composition and removed components e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_nmc)
+  - Upper: max(H_treat_nmc)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_nmc
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mechanical breaking, acid neutralization and secondary lead smelting of valve-regulated lead-acid battery pack (`treat_vrla`)
 
@@ -921,6 +1073,14 @@ Conditional actual VRLA whole-pack feed to integrated breaking, captured-electro
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_vrla)
+  - Upper: max(H_treat_vrla)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_vrla
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hazardous-waste incineration of spent isopropanol liquid (`treat_ipa`)
 
@@ -941,6 +1101,14 @@ Conditional actual ipa stream; custody cut, composition and removed components e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_ipa)
+  - Upper: max(H_treat_ipa)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_ipa
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hydropulping and screening of discarded corrugated cardboard (`treat_cardboard`)
 
@@ -963,6 +1131,14 @@ Conditional actual corrugated-cardboard feed to water-based hydropulping and coa
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_cardboard)
+  - Upper: max(H_treat_cardboard)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_cardboard
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Controlled incineration of brominated flame-retardant ABS computer casing (`treat_plastic`)
 
@@ -983,6 +1159,14 @@ Conditional actual plastic stream; custody cut, composition and removed componen
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_plastic)
+  - Upper: max(H_treat_plastic)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_plastic
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -1013,6 +1197,14 @@ Conditional actual desktop stream; custody cut, composition and removed componen
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_desktop)
+  - Upper: max(H_waste_desktop)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_desktop
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded notebook computer without removed battery (`waste_notebook`)
 
@@ -1033,6 +1225,14 @@ Conditional actual notebook stream; custody cut, composition and removed compone
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_notebook)
+  - Upper: max(H_waste_notebook)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_notebook
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded rack server without removed battery (`waste_server`)
 
@@ -1053,6 +1253,14 @@ Conditional actual server stream; custody cut, composition and removed component
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_server)
+  - Upper: max(H_waste_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded LED-backlit LCD computer monitor (`waste_monitor`)
 
@@ -1073,6 +1281,14 @@ Conditional actual monitor stream; custody cut, composition and removed componen
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_monitor)
+  - Upper: max(H_waste_monitor)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_monitor
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded computer printed circuit board (`waste_pcb`)
 
@@ -1093,6 +1309,14 @@ Conditional actual pcb stream; custody cut, composition and removed components e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_pcb)
+  - Upper: max(H_waste_pcb)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_pcb
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded magnetic hard disk drive (`waste_drive`)
 
@@ -1113,6 +1337,14 @@ Conditional actual drive stream; custody cut, composition and removed components
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_drive)
+  - Upper: max(H_waste_drive)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_drive
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded optical disc reader (`waste_reader`)
 
@@ -1133,6 +1365,14 @@ Conditional actual reader stream; custody cut, composition and removed component
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_reader)
+  - Upper: max(H_waste_reader)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_reader
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded lithium cobalt oxide computer battery pack (`waste_lco`)
 
@@ -1153,6 +1393,14 @@ Conditional actual lco stream; custody cut, composition and removed components e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_lco)
+  - Upper: max(H_waste_lco)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_lco
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded lithium nickel manganese cobalt oxide computer battery pack (`waste_nmc`)
 
@@ -1173,6 +1421,14 @@ Conditional actual nmc stream; custody cut, composition and removed components e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_nmc)
+  - Upper: max(H_waste_nmc)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_nmc
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded valve-regulated lead-acid UPS battery pack (`waste_vrla`)
 
@@ -1193,6 +1449,14 @@ Conditional actual vrla stream; custody cut, composition and removed components 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_vrla)
+  - Upper: max(H_waste_vrla)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_vrla
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Collected spent isopropanol cleaning liquid (`waste_ipa`)
 
@@ -1213,6 +1477,14 @@ Conditional actual ipa stream; custody cut, composition and removed components e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_ipa)
+  - Upper: max(H_waste_ipa)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_ipa
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded corrugated cardboard box (`waste_cardboard`)
 
@@ -1233,6 +1505,14 @@ Conditional actual cardboard stream; custody cut, composition and removed compon
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_cardboard)
+  - Upper: max(H_waste_cardboard)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_cardboard
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Separated brominated flame-retardant ABS computer casing waste (`waste_plastic`)
 
@@ -1253,6 +1533,14 @@ Conditional actual plastic stream; custody cut, composition and removed componen
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: ghg-product-2011; jrc-computers-2018
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_plastic)
+  - Upper: max(H_waste_plastic)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_plastic
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1289,6 +1577,14 @@ Reference output only; a service item means one qualified promised equipment dut
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_delivery`
 - Sources: un-cpc3-2025; ghg-product-2011
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -1327,6 +1623,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | native_B | all inventory cards | raw records -> native stock/unit conversion -> disjoint attribution -> B_j native total -> b_j=B_j/Q. Direct/already-attributed amounts skip another share. Apply native capital_phase to assets; no default mass or useful life. B is not expanded environmental inventory. | raw quantities; unit conversions; complete drivers; prior posting state; Q | native B_j and normalized b_j | ghg-product-2011 |
 | supplier_expansion | purchased products and actual treatment | Post-Q expansion only: I_j=(B_j/Q)/R_j * V_j for a unit-compatible supplier reference R_j>0. Native whole-asset B uses original N0 and supplier V referenced to ORIGINAL complete configuration, not leased fraction size. Never feed I back into B, apply another allocation, or divide Q again. | native B_j; Q; supplier R_j; supplier vector V_j; boundary coverage | expanded vector I_j per reference service item | ghg-product-2011 |
 | typed_final_sum | study inventory | I_total=sum disjoint purchased-product I_p + sum disjoint actual-treatment I_t + E_direct/Q + H_total/Q + H_normalized. E_direct is attributable elementary total without supplier expansion. H_total is inherited already-expanded attributable total matched to Q; H_normalized is already per compatible reference item and is not divided again. Unknown inherited basis remains unresolved. Waste dispatch ledger and reference output are excluded. Pending-treatment scenario is separately tagged and replaces actual treatment term, never adds to it. | I_p; I_t; E_direct; H_total; H_normalized; Q; custody and pending tags | typed inventory vector per service item with explicit gaps | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

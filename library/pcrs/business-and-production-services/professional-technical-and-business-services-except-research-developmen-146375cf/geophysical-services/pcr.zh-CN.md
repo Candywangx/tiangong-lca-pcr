@@ -107,6 +107,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_field_power`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_power)
+  - 上限：max(H_field_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 数字相对重力仪 (`gravimeter`)
 
@@ -167,6 +175,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_road_vehicle`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_road_vehicle)
+  - 上限：max(H_road_vehicle)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 road_vehicle
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油勘测船 (`survey_vessel`)
 
@@ -182,6 +198,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_survey_vessel`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_survey_vessel)
+  - 上限：max(H_survey_vessel)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 survey_vessel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 涡轮勘测航空器 (`survey_aircraft`)
 
@@ -212,6 +236,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_diesel`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel)
+  - 上限：max(H_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 航空涡轮煤油 (`kerosene`)
 
@@ -227,6 +259,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_kerosene`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_kerosene)
+  - 上限：max(H_kerosene)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 kerosene
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 合同重力法地下勘测 (`purchased_gravity`)
 
@@ -242,6 +282,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_purchased_gravity`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_purchased_gravity)
+  - 上限：max(H_purchased_gravity)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 purchased_gravity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 饮用自来水 (`water`)
 
@@ -257,6 +305,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_water`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water)
+  - 上限：max(H_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -278,6 +334,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_fossil_co2`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fossil_co2)
+  - 上限：max(H_fossil_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 fossil_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 二氧化氮，排入空气 (`nitrogen_dioxide`)
 
@@ -316,6 +380,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_compute_power`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_compute_power)
+  - 上限：max(H_compute_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 compute_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 便携式笔记本计算机 (`laptop`)
 
@@ -348,6 +420,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_paper`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper)
+  - 上限：max(H_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：交付及有限结算（`closeout`）
 
@@ -369,6 +449,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_followup_power`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_power)
+  - 上限：max(H_followup_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃未涂布办公纸再制浆 (`paper_recycling`)
 
@@ -384,6 +472,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_paper_recycling`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_recycling)
+  - 上限：max(H_paper_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -420,6 +516,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `collected_record`
 - 采集协议: `cp_wastepaper`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastepaper)
+  - 上限：max(H_wastepaper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastepaper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -473,6 +577,7 @@ sync_with: pcr.en-US.md
 | `c_energy` | field_power; compute_power; followup_power | E_MJ=3.6*E_kWh; 功率积分时 E_kWh=sum(W*h)/1000；核对表差及共用池，不重复计量。 | 表差; W; h; 受益方驱动量 | E_MJ | `ghg-product-2011` |
 | `c_inventory` | 所有清单行 | 逐批次按适用性执行 a_pool、a_asset/a_stock，再执行 a_expand；仅合格输入 q_native/S 展开；加入直接及结转向量并除以原始 Q 一次。参考产出固定为 1。 | 原生数量; 相容供应方 S; 直接物种; 有符号结转 V; 原始 Q | 每参考流清单 | `ghg-product-2011` |
 | `c_closeout` | wastepaper; paper_recycling; followup_power | 按原始事件编号及 Q 执行 a_custody 和 a_duty；区分实际完成数量与待履行版本并结算一次。 | 期初隔室; 新产生; 发运; 接收; 完成; 事件版本; 执行资源; 原始 Q | 已核对保管及有限义务台账 | `ghg-product-2011` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

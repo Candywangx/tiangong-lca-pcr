@@ -116,6 +116,14 @@ Allocated measured electricity for examination, surgery, dental equipment, attri
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_care_power`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_care_power)
+  - Upper: max(H_care_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for care_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Complete veterinary ultrasound scanner including transducer and console (`scanner_draw`)
 
@@ -150,6 +158,14 @@ Actual consumed plus irreversible unused-loss eligible native manufacture only; 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gauze`
 - Sources: phac-veterinary-diagnostics-2017; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_gauze)
+  - Upper: max(H_gauze)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for gauze
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sterile stainless-steel hypodermic needle with polypropylene hub (`needle`)
 
@@ -167,6 +183,14 @@ Actual consumed plus irreversible unused-loss eligible native manufacture only; 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_needle`
 - Sources: phac-veterinary-diagnostics-2017; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_needle)
+  - Upper: max(H_needle)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for needle
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Pharmaceutical-grade liquid isoflurane (`isoflurane`)
 
@@ -205,6 +229,14 @@ Newly waste-designated actual gross mass only, retained/returned nonwaste specim
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_needle_waste`
 - Sources: phac-veterinary-diagnostics-2017; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_needle_waste)
+  - Upper: max(H_needle_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for needle_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Blood-contaminated cotton gauze waste (`gauze_waste`)
 
@@ -222,6 +254,14 @@ Newly waste-designated actual gross mass only, retained/returned nonwaste specim
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gauze_waste`
 - Sources: phac-veterinary-diagnostics-2017; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_gauze_waste)
+  - Upper: max(H_gauze_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for gauze_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded liquid isoflurane (`isoflurane_waste`)
 
@@ -239,6 +279,14 @@ Newly waste-designated actual gross mass only, retained/returned nonwaste specim
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_isoflurane_waste`
 - Sources: phac-veterinary-diagnostics-2017; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_isoflurane_waste)
+  - Upper: max(H_isoflurane_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for isoflurane_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -258,6 +306,14 @@ Only actual species-specific measured or validated-model emission, with named ai
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_isoflurane_air`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_isoflurane_air)
+  - Upper: max(H_isoflurane_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for isoflurane_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Laboratory and technical work (`diagnostics`)
 
@@ -281,6 +337,14 @@ Allocated measured electricity for actual internal laboratory instruments and sp
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lab_power`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lab_power)
+  - Upper: max(H_lab_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for lab_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polypropylene specimen tube with polypropylene screw cap (`tube`)
 
@@ -298,6 +362,14 @@ Actual consumed plus irreversible unused-loss eligible native manufacture only; 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tube`
 - Sources: phac-veterinary-diagnostics-2017; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tube)
+  - Upper: max(H_tube)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tube
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Powder-free nitrile examination glove (`glove`)
 
@@ -315,6 +387,14 @@ Actual consumed plus irreversible unused-loss eligible native manufacture only; 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glove`
 - Sources: phac-veterinary-diagnostics-2017; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_glove)
+  - Upper: max(H_glove)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for glove
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aqueous ethanol surface-disinfection solution (`ethanol_solution`)
 
@@ -349,6 +429,14 @@ Conditional actual purchased grade for laboratory or sterilization use, with sup
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purified_water`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_purified_water)
+  - Upper: max(H_purified_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for purified_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Outsourced animal serum biochemistry test with report (`purchased_test`)
 
@@ -366,6 +454,14 @@ Actual accepted declared analyte-panel test, supplier reference S and specimen t
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_test`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_purchased_test)
+  - Upper: max(H_purchased_test)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for purchased_test
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -387,6 +483,14 @@ Newly waste-designated actual gross mass only, retained/returned nonwaste specim
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tube_waste`
 - Sources: phac-veterinary-diagnostics-2017; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tube_waste)
+  - Upper: max(H_tube_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tube_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Contaminated nitrile examination-glove waste (`glove_waste`)
 
@@ -404,6 +508,14 @@ Newly waste-designated actual gross mass only, retained/returned nonwaste specim
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glove_waste`
 - Sources: phac-veterinary-diagnostics-2017; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_glove_waste)
+  - Upper: max(H_glove_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for glove_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent aqueous ethanol cleaning solution (`ethanol_waste`)
 
@@ -421,6 +533,14 @@ Newly waste-designated actual gross mass only, retained/returned nonwaste specim
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ethanol_waste`
 - Sources: phac-veterinary-diagnostics-2017; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ethanol_waste)
+  - Upper: max(H_ethanol_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ethanol_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -442,6 +562,14 @@ Only actual species-specific measured or validated-model emission, with named ai
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ethanol_air`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ethanol_air)
+  - Upper: max(H_ethanol_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ethanol_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Dietary advice, reporting and finite settlement (`advice`)
 
@@ -465,6 +593,14 @@ Allocated measured electricity for actual dietary-analysis workstation, reportin
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_advice_power`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_advice_power)
+  - Upper: max(H_advice_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for advice_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -486,6 +622,14 @@ Exactly 1 Item(s) per reference flow after allocating original-cohort resources 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_service`
 - Sources: un-cpc-2025; ghg-product-2011
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Specific completed waste treatment (`treatment`)
 
@@ -509,6 +653,14 @@ Conditional on operator acceptance of this exact waste and actual validated satu
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tube_steam_treatment`
 - Sources: phac-veterinary-diagnostics-2017; ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tube_steam_treatment)
+  - Upper: max(H_tube_steam_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tube_steam_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -559,6 +711,7 @@ Conditional on operator acceptance of this exact waste and actual validated satu
 | calc_chemical | isoflurane; ethanol_solution; isoflurane_waste; ethanol_waste; isoflurane_air; ethanol_air | On one chemical-component basis: opening+new+recovered_in=closing+recovered_out+component_in_waste+evidenced_air+evidenced_other+unknown. Pair unused-stock/circuit/recovery transfers; no new manufacture for recovered charge. Component_in_waste=gross_waste_mass*measured_component_fraction, never a substitute for gross treatment input. Reconcile each other component and gross mixture separately; species-specific air needs independent measurement/model, not balance residual. | component masses; gross masses; measured fractions; paired transfers; fate evidence | kg with known and unknown compartments |  |
 | calc_custody | tube_waste; needle_waste; gauze_waste; glove_waste; isoflurane_waste; ethanol_waste; tube_steam_treatment | Site_end=Site_open+new_generation-dispatch; Transit_end=Transit_open+dispatch-receipt; Operator_end=Operator_open+receipt-completion. Separately add/subtract any evidenced return, transfer or loss in its actual compartment; do not infer it. Each intermediate compartment must reconcile. Completed input only enters actual treatment q_native; old waste keeps original generating Q. At later final completion never redispatch already-received waste. Actual event replaces only its matched remaining forecast/increment once, not cumulative completion while retaining earlier actuals. | opening stocks; generation; dispatch; receipt; completion; actual other movements; original Q; matched version | separate actual/pending custody and treatment |  |
 | calc_duty | care_power; lab_power; advice_power | Join cp_finite_duties to actual performing row/protocol by event, original cohort and nonoverlapping interval. Keep pending scope and actual resource draws distinct. Actual work replaces matched scenario once or one recorded delta; cancellation removes only remaining forecast and retains actual consumed resources. | duty ID; resource interval IDs; actual quantities; matched pending version; original Q; settlement key | original-cohort actual and pending inventory |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

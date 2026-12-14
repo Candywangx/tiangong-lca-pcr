@@ -103,6 +103,14 @@ Negotiation, placement administration and execution only; excludes closeout-owne
 - Evidence kind: calculated_from_collection
 - Collection protocol: `cp_agency_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_agency_electricity)
+  - Upper: max(H_agency_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for agency_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer, complete system unit excluding monitor (`desktop_asset`)
 
@@ -139,6 +147,14 @@ Conditional actual administrative print stock of measured supplied grade; woodfr
 - Evidence kind: calculated_from_collection
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_stock)
+  - Upper: max(H_paper_stock)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_stock
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Commissioned media-buying agency mandate service (`subcontract_agency`)
 
@@ -191,6 +207,14 @@ Separate performing-process meter/time model; no double counting with agency_ele
 - Evidence kind: calculated_from_collection
 - Collection protocol: `cp_closeout_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_closeout_electricity)
+  - Upper: max(H_closeout_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for closeout_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dry mechanical shredding service for ink-bearing office paper waste, completed input (`printed_shred_treatment`)
 
@@ -208,6 +232,14 @@ Conditional evidenced dry shredding only: receiving/sorting/dry cutting and sepa
 - Evidence kind: calculated_from_collection
 - Collection protocol: `cp_shredding`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_printed_shred_treatment)
+  - Upper: max(H_printed_shred_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for printed_shred_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -250,6 +282,14 @@ Actual gross paper-plus-ink waste; substrate mass alone is not this gross mass. 
 - Evidence kind: calculated_from_collection
 - Collection protocol: `cp_printed_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_printed_paper_waste)
+  - Upper: max(H_printed_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for printed_paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -290,6 +330,7 @@ Raw collection records retain unnormalized totals for each original cohort. The 
 | c_event | closeout_electricity | For each original event replace only matched remaining forecast by actual incremental resource versions once; preserve prior actuals and pending scope, original cohort ID and Q; no event exchange. | event ID; original cohort ID and Q; contract deadline; actual resource links; forecast and actual versions; settlement key; cp_events; cp_closeout_electricity | actual cohort resources and separate pending/scenario register | ghg-product-2011 |
 | c_waste | printed_paper_waste; printed_shred_treatment | For each original cohort: onsite_close=onsite_open+new_generation-dispatch+A_on; transit_close=transit_open+dispatch-receipt+A_trans; operator_pending_close=operator_open+receipt-completion+A_op. A_on, A_trans and A_op are the signed sums of actual return/transfer/loss adjustments for their respective compartments, only for distinct movements not already included in base dispatch/receipt/completion. Under the original cohort ID/Q, parent movement ID and unique paired leg ID, collect finite nonnegative measured kg, date, actual direction, source/destination compartment or external boundary, fate and evidence; derive negative outflow and positive inflow from direction and never offset transit in advance of an actual later leg. Each internal transfer leg debits and credits equal quantities and sums to zero; external entries/exits and losses of established quantity retain external origin/destination, boundary and actual fate, with unknown fate an unresolved gap, never inferred air. Across compartments, total_close=total_open+new_generation-completion+A_on+A_trans+A_op; the adjustment sum equals only documented net external movements, and unexplained residuals remain gaps. Returns/transfers/losses create neither new waste generation nor completed treatment and must not overlap base movements; nonzero actual treatment completion still requires compatible completed-input supplier S. Historical opening retains original ID/Q and is not regenerated. | original cohort ID and Q; each opening compartment; new generation; dispatch; receipt; completion; compartment A_on/A_trans/A_op; parent movement ID and paired leg IDs; measured kg and actual direction; source/destination and boundary; fate evidence or gap; base-movement deduplication links; cp_printed_waste; cp_shredding | separate custody compartments, completed treatment and pending scope | ghg-product-2011 |
 | c_total | all inventory rows | B_ref=(sum((q_native/S)*B_supplier)+B_direct+B_carried)/Q after a_expand allocation; only eligible upstream INPUTS expand. All vector components are finite signed quantities with explicit units/compartments, conserved independently. Q is original finite positive completed quantity, reference output=1. | allocated q_native; compatible positive S; supplier vector B_supplier; B_direct; B_carried; original completed Q; linked row protocols | per reference flow vector | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -115,6 +115,14 @@ In-house coding, compilation, documentation, testing and failed build electricit
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_original`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_creation_electricity)
+  - Upper: max(H_creation_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for creation_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Software release development service (`development_service`)
 
@@ -181,6 +189,14 @@ Use metered attributable operations including failed attempts and reserved idle 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grant`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_grant_electricity)
+  - Upper: max(H_grant_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for grant_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Software license fulfillment hosting service (`hosting_service`)
 
@@ -241,6 +257,14 @@ Conditional physical certificate; additional packaging grades must each receive 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grant`
 - Sources: `unsd-cpc3-73311`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_certificate)
+  - Upper: max(H_paper_certificate)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_certificate
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -331,6 +355,14 @@ Only supporting electricity outside creation_electricity, grant_electricity and 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_infrastructure`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_infrastructure_electricity)
+  - Upper: max(H_infrastructure_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for infrastructure_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Physical stock loss and actual treatment (`fate`)
 
@@ -377,6 +409,14 @@ Conditional documented mechanical dismantling of the specified waste notebook af
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fate`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_notebook_treatment)
+  - Upper: max(H_notebook_treatment)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for notebook_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -401,6 +441,14 @@ Conditional irreversible damaged delivery media; track retained stock, dispatch,
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fate`
 - Sources: `unsd-cpc3-73311`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_usb_waste)
+  - Upper: max(H_usb_waste)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for usb_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste notebook computer (`notebook_waste`)
 
@@ -421,6 +469,14 @@ Conditional actual retirement, not annual production allocation; residual manufa
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fate`
 - Sources: `gsf-sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_notebook_waste)
+  - Upper: max(H_notebook_waste)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for notebook_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -455,6 +511,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | asset_history | notebook_asset; server_asset; notebook_waste | Fix A0=N0/R_asset; H_A is posted supplier equivalents and A_rem=A0-H_A. Compatible supplier b_s gives B_asset=A0×b_s, H_B=H_A×b_s, B_rem=A_rem×b_s. Phase native share a_jp=A_rem×c_jp/C_rem, item quantity=R_asset×a_jp; OR vector B_jp=B_rem×c_jp/C_rem, never both. Route first-stage creation portions by transfer_id into creation_share, and duty/other portions to their own paths. Update H_A/A_rem and compatible vectors so A0=H_A+A_rem and B_asset=H_B+B_rem. Revise evidenced remaining capacity prospectively only; post native/vector retirement residual once, never rebuy N0 or divide a_jp by supplier reference again. Incompatible supplier-vector scopes require separate pools/review, not historical restatement. | N0; R_asset; A0; H_A; A_rem; b_s; B_asset; H_B; B_rem; c_jp; C_rem; route_id; vintage_id; transfer_id; cp_infrastructure; cp_original | phase native equivalents, matching item quantities OR compatible vectors and residual; physical retirement separate | gsf-sci-1-1 |
 | stock_carry | usb_media; usb_waste | Physical opening+purchases+inherited transfers+reusable returns=issues+irreversible losses+other exits+closing. Trace original N_media/R_media by item/batch_id; original native shares=historical posted+remaining unposted, with compatible vector conservation. Newly attributed manufacture is only the unposted share actually consumed by issue or irreversible-loss events; reissue/return of posted items never resets or rebuys manufacture. Inherited transfers retain prior posting receipts/carried vectors rather than charging full manufacture from physical counts; irreversible unused loss consumes remaining share once. Link and reconcile each physical event quantity independently to its manufacture attribution. | item/batch_id; original N_media; R_media; inherited record; opening; purchases; transfers; issues; losses; returns; other exits; closing; original/posted/carried native shares and vectors; cp_grant; cp_fate | separate physical movements, first-attributed manufacture and carried history | unsd-cpc3-73311 |
 | fate_ledger | usb_waste; notebook_waste; notebook_treatment | Opening stored+generated=actually completed+closing stored+other evidenced exits; dispatch/receipt are intermediate. R_treat is only the matched treatment supplier native reference quantity, n_treat=T/R_treat, not remaining obligation or manufacture capacity. Retain every actual contract-included future treatment duty over the full term as a scenario/pending event with original responsibility and Q; unique settlement_id replaces the matched scenario OR posts one actual-minus-prior-scenario delta on completion. Unknown is not zero; no lifetime-capacity treatment amortization is authorized, and no second full actual posting may coexist with the old scenario. | opening; generated; dispatch; receipt; T; closing; original Q; R_treat; included future events; due intervals; prior scenario/native shares; settlement_id; cp_fate | full-term treatment events, actual completion, pending and one replacement/delta record | gsf-sci-1-1 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

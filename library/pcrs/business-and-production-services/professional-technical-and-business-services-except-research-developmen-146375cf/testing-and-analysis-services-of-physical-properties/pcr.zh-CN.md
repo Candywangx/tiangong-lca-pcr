@@ -118,6 +118,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_prepare_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_prepare_electricity)
+  - 上限：max(H_prepare_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 prepare_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 金相试样切割锯 (`saw`)
 
@@ -156,6 +164,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_steel_coupon`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_steel_coupon)
+  - 上限：max(H_steel_coupon)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 steel_coupon
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚甲基丙烯酸甲酯测试试片 (`pmma_coupon`)
 
@@ -175,6 +191,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_pmma_coupon`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pmma_coupon)
+  - 上限：max(H_pmma_coupon)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pmma_coupon
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 棉织物测试试样 (`cotton_specimen`)
 
@@ -194,6 +218,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cotton_specimen`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cotton_specimen)
+  - 上限：max(H_cotton_specimen)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cotton_specimen
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 松木测试试样 (`pine_specimen`)
 
@@ -213,6 +245,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_pine_specimen`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pine_specimen)
+  - 上限：max(H_pine_specimen)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pine_specimen
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 钠钙玻璃测试试样 (`glass_specimen`)
 
@@ -232,6 +272,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_glass_specimen`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_glass_specimen)
+  - 上限：max(H_glass_specimen)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 glass_specimen
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 混凝土测试试样 (`concrete_specimen`)
 
@@ -251,6 +299,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concrete_specimen`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_concrete_specimen)
+  - 上限：max(H_concrete_specimen)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 concrete_specimen
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 碳化硅砂纸 (`sic_paper`)
 
@@ -270,6 +326,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_sic_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sic_paper)
+  - 上限：max(H_sic_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sic_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 乙醇清洗溶剂 (`ethanol`)
 
@@ -289,6 +353,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_ethanol`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ethanol)
+  - 上限：max(H_ethanol)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ethanol
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 蒸馏水 (`distilled_water`)
 
@@ -308,6 +380,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_distilled_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_distilled_water)
+  - 上限：max(H_distilled_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 distilled_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -333,6 +413,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_ethanol_air`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ethanol_air)
+  - 上限：max(H_ethanol_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ethanol_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：力学性能测试 (`mechanical`)
 
@@ -358,6 +446,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_mechanical_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_mechanical_electricity)
+  - 上限：max(H_mechanical_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 mechanical_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 带指定夹具和引伸计的万能材料试验机 (`load_frame`)
 
@@ -461,6 +557,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_electrical_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electrical_electricity)
+  - 上限：max(H_electrical_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 electrical_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 四端电阻测量仪 (`conductivity_meter`)
 
@@ -507,6 +611,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_thermal_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_thermal_electricity)
+  - 上限：max(H_thermal_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 thermal_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电高温试验炉 (`furnace`)
 
@@ -545,6 +657,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_argon`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_argon)
+  - 上限：max(H_argon)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 argon
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 液氮 (`liquid_nitrogen`)
 
@@ -564,6 +684,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_liquid_nitrogen`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_liquid_nitrogen)
+  - 上限：max(H_liquid_nitrogen)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 liquid_nitrogen
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -591,6 +719,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_radiometric_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_radiometric_electricity)
+  - 上限：max(H_radiometric_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 radiometric_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 带屏蔽的伽马能谱仪 (`gamma_spectrometer`)
 
@@ -656,6 +792,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_report_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_report_electricity)
+  - 上限：max(H_report_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 report_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含显示器的台式计算机 (`desktop`)
 
@@ -698,6 +842,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_output`
 - 来源：`un-cpc3-2025`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：废物保管和有证据的处理 (`waste`)
 
@@ -723,6 +875,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_steel_sort_shear`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_steel_sort_shear)
+  - 上限：max(H_steel_sort_shear)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 steel_sort_shear
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -746,6 +906,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_steel_coupon_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_steel_coupon_waste)
+  - 上限：max(H_steel_coupon_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 steel_coupon_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚甲基丙烯酸甲酯测试试片新指定废物 (`pmma_coupon_waste`)
 
@@ -765,6 +933,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_pmma_coupon_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pmma_coupon_waste)
+  - 上限：max(H_pmma_coupon_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pmma_coupon_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 棉织物测试试样新指定废物 (`cotton_specimen_waste`)
 
@@ -784,6 +960,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cotton_specimen_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cotton_specimen_waste)
+  - 上限：max(H_cotton_specimen_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cotton_specimen_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 松木测试试样新指定废物 (`pine_specimen_waste`)
 
@@ -803,6 +987,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_pine_specimen_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pine_specimen_waste)
+  - 上限：max(H_pine_specimen_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pine_specimen_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 钠钙玻璃测试试样新指定废物 (`glass_specimen_waste`)
 
@@ -822,6 +1014,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_glass_specimen_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_glass_specimen_waste)
+  - 上限：max(H_glass_specimen_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 glass_specimen_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 混凝土测试试样新指定废物 (`concrete_specimen_waste`)
 
@@ -841,6 +1041,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concrete_specimen_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_concrete_specimen_waste)
+  - 上限：max(H_concrete_specimen_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 concrete_specimen_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废含水乙醇清洗液 (`ethanol_waste`)
 
@@ -860,6 +1068,14 @@ content_maturity: authored_methodology
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_ethanol_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ethanol_waste)
+  - 上限：max(H_ethanol_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ethanol_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -929,6 +1145,7 @@ content_maturity: authored_methodology
 | waste_custody | steel_coupon_waste, pmma_coupon_waste, cotton_specimen_waste, pine_specimen_waste, glass_specimen_waste, concrete_specimen_waste, ethanol_waste | 区分非废物试样保管与新指定废物量。对每个实际废物种类或牌号及原始 Q，场内期末 = 场内期初 + 新产生 - 发出；在途期末 = 在途期初 + 发出 - 接收；处理商待处理期末 = 处理商期初 + 接收 - 已完成处理。实际退回、转移和损失另记，包含成对记录及已知去向。接收不等于完成。既有贮存废物保留原始产生 Q；不再次产生期初库存，也不再发出已经接收的废物。实际处理是单独的可展开路径投入。 | 场内期初; 新产生; 发出; 在途期初; 接收; 处理商期初; 完成; 其他实际转移; 原始 Q | 三个独立实物期末区室 | ghg-product-2011 |
 | treatment_actual | steel_sort_shear | 仅使用有证据的已完成兼容碳钢投入；供应商展开仅除匹配的已完成投入 S 一次，报告仅除原始 Q 一次。待结算或情景单列并替换匹配版本一次；实际历史废物保留原始产生 Q。 | 已完成钢投入; 兼容已完成投入 S; 处理商技术; 原始产生 Q; 匹配情景版本 | 实际处理向量及单列待结算情景 | ghg-product-2011 |
 | duty_settlement | report_electricity, desktop | 归档、解释、复测及处理后续为有限的非交换事件义务，绑定原始合同和批群 Q、明确执行过程、实际资源行、责任终点、情景或实际版本及结算键。内部工作使用实际电力、仪器或计算机使用和具体其他物料；购买支持次数不能替代内部工作。待履行或待结算义务及情景单列；匹配估计替换一次或入账一次版本差额。合同完成不产生通用的耐用品全寿命废物义务，也不向无限未来服务转移责任。 | cp_duties; 原始 Q; 执行资源行; 实际原生量; 兼容 S; 结转向量; 待结算或情景匹配键; 有限 T | 一次性实际义务向量及有限剩余范围 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

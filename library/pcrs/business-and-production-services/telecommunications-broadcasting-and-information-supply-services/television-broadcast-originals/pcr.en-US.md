@@ -114,6 +114,14 @@ Actual AC end-use in the true development, production, post-production or holdin
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_energy`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_development_electricity)
+  - Upper: max(H_development_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for development_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Television scriptwriting workstation (`writer_workstation`)
 
@@ -237,6 +245,14 @@ Actual AC end-use in the true development, production, post-production or holdin
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_energy`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_production_electricity)
+  - Upper: max(H_production_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for production_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Television production camera body (`production_camera`)
 
@@ -387,6 +403,14 @@ Actual vehicle-body and installed-equipment capital coverage mapped; complete ve
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ob_vehicle)
+  - Upper: max(H_ob_vehicle)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for ob_vehicle
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Lithium-ion television production battery (`production_battery`)
 
@@ -462,6 +486,14 @@ Actual prepared paint mass/composition and residual balance; no generic chemical
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_materials`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_acrylic_paint)
+  - Upper: max(H_acrylic_paint)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for acrylic_paint
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Television filming location reservation service (`location_reservation`)
 
@@ -477,6 +509,14 @@ Actual specified location usable area×reserved hours, conditions and included f
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_suppliers`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_location_reservation)
+  - Upper: max(H_location_reservation)
+  - Unit: m2 h
+  - Basis: Per reference flow, independently screened by qa_matched_records for location_reservation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Television production catering meal service (`catering_meal`)
 
@@ -492,6 +532,14 @@ Actual specified meal recipe/service and native served/ordered meal scope, inclu
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_suppliers`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_catering_meal)
+  - Upper: max(H_catering_meal)
+  - Unit: meal
+  - Basis: Per reference flow, independently screened by qa_matched_records for catering_meal
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Production crew hotel room-night service (`hotel_room`)
 
@@ -552,6 +600,14 @@ Actual vehicle-km, occupants/other-purpose allocation and included fuel/vehicle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_transport`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_crew_car)
+  - Upper: max(H_crew_car)
+  - Unit: vehicle-km
+  - Basis: Per reference flow, independently screened by qa_matched_records for crew_car
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -585,6 +641,14 @@ Actual AC end-use in the true development, production, post-production or holdin
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_energy`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_post_electricity)
+  - Upper: max(H_post_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for post_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Television editing workstation (`edit_workstation`)
 
@@ -675,6 +739,14 @@ Actual native mixed-programme minutes with channels/versions/accepted job and re
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_suppliers`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_audio_mix)
+  - Upper: max(H_audio_mix)
+  - Unit: min
+  - Basis: Per reference flow, independently screened by qa_matched_records for audio_mix
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Television rendering compute reservation service (`cloud_render`)
 
@@ -690,6 +762,14 @@ Actual specified instance/vCPU capacity×reserved h and execution/idle split, in
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_suppliers`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud_render)
+  - Upper: max(H_cloud_render)
+  - Unit: vCPU h
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud_render
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -738,6 +818,14 @@ Actual AC end-use in the true development, production, post-production or holdin
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_energy`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_holding_electricity)
+  - Upper: max(H_holding_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for holding_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Television original repository server (`repository_server`)
 
@@ -936,6 +1024,14 @@ Actual separate chiller outside complete premises/provider lifecycle and charge 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_production_chiller)
+  - Upper: max(H_production_chiller)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for production_chiller
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hot-water district heat for television production (`purchased_heat`)
 
@@ -951,6 +1047,14 @@ Actual purchased heat/interface/temperature and supplier lifecycle; not also own
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_utilities`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_purchased_heat)
+  - Upper: max(H_purchased_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for purchased_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Natural gas fuel for television production (`natural_gas`)
 
@@ -966,6 +1070,14 @@ Actual evidenced natural-gas mass; if original volume, actual temperature/pressu
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_utilities`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_natural_gas)
+  - Upper: max(H_natural_gas)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for natural_gas
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Television equipment deployment and maintenance van transport service (`maintenance_transport`)
 
@@ -996,6 +1108,14 @@ One actual diesel exchange with disjoint generator/own-vehicle fuel balances; fu
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_utilities`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_production_diesel)
+  - Upper: max(H_production_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for production_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water for non-cooling television production use (`sanitary_water`)
 
@@ -1011,6 +1131,14 @@ Actual sanitation/cleaning/conservation water excluding cooling and provider-cov
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_water`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sanitary_water)
+  - Upper: max(H_sanitary_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sanitary_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water for television production cooling (`cooling_water`)
 
@@ -1026,6 +1154,14 @@ Actual external makeup solution and evidenced water fraction; calc_cooling.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_cooling`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_water)
+  - Upper: max(H_cooling_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R134a refrigerant supplied in bulk (`r134a_input`)
 
@@ -1064,6 +1200,14 @@ Actual measured separately recovered usable chemical product leaving the boundar
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_cooling`
 - Sources: `epa-refrigerant-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_product)
+  - Upper: max(H_r134a_product)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_product
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -1081,6 +1225,14 @@ Actual characterized full wastewater solution sent externally as waste output/tr
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_water`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sanitary_wastewater)
+  - Upper: max(H_sanitary_wastewater)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sanitary_wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Television cooling blowdown to external treatment (`cooling_blowdown`)
 
@@ -1096,6 +1248,14 @@ Actual full blowdown solution transferred to external treatment only; direct rec
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_cooling`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_blowdown)
+  - Upper: max(H_cooling_blowdown)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_blowdown
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste R134a refrigerant to external recovery treatment (`r134a_waste`)
 
@@ -1111,6 +1271,14 @@ Actual separately extracted waste R134a handed to treatment; not usable product 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_cooling`
 - Sources: `epa-refrigerant-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_waste)
+  - Upper: max(H_r134a_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1128,6 +1296,14 @@ Only actual evidenced non-cooling evaporation to air. Material-contained water i
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_water`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_noncooling_vapour)
+  - Upper: max(H_noncooling_vapour)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for noncooling_vapour
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Carbon dioxide, fossil, to air (`combustion_co2`)
 
@@ -1143,6 +1319,14 @@ Actual fossil combustion emission or evidenced fuel-carbon balance;44/12 is deri
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_utilities`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_combustion_co2)
+  - Upper: max(H_combustion_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for combustion_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Water vapour to air from television production cooling (`water_vapour`)
 
@@ -1158,6 +1342,14 @@ Only actual evidenced evaporation water to air, no liquid drift/contained-water 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_cooling`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_vapour)
+  - Upper: max(H_water_vapour)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_vapour
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Liquid cooling-water drift to air (`water_drift`)
 
@@ -1173,6 +1365,14 @@ Actual liquid drift and water-component fraction distinct from vapour, dissolved
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_cooling`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_drift)
+  - Upper: max(H_water_drift)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_drift
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling water directly released to freshwater (`water_discharge`)
 
@@ -1188,6 +1388,14 @@ Only evidenced actual direct freshwater release, regardless of permission/compli
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_cooling`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_discharge)
+  - Upper: max(H_water_discharge)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_discharge
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R134a refrigerant released to air (`r134a_air`)
 
@@ -1234,6 +1442,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_writer_workstation)
+  - Upper: max(H_retired_writer_workstation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_writer_workstation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television programme research laptop to treatment (`retired_research_laptop`)
 
@@ -1249,6 +1465,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_research_laptop)
+  - Upper: max(H_retired_research_laptop)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_research_laptop
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television production camera body to treatment (`retired_production_camera`)
 
@@ -1264,6 +1488,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_production_camera)
+  - Upper: max(H_retired_production_camera)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_production_camera
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television camera interchangeable lens to treatment (`retired_camera_lens`)
 
@@ -1279,6 +1511,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_camera_lens)
+  - Upper: max(H_retired_camera_lens)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_camera_lens
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television camera tripod to treatment (`retired_camera_tripod`)
 
@@ -1294,6 +1534,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_camera_tripod)
+  - Upper: max(H_retired_camera_tripod)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_camera_tripod
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television production video switcher to treatment (`retired_video_switcher`)
 
@@ -1309,6 +1557,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_video_switcher)
+  - Upper: max(H_retired_video_switcher)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_video_switcher
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television production LED luminaire to treatment (`retired_led_light`)
 
@@ -1324,6 +1580,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_led_light)
+  - Upper: max(H_retired_led_light)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_led_light
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television production HMI luminaire to treatment (`retired_hmi_light`)
 
@@ -1339,6 +1603,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_hmi_light)
+  - Upper: max(H_retired_hmi_light)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_hmi_light
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television production microphone to treatment (`retired_microphone`)
 
@@ -1354,6 +1626,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_microphone)
+  - Upper: max(H_retired_microphone)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_microphone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television location sound recorder to treatment (`retired_sound_recorder`)
 
@@ -1369,6 +1649,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_sound_recorder)
+  - Upper: max(H_retired_sound_recorder)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_sound_recorder
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television wireless microphone receiver to treatment (`retired_wireless_receiver`)
 
@@ -1384,6 +1672,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_wireless_receiver)
+  - Upper: max(H_retired_wireless_receiver)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_wireless_receiver
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television outside-broadcast production vehicle to treatment (`retired_ob_vehicle`)
 
@@ -1399,6 +1695,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_ob_vehicle)
+  - Upper: max(H_retired_ob_vehicle)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_ob_vehicle
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired lithium-ion television production battery to treatment (`retired_production_battery`)
 
@@ -1414,6 +1718,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_production_battery)
+  - Upper: max(H_retired_production_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_production_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television editing workstation to treatment (`retired_edit_workstation`)
 
@@ -1429,6 +1741,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_edit_workstation)
+  - Upper: max(H_retired_edit_workstation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_edit_workstation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television colour grading monitor to treatment (`retired_grading_monitor`)
 
@@ -1444,6 +1764,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_grading_monitor)
+  - Upper: max(H_retired_grading_monitor)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_grading_monitor
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television sound monitoring loudspeaker to treatment (`retired_audio_monitor`)
 
@@ -1459,6 +1787,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_audio_monitor)
+  - Upper: max(H_retired_audio_monitor)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_audio_monitor
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television rendering server to treatment (`retired_render_server`)
 
@@ -1474,6 +1810,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_render_server)
+  - Upper: max(H_retired_render_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_render_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television original repository server to treatment (`retired_repository_server`)
 
@@ -1489,6 +1833,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_repository_server)
+  - Upper: max(H_retired_repository_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_repository_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television original solid-state storage drive to treatment (`retired_storage_drive`)
 
@@ -1504,6 +1856,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_storage_drive)
+  - Upper: max(H_retired_storage_drive)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_storage_drive
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television original LTO magnetic tape cartridge to treatment (`retired_archive_tape`)
 
@@ -1519,6 +1879,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_archive_tape)
+  - Upper: max(H_retired_archive_tape)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_archive_tape
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television original delivery router to treatment (`retired_repository_router`)
 
@@ -1534,6 +1902,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_repository_router)
+  - Upper: max(H_retired_repository_router)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_repository_router
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired copper Ethernet cable for television original production to treatment (`retired_repository_cable`)
 
@@ -1549,6 +1925,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_repository_cable)
+  - Upper: max(H_retired_repository_cable)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_repository_cable
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired structural steel for television production facilities to treatment (`retired_site_steel`)
 
@@ -1564,6 +1948,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_site_steel)
+  - Upper: max(H_retired_site_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_site_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired concrete for television production foundations to treatment (`retired_site_concrete`)
 
@@ -1579,6 +1971,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_site_concrete)
+  - Upper: max(H_retired_site_concrete)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_site_concrete
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired stationary lead-acid production backup battery to treatment (`retired_backup_battery`)
 
@@ -1594,6 +1994,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_backup_battery)
+  - Upper: max(H_retired_backup_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_backup_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired television production water chiller to treatment (`retired_production_chiller`)
 
@@ -1609,6 +2017,14 @@ Actual specified physical asset/assembly to external treatment, compatible mater
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_retirement`
 - Sources: `ebu-tech3367-2014`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_production_chiller)
+  - Upper: max(H_retired_production_chiller)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_production_chiller
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste uncoated production paper (`waste_paper`)
 
@@ -1624,6 +2040,14 @@ Actual chemically/physically specified waste from material balance and measured 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_materials`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_paper)
+  - Upper: max(H_waste_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste television set plywood (`waste_plywood`)
 
@@ -1639,6 +2063,14 @@ Actual chemically/physically specified waste from material balance and measured 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_materials`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_plywood)
+  - Upper: max(H_waste_plywood)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_plywood
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste television set steel sections (`waste_set_steel`)
 
@@ -1654,6 +2086,14 @@ Actual chemically/physically specified waste from material balance and measured 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_materials`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_set_steel)
+  - Upper: max(H_waste_set_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_set_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste television costume cotton fabric (`waste_cotton`)
 
@@ -1669,6 +2109,14 @@ Actual chemically/physically specified waste from material balance and measured 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_materials`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_cotton)
+  - Upper: max(H_waste_cotton)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_cotton
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste water-based acrylic set paint (`waste_paint`)
 
@@ -1684,6 +2132,14 @@ Actual chemically/physically specified waste from material balance and measured 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_materials`
 - Sources: `ebu-tech3367-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_paint)
+  - Upper: max(H_waste_paint)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_paint
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1728,6 +2184,7 @@ Actual chemically/physically specified waste from material balance and measured 
 | `calc_water` | sanitary_water; sanitary_wastewater; noncooling_vapour | For each disjoint non-cooling subsystem use component-water kg throughout: actual m3×evidenced temperature/composition density kg/m3 once→solution kg, ×evidenced water fraction[0,1]→water kg. Opening+all external component-water inputs=closing+water in externally treated wastewater+actual vapour+material-contained/exported/other evidenced outlets; internal reuse cancels. Material-bound stock/transfer is not vapour except actual evidenced evaporation. External-treatment waste output retains complete solution kg, not water only and not all inlet water assumed drain. Whole/submeter/cooling/provider overlap excluded. Actual direct releases/pollutants require specific compartment/card regardless permission, unknown amount/medium remains gap. Each actual exchange×one share/D. | cp_water; cp_function | specific water/solution kg per reference flow | `ebu-tech3367-2014` |
 | `calc_cooling` | cooling water and R134a rows | Cooling water-component kg: opening+external makeup/other actual inputs=closing+water in treatment blowdown+vapour+liquid drift+direct specified-medium releases+other actual exports; internal reuse cancels. Original m3 converts once by evidenced finite positive actual density to solution kg, then evidenced fraction[0,1] to component-water kg; waste transfer full solution kg, pollutants separately. Whole R134a equipment+store stock: opening+external bulk+contained incoming=closing+contained export+separately recovered usable product+waste+actual air loss+other evidenced outlets. Equipment-LCI factory precharge enters contained stock only, not bulk purchase again; gas still in exported equipment cannot also be separate recovered product/waste. Internal recovery cancels; include unauthorized/accidental releases. Missing amount/medium/unclosed negative loss is unresolved not default zero. Each distinct actual exchange×one share/D. | cp_cooling; cp_function | specific kg water/chemical exchange per reference flow | `ebu-tech3367-2014`; `epa-refrigerant-2020` |
 | `calc_retirement` | all retired_asset rows | Native stockmass: actual count×measured configuration-specific kg/item; physical cable m×measured kg/m; native steel/concrete/battery kg directly, OR measured net outgoing weighing, never sum these alternative bridges. Include actual assembly/tare/chemistry. Model lifecycle EOL Q_waste=sum stockmass_j×observed in-service calendar T_j/L_j×specific external-treatment fate fraction×resource share OR actual dated net disposal event kg×coherent assigned share in actual-period mode with matching manufacturing/use history. Same asset/stage model and actual disposal never add, failed/reused/retained/unknown fates reconcile, whole assembly versus removed parts exclusive. Recovery transport follows same mode. Historical source EOL enters B before content share; q=assigned kg/D once. | cp_retirement; cp_assets; cp_function | specific waste kg per reference flow | `ebu-tech3367-2014`; `itu-l1410-2024` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -125,6 +125,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_origin`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_seismic)
+  - 上限：max(H_seismic)
+  - 单位：km
+  - 基准：每参考流，按 qa_matched_records 独立核对 seismic
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 矿产勘探取芯钻探服务（`borehole`）
@@ -141,6 +149,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_origin`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_borehole)
+  - 上限：max(H_borehole)
+  - 单位：m
+  - 基准：每参考流，按 qa_matched_records 独立核对 borehole
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 岩芯地球化学测定服务（`assay`）
@@ -157,6 +173,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_origin`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_assay)
+  - 上限：max(H_assay)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 assay
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 交流电（`origin_electricity`）
@@ -173,6 +197,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_origin`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_origin_electricity)
+  - 上限：max(H_origin_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 origin_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 柴油（`field_diesel`）
@@ -189,6 +221,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_field`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_diesel)
+  - 上限：max(H_field_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 工艺用水（`field_water`）
@@ -205,6 +245,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_field`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_water)
+  - 上限：max(H_field_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 膨润土粉（`bentonite`）
@@ -221,6 +269,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_field`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_bentonite)
+  - 上限：max(H_bentonite)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 bentonite
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 取芯钻机（`drill_asset`）
@@ -237,6 +293,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_field`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_drill_asset)
+  - 上限：max(H_drill_asset)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 drill_asset
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ##### 废物流
@@ -268,6 +332,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_field`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_drilling_mud)
+  - 上限：max(H_drilling_mud)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 drilling_mud
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ##### 基本流
@@ -287,6 +359,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_field`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fossil_co2)
+  - 上限：max(H_fossil_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 fossil_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ### 过程：授权核验与交付（`grant`）
@@ -312,6 +392,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_grant`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_incoming_right)
+  - 上限：max(H_incoming_right)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 incoming_right
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 交流电（`grant_electricity`）
@@ -328,6 +416,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_grant`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_grant_electricity)
+  - 上限：max(H_grant_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 grant_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 数据归档服务器（`server_asset`）
@@ -374,6 +470,14 @@ Q 为声明完整期限内已接受且不重复的合同授权单位。每参考
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_grant`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：item
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ##### 废物流
@@ -393,6 +497,14 @@ Q 为声明完整期限内已接受且不重复的合同授权单位。每参考
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_grant`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_weee)
+  - 上限：max(H_weee)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 weee
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ##### 基本流
@@ -421,6 +533,14 @@ Q 为声明完整期限内已接受且不重复的合同授权单位。每参考
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_support`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_electricity)
+  - 上限：max(H_support_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 铁路旅客运输服务（`rail`）
@@ -496,6 +616,14 @@ Q 为声明完整期限内已接受且不重复的合同授权单位。每参考
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_end`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_server_treatment)
+  - 上限：max(H_server_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 server_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ##### 废物流
@@ -515,6 +643,14 @@ Q 为声明完整期限内已接受且不重复的合同授权单位。每参考
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_end`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_received_mud)
+  - 上限：max(H_received_mud)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 received_mud
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ##### 基本流
@@ -567,6 +703,7 @@ Q 为声明完整期限内已接受且不重复的合同授权单位。每参考
 | species_balance | fossil_co2 | CO2 = burned_fuel_kg × measured_fossil_carbon_fraction × oxidized_fraction ×44/12，仅在碳衡算含留存/转出并可核对时使用；CH4/N2O/NOx 等不得复制此式，须各自原件/模型与物种卡。 | burned_fuel_kg; fossil_carbon_fraction; oxidized_fraction; retained_exported_carbon | 排入空气的化石CO2质量（kg） | ghg-product-2011 |
 | waste_settlement | end | generated+pending_open=completed_input+pending_close+pretreatment_loss；pending 汇总产生者/在途/运营商（含未完成在制品的输入当量）/其他具名保管者；只扣有独立物种/路线证据的处理前损失。completed_input 为已完成处理的输入kg；内部另核对 completed_input+auxiliary_inputs=residues+species_releases+other_outputs，不重复扣转化损失。completed_input/R 供应展开保留原份额/Q，供应向量已含内部释放时不叠加。 | generated_kg; pending_producer_open_kg; pending_producer_close_kg; pending_transit_open_kg; pending_transit_close_kg; pending_operator_open_input_kg; pending_operator_close_input_kg; pending_other_open_kg; pending_other_close_kg; completed_input_kg; pretreatment_loss_kg; transformation_auxiliary_input_kg; transformation_residue_output_kg; transformation_species_outputs_kg; transformation_other_outputs_kg; supplier_R; original_Q | 实际/待完成/情景分列 | ghg-product-2011 |
 | final_normalization | 全部过程 | I=(sum(B_allocated)+direct_species_allocated)/Q；已展开携带量不再除供应 R；所有项只除相同的 Q 一次。 | B_allocated; direct_species_allocated; Q | 每1 item许可清单 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 
 ### 合成守恒示例

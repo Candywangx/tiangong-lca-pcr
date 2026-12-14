@@ -116,6 +116,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_content`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_channel_feed)
+  - 上限：max(H_channel_feed)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 channel_feed
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电力，交流电 （`production_electricity`）
 
@@ -131,6 +139,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_content`
 - 来源：`ebu-production-overview-2014`; `itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_production_electricity)
+  - 上限：max(H_production_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 production_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视制作摄像机 （`production_camera`）
 
@@ -161,6 +177,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_content`
 - 来源：`ebu-production-overview-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_production_diesel)
+  - 上限：max(H_production_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 production_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 乘用车车辆行驶服务 （`production_travel`）
 
@@ -206,6 +230,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_content`
 - 来源：`ebu-production-overview-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_production_meal)
+  - 上限：max(H_production_meal)
+  - 单位：meal
+  - 基准：每参考流，按 qa_matched_records 独立核对 production_meal
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -269,6 +301,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_connection`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fibre_install)
+  - 上限：max(H_fibre_install)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 fibre_install
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 轻型商用车行驶服务 （`technician_travel`）
 
@@ -317,6 +357,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_supply`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_network_service)
+  - 上限：max(H_network_service)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 network_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 卫星转发器传输服务 （`satellite_capacity`）
 
@@ -380,6 +428,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_energy`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_operations_electricity)
+  - 上限：max(H_operations_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 operations_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购区域供热 （`purchased_heat`）
 
@@ -395,6 +451,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_energy`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_purchased_heat)
+  - 上限：max(H_purchased_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 purchased_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 天然气 （`natural_gas`）
 
@@ -410,6 +474,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_energy`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_natural_gas)
+  - 上限：max(H_natural_gas)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 natural_gas
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油 （`backup_diesel`）
 
@@ -425,6 +497,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_energy`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水 （`tap_water`）
 
@@ -440,6 +520,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_water`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tap_water)
+  - 上限：max(H_tap_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 tap_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷（R134a） （`refrigerant_makeup`）
 
@@ -474,6 +562,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_water`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_groundwater)
+  - 上限：max(H_groundwater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 groundwater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -495,6 +591,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_water`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastewater)
+  - 上限：max(H_wastewater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -512,6 +616,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_water`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_evaporation)
+  - 上限：max(H_water_evaporation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_evaporation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 液态水，排入河流 （`water_discharge`）
 
@@ -527,6 +639,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_water`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_discharge)
+  - 上限：max(H_water_discharge)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_discharge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷，排入空气 （`r134a_release`）
 
@@ -557,6 +677,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_releases`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fossil_co2)
+  - 上限：max(H_fossil_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 fossil_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氮氧化物，排入空气 （`nox`）
 
@@ -781,6 +909,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_refrigerant`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recovered_r134a)
+  - 上限：max(H_recovered_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recovered_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -798,6 +934,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_receiver)
+  - 上限：max(H_waste_receiver)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_receiver
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废同轴电缆 （`waste_coax`）
 
@@ -813,6 +957,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_coax)
+  - 上限：max(H_waste_coax)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_coax
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废光纤电缆 （`waste_fibre`）
 
@@ -828,6 +980,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_fibre)
+  - 上限：max(H_waste_fibre)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_fibre
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废瓦楞纸板 （`waste_cardboard`）
 
@@ -843,6 +1003,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_cardboard)
+  - 上限：max(H_waste_cardboard)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_cardboard
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -881,6 +1049,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_viewing`
 - 来源：`itu-ict-lifecycle-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_viewing_electricity)
+  - 上限：max(H_viewing_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 viewing_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -970,6 +1146,7 @@ sync_with: pcr.en-US.md
 | calc_energy | 电力、热量及燃料 | E_MJ＝3.6*E_kWh。功率采样按每个真实模式及实测区间积分，含待机；W*s/1000000 得 MJ。全设施用电替代已含子计量一次；已全设施计量不得再乘 PUE。燃料能量需真实组分、密度及热值。 | 计量读数或模式时间、包含边界、燃料证据 | 守恒 MJ 及独立真实燃料质量 | itu-ict-lifecycle-2024 |
 | calc_mass_bridge | 设备、电缆及货运 | M_a 为实测配置净质量；电缆 kg＝实测安装或余料 m*适用实测 kg/m。货运 t-km＝(装运 kg/1000)*真实 km。保留制造、安装及废物质量桥接，不假设单设备质量。 数值门槛：有关原始数量、质量、存量及持续时间须为有限非负值；实际使用的每个 N_K（或 N_K,Y）、L、全部用途分配分母、密度及单位换算因子须为有限严格正值。各份额须为 [0,1] 内有限值，并形成完整守恒划分。持有窗口空交集的持续时间可以为零。未知、非有限或负输入、无支持单位及未闭合平衡须列未解决或人工审查，并阻止相应单位强度及完整性；不得编造替代值。N_K＝0 时保留资源总量，但不产生单位强度。 | 称重或物料清单、长度、构造及真实路径 | 可追溯 kg 与 t-km | itu-ict-lifecycle-2024 |
 | calc_balances | 水、制冷剂及排放 | 水平衡全用水组分 kg 闭合 §7：对各真实水流及存量仅用原生 kg*f_water 或体积*rho_stream*f_water 一次，不混减完整溶液 kg 与水 kg。原生自来水全流及完整废水溶液 kg 交换保持不变。有证 f_water 须在 [0,1] 内，实际使用密度须为有限正值；全部食品、材料、产品及废物带水和存量转移单独追踪，不列为蒸汽。仅真实有证排入空气的水蒸气属于蒸发；未知或未闭合残差不得归入蒸发、零或默认淡水。制冷剂按实际物种另行闭合，内部转移抵消，预充存量、补充及回收分开。直接燃烧仅用适用有证物种因子或实测；未知保持缺口，不受许可状态影响。 | 原生水流及存量数量单位；实测质量或体积；真实流体密度及 f_water 证据；食品材料产品废物带水转移；真实蒸汽；来源接收环境室；制冷剂及排放记录 | 独立守恒水组分 kg 及制冷剂物种平衡；保留原生交换；明确余项 | itu-ict-lifecycle-2024 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 
 ### 数据质量要求

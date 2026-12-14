@@ -124,6 +124,14 @@ Native quantity is actual configured supplied/reserved service h including idle/
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_content`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_channel_feed)
+  - Upper: max(H_channel_feed)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for channel_feed
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electricity, alternating current (`production_electricity`)
 
@@ -141,6 +149,14 @@ Own or uncovered original production uses its actual historical production windo
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_content`
 - Sources: `ebu-production-overview-2014`; `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_production_electricity)
+  - Upper: max(H_production_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for production_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Television production camera (`production_camera`)
 
@@ -175,6 +191,14 @@ Only actual uncovered production generator or vehicle fuel; split combustion spe
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_content`
 - Sources: `ebu-production-overview-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_production_diesel)
+  - Upper: max(H_production_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for production_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passenger-car vehicle travel service (`production_travel`)
 
@@ -226,6 +250,14 @@ Actual uncovered production catering with meal specification and physical suppli
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_content`
 - Sources: `ebu-production-overview-2014`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_production_meal)
+  - Upper: max(H_production_meal)
+  - Unit: meal
+  - Basis: Per reference flow, independently screened by qa_matched_records for production_meal
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -261,6 +293,14 @@ Only an actual externally supplied additional-package activation/provisioning ev
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_connection`
 - Sources: `un-home-discretionary-package-2025`; `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_connection_service)
+  - Upper: max(H_connection_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for connection_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Household basic programme-network connection service (`base_connection_share`)
@@ -279,6 +319,14 @@ Only an evidenced finite beneficiary share of an actual historical basic connect
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_connection`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_base_connection_share)
+  - Upper: max(H_base_connection_share)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for base_connection_share
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Coaxial cable (`coax_install`)
 
@@ -313,6 +361,14 @@ Only actual fibre connection route; use real cable mass including declared sheat
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_connection`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fibre_install)
+  - Upper: max(H_fibre_install)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fibre_install
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Light commercial vehicle travel service (`technician_travel`)
 
@@ -367,6 +423,14 @@ Native quantity is actual configured supplied/reserved service h including idle/
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_supply`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_network_service)
+  - Upper: max(H_network_service)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for network_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Satellite transponder transmission service (`satellite_capacity`)
 
@@ -421,6 +485,14 @@ Only an actual digital ingest/distribution/return path outside a complete networ
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_supply`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_additional_data_transport)
+  - Upper: max(H_additional_data_transport)
+  - Unit: GB
+  - Basis: Per reference flow, independently screened by qa_matched_records for additional_data_transport
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Configured additional-programme object storage service (`additional_storage`)
@@ -439,6 +511,14 @@ Only actual source/holding/backup/cache storage outside complete providers. Actu
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_supply`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_additional_storage)
+  - Upper: max(H_additional_storage)
+  - Unit: GB*h
+  - Basis: Per reference flow, independently screened by qa_matched_records for additional_storage
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -474,6 +554,14 @@ Own headend, encryption, playout, transmitters, networks, operator support, cool
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_energy`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_operations_electricity)
+  - Upper: max(H_operations_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for operations_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased district heat (`purchased_heat`)
 
@@ -491,6 +579,14 @@ Only actual metered purchased heat; do not also count the supplier fuel or boile
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_energy`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_purchased_heat)
+  - Upper: max(H_purchased_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for purchased_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Natural gas (`natural_gas`)
 
@@ -508,6 +604,14 @@ Actual own heating/backup gas, with measured composition, calorific basis and ga
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_energy`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_natural_gas)
+  - Upper: max(H_natural_gas)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for natural_gas
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel fuel (`backup_diesel`)
 
@@ -525,6 +629,14 @@ Actual own backup generator diesel, including tests and outage operation. Genera
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_energy`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_backup_diesel)
+  - Upper: max(H_backup_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for backup_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water (`tap_water`)
 
@@ -542,6 +654,14 @@ Meter supplied water by stage and window; preserve source and upstream boundary.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_water`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tap_water)
+  - Upper: max(H_tap_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tap_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane (R134a) (`refrigerant_makeup`)
 
@@ -580,6 +700,14 @@ Actual direct abstraction only, with basin and compartment; distinguish supplied
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_water`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_groundwater)
+  - Upper: max(H_groundwater)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for groundwater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -603,6 +731,14 @@ Actual wastewater to a technosphere treatment service, by source and receiving r
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_water`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastewater)
+  - Upper: max(H_wastewater)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -622,6 +758,14 @@ Only actual evidenced water vapour released to the actual receiving air compartm
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_water`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_evaporation)
+  - Upper: max(H_water_evaporation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_evaporation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Water, liquid, to river (`water_discharge`)
 
@@ -639,6 +783,14 @@ Only evidenced actual direct liquid discharge to a river, with component-water k
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_water`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_discharge)
+  - Upper: max(H_water_discharge)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_discharge
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane, to air (`r134a_release`)
 
@@ -673,6 +825,14 @@ Only own actual combustion or other evidenced direct fossil CO2; use actual fuel
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_releases`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fossil_co2)
+  - Upper: max(H_fossil_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fossil_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrogen oxides, to air (`nox`)
 
@@ -925,6 +1085,14 @@ Only separately extracted bulk refrigerant sent as a product for reclamation. Ch
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_refrigerant`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_recovered_r134a)
+  - Upper: max(H_recovered_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for recovered_r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -944,6 +1112,14 @@ Observed receiver disposal with actual mass and recipient; separate from lifetim
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_receiver)
+  - Upper: max(H_waste_receiver)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_receiver
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste coaxial cable (`waste_coax`)
 
@@ -961,6 +1137,14 @@ Actual removed/wasted coaxial cable only; preserve recycling/treatment route and
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_coax)
+  - Upper: max(H_waste_coax)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_coax
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste optical fibre cable (`waste_fibre`)
 
@@ -978,6 +1162,14 @@ Actual removed/wasted fibre cable with composition and destination, separate fro
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_fibre)
+  - Upper: max(H_waste_fibre)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_fibre
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste corrugated cardboard (`waste_cardboard`)
 
@@ -995,6 +1187,14 @@ Actual packaging discarded in the declared event/window; packaging production re
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_cardboard)
+  - Upper: max(H_waste_cardboard)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_cardboard
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1037,6 +1237,14 @@ Only actual downstream display/viewing electricity when the extension is declare
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_viewing`
 - Sources: `itu-ict-lifecycle-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_viewing_electricity)
+  - Upper: max(H_viewing_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for viewing_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -1134,6 +1342,7 @@ The fixed reference output is exactly 1 specified homogeneous finite household d
 | --- | --- | --- | --- | --- | --- |
 | calc_shared_access | Basic and discretionary shared resources | For every shared parent resource pool p, retain R_p=R_basic,p+sum_k R_discretionary_k,p+R_PPV,p+R_broadband_other,p+R_unresolved,p over the same complete native calendar. Partition actual basic, each distinct additional package and other functions once with complete causal drivers, including fixed reservation/idle, household receiver standby and zero-viewing/no-request intervals. Keep direct incremental work separate from shared baseline. A channel/service component occurring in overlapping bundles is assigned once across the real beneficiaries; no whole-network multiplication per channel, no automatic equal-channel or price share. No new hardware never proves zero attributable existing assets/energy/content. Unknown relevant share/driver remains unresolved and blocks complete coverage; do not silently normalize only the selected add-on. This is the same conserved pool attribution described by calc_pool, applied once rather than two successive allocation factors; final N_K division occurs once. | All basic/additional/PPV/broadband/other functions, native-calendar fixed/variable pools, complete physical drivers and K | Resources attributed to selected additional K before final N_K division | itu-ict-lifecycle-2024 |
 | calc_native_supply | channel_feed; network_service; software_service; satellite_capacity; additional_data_transport; additional_storage and other native services | Actual configured supplied/reserved service h=its true elapsed s/3600, including actual idle/outages, never viewing/media h. GB=actual bytes/10^9 at a declared layer/direction, GiB=2^30 bytes; same-leg sender/receiver telemetry not duplicated. GB*h=integral stored_bytes/10^9 over actual elapsed h, replicas/retention/inclusions explicit. MHz-hour=actual configured MHz*actual supplied/reserved h, not a whole transponder per household. Native guest-night/meal counts use actual guest-nights/meals; vehicle-km and provider occupancy scope are not divided per passenger again. Match each specific service to its supplier LCI native unit/configuration/quality/scope, no universal GB/h energy factor. Full supplier stages replace covered own stages once. Apply calc_shared_access/calc_pool then selected matched-frame N_K once; unmatched native/lifecycle scope remains a gap. | Actual bytes/stock/time/bandwidth/job configuration/native reference unit/provider stages | Matched nonduplicated native service quantities | itu-ict-lifecycle-2024 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

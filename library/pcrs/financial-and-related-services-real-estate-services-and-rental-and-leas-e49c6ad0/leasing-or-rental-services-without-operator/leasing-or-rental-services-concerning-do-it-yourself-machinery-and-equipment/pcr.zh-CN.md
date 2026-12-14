@@ -134,6 +134,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_asset`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_corded_drill)
+  - 上限：max(H_asset_corded_drill)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_corded_drill
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 不含电池和充电器的无绳轨道砂磨机本体（`asset_cordless_sander`）
 
@@ -164,6 +172,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_asset`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_petrol_mower)
+  - 上限：max(H_asset_petrol_mower)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_petrol_mower
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 镍锰钴酸锂可充电电池包（`asset_nmc_pack`）
 
@@ -215,6 +231,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_hub_energy`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hub_electricity)
+  - 上限：max(H_hub_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 hub_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水（`wash_water`）
 
@@ -230,6 +254,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_hub_material`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wash_water)
+  - 上限：max(H_wash_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wash_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 无水碳酸钠（`carbonate_cleaner`）
 
@@ -284,6 +316,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_hub_waste`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wash_effluent)
+  - 上限：max(H_wash_effluent)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wash_effluent
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废淬硬钢旋刀割草机刀片（`retired_mower_blade`）
 
@@ -299,6 +339,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_hub_blade`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_mower_blade)
+  - 上限：max(H_retired_mower_blade)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_mower_blade
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：客户实际使用和耗材（`p_use`）
 
@@ -320,6 +368,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_use_energy`
 - 来源：`bosch-psm18li-2022`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_user_electricity)
+  - 上限：max(H_user_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 user_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### E10无铅汽油（`petrol_e10`）
 
@@ -340,6 +396,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_use_fuel`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_petrol_e10)
+  - 上限：max(H_petrol_e10)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 petrol_e10
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 矿物油基四冲程发动机润滑油（`engine_oil`）
 
@@ -360,6 +424,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_use_fuel`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_engine_oil)
+  - 上限：max(H_engine_oil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 engine_oil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 纸基氧化铝磨料砂纸（`abrasive_paper`）
 
@@ -409,6 +481,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_use_fuel`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recovered_petrol_spill)
+  - 上限：max(H_recovered_petrol_spill)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recovered_petrol_spill
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废纸基氧化铝砂纸（`spent_abrasive`）
 
@@ -424,6 +504,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_use_waste`
 - 来源：`bosch-psm18li-2022`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_abrasive)
+  - 上限：max(H_spent_abrasive)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_abrasive
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃高碳钢手锯锯条（`spent_blade`）
 
@@ -439,6 +527,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_use_waste`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_blade)
+  - 上限：max(H_spent_blade)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_blade
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已捕集的未处理木材砂磨粉尘（`wood_dust`）
 
@@ -454,6 +550,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_use_waste`
 - 来源：`bosch-psm18li-2022`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wood_dust)
+  - 上限：max(H_wood_dust)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wood_dust
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已收集的割草草屑（`grass_clippings`）
 
@@ -469,6 +573,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_use_waste`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_grass_clippings)
+  - 上限：max(H_grass_clippings)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 grass_clippings
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废矿物油基发动机润滑油（`used_oil`）
 
@@ -484,6 +596,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_use_waste`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_used_oil)
+  - 上限：max(H_used_oil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 used_oil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -501,6 +621,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_use_emissions`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_co2_fossil)
+  - 上限：max(H_co2_fossil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 co2_fossil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 一氧化碳，排入空气（`carbon_monoxide`）
 
@@ -516,6 +644,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_use_emissions`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_carbon_monoxide)
+  - 上限：max(H_carbon_monoxide)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 carbon_monoxide
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 二氧化氮，排入空气（`nitrogen_dioxide`）
 
@@ -531,6 +667,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_use_emissions`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_nitrogen_dioxide)
+  - 上限：max(H_nitrogen_dioxide)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 nitrogen_dioxide
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 小于2.5微米颗粒物，排入空气（`pm25`）
 
@@ -546,6 +690,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_use_emissions`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pm25)
+  - 上限：max(H_pm25)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pm25
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：交付、收回和客户自提（`p_logistics`）
 
@@ -572,6 +724,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_logistics`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_delivery_freight)
+  - 上限：max(H_delivery_freight)
+  - 单位：t*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 delivery_freight
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油轻型商用厢式车空载运行服务（`empty_van_operation`）
 
@@ -587,6 +747,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_logistics`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_empty_van_operation)
+  - 上限：max(H_empty_van_operation)
+  - 单位：km
+  - 基准：每参考流，按 qa_matched_records 独立核对 empty_van_operation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：退役和废物生成（`p_retire`）
 
@@ -608,6 +776,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_retire`
 - 来源：`bosch-psm18li-2022`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_battery)
+  - 上限：max(H_retired_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 不含电池的废无绳轨道砂磨机本体（`retired_sander`）
 
@@ -623,6 +799,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_retire`
 - 来源：`bosch-psm18li-2022`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_sander)
+  - 上限：max(H_retired_sander)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_sander
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废手推滚刀割草机（`retired_manual`）
 
@@ -638,6 +822,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_retire`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_manual)
+  - 上限：max(H_retired_manual)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_manual
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废有线电动旋转钻（`retired_corded`）
 
@@ -653,6 +845,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_retire`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_corded)
+  - 上限：max(H_retired_corded)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_corded
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已排空燃料的废四冲程汽油割草机（`retired_fuelled`）
 
@@ -668,6 +868,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_retire`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_fuelled)
+  - 上限：max(H_retired_fuelled)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_fuelled
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废交流锂离子工具电池充电器（`retired_charger`）
 
@@ -683,6 +891,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_retire`
 - 来源：`bosch-psm18li-2022`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_charger)
+  - 上限：max(H_retired_charger)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_charger
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：已核实的下游完成处理（`p_treat`）
 
@@ -709,6 +925,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_treat`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_battery)
+  - 上限：max(H_treatment_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废矿物油基发动机润滑油再精炼（`treatment_oil`）
 
@@ -729,6 +953,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_treat`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_oil)
+  - 上限：max(H_treatment_oil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_oil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废纸基氧化铝砂纸焚烧（`treatment_abrasive`）
 
@@ -749,6 +981,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_treat`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_abrasive)
+  - 上限：max(H_treatment_abrasive)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_abrasive
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废高碳钢手锯锯条材料回收（`treatment_steel`）
 
@@ -769,6 +1009,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_treat`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_steel)
+  - 上限：max(H_treatment_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已捕集未处理木材砂磨粉尘堆肥（`treatment_wood`）
 
@@ -789,6 +1037,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_treat`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_wood)
+  - 上限：max(H_treatment_wood)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_wood
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已收集割草草屑堆肥（`treatment_grass`）
 
@@ -809,6 +1065,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_treat`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_grass)
+  - 上限：max(H_treatment_grass)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_grass
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：合格服务交付（`p_service`）
 
@@ -835,6 +1099,14 @@ sync_with: pcr.en-US.md
 - 证据类型：方法公式 (`method_formula`)
 - 采集协议：`cp_service`
 - 来源：`un-cpc3-2025`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -883,6 +1155,7 @@ sync_with: pcr.en-US.md
 | co2_carbon | co2_fossil | CO2_fossil=已氧化化石碳千克*44/12，仅有实测含碳量、化石比例和不完全氧化证据时采用；CO、CH4及剩余碳另列。CO/NO2/颗粒物用物种专属实测/活动因子，绝不用此碳转CO2公式。 | 已氧化化石碳; cp_use_emissions | kg CO2_fossil |  |
 | fuel_stock_balance | petrol_e10; engine_oil; recovered_petrol_spill; used_oil | 逐物料实体闭合：H_stock+F_new=C+S+K+U（汽油）；H_stock+F_new=K_bottle+K_sump+U+W_drain+B+L（油）。S=S_recovered+S_unresolved，溢出/泄漏不等于燃烧。独立负担闭合：R_before+新购未入账负担=A_supply+R_after；A_supply仅为本期耗尽/不可逆废弃部分的未入账上游份额，含S及W_drain，不含可复用U/K或此前已入账份额。新购原生F_new和继承H_stock是记录层，不与已分配A_supply再叠加。废油/废汽油处理按废物事件另记，不抵扣原供应；若库存已曾分配服务份额，保留A_hist并只转移剩余R，未知不得假设为全新或零。 | F_new; H_stock; A_hist; R_stock; C; S; K; U; W_drain; B; L; cp_use_fuel | 分离的实体库存、上游份额及废物/未明去向 |  |
 | logistics_modes | delivery_freight; empty_van_operation | 按任务与边界选择互斥模式：A=已核实含空返的供应商tkm引用；B=明确仅载货供应商tkm，加实际空载服务d_empty*w（原生km），sum w=1。二者对应各原生成Q仅除一次；完整实测车辆子清单替代其覆盖的载货/空返引用，不能叠加；无匹配边界/单位则缺口。合载/失败/闲置/外组受益的因果份额须有文件并闭合。 | loaded_tkm; d_empty; w; Q; 供应方边界; cp_logistics | 互斥供应商tkm及空载车辆公里强度 |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 合成闭合示例（非观测值、非默认）
 

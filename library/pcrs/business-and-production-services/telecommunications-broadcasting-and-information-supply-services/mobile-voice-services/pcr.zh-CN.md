@@ -109,6 +109,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_access_electricity)
+  - 上限：max(H_access_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 access_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 备用发电机柴油（`diesel_fuel`）
 
@@ -124,6 +132,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fuels`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_fuel)
+  - 上限：max(H_diesel_fuel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_fuel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 蜂窝基站制造份额（`cellular_base_station`）
 
@@ -173,6 +189,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fuels`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_co2_air)
+  - 上限：max(H_diesel_co2_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_co2_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：语音交换与控制（`voice_core`）
 
@@ -194,6 +218,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_core_electricity)
+  - 上限：max(H_core_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 core_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 核心语音服务器制造份额（`core_server`）
 
@@ -281,6 +313,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_electricity)
+  - 上限：max(H_support_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### R134a制冷剂补充（`r134a_charge`）
 
@@ -311,6 +351,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定备用电池制造份额（`backup_battery`）
 
@@ -345,6 +393,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_battery)
+  - 上限：max(H_spent_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的冷却排污水（`cooling_blowdown`）
 
@@ -360,6 +416,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -392,6 +456,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_evaporation)
+  - 上限：max(H_water_evaporation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_evaporation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：订户移动终端使用（`terminal_use`）
 
@@ -413,6 +485,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_terminal`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_terminal_electricity)
+  - 上限：max(H_terminal_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 terminal_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 智能手机制造份额（`smartphone`）
 
@@ -464,6 +544,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_calls`
 - 来源：`itu-l1410-2024`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：min
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -504,6 +592,7 @@ sync_with: pcr.en-US.md
 | calc_combustion | diesel_co2_air | 年度化石CO2质量为各实测负荷工况CO2质量流率(kg/h)乘对应运行时长(h)的和，包含试机和启停并核实柴油的化石来源；按calc_normalize的同一资源份额归属并只除以Q一次。未测区间不得当作零，须有覆盖证据或报告缺失待审。 | cp_fuels; mass-flow rates; operating hours; Q | 每声明的参考流的kg | `itu-l1410-2024` |
 | calc_water | cooling_water; cooling_blowdown; water_evaporation | 年度体积平衡V_makeup = V_blowdown + V_evap + delta_storage + V_other；各转移、泄漏或直接排放须有据。蒸发质量m_evap = V_evap * rho，rho来自声明温度与水质的有据密度。仅对相同资源池的原始年度量应用一次语音份额与Q归一；补水、排污与蒸发保持独立交换。 | cp_cooling; measured volumes; storage change; rho; Q | 每声明的参考流的m3或kg，按各行单位 | `itu-l1410-2024` |
 | calc_terminal | smartphone; satellite_handset | 年度终端等效数量 = N * T/L；按cp_terminal的移动语音主动时间 / 全部相关终端主动时间归属，再除以Q。时间与寿命须实测或有据，分母保留非语音及离线使用时间。充电能耗单独计量，不得重复计入。 | N; T; L; active time; cp_terminal; Q | 每声明的参考流的item | `itu-l1410-2024` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

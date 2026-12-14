@@ -109,6 +109,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_analysis_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_analysis_power)
+  - 上限：max(H_analysis_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 analysis_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 便携式笔记本计算机 (`laptop_draw`)
 
@@ -139,6 +147,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_subsurface_service`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_subsurface_service)
+  - 上限：max(H_subsurface_service)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 subsurface_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -162,6 +178,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_field_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_power)
+  - 上限：max(H_field_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 便携式 GNSS 测量接收机 (`receiver_draw`)
 
@@ -192,6 +216,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_diesel`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel)
+  - 上限：max(H_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -213,6 +245,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_fossil_co2`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fossil_co2)
+  - 上限：max(H_fossil_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 fossil_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 二氧化氮，排放至空气 (`no2`)
 
@@ -268,6 +308,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_di_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_di_water)
+  - 上限：max(H_di_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 di_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 高密度聚乙烯采样瓶 (`hdpe_bottle`)
 
@@ -302,6 +350,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_acid_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_acid_waste)
+  - 上限：max(H_acid_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 acid_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未处理矿物样品残余物 (`mineral_residue`)
 
@@ -317,6 +373,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_mineral_residue`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_mineral_residue)
+  - 上限：max(H_mineral_residue)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 mineral_residue
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：废物及有限义务结算（`settlement`）
 
@@ -338,6 +402,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_neutralization`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_neutralization)
+  - 上限：max(H_neutralization)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 neutralization
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -406,6 +478,7 @@ sync_with: pcr.en-US.md
 | `calc_asset` | 资产 | 核验全部操作数及原历史后执行 a_assets。仅原生提取可调用兼容制造供应数据；结转提取直接入账一次，相应实物资产移动不展开。 | N0; R; C; d; V; 历史 | 提取及守恒剩余状态 | ghg-product-2011 |
 | `calc_waste` | 实验废物 | 每项平衡使用一个兼容混合物总量或组分基准。溶液总投入加转入矿物等于保留/归还产品、存储/产生废物及有证据排放/损失，未解决去向单独列出。不得推定全部损失进入空气，亦不得对非 CO2 物种套用 CO2 公式。 | 溶液/样品台账; 废物组分; 实际去向证据 | 分介质核对及明确缺口 | ghg-product-2011 |
 | `calc_events` | 后续服务及处理 | 对待履行/实际范围版本化，关联原批次/Q 及实际资源行，区分接收与完成，替换匹配情景或计一次差额；不得同时累加完整预测与实际。 | 事件版本; 原 Q; 资源协议; 完成记录 | 一次结算清单及待完成范围 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

@@ -109,6 +109,14 @@ q_native=3.6*E_alloc_kWh for planning, field/telephone/panel oversight, analysis
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_research_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_research_electricity)
+  - Upper: max(H_research_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for research_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Portable notebook computer (`research_notebook`)
 
@@ -139,6 +147,14 @@ q_native=actual allocated configured-instance hours; CPU cores, memory, storage,
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_research_hosting`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_research_hosting)
+  - Upper: max(H_research_hosting)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for research_hosting
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fixed broadband Internet data transmission service (`research_network`)
 
@@ -184,6 +200,14 @@ Accepted subcontract module count with declared target, recruitment, instrument,
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_online_panel`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_online_panel)
+  - Upper: max(H_online_panel)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for online_panel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electric passenger rail transport service (`rail_travel`)
 
@@ -240,6 +264,14 @@ q_native=sum(actual passengers*actual attributable segment km) including evidenc
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference`
 - Sources: `un-cpc-3-2025`; `ghg-product-2011`; `icc-esomar-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -265,6 +297,14 @@ q_native=3.6*E_alloc_kWh for actual internal duty intervals only; cp_followup_el
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_followup_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Portable notebook computer (`followup_notebook`)
 
@@ -295,6 +335,14 @@ q_native=actual allocated configured-instance hours; CPU cores, memory, storage,
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_followup_hosting`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_hosting)
+  - Upper: max(H_followup_hosting)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_hosting
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fixed broadband Internet data transmission service (`followup_network`)
 
@@ -343,6 +391,14 @@ Eligible q_native is actual increment of completed-input gross kg for manual ope
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manual_disassembly`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_manual_disassembly)
+  - Upper: max(H_manual_disassembly)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for manual_disassembly
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -368,6 +424,14 @@ Actual newly waste-designated device gross kg only; opening stored waste, return
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_spent_notebook`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_notebook)
+  - Upper: max(H_spent_notebook)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_notebook
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -411,6 +475,7 @@ Actual newly waste-designated device gross kg only; opening stored waste, return
 | calc_custody | spent_notebook; manual_disassembly | On_next=O+G-D+J_on; Transit_next=T+D-H+J_transit; Operator_next=P+H-K+J_operator; each compartment finite nonnegative, paired adjustments cancel; only unique actual incremental completed K is treatment q_native. | O; G; D; T; H; P; K; J_on; J_transit; J_operator; paired parent and segment IDs; original generating ID and Q; completion and settlement keys | three closing compartments and actual completed-input kg | ghg-product-2011 |
 | calc_event | followup_electricity; followup_notebook; followup_hosting; followup_network | Event register is nonexchange; cumulative_state=prior_actual+incremental_actual+matched_remaining_forecast; final completion replaces matched remaining forecast only, or use delta=incremental_actual-matched_forecast once. Link every actual resource and preserve original Q. | original cohort ID and Q; event ID; matched forecast version and remaining scope; prior actual keys; incremental actual resource records; unique settlement key; performing-resource inclusion matrix | versioned actual and explicit pending resources | ghg-product-2011 |
 | calc_result | all inventory rows | Allocate native cohort q_native_j first; for eligible upstream product/service inputs only E_new=sum((q_native_j/S_j)*E_supplier_j)+E_direct+E_carried. Add original reporting-cohort prior vector E_prior exactly once, then E_ref=(E_new+E_prior)/Q once. S_j finite positive and compatible; Q finite positive; no normalization of q_native_j before this operation. Reference output remains 1. | q_native_j; S_j; E_supplier_j; E_direct; E_carried; E_prior; Q; compatible supplier and historical posting evidence | environmental vector per reference flow with explicit coverage | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

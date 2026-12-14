@@ -126,6 +126,14 @@ Allocated metered office electricity × 3.6 from kWh, divided by Q.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_office_electricity`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_electricity)
+  - Upper: max(H_office_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated office printing paper (`paper`)
 
@@ -171,6 +179,14 @@ Accepted compatible subcontracted package count per Q; do not duplicate its cove
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_specialist_advice`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_specialist_advice)
+  - Upper: max(H_specialist_advice)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for specialist_advice
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -190,6 +206,14 @@ Q accepted equivalent engagements / Q = 1; outstanding finite duties stay with o
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_accepted_engagement`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Site, plant and agricultural field assistance (`p_field`)
 
@@ -226,6 +250,14 @@ Owned site-vehicle/trial equipment fuel consumed per Q; no separate fuel for sup
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_diesel`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polyethylene soil sampling bag (`sampling_bag`)
 
@@ -241,6 +273,14 @@ Actual bag withdrawals consumed/lost per Q; count-to-mass only with measured lot
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sampling_bag`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sampling_bag)
+  - Upper: max(H_sampling_bag)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sampling_bag
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Ethanol cleaning solvent (`ethanol`)
 
@@ -256,6 +296,14 @@ Actual ethanol constituent mass per Q; solution mass × measured mass fraction, 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ethanol`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ethanol)
+  - Upper: max(H_ethanol)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ethanol
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cleaning solution water (`cleaning_water`)
 
@@ -271,6 +319,14 @@ Actual water constituent of cleaning solution and separately metered rinse water
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_water`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cleaning_water)
+  - Upper: max(H_cleaning_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cleaning_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Ammonium nitrate fertilizer (`trial_fertilizer`)
 
@@ -286,6 +342,14 @@ Only actual contract-responsible agronomy trial: product kg/Q; record N assay se
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_trial_fertilizer`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_trial_fertilizer)
+  - Upper: max(H_trial_fertilizer)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for trial_fertilizer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Laboratory soil nitrate analysis service (`soil_test`)
 
@@ -320,6 +384,14 @@ Actual generated dry PE waste per original Q; contaminated adhering soil/solvent
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pe_waste`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pe_waste)
+  - Upper: max(H_pe_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pe_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded contaminated soil sample (`soil_waste`)
 
@@ -335,6 +407,14 @@ Actual discarded characterized soil sample per original Q; wet/dry basis and moi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_soil_waste`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_soil_waste)
+  - Upper: max(H_soil_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for soil_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste aqueous ethanol cleaning solution (`ethanol_liquid_waste`)
 
@@ -350,6 +430,14 @@ Actual discarded aqueous ethanol solution per original Q, water/ethanol/contamin
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ethanol_liquid_waste`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ethanol_liquid_waste)
+  - Upper: max(H_ethanol_liquid_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ethanol_liquid_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -367,6 +455,14 @@ Own diesel combustion measured CO2 or documented carbon-balance model/Q; covered
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carbon_dioxide`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_carbon_dioxide)
+  - Upper: max(H_carbon_dioxide)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for carbon_dioxide
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dinitrogen monoxide to air (`nitrous_oxide`)
 
@@ -382,6 +478,14 @@ Actual responsible trial N2O flux integrated over declared plot/time per Q, or q
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_nitrous_oxide`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_nitrous_oxide)
+  - Upper: max(H_nitrous_oxide)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for nitrous_oxide
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrate to groundwater (`nitrate_water`)
 
@@ -433,6 +537,14 @@ Actual prototype fabrication/test, commissioning and hands-on training electrici
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assistance_electricity`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_assistance_electricity)
+  - Upper: max(H_assistance_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for assistance_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aluminium alloy sheet for a workflow prototype (`prototype_aluminium`)
 
@@ -467,6 +579,14 @@ Actual prototype offcut and rejected aluminium alloy waste per original Q, alloy
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_prototype_scrap`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_prototype_scrap)
+  - Upper: max(H_prototype_scrap)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for prototype_scrap
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Reusable delivery equipment (`p_asset`)
 
@@ -524,6 +644,14 @@ Only verified accepted chemistry and completed mechanical route: completed kg/or
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pe_recycling`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pe_recycling)
+  - Upper: max(H_pe_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pe_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Thermal desorption treatment service for contaminated soil (`soil_treatment`)
 
@@ -539,6 +667,14 @@ Only actual characterized soil and qualified operator evidence supporting therma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_soil_treatment`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_soil_treatment)
+  - Upper: max(H_soil_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for soil_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -598,6 +734,7 @@ cp_finite_followup is a non-waste responsibility register owned by p_close, not 
 | c_custody | pe_waste; soil_waste; ethanol_liquid_waste; prototype_scrap; p_close | For each original waste lot keep its generating cohort and original finite positive Q, one common interval [t0,t1) and a declared compatible material/moisture/input basis. G_store, T_transit and O_pending are mutually exclusive generator, transit and operator-pending states. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Every direct transfer, rejection, return and pre-completion loss has dated event IDs and an explicit direction: an operator return via transit is O other_out/T other_in, then T return_received_G/G return_received_G. A direct operator-to-generator return uses O other_out/G other_in instead; direct generator-to-operator delivery uses G other_out/O other_in. A dedicated dispatch, receipt or return_received_G event is never repeated in other_in/other_out. Split other_out into paired internal transfers, actual boundary exits and independently evidenced pre-completion losses with specific fate and continuing responsibility. Cancel paired internal legs only once before summing: total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. Gross repeated dispatch/receipt is not new generation or completion. Stocks and actual flows are finite nonnegative; retain signed unexplained residuals as blocking gaps, not inferred air, completed input or balancing quantities. completed_input is actual original input whose specifically named operation completed, not receipt, pretreatment loss or recovered-product yield. If partial processing changes physical composition, keep O_pending in evidenced original-input status equivalents including unfinished process portions, separately from measured physical stocks; an unresolved conversion blocks reconciliation. Separately reconcile the actual treatment process: physical opening stock+actual feed+auxiliary water+each other material input=physical closing stock+products+residues+species-specific releases/losses, on matched mass/constituent/moisture bases; energy retains its own units. Process feed can differ from completed input during the interval. Treatment products, residues and releases are not additional pre-completion losses or second deductions from pending status, and supplier-covered releases are not posted twice. Omitting openings requires an evidenced zero-opening lot origin over the whole cumulative interval; simple forward-only equations additionally require no reverse/other flows. Retain original Q through custody, scenario replacement and any transferred follow-on duties; successive downstream stages cannot multiply completion of the same named operation. Keep actual and pending/scenario states separate; actual evidence replaces its matched forecast or posts one delta, never adds both. Only evidenced completion calls a compatible treatment supplier using its own positive compatible reference quantity, then normalizes once by original Q. | cohort/Q, interval and stage-specific custody; auxiliary/transformation records; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual | actual completed treatment versus pending mass | ghg-product-2011 |
 | c_duty | p_close; accepted_engagement | p_close owns non-waste cp_finite_followup: one duty ID and settlement key bind original cohort/Q, owner, due/actual dates, performing process, linked atomic row/protocol/source-event IDs and quantities/units, pending/completed state, scenario/prior version and prior posting. A linked event already counted in a routine office/field/cloud row is reused by reference, not entered again. Actual completion replaces the prior scenario or posts one versioned actual-minus-prior delta to the original cohort; unresolved remaining duties stay pending, not zero. Waste generation/treatment retains its separate existing custody/event protocols and original Q; no generic follow-up exchange or lifetime fraction is created. | duty ID, original Q, owner, interval, version, prior/actual posting, remaining duty | unique historical settlement | ghg-product-2011 |
 | c_cpu_capacity | cloud_compute | For one CPU class and compatible measurement basis x_CPU=sum(n_alloc,j*Δt_j), divided by original Q once. Avoid overlapping allocation IDs and reconcile concurrent totals to resource capacity; retain failed/reworked/responsible idle allocations. Reconcile wall-clock, reserved capacity-time, utilized CPU time and billing floors separately; neither interchangeable bases nor cross-class performance are inferred | allocated count, resource interval hours, CPU class/basis, failed/rework logs, billing rules, Q | verified vCPU-hour/Q capacity-time | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 
 ### Synthetic conservation example (illustrative, not default evidence)

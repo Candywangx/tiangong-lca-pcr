@@ -128,6 +128,14 @@ Actual passengers times route distance, allocated to all benefiting engagements;
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_test_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_test_electricity)
+  - Upper: max(H_test_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for test_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Digital X-ray generator manufacture share (`xray_generator`)
 
@@ -203,6 +211,14 @@ Only an evidenced glycerol-water ultrasonic route: eligible consumed plus irreve
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_glycerol`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_glycerol)
+  - Upper: max(H_glycerol)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for glycerol
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Deionized water for mixing and recovery rinse (`deionized_water`)
 
@@ -220,6 +236,14 @@ Measured supplied grade for actual mixing/rinse; no generic cooling-water substi
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_deionized_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_deionized_water)
+  - Upper: max(H_deionized_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for deionized_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dry magnetite inspection powder (`magnetite`)
 
@@ -271,6 +295,14 @@ Only an actual report desktop workstation contributes eligible native manufactur
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_report_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_report_electricity)
+  - Upper: max(H_report_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for report_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Optional report paper (`report_paper`)
 
@@ -288,6 +320,14 @@ Actual paper consumed plus irreversible unused loss, excluding manufacture alrea
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_report_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_report_paper)
+  - Upper: max(H_report_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for report_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased independent specialist review (`specialist_review`)
 
@@ -343,6 +383,14 @@ Only operator-confirmed compatible glycerol-water wastewater, measured completed
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_glycerol_waste_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_glycerol_waste_treatment)
+  - Upper: max(H_glycerol_waste_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for glycerol_waste_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -362,6 +410,14 @@ Newly waste-designated gross mixture kg, not all archived or returned samples; g
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_aqueous_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_aqueous_waste)
+  - Upper: max(H_aqueous_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for aqueous_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded dry magnetic inspection residue (`magnetite_residue`)
 
@@ -377,6 +433,14 @@ Actual discarded powder residue kg; separately trace reusable recovery. Treatmen
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_magnetite_residue`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_magnetite_residue)
+  - Upper: max(H_magnetite_residue)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for magnetite_residue
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded report paper (`paper_waste`)
 
@@ -392,6 +456,14 @@ Actual discarded paper kg, including unused irreversible loss; no default recycl
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -438,6 +510,7 @@ Actual discarded paper kg, including unused irreversible loss; no default recycl
 | asset_draw | instrument manufacture | Apply validated exclusive native/carried branches in asset_share; C-only prospective revision preserves all histories and burden. | N0; R; C; d; V; finalized history | native D or carried D_V; remaining state | ghg-product-2011 |
 | calc83449_custody | waste | Apply three separate opening+inflow-outflow custody equations in waste_and_events; retain original generating Q and distinct actual treatment completion. | onsite opening; transit opening; operator opening; new generation; dispatch; receipt; completion; other transfers | three closing compartments | ghg-product-2011 |
 | event_settlement | cp_followup | Actual replaces matched forecast once, or post actual-minus-forecast delta under unique key; pending scope and original Q remain. | original event; Q; resource protocols; actual quantities; matched forecast; version; settlement key; completion; pending scope | once-only event contribution | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -137,7 +137,15 @@ process_inventory:
               collection_protocol_id: cp_care_electricity
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_care_electricity)"
+                upper: "max(H_care_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for care_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: isoflurane_supply
           role: "Isoflurane, USP liquid"
           name: "Isoflurane, USP liquid"
@@ -210,7 +218,15 @@ process_inventory:
               collection_protocol_id: cp_lab_electricity
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_lab_electricity)"
+                upper: "max(H_lab_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for lab_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: polypropylene_tube
           role: "Polypropylene sample tube body, uncapped"
           name: "Polypropylene sample tube body, uncapped"
@@ -229,7 +245,15 @@ process_inventory:
               collection_protocol_id: cp_tube
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_polypropylene_tube)"
+                upper: "max(H_polypropylene_tube)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for polypropylene_tube"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: purified_water
           role: "Purified water, supplied liquid"
           name: "Purified water, supplied liquid"
@@ -248,7 +272,15 @@ process_inventory:
               collection_protocol_id: cp_water
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_purified_water)"
+                upper: "max(H_purified_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for purified_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -275,7 +307,15 @@ process_inventory:
               collection_protocol_id: cp_tube_bio_waste
               source_ids:
                 - who-healthcare-waste-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_tube_bio_waste)"
+                upper: "max(H_tube_bio_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for tube_bio_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: tube_clean_waste
           role: "Discarded polypropylene sample tube body, unused and fractured"
           name: "Discarded polypropylene sample tube body, unused and fractured"
@@ -294,7 +334,15 @@ process_inventory:
               collection_protocol_id: cp_tube_clean_waste
               source_ids:
                 - who-healthcare-waste-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_tube_clean_waste)"
+                upper: "max(H_tube_clean_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for tube_clean_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         []
   - id: report
@@ -321,7 +369,15 @@ process_inventory:
               collection_protocol_id: cp_report_electricity
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_report_electricity)"
+                upper: "max(H_report_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for report_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -346,7 +402,15 @@ process_inventory:
               collection_protocol_id: cp_output
               source_ids:
                 - un-cpc-2025
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -375,7 +439,15 @@ process_inventory:
               collection_protocol_id: cp_support_electricity
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_support_electricity)"
+                upper: "max(H_support_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for support_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: ultrasound_manufacture
           role: "Veterinary ultrasound scanner, complete configured unit"
           name: "Veterinary ultrasound scanner, complete configured unit"
@@ -751,6 +823,13 @@ dataset_production:
       output: "Actual and explicit pending scope, no duplicate forecasts"
       source_ids:
         - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
   data_quality_requirements:
     - id: complete
       applies_to: "all"
@@ -796,7 +875,7 @@ data_sources:
     used_for: "Chemical/formulation identity only, no emitted fraction. Label horses/dogs and non-food-horse limitation do not authorize use in food livestock; no dose/clinical policy adopted"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b8af2012aa45420b14ef4b4359a712c1258896c7b533647a942892450b890936"
+  source_sha256: "sha256:5c747187110c715cefe39f87143a05317f0a3cbb6d59526cb0d00591246ef778"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4829"
@@ -847,16 +926,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22501"
+    - unit_id: "normative_25995"
       family: "allocation"
       span:
         start:
-          offset: 22501
-          line: 376
+          offset: 25995
+          line: 448
           column: 1
         end:
-          offset: 28644
-          line: 390
+          offset: 32138
+          line: 462
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n- Subdivide and directly assign first. For unavoidable positive shared pools require finite nonnegative beneficiary drivers and finite positive total; use the causally evidenced driver (metered energy, occupied equipment time or measured capacity), include responsible failed/rework/idle beneficiaries and disclose sensitivity. A known-zero pool bypasses division; unknown is not zero. Resolve failed/idle burdens to actual responsible output cohorts; a zero-output intermediate account is not a final sink. No default revenue or animal-head allocation and no coproduct/avoided-treatment credit. General principles: ghg-product-2011; detailed conservation rules here are candidate authored policy.\n- Before EVERY branch validate finite nonnegative original N0, remaining native R, remaining capacity C and draw d; 0<=R<=N0, 0<=d<=C; reconcile original finalized/native/carried physical portions and history; every component of V must be finite signed. Valid d=0 preserves R,V,C/history without division even C=0. Positive d requires C>0. Native branch D=R*d/C, R_next=R-D; exclusive carried branch D_V=V*d/C, V_next=V-D_V; both C_next=C-d. Known-zero burden/vector bypasses division after validation but positive use still decrements capacity. Carried physical movements make no new manufacture calls. A prospective evidenced capacity revision changes C only, never N0, historical postings, R or V. Retirement settles remaining R/V to actual responsible output cohorts with conserved finite drivers; unknown beneficiaries block final settlement.\n- Physical opening stock is based on prior physical receipts/consumption/returns/losses, not on whether manufacture was finalized or paid. Opening+receipt=use+irreversible unused loss+return+closing, with paired internal transfers separate. Tag each original manufacturing portion exclusively finalized, unexpanded native or already-expanded carried. Only actual eligible native use+irreversible loss calls its compatible whole-product supplier once; allocate carried vector portions directly once, preserving remaining vector and original histories. Previously posted portions have no new manufacture. Irreversible unused loss cannot disappear from manufacture accounting; its actual chemical/physical waste/non-air/air fate is separate. Never infer whole-product manufacture from one active ingredient or refill; match complete supplied configuration and track component and whole-product ledgers separately.\n\nSynthetic bookkeeping demonstration, not clinical or industry data. Four accepted packages of one declared identical stratum give original Q=4. Measured cohort electricity is care20 MJ, laboratory6 MJ, initial reporting4 MJ and shared support10 MJ. Synthetic event F1 has contractual deadline acceptance+7 days (example only), v0 forecast6 MJ split segments A2/B4 MJ in cp_followup; first actual2 MJ from cp_report_electricity replaces only its matched2 MJ, leaving forecast4 MJ; final incremental actual3 MJ replaces the remaining forecast4 MJ. Version v1 actual A2 MJ uses unique key F1:A:actual, with B4 MJ pending; v2 incremental B3 MJ uses F1:B:actual, closes the event and retires matched B4 forecast once. Actual supplier components are A2/5*0.5=0.2 U and B3/5*0.5=0.3 U, not purchases of follow-up sessions. Actual follow-up total5 MJ; final electricity45 MJ. These intervals do not overlap initial reporting or care. With supplier S=5 MJ and supplier vector0.5 U, electricity contributes4.5 U. U is one explicitly abstract environmental-vector component unit, not a clinical outcome or kg CO2e.\n\nA native scanner account has N0=1 Item(s), finalized manufacture0.4, native R=0.6, C=60 measured scan-minutes, d=12; D=0.12, R_next=0.48, C_next=48. Compatible supplier S=2 Item(s) and vector20 U contributes1.2 U. Alternative carried account, never added to that native account: all original manufacture was expanded to10 U; past finalized4 U plus V=6 U for the remaining physical0.6 item, native R=0, C=60, d=12 gives D_V=1.2 U and V_next=4.8 U, C_next=48, zero new manufacture. Alternative prospective revision after the native draw C48->96 preserves N0/history/R0.48; later d24 gives D0.12, R0.36, C72 and additional1.2 U. Alternative immediate retirement instead of that continued-use branch assigns residual0.48 item to documented current/past responsible cohorts with drivers1:3, giving0.12/0.36 item and1.2/3.6 U respectively; this retirement is not combined with later reuse or the base sum.\n\nFor tube-body stock original1 kg had0.2 kg physically used previously; opening is0.8 kg. All original manufacture is expanded: past2 U plus carried8 U. Current use0.10 kg and irreversible clean fracture loss0.02 kg leave0.68 kg; carried draw8*(0.12/0.8)=1.2 U, remaining6.8 U, zero native manufacture calls. Current used0.10 kg becomes newly contaminated tube-body waste; clean loss0.02 kg is a distinct waste card with downstream route gap, not air. Actual sample contents/caps are outside these body-only numbers and would require separate accounting.\n\nFor current cohort contaminated-body waste, opening zero, generation0.10 kg, dispatch0.08, receipt0.07, completion0.05 give onsite0.02, transit0.01, operator pending0.02 kg. Final increments dispatch0.02, receipt0.03, completion0.05 close each compartment to zero; do not dispatch0.10 again. Completed steam-plus-shredding supplier S=0.20 kg with vector4 U gives current0.10/0.20*4=2 U, or0.5 U per original package. Separately historical opening waste0.04 kg, original historical Q=2, with dispatch=receipt=completion0.04 kg, adds0.8 U to that historical cohort,0.4 U per historical package, with zero new generation and no current-Q reassignment. Final base current vector subtotal=(4.5+1.2+1.2+2)=8.9 U; divide Q once gives2.225 U per package. It includes base native scanner draw, not the carried alternative/revised-capacity/retirement branches. This is an incomplete resource subtotal: clean fractured-body treatment and downstream treated-solid/condensate/air routes remain explicit gaps; no whole-service impact claim, invented closure, dose or treatment efficacy follows.\n\n"
       headings:
@@ -875,12 +954,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22501
-              line: 376
+              offset: 25995
+              line: 448
               column: 1
             end:
-              offset: 22541
-              line: 376
+              offset: 26035
+              line: 448
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -895,16 +974,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49826"
+    - unit_id: "normative_54208"
       family: "validation"
       span:
         start:
-          offset: 49826
-          line: 432
+          offset: 54208
+          line: 505
           column: 1
         end:
-          offset: 50394
-          line: 436
+          offset: 54776
+          line: 509
           column: 1
       markdown: "## 9. Validation Rules\n\nReject absent qualifiers, nonfinite/nonpositive Q, negative/nonfinite physical amounts, invalid asset histories/capacities, overlapping intervals, duplicate forecast/actual settlement, unsupported supplier expansion, and unassigned failed/idle/retirement responsibility. Check all three waste compartments independently, retain original Q, and require actual technology completion. Unknown chemical/fate/route or downstream residual remains explicitly incomplete; never turn it into a default disposal, air release or clinical recommendation.\n\n"
       headings:
@@ -923,12 +1002,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49826
-              line: 432
+              offset: 54208
+              line: 505
               column: 1
             end:
-              offset: 49848
-              line: 432
+              offset: 54230
+              line: 505
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1012,106 +1091,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22501"
+      unit_id: "normative_25995"
       source_span:
         start:
-          offset: 22543
-          line: 378
+          offset: 26037
+          line: 450
           column: 1
         end:
-          offset: 23240
-          line: 378
+          offset: 26734
+          line: 450
           column: 698
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22501"
+      unit_id: "normative_25995"
       source_span:
         start:
-          offset: 23241
-          line: 379
+          offset: 26735
+          line: 451
           column: 1
         end:
-          offset: 24088
-          line: 379
+          offset: 27582
+          line: 451
           column: 848
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22501"
+      unit_id: "normative_25995"
       source_span:
         start:
-          offset: 24089
-          line: 380
+          offset: 27583
+          line: 452
           column: 1
         end:
-          offset: 24999
-          line: 380
+          offset: 28493
+          line: 452
           column: 911
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22501"
+      unit_id: "normative_25995"
       source_span:
         start:
-          offset: 25001
-          line: 382
+          offset: 28495
+          line: 454
           column: 1
         end:
-          offset: 26104
-          line: 382
+          offset: 29598
+          line: 454
           column: 1104
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22501"
+      unit_id: "normative_25995"
       source_span:
         start:
-          offset: 26106
-          line: 384
+          offset: 29600
+          line: 456
           column: 1
         end:
-          offset: 27005
-          line: 384
+          offset: 30499
+          line: 456
           column: 900
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22501"
+      unit_id: "normative_25995"
       source_span:
         start:
-          offset: 27007
-          line: 386
+          offset: 30501
+          line: 458
           column: 1
         end:
-          offset: 27560
-          line: 386
+          offset: 31054
+          line: 458
           column: 554
     - pointer: "/allocation_rules/6"
       rule_id: "allocation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22501"
+      unit_id: "normative_25995"
       source_span:
         start:
-          offset: 27562
-          line: 388
+          offset: 31056
+          line: 460
           column: 1
         end:
-          offset: 28642
-          line: 388
+          offset: 32136
+          line: 460
           column: 1081
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49826"
+      unit_id: "normative_54208"
       source_span:
         start:
-          offset: 49850
-          line: 434
+          offset: 54232
+          line: 507
           column: 1
         end:
-          offset: 50392
-          line: 434
+          offset: 54774
+          line: 507
           column: 543
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1140,27 +1219,27 @@ normative_context:
           column: 212
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22501"
+      unit_id: "normative_25995"
       source_span:
         start:
-          offset: 22501
-          line: 376
+          offset: 25995
+          line: 448
           column: 1
         end:
-          offset: 22541
-          line: 376
+          offset: 26035
+          line: 448
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49826"
+      unit_id: "normative_54208"
       source_span:
         start:
-          offset: 49826
-          line: 432
+          offset: 54208
+          line: 505
           column: 1
         end:
-          offset: 49848
-          line: 432
+          offset: 54230
+          line: 505
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1169,5 +1248,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b8af2012aa45420b14ef4b4359a712c1258896c7b533647a942892450b890936"
-  generated_content_sha256: "sha256:ceb497f910dade9255bf4e913252bb2bd2681a7ffd32cb96aecd97f9ab1d7177"
+    sha256: "sha256:5c747187110c715cefe39f87143a05317f0a3cbb6d59526cb0d00591246ef778"
+  generated_content_sha256: "sha256:ef9d58d91591df1f05e7cf6e9bca5a49e713288780b0e7006c2d4f4947c6a4b4"

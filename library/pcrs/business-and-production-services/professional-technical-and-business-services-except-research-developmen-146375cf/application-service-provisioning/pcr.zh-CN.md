@@ -106,6 +106,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integration_power`
 - 来源：`sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_integration_power)
+  - 上限：max(H_integration_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 integration_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 可复用集成工作站制造（`integration_workstation`）
 
@@ -142,6 +150,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation_power`
 - 来源：`sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_operation_power)
+  - 上限：max(H_operation_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 operation_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 可复用托管服务器制造（`operation_server`）
 
@@ -157,6 +173,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation_server`
 - 来源：`sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_operation_server)
+  - 上限：max(H_operation_server)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 operation_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购应用执行服务包（`operation_cloud`）
 
@@ -172,6 +196,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation_cloud`
 - 来源：`sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_operation_cloud)
+  - 上限：max(H_operation_cloud)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 operation_cloud
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却用市政饮用自来水供应（`cooling_water`）
 
@@ -187,6 +219,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooling_water`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 原生R134a供应（`r134a_supply`）
 
@@ -221,6 +261,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_application_output`
 - 来源：`un-cpc3-2025`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -238,6 +286,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_server_waste`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_server_waste)
+  - 上限：max(H_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送外部再生的回收R134a（`r134a_waste`）
 
@@ -253,6 +309,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_r134a_waste`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_waste)
+  - 上限：max(H_r134a_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -270,6 +334,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_r134a_air`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_air)
+  - 上限：max(H_r134a_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：流媒体及应用交付（`delivery`）
 
@@ -291,6 +363,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_delivery_transit`
 - 来源：`sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_delivery_transit)
+  - 上限：max(H_delivery_transit)
+  - 单位：GB
+  - 基准：每参考流，按 qa_matched_records 独立核对 delivery_transit
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：有限支持履行（`followup`）
 
@@ -312,6 +392,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_support_power`
 - 来源：`sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_power)
+  - 上限：max(H_support_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 可复用内部支持工作站制造（`support_workstation`）
 
@@ -348,6 +436,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_server_recycling`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_server_recycling)
+  - 上限：max(H_server_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 server_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已完成R134a再生处理服务（`r134a_reclamation`）
 
@@ -406,6 +502,7 @@ sync_with: pcr.en-US.md
 | `calculate_native` | 所有投入行 | 依allocate_pools、asset_phase及stock_history确定合格归属原生数量；供应商调用=(q_native/S)/Q；所携向量按同份额直接入账/Q且无供应商调用 | q_native; S; Q; histories | 每参考流调用/环境向量 |  |
 | `calculate_outputs` | application_output; server_waste; r134a_waste; r134a_air | 参考产出1 Item(s)；其他输出为已归属实测量/Q且不调用供应商；物种排放须实测或完整专属模型，未知单列 | 验收包Q；实测输出；去向记录 | 每参考流原生输出 |  |
 | `settle_events` | support_power; server_recycling; r134a_reclamation | 按事件/原群组/Q及实际资源记录替换匹配预测，或只计一次版本差值；部分完成保留剩余，最终不叠加过时预测 | 事件ID；原Q；版本；实际资源 | 实际及剩余情景分列 |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

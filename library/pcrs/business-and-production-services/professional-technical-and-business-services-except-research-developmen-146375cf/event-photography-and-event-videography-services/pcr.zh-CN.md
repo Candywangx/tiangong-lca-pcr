@@ -168,6 +168,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_capture_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_capture_electricity)
+  - 上限：max(H_capture_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 capture_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：剪辑交付及有限后续履约 (`post`)
 
@@ -231,6 +239,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_post_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_post_electricity)
+  - 上限：max(H_post_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 post_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定网络数据传输服务 (`network`)
 
@@ -269,6 +285,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_hosting`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hosting)
+  - 上限：max(H_hosting)
+  - 单位：GB*h
+  - 基准：每参考流，按 qa_matched_records 独立核对 hosting
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -309,6 +333,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_ssd_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ssd_waste)
+  - 上限：max(H_ssd_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ssd_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：外购照片印制 (`print`)
 
@@ -334,6 +366,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_print_service`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_print_service)
+  - 上限：max(H_print_service)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 print_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：可归属差旅 (`travel`)
 
@@ -384,6 +424,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_ssd_dismantling`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ssd_dismantling)
+  - 上限：max(H_ssd_dismantling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ssd_dismantling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -423,6 +471,7 @@ sync_with: pcr.en-US.md
 | asset_draw | still_camera; video_camera; led_light; workstation; ssd | 应用conserve_original_stages保护条件及互斥分支。仅正有效d时原生D=R*d/C或结转D_V=V*d/C；d=0保留状态。R_next=R-D或V_next=V-D_V；C_next=C-d。 | N0原阶段; R未展开原生余量; V有符号结转向量; C剩余容量; d实际提取; 原历史; 受益者ID及Q | 合格原生D或直接结转D_V及守恒余量 | ghg-product-2011 |
 | custody_balance | ssd_waste; ssd_dismantling | 现场期末=期初+新产生-发出+现场有符号调整；在途期末=期初+发出-接收+在途有符号调整；运营方待处理期末=期初+接收-完成+运营方有符号调整。各区室非负。成对内部来源扣减与目的地增加相抵；保留父ID、分段ID、方向、时间及原队列ID/Q。期初、返还、转移不产生新废物或制造。实际完成处理替换匹配预测一次；已接收废物不再发运。 | 现场在途运营方期初; 新产生; 发出; 接收; 完成; 有符号成对调整; 原队列ID及Q | 三个实测区室及带缺口的完成量 | ghg-product-2011 |
 | cohort_result | 所有清单行 | H_cohort=H_prior+sum((q_native/S)*E_supplier)+H_direct+H_carried；H_ref=H_cohort/Q。仅合格产品服务投入展开；兼容S>0；同队列先前过账仅纳入一次。 | q_native已分配合格量; S供应方参考; E_supplier环境向量; H_prior原队列过账; H_direct直接向量; H_carried结转向量; Q原验收合同数 | 每参考流一个向量并披露待履行及缺口范围 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

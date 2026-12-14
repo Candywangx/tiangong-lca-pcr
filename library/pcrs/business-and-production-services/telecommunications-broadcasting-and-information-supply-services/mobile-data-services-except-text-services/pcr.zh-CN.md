@@ -110,6 +110,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_radio_electricity)
+  - 上限：max(H_radio_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 radio_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 移动无线基站 (`radio_base_station`)
 
@@ -293,6 +301,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_gateway_electricity)
+  - 上限：max(H_gateway_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 gateway_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 移动卫星地面网关终端 (`satellite_gateway`)
 
@@ -323,6 +339,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spacecraft)
+  - 上限：max(H_spacecraft)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 spacecraft
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 轨道载荷交付服务 (`orbital_delivery`)
 
@@ -401,6 +425,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_core_electricity)
+  - 上限：max(H_core_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 core_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### IP分组路由器 (`core_router`)
 
@@ -494,6 +526,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_terminal_electricity)
+  - 上限：max(H_terminal_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 terminal_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 智能手机终端 (`smartphone`)
 
@@ -554,6 +594,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_usb_modem)
+  - 上限：max(H_usb_modem)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 usb_modem
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 移动卫星数据终端 (`satellite_terminal`)
 
@@ -569,6 +617,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_satellite_terminal)
+  - 上限：max(H_satellite_terminal)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 satellite_terminal
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -602,6 +658,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_electricity)
+  - 上限：max(H_support_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电信支撑应用服务器 (`support_server`)
 
@@ -680,6 +744,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -705,6 +777,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_radio)
+  - 上限：max(H_waste_radio)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_radio
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃智能手机终端 (`waste_smartphone`)
 
@@ -720,6 +800,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_smartphone)
+  - 上限：max(H_waste_smartphone)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_smartphone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废铅酸蓄电池 (`waste_battery`)
 
@@ -735,6 +823,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_battery)
+  - 上限：max(H_waste_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃平板电脑 (`waste_tablet`)
 
@@ -750,6 +846,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_tablet)
+  - 上限：max(H_waste_tablet)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_tablet
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃便携式电脑 (`waste_laptop`)
 
@@ -765,6 +869,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_laptop)
+  - 上限：max(H_waste_laptop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_laptop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃USB移动数据调制解调器 (`waste_usb_modem`)
 
@@ -780,6 +892,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_usb_modem)
+  - 上限：max(H_waste_usb_modem)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_usb_modem
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃移动卫星数据终端 (`waste_satellite_terminal`)
 
@@ -795,6 +915,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_satellite_terminal)
+  - 上限：max(H_waste_satellite_terminal)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_satellite_terminal
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -812,6 +940,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fossil_co2)
+  - 上限：max(H_fossil_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 fossil_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：站点及数据中心冷却公用工程 (`utility_cooling`)
 
@@ -833,6 +969,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_makeup_water)
+  - 上限：max(H_cooling_makeup_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_makeup_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷（R134a）制冷剂 (`r134a_makeup`)
 
@@ -873,6 +1017,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送外部回收或处理的废R134a制冷剂 (`r134a_recovered_out`)
 
@@ -888,6 +1040,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`epa-refrigerant-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_recovered_out)
+  - 上限：max(H_r134a_recovered_out)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_recovered_out
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -905,6 +1065,14 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_evaporation)
+  - 上限：max(H_cooling_evaporation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_evaporation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷（R134a），排入空气 (`r134a_leak`)
 
@@ -961,6 +1129,7 @@ serviceyear为本PCR声明的年度业务核算单位，不以固定365天时长
 | `calc_supplier_reservation` | visited_access_reservation; satellite_capacity_reservation; transit_capacity_reservation | 每参考流预留投入 = Σ(实际预留实例小时 × 可归属份额) / D，保留所指定带宽/容量、端点及可用性。采用一个完整时长业务数据集，或明确互斥的基线小时及变量GB组成；同一负荷不得并计完整GB清单和时长清单。零有效载荷预留期间保留小时投入及有证据基线。原生容量时长单位须有独立卡片及物理转换证据。 | cp_supplier_reservation; cp_service | 每参考流指定预留业务小时 | `itu-l1410-2024` |
 | `calc_cooling` | cooling_makeup_water; cooling_blowdown; cooling_evaporation; r134a_makeup; r134a_recovered_out; r134a_leak | 各外部冷却交换的每参考流数量 = 实测/核对年度交换 × 一次可归属份额 / D。全部水守恒项均为千克质量。原读数为立方米时，水质量千克 = 实测体积立方米 × 所记录水温/组成下有证据的密度千克/立方米；密度必须有限且严格为正，只换算一次。水蒸发 = 外部补充/入口 - 送废水处理的外部排污 - 实测飘水/其他液态流出(含另行表示的直接环境排放) - 水净库存增加。直接排放须有独立基本流水量及各污染物卡，明确实际受纳介质/水体，不属于排污废物流卡。R134a损失 = 期初设备加储存总库存 + 全部外部收入(含预充设备带入) - 期末总库存 - 全部有凭据外部回收/退货/其他带出(含出口设备内制冷剂)。内部回收/再充注在边界内相抵，不再次扣除。不把采购等同泄漏，不将负数/未闭合残差截为零。分离物料身份并记录实际下游废水/制冷剂处理。这些是本PCR明确前景守恒平衡；EPA仅支持制冷剂记录/库存原则，不提供此处自拟冷却水方程。不使用默认泄漏/蒸发因子。 | cp_cooling; cp_service | 每参考流各独立冷却交换千克 | `epa-refrigerant-2020`; `itu-l1410-2024` |
 | `calc_terminal_retirement` | waste_tablet; waste_laptop; waste_usb_modem; waste_satellite_terminal | 对每种终端型号/配置：退役质量 = 校准实测批量净质量，或有凭据退役数量 × 实测/可追溯型号匹配净单重。排除包装，避免重复计入已含于称重总成的独立调制解调器/电池。应用匹配退役群组和一次数据业务份额，然后除以D。不虚构固定设备质量，不采用不匹配制造商质量，不在缺证据时进行件转千克。 | cp_maintenance; cp_service | 每参考流退役终端千克 | `itu-l1410-2024` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

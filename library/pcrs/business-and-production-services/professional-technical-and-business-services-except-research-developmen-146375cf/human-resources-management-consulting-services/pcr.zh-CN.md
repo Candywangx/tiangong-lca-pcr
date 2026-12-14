@@ -115,6 +115,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_electricity_evidence`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electricity_evidence)
+  - 上限：max(H_electricity_evidence)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 electricity_evidence
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 员工问卷托管服务（`survey_hosting`）
 
@@ -132,6 +140,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_survey_hosting`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_survey_hosting)
+  - 上限：max(H_survey_hosting)
+  - 单位：response
+  - 基准：每参考流，按 qa_matched_records 独立核对 survey_hosting
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：人力资源战略、政策与程序设计（`hr_design`）
 
@@ -155,6 +171,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_electricity_design`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electricity_design)
+  - 上限：max(H_electricity_design)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 electricity_design
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 薪酬基准数据库访问服务（`benchmark_access`）
 
@@ -172,6 +196,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_benchmark_access`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_benchmark_access)
+  - 上限：max(H_benchmark_access)
+  - 单位：session
+  - 基准：每参考流，按 qa_matched_records 独立核对 benchmark_access
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：利益相关方沟通与引导审查（`hr_dialogue`）
 
@@ -195,6 +227,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_electricity_dialogue`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electricity_dialogue)
+  - 上限：max(H_electricity_dialogue)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 electricity_dialogue
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂布A4办公纸（`office_paper`）
 
@@ -214,6 +254,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_office_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_office_paper)
+  - 上限：max(H_office_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 office_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 激光打印机黑色墨粉（`black_toner`）
 
@@ -233,6 +281,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_black_toner`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_black_toner)
+  - 上限：max(H_black_toner)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 black_toner
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：任务差旅（`hr_mobility`）
 
@@ -256,6 +312,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_rail_travel`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_rail_travel)
+  - 上限：max(H_rail_travel)
+  - 单位：passenger-km
+  - 基准：每参考流，按 qa_matched_records 独立核对 rail_travel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：设施、设备与共享支持（`hr_support`）
 
@@ -279,6 +343,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_electricity_support`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electricity_support)
+  - 上限：max(H_electricity_support)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 electricity_support
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 笔记本电脑（`notebook_asset`）
 
@@ -296,6 +368,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_notebook_asset`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_notebook_asset)
+  - 上限：max(H_notebook_asset)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 notebook_asset
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 办公室房间使用服务（`office_occupancy`）
 
@@ -313,6 +393,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_office_occupancy`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_office_occupancy)
+  - 上限：max(H_office_occupancy)
+  - 单位：m2 h
+  - 基准：每参考流，按 qa_matched_records 独立核对 office_occupancy
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 市政自来水（`tap_water`）
 
@@ -330,6 +418,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_tap_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tap_water)
+  - 上限：max(H_tap_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 tap_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -351,6 +447,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_hfc134a_release`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hfc134a_release)
+  - 上限：max(H_hfc134a_release)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 hfc134a_release
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：交付、验收与保留责任（`hr_delivery`）
 
@@ -374,6 +478,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_electricity_delivery`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electricity_delivery)
+  - 上限：max(H_electricity_delivery)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 electricity_delivery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 人力资源管理咨询任务（`hr_subcontract`）
 
@@ -393,6 +505,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_hr_subcontract`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hr_subcontract)
+  - 上限：max(H_hr_subcontract)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 hr_subcontract
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -416,6 +536,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_accepted_hr_assignment`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：残余物储存、转移及已核实处理（`hr_residual`）
 
@@ -441,6 +569,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper_recycling`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_recycling)
+  - 上限：max(H_paper_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已清除数据笔记本拆解服务（`notebook_dismantling`）
 
@@ -460,6 +596,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_notebook_dismantling`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_notebook_dismantling)
+  - 上限：max(H_notebook_dismantling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 notebook_dismantling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -481,6 +625,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃笔记本电脑（`notebook_waste`）
 
@@ -498,6 +650,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_notebook_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_notebook_waste)
+  - 上限：max(H_notebook_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 notebook_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -571,6 +731,7 @@ sync_with: pcr.en-US.md
 | `calc_stock` | office_paper及black_toner | 实物库存采用 calc_stock 中声明边界的转移方程，卡片数量=(C+L)/Q，不受历史上游记账影响。各源事件/子批满足U0=U_prior+U_current+U_remaining及B0=B_prior+B_current+B_remaining。仅释放本期消耗/损失对应未记U/B；选择carried_vector的B_current/Q或兼容unposted_supplier_requirement的(U_current/R_s)×B_s/Q，不能两者同时，也不展开实物卡或结转B 声明库存控制体、纳入的仓库/使用者/在途范围、批次与统一区间，采用一种兼容实物单位。仍在该边界内持有的可用材料属于期末存货，不是消耗。采用互斥毛额分类：opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing，分别为期初、采购接收、未耗用转入、实际消耗、不可逆未用损失、未耗用转出及期末。unused_transfer_in 包括从边界外退回的未耗用物；unused_transfer_out 包括未耗用退供与向外调拨。二者均不是消耗、不可逆损失、废物产生或新制造调用。同一事件不得再计入 purchase_receipts 或净额领用。使用区领退记录须结合可追溯使用及全部期末存货推导实际消耗；内部移动只抵销一次，不能仅用毛额领用减退回就把未耗用外调当成消耗。保留有日期的配对接收方/事件编号及各份额原制造状态、历史、单位、负责群组/Q。未耗用份额转移时，其未记原生当量与结转向量坐标一同转移，不向当前服务释放。对每个未记原生或向量坐标独立核对：期初+接收+转入=消耗或损失对应入账+转出+期末；既往入账保持不可改写。原剩余余额包含可追溯转出余额及本地留存余额。这不授权新增供应方展开、自动抵扣/退款或悄然丢失责任。转移状态未知或有符号闭合差额须显式列为阻断缺口，不得推定为消耗或损失。 | 纸与墨粉批次/子批成员；实物P/C/L；原N0/R_s/B_s/B0/U0；历史记账ID/接收方/基准/Q；期初未记U/B；本期释放；剩余U/B；互斥上游模式；原Q；声明库存边界及区间；采购接收；未耗用转入/转出；实际消耗；不可逆未用损失；纳入范围内全部期末存货；配对接收方/事件编号；原份额/状态/Q；转移原生当量及向量坐标量与单位；对方接收证据；未解决残差 | 完整实物消耗/损失原生投入；单列本期未记上游表示/Q_c；守恒实物期末及剩余U/B | ghg-product-2011 |
 | `calc_waste` | paper_waste; notebook_waste; paper_recycling; notebook_dismantling | 匹配区间/批次：Sprod_open+G = D+Sprod_close；Strans_open+D = Rec+Strans_close；Sop_open+Rec = T+Sop_close。T仅为完成状态量；实物转化账采用actual_feed及实际过程存量。处理原生投入t_c=T_c/Q_c；仅供应展开E_c=(T_c/R_s)×B_s/Q_c。B_s覆盖同已完成kg单位R_s，不是完整事件B0；通过替换或一次相对已记情景差额结算原Q_c 采用一个声明的物理加工控制体及区间。actual_feed 是本区间实际跨入该控制体的物料，独立于 completed_input（所指操作确实完成的原始投入）。核对 physical_process_open+actual_feed+auxiliary_in+other_physical_in=physical_process_close+products_out+residues_out+species_losses_out+other_physical_out，分别为实物过程期初、实际投料、辅助转入、其他实物流入、实物过程期末、产品转出、残渣转出、物种损失转出及其他实物流出。实物期末包括在制物及仍留存的已处理产品/残渣；输出项只含实际跨出控制体的量，不能再计入已包含于期末的留存产量。等价存量变化式采用 delta_process_stock=physical_process_close-physical_process_open，投入侧仍用 actual_feed。采用兼容实物质量/组分/水分基准，辅助水/试剂/气体和各去向分别有据；能量保留自身单位。completed_input 是完成状态量，不能替代该实物账的 actual_feed。运营方待完成状态含尚未投料及加工未完成份额，采用有据原始投入当量；该当量与实测实物库存、辅助物质量及留存已完成产品分开。组成改变时须定义并验证换算，否则保留阻断闭合的缺口。追踪原份额，内部投料、完成输出与转化损失不能从状态账重复移除。完成投入型处理供应方仍按有据 completed_input/S 调用，S为兼容正值供应参考（原文称R_s时沿用R_s），随后仅按原始Q归一化一次；actual_feed 不是新供应分母，也不能据其声称处理已完成。未完成工作实际消耗的资源仍归原群组记录，并核对以后供应方覆盖，不能漏计或重复入账。历史在制品可在无新投料时完成；只有显式分离完工子批、配对全部投入输出且有据证明过程期初期末均为零，才可另做该子批全周期平衡，不能替代期间账。 | 称量废物/资产；产生批次；三类保管存量及接口；实际完成/辅助/产出；供应参考及情景版本；物理加工控制体及统一区间；有日期/原批联系的actual_feed；单列完成原投入；含在制物及留存已处理产品/残渣的实物过程期初期末；实际辅助/其他实物投入输出；原投入待完成当量及有据换算；未完工作资源；供应阶段仅一次覆盖 | 分列转运kg/Q_c、完成kg/Q_c、待处理存量和实际处理向量/Q_c，不重复转化 | ghg-product-2011 |
 | `calc_refrigerant` | hfc134a_release | 排放kg = 期初充注+实际加注+转入−期末充注−回收/转出−其他已记录密闭产出；含不确定性闭合物种专属平衡，只分配未覆盖排放 | 已识别液体/设备；维修秤；回收日志；实际转移；驱动及Q | kg HFC-134a/Q_c；其他物种另测 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

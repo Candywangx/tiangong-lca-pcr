@@ -115,6 +115,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_original`
 - 来源：`gsf-sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_creation_electricity)
+  - 上限：max(H_creation_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 creation_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 软件版本开发服务（`development_service`）
 
@@ -181,6 +189,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_grant`
 - 来源：`gsf-sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_grant_electricity)
+  - 上限：max(H_grant_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 grant_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 软件许可履约托管服务（`hosting_service`）
 
@@ -241,6 +257,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_grant`
 - 来源：`unsd-cpc3-73311`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_certificate)
+  - 上限：max(H_paper_certificate)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_certificate
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -331,6 +355,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_infrastructure`
 - 来源：`gsf-sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_infrastructure_electricity)
+  - 上限：max(H_infrastructure_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 infrastructure_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：实体库存损失与实际处理（`fate`）
 
@@ -377,6 +409,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fate`
 - 来源：`gsf-sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_notebook_treatment)
+  - 上限：max(H_notebook_treatment)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 notebook_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -401,6 +441,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fate`
 - 来源：`unsd-cpc3-73311`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_usb_waste)
+  - 上限：max(H_usb_waste)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 usb_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废笔记本计算机（`notebook_waste`）
 
@@ -421,6 +469,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fate`
 - 来源：`gsf-sci-1-1`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_notebook_waste)
+  - 上限：max(H_notebook_waste)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 notebook_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -455,6 +511,7 @@ sync_with: pcr.en-US.md
 | asset_history | notebook_asset; server_asset; notebook_waste | 固定 A0=N0/R_asset；H_A 是已记供应当量，A_rem=A0-H_A。兼容供应 b_s 给出 B_asset=A0×b_s、H_B=H_A×b_s、B_rem=A_rem×b_s。阶段原生份额 a_jp=A_rem×c_jp/C_rem，件量=R_asset×a_jp；或向量 B_jp=B_rem×c_jp/C_rem，二者不并计。首级创作份额按 transfer_id 进入 creation_share，义务及其他份额走自身路径。更新 H_A、A_rem 和兼容向量，A0=H_A+A_rem、B_asset=H_B+B_rem。仅前瞻修订有依据的剩余容量；退役剩余原生及向量仅记一次，不重买 N0，不对 a_jp 再除供应参考。供应向量范围不兼容时分池审查，不能重述历史。 | N0; R_asset; A0; H_A; A_rem; b_s; B_asset; H_B; B_rem; c_jp; C_rem; route_id; vintage_id; transfer_id; cp_infrastructure; cp_original | 阶段原生当量、对应件量或兼容向量及剩余；实体退役单独处理 | gsf-sci-1-1 |
 | stock_carry | usb_media; usb_waste | 实体期初+购入+继承转入+复用退回=发放+不可逆损失+其他退出+期末。按 item/batch_id 回溯原始 N_media/R_media，原始原生份额=历史已记+剩余未记，兼容向量同样守恒。新归属制造仅取发放或不可逆损失事件实际消耗的未记份额；先前已记件再次发放或退回不重置、不重买。继承转入保留已记收据及携带向量，不凭实体件数再记完整制造；不可逆未使用损失消耗剩余份额一次。每事件实体数量与制造归属量独立连接并核对。 | item/batch_id; 原始N_media; R_media; 继承记录; opening; purchases; transfers; issues; losses; returns; 其他退出量; closing; 原始／已记账／结转的原生份额及向量; cp_grant; cp_fate | 实体流转、首次归属制造与携带历史分账 | unsd-cpc3-73311 |
 | fate_ledger | usb_waste; notebook_waste; notebook_treatment | 期初储存+产生=实际完成+期末储存+其他有证据出口；发运接收是中间状态。R_treat 仅是匹配处理服务的供应原生参考量，n_treat=T/R_treat；不是剩余义务或制造容量。授权内实际未来处理义务全期保留为原责任及 Q 的情景或待定事件；实际完成以唯一结清标识 settlement_id 替换匹配情景或只记一次实际减历史情景差额。未知不得置零；不授权全寿命容量处理摊销，也不得新加完整实际记账并保留旧情景。 | opening; generated; dispatch; receipt; T; closing; 原始Q; R_treat; 包含的未来事件; 到期区间; 既往情景／原生份额; settlement_id; cp_fate | 全期限处理事件、实际完成、待定及唯一替换差额记录 | gsf-sci-1-1 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

@@ -112,6 +112,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_design_electricity`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_design_electricity)
+  - 上限：max(H_design_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 design_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 工程设计台式工作站 (`workstation_draw`)
 
@@ -144,6 +152,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_paper`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper)
+  - 上限：max(H_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 分包工业机械机械工程设计服务 (`subdesign`)
 
@@ -159,6 +175,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_subdesign`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_subdesign)
+  - 上限：max(H_subdesign)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 subdesign
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -192,6 +216,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_test_electricity`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_test_electricity)
+  - 上限：max(H_test_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 test_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 机电式万能拉伸试验机 (`test_machine_draw`)
 
@@ -222,6 +254,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_pa6`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pa6)
+  - 上限：max(H_pa6)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pa6
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 异丙醇 (`ipa`)
 
@@ -277,6 +317,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_pa6_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pa6_waste)
+  - 上限：max(H_pa6_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pa6_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废异丙醇清洗液 (`ipa_waste`)
 
@@ -292,6 +340,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_ipa_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ipa_waste)
+  - 上限：max(H_ipa_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ipa_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -311,6 +367,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_ipa_air`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ipa_air)
+  - 上限：max(H_ipa_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ipa_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：交付及有限责任结算 (`settlement`)
 
@@ -332,6 +396,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_handover_electricity`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_handover_electricity)
+  - 上限：max(H_handover_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 handover_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已完成的未污染聚酰胺6废料机械再生处理 (`pa6_recycling`)
 
@@ -347,6 +419,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_pa6_recycling`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pa6_recycling)
+  - 上限：max(H_pa6_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pa6_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已完成的废异丙醇清洗液蒸馏回收处理 (`ipa_recovery`)
 
@@ -362,6 +442,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_ipa_recovery`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ipa_recovery)
+  - 上限：max(H_ipa_recovery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ipa_recovery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -385,6 +473,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_reference_service`
 - 来源: `ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -432,6 +528,7 @@ sync_with: pcr.en-US.md
 | calc_solvent | ipa; ipa_waste; ipa_air | 在单一IPA组分基准下：期初+新增+回收入=期末+回收出+废液中IPA+已证实空气+已证实其他+未知。废液中IPA=废液总kg*实测比例。独立核对水/其他组分及混合物总量。不得将未知视为空气；回收装料不新增制造。 | 组分及总质量; 比例; 物种/去向 | kg |  |
 | calc_events | settlement | 现场实物库存W_site_end=W_site_open+产生-发运-其他留证现场出；在途库存T_end=T_open+发运-接收；运营方库存O_end=O_open+接收-完成-其他留证运营方出。未结责任为三分室之和；供应方处理q仅用实际完成的可归属投入。待办情景单独版本化。实际匹配完成替代情景或记一次留证差额，不再叠加情景。历史废物保留原产生Q。 | 产生/贮存/发运/接收/完成; 原Q | 实际与待办清单 |  |
 | calc_duty | handover_electricity | 将每项有限自营义务标识关联实际执行资源。保留待办情景及状态；原批次清单通过替代或差额更新一次。取消删除匹配预测，不能删除实际已耗资源。 | 事件标识; 实际资源数量; 原Q | 原批次清单 |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

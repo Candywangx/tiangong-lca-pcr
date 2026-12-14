@@ -115,6 +115,14 @@ Submeter actual station and radar electricity and reconcile grid invoices; separ
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_obs_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_obs_power)
+  - Upper: max(H_obs_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for obs_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Automatic surface weather station (`station`)
 
@@ -269,6 +277,14 @@ Integrate calibrated job power traces, W*h/1000 kWh, and reconcile facility subm
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_compute_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_compute_power)
+  - Upper: max(H_compute_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for compute_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Rack server (`server`)
 
@@ -355,6 +371,14 @@ Submeter the actual review workstations; reconcile issue logs and causal allocat
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_quality_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_quality_power)
+  - Upper: max(H_quality_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for quality_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer (`workstation`)
 
@@ -424,6 +448,14 @@ Use delivery-system submeter records and event logs; remove power included in pu
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_delivery_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_delivery_power)
+  - Upper: max(H_delivery_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for delivery_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Meteorological data transmission service (`transmission`)
 
@@ -464,6 +496,14 @@ Count accepted contract-qualified deliveries without counting variables, ensembl
 - Evidence kind: `method_formula`
 - Collection protocol: `cp_reference_service`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -491,6 +531,14 @@ Meter actual internal corrections, archive verification and help work; link each
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_support_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_power)
+  - Upper: max(H_support_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Meteorological data archival service (`archive`)
 
@@ -543,6 +591,14 @@ Match completion certificate and mass reconciliation to actual manual-dismantlin
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_sonde_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sonde_treatment)
+  - Upper: max(H_sonde_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sonde_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -570,6 +626,14 @@ Reconcile actual weighed recovery, discard and operator custody records; retaine
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_sonde_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sonde_waste)
+  - Upper: max(H_sonde_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sonde_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded natural rubber sounding balloon (`balloon_waste`)
 
@@ -587,6 +651,14 @@ Reconcile actual weighed recovery, discard and operator custody records; retaine
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_balloon_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_balloon_waste)
+  - Upper: max(H_balloon_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for balloon_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -648,6 +720,7 @@ Raw collection records retain unnormalized totals for each original cohort. The 
 | calc_custody | sonde_waste; balloon_waste; sonde_treatment | Per original generating cohort: onsite close=onsite opening+new generation-dispatch; transit close=transit opening+dispatch-receipt; operator pending close=operator opening+receipt-completion; actual returns/transfers/losses separate. Verify each compartment; receipt is not completion. Old waste may receive current actual treatment with original Q and no regeneration; final completion of received material does not redispatch it. | onsite opening; transit opening; operator opening; new generation; dispatch; receipt; completion; returns/transfers/losses; original generating cohort/Q; actual/scenario version | waste and each custody compartment, and actual completed treatment input kg | `ghg-product-2011` |
 | calc_expand | eligible upstream product/service inputs | Only eligible upstream product/service cohort inputs use q_native/S times compatible supplier vector B per S. S is finite positive with matching unit/boundary. Carried V, direct emissions, waste generation and reference output make zero supplier calls. | eligible cohort native q_native; compatible supplier S; supplier vector B per S; configuration/boundary evidence | expanded cohort vector | `ghg-product-2011` |
 | calc_reference | all inventory rows | I_ref=(sum((q_native/S)*B)+sum(D_V)+direct)/Q; Q is finite positive accepted deliveries of the same original responsible cohort. Complete native allocation first; divide Q once; reference output is fixed at 1. Physical inventory amounts report on the same Q without re-expanding carried quantities. This sum is the cumulative inventory of the original cohort: retain previously finalized contributions assigned to this same Q exactly once; reconcile later incremental updates with, rather than substitute them for, that history. Do not add finalized history again when already included in a sum term. Contributions assigned to other cohorts stay outside Q. | expanded cohort vector; carried D_V; direct cohort vector; original accepted deliveries Q; matched actual/scenario replacement chain | inventory/vector per reference flow | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

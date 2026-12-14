@@ -107,6 +107,14 @@ For actual data acquisition, scanning, cleaning, deduplication, verification, sc
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_content_electricity`
 - Sources: `gsf-sci-1-1-0`; `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_content_electricity)
+  - Upper: max(H_content_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for content_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Licensed factual database compilation component (`source_content_right`)
 
@@ -165,6 +173,14 @@ Actual rights checking, preparation of licensed content snapshot/export, entitle
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_grant_electricity`
 - Sources: `gsf-sci-1-1-0`; `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_grant_electricity)
+  - Upper: max(H_grant_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for grant_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -197,6 +213,14 @@ Only a completed grant meeting all declared rights and fulfillment qualifiers. A
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_license_output`
 - Sources: `un-cpc3-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -226,6 +250,14 @@ Owned/shared hardware energy, cooling and supporting infrastructure not already 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_infra_electricity`
 - Sources: `gsf-sci-1-1-0`; `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_infra_electricity)
+  - Upper: max(H_infra_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for infra_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Rack-mounted database server (`server_asset`)
 
@@ -256,6 +288,14 @@ Specific supplier storage service when actually purchased, with replication, bac
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_cloud_storage`
 - Sources: `gsf-sci-1-1-0`; `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud_storage)
+  - Upper: max(H_cloud_storage)
+  - Unit: GB-day
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud_storage
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mains water for evaporative cooling (`cooling_water`)
 
@@ -271,6 +311,14 @@ Only actual water-cooled supporting infrastructure outside supplier-inclusive se
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_cooling_water`
 - Sources: `gsf-sci-1-1-0`; `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_water)
+  - Upper: max(H_cooling_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane refrigerant (`r134a_input`)
 
@@ -286,6 +334,14 @@ Only an actual HFC-134a circuit outside supplier-inclusive inventory. The same c
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_r134a_input`
 - Sources: `gsf-sci-1-1-0`; `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_input)
+  - Upper: max(H_r134a_input)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -317,6 +373,14 @@ Only identified HFC-134a removed irreversibly from reusable stock/circuit and tr
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_r134a_waste`
 - Sources: `un-cpc3-2025`; `gsf-sci-1-1-0`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_waste)
+  - Upper: max(H_r134a_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded rack-mounted database server (`server_waste`)
 
@@ -332,6 +396,14 @@ Only actual server retirement in included owned asset ledger. Lifetime service a
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_server_waste`
 - Sources: `gsf-sci-1-1-0`; `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_server_waste)
+  - Upper: max(H_server_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for server_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -349,6 +421,14 @@ Actual HFC-134a loss to air with species and compartment confirmed; no universal
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_r134a_air`
 - Sources: `gsf-sci-1-1-0`; `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_air)
+  - Upper: max(H_r134a_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Conditional physical carrier and delivery (`media`)
 
@@ -400,6 +480,14 @@ Only actual boxed carrier delivery; no default package mass.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_box`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_box)
+  - Upper: max(H_box)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for box
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Light-goods van transport service (`delivery_vkm`)
 
@@ -446,6 +534,14 @@ Actual failed/unused-loss carrier leaving use for waste custody; retained stock 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_usb_waste`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_usb_waste)
+  - Upper: max(H_usb_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for usb_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -471,6 +567,14 @@ Conditional fixed exemplar: an operator mechanically separates casings and shred
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_usb_treatment`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_usb_treatment)
+  - Upper: max(H_usb_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for usb_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Manual depollution and dismantling service for rack-mounted database servers (`server_treatment`)
 
@@ -486,6 +590,14 @@ Conditional fixed exemplar: an operator manually removes batteries/other documen
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_server_treatment`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_server_treatment)
+  - Upper: max(H_server_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for server_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -557,6 +669,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | `c_reservations` | hardware and supporting energy | For phase p, d_jp=integral of reserved resource_j(t) dt; K_p=integral of available resource(t) dt. Reconcile all reservations plus idle/unassigned capacity to K_p; no overlapping double reservations. Hardware fractions and operational energy fractions are distinct and use causally compatible driver units. Native GB-day storage does not become server hours without a measured mapping. | reservation telemetry; phase configurations; available capacity; all beneficiaries | conserved phase shares and remaining history | `gsf-sci-1-1-0` |
 | `c_stock` | stock and refrigerant | Stock/charge physical ledgers distinguish inherited amounts, external fresh acquisition, internal issues/unused returns/recovered returns, retained stock/charge, intact external transfers, confirmed species-specific air and irreversible waste. Reconcile the two equations in r134a_air; internal transfers cancel. Upstream original vector=prior_posted+new_postings+retained_unposted, including fresh acquisition vector in the relevant source lot. Post only attributable unposted consumption/loss once; air/waste is not a second manufacturing posting. Unexplained discrepancy remains a gap. General stock opening+receipts=issued+unused_loss+closing; water withdrawal=discharge+evaporation+storage_change with matched scope. | source lots; external/inherited stock and charge; all transfers; prior/carried/new vectors; confirmed air; external waste; retained balances; route/Q | closed native stock/circuit and conserved upstream vectors, separate emissions/waste | `un-cpc3-2025`; `gsf-sci-1-1-0` |
 | `c_fate` | waste lots | Opening stored+generated=dispatched+closing stored; operator opening custody+received=stage_completed+pending+documented transfers for the named stage. Stage-completed separated fractions remain pending downstream until terminal fate evidence. Keep all included contract future events through duty_end. For each matched event post actual vector once by replacing scenario, or delta=V_actual-V_scenario; keep other future scenario vectors and original Q unchanged. Incomplete routes remain gaps; no lifetime-capacity distribution is used. | duty_start/end; event_id; stage and terminal milestones; source responsibility/Q; R_s; matched actual/scenario; unique delta; future remaining events | full-period actual/pending/scenario event inventory with unique settlements | `un-cpc3-2025` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -143,7 +143,15 @@ process_inventory:
               collection_protocol_id: cp_intake_power
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_intake_electricity)"
+                upper: "max(H_intake_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for intake_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -179,7 +187,15 @@ process_inventory:
               collection_protocol_id: cp_transform_power
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_transform_electricity)"
+                upper: "max(H_transform_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for transform_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: server_manufacture
           role: "Rack-mounted server computer"
           name: "Rack-mounted server computer"
@@ -217,7 +233,15 @@ process_inventory:
               collection_protocol_id: cp_cloud
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cloud_compute)"
+                upper: "max(H_cloud_compute)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for cloud_compute"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: subcontract_processing
           role: "Accepted client-entrusted data compilation service"
           name: "Accepted client-entrusted data compilation service"
@@ -237,7 +261,15 @@ process_inventory:
               source_ids:
                 - un-cpc3-2025
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_subcontract_processing)"
+                upper: "max(H_subcontract_processing)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for subcontract_processing"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -273,7 +305,15 @@ process_inventory:
               collection_protocol_id: cp_quality_power
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_quality_electricity)"
+                upper: "max(H_quality_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for quality_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: desktop_manufacture
           role: "Desktop computer"
           name: "Desktop computer"
@@ -326,7 +366,15 @@ process_inventory:
               collection_protocol_id: cp_network
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_data_transmission)"
+                upper: "max(H_data_transmission)"
+                unit: "GB"
+                basis: "Per reference flow, independently screened by qa_matched_records for data_transmission"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -380,7 +428,15 @@ process_inventory:
               collection_protocol_id: cp_support_power
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_support_electricity)"
+                upper: "max(H_support_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for support_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -414,7 +470,15 @@ process_inventory:
               collection_protocol_id: cp_treatment
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_desktop_shredding)"
+                upper: "max(H_desktop_shredding)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for desktop_shredding"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -441,7 +505,15 @@ process_inventory:
               collection_protocol_id: cp_waste
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_desktop_waste)"
+                upper: "max(H_desktop_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for desktop_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         []
 allocation_rules:
@@ -470,6 +542,11 @@ allocation_rules:
     rule: "A finite contractual correction, verification, data return or deletion duty is an event register cp_followup tied to original cohort ID and Q, actual performing-process resource protocols, deadline and unique versioned settlement key. It is not a purchased support exchange or a durable lifetime share. Include actual internal work, preserve pending/scenario scope and replace only the matched unperformed remainder with incremental actuals once."
     source_ids:
       - itu-l1410-2024
+  - rule_id: qa_matched_records
+    applies_to: "Inventory rows with QA intervals"
+    rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+    source_ids:
+      - "Independent comparable records and qualified output"
 dataset_production:
   collection_protocols:
     - protocol_id: cp_service
@@ -744,7 +821,7 @@ data_sources:
     used_for: "ICT functional scenario, infrastructure/support lifecycle and allocation principles; candidate ledger/event/route requirements are author implementation requiring primary evidence. Selected clauses only, no whole-standard compliance claimed. No default factors, life or treatment recipe adopted"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d406328c80d9fc9d6c883459584a98aa7a3a66cb37e2cb2fb3884771664d571c"
+  source_sha256: "sha256:d1183967a92256cb900311c9b0f492020444c9038990ce9dc56cfc811e7d0fc2"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5151"
@@ -795,18 +872,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22267"
+    - unit_id: "normative_25880"
       family: "allocation"
       span:
         start:
-          offset: 22267
-          line: 337
+          offset: 25880
+          line: 409
           column: 1
         end:
-          offset: 27002
-          line: 347
+          offset: 31503
+          line: 420
           column: 1
-      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_order | all relevant processes | First subdivide and meter. For remaining positive shared pools use evidenced physical causation before a justified other relationship and sensitivity test; all drivers must be finite nonnegative and their denominator finite positive. Known-zero pool bypasses division; unknown pool or denominator is not zero. Allocate all failed, rework, standby and idle resources through actual responsible accepted-output cohorts. A zero-output holding account is not a final sink; missing final responsibility blocks completeness. Candidate implementation of ITU principles, not an empirical universal driver. | `itu-l1410-2024` |\n| expansion | all relevant processes | Keep native inventory quantities, supplier reference S and already expanded environmental vectors distinct. Allocate cohort-native amounts first. Only eligible unexpanded upstream product/service INPUTS call a compatible supplier once as q_native/S, with finite positive S, matched property and unit and explicit inclusions. Add direct elementary and carried cohort vectors directly, then divide by original finite positive accepted Q once. Waste generation outputs and reference output make zero supplier calls; treatment is a separate actual route input. A displayed per-reference calculation is equivalent reporting, not a second normalization. | `itu-l1410-2024` |\n| asset_and_stock | all relevant processes | For every original manufacture stage preserve original N0, finalized quantities with actual beneficiary cohort ID and Q, unique prior posting link and known quantity/vector basis, remaining unexpanded native R OR already expanded signed vector V. These portions are mutually exclusive; physical movement is nonexpandable after manufacture is posted/carried. Validate finite nonnegative N0,R,C,d, 0<=R<=N0, 0<=d<=C, reconciled original histories and finite signed V before EVERY branch. Valid d=0 draws nothing and preserves all state even C=0 with residual burden. Positive d requires C>0. Native draw D=R*d/C, R_next=R-D; carried draw D_V=V*d/C, V_next=V-D_V; both C_next=C-d. Known-zero burden bypasses division after validation and still reduces capacity for positive use. Prospective evidenced revisions change only remaining C and preserve N0, finalized history, R and V; retirement assigns residual R or V to evidenced final beneficiaries, never erases it. Do not settle a retirement branch and then reuse its asset. Physical stock opening+receipts+inbound returns=useful commissioning+process spoilage+irreversible unused loss+outbound returns+closing, on one compatible count or mass basis; include unused loss manufacture with its own eligible native or carried status, not use only. Prior manufacture posted to the reporting cohort remains in its cumulative total once, with zero new call; unknown historic beneficiary/vector makes the full total unavailable. Candidate conserved-ledger policy; no default lifetime. | `itu-l1410-2024` |\n| custody | all relevant processes | Keep waste designation/generation, storage, dispatch, receipt and completed treatment separate, preserving original generating cohort ID and original Q for old waste. For each interval onsite_close=onsite_open+new_generation-dispatch+A_site; transit_close=transit_open+dispatch-receipt+A_transit; operator_close=operator_open+receipt-completion+A_operator. Each signed adjustment is an actual measured return/transfer/loss with source/destination/direction/time and paired parent/segment IDs, exclusively base or adjustment; internal debits/credits cancel. Verify intermediate nonnegative compartments, external boundaries and explicit unknown fates, not total closure alone. Opening, returns and transfers create no new generation or manufacture. Supplier S must match actual completed input; receipt alone cannot call completed treatment. Never redispatch already received waste at final completion. Actual replaces matched forecast or posts a versioned delta once to historical Q. No lifetime waste-obligation shares; this is actual operational treatment with original responsibility. | `itu-l1410-2024` |\n| finite_event | all relevant processes | A finite contractual correction, verification, data return or deletion duty is an event register cp_followup tied to original cohort ID and Q, actual performing-process resource protocols, deadline and unique versioned settlement key. It is not a purchased support exchange or a durable lifetime share. Include actual internal work, preserve pending/scenario scope and replace only the matched unperformed remainder with incremental actuals once. | `itu-l1410-2024` |\n\n"
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_order | all relevant processes | First subdivide and meter. For remaining positive shared pools use evidenced physical causation before a justified other relationship and sensitivity test; all drivers must be finite nonnegative and their denominator finite positive. Known-zero pool bypasses division; unknown pool or denominator is not zero. Allocate all failed, rework, standby and idle resources through actual responsible accepted-output cohorts. A zero-output holding account is not a final sink; missing final responsibility blocks completeness. Candidate implementation of ITU principles, not an empirical universal driver. | `itu-l1410-2024` |\n| expansion | all relevant processes | Keep native inventory quantities, supplier reference S and already expanded environmental vectors distinct. Allocate cohort-native amounts first. Only eligible unexpanded upstream product/service INPUTS call a compatible supplier once as q_native/S, with finite positive S, matched property and unit and explicit inclusions. Add direct elementary and carried cohort vectors directly, then divide by original finite positive accepted Q once. Waste generation outputs and reference output make zero supplier calls; treatment is a separate actual route input. A displayed per-reference calculation is equivalent reporting, not a second normalization. | `itu-l1410-2024` |\n| asset_and_stock | all relevant processes | For every original manufacture stage preserve original N0, finalized quantities with actual beneficiary cohort ID and Q, unique prior posting link and known quantity/vector basis, remaining unexpanded native R OR already expanded signed vector V. These portions are mutually exclusive; physical movement is nonexpandable after manufacture is posted/carried. Validate finite nonnegative N0,R,C,d, 0<=R<=N0, 0<=d<=C, reconciled original histories and finite signed V before EVERY branch. Valid d=0 draws nothing and preserves all state even C=0 with residual burden. Positive d requires C>0. Native draw D=R*d/C, R_next=R-D; carried draw D_V=V*d/C, V_next=V-D_V; both C_next=C-d. Known-zero burden bypasses division after validation and still reduces capacity for positive use. Prospective evidenced revisions change only remaining C and preserve N0, finalized history, R and V; retirement assigns residual R or V to evidenced final beneficiaries, never erases it. Do not settle a retirement branch and then reuse its asset. Physical stock opening+receipts+inbound returns=useful commissioning+process spoilage+irreversible unused loss+outbound returns+closing, on one compatible count or mass basis; include unused loss manufacture with its own eligible native or carried status, not use only. Prior manufacture posted to the reporting cohort remains in its cumulative total once, with zero new call; unknown historic beneficiary/vector makes the full total unavailable. Candidate conserved-ledger policy; no default lifetime. | `itu-l1410-2024` |\n| custody | all relevant processes | Keep waste designation/generation, storage, dispatch, receipt and completed treatment separate, preserving original generating cohort ID and original Q for old waste. For each interval onsite_close=onsite_open+new_generation-dispatch+A_site; transit_close=transit_open+dispatch-receipt+A_transit; operator_close=operator_open+receipt-completion+A_operator. Each signed adjustment is an actual measured return/transfer/loss with source/destination/direction/time and paired parent/segment IDs, exclusively base or adjustment; internal debits/credits cancel. Verify intermediate nonnegative compartments, external boundaries and explicit unknown fates, not total closure alone. Opening, returns and transfers create no new generation or manufacture. Supplier S must match actual completed input; receipt alone cannot call completed treatment. Never redispatch already received waste at final completion. Actual replaces matched forecast or posts a versioned delta once to historical Q. No lifetime waste-obligation shares; this is actual operational treatment with original responsibility. | `itu-l1410-2024` |\n| finite_event | all relevant processes | A finite contractual correction, verification, data return or deletion duty is an event register cp_followup tied to original cohort ID and Q, actual performing-process resource protocols, deadline and unique versioned settlement key. It is not a purchased support exchange or a durable lifetime share. Include actual internal work, preserve pending/scenario scope and replace only the matched unperformed remainder with incremental actuals once. | `itu-l1410-2024` |\n| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -823,12 +900,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22267
-              line: 337
+              offset: 25880
+              line: 409
               column: 1
             end:
-              offset: 22307
-              line: 337
+              offset: 25920
+              line: 409
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -843,16 +920,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54849"
+    - unit_id: "normative_59350"
       family: "validation"
       span:
         start:
-          offset: 54849
-          line: 401
+          offset: 59350
+          line: 474
           column: 1
         end:
-          offset: 56652
-          line: 410
+          offset: 61153
+          line: 483
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| functional_validity | all relevant processes | Reject missing documented data rights and processing authorization, output acceptance, quality evidence, original cohort ID or original finite positive Q. Byte volume, row count, invoices or model predictions alone do not establish accepted function. Compare only equivalent transformations, coverage, quality, timing and duties. | `un-cpc3-2025` |\n| inventory_validity | all relevant processes | Verify one atomic exchange per card, UUID identity from direct official response and property/unit support separately, owned protocols and sources, supplier inclusions, nonoverlapping allocations, finite domains and single normalization. Unresolved UUIDs remain blank; count support cannot verify service identity. | `itu-l1410-2024` |\n| history_validity | all relevant processes | Audit original stage and prior posting chains, stock loss, all beneficiaries, capacity zero/draw zero branches, residual retirement responsibility, directional custody and incremental actual/forecast replacements. A conserved numerical subtotal cannot repair an unknown historical beneficiary or fate. Report actual incremental and cumulative cohort totals separately. | `itu-l1410-2024` |\n| coverage_validity | all relevant processes | Report checks performed, skipped, errors, uncertainty and completeness separately. No claim of full study qualification, scientific approval, current legal compliance, complete TIDAS validation or complete LCA from this starter alone. Material unmeasured routes, unknown original postings, pending obligations and downstream waste fates remain named gaps. Any avoided impact requires its own justified comparative study. | `itu-l1410-2024` |\n\n"
       headings:
@@ -871,12 +948,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54849
-              line: 401
+              offset: 59350
+              line: 474
               column: 1
             end:
-              offset: 54871
-              line: 401
+              offset: 59372
+              line: 474
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -947,119 +1024,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_order"
       identity_kind: "explicit"
-      unit_id: "normative_22267"
+      unit_id: "normative_25880"
       source_span:
         start:
-          offset: 22380
-          line: 341
+          offset: 25993
+          line: 413
           column: 1
         end:
-          offset: 23044
-          line: 341
+          offset: 26657
+          line: 413
           column: 665
     - pointer: "/allocation_rules/1"
       rule_id: "expansion"
       identity_kind: "explicit"
-      unit_id: "normative_22267"
+      unit_id: "normative_25880"
       source_span:
         start:
-          offset: 23045
-          line: 342
+          offset: 26658
+          line: 414
           column: 1
         end:
-          offset: 23752
-          line: 342
+          offset: 27365
+          line: 414
           column: 708
     - pointer: "/allocation_rules/2"
       rule_id: "asset_and_stock"
       identity_kind: "explicit"
-      unit_id: "normative_22267"
+      unit_id: "normative_25880"
       source_span:
         start:
-          offset: 23753
-          line: 343
+          offset: 27366
+          line: 415
           column: 1
         end:
-          offset: 25344
-          line: 343
+          offset: 28957
+          line: 415
           column: 1592
     - pointer: "/allocation_rules/3"
       rule_id: "custody"
       identity_kind: "explicit"
-      unit_id: "normative_22267"
+      unit_id: "normative_25880"
       source_span:
         start:
-          offset: 25345
-          line: 344
+          offset: 28958
+          line: 416
           column: 1
         end:
-          offset: 26490
-          line: 344
+          offset: 30103
+          line: 416
           column: 1146
     - pointer: "/allocation_rules/4"
       rule_id: "finite_event"
       identity_kind: "explicit"
-      unit_id: "normative_22267"
+      unit_id: "normative_25880"
       source_span:
         start:
-          offset: 26491
-          line: 345
+          offset: 30104
+          line: 417
           column: 1
         end:
-          offset: 27000
-          line: 345
+          offset: 30613
+          line: 417
           column: 510
+    - pointer: "/allocation_rules/5"
+      rule_id: "qa_matched_records"
+      identity_kind: "explicit"
+      unit_id: "normative_25880"
+      source_span:
+        start:
+          offset: 30614
+          line: 418
+          column: 1
+        end:
+          offset: 31501
+          line: 418
+          column: 888
     - pointer: "/validation_rules/0"
       rule_id: "functional_validity"
       identity_kind: "explicit"
-      unit_id: "normative_54849"
+      unit_id: "normative_59350"
       source_span:
         start:
-          offset: 54944
-          line: 405
+          offset: 59445
+          line: 478
           column: 1
         end:
-          offset: 55341
-          line: 405
+          offset: 59842
+          line: 478
           column: 398
     - pointer: "/validation_rules/1"
       rule_id: "inventory_validity"
       identity_kind: "explicit"
-      unit_id: "normative_54849"
+      unit_id: "normative_59350"
       source_span:
         start:
-          offset: 55342
-          line: 406
+          offset: 59843
+          line: 479
           column: 1
         end:
-          offset: 55725
-          line: 406
+          offset: 60226
+          line: 479
           column: 384
     - pointer: "/validation_rules/2"
       rule_id: "history_validity"
       identity_kind: "explicit"
-      unit_id: "normative_54849"
+      unit_id: "normative_59350"
       source_span:
         start:
-          offset: 55726
-          line: 407
+          offset: 60227
+          line: 480
           column: 1
         end:
-          offset: 56161
-          line: 407
+          offset: 60662
+          line: 480
           column: 436
     - pointer: "/validation_rules/3"
       rule_id: "coverage_validity"
       identity_kind: "explicit"
-      unit_id: "normative_54849"
+      unit_id: "normative_59350"
       source_span:
         start:
-          offset: 56162
-          line: 408
+          offset: 60663
+          line: 481
           column: 1
         end:
-          offset: 56650
-          line: 408
+          offset: 61151
+          line: 481
           column: 489
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1088,27 +1178,27 @@ normative_context:
           column: 141
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22267"
+      unit_id: "normative_25880"
       source_span:
         start:
-          offset: 22267
-          line: 337
+          offset: 25880
+          line: 409
           column: 1
         end:
-          offset: 22307
-          line: 337
+          offset: 25920
+          line: 409
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54849"
+      unit_id: "normative_59350"
       source_span:
         start:
-          offset: 54849
-          line: 401
+          offset: 59350
+          line: 474
           column: 1
         end:
-          offset: 54871
-          line: 401
+          offset: 59372
+          line: 474
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1117,5 +1207,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d406328c80d9fc9d6c883459584a98aa7a3a66cb37e2cb2fb3884771664d571c"
-  generated_content_sha256: "sha256:2436a26c302f7e356af7c508900881c4ed147793efa8dbfa9c17694f71bb64db"
+    sha256: "sha256:d1183967a92256cb900311c9b0f492020444c9038990ce9dc56cfc811e7d0fc2"
+  generated_content_sha256: "sha256:a362d9e69657b27a14bb05e5ba6e29ec110897739bdf7ac709852caeeb176a77"

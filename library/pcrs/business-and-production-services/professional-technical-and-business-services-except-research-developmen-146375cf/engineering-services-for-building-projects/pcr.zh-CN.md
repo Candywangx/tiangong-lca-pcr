@@ -107,6 +107,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_design_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_design_electricity)
+  - 上限：max(H_design_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 design_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂布化学浆基印刷纸（`paper_input`）
 
@@ -124,6 +132,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper_input`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_input)
+  - 上限：max(H_paper_input)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式计算机（含显示器）（`desktop_input`）
 
@@ -154,6 +170,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cloud_input`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cloud_input)
+  - 上限：max(H_cloud_input)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 cloud_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购区域热网热水供热（`heat_input`）
 
@@ -169,6 +193,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_input`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_heat_input)
+  - 上限：max(H_heat_input)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 heat_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -232,6 +264,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_test_electricity)
+  - 上限：max(H_test_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 test_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 市政管网饮用自来水（`water_input`）
 
@@ -247,6 +287,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_input`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_input)
+  - 上限：max(H_water_input)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### CEM I 硅酸盐水泥（`cement_input`）
 
@@ -307,6 +355,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lab_input`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lab_input)
+  - 上限：max(H_lab_input)
+  - 单位：test
+  - 基准：每参考流，按 qa_matched_records 独立核对 lab_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -332,6 +388,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concrete_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_concrete_waste)
+  - 上限：max(H_concrete_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 concrete_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废异丙醇清洗溶剂（`solvent_waste`）
 
@@ -347,6 +411,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solvent_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_solvent_waste)
+  - 上限：max(H_solvent_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 solvent_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -366,6 +438,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ipa_air`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ipa_air)
+  - 上限：max(H_ipa_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ipa_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：审查、交付及有限后续工作（`delivery`）
 
@@ -387,6 +467,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_followup_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_electricity)
+  - 上限：max(H_followup_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -410,6 +498,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_engineering_output`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -427,6 +523,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -450,6 +554,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_treatment)
+  - 上限：max(H_paper_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 清洁混凝土机械破碎服务（`concrete_treatment`）
 
@@ -465,6 +577,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concrete_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_concrete_treatment)
+  - 上限：max(H_concrete_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 concrete_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废异丙醇蒸馏回收服务（`solvent_treatment`）
 
@@ -480,6 +600,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solvent_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_solvent_treatment)
+  - 上限：max(H_solvent_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 solvent_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -543,6 +671,7 @@ sync_with: pcr.en-US.md
 | calc_asset_draw | desktop_input | 在任何分支前核验 N0、R、C、d 有限非负，0≤R≤N0、0≤d≤C、历史闭合且 B 各分量为有限有符号值。d=0时不除法、入账零，保留 R、B、C。d>0须 C>0：有效 R=0（原生分支）或 B 全零（结转分支）则不除法、入账零，但 C_next=C-d。其余采用 R_draw=R×d/C 或 B_draw=B×d/C 一次；R_next=R-R_draw 或 B_next=B-B_draw；C_next=C-d。原生和结转方法互为替代。核对 N0=历史原生等效入账+R；容量修订守恒剩余 R及B，绝不改写历史。零 C 且仍有负担时，正使用或提取前须有证据的修订，或进行退役结算。 | N0；历史；R；B；C；d | 守恒剩余台账 | ghg-product-2011 |
 | calc_stock_balance | paper_input; solvent_input | 扣除历史使用后的实物期初+实际收货=实际使用+不可逆未用损失+实物期末；回收转移成对记录；另核对制造阶段状态。 | 批次质量；既往消耗；状态及向量 | 实物及制造台账 | ghg-product-2011 |
 | calc_treatment_version | treatment | 同一废物份额的实际完成负担替换相应情景；旧结果保留时，按原始产生 Q 一次入账实际减旧情景的版本差额。剩余部分保持待完成，不能由接收标记完成。 | 份额；状态；完成；版本；原始Q | 实际及待完成分离 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 非单位合成闭合示例
 

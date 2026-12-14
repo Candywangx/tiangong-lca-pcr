@@ -112,6 +112,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_original`
 - 来源：`wipo-franchise-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_original_power)
+  - 上限：max(H_original_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 original_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂布办公纸（`original_paper`）
 
@@ -157,6 +165,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_original`
 - 来源：`wipo-franchise-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_acquired_format)
+  - 上限：max(H_acquired_format)
+  - 单位：completed-manual
+  - 基准：每参考流，按 qa_matched_records 独立核对 acquired_format
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：合格权利交付（`grant`）
 
@@ -178,6 +194,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_grant`
 - 来源：`wipo-licensing-2015`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_grant_power)
+  - 上限：max(H_grant_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 grant_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂布办公纸（`grant_paper`）
 
@@ -244,6 +268,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_grant`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_grant_waste_paper)
+  - 上限：max(H_grant_waste_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 grant_waste_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：合同培训、质量及持续支持（`support`）
 
@@ -265,6 +297,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_support`
 - 来源：`wipo-franchise-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_power)
+  - 上限：max(H_support_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 城际电力铁路旅客运输（`rail_visit`）
 
@@ -280,6 +320,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_support`
 - 来源：`wipo-franchise-2019`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_rail_visit)
+  - 上限：max(H_rail_visit)
+  - 单位：passenger-km
+  - 基准：每参考流，按 qa_matched_records 独立核对 rail_visit
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 远程培训视频托管服务（`cloud_support`）
 
@@ -331,6 +379,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_asset`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_battery_asset)
+  - 上限：max(H_battery_asset)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 battery_asset
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -350,6 +406,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_asset`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_nmc_waste)
+  - 上限：max(H_nmc_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 nmc_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：已核实印刷纸再制浆（`paper`）
 
@@ -371,6 +435,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_power)
+  - 上限：max(H_paper_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 纸张再制浆用淡水（`paper_water`）
 
@@ -386,6 +458,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_water)
+  - 上限：max(H_paper_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -403,6 +483,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_in)
+  - 上限：max(H_paper_in)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_in
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -422,6 +510,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pulp_out)
+  - 上限：max(H_pulp_out)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pulp_out
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 纸张再制浆供应的未用退还淡水（`paper_return`）
 
@@ -437,6 +533,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_return)
+  - 上限：max(H_paper_return)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_return
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -454,6 +558,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_sludge)
+  - 上限：max(H_paper_sludge)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_sludge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂布办公纸再制浆废水（`paper_wastewater`）
 
@@ -469,6 +581,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_wastewater)
+  - 上限：max(H_paper_wastewater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：已核实NMC电池机械预处理及硫酸浸出（`battery`）
 
@@ -490,6 +610,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_battery`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_battery_power)
+  - 上限：max(H_battery_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 battery_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 硫酸水溶液（`sulfuric_acid`）
 
@@ -505,6 +633,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_battery`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sulfuric_acid)
+  - 上限：max(H_sulfuric_acid)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sulfuric_acid
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 去离子水（`battery_water`）
 
@@ -520,6 +656,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_battery`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_battery_water)
+  - 上限：max(H_battery_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 battery_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -537,6 +681,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_battery`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_nmc_in)
+  - 上限：max(H_nmc_in)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 nmc_in
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -556,6 +708,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_battery`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_nmc_liquor)
+  - 上限：max(H_nmc_liquor)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 nmc_liquor
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -573,6 +733,14 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_battery`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_nmc_residue)
+  - 上限：max(H_nmc_residue)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 nmc_residue
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -607,6 +775,7 @@ WIPO2019加盟及2015许可文本仅提供历史商业功能背景。不据此�
 | calc_stock | 纸／墨粉／PVC | 实体批次衡算：期初+接收=消耗+不可逆损失+期末+外部退还，内部移动抵消。独立地V0=历史已记+新释放+期末结转+外部转移剩余。对实体识别的均质子批次，消耗损失单位释放其标记未记上游清单向量，保留余量。任何批内比例方程须有匹配原始已记剩余证据。不得重放先前制造H。实体提领不调用供应A/R；供应R仅用于追溯原始取得或另有证据的新接收。 | 独立批号；实体期初接收发放损失期末；原始制造清单向量；历史已记H；标记期初期末未记向量；批内组成；取得R；禁止重展开标记 | 制造负荷单次释放 | ghg-product-2011 |
 | calc_fate | 每个废物批次与义务 | 逐阶段事件保留原生范围L0、先前实际完成范围及向量、剩余范围、供应R_close和历史产生受益方Q。不得把资产剩余寿命容量用于闭合。产生+期初储存=完成+期末储存+已发未完成+其他核实去向；接收不是完成。终端完成要求实际原生向量无未分配剩余，将残余归于有证据历史责任。部分阶段独立列出真实待定未来阶段。实际替换匹配情景或只记一次事件版本差量。各排放物种须有自有实测经验证模型及原子卡；不复制CO2公式。 | 事件阶段ID；L0原生范围；先前实际完成原生向量历史；R_close；终端部分状态；历史实测电池放电kWh责任；原始Q；待定未来阶段列表；情景版本 | 实际情景待定核对 | ghg-product-2011 |
 | calc_supply | 纸、水和酸溶液供应 | 总供水A_gross为清单输入；退还、排出、留存、蒸发及循环量分别实测衡算。净耗水不是A_gross。供应退还修正须有匹配实际供应参考边界的文件冲销，不能只有实体退水。酸卡采用实测质量分数w的交付溶液kg A_sol，优先同浓度溶液参考R_sol：q=A_sol/R_sol。若R_acid改用纯酸当量kg，只有证明预期交付溶液覆盖（载水等级配制运输或明确另列非重叠供应）才可用q=A_sol×w/R_acid。载水A_sol×(1−w)仍为实体组分，绝不自动成为DI购水。只有有证据独立DI购买进入battery_water；载水覆盖缺失为缺口。 | 总供应退还排出计量；浓度；供应原生R及载水包含范围 | 原生实体衡算及不重复供应调用 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

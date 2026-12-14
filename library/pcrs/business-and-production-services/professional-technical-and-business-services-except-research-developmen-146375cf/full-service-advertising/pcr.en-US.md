@@ -115,6 +115,14 @@ Use distinct meter/time boundaries; a purchased supplier dataset already includi
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plan_power`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_plan_power)
+  - Upper: max(H_plan_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for plan_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer, configured complete system (`desktop_manufacture`)
 
@@ -174,6 +182,14 @@ Use distinct meter/time boundaries; a purchased supplier dataset already includi
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_execute_power`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_execute_power)
+  - Upper: max(H_execute_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for execute_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Finished CMYK A2 uncoated chemical-pulp-based paper advertising poster (`printed_poster`)
 
@@ -191,6 +207,14 @@ Conditional exact delivered poster exemplar; record actual grammage, dimensions,
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_poster`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_printed_poster)
+  - Upper: max(H_printed_poster)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for printed_poster
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Printed newspaper advertising insertion service (`newspaper_insertion`)
 
@@ -225,6 +249,14 @@ Separate production from transmission and do not infer electricity from seconds.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tv`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tv_spot)
+  - Upper: max(H_tv_spot)
+  - Unit: s
+  - Basis: Per reference flow, independently screened by qa_matched_records for tv_spot
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Internet display advertisement delivery service (`digital_display`)
 
@@ -259,6 +291,14 @@ Only bundled photography; record studio/location, deliverables, equipment/lighti
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_photo`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_product_photo)
+  - Upper: max(H_product_photo)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for product_photo
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -284,6 +324,14 @@ Use distinct meter/time boundaries; a purchased supplier dataset already includi
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_followup_power`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_power)
+  - Upper: max(H_followup_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer, configured complete system (`followup_desktop`)
 
@@ -322,6 +370,14 @@ Acceptance does not silently settle pending finite duties; disclose unfinished d
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_campaign`
 - Sources: un-cpc-2025, ghg-product-2011
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Stock, waste custody and treatment settlement (`settle`)
 
@@ -345,6 +401,14 @@ Scope: receiving inspection, dry mechanical size reduction and output segregatio
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_shredding)
+  - Upper: max(H_paper_shredding)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_shredding
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -366,6 +430,14 @@ Record physical destination for lost/unused sheets; unknown fate is a gap, not a
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_waste`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded CMYK printed uncoated chemical-pulp paper poster (`poster_waste`)
 
@@ -383,6 +455,14 @@ Reuse/return/archive are nonwaste custody; inked-poster treatment is not the cle
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_poster_waste`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_poster_waste)
+  - Upper: max(H_poster_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for poster_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -431,6 +511,7 @@ Raw collection records retain unnormalized totals for each original cohort. The 
 | calc_stock | paper_stock, paper_waste, printed_poster, poster_waste | Opening+receipts+unused transfers in=unused transfers out+use+irreversible_unused_loss+returns+closing; each stage native eligible amount=unexpanded use+unexpanded irreversible unused loss; carried manufacture vector follows applicable consumed/lost fraction once. Do not infer air fate.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary. | physical opening; receipts; use; unused loss; returns; closing; stage history; R or V | stage-conserved stock and manufacture | ghg-product-2011 |
 | calc_waste | paper_waste, poster_waste, paper_shredding | Onsite_close=onsite_open+new_generation-dispatch; transit_close=transit_open+dispatch-receipt; operator_close=operator_open+receipt-completion; record other returns/transfers/losses separately. Treatment calls use only compatible actual completed input; pending forecast is separately versioned and matched actual replaces forecast once, with original generating Q. Never redispatch material already received. | opening compartments; new generation; dispatch; receipt; completion; other transfers; original cohort ID; original Q; versions | separate custody, actual treatment and pending | ghg-product-2011 |
 | calc_event | cp_internal_event | For each original event key, retain prior actuals and replace only matched remaining forecast by incremental actual performing resource vectors; pending scope remains explicit until final completion. No event exchange or asset-lifetime fraction. | event key; original Q; prior actual; incremental actual; remaining forecast; resource protocol IDs | versioned actual and pending settlement | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

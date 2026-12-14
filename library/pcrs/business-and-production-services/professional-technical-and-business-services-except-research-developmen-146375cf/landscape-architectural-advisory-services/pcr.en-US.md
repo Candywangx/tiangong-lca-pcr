@@ -106,6 +106,14 @@ Desk studies, ecological records analysis, modelling, report preparation or test
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_office_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_electricity)
+  - Upper: max(H_office_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer, complete system unit (`desktop_asset`)
 
@@ -121,6 +129,14 @@ Owned reusable desktop actually supports engagement; purchased computing package
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_desktop_asset`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_desktop_asset)
+  - Upper: max(H_desktop_asset)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for desktop_asset
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated woodfree graphic paper (`paper`)
 
@@ -151,6 +167,14 @@ In-house monochrome laser printing is used; hardware and waste toner need separa
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_black_toner`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_black_toner)
+  - Upper: max(H_black_toner)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for black_toner
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -170,6 +194,14 @@ Accepted standalone landscape advice/study/report or qualified landscape expert 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_service`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -187,6 +219,14 @@ Paper discarded from actual reports, exhibits or unused paper losses.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Contracted site/ecology investigation and tests (`field`)
 
@@ -225,6 +265,14 @@ Actual contracted soil/ecology investigation uses LDPE bags.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sample_bag`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sample_bag)
+  - Upper: max(H_sample_bag)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sample_bag
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Soil pH measurement by glass electrode, laboratory service (`soil_ph_test`)
 
@@ -259,6 +307,14 @@ Used bags actually discarded; contaminated fraction needs separate actual compat
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bag_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_bag_waste)
+  - Upper: max(H_bag_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for bag_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded non-hazardous mineral soil sample (`soil_waste`)
 
@@ -274,6 +330,14 @@ Actual removed sample is discarded and classified non-hazardous; hazardous soil 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_soil_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_soil_waste)
+  - Upper: max(H_soil_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for soil_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Actual site/hearing travel and accommodation (`travel`)
 
@@ -331,6 +395,14 @@ Finite contracted corrections, hearing follow-up or actual evidence retention us
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_followup_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Managed cloud data storage service (`storage`)
 
@@ -367,6 +439,14 @@ Only verified completed hydropulping plus screening at actual operator; collecti
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_paper)
+  - Upper: max(H_treatment_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Washing and mechanical granulation treatment of accepted LDPE sampling-bag waste (`treatment_polymer`)
 
@@ -382,6 +462,14 @@ Only actual LDPE sorting/washing/mechanical granulation completion; no default y
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_polymer`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_polymer)
+  - Upper: max(H_treatment_polymer)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_polymer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Engineered inert landfill disposal of accepted non-hazardous mineral soil sample (`treatment_soil`)
 
@@ -397,6 +485,14 @@ Only authorized actual inert-landfill completed placement with compatible tested
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_soil`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_soil)
+  - Upper: max(H_treatment_soil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_soil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 No direct elementary emissions are pre-assumed for these exemplar purchased/office activities. If actual fuel combustion, habitat disturbance, chemical release or sampling discharge occurs, collect species/compartment-specific data and add separate direct rows; never infer a fate from missing stock. Direct elementary emissions and waste-generation outputs make zero supplier calls.
 
@@ -442,6 +538,7 @@ No direct elementary emissions are pre-assumed for these exemplar purchased/offi
 | cr_stock | Paper, toner and sampling-bag stock | Physical opening+purchases+returns=consumption+irreversible unused loss+closing+outward transfers with unique lot/portion IDs. Track original N0/R and mutually exclusive unexpanded eligible, previously finalized and carried-vector portions. Actual eligible consumption/loss calls compatible supplier once; previously posted manufacture stays in its historical cohort with zero new calls; carried vector posts directly once. Retain unused-loss responsibility and actual fate, not automatically air. Preserve remaining stock/vectors and all historical quantities; no reset on interperiod transfer. | N0; R; lots; receipt/issue/return/loss; stage; vectors; original cohorts | Stock reconciliation and manufacture eligibility | ghg-product-2011 |
 | cr_event | Finite follow-up and retention | Maintain nonexchange event register with duty ID, original cohort Q, finite scope/dates, performing process/protocol, version and pending/actual resource amounts. Internal work links cp_followup_electricity and actual desktop draw, not purchased support sessions. Pending scenario remains explicitly uncertain; matched actual replaces scenario once or a versioned actual-minus-scenario delta posts once. Never add actual to unchanged forecast; keep unrelated pending events. Future actual finite treatment obligations use original event/cohort, not lifetime fractions. | event; original Q; resource rows; scenario/actual version | Once-only resource settlement and pending scope | ghg-product-2011 |
 | cr_treatment | Waste generation, custody and completed route | For each historical lot retain generating cohort/Q and separate generation, stored, dispatch, custody receipt and actual completed-input mass. Receipt is not completion. Pending mass/scenario is disclosed; compatible actual route input q_native/S uses completed-input S, never received-input dataset without justified conversion. Actual replaces matched scenario or posts versioned delta once, preserving original Q and future unmatched pending mass. Treatment supplier exclusions/rejects/effluent/downstream duties require actual separate routes or explicit gaps. Actual current treatment may process previously stored historical waste: retain that lot's original generating cohort/Q, and replace its matched scenario or post a versioned delta once. Do not transfer its responsibility to unrelated current output. Treatment service quantities and responsibility must not be redistributed through asset lifetime or manufacture shares; no default yields, credits or unspecified disposal. | waste lot; original Q; staged masses; route; S; versions; outputs/fates | Historical responsibility and actual/pending route inventory | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -150,7 +150,15 @@ process_inventory:
               collection_protocol_id: cp_original
               source_ids:
                 - gsf-sci-1-1
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_creation_electricity)"
+                upper: "max(H_creation_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for creation_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: development_service
           role: "Software release development service"
           name: "Software release development service"
@@ -224,7 +232,15 @@ process_inventory:
               collection_protocol_id: cp_grant
               source_ids:
                 - gsf-sci-1-1
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_grant_electricity)"
+                upper: "max(H_grant_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for grant_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: hosting_service
           role: "Software license fulfillment hosting service"
           name: "Software license fulfillment hosting service"
@@ -281,7 +297,15 @@ process_inventory:
               collection_protocol_id: cp_grant
               source_ids:
                 - unsd-cpc3-73311
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paper_certificate)"
+                upper: "max(H_paper_certificate)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paper_certificate"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -373,7 +397,15 @@ process_inventory:
               collection_protocol_id: cp_infrastructure
               source_ids:
                 - gsf-sci-1-1
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_infrastructure_electricity)"
+                upper: "max(H_infrastructure_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for infrastructure_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -426,7 +458,15 @@ process_inventory:
               collection_protocol_id: cp_fate
               source_ids:
                 - gsf-sci-1-1
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_notebook_treatment)"
+                upper: "max(H_notebook_treatment)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for notebook_treatment"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -453,7 +493,15 @@ process_inventory:
               collection_protocol_id: cp_fate
               source_ids:
                 - unsd-cpc3-73311
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_usb_waste)"
+                upper: "max(H_usb_waste)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for usb_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: notebook_waste
           role: "Waste notebook computer"
           name: "Waste notebook computer"
@@ -472,7 +520,15 @@ process_inventory:
               collection_protocol_id: cp_fate
               source_ids:
                 - gsf-sci-1-1
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_notebook_waste)"
+                upper: "max(H_notebook_waste)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for notebook_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         []
 allocation_rules:
@@ -672,6 +728,13 @@ dataset_production:
       output: "full-term treatment events, actual completion, pending and one replacement/delta record"
       source_ids:
         - gsf-sci-1-1
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "all inventory rows"
@@ -729,7 +792,7 @@ data_sources:
     used_for: "Software operational GHG, reserved energy, supporting systems, hardware time/resource shares and compatible functional units. Not licensing scope or all-impact methodology authority; examples and linked unread standards are not adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:553a3a2cde66624c11aff571d0581cbf48922f82b9a1f6eff94d4188e361c0f5"
+  source_sha256: "sha256:c55098cf3ee651a86b6a625df3539f44c632a070267f10ff4652d7507db043ab"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5442"
@@ -780,16 +843,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26437"
+    - unit_id: "normative_29251"
       family: "allocation"
       span:
         start:
-          offset: 26437
-          line: 425
+          offset: 29251
+          line: 481
           column: 1
         end:
-          offset: 29444
-          line: 434
+          offset: 32258
+          line: 490
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_creation | original | First subdivide dedicated work and update vintages. For each shared original vector B0, record all beneficiaries: grants, direct products/end-user channels, internal use, failed/abandoned products and residual future scope. Evidence-based causal fractions sum to one including residual; royalties/revenue and arbitrary per-user time are not automatic drivers. An unlimited legal right has no inferred finite physical lifetime capacity. | unsd-cpc3-73311; gsf-sci-1-1 |\n| a_history | original | Maintain immutable original B0, posted history P and remaining B_rem with B0 = P + B_rem. New beneficiaries use remaining share with justified prospective revisions; prior grants are not silently restated. Each update has its own vector and matched beneficiaries. At abandonment/expiry post residual to the documented responsible cohort or report unallocated residual; never erase it. | gsf-sci-1-1 |\n| a_infrastructure | infrastructure | Allocate operation pools by measured/reserved resource-time or a validated causal driver with compatible service/quality. All creation, license, direct-sale, external and failed/idle beneficiaries are included. For owned hardware separate its fixed original N0/R_asset and burden from phase capacity/history; remaining burden is allocated over evidenced remaining capacity. Revise only remaining phases, conserve posted plus remaining, and post retirement residual once. For each native hardware or supporting-energy portion, record exactly one first-stage route: an original/update vintage, a current fulfillment-duty cohort, or other/residual use. A creation-vintage portion transfers once into that vintage native-component ledger under cp_original, then creation_share allocates it among that vintage beneficiaries; it must not also be posted directly by infrastructure to grants. Duty portions use the matched duty cohort and Q directly. Apply normalize_once only after the final beneficiary selection. SCI hardware time/resource share is bounded GHG support, not authority for software-right lifetime amortization. | gsf-sci-1-1 |\n| a_treatment | fate | Current treatment is linked to actual generating responsibility, not automatically distributed over hardware life. This method authorizes event-based treatment accounting only, not lifetime-capacity amortization of treatment obligations. Actual future treatment duties included in the grant remain within the full-term responsibility: model or retain them as pending events with the original generating cohort and Q, then settle actual completion by one scenario replacement or delta. R_treat is only the supplier native reference quantity for the matched treatment service; it is never remaining obligation capacity or manufacturing capacity. Recovery credits require compatible documented substitution and system boundary, not assumed universal recycling. | gsf-sci-1-1 |\n\n"
       headings:
@@ -808,12 +871,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26437
-              line: 425
+              offset: 29251
+              line: 481
               column: 1
             end:
-              offset: 26477
-              line: 425
+              offset: 29291
+              line: 481
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -828,16 +891,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53607"
+    - unit_id: "normative_57309"
       family: "validation"
       span:
         start:
-          offset: 53607
-          line: 478
+          offset: 57309
+          line: 535
           column: 1
         end:
-          offset: 54843
-          line: 487
+          offset: 58545
+          line: 544
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | grant_out | Reject ordinary end-user/SaaS substitutions, heterogeneous grant pooling, missing rights qualifiers and grants that omit included future duties. | unsd-cpc3-73311 |\n| v_balance | all inventory rows | Require Q > 0, supplier-native units/reference R_s > 0, exactly-once expansion and normalization; reconcile original/update vectors, stock balances, hardware phase capacity and beneficiary shares including failed/idle use and retirement residual. | gsf-sci-1-1 |\n| v_identity | all inventory rows | Blank identities or unsupported supplier lifecycle stages require review and forbid claims of fully verified exchange coverage. Count-property support never establishes a commercial service identity. | unsd-cpc3-73311 |\n| v_fate | fate | Reconcile opening stock + generated = completed + closing stored + other evidenced exits; dispatch/receipt alone are not completion. Verify generating Q, one scenario replacement/delta, chemistry/route and all pending scope. Never derive non-CO2 species from a CO2 equation; add measured/species-specific model and atomic row for each actual elementary emission. | gsf-sci-1-1 |\n\n"
       headings:
@@ -856,12 +919,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53607
-              line: 478
+              offset: 57309
+              line: 535
               column: 1
             end:
-              offset: 53629
-              line: 478
+              offset: 57331
+              line: 535
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -945,106 +1008,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_creation"
       identity_kind: "explicit"
-      unit_id: "normative_26437"
+      unit_id: "normative_29251"
       source_span:
         start:
-          offset: 26550
-          line: 429
+          offset: 29364
+          line: 485
           column: 1
         end:
-          offset: 27044
-          line: 429
+          offset: 29858
+          line: 485
           column: 495
     - pointer: "/allocation_rules/1"
       rule_id: "a_history"
       identity_kind: "explicit"
-      unit_id: "normative_26437"
+      unit_id: "normative_29251"
       source_span:
         start:
-          offset: 27045
-          line: 430
+          offset: 29859
+          line: 486
           column: 1
         end:
-          offset: 27470
-          line: 430
+          offset: 30284
+          line: 486
           column: 426
     - pointer: "/allocation_rules/2"
       rule_id: "a_infrastructure"
       identity_kind: "explicit"
-      unit_id: "normative_26437"
+      unit_id: "normative_29251"
       source_span:
         start:
-          offset: 27471
-          line: 431
+          offset: 30285
+          line: 487
           column: 1
         end:
-          offset: 28645
-          line: 431
+          offset: 31459
+          line: 487
           column: 1175
     - pointer: "/allocation_rules/3"
       rule_id: "a_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_26437"
+      unit_id: "normative_29251"
       source_span:
         start:
-          offset: 28646
-          line: 432
+          offset: 31460
+          line: 488
           column: 1
         end:
-          offset: 29442
-          line: 432
+          offset: 32256
+          line: 488
           column: 797
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_53607"
+      unit_id: "normative_57309"
       source_span:
         start:
-          offset: 53702
-          line: 482
+          offset: 57404
+          line: 539
           column: 1
         end:
-          offset: 53890
-          line: 482
+          offset: 57592
+          line: 539
           column: 189
     - pointer: "/validation_rules/1"
       rule_id: "v_balance"
       identity_kind: "explicit"
-      unit_id: "normative_53607"
+      unit_id: "normative_57309"
       source_span:
         start:
-          offset: 53891
-          line: 483
+          offset: 57593
+          line: 540
           column: 1
         end:
-          offset: 54188
-          line: 483
+          offset: 57890
+          line: 540
           column: 298
     - pointer: "/validation_rules/2"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_53607"
+      unit_id: "normative_57309"
       source_span:
         start:
-          offset: 54189
-          line: 484
+          offset: 57891
+          line: 541
           column: 1
         end:
-          offset: 54444
-          line: 484
+          offset: 58146
+          line: 541
           column: 256
     - pointer: "/validation_rules/3"
       rule_id: "v_fate"
       identity_kind: "explicit"
-      unit_id: "normative_53607"
+      unit_id: "normative_57309"
       source_span:
         start:
-          offset: 54445
-          line: 485
+          offset: 58147
+          line: 542
           column: 1
         end:
-          offset: 54841
-          line: 485
+          offset: 58543
+          line: 542
           column: 397
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1073,27 +1136,27 @@ normative_context:
           column: 156
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26437"
+      unit_id: "normative_29251"
       source_span:
         start:
-          offset: 26437
-          line: 425
+          offset: 29251
+          line: 481
           column: 1
         end:
-          offset: 26477
-          line: 425
+          offset: 29291
+          line: 481
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53607"
+      unit_id: "normative_57309"
       source_span:
         start:
-          offset: 53607
-          line: 478
+          offset: 57309
+          line: 535
           column: 1
         end:
-          offset: 53629
-          line: 478
+          offset: 57331
+          line: 535
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1102,5 +1165,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:553a3a2cde66624c11aff571d0581cbf48922f82b9a1f6eff94d4188e361c0f5"
-  generated_content_sha256: "sha256:718ed243bcb4222b7915c2199f69d93ba1885984f5c6f81ded4b7d044230bf82"
+    sha256: "sha256:c55098cf3ee651a86b6a625df3539f44c632a070267f10ff4652d7507db043ab"
+  generated_content_sha256: "sha256:9b4eabfd76747087f3b389635ab9709dc522f401149d9068052cd5f2ed25363e"

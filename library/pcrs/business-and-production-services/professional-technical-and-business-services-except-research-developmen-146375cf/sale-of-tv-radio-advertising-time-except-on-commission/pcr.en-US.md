@@ -112,6 +112,14 @@ Meter or measured power-time electricity of contracting/traffic computers and se
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_sales_power`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sales_electricity)
+  - Upper: max(H_sales_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for sales_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Technical ingest and advertising playout (`playout`)
 
@@ -135,6 +143,14 @@ Meter actual ingest, checking, ad insertion and playout electricity including al
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_playout_power`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_playout_electricity)
+  - Upper: max(H_playout_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for playout_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -154,6 +170,14 @@ Meter actual ingest, checking, ad insertion and playout electricity including al
 - Evidence kind: `source_rule`
 - Collection protocol: `cp_delivery`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Actual advertising signal transmission (`transmission`)
 
@@ -344,6 +368,14 @@ Record net unprinted paper consumed plus irreversible unused loss by original ma
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_paper)
+  - Upper: max(H_office_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Finite internal air-check and correction (`followup`)
 
@@ -367,6 +399,14 @@ Measure only actually performed finite internal air-check/correction/reporting e
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_followup_power`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Waste custody and actual route completion (`waste`)
 
@@ -388,6 +428,14 @@ Conditional actual completed-input kg only. Route includes operator acceptance, 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_shredding`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_shredding)
+  - Upper: max(H_paper_shredding)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_shredding
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Manual dismantling service for discarded complete desktop workstation (`desktop_dismantling`)
 
@@ -403,6 +451,14 @@ Conditional actual completed-input kg at a qualified operator. Includes manual s
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_desktop_dismantling`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_desktop_dismantling)
+  - Upper: max(H_desktop_dismantling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for desktop_dismantling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -422,6 +478,14 @@ Newly waste-designated net unprinted paper only; record original generating coho
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded complete desktop workstation (`desktop_waste`)
 
@@ -437,6 +501,14 @@ Only actual discard measured gross equipment kg at the same serial/configuration
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_desktop_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_desktop_waste)
+  - Upper: max(H_desktop_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for desktop_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -485,6 +557,7 @@ Raw collection records retain unnormalized totals for each original cohort. The 
 | stock_once | office_paper | Physical closing = opening + receipts + inward transfers - consumed - irreversible unused loss - returns - outward transfers. Opening excludes historically consumed material. By original manufacturing stage split consumed plus loss into finalized, eligible native or carried portions, never both native and carried. Expand native consumed+loss once; post the matched carried vector once; finalized manufacture adds zero new manufacture. Preserve remaining physical stock and manufacture ledger, loss/fate separately. | opening; receipts; transfers; consumption; unused loss; closing; original manufacture states | Eligible stock input and reconciled remaining states | `ghg-product-2011` |
 | custody_balance | paper_waste; desktop_waste; paper_shredding; desktop_dismantling | For each original cohort ID/Q and compatible waste batch kg, base equations are O_close=O_open+G-D+A_O; T_close=T_open+D-Rc+A_T; P_close=P_open+Rc-F+A_P, where O is onsite, T is transit, P is operator-pending, G is new designation, D is base forward dispatch, Rc is base forward receipt and F is actual completed-input treatment. Define A_c=sum(sigma_c,e*m_e) only over adjustment legs e: measured finite nonnegative m_e, sigma=-1 for source c, +1 for destination c, otherwise 0. Each leg has one exclusive base or adjustment classification and cannot enter both; G and F require their own designation/completion proof. Departures and arrivals use distinct linked parent/segment IDs: a return P->T debits P/credits T at departure; its later T->O arrival debits T/credits O, including split arrivals. Match identity, original ID/Q and mass basis, retain unmatched transit, and prevent duplicate parent/segment postings. Internal legs conserve O+T+P; measured external legs debit/credit an explicit external ledger, with actual or unknown fate disclosed, never presumed air. Unknown quantities cannot close a balance. Validate all physical values and every chronological intermediate balance as finite nonnegative before posting. Movements/returns/losses create no automatic manufacture, new waste or completed treatment. Only independently evidenced F uses compatible completed-input supplier S; actual F increments replace matched scenario increments once and never redispatch already received material. | original cohort ID and Q; opening compartments; new designation G; exclusive base dispatch D and receipt Rc; actual completed input F; paired adjustment parent and segment IDs; measured movement kg and source/destination; direction/time and classification nonoverlap; chronological balances and external fate ledger | Three custody closings and actual treatment input | `ghg-product-2011` |
 | final_once | all inventory rows | Allocate native eligible quantities and direct/carried vectors to original cohort first; expand compatible upstream inputs by q_native/S; add direct and carried cohort vectors; divide total cohort vector by finite positive original Q exactly once. Per-reference arithmetic is an equivalent display, never another normalization. The reference output remains 1 Item(s). Resolve every failure/idle/zero-output responsibility before complete reporting. Report the newly posted represented subtotal separately from deduplicated historical postings assigned to that same original cohort. Cumulative cohort vector = historical matching cohort vector + new cohort vector, each posting once; reconstruct any stored per-reference historical value using its original Q once before the single final reporting division. Do not re-expand finalized manufacture. Unknown historical beneficiary, original Q, posting link or vector blocks the full cumulative total; an incremental subtotal is not that total. | original cohort ID; original Q; allocated native inputs; supplier S; direct vectors; carried vectors; historical finalized posting chain and normalization basis | Vector per reference flow | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

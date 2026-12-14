@@ -260,6 +260,14 @@ Store, booking, fitting and responsible storage electricity; separate from clean
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_operation_electricity)
+  - Upper: max(H_operation_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for operation_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -310,6 +318,14 @@ Actual washing, drying, pressing, solvent recovery or accessory/footwear device;
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_clean`
 - Sources: `jrc-textiles-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_clean_electricity)
+  - Upper: max(H_clean_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for clean_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water (`clean_water`)
 
@@ -330,6 +346,14 @@ Actual wet cleaning or solvent-process cooling where consumed; do not assume wet
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_clean`
 - Sources: `jrc-textiles-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_clean_water)
+  - Upper: max(H_clean_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for clean_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased saturated steam (`clean_steam`)
 
@@ -350,6 +374,14 @@ Actual purchased steam only; boiler fuel/stack emissions are not also counted in
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_clean`
 - Sources: `jrc-textiles-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_clean_steam)
+  - Upper: max(H_clean_steam)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for clean_steam
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sodium carbonate (`clean_sodium_carbonate`)
 
@@ -451,6 +483,14 @@ Actual aqueous discharge; identify sewer/on-site collector and transferred mass;
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_clean`
 - Sources: `jrc-textiles-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wet_effluent)
+  - Upper: max(H_wet_effluent)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for wet_effluent
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tetrachloroethylene-containing distillation residue (`pce_residue`)
 
@@ -471,6 +511,14 @@ Only actual solvent distillation route; do not infer incineration from the resid
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_clean`
 - Sources: `epa-ap42-dryclean`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pce_residue)
+  - Upper: max(H_pce_residue)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pce_residue
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent tetrachloroethylene solvent cartridge filter (`pce_filter`)
 
@@ -491,6 +539,14 @@ Only actual cartridge filter replacement, separate from distillation residue.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_clean`
 - Sources: `epa-ap42-dryclean`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pce_filter)
+  - Upper: max(H_pce_filter)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pce_filter
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -513,6 +569,14 @@ Only actual PCE emissions; unresolved solvent deficit is an explicit gap, not au
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_clean`
 - Sources: `epa-ap42-dryclean`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pce_air)
+  - Upper: max(H_pce_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pce_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Actual repair and restoration (`p_repair`)
 
@@ -579,6 +643,14 @@ Only actual matching repair and SDS/component identity; different metals, hair f
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_repair`
 - Sources: `jrc-footwear-2015`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_repair_adhesive)
+  - Upper: max(H_repair_adhesive)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for repair_adhesive
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -709,6 +781,14 @@ Only confirmed municipal receipt and completed treatment with compatible supplie
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_aqueous_treatment)
+  - Upper: max(H_aqueous_treatment)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for aqueous_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hazardous-waste incineration service for tetrachloroethylene distillation residue (`pce_incineration`)
 
@@ -728,6 +808,14 @@ Only operator manifest, chemistry and completion prove this exact permitted tech
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pce_incineration)
+  - Upper: max(H_pce_incineration)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pce_incineration
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -752,6 +840,14 @@ Only actual irreversible retirement; resale/reuse transfer is a product-state tr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end`
 - Sources: `jrc-textiles-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_cotton_dress)
+  - Upper: max(H_retired_cotton_dress)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_cotton_dress
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded polyester knitted theatrical costume (`retired_polyester_costume`)
 
@@ -772,6 +868,14 @@ Only actual irreversible retirement; resale/reuse transfer is a product-state tr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end`
 - Sources: `jrc-textiles-2017`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_polyester_costume)
+  - Upper: max(H_retired_polyester_costume)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_polyester_costume
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded leather-upper footwear pair with rubber outsoles (`retired_leather_shoes`)
 
@@ -792,6 +896,14 @@ Only actual irreversible retirement; resale/reuse transfer is a product-state tr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end`
 - Sources: `jrc-footwear-2015`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_leather_shoes)
+  - Upper: max(H_retired_leather_shoes)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_leather_shoes
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded brass costume necklace (`retired_brass_necklace`)
 
@@ -811,6 +923,14 @@ Only actual irreversible retirement; resale/reuse transfer is a product-state tr
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_brass_necklace)
+  - Upper: max(H_retired_brass_necklace)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_brass_necklace
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded acrylic-fibre wig (`retired_acrylic_wig`)
 
@@ -830,6 +950,14 @@ Only actual irreversible retirement; resale/reuse transfer is a product-state tr
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_acrylic_wig)
+  - Upper: max(H_retired_acrylic_wig)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_acrylic_wig
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded wool felt hat (`retired_wool_hat`)
 
@@ -849,6 +977,14 @@ Only actual irreversible retirement; resale/reuse transfer is a product-state tr
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_wool_hat)
+  - Upper: max(H_retired_wool_hat)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_wool_hat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -892,6 +1028,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | obligation_phase | independently evidenced durable treatment obligation only | B_o=L0*f_o*d_o/C_o; preserve original native L0 and supplier R_o, original beneficiaries, prior/phase postings and remaining capacity; remainder=L0*f_o-sum(B_o_phase). No lifetime fraction is inferred from current treatment invoices; settlement follows treatment_completion and original allocated beneficiaries. | L0; f_o; d_o; C_o; R_o; cp_end | native durable obligation B_o |  |
 | expand_native | all supplier-linked native inventory | V_attributed=B/R*V for finite R>0 in exactly compatible native unit and scope; if supplied as an already expanded carried vector use its attributed amount directly without a second native expansion. | B; supplier R; supplier V; boundary receipt | attributed environmental exchange vector |  |
 | normalize_once | all inventory rows | v=V_attributed/Q for finite Q>0 completed qualified events of one stratum and D. Retain native B per reference flow as B/Q where needed for exchange audit; do not divide a vector already per event again. Delayed waste uses original Q_g, not current-period Q. | V_attributed; native B; Q or Q_g; owning protocol | per reference flow native exchange and vector separately |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Synthetic conservation example (not empirical values)
 

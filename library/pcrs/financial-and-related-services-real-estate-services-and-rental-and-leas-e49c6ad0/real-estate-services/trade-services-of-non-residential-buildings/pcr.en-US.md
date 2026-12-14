@@ -194,6 +194,14 @@ Conditional actual product; other coating chemistries need their own atomic card
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_prepare`
 - Sources: `ghg-product-2011`, `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paint)
+  - Upper: max(H_paint)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paint
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -244,6 +252,14 @@ Actual seller preparation/demolition waste not already in supplier; one downstre
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_prepare`
 - Sources: `ghg-product-2011`, `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_concrete)
+  - Upper: max(H_waste_concrete)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_concrete
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -272,6 +288,14 @@ Provider and voltage are unspecified identity fields, not permission to use an a
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_meter`
 - Sources: `ghg-product-2011`, `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity)
+  - Upper: max(H_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Natural gas (`natural_gas`)
 
@@ -292,6 +316,14 @@ Conditional heating/commissioning fuel; upstream supply includes losses and wast
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel`
 - Sources: `ghg-product-2011`, `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_natural_gas)
+  - Upper: max(H_natural_gas)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for natural_gas
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water (`water`)
 
@@ -312,6 +344,14 @@ Include actual holding/preparation/trading premises water; no universal wastewat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_meter`
 - Sources: `ghg-product-2011`, `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water)
+  - Upper: max(H_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane (`r134a`)
 
@@ -382,6 +422,14 @@ Treatment expands once at named receiver; no automatic equivalence with tap-wate
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_hold`
 - Sources: `ghg-product-2011`, `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastewater)
+  - Upper: max(H_wastewater)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste 1,1,1,2-tetrafluoroethane for treatment (`waste_r134a`)
 
@@ -402,6 +450,14 @@ Do not model the same recovered gas as air emission, reused input and waste disp
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `ghg-product-2011`, `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_r134a)
+  - Upper: max(H_waste_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -424,6 +480,14 @@ Conditional combustion; retained embodied carbon is not current exhaust. Add oth
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel`
 - Sources: `ghg-product-2011`, `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co2_air)
+  - Upper: max(H_co2_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co2_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Methane, fossil, to air (`methane_air`)
 
@@ -444,6 +508,14 @@ Conditional actual leakage or exhaust methane; amount evidence and uncertainty r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel`
 - Sources: `ghg-product-2011`, `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_methane_air)
+  - Upper: max(H_methane_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for methane_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane, to air (`r134a_air`)
 
@@ -464,6 +536,14 @@ Recovered gas sent to storage/treatment is not an air emission.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `ghg-product-2011`, `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_air)
+  - Upper: max(H_r134a_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Marketing, due diligence and closing support (`trade`)
 
@@ -590,6 +670,14 @@ Conditional actual bus trips; different modes or owned-car vehicle-km need speci
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_trip`
 - Sources: `ghg-product-2011`, `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_bus_travel)
+  - Upper: max(H_bus_travel)
+  - Unit: passenger*km
+  - Basis: Per reference flow, independently screened by qa_matched_records for bus_travel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -636,6 +724,14 @@ This exact output row is the reference object; all substantive qualifiers apply.
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_completion`
 - Sources: `ghg-product-2011`, `rics-wlca-2024`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -690,6 +786,7 @@ Collection-output contract: Amount rule states the final exchange quantity at th
 | calc_digital | cloud_cpu; cloud_storage; cloud_network | B_cpu=integral provisioned vCPU*dt_s/3600; busy and idle partition provisioned rather than add. B_storage=integral provisioned bytes/10^9*dt_s/3600, with replicas/used included only once according to actual supplier basis. B_network=distinct transmitted bytes/10^9; GiB converts with2^30/10^9. Respect exact calendar billing endpoints. A reservation in bandwidth*time is a separate native product with matching supplier R; zero traffic does not cancel real reserved capacity, and price discount is not reservation. Attribute once unless already allocated; retain provider idle/other beneficiary capacity in denominator. Apply calc_stage then post-Q calc_vector. | cp_digital; raw timestamps; capacity/bytes; allocation flags; source R/unit | Separate native vCPU*h, GB*h, GB B before Q | ghg-product-2011 |
 | calc_trip | bus_travel | For source passenger-km, B_bus=sum passenger-km*sale-purpose share once; source already person-attributed bypasses occupancy. For source vehicle-km, use an explicitly documented conversion consistent with passenger transport dataset occupancy/reference before matching passenger-km; owned vehicle inventory remains vehicle-km or fuel-based with its own row. Never multiply/divide passenger-km by occupancy again or double count fuel in purchased transport. Include incremental necessary participant journeys and failed visits; excluded counterfactual activity needs evidence. Apply calc_stage. | cp_trip; source distance type; purpose; occupancy/reference; supplier coverage | Native actual passenger-distance B or separately modelled vehicle-distance | ghg-product-2011 |
 | calc_land | land_transform; land_occupation | Transformation B is actual changed m2, with from/to flows and prior source coverage traced; a title sale does not create transformation. Occupation B=sum actual category-specific attributable area_m2*clipped elapsed seconds/seconds_in_that_calendar_year, splitting at each year boundary. Include vacant held associated land when still physically occupied; subdivision includes all rights and shared site areas once. Source-contained land/site work is not added again. Agricultural/forest production and future buyer occupation remain separate declared functions. No characterization factor, carbon-stock effect or biodiversity result follows from area alone. Apply calc_stage. | cp_land_prepare; cp_land_hold; original maps; actual use/change; all rights; calendar endpoints; source scope | Separate native transformation m2 and occupation m2*year B, no implied impact factors | rics-wlca-2024; ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 These ledger equations, stage ownership and unposted-inheritance convention are explicit PCR method design. Sources support the functional/boundary/allocation principles and do not prescribe these exact numerical equations. Complex algebra remains subject to manual review.
 

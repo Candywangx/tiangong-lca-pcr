@@ -265,6 +265,14 @@ Metered and attributable electricity through energy_convert, native_attribution 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operations`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity)
+  - Upper: max(H_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Natural gas, supplied at point of use (`natural_gas`)
 
@@ -285,6 +293,14 @@ Where landlord-controlled fuel use occurs: retain physical consumed/removed fuel
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operations`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_natural_gas)
+  - Upper: max(H_natural_gas)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for natural_gas
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### District hot-water heat supply (`district_heat`)
 
@@ -305,6 +321,14 @@ Where purchased heat supplies promised conditions: meter thermal energy through 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operations`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_district_heat)
+  - Upper: max(H_district_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for district_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Potable tap water (`tap_water`)
 
@@ -325,6 +349,14 @@ Where used in the rental boundary: meter withdrawals and submeter tenant uses th
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operations`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tap_water)
+  - Upper: max(H_tap_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for tap_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Non-residential building cleaning service (`cleaning`)
 
@@ -345,6 +377,14 @@ Where purchased: record actually cleaned area per visit and positive supplier re
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_suppliers`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cleaning)
+  - Upper: max(H_cleaning)
+  - Unit: m2
+  - Basis: Per reference flow, independently screened by qa_matched_records for cleaning
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Non-residential property management service (`management`)
 
@@ -365,6 +405,14 @@ Where bought: supplier service with exact property extent and interval via suppl
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_suppliers`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_management)
+  - Upper: max(H_management)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for management
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Water-based acrylic wall paint (`paint`)
 
@@ -385,6 +433,14 @@ Where own maintenance uses this paint: unposted used plus irreversible damaged c
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_materials`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paint)
+  - Upper: max(H_paint)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paint
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane, refrigerant R134a (`r134a`)
 
@@ -451,6 +507,14 @@ Where own combustion occurs: actual net fossil exhaust via fuel_balance and norm
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operations`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fossil_co2)
+  - Upper: max(H_fossil_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fossil_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane, to air (`r134a_air`)
 
@@ -497,6 +561,14 @@ Measured dispatch or justified wastewater balance through waste_dispatch, native
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastewater)
+  - Upper: max(H_wastewater)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste concrete from property repairs (`concrete_waste`)
 
@@ -517,6 +589,14 @@ Where generated and dispatched: actual weighed waste_dispatch, native_attributio
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_concrete_waste)
+  - Upper: max(H_concrete_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for concrete_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste water-based acrylic paint (`paint_waste`)
 
@@ -537,6 +617,14 @@ Where dispatched: actual weighed waste_dispatch and normalize_once; reconcile un
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paint_waste)
+  - Upper: max(H_paint_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paint_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R134a for external treatment (`recovered_r134a`)
 
@@ -557,6 +645,14 @@ External reusable R134a recovery only, disjoint from irrecoverable non-emitted r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_recovery_closure`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_recovered_r134a)
+  - Upper: max(H_recovered_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for recovered_r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded R134a, non-emitted (`r134a_discard`)
 
@@ -577,6 +673,14 @@ Conditional on actual occurrence; keep source lot, disposition and upstream post
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_discard)
+  - Upper: max(H_r134a_discard)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_discard
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ## 7. Allocation and Co-product Handling
@@ -621,6 +725,7 @@ Collection-output contract: Amount rule states the final exchange quantity at th
 | refrigerant_balance | r134a, r134a_air, recovered_r134a, r134a_discard | Maintain three disjoint mass boundaries with paired transfer IDs and lot posting status. Installed I: opening_I + new_charge + recovered_charge + equipment_in = closing_I + recovery_to_S + equipment_out + air_I + nonemitted_discard_I. Unused cylinder U: opening_U + external_receipts + transfer_in = closing_U + charge_to_I + unused_returns + transfer_out + air_U + nonemitted_discard_U. Recovered stock S: opening_S + recovery_from_I + transfer_in = closing_S + recovered_charge_to_I + external_recovery + transfer_out + air_S + nonemitted_discard_S. Direct external charges enter I once and bypass U; internal transfers cancel and never create new manufacture. Each air/discard quantity must be evidenced; unexplained balance residual remains unresolved, not inferred leakage. Atmospheric E = air_I + air_U + air_S, attributed once. New upstream supply U_new = previously unposted first charge/use + attributable evidenced irreversible air loss and non-emitted discard of previously unposted stock. These child dispositions are disjoint; previously posted charge/recovered gas carries its existing vector H, not new manufacture. Preserve quantity, original vector and posted/unposted state through unused returns, closing stock and transfers; unknown history blocks completeness. External reusable recovery and non-emitted irrecoverable discard are distinct waste-route quantities, never air. Attribute native quantities once, normalize once, and expand owned treatment once only after route and actual treatment evidence; retain pending treatment as a separate replaceable scenario/gap. | cp_refrigerant; I/U/S masses; paired transfers; posting-state vectors; actual/pending treatment | New U_new, conserved H, total evidenced air E, disjoint recovery/discard and unresolved residual | rics-wlca-2024 |
 | refrigerant_disposal | r134a_discard | For the originating dispatch cohort reconcile pending_open + dispatch + transfers_in = actual_treated + pending_close + transfers_out. Native dispatch and actually treated T are distinct. Owned treatment contributes (T/Q)/R_t*V_t once, with positive compatible kg reference R_t and documented destruction route/stage scope; do not also expand dispatch or supplier-contained treatment. Add this vector once to the final inventory. Pending portions remain a gap or separately labelled scenario replaced by the matching actual record. New/previously posted upstream burden follows refrigerant_balance independently of waste treatment. | cp_refrigerant; cp_waste; T; Q; R_t; V_t | Disjoint actual treatment vector and pending ledger | rics-wlca-2024 |
 | waste_dispatch | wastewater, concrete_waste, paint_waste, recovered_r134a | Use measured dispatched mass/volume as native C_dispatch; generation+opening storage-closing storage reconciles it but is not posted again. After native_attribution obtain B_dispatch for the service stratum; normalize_once produces b_dispatch=B_dispatch/Q exactly once. Partition b_dispatch into disjoint destination/status quantities b_t, with sum b_t=b_dispatch for complete downstream coverage. Match actual treated quantities to their dispatch cohort; distinguish generation, dispatch, received stock and completed treatment. Untreated/pending portions use a separately labelled justified downstream scenario or remain explicitly incomplete. For each owned treatment route require finite R_t>0 in the same waste-native unit and compatible treatment inventory V_t; compute I_t=(b_t/R_t)*V_t once, with no further Q division. Include I_t in I_final through normalize_once. If a verified supplier or existing treatment vector already owns that same route/stage, link to it instead of expanding again. Waste links are not extra elementary emissions. Actual and modelled treatment for the same portion are alternatives; actual closure replaces/reconciles its earlier scenario, never adds to it. | cp_waste; cp_refrigerant; C_dispatch; Q; destination/status partition; R_t; V_t; existing vector owner | B_dispatch; b_dispatch; b_t; I_t; I_final linkage |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

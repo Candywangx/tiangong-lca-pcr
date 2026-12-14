@@ -102,6 +102,14 @@ Actual electrical energy crosses the foreground test/analysis boundary, includin
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_test_electricity)
+  - Upper: max(H_test_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for test_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electromechanical test bench (`rig_manufacture`)
 
@@ -134,6 +142,14 @@ Supplied deionized water enters the actual test route; returned/recirculated wat
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_di_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_di_water)
+  - Upper: max(H_di_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for di_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Isopropanol, supplied pure solvent (`ipa_supply`)
 
@@ -168,6 +184,14 @@ Newly designated spent aqueous isopropanol leaves the generating process for the
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spent_ipa`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_ipa)
+  - Upper: max(H_spent_ipa)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_ipa
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -210,6 +234,14 @@ The delivered accepted assessment is the sole service reference output. fixed re
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assessment_output`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: settlement (`settlement`)
 
@@ -231,6 +263,14 @@ The operator delivers actual completed vacuum-distillation treatment of identifi
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ipa_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ipa_treatment)
+  - Upper: max(H_ipa_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ipa_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -272,6 +312,7 @@ Synthetic illustration, not factors or defaults. Original Q=2 accepted services 
 | convert_electricity_mj | test_electricity | E_MJ = E_kWh * 3.6 | meter kWh; matched interval | MJ | ghg-product-2011 |
 | asset | rig_manufacture | Each manufacture stage is mutually exclusively finalized, eligible unexpanded native, or already-expanded carried vector. Physical transfers/consumption of finalized or carried stock make zero new manufacture calls. For every reusable asset validate finite nonnegative N0,R,C,d, 0<=R<=N0, 0<=d<=C and reconciled original histories; carried V has finite signed environmental components. Do this before every branch. d=0 preserves R,V,C/history without division, even C=0. Positive d requires C>0: native D=R*d/C with R_next=R-D; or carried D_V=V*d/C with V_next=V-D_V; C_next=C-d. Known zero burden avoids division but valid positive use still decrements capacity. Prospective evidenced capacity revisions change C only, preserving histories, R and every V component. Retire actual residual R/V to responsible beneficiaries, not an invented future output. | N0; R; C; d; V; reconciled original histories | D or D_V and updated remaining accounts | ghg-product-2011 |
 | custody | spent_ipa; ipa_treatment | Onsite closing=opening+new generation-dispatch; transit closing=opening+dispatch-receipt; operator pending closing=opening+receipt-completion. Record actual returns/transfers/losses separately. Preserve historical original generating Q for old stored waste; never generate opening waste again. Receipt is custody, not completion. Pending treatment has a disclosed conditional scenario or explicit gap; actual completed records replace matched forecast or post one versioned delta, never both. Current operational waste does not acquire lifetime asset shares. | opening compartments; generation; dispatch; receipt; completion; other actual transfers | Separate onsite/transit/operator closings and completed treatment | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

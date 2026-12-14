@@ -107,6 +107,14 @@ Allocate measured clinical and hospital electricity, including actual internal f
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_care_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_care_power)
+  - Upper: max(H_care_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for care_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Potable mains water (`potable_water`)
 
@@ -122,6 +130,14 @@ Meter actual supplied potable-grade water for the clinical route; sterilizer dis
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_potable_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_potable_water)
+  - Upper: max(H_potable_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for potable_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Isoflurane liquid, CAS 26675-46-7 (`isoflurane_supply`)
 
@@ -137,6 +153,14 @@ Conditional actual isoflurane use only. Eligible native manufacture covers alloc
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_isoflurane_supply`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_isoflurane_supply)
+  - Upper: max(H_isoflurane_supply)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for isoflurane_supply
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Compressed medicinal oxygen gas (`oxygen_supply`)
 
@@ -167,6 +191,14 @@ Conditional exact purchased formulation only, never a clinical recommendation. R
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ethanol_solution`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ethanol_solution)
+  - Upper: max(H_ethanol_solution)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ethanol_solution
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sterile stainless-steel scalpel blade (`steel_blade`)
 
@@ -201,6 +233,14 @@ Only species-specific measured or validated modelled release to air, with separa
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_isoflurane_air`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_isoflurane_air)
+  - Upper: max(H_isoflurane_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for isoflurane_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Pet laboratory and technical work (`technical`)
 
@@ -222,6 +262,14 @@ Actual digital apparatus configuration only. Native D=R*d/C eligible for compati
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_xray_asset`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_xray_asset)
+  - Upper: max(H_xray_asset)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for xray_asset
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Alternating current (`technical_power`)
 
@@ -237,6 +285,14 @@ Actual internal imaging/laboratory power and assigned idle resources; include re
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_technical_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_technical_power)
+  - Upper: max(H_technical_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for technical_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Additive-free polypropylene specimen tube with polypropylene cap (`pp_tube`)
 
@@ -267,6 +323,14 @@ Conditional canine whole-blood method-qualified purchased service per accepted r
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outsourced_blood_count`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_outsourced_blood_count)
+  - Upper: max(H_outsourced_blood_count)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for outsourced_blood_count
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Intake, dietary advice, reporting and closure (`advice`)
 
@@ -288,6 +352,14 @@ Actual intake, dietary-advice, reporting and finite report-correction electricit
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_advice_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_advice_power)
+  - Upper: max(H_advice_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for advice_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -307,6 +379,14 @@ Fixed output 1 per declared reference service; original Q counts compatible acce
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_service`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Waste custody and conditional completed treatment (`settle`)
 
@@ -328,6 +408,14 @@ Conditional actual qualified operator and compatible blade-only feed, free of se
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_sharps_treatment`
 - Sources: `who-waste-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steam_sharps_treatment)
+  - Upper: max(H_steam_sharps_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for steam_sharps_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -347,6 +435,14 @@ Actual newly discarded infectious used blade mass, excluding container tare and 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_infectious_steel_sharps`
 - Sources: `who-waste-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_infectious_steel_sharps)
+  - Upper: max(H_infectious_steel_sharps)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for infectious_steel_sharps
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded liquid isoflurane residue (`isoflurane_residue`)
 
@@ -362,6 +458,14 @@ Weigh actual discarded liquid separately from vapor or captured media, preserve 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_isoflurane_residue`
 - Sources: `who-waste-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_isoflurane_residue)
+  - Upper: max(H_isoflurane_residue)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for isoflurane_residue
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -410,6 +514,7 @@ Every exchange protocol aggregates per declared reference flow: allocate actual 
 | `c_isoflurane` | isoflurane air and compartments | Species air mass=sum((measured mass concentration-background)*exhaust volume) with validated units or validated model. Finite nonnegative physical compartments, actual transfers, recovery and non-air fate; unknown residual stays unknown; no inferred factor. | species concentration; background; exhaust volume; calibration; model version; stock air; circuit air; recovered; non-air; unknown uncertainty | specific air kg and disclosed compartment gaps | `ghg-product-2011` |
 | `c_custody` | waste settlement | Nonwaste retained/returned specimens are custody, not waste generation. Onsite closing=onsite opening+new generation-dispatch; transit closing=transit opening+dispatch-receipt; operator pending closing=operator opening+receipt-completion; record returns/transfers/losses separately in each compartment. Do not generate opening waste again or redispatch already received waste. Actual treatment belongs to original generating Q, including historical waste, not equipment lifetime shares. Only verified completed compatible feed invokes the actual specific treatment input. Replace matched pending/scenario by incremental actual completion once, or post versioned delta with unique settlement key; disclose residual and downstream gaps. | onsite opening; generated; dispatched; transit opening; received; operator opening; completed; returns transfers losses; original Q; matched forecast version; settlement key | three separate closing compartments and actual completed input | `ghg-product-2011` |
 | `c_followup` | finite internal duty | Record finite follow-up as nonexchange cp_followup with original event/cohort Q, contract deadline, versions, matched forecast, pending extent, actual performing care/technical/advice protocols and unique settlement key. It is not a purchased support session or durable asset fraction. Actual internal examination and actual reporting resources both retain their performing process; replace only remaining forecast by incremental actual resources once. Ongoing animal care outside the finite duty is a separately scoped study. | original Q; original event; contract deadline; actual performing resources; prior actual; remaining forecast; incremental completion; pending scope; settlement key | once-only updated original cohort vector with pending extent | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

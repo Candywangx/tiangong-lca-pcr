@@ -106,6 +106,14 @@ Reconcile survey acceptance and georeferenced deliverables to supplier campaign 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_topographic_survey`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_topographic_survey)
+  - Upper: max(H_topographic_survey)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for topographic_survey
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Laboratory soil pH determination by the specified water-extraction method (`soil_ph_test`)
 
@@ -121,6 +129,14 @@ Trace chain of custody, test reports and method-specific supplier boundary; disc
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_soil_ph_test`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_soil_ph_test)
+  - Upper: max(H_soil_ph_test)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for soil_ph_test
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Intercity passenger rail transport (`site_rail`)
 
@@ -136,6 +152,14 @@ Reconcile used tickets, passenger roster, origin/destination and actual route di
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_rail`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_site_rail)
+  - Upper: max(H_site_rail)
+  - Unit: passenger-km
+  - Basis: Per reference flow, independently screened by qa_matched_records for site_rail
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Survey-grade GNSS receiver, specified model and included components (`gnss_manufacture`)
 
@@ -151,6 +175,14 @@ Read acquisition/component histories and receiver session logs; separate batteri
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gnss_manufacture`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_gnss_manufacture)
+  - Upper: max(H_gnss_manufacture)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for gnss_manufacture
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Alternating current (`site_power`)
 
@@ -166,6 +198,14 @@ Use calibrated submeter differences or measured power-time integration W*h/1000;
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_site_power)
+  - Upper: max(H_site_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for site_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Landscape design and accepted delivery (`p_design`)
 
@@ -187,6 +227,14 @@ Reconcile calibrated workstation/printer/model-printer submeter intervals and pa
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_design_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_design_power)
+  - Upper: max(H_design_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for design_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer, specified configuration and included components (`desktop_manufacture`)
 
@@ -219,6 +267,14 @@ Weigh lots/issues or verify sheet count*area*measured grammage with g-to-kg conv
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drawing_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_drawing_paper)
+  - Upper: max(H_drawing_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for drawing_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Black electrophotographic toner powder, specified formulation (`black_toner`)
 
@@ -234,6 +290,14 @@ Use calibrated powder mass or supplier replenishment/depletion records linked to
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_black_toner`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_black_toner)
+  - Upper: max(H_black_toner)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for black_toner
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polylactic acid 3D-printing filament, specified grade (`pla_filament`)
 
@@ -268,6 +332,14 @@ Reconcile contract, plan/document issue register and acceptance; specify functio
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_landscape_service`
 - Sources: `ghg-product-2011`; `un-cpc-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -285,6 +357,14 @@ Link waste weights/grade to generating print or stock-loss records; distinguish 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Segregated solid polylactic acid print scrap (`pla_waste`)
 
@@ -300,6 +380,14 @@ Reconcile calibrated scrap weights with filament/model mass ledger and custody I
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pla_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pla_waste)
+  - Upper: max(H_pla_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pla_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Finite clarification and record retention (`p_follow`)
 
@@ -321,6 +409,14 @@ Use actual performing workstation session and calibrated submeter records; recon
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_follow_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_follow_power)
+  - Upper: max(H_follow_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for follow_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Managed digital file storage, specified redundancy and region (`archive_storage`)
 
@@ -357,6 +453,14 @@ Verify completed batch/operator weigh records: entry is compatible waste at dry 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_sorting`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_sorting)
+  - Upper: max(H_paper_sorting)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_sorting
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dry mechanical shredding of segregated solid polylactic acid print scrap (`pla_shredding`)
 
@@ -372,6 +476,14 @@ Verify operator completed-batch records: entry is identified solid PLA scrap at 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pla_shredding`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pla_shredding)
+  - Upper: max(H_pla_shredding)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pla_shredding
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -421,6 +533,7 @@ The asset, stock and event ledgers are authored candidate collection methodology
 | c_assets | `gnss_manufacture`; `desktop_manufacture` | Apply a_assets before expansion: original manufacture = historic finalized + current allocated draw + remaining/residual settlement, separately for eligible native portions and each signed vector component. | N0; original postings; R or V; phase C; d; revision/retirement beneficiaries | conserved native manufacture draw or carried vector | `ghg-product-2011` |
 | c_stocks | `drawing_paper`; `black_toner`; `pla_filament` | Use the complete transfer equation below for each original lot, declared local control volume and interval; original physical N0 and actual consumption/loss histories remain immutable. Across the original lot lifecycle, reconcile N0 against cumulative actual consumption/loss and current holdings at every traced location; paired external returns move holdings, never create another N0. Manufacturing states conserve separately from physical stock. Declare the stock control volume, covered stores/users/transit, lot and common interval, with one compatible physical unit. Usable material still held within that boundary is closing stock, not consumed. Use mutually exclusive gross categories: opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing. unused_transfer_in includes unused returns from outside; unused_transfer_out includes unused supplier returns and outward reallocations. Neither is consumption, irreversible loss, waste generation or a new manufacture call. Do not also include those same events in purchase_receipts or in netted issues. For work-area issue/return records derive actual consumption from traced use and all ending stock; internal movements cancel once, and gross withdrawals minus returns alone cannot count external unused transfers as consumption. Retain dated paired counterparty/event IDs and each portion's original manufacturing status, history, units and responsible cohort/Q. Transfer unposted native equivalents and carried-vector coordinates with the unused portion rather than releasing them to current service. For each unposted native or vector coordinate separately: opening+receipts+transfer_in=posted_for_consumption_or_loss+transfer_out+closing; posted history stays immutable. Original remaining balances include traced transferred balances as well as locally held balances. This does not authorize new supplier expansion, an automatic credit/refund, or silent loss of responsibility. Unknown transfer status or signed reconciliation residual is an explicit blocking gap, never an inferred consumption or loss. | lot weights; historic physical consumption; manufacturing states; declared stock boundary/interval; actual consumption and irreversible loss; gross purchase receipts; unused transfer_in/out including supplier returns; paired event/counterparty receipts; all local closing stocks and traced external holdings; transferred native-equivalent/vector portions with original status/history/units/Q | physical and manufacture reconciliation | `ghg-product-2011` |
 | c_events | `cp_events`; `paper_waste`; `pla_waste` | Preserve actual and pending versions separately and replace matched forecasts once. For every original waste lot retain its generating cohort and original finite positive Q. Use the same interval [t0,t1) and the same declared material, moisture/composition and input basis throughout the custody ledger. G, T and O denote mutually exclusive generator storage, transit and operator-pending states. dispatch_G counts only G-to-T transfers, receipt_O only T-to-O receipts, and return_received_G only actual T-to-G returns. Direct G-to-O or O-to-G legs use only the paired other_in/other_out terms and never these three dedicated counters. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Record each direct receipt, return, reject, cross-custodian transfer and evidenced pre-completion loss explicitly in the appropriate other_in/other_out term, with paired event IDs: an operator return via transit is O other_out/T other_in and then T return_received_G/G return_received_G, not an additional generation or a duplicated direct return. Direct generator-to-operator transfers use paired G other_out/O other_in. Each other_out term distinguishes internal transfers from actual boundary exits and pre-completion losses; retain the specific evidenced fate and continuing original-cohort responsibility for each exit. Sum the three ledgers only after cancelling paired internal transfers: total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. Dispatch/receipt logs are not additional final quantities, returned material is not generated twice, and processing a lot through successive downstream stages does not multiply this ledger completion. All measured stocks/flows must be finite nonnegative; retain each signed unresolved residual separately as a blocking reconciliation gap, never as inferred air, completed treatment or a balancing quantity. completed_input is the actual original input whose specifically named operation completed during this interval, not received quantity, pre-completion loss, or recovered-product yield. Keep treatment-stage physical inputs, water/reagents, process stocks, products, residues and species-specific losses in a separate actual process balance; if partial processing changes the material, retain original-input status equivalents separately from measured physical masses and disclose unresolved conversion. Only cumulative quantities measured from the same evidenced zero-opening lot origin may omit total_open. All custody, completion, scenario replacements and any transferred follow-on duties retain original Q; no unsupported credit or disappearance of burden is allowed.  Waste-generation output remains generation/original Q; only evidenced actual completion invokes a compatible completed-input supplier. Keep treatment products, residues and downstream routes separate; unknown is not zero. | original lot/Q; common interval; G/T/O openings and closings; generation/dispatch/receipt/returns; other inputs/outputs; pre-completion losses and fates; completed input; paired event/version; actual/pending resources | once-only actual burden and explicit pending scope | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

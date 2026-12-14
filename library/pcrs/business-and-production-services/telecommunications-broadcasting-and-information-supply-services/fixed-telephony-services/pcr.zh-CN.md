@@ -106,6 +106,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_network_electricity)
+  - 上限：max(H_network_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 network_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铜通信电缆 (`copper_cable`)
 
@@ -256,6 +264,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_battery)
+  - 上限：max(H_backup_battery)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -289,6 +305,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_endpoint_electricity)
+  - 上限：max(H_endpoint_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 endpoint_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定电话终端 (`telephone`)
 
@@ -382,6 +406,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_platform_electricity)
+  - 上限：max(H_platform_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 platform_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电信应用服务器 (`voice_server`)
 
@@ -475,6 +507,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -500,6 +540,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_discarded_phone)
+  - 上限：max(H_discarded_phone)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 discarded_phone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废铅酸蓄电池 (`discarded_battery`)
 
@@ -515,6 +563,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_discarded_battery)
+  - 上限：max(H_discarded_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 discarded_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -532,6 +588,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_co2)
+  - 上限：max(H_diesel_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -563,6 +627,7 @@ sync_with: pcr.en-US.md
 | `calc_supplier` | local_loop; termination | 每参考流供应商投入 = 可归属电路年或特定目的地终接分钟 / D；确保供应商和本地清单的网段与阶段互不重叠。 | cp_supplier; cp_service | 每参考流供应商单位 | `itu-l1410-2024` |
 | `calc_maintenance` | maintenance_transport; backup_diesel; discarded_phone; discarded_battery | 对每个独立交换，每参考流数量 = Σ(实际年度交换 × 可归属份额) / D。柴油消耗 = 期初库存 + 收入 - 期末库存 - 有凭据转出减燃前泄漏和报废量；按所选群组/寿命方法核对资本退役。 各项按同一批次和质量基准互斥记录。燃烧因子仅适用于实际进入燃烧设备的燃料，按仪表核对。供应量含进料及燃前损失，已记供应负担不再计入。按实际去向另记泄漏或废物。实测排放与因子法择一。 | cp_maintenance; cp_service | 每参考流物理量 | `itu-l1410-2024` |
 | `calc_combustion` | diesel_co2 | 每参考流化石二氧化碳 = 可归属柴油千克 × 有凭据化石碳质量分数 × 有凭据氧化率 × 44/12 / D，或实测可归属烟气二氧化碳 / D。44/12比例是本PCR依据二氧化碳(44)与碳(12)名义摩尔质量作出的碳质量平衡推导，不是ITU排放因子。保留碳来源、生物碳份额及缺失污染物缺口；不提供默认燃料数值因子。 化石 CO2 行仅接收化石源净排放。按来源核算实际氧化为 CO2 的化石碳，折算后仅扣一次同源捕集量。实测量或因子已限定化石净排放时直接采用。对混合净烟气，以净 CO2 总质量乘有证据的净排放化石份额（0 至 1），生物源另列。不得直接套用燃料混配比、再次扣除捕集或重复分配。 | cp_maintenance; cp_service | 每参考流千克化石二氧化碳 |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

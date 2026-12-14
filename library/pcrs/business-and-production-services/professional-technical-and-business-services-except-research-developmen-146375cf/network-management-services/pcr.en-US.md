@@ -51,6 +51,7 @@ The service flow UUID is unresolved. Count property support does not establish s
 | --- | --- | --- | --- | --- |
 | reference_count | reference product | Number of items | Item(s) | Reference output is exactly 1 Item(s). Q must be finite positive; retain failed/idle resource responsibility outside the count. |
 | energy_conversion | ops_electricity; facility_electricity; followup_electricity | Energy | MJ | Meter kWh × 3.6 = MJ. Power-time fallback is sum(W × h)/1000 kWh then ×3.6 MJ; record uncertainty and exclude overlap with measured meters. |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 | supplier_basis | eligible upstream product/service inputs | Row-specific native property | Row-specific native unit | Compatible supplier reference S must be finite positive in the same physical/service basis; preserve native quantities before expansion. |
 
 ## 5. System Boundary
@@ -108,6 +109,14 @@ Mandatory quantity derivation and state restrictions: Record metered management 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ops_energy`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ops_electricity)
+  - Upper: max(H_ops_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for ops_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased rack-server computation (`rack_compute`)
 
@@ -125,6 +134,14 @@ Mandatory quantity derivation and state restrictions: Actual configuration-speci
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_compute`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_rack_compute)
+  - Upper: max(H_rack_compute)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for rack_compute
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased packet transmission (`transmission`)
 
@@ -142,6 +159,14 @@ Mandatory quantity derivation and state restrictions: Actual management telemetr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transmission`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_transmission)
+  - Upper: max(H_transmission)
+  - Unit: GB
+  - Basis: Per reference flow, independently screened by qa_matched_records for transmission
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased monitoring entitlement (`monitoring_software`)
 
@@ -176,6 +201,14 @@ Mandatory quantity derivation and state restrictions: Actual completed operator 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_security`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_security_subcontract)
+  - Upper: max(H_security_subcontract)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for security_subcontract
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -228,6 +261,14 @@ Mandatory quantity derivation and state restrictions: Collect cooling, UPS losse
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_facility_electricity)
+  - Upper: max(H_facility_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for facility_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop manufacture portion (`desktop_manufacture`)
 
@@ -297,6 +338,14 @@ Mandatory quantity derivation and state restrictions: Only actual internal event
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_followup`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -332,6 +381,14 @@ Mandatory quantity derivation and state restrictions: Conditional on actual oper
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pcb_treatment)
+  - Upper: max(H_pcb_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pcb_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -359,6 +416,14 @@ Mandatory quantity derivation and state restrictions: Measure actual separated b
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pcb_waste)
+  - Upper: max(H_pcb_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pcb_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 

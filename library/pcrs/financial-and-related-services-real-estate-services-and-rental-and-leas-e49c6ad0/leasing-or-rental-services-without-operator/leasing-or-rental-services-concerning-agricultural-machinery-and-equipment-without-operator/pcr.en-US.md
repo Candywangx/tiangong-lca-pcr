@@ -283,6 +283,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_logistics`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_road_freight)
+  - Upper: max(H_road_freight)
+  - Unit: t*km
+  - Basis: Per reference flow, independently screened by qa_matched_records for road_freight
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Attributed machinery energy and operation (`operation`)
 
@@ -309,6 +317,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Alternating current (`operation_electricity`)
 
@@ -329,6 +345,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_operation_electricity)
+  - Upper: max(H_operation_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for operation_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aqueous urea solution, 32.5% by mass (`urea_solution`)
 
@@ -349,6 +373,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_urea_solution)
+  - Upper: max(H_urea_solution)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for urea_solution
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -373,6 +405,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fossil_co2)
+  - Upper: max(H_fossil_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fossil_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Methane, fossil, to air (`methane`)
 
@@ -393,6 +433,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_methane)
+  - Upper: max(H_methane)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for methane
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dinitrogen monoxide to air (`nitrous_oxide`)
 
@@ -413,6 +461,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_nitrous_oxide)
+  - Upper: max(H_nitrous_oxide)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for nitrous_oxide
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Carbon monoxide, fossil, to air (`carbon_monoxide`)
 
@@ -433,6 +489,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_carbon_monoxide)
+  - Upper: max(H_carbon_monoxide)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for carbon_monoxide
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrogen oxides to air (`nitrogen_oxides`)
 
@@ -453,6 +517,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_nitrogen_oxides)
+  - Upper: max(H_nitrogen_oxides)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for nitrogen_oxides
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Particulate matter below 2.5 micrometres to air (`pm25`)
 
@@ -473,6 +545,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pm25)
+  - Upper: max(H_pm25)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pm25
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Particulate matter from 2.5 to 10 micrometres to air (`pm_coarse`)
 
@@ -493,6 +573,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pm_coarse)
+  - Upper: max(H_pm_coarse)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pm_coarse
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Cleaning, maintenance and replacement (`maintenance`)
 
@@ -519,6 +607,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_workshop_electricity)
+  - Upper: max(H_workshop_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for workshop_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Process water (`water`)
 
@@ -539,6 +635,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water)
+  - Upper: max(H_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Lubricating oil for diesel engine (`engine_oil`)
 
@@ -559,6 +663,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_engine_oil)
+  - Upper: max(H_engine_oil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for engine_oil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mineral hydraulic oil (`hydraulic_oil`)
 
@@ -599,6 +711,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_engine_filter)
+  - Upper: max(H_engine_filter)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for engine_filter
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Radial agricultural tyre (`tyre`)
 
@@ -703,6 +823,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_engine_oil)
+  - Upper: max(H_spent_engine_oil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_engine_oil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent mineral hydraulic oil (`spent_hydraulic_oil`)
 
@@ -723,6 +851,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_hydraulic_oil)
+  - Upper: max(H_spent_hydraulic_oil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_hydraulic_oil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent diesel engine oil filter (`spent_filter`)
 
@@ -743,6 +879,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_filter)
+  - Upper: max(H_spent_filter)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_filter
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent radial agricultural tyre (`spent_tyre`)
 
@@ -763,6 +907,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_tyre)
+  - Upper: max(H_spent_tyre)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_tyre
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent lead-acid starter battery (`spent_lead_battery`)
 
@@ -783,6 +935,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_lead_battery)
+  - Upper: max(H_spent_lead_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_lead_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent lithium iron phosphate traction battery pack (`spent_lfp_battery`)
 
@@ -803,6 +963,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_lfp_battery)
+  - Upper: max(H_spent_lfp_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_lfp_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Machinery washing wastewater (`wash_water`)
 
@@ -823,6 +991,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wash_water)
+  - Upper: max(H_wash_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wash_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -845,6 +1021,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hydraulic_spill)
+  - Upper: max(H_hydraulic_spill)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for hydraulic_spill
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Conditional cabin refrigerant management (`refrigerant`)
 
@@ -871,6 +1055,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a)
+  - Upper: max(H_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -895,6 +1087,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_waste)
+  - Upper: max(H_r134a_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -943,6 +1143,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_endoflife`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steel_recycling)
+  - Upper: max(H_steel_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for steel_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Vacuum-distillation and hydrotreating re-refining of spent mineral lubricating oil (`oil_rerefining`)
 
@@ -963,6 +1171,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_endoflife`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_oil_rerefining)
+  - Upper: max(H_oil_rerefining)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for oil_rerefining
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hazardous-waste incineration of spent oil filters (`filter_incineration`)
 
@@ -983,6 +1199,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_endoflife`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_filter_incineration)
+  - Upper: max(H_filter_incineration)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for filter_incineration
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Ambient mechanical granulation of spent agricultural tyres (`tyre_recycling`)
 
@@ -1003,6 +1227,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_endoflife`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tyre_recycling)
+  - Upper: max(H_tyre_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tyre_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Battery breaking and secondary-lead smelting of spent lead-acid starter batteries (`lead_recovery`)
 
@@ -1023,6 +1255,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_endoflife`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lead_recovery)
+  - Upper: max(H_lead_recovery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for lead_recovery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hydrometallurgical recycling of spent lithium iron phosphate battery packs (`lfp_recovery`)
 
@@ -1043,6 +1283,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_endoflife`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lfp_recovery)
+  - Upper: max(H_lfp_recovery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for lfp_recovery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Oil-water separation and coagulation-flotation treatment of machinery washing wastewater (`wash_treatment`)
 
@@ -1063,6 +1311,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_endoflife`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wash_treatment)
+  - Upper: max(H_wash_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wash_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### High-temperature hazardous-waste incineration and acid-gas scrubbing of waste R134a (`r134a_destruction`)
 
@@ -1083,6 +1339,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_endoflife`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_destruction)
+  - Upper: max(H_r134a_destruction)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_destruction
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -1107,6 +1371,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_endoflife`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steel_scrap)
+  - Upper: max(H_steel_scrap)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for steel_scrap
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Rental support infrastructure and administration (`admin`)
 
@@ -1133,6 +1405,14 @@ Record only this actual exchange in the named process and boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_admin`
 - Sources: `inrae-tractor-lci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_electricity)
+  - Upper: max(H_support_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Agricultural machinery rental depot building (`rental_depot`)
 
@@ -1191,6 +1471,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | cr_obligations | maintenance and end-of-life obligations | Use a named obligation ID and allocation cohort. Attributed obligation B_g=T_obligation*d_g/sum_all_responsible d, with complete compatible drivers covering past/current/future users, idle and failures. Observed treatment actuals replace the same assigned prospective obligation or update all affected cohorts by a conserved delta. Keep measured dispatch D, actual treated T and pending P distinct with event/date/route links; D is not automatically T. Missing future treatment or downstream residue evidence stays an explicit incomplete scenario/gap. | obligation ID; complete responsibility drivers; forecast and actual treated quantity T; dispatch D and pending P; prior postings | native treatment/maintenance B per cohort | ghg-product-2011 |
 | cr_shared | disjoint process attribution | After native unit conversion, direct target B passes unchanged. For positive shared native pool X, B=X*a_target/sum_all a with finite nonnegative complete causal drivers, positive sum_all a and target<=sum_all a; include all beneficiaries, failed work and idle. For X=0 bypass sharing without 0/0; unknown positive X or incomplete drivers remains unresolved. Do not multiply supplier vectors by another trip/occupancy/asset share already used in B. | native shared pool X; direct or already-attributed flag; complete causal beneficiary drivers a | native attributable B | ghg-product-2011 |
 | cr_inventory | typed final inventory | Choose post-Q expansion: q_j=B_j/Q once. I=sum_disjoint_purchased(q_j*V_j/R_j)+sum_owned_actual_treatment(q_k*V_k/R_k)+sum_direct_elementary(B_e/Q)+sum_inherited_totals(I_z/Q)+sum_already_normalized_compatible(I_n). R>0 and native unit/configuration compatible; V is an environmental vector per R, never native B. An inherited total needs same cohort and no prior Q; already-normalized vectors need same service and basis, and get no second Q. Waste dispatch is a separate ledger, not supplier expansion. Exclude reference output and covered supplier-contained exchanges. Pending-treatment scenarios carry a tag and are replaced, never added when actuals arrive. Unknown inherited basis blocks combination. | typed native quantities B; matching denominator Q; disjoint purchased/treatment supplier vectors V and native references R; direct elementary quantities B; inherited vector normalization basis | I per one defined availability service unit | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 For a counted asset with a kg-referenced supplier, convert q_count to q_kg=q_count*M_original (kg/item) once before expansion by V/R_kg; M_original is the actual whole configuration, not B or a sample mass. These collection equations are authored here, not numerical formulas mandated by the cited sources.
 

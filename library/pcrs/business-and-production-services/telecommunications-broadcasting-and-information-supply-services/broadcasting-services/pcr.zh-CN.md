@@ -114,6 +114,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_energy`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_development_electricity)
+  - 上限：max(H_development_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 development_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视脚本创作工作站 (`writer_workstation`)
 
@@ -237,6 +245,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_energy`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_production_electricity)
+  - 上限：max(H_production_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 production_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 广播制作摄像机机身 (`production_camera`)
 
@@ -387,6 +403,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ob_vehicle)
+  - 上限：max(H_ob_vehicle)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 ob_vehicle
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 广播制作锂离子蓄电池 (`production_battery`)
 
@@ -462,6 +486,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_acrylic_paint)
+  - 上限：max(H_acrylic_paint)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 acrylic_paint
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视拍摄场地预留业务 (`location_reservation`)
 
@@ -477,6 +509,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_suppliers`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_location_reservation)
+  - 上限：max(H_location_reservation)
+  - 单位：m2 h
+  - 基准：每参考流，按 qa_matched_records 独立核对 location_reservation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 广播制作餐饮餐份服务 (`catering_meal`)
 
@@ -492,6 +532,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_suppliers`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_catering_meal)
+  - 上限：max(H_catering_meal)
+  - 单位：meal
+  - 基准：每参考流，按 qa_matched_records 独立核对 catering_meal
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 制作团队酒店客房夜服务 (`hotel_room`)
 
@@ -552,6 +600,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_transport`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_crew_car)
+  - 上限：max(H_crew_car)
+  - 单位：vehicle-km
+  - 基准：每参考流，按 qa_matched_records 独立核对 crew_car
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 广播节目制作调音台 (`audio_production_console`)
 
@@ -600,6 +656,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_energy`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_post_electricity)
+  - 上限：max(H_post_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 post_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视剪辑工作站 (`edit_workstation`)
 
@@ -690,6 +754,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_suppliers`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_audio_mix)
+  - 上限：max(H_audio_mix)
+  - 单位：min
+  - 基准：每参考流，按 qa_matched_records 独立核对 audio_mix
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视渲染计算预留业务 (`cloud_render`)
 
@@ -705,6 +777,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_suppliers`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cloud_render)
+  - 上限：max(H_cloud_render)
+  - 单位：vCPU h
+  - 基准：每参考流，按 qa_matched_records 独立核对 cloud_render
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -738,6 +818,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_energy`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_holding_electricity)
+  - 上限：max(H_holding_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 holding_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 广播节目仓库服务器 (`repository_server`)
 
@@ -981,6 +1069,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_transmission_electricity)
+  - 上限：max(H_transmission_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 transmission_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 调幅广播发射机 (`am_transmitter`)
 
@@ -1056,6 +1152,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`; `itu-dtt-handbook-2021`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_digital_tv_transmitter)
+  - 上限：max(H_digital_tv_transmitter)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 digital_tv_transmitter
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 调幅广播桅杆辐射体 (`am_mast`)
 
@@ -1146,6 +1250,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_satellite_hpa)
+  - 上限：max(H_satellite_hpa)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 satellite_hpa
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 广播卫星地面站抛物面天线 (`satellite_dish`)
 
@@ -1191,6 +1303,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cable_modulator)
+  - 上限：max(H_cable_modulator)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 cable_modulator
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 广播光纤传输设备 (`optical_transmitter`)
 
@@ -1221,6 +1341,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_rf_feeder)
+  - 上限：max(H_rf_feeder)
+  - 单位：m
+  - 基准：每参考流，按 qa_matched_records 独立核对 rf_feeder
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 广播传输光纤电缆 (`broadcast_fibre`)
 
@@ -1281,6 +1409,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_suppliers`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cable_carriage)
+  - 上限：max(H_cable_carriage)
+  - 单位：channel h
+  - 基准：每参考流，按 qa_matched_records 独立核对 cable_carriage
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -1374,6 +1510,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_production_chiller)
+  - 上限：max(H_production_chiller)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 production_chiller
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 广播制作用区域热水供热 (`purchased_heat`)
 
@@ -1389,6 +1533,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_purchased_heat)
+  - 上限：max(H_purchased_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 purchased_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 广播制作用天然气燃料 (`natural_gas`)
 
@@ -1404,6 +1556,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_natural_gas)
+  - 上限：max(H_natural_gas)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 natural_gas
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视设备部署及维护厢式货车运输业务 (`maintenance_transport`)
 
@@ -1434,6 +1594,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_production_diesel)
+  - 上限：max(H_production_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 production_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 广播制作非冷却用自来水 (`sanitary_water`)
 
@@ -1449,6 +1617,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_water`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sanitary_water)
+  - 上限：max(H_sanitary_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sanitary_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 广播制作冷却用自来水 (`cooling_water`)
 
@@ -1464,6 +1640,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cooling`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 散装供应的R134a制冷剂 (`r134a_input`)
 
@@ -1502,6 +1686,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cooling`
 - 来源：`epa-refrigerant-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_product)
+  - 上限：max(H_r134a_product)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_product
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -1519,6 +1711,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_water`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sanitary_wastewater)
+  - 上限：max(H_sanitary_wastewater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sanitary_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送外部处理的广播制作冷却排污水 (`cooling_blowdown`)
 
@@ -1534,6 +1734,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cooling`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送外部回收处理的废R134a制冷剂 (`r134a_waste`)
 
@@ -1549,6 +1757,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cooling`
 - 来源：`epa-refrigerant-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_waste)
+  - 上限：max(H_r134a_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1566,6 +1782,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_water`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_noncooling_vapour)
+  - 上限：max(H_noncooling_vapour)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 noncooling_vapour
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 向空气排放的化石二氧化碳 (`combustion_co2`)
 
@@ -1581,6 +1805,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_combustion_co2)
+  - 上限：max(H_combustion_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 combustion_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 广播制作冷却向空气排放的水蒸气 (`water_vapour`)
 
@@ -1596,6 +1828,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cooling`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_vapour)
+  - 上限：max(H_water_vapour)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_vapour
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 向空气排放的液态冷却飘水 (`water_drift`)
 
@@ -1611,6 +1851,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cooling`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_drift)
+  - 上限：max(H_water_drift)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_drift
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 直接排向淡水的冷却水 (`water_discharge`)
 
@@ -1626,6 +1874,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cooling`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_discharge)
+  - 上限：max(H_water_discharge)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_discharge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 向空气释放的R134a制冷剂 (`r134a_air`)
 
@@ -1672,6 +1928,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_writer_workstation)
+  - 上限：max(H_retired_writer_workstation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_writer_workstation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视节目研究便携式电脑 (`retired_research_laptop`)
 
@@ -1687,6 +1951,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_research_laptop)
+  - 上限：max(H_retired_research_laptop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_research_laptop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播制作摄像机机身 (`retired_production_camera`)
 
@@ -1702,6 +1974,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_production_camera)
+  - 上限：max(H_retired_production_camera)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_production_camera
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视摄像机可更换镜头 (`retired_camera_lens`)
 
@@ -1717,6 +1997,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_camera_lens)
+  - 上限：max(H_retired_camera_lens)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_camera_lens
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视摄像机三脚架 (`retired_camera_tripod`)
 
@@ -1732,6 +2020,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_camera_tripod)
+  - 上限：max(H_retired_camera_tripod)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_camera_tripod
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播制作视频切换台 (`retired_video_switcher`)
 
@@ -1747,6 +2043,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_video_switcher)
+  - 上限：max(H_retired_video_switcher)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_video_switcher
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播制作LED灯具 (`retired_led_light`)
 
@@ -1762,6 +2066,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_led_light)
+  - 上限：max(H_retired_led_light)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_led_light
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播制作金属卤化物灯具 (`retired_hmi_light`)
 
@@ -1777,6 +2089,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_hmi_light)
+  - 上限：max(H_retired_hmi_light)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_hmi_light
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播制作传声器 (`retired_microphone`)
 
@@ -1792,6 +2112,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_microphone)
+  - 上限：max(H_retired_microphone)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_microphone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视外景录音机 (`retired_sound_recorder`)
 
@@ -1807,6 +2135,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_sound_recorder)
+  - 上限：max(H_retired_sound_recorder)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_sound_recorder
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视无线传声器接收器 (`retired_wireless_receiver`)
 
@@ -1822,6 +2158,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_wireless_receiver)
+  - 上限：max(H_retired_wireless_receiver)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_wireless_receiver
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视转播制作车辆 (`retired_ob_vehicle`)
 
@@ -1837,6 +2181,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_ob_vehicle)
+  - 上限：max(H_retired_ob_vehicle)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_ob_vehicle
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播制作锂离子蓄电池 (`retired_production_battery`)
 
@@ -1852,6 +2204,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_production_battery)
+  - 上限：max(H_retired_production_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_production_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视剪辑工作站 (`retired_edit_workstation`)
 
@@ -1867,6 +2227,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_edit_workstation)
+  - 上限：max(H_retired_edit_workstation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_edit_workstation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视调色监视器 (`retired_grading_monitor`)
 
@@ -1882,6 +2250,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_grading_monitor)
+  - 上限：max(H_retired_grading_monitor)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_grading_monitor
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视声音监听扬声器 (`retired_audio_monitor`)
 
@@ -1897,6 +2273,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_audio_monitor)
+  - 上限：max(H_retired_audio_monitor)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_audio_monitor
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视渲染服务器 (`retired_render_server`)
 
@@ -1912,6 +2296,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_render_server)
+  - 上限：max(H_retired_render_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_render_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播节目仓库服务器 (`retired_repository_server`)
 
@@ -1927,6 +2319,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_repository_server)
+  - 上限：max(H_retired_repository_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_repository_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播节目固态存储盘 (`retired_storage_drive`)
 
@@ -1942,6 +2342,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_storage_drive)
+  - 上限：max(H_retired_storage_drive)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_storage_drive
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播节目LTO磁带盒 (`retired_archive_tape`)
 
@@ -1957,6 +2365,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_archive_tape)
+  - 上限：max(H_retired_archive_tape)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_archive_tape
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播节目交付路由器 (`retired_repository_router`)
 
@@ -1972,6 +2388,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_repository_router)
+  - 上限：max(H_retired_repository_router)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_repository_router
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播节目制作用铜以太网电缆 (`retired_repository_cable`)
 
@@ -1987,6 +2411,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_repository_cable)
+  - 上限：max(H_retired_repository_cable)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_repository_cable
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播节目选择及排期工作站 (`retired_schedule_workstation`)
 
@@ -2002,6 +2434,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_schedule_workstation)
+  - 上限：max(H_retired_schedule_workstation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_schedule_workstation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播节目播出调音台 (`retired_radio_console`)
 
@@ -2017,6 +2457,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_radio_console)
+  - 上限：max(H_retired_radio_console)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_radio_console
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播节目音视频编码器 (`retired_programme_encoder`)
 
@@ -2032,6 +2480,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_programme_encoder)
+  - 上限：max(H_retired_programme_encoder)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_programme_encoder
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役调幅广播发射机 (`retired_am_transmitter`)
 
@@ -2047,6 +2503,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_am_transmitter)
+  - 上限：max(H_retired_am_transmitter)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_am_transmitter
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役调频广播发射机 (`retired_fm_transmitter`)
 
@@ -2062,6 +2526,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_fm_transmitter)
+  - 上限：max(H_retired_fm_transmitter)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_fm_transmitter
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役数字广播发射机 (`retired_digital_radio_transmitter`)
 
@@ -2077,6 +2549,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_digital_radio_transmitter)
+  - 上限：max(H_retired_digital_radio_transmitter)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_digital_radio_transmitter
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役模拟电视广播发射机 (`retired_analogue_tv_transmitter`)
 
@@ -2092,6 +2572,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_analogue_tv_transmitter)
+  - 上限：max(H_retired_analogue_tv_transmitter)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_analogue_tv_transmitter
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役数字地面电视发射机 (`retired_digital_tv_transmitter`)
 
@@ -2107,6 +2595,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_digital_tv_transmitter)
+  - 上限：max(H_retired_digital_tv_transmitter)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_digital_tv_transmitter
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役调幅广播桅杆辐射体 (`retired_am_mast`)
 
@@ -2122,6 +2618,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_am_mast)
+  - 上限：max(H_retired_am_mast)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_am_mast
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役甚高频至特高频广播板状天线 (`retired_panel_antenna`)
 
@@ -2137,6 +2641,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_panel_antenna)
+  - 上限：max(H_retired_panel_antenna)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_panel_antenna
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播射频带通滤波器 (`retired_rf_filter`)
 
@@ -2152,6 +2664,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_rf_filter)
+  - 上限：max(H_retired_rf_filter)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_rf_filter
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播技术信号监测接收机 (`retired_signal_monitor`)
 
@@ -2167,6 +2687,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_signal_monitor)
+  - 上限：max(H_retired_signal_monitor)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_signal_monitor
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播贡献微波中继设备 (`retired_microwave_relay`)
 
@@ -2182,6 +2710,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_microwave_relay)
+  - 上限：max(H_retired_microwave_relay)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_microwave_relay
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播卫星上行高功率放大器 (`retired_satellite_hpa`)
 
@@ -2197,6 +2733,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_satellite_hpa)
+  - 上限：max(H_retired_satellite_hpa)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_satellite_hpa
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播卫星地面站抛物面天线 (`retired_satellite_dish`)
 
@@ -2212,6 +2756,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_satellite_dish)
+  - 上限：max(H_retired_satellite_dish)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_satellite_dish
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役卫星广播综合接收解码器 (`retired_satellite_ird`)
 
@@ -2227,6 +2779,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_satellite_ird)
+  - 上限：max(H_retired_satellite_ird)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_satellite_ird
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役有线电视前端射频调制器 (`retired_cable_modulator`)
 
@@ -2242,6 +2802,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_cable_modulator)
+  - 上限：max(H_retired_cable_modulator)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_cable_modulator
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播光纤传输设备 (`retired_optical_transmitter`)
 
@@ -2257,6 +2825,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_optical_transmitter)
+  - 上限：max(H_retired_optical_transmitter)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_optical_transmitter
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役同轴射频广播馈线 (`retired_rf_feeder`)
 
@@ -2272,6 +2848,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_rf_feeder)
+  - 上限：max(H_retired_rf_feeder)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_rf_feeder
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播传输光纤电缆 (`retired_broadcast_fibre`)
 
@@ -2287,6 +2871,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_broadcast_fibre)
+  - 上限：max(H_retired_broadcast_fibre)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_broadcast_fibre
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播制作设施结构钢 (`retired_site_steel`)
 
@@ -2302,6 +2894,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_site_steel)
+  - 上限：max(H_retired_site_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_site_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播制作基础混凝土 (`retired_site_concrete`)
 
@@ -2317,6 +2917,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_site_concrete)
+  - 上限：max(H_retired_site_concrete)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_site_concrete
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役制作场所固定式铅酸备用蓄电池 (`retired_backup_battery`)
 
@@ -2332,6 +2940,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_backup_battery)
+  - 上限：max(H_retired_backup_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_backup_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播制作用冷水机 (`retired_production_chiller`)
 
@@ -2347,6 +2963,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_production_chiller)
+  - 上限：max(H_retired_production_chiller)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_production_chiller
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废未涂布制作文件纸 (`waste_paper`)
 
@@ -2362,6 +2986,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_paper)
+  - 上限：max(H_waste_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废节目布景胶合板 (`waste_plywood`)
 
@@ -2377,6 +3009,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_plywood)
+  - 上限：max(H_waste_plywood)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_plywood
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废节目布景型钢 (`waste_set_steel`)
 
@@ -2392,6 +3032,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_set_steel)
+  - 上限：max(H_waste_set_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_set_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废节目服装棉织物 (`waste_cotton`)
 
@@ -2407,6 +3055,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_cotton)
+  - 上限：max(H_waste_cotton)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_cotton
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废水性丙烯酸布景涂料 (`waste_paint`)
 
@@ -2422,6 +3078,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_paint)
+  - 上限：max(H_waste_paint)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_paint
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役广播节目制作调音台 (`retired_audio_production_console`)
 
@@ -2437,6 +3101,14 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_audio_production_console)
+  - 上限：max(H_retired_audio_production_console)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_audio_production_console
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -2481,6 +3153,7 @@ Item(s)仅为已核验量纲，尚无确认兼容广播产品UUID。信号小时
 | `calc_water` | 非冷却自来水；生活废水；非冷却水蒸气 | 各互斥非冷却子系统全部按水组分千克：实际立方米乘有据温度/组成密度千克每立方米一次转溶液千克，再乘有据[0,1]水分数转水千克。期初加全部外部水组分投入=期末加外送处理废水含水加实际蒸气加材料内含/输出/其他有据出口，内部复用相抵。材料带水存量/转移除有据实际蒸发外不作蒸气。外送处理废物输出保留完整溶液千克，不仅水且不假定全部入口成排水。排除总/分计量/冷却/供应商重叠。实际直接释放/污染物不论许可须具体介质/卡，未知量/介质仍缺口。各实际交换乘一次份额/D。 | cp_water; cp_function | 每参考流具体水/溶液千克 | `ebu-tech3367-2014` |
 | `calc_cooling` | 冷却水及R134a行 | 冷却水组分千克：期初加外部补水/其他实际投入=期末加外送处理排污所含水加蒸气加液态飘水加指定介质直接释放加其他实际输出，内部复用相抵。原立方米按有据有限正实际密度转溶液千克一次，再按有据[0,1]分数转水组分千克，废物转移为完整溶液千克，污染物另列。整体R134a设备加储存库存：期初加外部散装加内含流入=期末加内含带出加单独回收可用产品加废物加实际空气损失加其他有据出口。设备LCI工厂预充仅内含库存，不再散装采购，仍随设备带出气体不可另作单独回收产品/废物。内部回收相抵，含未获准/意外释放。缺量/介质/未闭合负损失为未解决，不默认零。各不同实际交换乘一次份额/D。 | cp_cooling; cp_function | 每参考流具体水/化学品千克交换 | `ebu-tech3367-2014`; `epa-refrigerant-2020` |
 | `calc_retirement` | 全部退役资产行 | 原生存量质量：实际件数乘实测配置特定千克每件、实体电缆米乘实测千克每米、原生钢/混凝土/蓄电池千克直接，或实测净外送称重，不相加这些备选桥。含实际总成/皮重/体系。模型生命周期寿命终结Q_waste=各存量质量乘观测在役日历T_j/L_j乘具体外送处理去向分数乘资源份额之和，或实际期间模式真实有日期净处置事件千克乘一致所分份额且匹配制造/使用历史。同一资产/阶段模型及实际处置绝不叠加，失败/复用/保留/未知去向核对，完整总成及拆下部件互斥。回收运输随同模式。历史源寿命终结在内容份额前入B，q=所分千克/D一次。 | cp_retirement; cp_assets; cp_function | 每参考流具体废物千克 | `ebu-tech3367-2014`; `itu-l1410-2024` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

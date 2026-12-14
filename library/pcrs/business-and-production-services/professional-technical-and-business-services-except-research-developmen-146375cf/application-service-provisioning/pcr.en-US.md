@@ -106,6 +106,14 @@ Include accepted and failed builds, test environments, deployment, data migratio
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integration_power`
 - Sources: `sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_integration_power)
+  - Upper: max(H_integration_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for integration_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Reusable integration workstation manufacture (`integration_workstation`)
 
@@ -142,6 +150,14 @@ Include execution, encoding/transcoding production, storage, memory, logging, mo
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation_power`
 - Sources: `sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_operation_power)
+  - Upper: max(H_operation_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for operation_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Reusable hosted server manufacture (`operation_server`)
 
@@ -157,6 +173,14 @@ Include complete actual CPU/GPU, memory, storage, chassis and power configuratio
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation_server`
 - Sources: `sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_operation_server)
+  - Upper: max(H_operation_server)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for operation_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased application execution bundle (`operation_cloud`)
 
@@ -172,6 +196,14 @@ Conditional outsourcing route, one exact configured supplier bundle. Supplier un
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation_cloud`
 - Sources: `sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_operation_cloud)
+  - Upper: max(H_operation_cloud)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for operation_cloud
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Municipal potable tap-water supply for cooling (`cooling_water`)
 
@@ -187,6 +219,14 @@ Conditional only where municipal potable tap water is actually delivered to the 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooling_water`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_water)
+  - Upper: max(H_cooling_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Virgin R134a supply (`r134a_supply`)
 
@@ -221,6 +261,14 @@ Reconcile contract, service telemetry and acceptance for identical functional pa
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_application_output`
 - Sources: `un-cpc3-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -238,6 +286,14 @@ Weigh retired server assembly after separating external components; preserve cus
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_server_waste`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_server_waste)
+  - Upper: max(H_server_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for server_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R134a for off-site reclamation (`r134a_waste`)
 
@@ -253,6 +309,14 @@ Weigh recovered cylinder dispatch separately from internal recovered recharge; r
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_r134a_waste`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_waste)
+  - Upper: max(H_r134a_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -270,6 +334,14 @@ Use validated R134a leak measurements or a complete compartment balance supporte
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_r134a_air`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_air)
+  - Upper: max(H_r134a_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Streaming and application delivery (`delivery`)
 
@@ -291,6 +363,14 @@ Only purchased network segment not covered by application/cloud supplier; keep t
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery_transit`
 - Sources: `sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_delivery_transit)
+  - Upper: max(H_delivery_transit)
+  - Unit: GB
+  - Basis: Per reference flow, independently screened by qa_matched_records for delivery_transit
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Finite support fulfilment (`followup`)
 
@@ -312,6 +392,14 @@ Link actual performing resources to dated contractual duty events for the origin
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_power`
 - Sources: `sci-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_power)
+  - Upper: max(H_support_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Reusable internal-support workstation manufacture (`support_workstation`)
 
@@ -348,6 +436,14 @@ Conditional only on evidenced manual depollution, dismantling and sorting of an 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_server_recycling`
 - Sources:
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_server_recycling)
+  - Upper: max(H_server_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for server_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Completed R134a reclamation service (`r134a_reclamation`)
 
@@ -406,6 +502,7 @@ Only where actual chemistry, operator and completed reclamation basis are verifi
 | `calculate_native` | all input rows | Use allocate_pools, asset_phase and stock_history for eligible attributed native quantities; supplier calls=(q_native/S)/Q; carried vectors post same share directly/Q with zero supplier calls | q_native; S; Q; histories | calls/environmental vector per reference flow |  |
 | `calculate_outputs` | application_output; server_waste; r134a_waste; r134a_air | Reference output1 Item(s); other outputs attributed measured quantity/Q with zero supplier calls; species emissions need measurement or complete specific model, unknowns explicit | accepted packages Q; measured outputs; fate records | native outputs per reference flow |  |
 | `settle_events` | support_power; server_recycling; r134a_reclamation | Replace matched forecast by event/original cohort/Q and actual resource record, or post one versioned delta; partial completion retains remainder and final excludes superseded forecast | event IDs; original Q; versions; actual resources | separate actual and remaining scenario |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -108,6 +108,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_care_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_care_electricity)
+  - 上限：max(H_care_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 care_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 异氟烷 USP 液体（`isoflurane_supply`）
 
@@ -171,6 +179,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_lab_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lab_electricity)
+  - 上限：max(H_lab_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 lab_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚丙烯样品管管体，无盖（`polypropylene_tube`）
 
@@ -186,6 +202,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_tube`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_polypropylene_tube)
+  - 上限：max(H_polypropylene_tube)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 polypropylene_tube
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 纯化水，供应液体（`purified_water`）
 
@@ -201,6 +225,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_purified_water)
+  - 上限：max(H_purified_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 purified_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -226,6 +258,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_tube_bio_waste`
 - 来源：`who-healthcare-waste-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tube_bio_waste)
+  - 上限：max(H_tube_bio_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 tube_bio_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃聚丙烯样品管管体，未用且破损（`tube_clean_waste`）
 
@@ -241,6 +281,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_tube_clean_waste`
 - 来源：`who-healthcare-waste-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tube_clean_waste)
+  - 上限：max(H_tube_clean_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 tube_clean_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -264,6 +312,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_report_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_report_electricity)
+  - 上限：max(H_report_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 report_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -287,6 +343,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`collected_record`
 - 采集协议：`cp_output`
 - 来源：`un-cpc-2025`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -312,6 +376,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_support_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_electricity)
+  - 上限：max(H_support_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 兽用超声扫描仪，完整配置设备（`ultrasound_manufacture`）
 
@@ -420,6 +492,7 @@ sync_with: pcr.en-US.md
 | calculate_stock_account | polypropylene_tube; isoflurane_supply | 实物期初库存根据历史实物收到/消耗/退回/损失确定，与制造是否已结或付款无关。期初+收到=使用+不可逆未用损失+退回+期末，内部成对转移另记。各原始制造份额互斥标为已结、未展开原生或已展开携带。仅实际有资格原生使用+不可逆损失对相容整产品供应商调用一次；携带向量份额直接一次入账，保留余向量及原历史。已入账份额不再制造。不可逆未用损失不得从制造核算消失；实际化学/实物废物、非空气及空气去向另记。不得从一种活性成分或补充装推断整产品制造；匹配完整供货配置并分记组件与整产品账。 | 实物期初; 收到; 使用; 未用损失; 退回; 期末; 原制造标签及向量; Q | 有资格原生量及独立携带向量，实物闭合 | ghg-product-2011 |
 | custody | tube_bio_waste; tube_clean_waste; tube_steam_service | 保留原产生队列及有限正值 Q。现场期末=期初+新产生-发运；在途期末=期初+发运-收到；运营者待处理期末=期初+收到-完成。另记实际退回/转移/损失。期初贮存废物不是新产生；旧废物可按原 Q 处理。收到仅证明保管。实际完成替换匹配预测或一次入账版本差额，不重复累计总量；不得重新发运已收到物料。样品保留/退回在指定废物前仅为保管。 | 现场期初; 在途期初; 运营者期初; 新产生; 发运; 收到; 完成; 其他实际转移; 原始 Q | 三项独立期末及原队列实际完成处理 | who-healthcare-waste-2024 |
 | followup | cp_followup | 有限纳入的内部随访使用非交换事件登记 cp_followup，关联实际执行资源协议及原队列/Q、合同截止日、版本、待履行或待结算范围和唯一结算键。不得用购买支持次数代表内部工作。独立服务延长产生另行声明输出；不得以耐用资产寿命份额表示处理/支持义务。 | 事件/版本; 原始 Q; 有限截止日; 实际执行资源键; 匹配预测段; 增量完成; 唯一结算键 | 实际及明确待履行范围，不重复预测 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

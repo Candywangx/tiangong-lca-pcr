@@ -108,6 +108,14 @@ Meter or measured power-duration and site meter reconciliation.
 - Evidence kind: collected_record
 - Collection protocol: `cp_analysis_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_analysis_electricity)
+  - Upper: max(H_analysis_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for analysis_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Virtual CPU computing service (`cloud_compute`)
 
@@ -123,6 +131,14 @@ Export workload/job and reservation logs, reconcile invoice; map a matching prov
 - Evidence kind: collected_record
 - Collection protocol: `cp_cloud_compute`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud_compute)
+  - Upper: max(H_cloud_compute)
+  - Unit: vCPU-hour
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud_compute
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Financial database access service (`financial_database`)
 
@@ -153,6 +169,14 @@ Read subcontract, deliverables and acceptance; record supplier boundary and quan
 - Evidence kind: collected_record
 - Collection protocol: `cp_subcontract_advice`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_subcontract_advice)
+  - Upper: max(H_subcontract_advice)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for subcontract_advice
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated wood-free printing paper (`printing_paper`)
 
@@ -216,6 +240,14 @@ Record meeting room/equipment power, duration and users; avoid electricity alrea
 - Evidence kind: collected_record
 - Collection protocol: `cp_delivery_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_delivery_electricity)
+  - Upper: max(H_delivery_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for delivery_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -279,6 +311,14 @@ Repair work order, battery chemistry, weighed mass and asset ID; separate remove
 - Evidence kind: collected_record
 - Collection protocol: `cp_battery_repair`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_battery_repair)
+  - Upper: max(H_battery_repair)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for battery_repair
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -312,6 +352,14 @@ Site total meter minus separately metered process uses; physical driver for shar
 - Evidence kind: collected_record
 - Collection protocol: `cp_support_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_electricity)
+  - Upper: max(H_support_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### District heat supplied as hot water (`district_heat`)
 
@@ -327,6 +375,14 @@ Read heat meter and supplier delivery boundary; split actual alternative fuel or
 - Evidence kind: collected_record
 - Collection protocol: `cp_district_heat`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_district_heat)
+  - Upper: max(H_district_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for district_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Potable tap water (`potable_water`)
 
@@ -342,6 +398,14 @@ Read utility meter, occupancy and shared-user scope; trace wastewater separately
 - Evidence kind: collected_record
 - Collection protocol: `cp_potable_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_potable_water)
+  - Upper: max(H_potable_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for potable_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -369,6 +433,14 @@ HVAC contractor charge/recovery and cylinder stocks, equipment chemistry; other 
 - Evidence kind: collected_record
 - Collection protocol: `cp_r32_leak`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r32_leak)
+  - Upper: max(H_r32_leak)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r32_leak
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Confidential paper waste handling (`waste`)
 
@@ -390,6 +462,14 @@ Obtain operator lot receipt and completion certificate and covered shredding/rec
 - Evidence kind: collected_record
 - Collection protocol: `cp_paper_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_treatment)
+  - Upper: max(H_paper_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -415,6 +495,14 @@ Weigh producer waste and match secure bins, carrier and operator lots; unfinishe
 - Evidence kind: collected_record
 - Collection protocol: `cp_waste_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_paper)
+  - Upper: max(H_waste_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -459,6 +547,7 @@ Weigh producer waste and match secure bins, carrier and operator lots; unfinishe
 | `normalize_once` | compatible service cohort | Classify every event before calculation: compatible product/service input, carried inventory burden, direct elementary emission, waste custody transfer, or accepted output. Only compatible product/service inputs may use independently recorded supplier reference R_s in the same native unit and supplier vector V_s. For cohort-total N with allocation a, native result=a*N/Q and expanded result=(a*N/R_s)*V_s/Q. If n or v is already normalized per original Q, retain n or v unchanged; input expansion from normalized n is n/R_s*V_s, with no further division by Q. Record basis_status=cohort_total or normalized_per_reference and original_Q. Carried vectors are released directly, not expanded a second time. Direct R32 release uses allocated emitted kg/Q with species identity and no supplier R; waste custody uses measured kg/Q with no supplier R or implied treatment factor; accepted output is Q/Q=1 Item(s), with no supplier R. Record actual accepted subcontract S and its independently qualified supplier R_s; expand S/R_s*V_s once and normalize by accepted output Q. There is no identity equating Q+S to a supplier reference. Never add money or incompatible services to Q. Preserve supplier inclusion and internal-transfer overlap evidence. | role; basis_status; N or normalized n; a; supplier R_s/V_s only for inputs; original_Q; prior expansion_ID | per accepted assignment inventory | `ghg-product-2011` |
 | `subcontract_expansion` | compatible accepted subcontract | Record actual S and independent compatible supplier R_s, vector V_s and covered duties; cohort vector=S/R_s*V_s and normalized vector=(S/R_s*V_s)/Q once. Accepted output Q is unchanged; no Q+S identity. | S; R_s; V_s; original_Q; basis_status | native S/Q and unique expanded vector | `ghg-product-2011` |
 | `waste_stages` | each historical waste cohort | Consumable lots have separate physical, manufacturing-equivalent and carried-vector ledgers.  For every lot/event retain original procurement N0/R_s/V0, prior-posted native equivalent/vector and beneficiary original Q, current physical opening, unposted equivalent/vector opening, receipt status, issue/loss membership, current burden release and closing. Physical withdrawal of previously posted stock creates no new manufacturing burden; unposted stock releases only its own remaining native equivalent and carried vector once, including irreversible unused loss. Do not expand already carried vectors again or charge usable closing stock.  Generation, receipt and completion remain distinct, and original generating Q is fixed even when current Q changes or is zero. Finite contractual support/archive/security and pending waste obligations use the event register below with original cohort, responsible party, interval, role-specific native amount/unit, status and versioned settlement. Current shredding is an operating event; no independent lifetime-obligation amortization is asserted. Actual completion replaces its uniquely matched scenario or posts the difference against prior booked vector once; pending/incomplete duties and route uncertainty remain explicit. For each original waste lot keep its generating cohort and original finite positive Q, one common interval [t0,t1) and a declared compatible material/moisture/input basis. G_store, T_transit and O_pending are mutually exclusive generator, transit and operator-pending states. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Every direct transfer, rejection, return and pre-completion loss has dated event IDs and an explicit direction: an operator return via transit is O other_out/T other_in, then T return_received_G/G return_received_G. A direct operator-to-generator return uses O other_out/G other_in instead; direct generator-to-operator delivery uses G other_out/O other_in. A dedicated dispatch, receipt or return_received_G event is never repeated in other_in/other_out. Split other_out into paired internal transfers, actual boundary exits and independently evidenced pre-completion losses with specific fate and continuing responsibility. Cancel paired internal legs only once before summing: total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. Gross repeated dispatch/receipt is not new generation or completion. Stocks and actual flows are finite nonnegative; retain signed unexplained residuals as blocking gaps, not inferred air, completed input or balancing quantities. completed_input is actual original input whose specifically named operation completed, not receipt, pretreatment loss or recovered-product yield. If partial processing changes physical composition, keep O_pending in evidenced original-input status equivalents including unfinished process portions, separately from measured physical stocks; an unresolved conversion blocks reconciliation. Separately reconcile the actual treatment process: physical opening stock+actual feed+auxiliary water+each other material input=physical closing stock+products+residues+species-specific releases/losses, on matched mass/constituent/moisture bases; energy retains its own units. Process feed can differ from completed input during the interval. Treatment products, residues and releases are not additional pre-completion losses or second deductions from pending status, and supplier-covered releases are not posted twice. Omitting openings requires an evidenced zero-opening lot origin over the whole cumulative interval; simple forward-only equations additionally require no reverse/other flows. Retain original Q through custody, scenario replacement and any transferred follow-on duties; successive downstream stages cannot multiply completion of the same named operation. Declare the stock control volume, covered stores/users/transit, lot and common interval, with one compatible physical unit. Usable material still held within that boundary is closing stock, not consumed. Use mutually exclusive gross categories: opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing. unused_transfer_in includes unused returns from outside; unused_transfer_out includes unused supplier returns and outward reallocations. Neither is consumption, irreversible loss, waste generation or a new manufacture call. Do not also include those same events in purchase_receipts or in netted issues. For work-area issue/return records derive actual consumption from traced use and all ending stock; internal movements cancel once, and gross withdrawals minus returns alone cannot count external unused transfers as consumption. Retain dated paired counterparty/event IDs and each portion's original manufacturing status, history, units and responsible cohort/Q. Transfer unposted native equivalents and carried-vector coordinates with the unused portion rather than releasing them to current service. For each unposted native or vector coordinate separately: opening+receipts+transfer_in=posted_for_consumption_or_loss+transfer_out+closing; posted history stays immutable. Original remaining balances include traced transferred balances as well as locally held balances. This does not authorize new supplier expansion, an automatic credit/refund, or silent loss of responsibility. Unknown transfer status or signed reconciliation residual is an explicit blocking gap, never an inferred consumption or loss. | event_ID; scenario_ID/version; actual_ID/version; settlement_ID; prior_posted vector; original_Q; generation; dispatch; receipt; completion; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual | closed stocks and unique actual/scenario settlement | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 
 ### Data Quality Requirements

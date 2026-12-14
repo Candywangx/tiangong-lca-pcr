@@ -111,6 +111,14 @@ Metered workstation, simulation and attributable office electricity, including a
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_design_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_design_electricity)
+  - Upper: max(H_design_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for design_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mobile workstation computer (`mobile_workstation`)
 
@@ -141,6 +149,14 @@ An actual compatible subcontracted package, including its scope and deliverables
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_engineering_subcontract`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_engineering_subcontract)
+  - Upper: max(H_engineering_subcontract)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for engineering_subcontract
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Field survey and verification (`field`)
 
@@ -162,6 +178,14 @@ Actual survey, RF measurement or commissioning-instrument electricity; no presum
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_field_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_field_electricity)
+  - Upper: max(H_field_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for field_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Radio-frequency spectrum analyser (`rf_analyser`)
 
@@ -292,6 +316,14 @@ Actual generated pilot cable scrap, including irreversible unused offcuts; gener
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_copper_scrap`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_copper_scrap)
+  - Upper: max(H_copper_scrap)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for copper_scrap
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste single-mode silica optical-fibre telecommunications cable (`optical_scrap`)
 
@@ -307,6 +339,14 @@ Actual optical cable scrap and cuttings; no assumed glass recycling yield or rou
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_optical_scrap`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_optical_scrap)
+  - Upper: max(H_optical_scrap)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for optical_scrap
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste 75-ohm copper-conductor coaxial cable (`coaxial_scrap`)
 
@@ -322,6 +362,14 @@ Actual separated coaxial cable waste, never merged with optical cable waste by g
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_coaxial_scrap`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_coaxial_scrap)
+  - Upper: max(H_coaxial_scrap)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for coaxial_scrap
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste aqueous isopropanol solution, measured composition (`ipa_waste`)
 
@@ -337,6 +385,14 @@ Gross liquid waste separated from air emission and unopened/returned cleaning so
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_ipa_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ipa_waste)
+  - Upper: max(H_ipa_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ipa_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -356,6 +412,14 @@ Species-specific evidenced air release from actual connector cleaning. An unexpl
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_ipa_air`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ipa_air)
+  - Upper: max(H_ipa_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ipa_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Specific actual waste treatment (`treatment`)
 
@@ -377,6 +441,14 @@ Conditional actual operator route: completed-input basis from segregated cable a
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_cable_separation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cable_separation)
+  - Upper: max(H_cable_separation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cable_separation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Batch distillation treatment of waste aqueous isopropanol (`solvent_distillation`)
 
@@ -392,6 +464,14 @@ Conditional actual solvent-compatible batch distillation, completed gross-input 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_solvent_distillation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_solvent_distillation)
+  - Upper: max(H_solvent_distillation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for solvent_distillation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Delivery and finite obligation register (`delivery`)
 
@@ -459,6 +539,7 @@ Each protocol is owned by its process_id and maps to the corresponding atomic ro
 | electric_conversion | design_electricity; field_electricity | E_kWh=sum(W_i*h_i)/1000 where measured time profiles support it; E_MJ=3.6*E_kWh. Measured kWh avoids W-time duplication. | measured W; h; kWh; allocation drivers | MJ before normalization | `ghg-product-2011` |
 | solvent_balance | ipa_supply; ipa_waste; ipa_air | For each component k: opening_k+new_k+paired recovered transfers in_k=unused closing_k+liquid waste_k+evidenced air_k+other evidenced fate_k+paired transfers out_k. Gross solution balance is separate; mixture assay converts component mass but never substitutes for gross treatment mass. Unknown residual remains a gap, not air. | gross kg; assays; measured compartments; fate models; Q | separate gross and IPA/water component balances | `ghg-product-2011` |
 | event_settlement | finite follow-up and stored-waste treatment | Keep pending estimates separate from actual. For each unique original event/lot and version, actual replaces matched forecast quantity or delta=actual-minus-previous for that exact part; retain unperformed remainder. Never add full forecast plus full actual. Resources retain original generating/service Q even when performed in later period. | event key; original Q; actual native resource rows; pending quantities; version history | once-only original-cohort settlement | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

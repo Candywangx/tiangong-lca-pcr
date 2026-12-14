@@ -107,6 +107,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_it_electricity`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_it_electricity)
+  - 上限：max(H_it_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 it_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 交流电 (`facility_electricity`)
 
@@ -122,6 +130,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_facility_electricity`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_facility_electricity)
+  - 上限：max(H_facility_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 facility_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 机架服务器，声明配置 (`server_manufacture`)
 
@@ -227,6 +243,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_diesel`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel)
+  - 上限：max(H_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却补给自来水 (`cooling_water`)
 
@@ -242,6 +266,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_cooling_water`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷（R134a），原生供应 (`r134a_new`)
 
@@ -276,6 +308,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `source_rule`
 - 采集协议: `cp_website_hosting_output`
 - 来源: `un-cpc3-2025`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -293,6 +333,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_r134a_waste`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_waste)
+  - 上限：max(H_r134a_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废铅酸备用电池 (`battery_waste`)
 
@@ -308,6 +356,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_battery_waste`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_battery_waste)
+  - 上限：max(H_battery_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 battery_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废印制电路板 (`pcb_waste`)
 
@@ -323,6 +379,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_pcb_waste`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pcb_waste)
+  - 上限：max(H_pcb_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pcb_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却塔排污废水 (`cooling_blowdown`)
 
@@ -338,6 +402,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_cooling_blowdown`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -355,6 +427,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_diesel_co2`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_co2)
+  - 上限：max(H_diesel_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷（R134a），排入空气 (`r134a_air`)
 
@@ -391,6 +471,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_bundle_electricity`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_bundle_electricity)
+  - 上限：max(H_bundle_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 bundle_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外包网站定制与集成服务包 (`customization_service`)
 
@@ -406,6 +494,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_customization_service`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_customization_service)
+  - 上限：max(H_customization_service)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 customization_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：管理、有限后续及供应方支持（`support_work`）
 
@@ -427,6 +523,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_support_electricity`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_electricity)
+  - 上限：max(H_support_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 笔记本电脑，声明配置 (`laptop_manufacture`)
 
@@ -442,6 +546,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_laptop_manufacture`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_laptop_manufacture)
+  - 上限：max(H_laptop_manufacture)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 laptop_manufacture
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 网站安全软件订阅，声明年度服务包 (`software_service`)
 
@@ -457,6 +569,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_software_service`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_software_service)
+  - 上限：max(H_software_service)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 software_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 客运铁路运输，声明路线与等级 (`rail_travel`)
 
@@ -493,6 +613,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_r134a_reclamation`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_reclamation)
+  - 上限：max(H_r134a_reclamation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_reclamation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废铅酸备用电池机械破碎与物理分离服务 (`leadacid_recycling`)
 
@@ -508,6 +636,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_leadacid_recycling`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_leadacid_recycling)
+  - 上限：max(H_leadacid_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 leadacid_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已去污染印制电路板干法破碎、磁选及静电分离服务 (`pcb_treatment`)
 
@@ -523,6 +659,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_pcb_treatment`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pcb_treatment)
+  - 上限：max(H_pcb_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pcb_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却排污废水氢氧化物沉淀、氯化铁混凝、沉降及压滤服务 (`wastewater_treatment`)
 
@@ -538,6 +682,14 @@ sync_with: pcr.en-US.md
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_wastewater_treatment`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastewater_treatment)
+  - 上限：max(H_wastewater_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastewater_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -595,6 +747,7 @@ sync_with: pcr.en-US.md
 | capacity_draw | 资产 | 已知有限非负C0/N0/N_initial/C/N；未知、负或非有限物理操作数阻止计算。已知d=0直接零取用，不做除法；耗尽C=0,N=0,V=0不计算0/0。任何正取用要求有限C>0、有限0<d<=C；f=d/C；native_draw=N_remaining*f；vector_draw=V_remaining*f；C_new=C-d；N_new=N_remaining*(1-f)；V_new=V_remaining*(1-f)。V分量须有限且允许有符号；零容量仍有负担须先有证据修订或退役结算。 原生制造当量守恒以上述asset_history的N_initial为原始界，不以实物N0代替；各量保留自身阶段单位。 | d; C; N_remaining; V_remaining; Q; N_initial; physical N0; stage units | 独立本征数量或向量分量取用 | itu-l1410-2024 |
 | material_balance | R134a各区室 | 期初+新增+配对转入=期末+配对转出+已知空气+已知非空气+未知；本征制造仅取尚未入账原生消耗或损失，不含回收转移。 | 分区存量；成对转移；去向；入账历史；Q | 各区室及入账状态kg | itu-l1410-2024 |
 | version_settlement | 支持及处理 | 版本n合计=未重复实际+未匹配待办情景；实际仅替换匹配份额情景一次。最终关闭须无未执行范围，或明确保持开放缺口。 | 事件/份额；原Q；实际资源；预测；完成；版本键 | 实际与待办分别披露 | itu-l1410-2024 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

@@ -108,6 +108,14 @@ This row must execute calculation rules `calc_power`, `calc_total` under owned p
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_design_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_design_electricity)
+  - Upper: max(H_design_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for design_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer (`desktop_input`)
 
@@ -146,6 +154,14 @@ This row must execute calculation rules `calc_pool`, `calc_total` under owned pr
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_host`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_host_input)
+  - Upper: max(H_host_input)
+  - Unit: vCPU*h
+  - Basis: Per reference flow, independently screened by qa_matched_records for host_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fixed-line IP data transfer service (`network_input`)
 
@@ -188,6 +204,14 @@ One declared functional stratum and compatible extent/quality/duration/duties. A
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference`
 - Sources: `un-cpc-3-2025`; `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -217,6 +241,14 @@ This row must execute calculation rules `calc_power`, `calc_total` under owned p
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_decor_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_decor_electricity)
+  - Upper: max(H_decor_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for decor_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waterborne acrylic interior emulsion paint (`paint_input`)
 
@@ -236,6 +268,14 @@ This row must execute calculation rules `calc_stock`, `calc_total` under owned p
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paint`
 - Sources: `ghg-product-2011`; `biid-circular-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paint_input)
+  - Upper: max(H_paint_input)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paint_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated birch plywood decorative panel (`plywood_input`)
 
@@ -293,6 +333,14 @@ This row must execute calculation rules `calc_total` under owned protocol `cp_fr
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freight`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_freight_input)
+  - Upper: max(H_freight_input)
+  - Unit: t*km
+  - Basis: Per reference flow, independently screened by qa_matched_records for freight_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mains potable tap water (`water_input`)
 
@@ -312,6 +360,14 @@ This row must execute calculation rules `calc_pool`, `calc_total` under owned pr
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_input)
+  - Upper: max(H_water_input)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -349,6 +405,14 @@ This row must execute calculation rules `calc_settlement`, `calc_total` under ow
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_shred`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_plywood_shredding)
+  - Upper: max(H_plywood_shredding)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for plywood_shredding
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -378,6 +442,14 @@ This row must execute calculation rules `calc_custody` under owned protocol `cp_
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paint_residue`
 - Sources: `ghg-product-2011`; `biid-circular-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paint_residue)
+  - Upper: max(H_paint_residue)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paint_residue
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated birch plywood offcut waste (`plywood_waste`)
 
@@ -397,6 +469,14 @@ This row must execute calculation rules `calc_custody` under owned protocol `cp_
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plywood_waste`
 - Sources: `ghg-product-2011`; `biid-circular-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_plywood_waste)
+  - Upper: max(H_plywood_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for plywood_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waterborne acrylic paint washing wastewater (`washwater_waste`)
 
@@ -416,6 +496,14 @@ This row must execute calculation rules `calc_custody` under owned protocol `cp_
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washwater`
 - Sources: `ghg-product-2011`; `biid-circular-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_washwater_waste)
+  - Upper: max(H_washwater_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for washwater_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -464,6 +552,7 @@ The GHG source supports subdivision/physical relationships and transparent alter
 | calc_custody | paint_residue; plywood_waste; washwater_waste; plywood_shredding | W_s=O_s+G-D+A_s; W_t=O_t+D-R_w+A_t; W_o=O_o+R_w-F+A_o. Each measured adjustment has source/destination/direction/time/parent/segment and exclusive base-versus-adjustment status; internal debits and credits cancel. Check each intermediate compartment nonnegative. Opening or return/transfer is not new G or manufacture or F. Final completion never redispatches already-received material. Preserve original generating ID and Q. | current cohort ID; original Q; original generating ID and Q; O_s; O_t; O_o; G; D; R_w; F; A_s; A_t; A_o; source and destination and direction and time; parent and segment IDs; exclusive adjustment labels; completion and matched pending evidence | three custody balances and actual incremental F | `ghg-product-2011` |
 | calc_settlement | plywood_shredding; internal event cp_event | Version and original responsibility identify matched remaining forecast. Replace that forecast with only actual incremental completed scope/resources once, or post actual-minus-matched-forecast delta once; retain earlier actuals and separately report unmatched pending scope. Treatment uses compatible completed gross input F/S; internal events have no purchased support exchange and use actual performing resource protocols. | current cohort ID; original Q; original duty ID and deadline; performing process; actual incremental scope and intervals; matched forecast version and remaining amounts; prior actual posting keys; unique settlement key; resource protocol links; actual completion F; supplier S and property and unit and geography and time and actual process and supplier inclusions | actual plus separately declared pending scope without duplicate settlement | `ghg-product-2011` |
 | calc_total | all inventory rows | B_cohort=sum((q_native_j/S_j)*B_supplier_j)+B_direct+B_carried+B_own_prior; result=B_cohort/Q_original. Only eligible upstream input q_native_j calls finite positive compatible S_j. Preserve native units and supplier property/unit/geography/time/process/inclusions; signed environmental vectors need component identities and units. No second Q division. Incomplete historical basis or resource attribution makes the full total unavailable. | current cohort ID; Q_original; q_native_j; S_j; B_supplier_j; supplier property and unit and geography and time and process and inclusions; B_direct and species basis; B_carried and original stage; B_own_prior and original beneficiary ID and Q and unique posting keys and factor basis and version | one environmental vector per reference service package | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

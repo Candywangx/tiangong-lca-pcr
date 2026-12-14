@@ -102,6 +102,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_capture_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_capture_electricity)
+  - 上限：max(H_capture_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 capture_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 数字相机制造提取（`camera_asset`）
 
@@ -162,6 +170,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_helicopter_support`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_helicopter_support)
+  - 上限：max(H_helicopter_support)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 helicopter_support
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 购买船舶任务运行（`boat_support`）
 
@@ -177,6 +193,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_boat_support`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_boat_support)
+  - 上限：max(H_boat_support)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 boat_support
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 实际铁路差旅（`rail_travel`）
 
@@ -207,6 +231,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_film_stock`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_film_stock)
+  - 上限：max(H_film_stock)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 film_stock
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -240,6 +272,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_finish_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_finish_electricity)
+  - 上限：max(H_finish_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 finish_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 工作站制造提取（`workstation_asset`）
 
@@ -285,6 +325,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_water_supply`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_supply)
+  - 上限：max(H_water_supply)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_supply
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -308,6 +356,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_service_output`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -325,6 +381,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_spent_fixer`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_fixer)
+  - 上限：max(H_spent_fixer)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_fixer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -348,6 +412,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_fixer_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fixer_treatment)
+  - 上限：max(H_fixer_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 fixer_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -406,6 +478,7 @@ sync_with: pcr.en-US.md
 | calc_custody | spent_fixer; fixer_treatment | 对每个实际废物化学身份及原产生群组ID、Q，区分新指定为废物、期初废物、场内保管、发出、运营方接收、完成处理及待履行义务。逐期O_close=O_open+G-dispatch+A_o；T_close=T_open+dispatch-receipt+A_t；P_close=P_open+receipt-completed+A_p。有符号调整须含来源、目的地、方向、时间、母ID及分段ID，并互斥标识基础量或调整量；内部配对借贷抵消。每个中间区室须非负；未知去向明确保留。退回/转移/期初废物不创造新产生/制造/处理。实际完成仅替换匹配范围/版本的情景，或一次入账有证据差量，不能同时保留匹配预测。最终完成无需再发出已接收材料。供应方S须匹配完成处理的总投入及实际技术；不设通用回收信用。实际旧废物处理保留历史产生ID、Q，不按当前资产寿命份额分摊。 | O_open; T_open; P_open; G; dispatch; receipt; completed; A_o; A_t; A_p; 原产生ID及Q; 结算键及版本 | O_close; T_close; P_close; 完成投入kg | `ghg-product-2011` |
 | calc_expand | 所有合格投入行 | B=(sum(q_native_j/S_j*E_supplier_j)+B_direct+B_carried+B_prior)/Q；先验证并分配群组量；仅合格输入调用供方；所有向量按分量相加。 | q_native_j; S_j; E_supplier_j; B_direct; B_carried; B_prior; Q | 每一个限定委托的向量 | `ghg-product-2011` |
 | calc_event | cp_followup | 有限合同纠错、取回或支持义务仍归原委托群组ID、Q及截止期。cp_followup是非交换事件登记，不是购买的服务场次。记录版本、已完成及待完成范围、匹配预测、实际时段、执行资源协议及唯一结算键。实际内部硬件、用电、托管及网络须逐项为存在、有证据的确实不存在、有排他关联的已纳入、历史守恒的已结算/零剩余或具名缺口。没有新购设备不等于没有硬件。实际资源提取计入执行过程；仅替换匹配的增量完成一次并保留先前实际。余项是具备资源及不确定性的有限情景，不是按资产寿命分摊废物义务。 | 原群组ID及Q; 截止; 完成增量; 匹配预测及版本; 执行资源协议; 唯一结算键 | 已完成及待完成资源贡献，不重复 | `ghg-product-2011` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 合成算术及责任挑战
 

@@ -252,6 +252,14 @@ Record this exchange where it crosses the declared service boundary; reconcile i
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `jrc-levels12-2021`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_rental_electricity)
+  - Upper: max(H_rental_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for rental_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Supplied potable water (`rental_water`)
 
@@ -272,6 +280,14 @@ Water within included property/site service; supplier water delivery only, exclu
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `jrc-levels12-2021`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_rental_water)
+  - Upper: max(H_rental_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for rental_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Natural gas supply (`rental_gas`)
 
@@ -292,6 +308,14 @@ Gas-fired included building systems only; retain actual composition/calorific ba
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `jrc-levels12-2021`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_rental_gas)
+  - Upper: max(H_rental_gas)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for rental_gas
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased district heat (`rental_heat`)
 
@@ -312,6 +336,14 @@ Purchased heat only; do not add supplier fuel or onsite generation for the same 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `jrc-levels12-2021`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_rental_heat)
+  - Upper: max(H_rental_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for rental_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Consumed virgin R134a refrigerant (`r134a_supply`)
 
@@ -382,6 +414,14 @@ Included supplied water uses with wastewater crossing the boundary; evaporation 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
 - Sources: `jrc-levels12-2021`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_rental_wastewater)
+  - Upper: max(H_rental_wastewater)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for rental_wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered refrigerant dispatched (`r134a_recovered`)
 
@@ -402,6 +442,14 @@ External reusable R134a recovery only, disjoint from irrecoverable non-emitted r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `jrc-levels12-2021`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_recovered)
+  - Upper: max(H_r134a_recovered)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_recovered
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded R134a, non-emitted (`r134a_discard`)
 
@@ -422,6 +470,14 @@ Conditional on actual occurrence; keep source lot, disposition and upstream post
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `jrc-levels12-2021`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_discard)
+  - Upper: max(H_r134a_discard)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_discard
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ##### Elementary flows
@@ -445,6 +501,14 @@ Included onsite fossil fuel combustion; model uncertainty and unavailable factor
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `jrc-levels12-2021`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_gas_co2)
+  - Upper: max(H_gas_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for gas_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Onsite methane release (`gas_ch4`)
 
@@ -465,6 +529,14 @@ Included onsite gas combustion or measured fugitive gas; model uncertainty and u
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `jrc-levels12-2021`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_gas_ch4)
+  - Upper: max(H_gas_ch4)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for gas_ch4
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Onsite nitrous oxide release (`gas_n2o`)
 
@@ -485,6 +557,14 @@ Included onsite gas combustion; model uncertainty and unavailable factors explic
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `jrc-levels12-2021`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_gas_n2o)
+  - Upper: max(H_gas_n2o)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for gas_n2o
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R134a atmospheric release (`r134a_air`)
 
@@ -531,6 +611,14 @@ Only this actual replacement type; different windows or other repairs require se
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_work`
 - Sources: `jrc-levels12-2021`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_window_replacement)
+  - Upper: max(H_window_replacement)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for window_replacement
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Common floor cleaning (`floor_cleaning`)
 
@@ -551,6 +639,14 @@ Procured included common-area cleaning only; own cleaning requires separate atom
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_work`
 - Sources: `jrc-levels12-2021`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_floor_cleaning)
+  - Upper: max(H_floor_cleaning)
+  - Unit: m2
+  - Basis: Per reference flow, independently screened by qa_matched_records for floor_cleaning
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -589,6 +685,14 @@ Actual owned administration notebook; no default mass or useful life, and no dup
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_admin_assets`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_admin_computer)
+  - Upper: max(H_admin_computer)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for admin_computer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Necessary rental service vehicle travel (`service_travel`)
 
@@ -609,6 +713,14 @@ Actual necessary inspection/repair/administration travel, excluding ordinary ind
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_admin_travel`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_service_travel)
+  - Upper: max(H_service_travel)
+  - Unit: vehicle-km
+  - Basis: Per reference flow, independently screened by qa_matched_records for service_travel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -664,6 +776,7 @@ The following are authored accounting identities and stage ownership, informed b
 | refrigerant_disposal | r134a_discard, r134a_recovered | For the originating dispatch cohort reconcile pending_open + dispatch + transfers_in = actual_treated + pending_close + transfers_out. Native dispatch and actually treated T are distinct. Owned treatment contributes (T/Q)/R_t*V_t once, with positive compatible kg reference R_t and documented route-specific recovery or destruction stage scope; do not also expand dispatch or supplier-contained treatment. Add this vector once to the final inventory. Pending portions remain a gap or separately labelled scenario replaced by the matching actual record. New/previously posted upstream burden follows refrigerant_balance independently of waste treatment. Apply this route separately to discarded gas and external reusable recovery; recovery uses its evidenced compatible recovery-service vector, destruction uses its evidenced destruction vector. These routes and their actual/pending quantities are mutually exclusive. | cp_refrigerant; T; Q; R_t; V_t | Disjoint actual treatment vector and pending ledger | jrc-levels12-2021 |
 | refrigerant_inherited | r134a_supply | Conserve each previously posted child original vector by explicit stock-owner reassignment: remove the consumed/lost/discarded child vector from its previous stock account and add only its attributable unnormalized H to this cohort. Final inventory adds H/Q once without new supplier expansion; the native supply expansion covers only U_new. Unknown or incompatible provenance blocks completeness. | cp_refrigerant; H; Q | Conserved inherited contribution H/Q | ghg-product-2011 |
 | waste_balance | rental_wastewater | opening storage + generation + transfers in = closing storage + measured dispatch + other verified exits; use as reconciliation only. Treat measured dispatch once; do not add generation or subtract storage changes from dispatch a second time | cp_waste | Reconciliation and measured native dispatch B | jrc-levels12-2021 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

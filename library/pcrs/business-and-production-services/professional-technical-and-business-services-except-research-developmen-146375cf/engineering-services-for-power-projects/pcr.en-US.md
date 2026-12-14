@@ -117,6 +117,14 @@ Allocated actual design/office electricity, converted from kWh by ×3.6 and divi
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_design_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_design_electricity)
+  - Upper: max(H_design_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for design_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop workstation (`desktop_asset`)
 
@@ -149,6 +157,14 @@ Eligible native manufacture of actual paper draws and irreversible unused losses
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_input`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_input)
+  - Upper: max(H_paper_input)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_input
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Remote CPU compute service (`cloud_compute`)
 
@@ -164,6 +180,14 @@ Actual compatible configured remote server-hours allocated to assignment; remove
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cloud_compute`
 - Sources: `doe-ntp-study`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud_compute)
+  - Upper: max(H_cloud_compute)
+  - Unit: server-hour
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud_compute
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### District heat delivered at building inlet (`district_heat`)
 
@@ -179,6 +203,14 @@ Actual metered physical heat supplied to engineering premises, allocated before 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_district_heat`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_district_heat)
+  - Upper: max(H_district_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for district_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Potable municipal tap water (`tap_water`)
 
@@ -194,6 +226,14 @@ Metered potable municipal water attributable to service premises divided once by
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tap_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tap_water)
+  - Upper: max(H_tap_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for tap_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Site investigation and visits (`field`)
 
@@ -215,6 +255,14 @@ Actual survey/instrument electricity ×3.6 from kWh, allocated and divided once 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_survey_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_survey_electricity)
+  - Upper: max(H_survey_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for survey_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passenger rail transport service (`rail_travel`)
 
@@ -260,6 +308,14 @@ Only eligible native manufacture draw under the asset phase ledger; hired instru
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_analyzer_asset`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_analyzer_asset)
+  - Upper: max(H_analyzer_asset)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for analyzer_asset
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Engineering tests and commissioning support (`test`)
 
@@ -281,6 +337,14 @@ Actual engineering test/commissioning electricity only ×3.6 from kWh, allocated
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_test_electricity)
+  - Upper: max(H_test_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for test_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Newly manufactured sulphur hexafluoride gas (`sf6_new`)
 
@@ -330,6 +394,14 @@ Conditional actual contaminated gas generated, separately tracked through storag
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sf6_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sf6_waste)
+  - Upper: max(H_sf6_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sf6_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -349,6 +421,14 @@ Actual evidenced SF6 emission to air divided once by original Q; exclude recover
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sf6_air`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sf6_air)
+  - Upper: max(H_sf6_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sf6_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Review, delivery and finite follow-up (`delivery`)
 
@@ -370,6 +450,14 @@ Actual internal review/correction/support-event electricity, converted by ×3.6 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_followup_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -389,6 +477,14 @@ Actual internal review/correction/support-event electricity, converted by ×3.6 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_engineering_output`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -406,6 +502,14 @@ Actual waste generated from use or irreversible unused loss, divided once by ori
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Actual route-specific waste treatment (`treatment`)
 
@@ -491,6 +595,7 @@ These detailed allocation/stock/asset/event rules are explicit authored candidat
 | asset_ledger | desktop_asset; analyzer_asset | Before every branch validate finite nonnegative N0,R,C,d, 0<=R<=N0, 0<=d<=C, reconciled histories and finite signed V components under a_assets. Valid d=0: D=0 or D_V=0 without division; R_next=R, V_next=V, C_next=C, histories unchanged, even C=0 with remaining burden and no forced revision/retirement. Positive use requires C>0: mutually exclusive native D=R*d/C, R_next=R-D, or carried D_V=V*d/C, V_next=V-D_V; either has C_next=C-d. Known zero burden bypasses burden division but still records C-d for valid positive use. Retain original N0/histories, distinct supplier S, component conservation and responsibility for actual retirement residual. | N0; R; V; C; d; histories; beneficiaries | native draw or carried-vector draw | ghg-product-2011 |
 | stock_ledger | paper_input; sf6_new; sf6_recovered | Physical opening+receipts=use+returns/recovery transfers+waste+evidenced emissions+closing+unresolved difference; paired internal transfers cancel and unknown is not air. Manufacture portions conserve separately and expand once. | compartment quantities; manufacture states; fates | physical and manufacturing ledgers | ghg-product-2011 |
 | event_settlement | followup_electricity; paper_repulping; sf6_recovery | Original Q remains fixed; retain partial actual and pending forecast separately; final actual replaces matched forecast or posts a versioned delta once, never actual plus old complete forecast. | event ID; original Q; scenario/actual versions | actual result and pending disclosure | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

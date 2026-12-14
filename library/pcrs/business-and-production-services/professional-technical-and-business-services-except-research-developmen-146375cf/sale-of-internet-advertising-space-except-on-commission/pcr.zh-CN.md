@@ -112,6 +112,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sales_power`
 - 来源：`ghg-product-2011`, `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sales_electricity)
+  - 上限：max(H_sales_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 sales_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 #### 输出
@@ -132,6 +140,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_space`
 - 来源：`ghg-product-2011`, `itu-l1410-2024`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ### 过程：投放、传输及核验（`delivery`）
@@ -154,6 +170,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_serving_power`
 - 来源：`ghg-product-2011`, `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_serving_electricity)
+  - 上限：max(H_serving_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 serving_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 可归属客户端呈现用电（`client_electricity`）
@@ -170,6 +194,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_client_power`
 - 来源：`ghg-product-2011`, `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_client_electricity)
+  - 上限：max(H_client_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 client_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 已配置虚拟服务器托管（`cloud_hosting`）
@@ -218,6 +250,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_verification`
 - 来源：`ghg-product-2011`, `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_verification)
+  - 上限：max(H_verification)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 verification
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ### 过程：硬件制造、库存及退役（`assets`）
@@ -240,6 +280,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_server`
 - 来源：`ghg-product-2011`, `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_rack_server)
+  - 上限：max(H_rack_server)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 rack_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 客户端台式计算机制造（`client_desktop`）
@@ -275,6 +323,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_rack_waste`
 - 来源：`ghg-product-2011`, `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_rack_waste)
+  - 上限：max(H_rack_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 rack_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ### 过程：有限内部纠正及废物结算（`closeout`）
@@ -297,6 +353,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_correction_power`
 - 来源：`ghg-product-2011`, `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_correction_electricity)
+  - 上限：max(H_correction_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 correction_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 已完成机架式服务器拆解（`rack_disassembly`）
@@ -313,6 +377,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dismantling`
 - 来源：`ghg-product-2011`, `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_rack_disassembly)
+  - 上限：max(H_rack_disassembly)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 rack_disassembly
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ## 7. 分配与共产品处理
@@ -365,6 +437,7 @@ sync_with: pcr.en-US.md
 | `calc_custody` | 服务器废物 | 现场 O+G-D+A_on；在途 T+D-H+A_tr；运营方 P+H-K+A_op；各个有日期余额>=0。内部调整来源扣减及目的地增加相抵。实际 K 为完成投入服务，不是接收 H | 原始生成群组 ID 及 Q; 现场期初 O; 在途期初 T; 运营方期初 P; 新生成 G; 正向发运 D; 正向接收 H; 实际完成 K; 具有配对方向及时间 ID 的实测有符号 A | 分开的现场、在途、运营方待处理余额及实际完成投入量 | `itu-l1410-2024` |
 | `calc_event` | 有限内部义务 | 汇总唯一实际资源增量；剩余预测=原剩余预测减去匹配替换分段，不删除先前实际量。关闭时待完成为零，全部实际实施资源归至原始群组；不得用外购服务代理 | 原始事件 ID 及 Q; 截止日及实施资源记录; 唯一实际增量; 匹配剩余预测分段; 结算键 | 实际及另行待完成的群组资源向量 | `ghg-product-2011`, `itu-l1410-2024` |
 | `calc_total` | 最终数据集 | B_cohort=B_prior+sum(q_native/S*U_S)+V_carried+direct；B_reference=B_cohort/Q_original。仅合格上游投入调用供应方 S 一次。废物生成及基本流输出不得调用。有限有符号向量不是实物件数 | 原始 Q>0 及群组 ID; 相容原生投入及 S; 供应方向量 U_S; 历史入账链接; 携带 V; 直接输出 | 每一参考流清单及另行披露的待完成或情景范围 | `ghg-product-2011`, `itu-l1410-2024` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

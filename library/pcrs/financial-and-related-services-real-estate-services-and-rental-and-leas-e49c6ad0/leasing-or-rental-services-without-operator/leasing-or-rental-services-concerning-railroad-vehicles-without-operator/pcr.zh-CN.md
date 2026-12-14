@@ -123,6 +123,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_asset`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_loco)
+  - 上限：max(H_diesel_loco)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_loco
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油客运动车 (`diesel_railcar`)
 
@@ -138,6 +146,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_asset`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_railcar)
+  - 上限：max(H_diesel_railcar)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_railcar
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电力客运动车 (`electric_railcar`)
 
@@ -276,6 +292,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rental`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_office_electricity)
+  - 上限：max(H_office_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 office_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 云虚拟机计算服务 (`cloud_compute`)
 
@@ -369,6 +393,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_use`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_traction_electricity)
+  - 上限：max(H_traction_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 traction_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油 (`diesel_fuel`)
 
@@ -384,6 +416,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_use`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_fuel)
+  - 上限：max(H_diesel_fuel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_fuel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 压缩气态氢 (`hydrogen_fuel`)
 
@@ -414,6 +454,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_use`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_haulage)
+  - 上限：max(H_haulage)
+  - 单位：wagon-km
+  - 基准：每参考流，按 qa_matched_records 独立核对 haulage
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -441,6 +489,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_use`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_co2)
+  - 上限：max(H_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 化石甲烷，排入空气 (`ch4`)
 
@@ -456,6 +512,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_use`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ch4)
+  - 上限：max(H_ch4)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ch4
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 一氧化二氮，排入空气 (`n2o`)
 
@@ -471,6 +535,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_use`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_n2o)
+  - 上限：max(H_n2o)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 n2o
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氮氧化物，排入空气 (`nox`)
 
@@ -486,6 +558,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_use`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_nox)
+  - 上限：max(H_nox)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 nox
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 化石一氧化碳，排入空气 (`co`)
 
@@ -501,6 +581,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_use`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_co)
+  - 上限：max(H_co)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 co
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 小于2.5微米的颗粒物，排入空气 (`pm25`)
 
@@ -516,6 +604,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_use`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pm25)
+  - 上限：max(H_pm25)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pm25
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：保养、维修及翻新 (`maint`)
 
@@ -582,6 +678,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maint`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water)
+  - 上限：max(H_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氢氧化钠 (`detergent`)
 
@@ -642,6 +746,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maint`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lithium_battery)
+  - 上限：max(H_lithium_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 lithium_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铁路轮对镟修服务 (`reprofiling`)
 
@@ -672,6 +784,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maint`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_maint_electricity)
+  - 上限：max(H_maint_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 maint_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -697,6 +817,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maint`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_steel_scrap)
+  - 上限：max(H_steel_scrap)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 steel_scrap
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废润滑油 (`used_oil`)
 
@@ -712,6 +840,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maint`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_used_oil)
+  - 上限：max(H_used_oil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 used_oil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废铅酸蓄电池 (`waste_battery`)
 
@@ -727,6 +863,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maint`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_battery)
+  - 上限：max(H_waste_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废磷酸铁锂牵引电池 (`waste_lithium`)
 
@@ -742,6 +886,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maint`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_lithium)
+  - 上限：max(H_waste_lithium)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_lithium
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废1,1,1,2-四氟乙烷 (`spent_r134a`)
 
@@ -757,6 +909,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maint`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_r134a)
+  - 上限：max(H_spent_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 碱性车辆清洗废水 (`washwater`)
 
@@ -772,6 +932,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maint`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_washwater)
+  - 上限：max(H_washwater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 washwater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -789,6 +957,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maint`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_air)
+  - 上限：max(H_r134a_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：报废及废物处理 (`eol`)
 
@@ -810,6 +986,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_eol`
 - 来源：`ghg-product-2011`; `unife-rolling-stock-eol-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_steel_recycling)
+  - 上限：max(H_steel_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 steel_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废润滑油再精炼服务 (`oil_rerefining`)
 
@@ -825,6 +1009,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_eol`
 - 来源：`ghg-product-2011`; `unife-rolling-stock-eol-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_oil_rerefining)
+  - 上限：max(H_oil_rerefining)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 oil_rerefining
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废润滑油危险废物焚烧服务 (`oil_incineration`)
 
@@ -840,6 +1032,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_eol`
 - 来源：`ghg-product-2011`; `unife-rolling-stock-eol-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_oil_incineration)
+  - 上限：max(H_oil_incineration)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 oil_incineration
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废铅酸蓄电池机械破碎、脱硫及回转炉再生铅熔炼服务 (`lead_recycling`)
 
@@ -855,6 +1055,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_eol`
 - 来源：`ghg-product-2011`; `unife-rolling-stock-eol-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lead_recycling)
+  - 上限：max(H_lead_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 lead_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废磷酸铁锂牵引电池水相酸浸及锂盐沉淀再生服务 (`lithium_recycling`)
 
@@ -870,6 +1078,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_eol`
 - 来源：`ghg-product-2011`; `unife-rolling-stock-eol-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lithium_recycling)
+  - 上限：max(H_lithium_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 lithium_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废1,1,1,2-四氟乙烷再生服务 (`r134a_reclaim`)
 
@@ -885,6 +1101,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_eol`
 - 来源：`ghg-product-2011`; `unife-rolling-stock-eol-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_reclaim)
+  - 上限：max(H_r134a_reclaim)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_reclaim
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废1,1,1,2-四氟乙烷热销毁服务 (`r134a_destroy`)
 
@@ -900,6 +1124,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_eol`
 - 来源：`ghg-product-2011`; `unife-rolling-stock-eol-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_destroy)
+  - 上限：max(H_r134a_destroy)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_destroy
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氢氧化钠铁路车辆清洗废水物化中和及沉淀处理服务 (`wash_treatment`)
 
@@ -915,6 +1147,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_eol`
 - 来源：`ghg-product-2011`; `unife-rolling-stock-eol-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wash_treatment)
+  - 上限：max(H_wash_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wash_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废钢制铁路货车拆解服务 (`wagon_dismantling`)
 
@@ -930,6 +1170,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_eol`
 - 来源：`ghg-product-2011`; `unife-rolling-stock-eol-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wagon_dismantling)
+  - 上限：max(H_wagon_dismantling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wagon_dismantling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铁路车辆破碎残余物填埋服务 (`residue_landfill`)
 
@@ -945,6 +1193,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_eol`
 - 来源：`ghg-product-2011`; `unife-rolling-stock-eol-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_residue_landfill)
+  - 上限：max(H_residue_landfill)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 residue_landfill
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -970,6 +1226,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_eol`
 - 来源：`ghg-product-2011`; `unife-rolling-stock-eol-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_wagon)
+  - 上限：max(H_retired_wagon)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_wagon
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1005,6 +1269,7 @@ sync_with: pcr.en-US.md
 | calc_carbon | 直接化石CO2 | E_CO2=实测净CO2或实际氧化为CO2的碳*C系数44/12；燃料碳另与CH4、CO、其他含碳物、残余及捕集核对。完全氧化须有证据；实测净尾气不再扣减。上游供应质量和燃烧质量不同。 化石 CO2 行仅接收化石源净排放。按来源核算实际氧化为 CO2 的化石碳，折算后仅扣一次同源捕集量。实测量或因子已限定化石净排放时直接采用。对混合净烟气，以净 CO2 总质量乘有证据的净排放化石份额（0 至 1），生物源另列。不得直接套用燃料混配比、再次扣除捕集或重复分配。 | 实测尾气; 被氧化碳; 完整碳台账 | E_CO2 kg | ghg-product-2011 |
 | calc_refrigerant | R134a卡 | 未使用U、已安装I及已回收R是互斥的kg实测边界。每个成对转移具有唯一事件号、相同质量、相反符号及相同子批次既往记账状态。T_UI为未使用库存向设备充注，T_IR为从设备抽回至回收库存，T_RI为回收气体再充注，T_UR为未使用库存送回收。外部P_U进入未使用库存，P_R进入回收库存，P_I为绕过两种库存的外部直接充注；三个采购项互斥。E_in及E_out为进出设备中所含制冷剂，不再作为气体采购。Ret_U及Ret_R为外部库存退回，D_U、D_I、D_R为实测非空气废物移交，A_U、A_I、A_R为空气排放的独立证据量，epsilon为未解释残差。全部期初期末量为实测库存或充注量：epsilon_U=U0+P_U-U1-T_UI-T_UR-Ret_U-D_U-A_U；epsilon_I=I0+P_I+T_UI+T_RI+E_in-I1-T_IR-E_out-D_I-A_I；epsilon_R=R0+P_R+T_IR+T_UR-R1-T_RI-Ret_R-D_R-A_R。各epsilon计算前先扣除实测空气排放；绝不把epsilon改称空气排放。其他跨边界转移须增加明确成对项。保留已消耗子批次、未记账损失丢弃及部分期末库存状态：转移本身不是新制造，首次消耗或不可逆损失丢弃仅对此前未记账的子批次数量记账；已记账回收气体复用不再次记原生供应。外部再生气体供应仍须具有实际供应处理边界。移交不是实际处理；路线所有者的实际处理另计，待处理量为情景或缺口。 | U0; U1; I0; I1; R0; R1; P_U; P_R; P_I; T_UI; T_IR; T_RI; T_UR; E_in; E_out; Ret_U; Ret_R; D_U; D_I; D_R; A_U; A_I; A_R; child_prior_posting | 分别的原生台账; 直接排放 | ghg-product-2011 |
 | calc_final | 全部生命周期向量 | I_total=sum_互斥采购 B_j*V_j/(Q*R_j)+sum_自有实际处理 T_k*W_k/(Q*S_k)+E_direct/Q+H_expanded_perQ。采购与处理集合互斥并排除继承H；E不作供应展开；H已按本Q展开并归一化，不再除Q。排除参考产出及移交台账。缺失覆盖须明确；实际处理替代待处理情景或记版本差额。 | 互斥B; T; 匹配R; S>0; V; W; 直接E; 继承H; Q | I_total 每服务件 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 以下为受来源原则及采集记录约束的自拟核算式，不是来源规定的经验铁路公式。合成量纲检查（非默认值）：2辆车取并集并裁剪后各36接受小时，Q=72服务件；144 kWh换为518.4 MJ，即每件7.2 MJ，然后仅作一次匹配供应展开。原始N0=2辆，阶段1的f=1、C=8000车辆小时、目标d=1200，得到B=0.3辆；其他受益者及闲置占2800小时（B=0.7），残余为1辆。修订同时冻结f=0.5及原始剩余能力C=2辆*1500 h=3000车辆小时；目标2*300=600小时给B=0.2辆，其他2400小时给0.8辆。若在目标600及其他900小时后退役，本阶段记账0.2+0.3后剩0.5辆；全历史0.3+0.7+0.2+0.3+0.5=2。Q=72、R=2原始车辆时资本向量系数为0.2/(72*2)=1/720。不反演V、不再次分配。燃料示例：期初10 kg已记账、收货35、期末8、退回2、燃烧33、不可逆损失2；总消耗和损失35；保留既往记账标签，期初10不重复制造。若批次证明先消耗已记账期初10、消耗新批次25，且期末8未记账、退回2，则本期新上游供应记账25 kg。废物示例：产生14、期初3、期末5、移交12；实际处理9、待处理3；之后处理3替代其情景，不再增加完整移交12的处理。
 

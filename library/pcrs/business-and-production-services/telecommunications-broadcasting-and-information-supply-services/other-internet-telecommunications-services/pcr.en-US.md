@@ -118,6 +118,14 @@ Meter provisioning, authentication, signalling, queuing, monitoring, software de
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_control_electricity)
+  - Upper: max(H_control_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for control_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Signalling-server manufacture share (`signalling_server`)
 
@@ -148,6 +156,14 @@ For actual externally supplied homogeneous processing classes, retain capacity/t
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_supplier`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hosted_processing)
+  - Upper: max(H_hosted_processing)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for hosted_processing
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -167,6 +183,14 @@ When selected server LCIs exclude retirement, use measured/certified kg per phys
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_server_waste)
+  - Upper: max(H_server_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for server_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Internet fax handling (`fax_service`)
 
@@ -188,6 +212,14 @@ Only actual Internet-fax route: account image conversion, store/forward queues, 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fax_electricity)
+  - Upper: max(H_fax_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for fax_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fax-server manufacture share (`fax_server`)
 
@@ -239,6 +271,14 @@ For actual voice/audio/video routes, measure encode/decode, relay, selective for
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_media_electricity)
+  - Upper: max(H_media_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for media_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Media-server manufacture share (`media_server`)
 
@@ -290,6 +330,14 @@ Include actual separately metered connectivity/relay and protocol-interworking e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_network_electricity)
+  - Upper: max(H_network_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for network_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Network-router manufacture share (`network_router`)
 
@@ -335,6 +383,14 @@ Use actual provider-network capacity/time and handoffs with a matched supplier l
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_supplier`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_provider_transport)
+  - Upper: max(H_provider_transport)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for provider_transport
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional subscriber Internet access (`subscriber_access`)
 
@@ -395,6 +451,14 @@ Only a separately supplied reserved/idle gateway-trunk stage absent from call-se
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_supplier`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_trunk_availability)
+  - Upper: max(H_trunk_availability)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for trunk_availability
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -414,6 +478,14 @@ If not covered upstream, use actual router kg per item, observation-period/calen
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_router_waste)
+  - Upper: max(H_router_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for router_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Telephone-gateway retirement share (`gateway_waste`)
 
@@ -429,6 +501,14 @@ Only a separately modelled actual appliance outside complete supplier end-of-lif
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_gateway_waste)
+  - Upper: max(H_gateway_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for gateway_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Conditional user-endpoint module (`user_endpoints`)
 
@@ -450,6 +530,14 @@ In an endpoint-inclusive profile/study measure actual device/media-state energy 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_endpoints`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_endpoint_electricity)
+  - Upper: max(H_endpoint_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for endpoint_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Laptop manufacture share (`laptop`)
 
@@ -495,6 +583,14 @@ Conditional on an actual endpoint-inclusive IP desk-telephone route. Use unique 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ip_desk_phone)
+  - Upper: max(H_ip_desk_phone)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for ip_desk_phone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Analogue telephone-adapter manufacture share (`analogue_adapter`)
 
@@ -510,6 +606,14 @@ Conditional on an actual separate ATA connecting analogue endpoints to the Inter
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_analogue_adapter)
+  - Upper: max(H_analogue_adapter)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for analogue_adapter
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Analogue telephone manufacture share (`analogue_telephone`)
 
@@ -525,6 +629,14 @@ Conditional on an actual separate analogue telephone behind the ATA. Retain mode
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_analogue_telephone)
+  - Upper: max(H_analogue_telephone)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for analogue_telephone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fax-terminal manufacture share (`fax_terminal`)
 
@@ -604,6 +716,14 @@ When absent from supplier lifecycle data, use actual kg per unit, the same held-
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_laptop_waste)
+  - Upper: max(H_laptop_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for laptop_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Smartphone retirement share (`smartphone_waste`)
 
@@ -619,6 +739,14 @@ Only retirement not covered upstream, with measured/certified item mass and matc
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_smartphone_waste)
+  - Upper: max(H_smartphone_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for smartphone_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### IP desk-telephone retirement share (`ip_desk_phone_waste`)
 
@@ -634,6 +762,14 @@ Only for the actual separate device when its complete supplier package excludes 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ip_desk_phone_waste)
+  - Upper: max(H_ip_desk_phone_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ip_desk_phone_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Analogue telephone-adapter retirement share (`analogue_adapter_waste`)
 
@@ -649,6 +785,14 @@ Only for the actual separate device when its complete supplier package excludes 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_analogue_adapter_waste)
+  - Upper: max(H_analogue_adapter_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for analogue_adapter_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Analogue telephone retirement share (`analogue_telephone_waste`)
 
@@ -664,6 +808,14 @@ Only for the actual separate device when its complete supplier package excludes 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_analogue_telephone_waste)
+  - Upper: max(H_analogue_telephone_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for analogue_telephone_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fax-terminal retirement share (`fax_terminal_waste`)
 
@@ -679,6 +831,14 @@ Use physical terminal stock/life and measured kg per unit if not covered in a co
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fax_terminal_waste)
+  - Upper: max(H_fax_terminal_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fax_terminal_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Room-terminal retirement share (`conference_terminal_waste`)
 
@@ -694,6 +854,14 @@ Only separately required end-of-life for the actual complete room endpoint; use 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_conference_terminal_waste)
+  - Upper: max(H_conference_terminal_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for conference_terminal_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional printed-fax paper end-of-life (`printed_paper_waste`)
 
@@ -709,6 +877,14 @@ Choose and label one mutually exclusive attribution basis for this paper stream:
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_endpoints`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_printed_paper_waste)
+  - Upper: max(H_printed_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for printed_paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Cooling and backup utilities (`site_utilities`)
 
@@ -730,6 +906,14 @@ Include actual fuel use for tests, outages and standby support from mass stock b
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_backup_diesel)
+  - Upper: max(H_backup_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for backup_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### External R134a product receipt (`r134a_receipt`)
 
@@ -760,6 +944,14 @@ Only actual water-cooled/evaporative systems: retain native make-up m3 and its s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_water)
+  - Upper: max(H_cooling_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Lead-acid backup-battery share (`backup_battery`)
 
@@ -794,6 +986,14 @@ P_out records usable product actually exported/returned, distinct from recovered
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_return)
+  - Upper: max(H_r134a_return)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_return
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -811,6 +1011,14 @@ When not covered by upstream lifecycle data, use the same calendar stock/life sh
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_battery)
+  - Upper: max(H_spent_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling blowdown sent to treatment (`cooling_blowdown`)
 
@@ -826,6 +1034,14 @@ Meter actual blowdown in its native m3 with its own temperature, composition, de
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_blowdown)
+  - Upper: max(H_cooling_blowdown)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_blowdown
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R134a sent outside (`recovered_r134a`)
 
@@ -841,6 +1057,14 @@ W_out is recovered waste leaving the equipment/storage boundary for external reg
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_recovered_r134a)
+  - Upper: max(H_recovered_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for recovered_r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -858,6 +1082,14 @@ Integrate calibrated load-state-specific CO2 kg/h over matched actual generator 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel_co2)
+  - Upper: max(H_diesel_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R134a loss to air (`r134a_air`)
 
@@ -873,6 +1105,14 @@ Close the complete represented-equipment plus associated on-site storage mass ba
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_air)
+  - Upper: max(H_r134a_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling-water evaporation to air (`water_evaporation`)
 
@@ -888,6 +1128,14 @@ Record water-vapour component kg, not humid-air or mixed-exhaust total mass. A b
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_evaporation)
+  - Upper: max(H_water_evaporation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_evaporation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Liquid cooling-water drift to air (`water_liquid_drift`)
 
@@ -903,6 +1151,14 @@ Conditional on actual liquid droplets leaving the cooling system into air: the e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_liquid_drift)
+  - Upper: max(H_water_liquid_drift)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_liquid_drift
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Annual functional-profile delivery (`service_delivery`)
 
@@ -971,6 +1227,7 @@ All quantities and weights are finite. H_ref, Q_p, lifetimes, actual unit-conver
 | calc_endpoints | endpoint_electricity; print_paper; black_toner; printed_paper_waste | Physical-device energy and active/all-use shares are measured, with concurrent memberships not extra devices. Use AC wall/PSE supply including measured PoE/charging/adapter losses once; if already inside a network/site meter or complete package, substitute/disaggregate rather than add endpoint energy again. For paper class i consumed in W use sheets_i*area_i_m2*grammage_i_g_m2/1000 or sheets_i*measured_kg_per_sheet_i (mutually exclusive), with positive finite area/mass bridge and actual moisture/composition basis. A duplex sheet has one physical area; failed prints consume actual sheets. Reconcile opening+receipts-closing-unused returns/exports. Toner follows stock/charge balance. Paper EOL is either measured W-disposal with source cohort, or explicit future fate of represented consumed-paper cohort, not both for the same cohort/stage; future treatment is not claimed to occur in W. Consumables/fate are outside asset/L amortization. Apply profile share and Q_p once. | cp_endpoints; W; cp_capacity; measured physical sheets; area_m2; grammage_g_m2 or kg/sheet; stocks; toner; EOL basis/cohort/fate; Q_p | MJ or kg per declared reference flow, per row | `itu-l1410-2024` |
 | calc_utilities | backup_diesel; r134a_receipt; r134a_return; recovered_r134a; r134a_air; diesel_co2; cooling_water; cooling_blowdown; water_evaporation; water_liquid_drift | Diesel use follows mass stock balance; fossil CO2 annual kg=sum(calibrated load-specific kg/h*matched h), including tests/startups. R134a boundary is represented network equipment plus associated on-site fresh/recovered storage: E=B0+P_in+I_asset-B1-P_out-W_out-O_asset. B0/B1 sum installed/storage stocks; P_in is external product by virgin/regenerated/returned route; P_out usable product exported; W_out recovered waste exported; I_asset/O_asset charge crossing inside equipment. Internal recovery/recharge cancels and is not new production; charge covered in acquired equipment is not another standalone receipt. Each outgoing kg has one class; drained charge is not also O_asset. Negative residuals require investigation. For water use one common water-component kg balance: W_makeup+W_other_in=W_blowdown+W_vapour+W_drift+W_other_out+delta_W_storage. For each liquid volume stream i separately, W_i=V_i*rho_i*f_water,i with its own evidenced temperature/composition density rho_i>0 finite and water mass fraction f_water,i finite in[0,1]. For a native liquid mass use W_i=m_i*f_water,i; native water-component vapour/drift kg is already W_i. Evaluate opening/closing storage water masses under their own conditions before taking delta_W_storage. Never add unlike raw m3 then apply one density to the residual, or allocate all unmeasured loss to vapour. Keep input/blowdown native m3 and elemental water kg in their respective exchanges; each applicable m3-to-kg bridge is used once for balance or supported output calculation, never repeated on an already converted quantity. Include other actual carried solutes as separate species. Attribute each raw annual row and divide by Q_p once. | cp_utilities; B0; B1; P_in; P_out; W_out; I_asset; O_asset; stream_i native V_i/m_i; temperature/composition; rho_i; f_water,i; water stocks; Q_p | kg or m3 per declared reference flow, per row | `itu-l1410-2024` |
 | calc_usage_intensity | Optional within-profile intensity | For matched annual attributed resource X_p and verified same-period effective U_p>0, J_x,p=X_p/U_p; equivalently J_x,p=A_x,p/(U_p/Q_p). Do not divide an already annual-service-normalized A_x,p by whole-period U_p without the Q_p correction. Unit is row-unit/recipient-page for fax, /call-session-min for voice, or /participation-instance-min for the specific audio/video profile. U_p=0/unknown leaves J unavailable while annual A remains. No cross-profile conversion or combined sum is allowed. | X_p; A_x,p; U_p; Q_p; cp_fax; cp_voice; cp_conference | Profile-tagged use intensity; annual result retained | `itu-l1410-2024` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 
