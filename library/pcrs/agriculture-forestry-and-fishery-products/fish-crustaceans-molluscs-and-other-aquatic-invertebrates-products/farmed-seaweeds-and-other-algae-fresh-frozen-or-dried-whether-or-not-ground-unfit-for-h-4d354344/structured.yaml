@@ -35,7 +35,7 @@ system_boundary:
       source_ids: []
     - rule_id: b_stocks
       applies_to: "campaign and gate"
-      rule: "Count first new release once; opening/closing seed, WIP and finished stock keep inherited burdens. Failed and zero-output batches remain in campaign totals; never divide an isolated zero-output batch. Storage, dispatch and reinspection do not produce new biomass."
+      rule: "Count first new release once; opening/closing seed, WIP and finished stock keep inherited burdens. Failed and zero-output batches remain in campaign totals; never divide an isolated zero-output batch. Storage, dispatch and reinspection do not produce new biomass. Trace returns, re-drying, milling and repacking across periods to the first release. Reconcile the original net accepted quantity for losses or grade changes. Reverse displaced credits before transferring inherited burdens to a new grade. Record extra energy, water, film, boxes, liners, rejects and treatment once against the benefiting lot. Never count a re-release twice. Carry corrections back to the original campaign without dividing by zero."
       source_ids: []
     - rule_id: b_carbon
       applies_to: "carbon and credits"
@@ -90,14 +90,14 @@ measurement_rules:
       name: "Mass"
       uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
     required_unit: "kg"
-    rule: "Inventory and protocol aggregation use per 1 kg reference flow in the same declared released state; measure net campaign release under cp_release."
+    rule: "Inventory and protocol aggregation use per 1 kg reference flow in the same declared released state; measure net campaign release under cp_release. For every state use the first accepted net supplied kg under the specified drainage or thaw protocol. Exclude packaging, added ice, free liquid, separated drip and excess dilution. Keep intrinsic tissue water and native salts. For microalgal paste include separately measured non-free carrier water retained to the buyer specification exactly once. A tissue-only denominator is invalid. Missing acceptance or applicable carrier evidence blocks normalization."
   - id: dry_solids
     applies_to: "reference and stage mass"
     required_property_ref:
       name: "Mass"
       uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
     required_unit: "kg"
-    rule: "Measure representative paired wet mass and dry-solids fraction; dry solids = net mass times dry-solids fraction. No generic wet/dry conversion factor."
+    rule: "Measure representative paired wet mass and dry-solids fraction; dry solids = net mass times dry-solids fraction. No generic wet/dry conversion factor. Use the accepted paste sample with its retained water. Match the supplier moisture, ash and salt basis or require paired measured conversion."
   - id: energy_units
     applies_to: "native AC electricity and purchased heat"
     required_property_ref:
@@ -590,8 +590,8 @@ process_inventory:
           role: "Compressed air"
           name: "Compressed air"
           flow_type: "product"
-          property_unit: "Volume / m3"
-          description: "Only actual externally supplied compressed air on a declared pressure/temperature basis; on-site compressor power is recorded instead."
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / Units of volume 93a60a57-a3c8-12da-a746-0800200c9a66 / m3"
+          description: "Only purchased compressed air measured at documented delivery absolute pressure, temperature and humidity. Normal volume requires a separate basis and evidenced conversion. For onsite compression count actual compressor inputs instead."
           amount:
             expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
             value_mode: "calculated_value"
@@ -792,7 +792,7 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Only actual discarded rope; distinguish collected disposal from uncollected loss to sea and quantify each fate without a recycling credit."
           amount:
-            expression: "Record attributable quantity per 1 kg reference flow under cp_residual; document non-applicability when absent."
+            expression: "Record the entire dated physical discard under cp_residual. Record the lifetime service share of offsite treatment per 1 kg reference flow separately from physical mass."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -1524,7 +1524,7 @@ process_inventory:
           role: "Road freight transport service"
           name: "Road freight transport service"
           flow_type: "product"
-          property_unit: "Goods transport / t*km"
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66 / Units of mass*length 838aaa21-0117-11db-92e3-0800200c9a66 / t*km"
           description: "Only actual purchased inbound/inter-site freight to the gate; collect load-distance and allocated empty travel. Other modes are distinct rows; avoid self-operated fuel duplication."
           amount:
             expression: "Record attributable quantity per 1 kg reference flow under cp_freight; document non-applicability when absent."
@@ -1766,8 +1766,8 @@ dataset_production:
       process_id: "release"
       flow_role: "reference_product"
       record_type: "weighing_and_lot"
-      raw_fields: "lot; species; provenance; non-food decision; state; gross/tare/net mass; drainage/thaw; moisture; dry solids; ash/salt; first release; stocks; sampled carbon content of product/seed/WIP/finished stocks; content wet/dry/ash-free basis; paired moisture/ash conversion; TC/organic/inorganic carbon method and sample date; carbon-origin fractions and evidence; detection limit and uncertainty"
-      collection_method: "Calibrated weighing, paired representative moisture/solids tests, lot and stock reconciliation. Link cp_carbon for carbon kg and source fractions on every opening/closing stock and stage transfer. Preserve solids versus carried-water carbon subledgers without double counting total-carbon assays."
+      raw_fields: "lot; species; provenance; non-food decision; state; gross/tare/net mass; drainage/thaw; moisture; dry solids; ash/salt; first release; stocks; sampled carbon content of product/seed/WIP/finished stocks; content wet/dry/ash-free basis; paired moisture/ash conversion; TC/organic/inorganic carbon method and sample date; carbon-origin fractions and evidence; detection limit and uncertainty; first event and parent lot IDs; accepted gross and excluded masses; buyer specification; measured retained carrier kg and method; tissue mass; returns, rework and prior credits"
+      collection_method: "Calibrated weighing, paired representative moisture/solids tests, lot and stock reconciliation. Link cp_carbon for carbon kg and source fractions on every opening/closing stock and stage transfer. Preserve solids versus carried-water carbon subledgers without double counting total-carbon assays. For every state use the first accepted net supplied kg under the specified drainage or thaw protocol. Exclude packaging, added ice, free liquid, separated drip and excess dilution. Keep intrinsic tissue water and native salts. For microalgal paste include separately measured non-free carrier water retained to the buyer specification exactly once. A tissue-only denominator is invalid. Missing acceptance or applicable carrier evidence blocks normalization."
       unit: "kg; mass fraction"
       frequency: "Each batch and meter period"
       temporal_coverage: "One complete representative campaign including failures and downtime"
@@ -1778,7 +1778,7 @@ dataset_production:
       process_id: "all_processes"
       flow_role: "each atomic input"
       record_type: "meter_and_purchase"
-      raw_fields: "row_id; supplier; chemistry; purity; concentration; route; meter changes; purchases; stocks; returns; hours; allocation share; carbon-bearing row_id (supplied_co2, glucose, bicarbonate, fuels and each other actual carbon input); supplied kg; composition/purity/hydration; carbon-content basis and method; fossil/biogenic/unknown source fractions, including other separately evidenced origins, with supplier/sample evidence"
+      raw_fields: "row_id; supplier; chemistry; purity; concentration; route; meter changes; purchases; stocks; returns; hours; allocation share; carbon-bearing row_id (supplied_co2, glucose, bicarbonate, fuels and each other actual carbon input); supplied kg; composition/purity/hydration; carbon-content basis and method; fossil/biogenic/unknown source fractions, including other separately evidenced origins, with supplier/sample evidence; actual gas volume, absolute pressure, temperature, humidity and supplier conversion data; solution water fractions"
       collection_method: "Meters, weighed consumption and invoices; actual recipes; each material/end use separately; reconcile totals and services. Apply cp_carbon to the actual as-supplied composition; no generic algal CO2 demand or assumed glucose purity. Carbon source follows provenance, not the biological process label."
       unit: "kg; kWh; MJ; m3; t*km"
       frequency: "Each batch and meter period"
@@ -1790,7 +1790,7 @@ dataset_production:
       process_id: "cultivation"
       flow_role: "each actual article"
       record_type: "asset_register"
-      raw_fields: "asset_id; whole-article boundary; material/installed mass kg; initial charge included kg; replacement and maintenance article mass kg; installation/retirement; measured campaign service h or output kg; documented expected/actual lifetime service h or output kg; product service share; evidence and uncertainty; equipment/initial-charge cohort linkage; initial manufacture included/excluded in supplier dataset; initial charged kg and supplier burden evidence; same campaign/lifetime service numerator/denominator and product share; cumulative initial-burden attributed and remaining carryover; early retirement/change of life evidence"
+      raw_fields: "asset_id; whole-article boundary; material/installed mass kg; initial charge included kg; replacement and maintenance article mass kg; installation/retirement; measured campaign service h or output kg; documented expected/actual lifetime service h or output kg; product service share; evidence and uncertainty; equipment/initial-charge cohort linkage; initial manufacture included/excluded in supplier dataset; initial charged kg and supplier burden evidence; same campaign/lifetime service numerator/denominator and product share; cumulative initial-burden attributed and remaining carryover; early retirement/change of life evidence; dated physical exits by fate; treatment receipts; provider overlap; prior accruals and lifetime service by campaign"
       collection_method: "Measure original asset/component mass and service registers. Apply calc_asset_service with a documented compatible lifetime denominator; use one causal service basis, never both hours and throughput. Include actual replacements/maintenance once; exclude components already in complete-article datasets and initial refrigerant already included in asset supply. Unknown lifetime or supplier scope remains unresolved with sensitivity, never a guessed life. Link unembedded initial-charge manufacture/reclamation to the same equipment service denominator under calc_initial_charge_burden; preserve physical refrigerant kg in cp_refrigerant, never scale the circuit charge or leakage by the asset service ratio."
       unit: "kg; h"
       frequency: "Each batch and meter period"
@@ -1803,7 +1803,7 @@ dataset_production:
       flow_role: "each residual"
       record_type: "weighing_and_analysis"
       raw_fields: "origin; mass; moisture; solids; salt; C/N/P; recycled/internal amount; transport; treatment; receiver"
-      collection_method: "Weigh each stream, representative analysis, paired transfer ledger and trace treatment to terminal handling"
+      collection_method: "Weigh each stream, representative analysis, paired transfer ledger and trace treatment to terminal handling For spent_rope, link the dated discard and actual treatment to the asset register under calc_asset_service."
       unit: "kg"
       frequency: "Each batch and meter period"
       temporal_coverage: "One complete representative campaign including failures and downtime"
@@ -1838,8 +1838,8 @@ dataset_production:
       process_id: "all_processes"
       flow_role: "each physical water destination"
       record_type: "water_balance"
-      raw_fields: "stage; lot; source origin and withdrawal meter kg; purchased water kg; water in incoming/outgoing biomass kg; recirculation transfer IDs; opening/closing water stocks kg; drainage/thaw kg; evaporation kg; external-treatment wastewater water kg; final outlet water kg; receiving compartment/location; dissolved salt/N/P and sample IDs; uncertainty"
-      collection_method: "Meter and sample each actual route; determine water mass separately from wastewater total mass and dissolved/suspended solids. Reconcile original water inputs plus opening stock to product/transfer water, evaporation, treatment-bound water, final direct return and closing stock. Internal return pairs cancel only on consolidation; no default loss or credit."
+      raw_fields: "stage; lot; source origin and withdrawal meter kg; purchased water kg; water in incoming/outgoing biomass kg; recirculation transfer IDs; opening/closing water stocks kg; drainage/thaw kg; evaporation kg; external-treatment wastewater water kg; final outlet water kg; receiving compartment/location; dissolved salt/N/P and sample IDs; uncertainty; solution and ice inputs; water fractions in wet residues and formulations; measured or supported reaction-water terms and uncertainty"
+      collection_method: "Meter and sample each actual route; determine water mass separately from wastewater total mass and dissolved/suspended solids. Reconcile original water inputs plus opening stock to product/transfer water, evaporation, treatment-bound water, final direct return and closing stock. Internal return pairs cancel only on consolidation; no default loss or credit. Apply calc_water to all carriers, including liquid coagulants and wet cakes."
       unit: "kg"
       frequency: "Each batch/transfer/event"
       temporal_coverage: "Complete campaign including stocks/failures and asset installation/retirement where relevant"
@@ -1901,7 +1901,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_solids
       applies_to: "stage and reference mass"
-      rule: "Dry solids = net mass times measured dry-solids fraction; water fraction = water mass / corresponding wet mass. Declare ash/salt inclusion; reconcile stage solids, losses and stock changes. Before normalization/attribution, compare sending/receiving wet mass and dry-solids kg by transfer_id; inventory carryover, measured drainage and actual solids loss explain every stage difference."
+      rule: "Dry solids = net mass times measured dry-solids fraction; water fraction = water mass / corresponding wet mass. Declare ash/salt inclusion; reconcile stage solids, losses and stock changes. Before normalization/attribution, compare sending/receiving wet mass and dry-solids kg by transfer_id; inventory carryover, measured drainage and actual solids loss explain every stage difference. For paste use the accepted wet denominator including retained carrier water. Report tissue and dry solids separately. Water in the carrier is already part of measured total moisture. Do not deduct it again or infer tissue from dry solids."
       inputs:
         - cp_stage
         - cp_release
@@ -1925,16 +1925,17 @@ dataset_production:
         - ghg-product-2011
     - id: calc_water
       applies_to: "stage water ledger"
-      rule: "Opening water stock plus purchased/abstracted water plus incoming biomass water equals closing stock plus outgoing biomass/transfer water plus evaporation plus water sent to treatment plus final direct returned water, after explicit internal pairs. Dissolved salt and nutrient species are constituent ledgers, not added water. Unknown imbalance requires investigation, not a default loss factor."
+      rule: "Opening water + external water and ice + water in biomass, coagulants, nutrient solutions, cleaning agents and other materials + reaction water formed + internal receipts = closing water + water in products, wet cakes, rejects and other residues + evaporation + water in external treatment streams + final direct water + reaction water consumed + internal issues. Count each component once. Multiply wet kg by measured water fraction excluding all solutes and suspended solids. Use actual density for volume conversion. Include material reaction terms only with measured or supported stoichiometric evidence. Match transfers by ID before cancellation. Missing material terms or unexplained residuals leave closure unresolved."
       inputs:
         - cp_water
         - cp_stage
         - cp_residual
+        - cp_exchange
       output: "unallocated water balance"
       source_ids: []
     - id: calc_asset_service
       applies_to: "each asset service share"
-      rule: "Attributable asset mass kg = actual whole-article or non-overlapping component mass kg times campaign service / documented compatible lifetime service times justified product-service share. Service is either output kg or operating h on the same basis in numerator and denominator. Apply a product-service share only if the campaign-service numerator includes multiple functions; a numerator already restricted to the target product must not be shared again. Add actual replacement/maintenance quantities by their own service periods; retain raw installed masses and uncertain lifetimes separately. Normalize the resulting burden contribution once under calc_normalize; do not reduce physical installed/retired masses in the ledger. Use exactly the same equipment service basis, numerator/denominator and non-duplicated product share for unembedded initial refrigerant supply under calc_initial_charge_burden."
+      rule: "Attributable asset mass kg = actual whole-article or non-overlapping component mass kg times campaign service / documented compatible lifetime service times justified product-service share. Service is either output kg or operating h on the same basis in numerator and denominator. Apply a product-service share only if the campaign-service numerator includes multiple functions; a numerator already restricted to the target product must not be shared again. Add actual replacement/maintenance quantities by their own service periods; retain raw installed masses and uncertain lifetimes separately. Normalize the resulting burden contribution once under calc_normalize; do not reduce physical installed/retired masses in the ledger. Use exactly the same equipment service basis, numerator/denominator and non-duplicated product share for unembedded initial refrigerant supply under calc_initial_charge_burden. At retirement retain full dated physical masses by collected treatment, reuse, storage and loss to sea. Allocate only non-embedded end-treatment burdens across all benefiting campaigns using each target service divided by actual lifetime service, with the product share applied once. Reconcile prior accruals to actual totals, including early retirement. Correct earlier cohorts without charging the entire balance to the last one. Record environmental losses separately."
       inputs:
         - cp_assets
         - cp_release
@@ -1985,11 +1986,11 @@ dataset_production:
 validation_rules:
   - rule_id: v_reference
     applies_to: "reference"
-    rule: "Require all qualifiers, first-release mass, state, moisture protocol, dry solids and reference_product link; reject wet/dry denominator substitution. Unverified product UUID cannot support automatic matching."
+    rule: "Require all qualifiers, first-release mass, state, moisture protocol, dry solids and reference_product link; reject wet/dry denominator substitution. Unverified product UUID cannot support automatic matching. Reject optional carrier exclusion, missing buyer specifications, mismatched supplier bases and duplicate release events."
     source_ids: []
   - rule_id: v_coverage
     applies_to: "inventory"
-    rule: "Check complete actual route, atomic formulation, assets, transport, loss, stocks and terminal waste handling. Missing required measurements or a route omission are incomplete, never passing."
+    rule: "Check complete actual route, atomic formulation, assets, transport, loss, stocks and terminal waste handling. Missing required measurements or a route omission are incomplete, never passing. Require water-component closure and reconcile lifetime treatment attribution including prior periods."
     source_ids: []
   - rule_id: v_carbon
     applies_to: "carbon"
@@ -2039,21 +2040,21 @@ data_sources:
     used_for: "Reference consistency, allocation and separate carbon/avoided-emission disclosure; GHG standard only, not a complete multi-impact method"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2b3bd974438385394d4a17c4ed7d4099c99300869fd2124b13a07fe35a5e8aa1"
+  source_sha256: "sha256:042a20302dbfca6016fb47066aae1b78ddbdd3b883573b2ef23cfee2155f1932"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5285"
+    - unit_id: "normative_5812"
       family: "system_boundary"
       span:
         start:
-          offset: 5285
+          offset: 5812
           line: 57
           column: 1
         end:
-          offset: 8702
+          offset: 9678
           line: 79
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual seed/culture establishment and supplier inputs retaining upstream burdens, plus actual installed assets |\n| starting_condition_role | foreground_starting_condition |\n| product_classification_scope | CPC 04934 context conditional on actual farmed origin and unfit-for-human-consumption status |\n| recursive_input_rule | Purchased seed or same-category biomass retains supplier burdens; match internal seed/recirculation transfers and cancel only at consolidation; no burden-free crop or infinite recursion |\n| upstream_dataset_requirement | Match identity, chemistry, concentration, state, technology, date, geography, carbon origin, electricity and treatment boundary |\n| disclosure | Lot; route; water/carbon sources; assets; output mass/solids; failures; stocks; allocations; residual treatment and exclusions |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_complete | actual route | Include actual propagation, farm construction share, cultivation, harvest/concentration, conditioning, packaging and first release with full supplier inputs; missing upstream chains are incomplete, never zero. | fao-seaweed-2003; doe-algal-production; doe-algal-logistics |\n| b_atomic | all exchanges | Activate conditional rows from actual route evidence. Listed salts are not a recipe or full formulation. Add each actual silicate, ammonium salt, vitamin, trace metal, cleaning/disinfection agent, filter, fuel, refrigerant, transport mode and asset as one specific row. Count purchased whole preparations once with composition subledger, never again as their constituent inputs. | osu-algal-biomass-2015 |\n| b_assets | capital and maintenance | Include actual buildings, nursery, ropes/moorings, tanks/ponds/reactors, pumps, harvesting, drying and freezing assets, installation, replacement, maintenance and end treatment by documented lifetime throughput or justified service share. Add actual unlisted articles individually; no unsupported capital cutoff or whole-article/component double count. |  |\n| b_stocks | campaign and gate | Count first new release once; opening/closing seed, WIP and finished stock keep inherited burdens. Failed and zero-output batches remain in campaign totals; never divide an isolated zero-output batch. Storage, dispatch and reinspection do not produce new biomass. |  |\n| b_carbon | carbon and credits | Supplied CO2 is technosphere input; product carbon is a measured balance attribute. Growth, dissolved inorganic-carbon uptake, nutrient removal, waste diversion and gate carbon retention do not prove atmospheric removal. Any elementary uptake needs supported origin, actual air/water compartment and a complete balance; no default sequestration, avoided-product or nutrient credit. Disclose later release/permanence separately. | ghg-product-2011 |\n| b_residual | waste and emissions | Record residuals at generating stage and actual transport/treatment to a stated terminal boundary; collecting them under release does not relocate their origin. Separate external treatment waste from final direct elementary discharges. On-site fuel/biological emissions are species/compartment-specific; do not repeat upstream emissions already in a purchased background service. Internal recycling gives no avoided-burden credit. | ghg-product-2011 |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual seed/culture establishment and supplier inputs retaining upstream burdens, plus actual installed assets |\n| starting_condition_role | foreground_starting_condition |\n| product_classification_scope | CPC 04934 context conditional on actual farmed origin and unfit-for-human-consumption status |\n| recursive_input_rule | Purchased seed or same-category biomass retains supplier burdens; match internal seed/recirculation transfers and cancel only at consolidation; no burden-free crop or infinite recursion |\n| upstream_dataset_requirement | Match identity, chemistry, concentration, state, technology, date, geography, carbon origin, electricity and treatment boundary |\n| disclosure | Lot; route; water/carbon sources; assets; output mass/solids; failures; stocks; allocations; residual treatment and exclusions |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_complete | actual route | Include actual propagation, farm construction share, cultivation, harvest/concentration, conditioning, packaging and first release with full supplier inputs; missing upstream chains are incomplete, never zero. | fao-seaweed-2003; doe-algal-production; doe-algal-logistics |\n| b_atomic | all exchanges | Activate conditional rows from actual route evidence. Listed salts are not a recipe or full formulation. Add each actual silicate, ammonium salt, vitamin, trace metal, cleaning/disinfection agent, filter, fuel, refrigerant, transport mode and asset as one specific row. Count purchased whole preparations once with composition subledger, never again as their constituent inputs. | osu-algal-biomass-2015 |\n| b_assets | capital and maintenance | Include actual buildings, nursery, ropes/moorings, tanks/ponds/reactors, pumps, harvesting, drying and freezing assets, installation, replacement, maintenance and end treatment by documented lifetime throughput or justified service share. Add actual unlisted articles individually; no unsupported capital cutoff or whole-article/component double count. |  |\n| b_stocks | campaign and gate | Count first new release once; opening/closing seed, WIP and finished stock keep inherited burdens. Failed and zero-output batches remain in campaign totals; never divide an isolated zero-output batch. Storage, dispatch and reinspection do not produce new biomass. Trace returns, re-drying, milling and repacking across periods to the first release. Reconcile the original net accepted quantity for losses or grade changes. Reverse displaced credits before transferring inherited burdens to a new grade. Record extra energy, water, film, boxes, liners, rejects and treatment once against the benefiting lot. Never count a re-release twice. Carry corrections back to the original campaign without dividing by zero. |  |\n| b_carbon | carbon and credits | Supplied CO2 is technosphere input; product carbon is a measured balance attribute. Growth, dissolved inorganic-carbon uptake, nutrient removal, waste diversion and gate carbon retention do not prove atmospheric removal. Any elementary uptake needs supported origin, actual air/water compartment and a complete balance; no default sequestration, avoided-product or nutrient credit. Disclose later release/permanence separately. | ghg-product-2011 |\n| b_residual | waste and emissions | Record residuals at generating stage and actual transport/treatment to a stated terminal boundary; collecting them under release does not relocate their origin. Separate external treatment waste from final direct elementary discharges. On-site fuel/biological emissions are species/compartment-specific; do not repeat upstream emissions already in a purchased background service. Internal recycling gives no avoided-burden credit. | ghg-product-2011 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -2070,11 +2071,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5285
+              offset: 5812
               line: 57
               column: 1
             end:
-              offset: 5306
+              offset: 5833
               line: 57
               column: 22
           text: "## 5. System Boundary"
@@ -2090,15 +2091,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_87957"
+    - unit_id: "normative_89305"
       family: "allocation"
       span:
         start:
-          offset: 87957
+          offset: 89305
           line: 1411
           column: 1
         end:
-          offset: 89187
+          offset: 90535
           line: 1419
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_hierarchy | shared processes | Subdivide separately metered operations first. If unavoidable, allocate by demonstrated physical causal relationship; use economic/other justified relationships only when physical allocation is inapplicable. Disclose quantities, moisture bases, prices, period and sensitivity; wet mass does not automatically allocate dried meal versus fresh biomass. | ghg-product-2011 |\n| a_nonfood | downgrade and integrated farming | Downgraded food lots retain production history; low price/non-food destination does not make burdens zero. Integrated multi-trophic farms keep independent animal/algal/treatment functions and causal allocation; no duplicate feed-substitution or nutrient-removal credits. | ghg-product-2011 |\n| a_waste | residuals and carbon | Establish accepted co-product status from actual receiver/specification records; otherwise retain residual treatment. Product carbon, recycled water and waste are not negative purchases. Apply consistent carbon allocation and distinguish separately justified consequential scenarios from this biomass inventory. | ghg-product-2011 |\n\n"
@@ -2118,11 +2119,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 87957
+              offset: 89305
               line: 1411
               column: 1
             end:
-              offset: 87997
+              offset: 89345
               line: 1411
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -2138,18 +2139,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_111777"
+    - unit_id: "normative_115369"
       family: "validation"
       span:
         start:
-          offset: 111777
+          offset: 115369
           line: 1458
           column: 1
         end:
-          offset: 113578
+          offset: 117393
           line: 1468
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | reference | Require all qualifiers, first-release mass, state, moisture protocol, dry solids and reference_product link; reject wet/dry denominator substitution. Unverified product UUID cannot support automatic matching. |  |\n| v_coverage | inventory | Check complete actual route, atomic formulation, assets, transport, loss, stocks and terminal waste handling. Missing required measurements or a route omission are incomplete, never passing. |  |\n| v_carbon | carbon | Check origin/compartment balance and absence of unsupported negative purchases, sequestration, nutrient, waste or substitution credits. Cultivation uptake alone cannot establish net removal. | ghg-product-2011 |\n| v_reporting | evidence | Report performed/skipped checks, source limits, uncertainty and unresolved identities/ranges. Technical consistency is separate from scientific, translation, methodology and regulatory approval. |  |\n| v_initial_refrigerant_burden | initial supply, equipment service and leakage | Verify same equipment/cohort, asset provider inclusion, initial physical kg, matching campaign/lifetime service basis and product share, upstream supply/reclamation inventory, cumulative burden carryover and no duplicate embedded initial supply. Reject full initial manufacture charged to an installation campaign without the required service attribution. Verify recurrent external supply/maintenance separately, external regenerated makeup versus initial-fill identity restrictions, and no onsite recharge as new purchase. Physical initial/stored charge and measured leakage must not be scaled by manufacturing allocation; unknown life/provider boundaries make burden attribution incomplete. |  |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | reference | Require all qualifiers, first-release mass, state, moisture protocol, dry solids and reference_product link; reject wet/dry denominator substitution. Unverified product UUID cannot support automatic matching. Reject optional carrier exclusion, missing buyer specifications, mismatched supplier bases and duplicate release events. |  |\n| v_coverage | inventory | Check complete actual route, atomic formulation, assets, transport, loss, stocks and terminal waste handling. Missing required measurements or a route omission are incomplete, never passing. Require water-component closure and reconcile lifetime treatment attribution including prior periods. |  |\n| v_carbon | carbon | Check origin/compartment balance and absence of unsupported negative purchases, sequestration, nutrient, waste or substitution credits. Cultivation uptake alone cannot establish net removal. | ghg-product-2011 |\n| v_reporting | evidence | Report performed/skipped checks, source limits, uncertainty and unresolved identities/ranges. Technical consistency is separate from scientific, translation, methodology and regulatory approval. |  |\n| v_initial_refrigerant_burden | initial supply, equipment service and leakage | Verify same equipment/cohort, asset provider inclusion, initial physical kg, matching campaign/lifetime service basis and product share, upstream supply/reclamation inventory, cumulative burden carryover and no duplicate embedded initial supply. Reject full initial manufacture charged to an installation campaign without the required service attribution. Verify recurrent external supply/maintenance separately, external regenerated makeup versus initial-fill identity restrictions, and no onsite recharge as new purchase. Physical initial/stored charge and measured leakage must not be scaled by manufacturing allocation; unknown life/provider boundaries make burden attribution incomplete. |  |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -2166,11 +2167,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 111777
+              offset: 115369
               line: 1458
               column: 1
             end:
-              offset: 111799
+              offset: 115391
               line: 1458
               column: 23
           text: "## 9. Validation Rules"
@@ -2190,232 +2191,232 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "b_complete"
       identity_kind: "explicit"
-      unit_id: "normative_5285"
+      unit_id: "normative_5812"
       source_span:
         start:
-          offset: 6291
+          offset: 6818
           line: 72
           column: 1
         end:
-          offset: 6594
+          offset: 7121
           line: 72
           column: 304
     - pointer: "/system_boundary/rules/1"
       rule_id: "b_atomic"
       identity_kind: "explicit"
-      unit_id: "normative_5285"
+      unit_id: "normative_5812"
       source_span:
         start:
-          offset: 6595
+          offset: 7122
           line: 73
           column: 1
         end:
-          offset: 7029
+          offset: 7556
           line: 73
           column: 435
     - pointer: "/system_boundary/rules/2"
       rule_id: "b_assets"
       identity_kind: "explicit"
-      unit_id: "normative_5285"
+      unit_id: "normative_5812"
       source_span:
         start:
-          offset: 7030
+          offset: 7557
           line: 74
           column: 1
         end:
-          offset: 7426
+          offset: 7953
           line: 74
           column: 397
     - pointer: "/system_boundary/rules/3"
       rule_id: "b_stocks"
       identity_kind: "explicit"
-      unit_id: "normative_5285"
+      unit_id: "normative_5812"
       source_span:
         start:
-          offset: 7427
+          offset: 7954
           line: 75
           column: 1
         end:
-          offset: 7728
+          offset: 8704
           line: 75
-          column: 302
+          column: 751
     - pointer: "/system_boundary/rules/4"
       rule_id: "b_carbon"
       identity_kind: "explicit"
-      unit_id: "normative_5285"
+      unit_id: "normative_5812"
       source_span:
         start:
-          offset: 7729
+          offset: 8705
           line: 76
           column: 1
         end:
-          offset: 8211
+          offset: 9187
           line: 76
           column: 483
     - pointer: "/system_boundary/rules/5"
       rule_id: "b_residual"
       identity_kind: "explicit"
-      unit_id: "normative_5285"
+      unit_id: "normative_5812"
       source_span:
         start:
-          offset: 8212
+          offset: 9188
           line: 77
           column: 1
         end:
-          offset: 8700
+          offset: 9676
           line: 77
           column: 489
     - pointer: "/allocation_rules/0"
       rule_id: "a_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_87957"
+      unit_id: "normative_89305"
       source_span:
         start:
-          offset: 88070
+          offset: 89418
           line: 1415
           column: 1
         end:
-          offset: 88476
+          offset: 89824
           line: 1415
           column: 407
     - pointer: "/allocation_rules/1"
       rule_id: "a_nonfood"
       identity_kind: "explicit"
-      unit_id: "normative_87957"
+      unit_id: "normative_89305"
       source_span:
         start:
-          offset: 88477
+          offset: 89825
           line: 1416
           column: 1
         end:
-          offset: 88817
+          offset: 90165
           line: 1416
           column: 341
     - pointer: "/allocation_rules/2"
       rule_id: "a_waste"
       identity_kind: "explicit"
-      unit_id: "normative_87957"
+      unit_id: "normative_89305"
       source_span:
         start:
-          offset: 88818
+          offset: 90166
           line: 1417
           column: 1
         end:
-          offset: 89185
+          offset: 90533
           line: 1417
           column: 368
     - pointer: "/validation_rules/0"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_111777"
+      unit_id: "normative_115369"
       source_span:
         start:
-          offset: 111872
+          offset: 115464
           line: 1462
           column: 1
         end:
-          offset: 112113
+          offset: 115826
           line: 1462
-          column: 242
+          column: 363
     - pointer: "/validation_rules/1"
       rule_id: "v_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_111777"
+      unit_id: "normative_115369"
       source_span:
         start:
-          offset: 112114
+          offset: 115827
           line: 1463
           column: 1
         end:
-          offset: 112336
+          offset: 116151
           line: 1463
-          column: 223
+          column: 325
     - pointer: "/validation_rules/2"
       rule_id: "v_carbon"
       identity_kind: "explicit"
-      unit_id: "normative_111777"
+      unit_id: "normative_115369"
       source_span:
         start:
-          offset: 112337
+          offset: 116152
           line: 1464
           column: 1
         end:
-          offset: 112570
+          offset: 116385
           line: 1464
           column: 234
     - pointer: "/validation_rules/3"
       rule_id: "v_reporting"
       identity_kind: "explicit"
-      unit_id: "normative_111777"
+      unit_id: "normative_115369"
       source_span:
         start:
-          offset: 112571
+          offset: 116386
           line: 1465
           column: 1
         end:
-          offset: 112797
+          offset: 116612
           line: 1465
           column: 227
     - pointer: "/validation_rules/4"
       rule_id: "v_initial_refrigerant_burden"
       identity_kind: "explicit"
-      unit_id: "normative_111777"
+      unit_id: "normative_115369"
       source_span:
         start:
-          offset: 112798
+          offset: 116613
           line: 1466
           column: 1
         end:
-          offset: 113576
+          offset: 117391
           line: 1466
           column: 779
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5285"
+      unit_id: "normative_5812"
       source_span:
         start:
-          offset: 5285
+          offset: 5812
           line: 57
           column: 1
         end:
-          offset: 5306
+          offset: 5833
           line: 57
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5285"
+      unit_id: "normative_5812"
       source_span:
         start:
-          offset: 5334
+          offset: 5861
           line: 61
           column: 1
         end:
-          offset: 6218
+          offset: 6745
           line: 68
           column: 144
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_87957"
+      unit_id: "normative_89305"
       source_span:
         start:
-          offset: 87957
+          offset: 89305
           line: 1411
           column: 1
         end:
-          offset: 87997
+          offset: 89345
           line: 1411
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_111777"
+      unit_id: "normative_115369"
       source_span:
         start:
-          offset: 111777
+          offset: 115369
           line: 1458
           column: 1
         end:
-          offset: 111799
+          offset: 115391
           line: 1458
           column: 23
 projection_metadata:
@@ -2425,5 +2426,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2b3bd974438385394d4a17c4ed7d4099c99300869fd2124b13a07fe35a5e8aa1"
-  generated_content_sha256: "sha256:4717b8b58eae7f371222b87f4e70b0abcd8301fea489c3702625430cd55b4d13"
+    sha256: "sha256:042a20302dbfca6016fb47066aae1b78ddbdd3b883573b2ef23cfee2155f1932"
+  generated_content_sha256: "sha256:a2a18ebe0f2b05363d7203396d7f1d3c6637c444ebfb808e7a953bbf254f40ae"
