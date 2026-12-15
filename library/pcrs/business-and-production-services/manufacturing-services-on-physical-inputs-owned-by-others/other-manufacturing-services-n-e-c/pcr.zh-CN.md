@@ -2,61 +2,58 @@
 pcr_id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-manufacturing-services-n-e-c
 language: zh-CN
 status: candidate
+content_maturity: authored_methodology
 sync_with: pcr.en-US.md
 ---
 
-# 分体式机织遮阳伞替换伞面的来料加工服务
+# 手动直杆雨伞整伞来料加工服务
 
 ## 1. 范围与适用性
 
-本规则适用于加工方收取加工费，为常规户外遮阳伞裁剪、缝制全新且独立交付的替换伞面。主体来料为客户自有、未使用且已整理完成的户外机织布。加工方按客户确定的伞架版型制作，交付可单独订购的成品伞部件。实际订单须证明主体面料和新制伞面直至首次验收放行始终归客户所有，且加工费可单独识别。加工方可供应缝制辅料，须分别记录其来源及权属。旧伞面可作版型参考，不能作为新伞面用料。新部件首次验收合格并在车间交接点交给客户或其授权接收方时，服务结束（`unsd-cpc3-parasol-service-2025`、`treasure-garden-replacement-canopy-2021`、`plia-parasols-faq`）。
+客户提供已整理的机织涤纶伞布和全新直杆伞架，委托工坊加工并支付加工费时，采用本门到门核算规则。两项主要投入、在制品及全部成品伞始终归客户所有。工坊裁剪并缝制伞面，装到伞架上，最终向客户交还可正常使用的整伞。每次核算一个已结清、型号和版本一致的订单批次。
 
-按第 88 部门总注关于投入与产出权属以及加工费的条件确认来料加工交易。零售价格、面料处理附加费或客户提供面料均不足以单独证实该交易（`unsd-cpc3-parasol-service-2025`）。
-
-生产独立交付的纺织伞面的服务须另行审查分类。此前 CPC 2.1 对照表将伞部件商品子类 38922 对应至 HS 品目 66.03。HS 2022 第 66 章注释 2 将纺织材料制部件及罩套排除在该品目之外，并要求随完整制品报验但未装配的此类物品单独归类。伞架适配性、CPC 3.0 的伞部件通用类名和 ISIC 第四版第 3290 类的对应关系，均不足以将分体伞面归入 CPC 3.0 的 38922 或将加工服务归入 88909。服务分类审查应纳入纺织制成品制造服务 88215 进行比对。仅凭 HS 商品归类不能确定服务子类（`unsd-cpc3-parasol-parts`、`unsd-cpc21-parasol-parts-isic`、`wco-hs2022-chapter66-note2`、`unsd-cpc3-made-up-textile-services`）。
-
-排除整伞制造、自营销售伞面、单独供应或修理伞架、伞骨或底座、旧伞面修理或改制、伞面装配、安装及现场作业。还应排除机织布生产、涂层或印花、通用缝制罩和防风雨收纳保护罩、帐篷布、遮篷、固定遮阳结构、场外运输，以及新伞面或旧伞面、伞架的使用和报废处理。另行签约的活动须按实际范围单独分类。
+单独交付的裁片或已缝制的伞面不满足完工条件。即使伞面与伞架同时发运，未装配成整伞并通过功能检查也不符合要求。标称 OEM 的合同可能是成品采购，须独立核实权属和结算方式。
 
 ## 2. 产品类别识别
 
 | 字段 | 值 |
 | --- | --- |
-| canonical_pcr_id | pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-manufacturing-services-n-e-c |
-| classification_refs | CPC 3.0 `88909`，供另行审查服务分类时参考 |
-| covered_products | 裁剪和缝制客户自有户外机织布，按指定遮阳伞架制造独立交付的新替换伞面 |
-| excluded_products | 自营商品、整伞、旧伞面修理、伞架及其修理、装配或安装、印花、通用罩、帐篷、遮篷和固定遮阳结构 |
-| representative_product | 按客户既有伞架版型制造并独立验收的成品替换伞面加工服务 |
-| production_route | 面料批次收料与代管、按订单排料裁剪、缝制和收尾、尺寸与工艺验收、分体成品首次验收放行 |
-| market_state | 分体伞部件在车间首次有据验收并放行交接时，加工服务完成 |
+| canonical_pcr_id | `pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-manufacturing-services-n-e-c` |
+| classification_refs | 适用范围窄于未另分类的其他制造服务。按完整雨伞产出判断一体化委托的活动归属。单独委托的纺织加工另行判断。 |
+| covered_products | 将客户来料加工成全新手动开启、单层涤纶伞面的直杆雨伞并收取加工费。 |
+| excluded_products | 成品采购、分体伞面、仅加工伞架、单独印花、修理、更换伞面、折叠伞或自动伞、庭院遮阳伞和玩具。 |
+| representative_product | 为一把采用钢骨伞架、缝制伞面、塑料珠尾和旋接式塑料伞柄的手动伞提供的工坊加工服务。 |
+| production_route | 接收伞布与预装伞架，裁片、缝合并整理伞面，缝装珠尾，装配伞面，固定伞柄，检查并放行整伞。 |
+| market_state | 全新整伞首次验收通过并在工坊大门实物交还。 |
 
 ## 3. 参考流
 
 | 字段 | 值 |
 | --- | --- |
-| What | 已完成的全新分体式机织遮阳伞替换伞面来料加工服务 |
-| How much | 对应 1 件已验收并交接的成品伞面的加工服务 |
-| How well | 满足订单确定的伞架版型或版次、形状、尺寸和公差、裁片数量，以及有要求时的通风口和缝制接口要求，并符合指定面料批号、工艺和外观验收要求。记录放行时的实测或实查结果。 |
-| How long or cycle | 一个已结订单或可追溯子批，从来料验收至首次验收通过并实物交接。核对可归属的准备作业、重裁、放行前返工、失败作业与残余物去向。 |
-| reference_flow_link | `completed_canopy_service` |
+| What | 使用客户自有伞布和伞架制造并交还完整手动雨伞。 |
+| How much | 每把独立验收通过且已交还的整伞对应一件服务。 |
+| How well | 核对订单约定的面料与伞架版本、裁片贴合、缝线完整性、伞面张力及珠尾与伞柄牢固性。按约定验收方案记录手动开启、保持撑开和收拢检查通过的结果。 |
+| How long or cycle | 一个结清生产批次，从收料到首次交还、废物移交并核清库存和不合格品。包括放行前返工及复检。 |
+| reference_flow_link | `umbrella_service` |
 
 | 字段 | 值 |
 | --- | --- |
 | 参考数量 | 1 |
-| 参考产品流 | 合格分体式机织遮阳伞替换伞面的来料加工服务 |
+| 参考产品流 | 一把验收合格的完整手动雨伞来料加工服务 |
 | 参考流属性 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | 参考单位 | item |
-| 必需限定信息 | 场址及订单或子批; 合同与加工费凭证; 主体面料和成品伞面的保留权属; 面料批号、纤维、织造结构和整理状态; 伞架型号或有据版型及版次; 约定几何尺寸、裁片及通风口配置、缝制接口、公差和工艺要求; 实际作业范围、生产日期和批组截止点; 唯一伞面编号、首次验收交接日期、接收方和凭证; 收料、库存与残余物核对记录 |
+| 必需限定信息 | 委托方和工坊、订单及批次、场址及日期、权属条款和工费结算、型号版本、伞布规格及整理方式、伞架结构及伞骨数量、珠尾和伞柄、验收标准及结果、交还去重计数、库存核对、计量及分配、包装与废物去向 |
 
-每个验收编号对应一个可计数的服务记录和一个单独的客户自有成品实物记录。加工方服务清单将面料收领、返还及合格伞面作为实物代管观察量。组合产品评估仅对可归属的净用量链接面料生产。退回可用面料计入代管核对，避免重复计入资源负荷或替代抵扣。待交接的成品在边界内作为库存保留。面料结构、伞架版型、伞面规格或工艺有实质差异时，按不同批组报告。
+在前景数据包或可追溯的受控附件中保留必需限定信息。缺少限定信息时参考流定义不完整。
 
 ## 4. 计量与单位规则
 
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
-| `count_first_accepted_canopies` | 参考产品 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` | item | 按唯一伞面编号计数，每件须同时有最终验收合格记录与批组内首次有据实物交接。注销重复或已替代的记录。待验品、不合格品、裁片、重裁和返工事件均不增加参考件数。 |
-| `reconcile_net_textile_mass` | 主体面料、合格伞面中的主体面料和残余物 | 质量 | kg | 按同一记录条件对面料称量，扣除卷芯、包裹及其他皮重。称量裁下的主体裁片，或采用可区分主体面料、缝线与饰边的可追溯测量证据。单独称量合格伞面成品净质量。若由面积推算质量，使用在相同条件下实测的面积和该批面料实测单位面积质量。记录方法、抽样、仪器及不确定性。库存和残余物按同一主体面料基准核对。 |
-| `match_energy_intervals` | 范围内设备及车间共用电力 | 能量 | kWh、MJ | 使场址实际用电与批组纳入作业及时间区段一致。保留实测 kWh，所链接数据集要求 MJ 时按 1 kWh = 3.6 MJ 换算。核对电表层级并单列未实测估计值及基准、不确定性。 |
+| `accepted_count` | 服务 | 物品数量 | item | 对已首次验收并交还的整伞去重计数得到 N。N 须为正整数。复检、分期付款及包装件数均不得增加 N。 |
+| `weighed_mass` | 物料和交还实物 | 质量 | kg | 使用经校准的秤，只扣一次皮重并记录含湿条件。发料和退料分别称重。合格整批称重时排除运输包装。不得从目录或裁片数推算质量。 |
+| `meter_basis` | 电力 | 能量 | MJ | 归属本批次的输入电量从 kWh 按每 kWh 等于 3.6 MJ 换算一次。指定电网流的原生能量属性名称不要求套用燃料热值或效率换算。 |
 
 ## 5. 系统边界
 
@@ -64,20 +61,19 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| declared_starting_condition | 已按获批伞架版型规格及加工费订单入场，已识别客户权属及批号的未用成品户外机织布 |
-| starting_condition_role | 来自单独核算面料供应链的客户自有实物投入 |
-| product_classification_scope | 收费裁剪和缝制全新分体式遮阳伞面，可单独订购并独立验收。服务子类按第 1 节另行确定。 |
-| recursive_input_rule | 裁片、同订单返工和重裁按内部在制品追踪。未用来料及返还的可用裁片关联原批号。用于版型参考的旧伞面不作为新伞面材料投入。 |
-| upstream_dataset_requirement | 加工方投入、能源及其废物处理各链接一次。组合评估对实际使用或损失的客户面料链接一次相匹配的面料供应，并在相应责任方的节点各链接一次废物处理。可用客户库存另行记录。 |
-| disclosure | 声明加工费和权属证据、场址和批组、版型及合格伞面编号、清单覆盖和负荷链接节点、实测与估计交换量、面料平衡、共用负荷分配依据及已确认的实物接收与处理去向。 |
+| declared_starting_condition | 同一订单的已整理伞布和全新裸伞架经确认后交由工坊保管。伞架含直杆、下巢、撑骨、主骨和伞顶固定装置。 |
+| starting_condition_role | 分别记录权属、收料和期初库存，与工坊采购分开。场内不再整理伞布或制造伞架。 |
+| product_classification_scope | 工费涵盖制造并交还可正常使用的整伞。已缝伞面属于内部中间品。 |
+| recursive_input_rule | 配对抵销内部转移。不得回购同一服务、在伞布之外再计已缝伞面，或重复计入来料伞架中已有的部件。 |
+| upstream_dataset_requirement | 保留客户含损耗的净物料需求，在客户模型中关联一次上游供应。工坊采购、能源及处理按实际边界各关联一次。避免与整伞生产重复。 |
+| disclosure | 声明批次边界、权属核查、来料总成、纳入活动、仪表范围、待确认身份、排除项和场外关联。 |
 
-### 边界规则
-
-| rule_id | 适用对象 | 规则 | source_ids |
+| rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| `require_eligible_order` | 服务订单 | 将加工费约定、账单或交易凭证与已识别的来料和放行记录相匹配。证实收料时面料属于客户且新伞面直至交接始终归该客户所有。单凭收料凭证或公开价格不足以确认适用性。 | `unsd-cpc3-parasol-service-2025`; `treasure-garden-replacement-canopy-2021`; `plia-parasols-faq` |
-| `bound_workshop_operations` | 车间交接点 | 纳入范围内收料验收、代管、备料、按版排料、裁剪、缝制、收尾、按指定版型检查适配、最终检查、首次分体放行交接，以及可归属的车间搬运、清理、重裁、返工与残余物分类。单列无关作业和范围外阶段，包括放行后运输准备、运输、装配和使用阶段影响。 | `treasure-garden-replacement-canopy-2021`; `plia-parasols-faq`; `plia-bespoke-parasol` |
-| `separate_source_and_treatment_links` | 实物交换与自营商品区分 | 保存代管总收料量和面料净用量，核对批后调整、授权移交和留存库存。在声明的节点对客户来料生产和最终废物处理各链接一次。以合同与施工记录区分加工服务和卖方自有伞面或整伞的销售。 | `unsd-cpc3-parasol-service-2025`; `treasure-garden-replacement-canopy-2021` |
+| `contract` | 资格 | 按同一订单核对权属条款、收发料台账、在制品、验收、发运及可单独识别的实付加工费。服务商拥有主要投入或产出时排除。历史加工费记录不能证明某一批次合格。 | `cpc3`, `susino` |
+| `whole_article` | 服务归类 | 要求同一项综合委托最终交付装配完成且功能合格的整伞。制造活动按制伞类别判断。分立的纺织加工需另行评估。货物品目能够区分整伞与分体伞面，无法证明服务合同成立。 | `cpc3`, `isic3290`, `isic1392`, `hs66` |
+| `workshop` | 前景 | 纳入收料、准备、搬运、划样、裁剪、缝合、固定珠尾和伞面、装柄、检验、应归属的待机、不合格作业、补裁、实际包装及截至移交时的废物管理。排除外部运输、上游生产、场外处理、使用和售后作业。逐项补列额外投入、包装材料、不合格品流（含非废物退回）、资源取用及直接排放，注明属性、数量、来源或去向及凭证。各行按批次数量归一化一次。未发生须有依据，缺测项保持未决。 | `etin`, `classic`, `ilcd` |
+| `profile` | 配置 | 选取无印花的单层伞面、自带伞顶固定装置的来料伞架、缝装塑料珠尾和螺纹连接的伞柄。排除场内印花、涂层和胶粘。附加辅料逐项记录。这些均为本 PCR 的范围限定。 | `etin`, `classic` |
 
 ## 6. 过程清单结构
 
@@ -85,151 +81,193 @@ sync_with: pcr.en-US.md
 
 | process_id | 过程名称 | 纳入状态 | 纳入条件 | 建模角色 | 定量参考 |
 | --- | --- | --- | --- | --- | --- |
-| `canopy_workshop_fabrication` | 车间来料代管、裁剪、缝制、检验和首次放行 | required | 适用的收费订单、客户保留权属且分体伞面已验收 | 前景服务与单独的实物代管变动，分别按实际工序记录核对 | 1 件对应的合格加工服务 |
+| `umbrella_job` | 手动雨伞制造与交还 | `required` | 每个合格批次 | 工坊综合加工服务 | 1 件 |
 
-对实际跨越边界的其他投入、产出或直接排放，按物料、能源供应或物质分别记录。区分确认未发生、资料缺失和身份未确认。目录资料不得用于推定车间燃烧、涂层排放、废水、包装物交换或饰边、顶盖辅件的使用。按实际成分和规格记录布料与废物。正式产品和清单流链接须使用已验证的原生数据身份。第 8 节规定独立保留的场址证据。
+### 过程：手动雨伞制造与交还（`umbrella_job`）
 
-### 过程：车间来料代管、裁剪、缝制、检验和首次放行（`canopy_workshop_fabrication`）
+裁剪、缝制和最终装配在同一账目内追踪。客户存货与实物交还记入保管账，与服务购销分开。其他实际投入、包装材料、不合格品流（含非废物退回）及直接排放均须逐项补列，记录属性、数量、去向和依据。所有补充行均按相同批次口径归一化。记录不适用的依据，缺测项保持待核实。
 
 #### 输入
 
 ##### 产品流
 
-###### 客户自有户外机织伞面布（`woven_canopy_fabric_in`）
+###### 客户来料伞布（`cloth`）
 
-按卷号、纤维、织造结构、整理状态和批号记录面料。核对代管总量，包括期初库存、收料、未裁来料返还及实测期末库存。使用归入加工的客户面料量，纳入失败作业和废弃边角料损失，单独核对可用布料的返还或移交。
+称量交付裁剪的指定成品卷布。补裁计入净领用，可复用余料退库。
 
-- 选定流：已整理的户外机织伞面布
-- 流属性/单位：质量 / kg
-- 数量规则：可归属面料净用量除以首次验收交接件数。
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
+- 选定流：已整理的机织涤纶伞布
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：伞布净领用质量（kg）/ N
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
 - 归一化基准：每参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`treasure-garden-replacement-canopy-2021`; `plia-bespoke-parasol`
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_stock`
+- 来源：`classic`, `etin`, `ilcd`
 
-###### 涤纶缝纫线（`polyester_sewing_thread_in`）
+###### 客户来料伞架（`frame`）
 
-仅在有据向该批组领用涤纶线时采用本卡。将线轴净用量及可归属返工用量与场址领料记录核对。采用其他缝线时另列相应的实际交换。
+称量扣除退料的预装伞架。按整伞核对架数，损坏伞架单列。
+
+- 选定流：手动直杆钢骨伞架
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：伞架净领用质量（kg）/ N
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每参考流
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_stock`
+- 来源：`classic`, `ilcd`
+
+###### 缝纫用线（`thread`）
+
+称量缝制前后的线筒，修正筒芯和退线影响。包括缝线返工及手工绑缚。
 
 - 选定流：涤纶缝纫线
-- 流属性/单位：质量 / kg
-- 数量规则：可归属缝线净用量除以首次验收交接件数。
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：缝纫线净领用质量（kg）/ N
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
 - 归一化基准：每参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`plia-bespoke-parasol`
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_stock`
+- 来源：`etin`, `ilcd`
 
-###### 电网电力（`grid_electricity_in`）
+###### 伞骨端部配件（`tips`）
 
-采用外购电网电力时，记录供电区域、电压、裁剪和缝制设备及范围内辅助作业的可归属负荷。纳入有据的准备、空转和返工份额。核对设备分表与所分配的车间总表电量。
+称量缝在伞面上的塑料珠尾。按伞骨位置核对安装数量，损坏珠尾另记。
 
-- 选定流：电网电力
-- 流属性/单位：能量 / kWh
-- 数量规则：可归属电量除以首次验收交接件数。
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
+- 选定流：缝装式塑料伞珠尾
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：珠尾净领用质量（kg）/ N
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
 - 归一化基准：每参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_stock`
+- 来源：`etin`, `ilcd`
+
+###### 握柄（`handle`）
+
+使用旋接式伞柄的净领用质量。核实来料伞杆未装此部件。
+
+- 选定流：旋接式塑料伞柄
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：伞柄净领用质量（kg）/ N
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每参考流
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_stock`
+- 来源：`etin`, `ilcd`
+
+###### 外购电力（`grid_power`）
+
+该流身份仅适用于中国电网平均供电、低于 1 kV、交付用户的交流电消费组合。其他电力供应按匹配的地区及电压另列。
+
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
+- 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
+- 数量规则：归属电量（kWh）乘以 3.6 / N
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每参考流
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_energy`
+- 来源：`ilcd`, `nist`
+
+###### 发运用纸箱（`carton`）
+
+如在放行时提供包装，称量本批所用空纸箱。隔板、胶带及未用退料分别记录。
+
+- 选定流：瓦楞纸板运输箱
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：纸箱净领用质量（kg）/ N
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每参考流
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_stock`
+- 来源：`etin`, `classic`
 
 #### 输出
 
 ##### 产品流
 
-###### 首次验收交接的伞面加工服务（`completed_canopy_service`）
+###### 收费加工（`umbrella_service`）
 
-将各独立新制分体伞面的首次验收和实物交接与适用的收费订单关联。本行表示作为服务收费的制造活动。
+验收合格并实际放行的每把整伞仅计一次。定量参考仅为此项服务。
 
-- 选定流：合格分体式机织遮阳伞替换伞面的来料加工服务
+- 选定流：一把验收合格的完整手动雨伞来料加工服务
 - 流属性/单位：物品数量 / item
 - 数量规则：1 件
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
+- 数值来源模式：`fixed_value`
+- 适用范围：`site_specific`
 - 归一化基准：每参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`unsd-cpc3-parasol-service-2025`; `treasure-garden-replacement-canopy-2021`
+- 基准类型：`reference_flow`
+- 证据类型：`method_formula`
+- 采集协议：`cp_accept`
+- 来源：`cpc3`, `susino`
 
-###### 合格新制伞面实物交接（`accepted_canopy_custody_out`）
+###### 实物交还（`handback`）
 
-记录实物代管交接及伞面净质量。净质量含已缝入辅料，扣除运输包装。单独追踪成品中主体面料质量。服务产出及实物交接采用同一伞面编号。
+称量合格整伞以核对保管账。不得将该质量再次关联产品供应、抵扣或销售。
 
-- 选定流：成品分体式机织遮阳伞替换伞面
-- 流属性/单位：质量 / kg
-- 数量规则：合格伞面净质量合计除以首次验收交接件数。
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
+- 选定流：完整的手动直杆雨伞
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：不含包装的合格整伞质量（kg）/ N
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
 - 归一化基准：每参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`treasure-garden-replacement-canopy-2021`; `plia-parasols-faq`
-
-###### 返还后可继续使用的未裁面料（`unused_woven_cloth_return`）
-
-按原批号、净质量和接收方记录实际返还的代管来料或经授权移交的可用库存。尚未移交的可用库存保留在期末物料平衡内。
-
-- 选定流：未用的已整理户外机织伞面布
-- 流属性/单位：质量 / kg
-- 数量规则：已确认返还或移交的未裁库存净质量除以首次验收交接件数。
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`treasure-garden-replacement-canopy-2021`
-
-###### 经实测并移交的可用裁余面料（`usable_woven_remnant_out`）
-
-有记录表明物主或其授权接收方接收裁余面料并有实际用途时，记录其尺寸、成分、质量、接收方及实际去向，与废弃裁片和合格伞面中的主体面料分别登记。
-
-- 选定流：可再用的已裁户外机织伞面布
-- 流属性/单位：质量 / kg
-- 数量规则：已移交可用裁余面料净质量除以首次验收交接件数。
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_accept`
+- 来源：`classic`, `ilcd`
 
 ##### 废物流
 
-###### 机织伞面布裁剪废料（`woven_canopy_offcut_waste_out`）
+###### 单独收集的涤纶裁剪废料（`offcuts`）
 
-称量按所声明面料分类的修边料及其他废弃裁片，包括失败作业产生的裁片。记录处理接收方和已核实的处理路线。废弃的复合缝制件另行记录。
+本流仅适用于工厂收集的单一聚合物热塑性涤纶织物裁剪废料。核查整理方式及接收方凭证，确认适于物理熔融造粒、化学解聚或焚烧热能回收。不相容或未核实的废料另列，不得套用本流。
 
-- 选定流：废弃户外机织伞面布边角料
-- 流属性/单位：质量 / kg
-- 数量规则：可归属边角料废物净质量除以首次验收交接件数。
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
+- 选定流：废弃合成化学纤维织物与无纺布 `ad17cdd6-4610-557e-a63e-fb2f853a7702`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：已移交的适用裁剪废料质量（kg）/ N
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
 - 归一化基准：每参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_residues`
+- 来源：`etin`, `ilcd`
 
-###### 废弃的已缝制不合格伞面（`rejected_sewn_canopy_waste_out`）
+###### 废弃线头（`thread_ends`）
 
-记录交付处理的完整或部分缝制的不合格伞面。区分该件废物净质量及布料平衡所用的主体面料质量。待返工伞面仍属在制品。客户指示处置的废物流入同一去向台账。
+移交时称量分开的线头，不得在裁剪废料中重复计入。如混合弃置，则按实际混合物流记录一次并停用两条分列记录。
 
-- 选定流：废弃的不合格缝制遮阳伞面
-- 流属性/单位：质量 / kg
-- 数量规则：可归属缝制伞面废物净质量除以首次验收交接件数。
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
+- 选定流：废涤纶缝纫线
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：已移交的废线质量（kg）/ N
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
 - 归一化基准：每参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_residues`
+- 来源：`etin`, `ilcd`
 
 ## 7. 分配与共产品处理
 
-| rule_id | 适用对象 | 规则 | source_ids |
+| rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| `allocate_shop_loads_causally` | 设备与共用车间负荷 | 优先采用直接计量或可归属的工单记录。以有记录的运转时间和有据的功率或负载曲线分摊机器共用负荷，辅助用电按能够解释相应用能的作业量分配。总表扣除已经直接归属的分表用电后再分配。分配依据采用同一时间段内的全部适用作业，包括批组外的作业，并披露证据不足部分。仅在证实区间内单件负荷可比后才可按件数分配。 | |
-| `reconcile_rework_and_failures` | 加工作业、残余物和留存件 | 将准备作业、失败、重裁和返工归入目标订单或规格批组，包括同批组已结案的失败订单。这些作业不增加产出件数。记录结转在制品，在结案时归入匹配的先期负荷。独立报告的批组无验收交接时，仅保留失败作业及活动总量，单件结果不可用。 | |
-| `separate_residual_status` | 可用库存、可用裁余、不合格件与废物 | 将完整客户库存的领用与返还作为实物代管变动。单独有用的裁余要求有据的来源、接收方、规格及实际用途。默认不计避免生产抵扣。划分过程仍无法分离真实联合产出时，先论证物理关系再考虑其他分配关系，披露方法及敏感性。确定或披露待确认的残余物处理责任，处理只核算一次。仅有返还授权或回收去向不足以证明共产品。 | `unsd-cpc3-parasol-service-2025`; `treasure-garden-replacement-canopy-2021` |
+| `sole_output` | 客户财产 | 交还客户财产即履行服务。交还实物不分配共产品份额。全部范围内损耗及放行前失败作业均归入合格产出。不得自动抵扣回收收益。另有可独立销售的共产品时不适用本方法。 | `cpc3`, `ilcd` |
+| `shared_power` | 工坊用能 | 先按工单和设备细分。共用余量采用经计量的物理驱动量，例如经用电需求验证、等效负荷下的实测运行时间。负荷不同及待机状态分别处理。覆盖共用余量的全部使用者。拒绝按工费或营业额无依据分配。 | `ilcd` |
 
 ## 8. 前景数据采集、计算与质量规则
 
@@ -237,59 +275,60 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_order_release` | `canopy_workshop_fabrication` | 订单适用性、最终验收及实物交接 | 工单、权属及加工费凭证、验收单和签收记录 | 工单与子批; 加工费项目和权属条款; 场址; 来料批号; 版次; 尺寸和公差; 缝制细节; 最终验收结果; 伞面编号; 接收方; 交接时间; 作废及待处理状态 | 按唯一伞面编号将已签订单和账单与收料、验收和有日期的交接凭证相匹配。查实放行状态并解决重复记录。 | item | 每笔订单、每件伞面和每次交接 | 从收料到首次实物交接，覆盖跨截止点作业 | 加工车间和车间交接点 | 仅统计已结批组内各唯一适用的首次交接件 | 加工费及权属记录、批准规格、注明日期的验收及签收 |
-| `cp_cloth_balance` | `canopy_workshop_fabrication` | 主体面料代管和使用、实物产出与转移或返还凭证 | 场址库存及裁片台账、称重单、批次追溯记录 | 批号; 纤维与整理状态; 收料及结转日期; 来料皮重; 收料总量; 期初和期末库存及在制品; 裁片净质量; 合格品中主体面料和伞面成品净质量; 未用和可用返还; 废弃裁片; 废弃缝制件中主体面料质量 | 用经核查的秤计量，或用同批实测尺寸及单位面积质量并说明不确定性。工单结案前核对截止库存及移交，包括重裁。 | kg | 每次收料、投料、裁片批、放行或处置，以及每个截止点 | 自期初至结案及有签字的期末库存核对 | 边界内车间物料及其有据交接 | 在已验收批组内按原批号和互斥去向合计，分别保留总接管量、净用量和伞面净质量 | 经校准的称重或已验证的面积数据、批次核对、采购及接收凭证 |
-| `cp_shop_energy` | `canopy_workshop_fabrication` | 设备和车间共用电力 | 电表或账单、设备日志和分配计算 | 电表标识及上级电表; 能源来源、供电区域和电压; 时间和读数; 设备及运行、准备、空转时间; 负载曲线; 边界外工单; 区段; 分配与估计 | 使分表或日志记录的设备实际用量与批组作业匹配。共用负荷按有记录的作业量分配，同时核对直接归属和表计余量。 | kWh | 各物料批或计量时段及对应作业日志 | 实际作业区段，包括准备、返工及合理归属的共用负荷 | 车间、指定设备和可归属辅助作业 | 合计批组内互不重叠的可归属电量，披露实测与估计份额 | 读数历史、设备时间日志、负载曲线及总表平衡 |
-| `cp_shop_supplies_fate` | `canopy_workshop_fabrication` | 缝线及其他实际辅料、残余物的代管和处理 | 领料、分流称重、移交或处理凭证 | 实际物品标识、材料或废物规格; 供方和权属; 领用及返还; 皮重; 分流净质量; 涉及工单; 再用或废物状态; 接收方、日期及处理方式 | 核对领还记录，查实物料规格并分别称量确认的流。根据接收或处理凭证核对去向与责任。 | kg | 每次领用、返还及残余物交接 | 纳入订单至放行，之后以凭证确认边界内残余物去向 | 有外部接收去向记录的车间交换 | 按查实的流和去向汇总可归属的辅料净用量及对外移交量，避免重叠 | 批次领料单、称重记录以及授权移交或最终处理单据 |
+| cp_accept | umbrella_job | 服务及交还 | 订单与放行台账 | 权属、工费、批次、版本、验收、去重放行、交还净质量、发运 | 将验收与首次实物放行关联，核对结算，计数并去包装称重 | item 与 kg 分记 | 每次放行及结账 | 全批次 | 工坊大门 | 每参考流 | 签署的验收记录及核清的发运记录 |
+| cp_stock | umbrella_job | 单项投入 | 库存及领料凭单 | 所有人、物料、批次、期初、收料、未用退料、期末、皮重、数量、不合格品 | 逐种物料称量及计数，核对补裁、内部转移及装入量 | kg，辅以计数 | 每次流转 | 全批次 | 仓库及工位 | 每参考流 | 校准秤及签署的盘点单 |
+| cp_energy | umbrella_job | 电力 | 仪表记录 | 输入读数、复位、倍率、专用负荷、共用计量范围、驱动量、使用方 | 核对修正后的分时读数和账单，核实驱动量并区分各供电来源 | kWh | 每个计量时段 | 收料至批次结清的全部可归属时段，含准备、检验、交还及废物移交 | 工坊及共用负荷 | 每参考流 | 仪表核对及负荷研究 |
+| cp_residues | umbrella_job | 单项废物 | 移交台账 | 批次、物流、净质量、整理方式、接收方、去向、日期 | 分开可复用退料，移交时逐项称量废物并核对接收范围 | kg | 每次移交 | 至批次结清 | 废物交接点 | 每参考流 | 移交单及称重单 |
+| cp_balance | umbrella_job | 实物核对 | 批次平衡表 | 物料身份、净投入、合格品内含量、包装、退回、不合格品、废物、排放、不确定性 | 追踪装入部件，核对整伞净重，按方向及去向核实其他交换 | 质量用 kg，其他交换用各自原生单位 | 每个子批及结账 | 全批次 | 工坊全部边界 | 每参考流 | 签署的平衡表和例外核对记录 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `accepted_count` | `completed_canopy_service` | N 为验收合格并首次实物交接的不同合格伞面编号数。按稳定编号关联，排除作废及重复记录。先选定批组，再合计活动量。 | `cp_order_release` | N 件已验收伞面所对应的加工服务 | `unsd-cpc3-parasol-service-2025` |
-| `main_cloth_closure` | 客户主体面料 | 期初未用面料与在制品加收料量，应等于期末未用面料与在制品，加上跨边界的未裁返还或移交量、移交的可用裁片、合格伞面中的主体面料、边角料废物及不合格缝制件中的主体面料。已分拣待交付处理的废物纳入相应废物总量，按去向和批号结转直至确认处理。内部转移相互抵销。按批号核对实测差异，结合声明的不确定性解释。核对库存及可用料移交后，净用量等于合格成品中主体面料加可归属的丢弃主体布料。净用量大于零时，以合格伞面的主体面料质量除以净用量，报告批组面料得率。存在有据的真实联合用途时，按第 7 节分配相关份额。 | `cp_cloth_balance`; `cp_shop_supplies_fate` | 可审计的面料净用量、可定义时的面料得率和单列的代管统计量 | `treasure-garden-replacement-canopy-2021` |
-| `electricity_assignment` | `grid_electricity_in` | 合计同期直接归属电量及各互不重叠的剩余共用电量份额。各剩余电量池乘以本批组作业量占覆盖范围内对应作业总量的比例。记录未覆盖区段。仅在 kWh 转换为 MJ 时乘 3.6。 | `cp_shop_energy` | 可归属批组的电量 | |
-| `inventory_per_accepted_canopy` | 所有清单行 | N 大于零时，在核对代管、库存、在制品、电力归属和处理后，以各批组可归属交换量除以 N。N 等于零时保留工单总量并将归一化结果记为不可用。分开记录验收服务数、成品净质量、可用料返还和处理流。 | `accepted_count`; `main_cloth_closure`; `electricity_assignment`; `cp_shop_supplies_fate` | 以首次验收交接为基准的每参考流清单量 | |
+| denominator | umbrella_service | N 仅计结清批次中首次验收并交还的整伞，须去重。不得有未完工作、去向未决的不合格品或未确认的放行。N 为零时暂不出具结果。 | cp_accept, cp_balance | 整批去重且已验收交还的正数 N（件） | cpc3, classic |
+| net_issue | 每种投入物料 i | Q_i = 期初可用库存 + 收料 − 退出本批的未用退料 − 期末可用库存。可复用余料只在一处扣减。将 Q_i 与含补裁的净领用量核对。已处置的损耗保留在 Q_i 中。 | cp_stock, cp_accept | 每参考流 Q_i / N，单位 kg | ilcd |
+| power_share | 各电网供电 | 每个时段内 R = 输入电量 − 该表已含的全部专用电量。消耗量与 R 均须非负。R 为正时，本工单专用量另加 R × 本工单驱动量 / 驱动量总和。仅在 R > 0 时要求各驱动量非负、总和为正、份额之和为一。R = 0 时只用专用量，无需相除。对互不重叠的时段汇总归属电量（kWh），乘以 3.6 一次，再除以 N。 | cp_energy, cp_accept | 每参考流 MJ | ilcd, nist |
+| custody | 交还实物和废物 | 各项独立称量的总量分别除以 N 一次。补充交换按各自归属的批次总量除以 N 逐项记录。失败和返工沿用同一分母。 | cp_accept, cp_residues, cp_balance | 每参考流各项交换量 | ilcd |
+| mass_check | 实物净投入 | 批次内汇总各质量投入 Q_i，减去合格整伞净质量、外送包装、按非废物退回的不合格品、废物及质量排放。各项流出互斥。逐种物料并按总量核对。不得再次扣除未用退料。核对验收合格并交还的整伞中装入的伞架、伞柄数各为 N，珠尾数为 N 乘以核准的每把伞主骨数。不合格件和返工更换件另记。 | cp_stock, cp_accept, cp_residues, cp_balance | 带符号的质量差额（kg）及计数核对 | etin, classic, ilcd |
 
 ### 数据质量要求
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| `dq_order_trace` | 适用性及分母 | 将加工费、权属、实物来料、指定部件、验收和交接关联到同一订单。报告重复编号、被替代验收记录或权属争议。 | 生效订单、加工费凭证、批次收料单、实测验收和签收记录 |
-| `dq_mass_and_fate` | 物料和残余物 | 采用相同记录条件计量，分别核对主体面料和已装饰边或缝线。对照合成不确定性评价差异。记录实际可用料返还或去向。数据集出具前解决未解释偏差。 | 称重核查、采用面积推算时的面积和批次测试、库存台账、阈值依据和凭证 |
-| `dq_energy_coverage` | 车间用电 | 证明作业时段和电表覆盖对应同一批纳入订单。报告排除项、估算来源、未计量时间和共用负荷不确定性。审查被排除或未解决贡献的重要性。 | 工序记录、电表区间和负荷分配依据核对 |
-| `dq_no_unfounded_defaults` | 定量值 | 区分实测值、透明的归属估计、已查实未发生及数据不可用。目录选项和价格无法提供默认质量、得率、功率、处理组合或寿命。 | 场址记录、计算及明确披露的数据缺口 |
+| `cohort` | 订单 | 限同一型号、物料清单版本、场址和批次。无关工单分开。记录实际量和局限。不得从公开示例套用默认成品率、质量或工费。 | 订单及生产档案 |
+| `trace` | 清单 | 在同一批次内核对裁剪记录、库存流转、交还和计量时段。解释测量不确定性范围内的差异。更大差异须在使用前查明。不得虚构废料配平。 | 校准、盘点及接收记录 |
+| `binding` | 流身份 | 关联交换前核实各项适用的原生流身份、流类型、交付条件、地域、属性及单位。区分实测为零、经核实未发生和数据不可得。 | 流记录及覆盖声明 |
 
 ## 9. 校验规则
 
-| rule_id | 适用对象 | 规则 | source_ids |
+| rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| `validate_service_gate` | 适用性和参考流 | 未证明客户保留权属至交接、加工费不能单独识别、属于商品销售或旧伞面修理、仅在装上伞架后才交接时，判为不适用。确认产出为对应声明版型的独立成品部件。需要填写服务代码时，另行记录子类判定证据或将分类报告为未确定。 | `unsd-cpc3-parasol-service-2025`; `treasure-garden-replacement-canopy-2021`; `plia-parasols-faq` |
-| `validate_count_and_cohort` | 参考与清单分母 | 按匹配的唯一验收交接编号重新计算 N。单件结果需要正值 N。拒绝作业与交接区间不匹配、重复交接、重复计入返工或计入任何不合格件。确认留存库存和已结失败作业均有明确去向。 | |
-| `validate_ledger_and_inventory` | 质量、电力与最终使用或处理 | 核对面料与在制品平衡，无重叠分配计量区段，并按返还或送处凭证追踪责任。检查客户来料上游负荷或废物处理是否重复链接。原生数据集放行前确认实际供给和废物流身份及服务 UUID 的件数支持。证据缺失、未解决及受影响检查标记为不完整。 | |
-| `validate_comparable_use` | 下游范围 | 复用前确认车间交接条件、适用面料和伞架版型、所声明的分配及成品验收。检查结果同时报告实际数据覆盖、缺失或代理信息。 | |
+| `eligibility` | 订单 | 缺少权属连续、单独工费、完整且功能合格的整伞、首次验收或交还证据时拒绝。排除货物采购以及分体或未装配的产出。 | `cpc3`, `susino`, `hs66`, `isic3290`, `isic1392` |
+| `lot_integrity` | 计数与质量 | 拒绝重复放行、混批、未核清库存、重复扣减、漏项、无法解释的不平衡或将保管账记录作为另一项功能产品。 | `classic`, `etin`, `ilcd` |
+| `attribution` | 缩放及关联 | 拒绝负荷重叠、无依据的份额、不匹配的流替代、重复换算能量或重复除以批次合格数量。 | `ilcd`, `nist` |
 
 ## 10. 发布数据集画像
 
 | 字段 | 值 |
 | --- | --- |
-| dataset_role | secondary_dataset |
-| downstream_use | 用作可比规格新伞面模型中的车间交接边界背景服务投入，单独链接客户面料供应和下游过程 |
-| allowed_use | 费用、权属、面料规格、伞架版型、交接条件及车间路线匹配时，适用于一件首次验收交接的分体式机织伞面的前景服务 |
-| excluded_use | 完整遮阳伞足迹、维修、现场安装、面料生产、其他缝制品、伞面或伞架寿命及对安全性、耐用性或原生数据集批准的推定 |
-| required_metadata | 第 3 节全部限定信息、场址与时段、交接证据、来源及处理节点、流身份、批组汇总和验收件数 |
-| required_quality_disclosure | 不确定性、实测与共用用电、净用量和库存核对、处理与数据缺口、数据覆盖和校验状态 |
-| update_trigger | 合同权属或加工费、面料或伞架版型、部件工艺、验收交接点、清单代表性或处理责任变化 |
+| dataset_role | 每把验收合格的完整手动雨伞对应的归因型工坊服务。仅限对应订单和客户作为 secondary_dataset 使用。禁止作为通用 background_dataset。 |
+| downstream_use | 在对应客户的产品系统中关联一次。按声明的接口分别计入一次来料供应、运输和处理。 |
+| allowed_use | 经核实符合全部配置、权属及交还条件的来料加工。 |
+| excluded_use | 单独作为雨伞足迹、分体伞面合同、修理、按工费估算和外推至无关制造服务。 |
+| required_metadata | 全部参考流限定信息、物料及权属台账、实物平衡、计量归属、流绑定及支撑记录。 |
+| required_quality_disclosure | 说明覆盖范围、不确定性、排除项、待确认身份、分配局限及证据访问限制。 |
+| update_trigger | 权属、工费口径、型号、伞架或伞布、加工范围、能源来源、包装、验收或废物去向变更时重新评估。 |
 
 ## 11. 数据源
 
 | source_id | type | reference | used_for |
 | --- | --- | --- | --- |
-| `unsd-cpc3-parasol-service-2025` | official_guidance | [联合国统计司 CPC 3.0 第 88 部门解释性说明](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88) | 判定来料加工交易的权属与加工费条件 |
-| `unsd-cpc3-parasol-parts` | official_guidance | [联合国统计司 CPC 3.0 38922](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/38922) | 比对所用的伞部件商品通用子类名称 |
-| `unsd-cpc21-parasol-parts-isic` | official_guidance | [联合国统计司 CPC 2.1，印刷页第 75、309 页](https://unstats.un.org/unsd/classifications/unsdclassifications/cpcv21.pdf#page=89) | 38922 与 HS 品目 66.03 及 ISIC 第四版第 3290 类的历史对应关系 |
-| `wco-hs2022-chapter66-note2` | official_guidance | [世界海关组织 HS 2022 第 66 章注释 2](https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1266_2022e.pdf?la=en) | 品目 66.03 的商品排除项及未装配纺织部件和罩套的单独归类要求 |
-| `unsd-cpc3-made-up-textile-services` | official_guidance | [联合国统计司 CPC 3.0 88215](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88215) | 供另行比对的纺织制成品制造服务子类 |
-| `treasure-garden-replacement-canopy-2021` | handbook | [Treasure Garden 2021 年产品目录，印刷页第 80–81、138 页](https://imgdataserver.com/site/docs/EX/EX2021.pdf#page=83) | 按伞架规格单订的替换伞面，包括 UCP409 对应的 C809 及其客户自有面料选项，以及与订单关联的布料接管与返还流程。支持实物路线，加工费及权属须以实际订单为准。 |
-| `plia-parasols-faq` | handbook | [Plia Parasols 常见问题，替换及定制伞面条目](https://pliaparasols.co.uk/pages/frequently-asked-questions) | 独立佐证可单独订购不含伞架的替换面料伞面，并提供客户自备布料的定制服务。 |
-| `plia-bespoke-parasol` | handbook | [Plia Parasols 定制遮阳伞](https://pliaparasols.co.uk/products/bespoke-parasol-canopy) | 客户选料及车间缝制证据来自整伞销售，仅用于识别作业。 |
+| cpc3 | official_guidance | [联合国统计司，《产品总分类》第 3.0 版，2026 年 10 月白皮预编辑版，印刷第 452、803–804、807、818–819 页](https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf)，获取于 2026-12-10 | 第 88 大类、活动对应关系、纺织及其他未另分类服务子类和货物对照。窄范围服务由本 PCR 界定。 |
+| isic3290 | official_guidance | [联合国统计司，ISIC 第四版 3290 类，解释性说明及对应关系](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/en/27/3290)，获取于 2026-12-14 | 制伞活动。CPC 2.1 对应关系仅作历史旁证。 |
+| isic1392 | official_guidance | [联合国统计司，ISIC 第四版 1392 类，解释性说明及对应关系](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/en/27/1392)，获取于 2026-12-14 | 制成纺织品活动对照。未裁定特定分体伞面。 |
+| hs66 | official_guidance | [世界海关组织，HS 2022 第 66 章注 2 及品目 66.01、66.03](https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1266_2022e.pdf?la=en)，获取于 2026-12-02 | 仅区分完整货物与分体伞面。 |
+| susino | literature | [梅花伞业股份有限公司首次公开发行股票招股意向书，2007 年 9 月 7 日，第 5-1-86 至 87 页，外包方式和定价](https://static.cninfo.com.cn/finalpage/2007-09-07/31444980.PDF)，获取于 2026-12-14 | 历史手动伞供料加工费和直接采购的对照。权属、配置与验收仍需批次记录。 |
+| etin | handbook | [香港倚天，制伞工序，裁剪至包装](https://www.etin.com.hk/store/index.php/etin-knowledge/manufacturing-process)，获取于 2026-12-14 | 缝制、珠尾、与伞骨固定、装柄、检查及包装选项。 |
+| classic | handbook | [Classic Umbrellas，雨伞制造工艺、手动伞示例及检验](https://www.classicumbrellas.com/blogs/news/how-umbrellas-are-made)，获取于 2026-12-14 | 手动钢骨涤纶伞示例、裁片、装配、检查和按需印花。未规定通用伞骨数。 |
+| ilcd | handbook | [欧盟委员会联合研究中心，《ILCD 手册》生命周期评价通用指南详版，2010 年 3 月，第 7.4.2.6、7.4.2.9、7.4.2.11、7.9.2–3 节](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf)，获取于 2026-11-20 | 参考量、缩放、质量核查、细分和物理归属。批次公式由本 PCR 规定。 |
+| nist | official_guidance | [美国国家标准与技术研究院，SP 811 附录 B.9，能量，千瓦时到兆焦](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9)，获取于 2026-12-03 | 仅用于单位换算。 |
