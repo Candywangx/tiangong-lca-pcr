@@ -19,7 +19,7 @@ system_boundary:
   rules:
     - rule_id: b_gate
       applies_to: "all included processes"
-      rule: "Include collection/landing, pre-gate transfers, actual cleaning, freezing, drying, grinding, packing and storage as applicable, plus attributable upstream supplies and waste treatment. Exclude downstream extraction, formulation, use and end-of-life from the declared cradle-to-gate result; disclose exclusions."
+      rule: "Include collection/landing, pre-gate transfers, actual cleaning, freezing, drying, grinding, packing and storage as applicable, plus attributable upstream supplies and waste treatment. Exclude downstream extraction, formulation, use and end-of-life from the declared cradle-to-gate result; disclose exclusions. Identify the entry status of each portion at the actual boundary. Distinguish direct water harvest, natural deposition on shore, managed waste receipt and purchased product. For shore material first establish wild origin, prior custody and whether the site is a natural deposit or a managed stockpile. Record the resource withdrawal only where it occurs. A later internal change of status does not create another external input."
       source_ids:
         - fao-seaweed-industry-2003
         - ghg-product-standard-2011
@@ -34,8 +34,8 @@ system_boundary:
       source_ids:
         - ghg-product-standard-2011
 boundary_abstraction:
-  declared_starting_condition: "Wild biomass in its natural attached, drifting or shore-cast condition at the named marine, brackish or freshwater collection site; record pre-existing condition and legal access"
-  starting_condition_role: "Natural resource entry for own collection; purchased biomass is an intermediate input carrying upstream burdens, not a zero-burden restart"
+  declared_starting_condition: "Document attached, drifting or naturally stranded wild biomass at the identified marine, brackish or freshwater site and legal access. For managed shore waste or purchased product start at the documented handover and retain origin and upstream boundary records."
+  starting_condition_role: "Direct collection from nature is a resource input. Managed waste enters recovery at its documented waste boundary. Purchased product carries its supplier inventory. Never restart at zero burden by assumption."
   product_classification_scope: "Wild algae genuinely unfit for human consumption, with the declared state; intended industrial use is insufficient by itself"
   recursive_input_rule: "For purchased same-category biomass, record species, state, net mass, dry matter, origin and supplier dataset boundary; include verified upstream collection/conditioning once. Link an existing compatible provider or document the missing provider; never recursively recreate the same input or silently truncate harvesting."
   upstream_dataset_requirement: "Fuel/electricity/material supply and outsourced transport/treatment providers must match location, technology, period, unit and included stages; generic flow identity does not verify provider suitability"
@@ -92,7 +92,7 @@ process_map:
   - id: wild_collection
     name: "Wild collection, landing and transfer"
     inclusion: "required"
-    inclusion_condition: "Own collection; compatible upstream provider covers purchased input"
+    inclusion_condition: "Own collection or documented recovery intake. A compatible upstream provider covers purchased product."
     role: "foreground production"
     quantitative_reference: "per 1 kg reference flow"
   - id: conditioning
@@ -208,7 +208,24 @@ process_inventory:
                 - ghg-product-standard-2011
             ranges: []
       waste:
-        []
+        - row_id: shore_cast_waste
+          role: "Managed shore-cast algal waste received for recovery"
+          name: "Managed shore-cast algal waste received for recovery"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only for shore-cast algae already in the waste system at an evidenced handover into recovery. Record prior treatment, custody and obligations. Separate mixed litter by weighing and sampling. Do not repeat natural collection or link an organic treatment output as this input."
+          amount:
+            expression: "Record received wet algal waste kg net of tare and separate litter. Record moisture, salt and adhering solids. Divide attributable kg by B once and reconcile recovery losses."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mass
+              source_ids: []
+            ranges: []
       elementary:
         - row_id: wild_biomass_resource
           role: "Wild algal biomass, in marine environment"
@@ -248,6 +265,24 @@ process_inventory:
               source_ids:
                 - ghg-product-standard-2011
             ranges: []
+        - row_id: shore_cast_resource
+          role: "Naturally stranded wild algal biomass on the shore"
+          name: "Naturally stranded wild algal biomass on the shore"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only for direct collection of natural deposits outside waste management. Record the actual shore compartment, source waterbody, deposition and removal evidence. Do not classify this as removal from the water column. No automatic uptake credit."
+          amount:
+            expression: "Weigh removed wet algal tissue with measured moisture, excluding free water, sand and litter. Log these fractions separately. Divide the attributable tissue kg by B once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mass
+              source_ids: []
+            ranges: []
     outputs:
       product:
         - row_id: landed_algae
@@ -257,7 +292,7 @@ process_inventory:
           flow_ref:
             uuid: "eb76bd93-d5a5-4db2-bd08-388665f2eda5"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this specific exchange and its batch evidence."
+          description: "Use this product transfer only after documented product status. Material still under waste controls needs a matched waste transfer through recovery until the verified status change."
           amount:
             expression: "Measured net landed biomass assigned to this final product, divided by B; link as internal transfer to incoming_algae."
             value_mode: "foreground_record"
@@ -490,7 +525,7 @@ process_inventory:
           flow_ref:
             uuid: "eb76bd93-d5a5-4db2-bd08-388665f2eda5"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this specific exchange and its batch evidence."
+          description: "Match a documented product transfer or a compatible purchased product. Do not classify incoming waste as purchased product."
           amount:
             expression: "Match landed_algae internal transfer in mass/state; for purchased input use received net mass divided by B and include upstream dataset once."
             value_mode: "foreground_record"
@@ -998,7 +1033,7 @@ allocation_rules:
       - ghg-product-standard-2011
   - rule_id: a_cleanup
     applies_to: "beach cleanup with product recovery"
-    rule: "Identify whether a contracted cleanup service coexists with the biomass product; retain service duties, payment, collected waste and product release evidence. Subdivide actual recovery versus cleanup operations and justify any residual allocation. Neither a waste input nor a positive sale price alone creates a zero-burden boundary or avoided-disposal credit."
+    rule: "Identify whether a contracted cleanup service coexists with the biomass product; retain service duties, payment, collected waste and product release evidence. Subdivide actual recovery versus cleanup operations and justify any residual allocation. Neither a waste input nor a positive sale price alone creates a zero-burden boundary or avoided-disposal credit. For managed waste document the upstream cut-off and inherited burdens, separately identify cleanup fees and recovered product revenue, and include actual sorting, recovery, transport and residual treatment exactly once. Charge the biomass only its supported share. Without an evidenced change to product status and qualified release there is no product B."
     source_ids:
       - ghg-product-standard-2011
 dataset_production:
@@ -1007,8 +1042,8 @@ dataset_production:
       process_id: "wild_collection_conditioning"
       flow_role: "biomass, water and state balance"
       record_type: "weighing and laboratory record"
-      raw_fields: "batch id; taxon/mixture; collection mode/location/date; waterbody type and actual source compartment; origin; unfitness grade evidence; gate state; gross/tare/net mass; input/output/reject masses; moisture w; dry matter d; salt/ash; stock movements; first-release event id; batch/sublot/genealogy ids; event type and parent event; original counted mass; return/rework/re-release quantities; prior-period burden reference; opening and closing water stocks; tissue, wash water, ice, formulation water, evaporation, wet rejects and entrained water by event"
-      collection_method: "Calibrated scales with declared drainage/ice removal; representative sampling across batch strata and documented water/dry-matter method; retain raw/replicate results and uncertainty. Trace receipts to the unique first qualified production-release event. Record batch/sublot/material-genealogy ids and distinguish first release, old finished-stock dispatch, retest, return, rework input/output and re-release. Deduplicate linked events and preserve prior-period product burdens; measure rework electricity, fuel, water, materials, replacement packaging and all losses through cp_activity/cp_waste. Re-release cannot increase B for already counted material. Reconcile the cohort final net mass once; carry later adjustments to that original cohort and disclose zero-new-output periods without normalizing by zero."
+      raw_fields: "batch id; taxon/mixture; collection mode/location/date; waterbody type and actual source compartment; origin; unfitness grade evidence; gate state; gross/tare/net mass; input/output/reject masses; moisture w; dry matter d; salt/ash; stock movements; first-release event id; batch/sublot/genealogy ids; event type and parent event; original counted mass; return/rework/re-release quantities; prior-period burden reference; opening and closing water stocks; tissue, wash water, ice, formulation water, evaporation, wet rejects and entrained water by event; shore parcel and source waterbody; deposition or waste handover ID; gross load, tare, free water, sand, litter and algal fractions; waste status, recovery yield, status-change date and release evidence"
+      collection_method: "Calibrated scales with declared drainage/ice removal; representative sampling across batch strata and documented water/dry-matter method; retain raw/replicate results and uncertainty. Trace receipts to the unique first qualified production-release event. Record batch/sublot/material-genealogy ids and distinguish first release, old finished-stock dispatch, retest, return, rework input/output and re-release. Deduplicate linked events and preserve prior-period product burdens; measure rework electricity, fuel, water, materials, replacement packaging and all losses through cp_activity/cp_waste. Re-release cannot increase B for already counted material. Reconcile the cohort final net mass once; carry later adjustments to that original cohort and disclose zero-new-output periods without normalizing by zero. Reconcile each received load by component before allocation. Match managed waste transfers to recovery records, residuals and stock changes. Require one entry route per physical portion."
       unit: "kg; fraction"
       frequency: "each batch and state change"
       temporal_coverage: "complete representative season/period including failed and zero-output batches"
@@ -1114,7 +1149,7 @@ dataset_production:
       source_ids:
         - ghg-product-standard-2011
     - id: moisture_balance
-      applies_to: "freshwater_biomass_resource, wild_biomass_resource, landed_algae, incoming_algae, gate_product, algal_reject, evaporation, wash_water, wash_effluent, mineral_reject"
+      applies_to: "shore_cast_resource, shore_cast_waste, freshwater_biomass_resource, wild_biomass_resource, landed_algae, incoming_algae, gate_product, algal_reject, evaporation, wash_water, wash_effluent, mineral_reject"
       rule: "For each measured stream, dry matter = wet mass × (1 - w); reconcile tissue dry matter, retained salts/foreign matter, wastewater solids and stocks separately. Water removed follows the complete water balance, not a fixed fresh-to-dry ratio. Before allocation, opening water + incoming tissue water + wash and other supply water including ice and formulations = closing water + product water + water in rejects, sand and other residues + offsite effluent water + final direct water + evaporation. Include paired transfers at each stage and cancel them only at consolidation. Use mixture kg × measured water fraction, excluding dissolved and suspended solids. Count onsite treatment outputs once. Keep unknown closure unresolved."
       inputs:
         - "wet mass"
@@ -1274,7 +1309,7 @@ dataset_production:
 validation_rules:
   - rule_id: v_identity
     applies_to: "reference product"
-    rule: "Reject missing wild-origin, actual unfitness, species/mixture, state, gate or moisture qualifiers. Non-food intended use, a CPC code and a generic UUID do not prove them; no feed-safety claim is established."
+    rule: "Reject missing wild-origin, actual unfitness, species/mixture, state, gate or moisture qualifiers. Non-food intended use, a CPC code and a generic UUID do not prove them; no feed-safety claim is established. For each shore lot verify the source compartment and custody. Reject simultaneous shore_cast_resource and shore_cast_waste for the same external receipt, duplicate upstream withdrawals, unsupported conversion of waste to product or use of cleanup quantities in B."
     source_ids:
       - fao-seaweed-industry-2003
   - rule_id: v_basis
@@ -1326,7 +1361,7 @@ data_sources:
     used_for: "Intermediate-product gate boundary, allocation, data quality, separate biogenic/fossil reporting and exclusions of offsets/avoided emissions; not a marine sequestration method"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f6a5aab09dd3abafc077c8a287ffe39dce89fed18da4c29831d70fcc669c0871"
+  source_sha256: "sha256:96581ea2b13b009aeeb94f7f58c7c3c6aa650963a7fe2195589feeb5b6628d83"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7784"
@@ -1337,10 +1372,10 @@ normative_context:
           line: 63
           column: 1
         end:
-          offset: 10722
+          offset: 11304
           line: 82
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Wild biomass in its natural attached, drifting or shore-cast condition at the named marine, brackish or freshwater collection site; record pre-existing condition and legal access |\n| starting_condition_role | Natural resource entry for own collection; purchased biomass is an intermediate input carrying upstream burdens, not a zero-burden restart |\n| product_classification_scope | Wild algae genuinely unfit for human consumption, with the declared state; intended industrial use is insufficient by itself |\n| recursive_input_rule | For purchased same-category biomass, record species, state, net mass, dry matter, origin and supplier dataset boundary; include verified upstream collection/conditioning once. Link an existing compatible provider or document the missing provider; never recursively recreate the same input or silently truncate harvesting. |\n| upstream_dataset_requirement | Fuel/electricity/material supply and outsourced transport/treatment providers must match location, technology, period, unit and included stages; generic flow identity does not verify provider suitability |\n| disclosure | Declare route, waterbody and location, season, collection footprint, grade, gate, exclusions, capital relevance, storage, waste status, stock carryover and upstream boundaries |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_gate | all included processes | Include collection/landing, pre-gate transfers, actual cleaning, freezing, drying, grinding, packing and storage as applicable, plus attributable upstream supplies and waste treatment. Exclude downstream extraction, formulation, use and end-of-life from the declared cradle-to-gate result; disclose exclusions. | fao-seaweed-industry-2003; ghg-product-standard-2011 |\n| b_ecology | wild_collection | Record species, marine/brackish/freshwater waterbody and actual source compartment, collection method/area/intensity, attached versus drift biomass, recovery observations, bycatch, substrate/habitat disturbance and permits. Assess attributable habitat or carbon-stock change separately using site evidence; do not assume natural regrowth cancels collection impacts. NRW hand-harvest advice is regional context, not a universal quota or evidence for mechanized methods. | nrw-seaweed-hand-harvesting-2022 |\n| b_carbon | carbon accounting | Record harvested biomass carbon content and fate separately from fossil emissions. Biomass uptake is not automatically an atmospheric CO2 removal or permanent storage; include any characterized biogenic exchanges consistently with the declared method and full attributable carbon budget. Do not subtract avoided beach decay, fertilizer/feed substitution or cleanup emissions from this product inventory without a separate evidenced consequential scenario. | ghg-product-standard-2011 |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Document attached, drifting or naturally stranded wild biomass at the identified marine, brackish or freshwater site and legal access. For managed shore waste or purchased product start at the documented handover and retain origin and upstream boundary records. |\n| starting_condition_role | Direct collection from nature is a resource input. Managed waste enters recovery at its documented waste boundary. Purchased product carries its supplier inventory. Never restart at zero burden by assumption. |\n| product_classification_scope | Wild algae genuinely unfit for human consumption, with the declared state; intended industrial use is insufficient by itself |\n| recursive_input_rule | For purchased same-category biomass, record species, state, net mass, dry matter, origin and supplier dataset boundary; include verified upstream collection/conditioning once. Link an existing compatible provider or document the missing provider; never recursively recreate the same input or silently truncate harvesting. |\n| upstream_dataset_requirement | Fuel/electricity/material supply and outsourced transport/treatment providers must match location, technology, period, unit and included stages; generic flow identity does not verify provider suitability |\n| disclosure | Declare route, waterbody and location, season, collection footprint, grade, gate, exclusions, capital relevance, storage, waste status, stock carryover and upstream boundaries |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_gate | all included processes | Include collection/landing, pre-gate transfers, actual cleaning, freezing, drying, grinding, packing and storage as applicable, plus attributable upstream supplies and waste treatment. Exclude downstream extraction, formulation, use and end-of-life from the declared cradle-to-gate result; disclose exclusions. Identify the entry status of each portion at the actual boundary. Distinguish direct water harvest, natural deposition on shore, managed waste receipt and purchased product. For shore material first establish wild origin, prior custody and whether the site is a natural deposit or a managed stockpile. Record the resource withdrawal only where it occurs. A later internal change of status does not create another external input. | fao-seaweed-industry-2003; ghg-product-standard-2011 |\n| b_ecology | wild_collection | Record species, marine/brackish/freshwater waterbody and actual source compartment, collection method/area/intensity, attached versus drift biomass, recovery observations, bycatch, substrate/habitat disturbance and permits. Assess attributable habitat or carbon-stock change separately using site evidence; do not assume natural regrowth cancels collection impacts. NRW hand-harvest advice is regional context, not a universal quota or evidence for mechanized methods. | nrw-seaweed-hand-harvesting-2022 |\n| b_carbon | carbon accounting | Record harvested biomass carbon content and fate separately from fossil emissions. Biomass uptake is not automatically an atmospheric CO2 removal or permanent storage; include any characterized biogenic exchanges consistently with the declared method and full attributable carbon budget. Do not subtract avoided beach decay, fertilizer/feed substitution or cleanup emissions from this product inventory without a separate evidenced consequential scenario. | ghg-product-standard-2011 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1377,18 +1412,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56092"
+    - unit_id: "normative_58845"
       family: "allocation"
       span:
         start:
-          offset: 56092
-          line: 801
+          offset: 58845
+          line: 831
           column: 1
         end:
-          offset: 57477
-          line: 809
+          offset: 60586
+          line: 839
           column: 1
-      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivide | shared operations | First separate collection trips, washing, cold storage, drying and milling by metering or documented causal activity. Avoid assigning all shared infrastructure to a favored route or exporting its burdens with unvalued rejects. | ghg-product-standard-2011 |\n| a_coproduct | joint products and cleanup service | When subdivision is insufficient, justify a physical relationship for the remaining common pool; use dry matter only when it represents causation and not merely available data. If no defensible physical relationship exists, disclose and test an economic basis with matched prices/period. Water evaporation is not a co-product; sand and discarded algae are waste unless an evidenced product function/value changes that status. Retain treatment burdens. | ghg-product-standard-2011 |\n| a_cleanup | beach cleanup with product recovery | Identify whether a contracted cleanup service coexists with the biomass product; retain service duties, payment, collected waste and product release evidence. Subdivide actual recovery versus cleanup operations and justify any residual allocation. Neither a waste input nor a positive sale price alone creates a zero-burden boundary or avoided-disposal credit. | ghg-product-standard-2011 |\n\n"
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivide | shared operations | First separate collection trips, washing, cold storage, drying and milling by metering or documented causal activity. Avoid assigning all shared infrastructure to a favored route or exporting its burdens with unvalued rejects. | ghg-product-standard-2011 |\n| a_coproduct | joint products and cleanup service | When subdivision is insufficient, justify a physical relationship for the remaining common pool; use dry matter only when it represents causation and not merely available data. If no defensible physical relationship exists, disclose and test an economic basis with matched prices/period. Water evaporation is not a co-product; sand and discarded algae are waste unless an evidenced product function/value changes that status. Retain treatment burdens. | ghg-product-standard-2011 |\n| a_cleanup | beach cleanup with product recovery | Identify whether a contracted cleanup service coexists with the biomass product; retain service duties, payment, collected waste and product release evidence. Subdivide actual recovery versus cleanup operations and justify any residual allocation. Neither a waste input nor a positive sale price alone creates a zero-burden boundary or avoided-disposal credit. For managed waste document the upstream cut-off and inherited burdens, separately identify cleanup fees and recovered product revenue, and include actual sorting, recovery, transport and residual treatment exactly once. Charge the biomass only its supported share. Without an evidenced change to product status and qualified release there is no product B. | ghg-product-standard-2011 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1405,12 +1440,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56092
-              line: 801
+              offset: 58845
+              line: 831
               column: 1
             end:
-              offset: 56132
-              line: 801
+              offset: 58885
+              line: 831
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1425,18 +1460,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_79528"
+    - unit_id: "normative_83066"
       family: "validation"
       span:
         start:
-          offset: 79528
-          line: 853
+          offset: 83066
+          line: 883
           column: 1
         end:
-          offset: 82800
-          line: 864
+          offset: 86602
+          line: 894
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_identity | reference product | Reject missing wild-origin, actual unfitness, species/mixture, state, gate or moisture qualifiers. Non-food intended use, a CPC code and a generic UUID do not prove them; no feed-safety claim is established. | fao-seaweed-industry-2003 |\n| v_basis | all inventory rows | Require one 1 kg net gate-state denominator, positive B and matched batches. Check wet and dry balances, explicit evaporation/ice/free-water treatment and allocation totals. Do not compare fresh, frozen and dried kg results without equivalent function, quality, moisture and storage/boundary evidence; dry-matter scaling alone is insufficient. | ghg-product-standard-2011 |\n| v_complete | inventory completeness | Reconcile all actual exchanges against meter, purchase, stock and disposal records; preserve failed batches and inherited work-in-progress burdens. An absent conditional row needs route evidence; unknown is not zero. Add each other actual fuel, chemical, refrigerant, material or elementary emission as one atomic row. Unverified UUIDs and provider compatibility remain explicit. Check that each wastewater split closes with stocks and has a unique destination. Reject overlapping treatment and direct emissions or use of bulk effluent mass as water without a measured composition. | ghg-product-standard-2011 |\n| v_carbon | carbon and claims | Reject automatic negative emissions from harvesting, carbon content, beach cleaning or biological origin. Require explicit fate, boundary, method and uncertainty for biogenic carbon; retain site-specific ecological evidence limitations. No carbon-removal certification or product superiority follows from this PCR. | ghg-product-standard-2011; nrw-seaweed-hand-harvesting-2022 |\n| v_refrigerant_loop | refrigerant_makeup, r134a_initial_primary, r134a_reclaimed_makeup, r134a_initial_reclaimed, r134a_air | Require separate E/S/U opening and closing stocks and paired internal transfers, with external receipts, actual charge, exports/returns/destruction and all other destinations identified. Internal recovery/recharge is neither a new purchase nor leakage; purchases alone do not prove charge or emissions. Preserve cross-period recovered and unused stock changes. Separate measured leakage from balance residuals; incomplete, unexplained or negative residuals make the emissions check inconclusive rather than zero or an automatic release. | ghg-product-standard-2011 |\n| v_refrigerant_supply_routes | refrigerant_makeup, r134a_initial_primary, r134a_reclaimed_makeup, r134a_initial_reclaimed | Assign each mass to one mutually exclusive external route/purpose: non-reclaimed make-up, externally reclaimed make-up, non-reclaimed synthesis initial charge or externally reclaimed initial charge; internal recovery is not a purchase. Retain native chemical-synthesis and freezer/cold-room make-up restrictions; other origins/uses require compatible identity and supplier evidence. Connect unembedded initial manufacture to the same asset lifetime service; do not duplicate embedded supply, infer leakage from manufacturing allocation or hide the unverified reclaimed-initial UUID. | ghg-product-standard-2011 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_identity | reference product | Reject missing wild-origin, actual unfitness, species/mixture, state, gate or moisture qualifiers. Non-food intended use, a CPC code and a generic UUID do not prove them; no feed-safety claim is established. For each shore lot verify the source compartment and custody. Reject simultaneous shore_cast_resource and shore_cast_waste for the same external receipt, duplicate upstream withdrawals, unsupported conversion of waste to product or use of cleanup quantities in B. | fao-seaweed-industry-2003 |\n| v_basis | all inventory rows | Require one 1 kg net gate-state denominator, positive B and matched batches. Check wet and dry balances, explicit evaporation/ice/free-water treatment and allocation totals. Do not compare fresh, frozen and dried kg results without equivalent function, quality, moisture and storage/boundary evidence; dry-matter scaling alone is insufficient. | ghg-product-standard-2011 |\n| v_complete | inventory completeness | Reconcile all actual exchanges against meter, purchase, stock and disposal records; preserve failed batches and inherited work-in-progress burdens. An absent conditional row needs route evidence; unknown is not zero. Add each other actual fuel, chemical, refrigerant, material or elementary emission as one atomic row. Unverified UUIDs and provider compatibility remain explicit. Check that each wastewater split closes with stocks and has a unique destination. Reject overlapping treatment and direct emissions or use of bulk effluent mass as water without a measured composition. | ghg-product-standard-2011 |\n| v_carbon | carbon and claims | Reject automatic negative emissions from harvesting, carbon content, beach cleaning or biological origin. Require explicit fate, boundary, method and uncertainty for biogenic carbon; retain site-specific ecological evidence limitations. No carbon-removal certification or product superiority follows from this PCR. | ghg-product-standard-2011; nrw-seaweed-hand-harvesting-2022 |\n| v_refrigerant_loop | refrigerant_makeup, r134a_initial_primary, r134a_reclaimed_makeup, r134a_initial_reclaimed, r134a_air | Require separate E/S/U opening and closing stocks and paired internal transfers, with external receipts, actual charge, exports/returns/destruction and all other destinations identified. Internal recovery/recharge is neither a new purchase nor leakage; purchases alone do not prove charge or emissions. Preserve cross-period recovered and unused stock changes. Separate measured leakage from balance residuals; incomplete, unexplained or negative residuals make the emissions check inconclusive rather than zero or an automatic release. | ghg-product-standard-2011 |\n| v_refrigerant_supply_routes | refrigerant_makeup, r134a_initial_primary, r134a_reclaimed_makeup, r134a_initial_reclaimed | Assign each mass to one mutually exclusive external route/purpose: non-reclaimed make-up, externally reclaimed make-up, non-reclaimed synthesis initial charge or externally reclaimed initial charge; internal recovery is not a purchase. Retain native chemical-synthesis and freezer/cold-room make-up restrictions; other origins/uses require compatible identity and supplier evidence. Connect unembedded initial manufacture to the same asset lifetime service; do not duplicate embedded supply, infer leakage from manufacturing allocation or hide the unverified reclaimed-initial UUID. | ghg-product-standard-2011 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1453,12 +1488,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 79528
-              line: 853
+              offset: 83066
+              line: 883
               column: 1
             end:
-              offset: 79550
-              line: 853
+              offset: 83088
+              line: 883
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1480,24 +1515,24 @@ normative_context:
       unit_id: "normative_7784"
       source_span:
         start:
-          offset: 9260
+          offset: 9413
           line: 78
           column: 1
         end:
-          offset: 9663
+          offset: 10245
           line: 78
-          column: 404
+          column: 833
     - pointer: "/system_boundary/rules/1"
       rule_id: "b_ecology"
       identity_kind: "explicit"
       unit_id: "normative_7784"
       source_span:
         start:
-          offset: 9664
+          offset: 10246
           line: 79
           column: 1
         end:
-          offset: 10201
+          offset: 10783
           line: 79
           column: 538
     - pointer: "/system_boundary/rules/2"
@@ -1506,129 +1541,129 @@ normative_context:
       unit_id: "normative_7784"
       source_span:
         start:
-          offset: 10202
+          offset: 10784
           line: 80
           column: 1
         end:
-          offset: 10720
+          offset: 11302
           line: 80
           column: 519
     - pointer: "/allocation_rules/0"
       rule_id: "a_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_56092"
+      unit_id: "normative_58845"
       source_span:
         start:
-          offset: 56205
-          line: 805
+          offset: 58958
+          line: 835
           column: 1
         end:
-          offset: 56497
-          line: 805
+          offset: 59250
+          line: 835
           column: 293
     - pointer: "/allocation_rules/1"
       rule_id: "a_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_56092"
+      unit_id: "normative_58845"
       source_span:
         start:
-          offset: 56498
-          line: 806
+          offset: 59251
+          line: 836
           column: 1
         end:
-          offset: 57032
-          line: 806
+          offset: 59785
+          line: 836
           column: 535
     - pointer: "/allocation_rules/2"
       rule_id: "a_cleanup"
       identity_kind: "explicit"
-      unit_id: "normative_56092"
+      unit_id: "normative_58845"
       source_span:
         start:
-          offset: 57033
-          line: 807
+          offset: 59786
+          line: 837
           column: 1
         end:
-          offset: 57475
-          line: 807
-          column: 443
+          offset: 60584
+          line: 837
+          column: 799
     - pointer: "/validation_rules/0"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_79528"
+      unit_id: "normative_83066"
       source_span:
         start:
-          offset: 79623
-          line: 857
+          offset: 83161
+          line: 887
           column: 1
         end:
-          offset: 79895
-          line: 857
-          column: 273
+          offset: 83697
+          line: 887
+          column: 537
     - pointer: "/validation_rules/1"
       rule_id: "v_basis"
       identity_kind: "explicit"
-      unit_id: "normative_79528"
+      unit_id: "normative_83066"
       source_span:
         start:
-          offset: 79896
-          line: 858
+          offset: 83698
+          line: 888
           column: 1
         end:
-          offset: 80302
-          line: 858
+          offset: 84104
+          line: 888
           column: 407
     - pointer: "/validation_rules/2"
       rule_id: "v_complete"
       identity_kind: "explicit"
-      unit_id: "normative_79528"
+      unit_id: "normative_83066"
       source_span:
         start:
-          offset: 80303
-          line: 859
+          offset: 84105
+          line: 889
           column: 1
         end:
-          offset: 80954
-          line: 859
+          offset: 84756
+          line: 889
           column: 652
     - pointer: "/validation_rules/3"
       rule_id: "v_carbon"
       identity_kind: "explicit"
-      unit_id: "normative_79528"
+      unit_id: "normative_83066"
       source_span:
         start:
-          offset: 80955
-          line: 860
+          offset: 84757
+          line: 890
           column: 1
         end:
-          offset: 81366
-          line: 860
+          offset: 85168
+          line: 890
           column: 412
     - pointer: "/validation_rules/4"
       rule_id: "v_refrigerant_loop"
       identity_kind: "explicit"
-      unit_id: "normative_79528"
+      unit_id: "normative_83066"
       source_span:
         start:
-          offset: 81367
-          line: 861
+          offset: 85169
+          line: 891
           column: 1
         end:
-          offset: 82060
-          line: 861
+          offset: 85862
+          line: 891
           column: 694
     - pointer: "/validation_rules/5"
       rule_id: "v_refrigerant_supply_routes"
       identity_kind: "explicit"
-      unit_id: "normative_79528"
+      unit_id: "normative_83066"
       source_span:
         start:
-          offset: 82061
-          line: 862
+          offset: 85863
+          line: 892
           column: 1
         end:
-          offset: 82798
-          line: 862
+          offset: 86600
+          line: 892
           column: 738
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1652,32 +1687,32 @@ normative_context:
           line: 67
           column: 1
         end:
-          offset: 9187
+          offset: 9340
           line: 74
           column: 193
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56092"
+      unit_id: "normative_58845"
       source_span:
         start:
-          offset: 56092
-          line: 801
+          offset: 58845
+          line: 831
           column: 1
         end:
-          offset: 56132
-          line: 801
+          offset: 58885
+          line: 831
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_79528"
+      unit_id: "normative_83066"
       source_span:
         start:
-          offset: 79528
-          line: 853
+          offset: 83066
+          line: 883
           column: 1
         end:
-          offset: 79550
-          line: 853
+          offset: 83088
+          line: 883
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1686,5 +1721,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f6a5aab09dd3abafc077c8a287ffe39dce89fed18da4c29831d70fcc669c0871"
-  generated_content_sha256: "sha256:f5a530fded3173b69b30eeb735efa0c85047f349f52f791834115537ef16cb13"
+    sha256: "sha256:96581ea2b13b009aeeb94f7f58c7c3c6aa650963a7fe2195589feeb5b6628d83"
+  generated_content_sha256: "sha256:3dfbdc05be938d8aaeecfe9cc811ddd426721b4f8495c4637c0c7766c2892cc4"

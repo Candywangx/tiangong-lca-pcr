@@ -1787,11 +1787,11 @@ dataset_production:
       aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration; custody; supplier/receiver records; reconciliation; uncertainty"
     - protocol_id: cp_assets
-      process_id: "cultivation"
+      process_id: "all_processes"
       flow_role: "each actual article"
       record_type: "asset_register"
-      raw_fields: "asset_id; whole-article boundary; material/installed mass kg; initial charge included kg; replacement and maintenance article mass kg; installation/retirement; measured campaign service h or output kg; documented expected/actual lifetime service h or output kg; product service share; evidence and uncertainty; equipment/initial-charge cohort linkage; initial manufacture included/excluded in supplier dataset; initial charged kg and supplier burden evidence; same campaign/lifetime service numerator/denominator and product share; cumulative initial-burden attributed and remaining carryover; early retirement/change of life evidence; dated physical exits by fate; treatment receipts; provider overlap; prior accruals and lifetime service by campaign"
-      collection_method: "Measure original asset/component mass and service registers. Apply calc_asset_service with a documented compatible lifetime denominator; use one causal service basis, never both hours and throughput. Include actual replacements/maintenance once; exclude components already in complete-article datasets and initial refrigerant already included in asset supply. Unknown lifetime or supplier scope remains unresolved with sensitivity, never a guessed life. Link unembedded initial-charge manufacture/reclamation to the same equipment service denominator under calc_initial_charge_burden; preserve physical refrigerant kg in cp_refrigerant, never scale the circuit charge or leakage by the asset service ratio."
+      raw_fields: "asset_id; whole-article boundary; material/installed mass kg; initial charge included kg; replacement and maintenance article mass kg; installation/retirement; measured campaign service h or output kg; documented expected/actual lifetime service h or output kg; product service share; evidence and uncertainty; equipment/initial-charge cohort linkage; initial manufacture included/excluded in supplier dataset; initial charged kg and supplier burden evidence; same campaign/lifetime service numerator/denominator and product share; cumulative initial-burden attributed and remaining carryover; early retirement/change of life evidence; dated physical exits by fate; treatment receipts; provider overlap; prior accruals and lifetime service by campaign; stage ID and location per service event; shared asset ID; owner, supplier scope and embedded portions; stage and user shares; idle and failed service; allocation driver"
+      collection_method: "Measure original asset/component mass and service registers. Apply calc_asset_service with a documented compatible lifetime denominator; use one causal service basis, never both hours and throughput. Include actual replacements/maintenance once; exclude components already in complete-article datasets and initial refrigerant already included in asset supply. Unknown lifetime or supplier scope remains unresolved with sensitivity, never a guessed life. Link unembedded initial-charge manufacture/reclamation to the same equipment service denominator under calc_initial_charge_burden; preserve physical refrigerant kg in cp_refrigerant, never scale the circuit charge or leakage by the asset service ratio. Inventory each actual asset across propagation, cultivation, harvesting, conditioning and release. Use one register per asset and match stage logs to it. Identify outsourced assets already in provider inventories. Record an evidenced absence or gap for each stage without a separate asset contribution."
       unit: "kg; h"
       frequency: "Each batch and meter period"
       temporal_coverage: "One complete representative campaign including failures and downtime"
@@ -1935,7 +1935,7 @@ dataset_production:
       source_ids: []
     - id: calc_asset_service
       applies_to: "each asset service share"
-      rule: "Attributable asset mass kg = actual whole-article or non-overlapping component mass kg times campaign service / documented compatible lifetime service times justified product-service share. Service is either output kg or operating h on the same basis in numerator and denominator. Apply a product-service share only if the campaign-service numerator includes multiple functions; a numerator already restricted to the target product must not be shared again. Add actual replacement/maintenance quantities by their own service periods; retain raw installed masses and uncertain lifetimes separately. Normalize the resulting burden contribution once under calc_normalize; do not reduce physical installed/retired masses in the ledger. Use exactly the same equipment service basis, numerator/denominator and non-duplicated product share for unembedded initial refrigerant supply under calc_initial_charge_burden. At retirement retain full dated physical masses by collected treatment, reuse, storage and loss to sea. Allocate only non-embedded end-treatment burdens across all benefiting campaigns using each target service divided by actual lifetime service, with the product share applied once. Reconcile prior accruals to actual totals, including early retirement. Correct earlier cohorts without charging the entire balance to the last one. Record environmental losses separately."
+      rule: "Attributable asset mass kg = actual whole-article or non-overlapping component mass kg times campaign service / documented compatible lifetime service times justified product-service share. Service is either output kg or operating h on the same basis in numerator and denominator. Apply a product-service share only if the campaign-service numerator includes multiple functions; a numerator already restricted to the target product must not be shared again. Add actual replacement/maintenance quantities by their own service periods; retain raw installed masses and uncertain lifetimes separately. Normalize the resulting burden contribution once under calc_normalize; do not reduce physical installed/retired masses in the ledger. Use exactly the same equipment service basis, numerator/denominator and non-duplicated product share for unembedded initial refrigerant supply under calc_initial_charge_burden. At retirement retain full dated physical masses by collected treatment, reuse, storage and loss to sea. Allocate only non-embedded end-treatment burdens across all benefiting campaigns using each target service divided by actual lifetime service, with the product share applied once. Reconcile prior accruals to actual totals, including early retirement. Correct earlier cohorts without charging the entire balance to the last one. Record environmental losses separately. For a shared asset allocate a common service interval across stages and users once, including concurrent uses. Reconcile all assigned shares and separately documented unused capacity to the total interval. Sum disjoint target shares before lifetime attribution. Never repeat the entire interval at every stage or reapply a product share already reflected in the numerator. Remove provider overlaps by asset, life-cycle component and period."
       inputs:
         - cp_assets
         - cp_release
@@ -1990,7 +1990,7 @@ validation_rules:
     source_ids: []
   - rule_id: v_coverage
     applies_to: "inventory"
-    rule: "Check complete actual route, atomic formulation, assets, transport, loss, stocks and terminal waste handling. Missing required measurements or a route omission are incomplete, never passing. Require water-component closure and reconcile lifetime treatment attribution including prior periods."
+    rule: "Check complete actual route, atomic formulation, assets, transport, loss, stocks and terminal waste handling. Missing required measurements or a route omission are incomplete, never passing. Require water-component closure and reconcile lifetime treatment attribution including prior periods. Require a stage-by-stage register reconciliation under cp_assets, including shared refrigeration and externally provided operations. Missing scope evidence or duplicate service prevents a complete result."
     source_ids: []
   - rule_id: v_carbon
     applies_to: "carbon"
@@ -2040,7 +2040,7 @@ data_sources:
     used_for: "Reference consistency, allocation and separate carbon/avoided-emission disclosure; GHG standard only, not a complete multi-impact method"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:042a20302dbfca6016fb47066aae1b78ddbdd3b883573b2ef23cfee2155f1932"
+  source_sha256: "sha256:3d178d1f2af1cc0480d5e5f38e51c88c382ff639370bb6e02f210b6fff663a0e"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5812"
@@ -2139,18 +2139,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_115369"
+    - unit_id: "normative_116285"
       family: "validation"
       span:
         start:
-          offset: 115369
+          offset: 116285
           line: 1458
           column: 1
         end:
-          offset: 117393
+          offset: 118514
           line: 1468
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | reference | Require all qualifiers, first-release mass, state, moisture protocol, dry solids and reference_product link; reject wet/dry denominator substitution. Unverified product UUID cannot support automatic matching. Reject optional carrier exclusion, missing buyer specifications, mismatched supplier bases and duplicate release events. |  |\n| v_coverage | inventory | Check complete actual route, atomic formulation, assets, transport, loss, stocks and terminal waste handling. Missing required measurements or a route omission are incomplete, never passing. Require water-component closure and reconcile lifetime treatment attribution including prior periods. |  |\n| v_carbon | carbon | Check origin/compartment balance and absence of unsupported negative purchases, sequestration, nutrient, waste or substitution credits. Cultivation uptake alone cannot establish net removal. | ghg-product-2011 |\n| v_reporting | evidence | Report performed/skipped checks, source limits, uncertainty and unresolved identities/ranges. Technical consistency is separate from scientific, translation, methodology and regulatory approval. |  |\n| v_initial_refrigerant_burden | initial supply, equipment service and leakage | Verify same equipment/cohort, asset provider inclusion, initial physical kg, matching campaign/lifetime service basis and product share, upstream supply/reclamation inventory, cumulative burden carryover and no duplicate embedded initial supply. Reject full initial manufacture charged to an installation campaign without the required service attribution. Verify recurrent external supply/maintenance separately, external regenerated makeup versus initial-fill identity restrictions, and no onsite recharge as new purchase. Physical initial/stored charge and measured leakage must not be scaled by manufacturing allocation; unknown life/provider boundaries make burden attribution incomplete. |  |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | reference | Require all qualifiers, first-release mass, state, moisture protocol, dry solids and reference_product link; reject wet/dry denominator substitution. Unverified product UUID cannot support automatic matching. Reject optional carrier exclusion, missing buyer specifications, mismatched supplier bases and duplicate release events. |  |\n| v_coverage | inventory | Check complete actual route, atomic formulation, assets, transport, loss, stocks and terminal waste handling. Missing required measurements or a route omission are incomplete, never passing. Require water-component closure and reconcile lifetime treatment attribution including prior periods. Require a stage-by-stage register reconciliation under cp_assets, including shared refrigeration and externally provided operations. Missing scope evidence or duplicate service prevents a complete result. |  |\n| v_carbon | carbon | Check origin/compartment balance and absence of unsupported negative purchases, sequestration, nutrient, waste or substitution credits. Cultivation uptake alone cannot establish net removal. | ghg-product-2011 |\n| v_reporting | evidence | Report performed/skipped checks, source limits, uncertainty and unresolved identities/ranges. Technical consistency is separate from scientific, translation, methodology and regulatory approval. |  |\n| v_initial_refrigerant_burden | initial supply, equipment service and leakage | Verify same equipment/cohort, asset provider inclusion, initial physical kg, matching campaign/lifetime service basis and product share, upstream supply/reclamation inventory, cumulative burden carryover and no duplicate embedded initial supply. Reject full initial manufacture charged to an installation campaign without the required service attribution. Verify recurrent external supply/maintenance separately, external regenerated makeup versus initial-fill identity restrictions, and no onsite recharge as new purchase. Physical initial/stored charge and measured leakage must not be scaled by manufacturing allocation; unknown life/provider boundaries make burden attribution incomplete. |  |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -2167,11 +2167,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 115369
+              offset: 116285
               line: 1458
               column: 1
             end:
-              offset: 115391
+              offset: 116307
               line: 1458
               column: 23
           text: "## 9. Validation Rules"
@@ -2308,66 +2308,66 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_115369"
+      unit_id: "normative_116285"
       source_span:
         start:
-          offset: 115464
+          offset: 116380
           line: 1462
           column: 1
         end:
-          offset: 115826
+          offset: 116742
           line: 1462
           column: 363
     - pointer: "/validation_rules/1"
       rule_id: "v_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_115369"
+      unit_id: "normative_116285"
       source_span:
         start:
-          offset: 115827
+          offset: 116743
           line: 1463
           column: 1
         end:
-          offset: 116151
+          offset: 117272
           line: 1463
-          column: 325
+          column: 530
     - pointer: "/validation_rules/2"
       rule_id: "v_carbon"
       identity_kind: "explicit"
-      unit_id: "normative_115369"
+      unit_id: "normative_116285"
       source_span:
         start:
-          offset: 116152
+          offset: 117273
           line: 1464
           column: 1
         end:
-          offset: 116385
+          offset: 117506
           line: 1464
           column: 234
     - pointer: "/validation_rules/3"
       rule_id: "v_reporting"
       identity_kind: "explicit"
-      unit_id: "normative_115369"
+      unit_id: "normative_116285"
       source_span:
         start:
-          offset: 116386
+          offset: 117507
           line: 1465
           column: 1
         end:
-          offset: 116612
+          offset: 117733
           line: 1465
           column: 227
     - pointer: "/validation_rules/4"
       rule_id: "v_initial_refrigerant_burden"
       identity_kind: "explicit"
-      unit_id: "normative_115369"
+      unit_id: "normative_116285"
       source_span:
         start:
-          offset: 116613
+          offset: 117734
           line: 1466
           column: 1
         end:
-          offset: 117391
+          offset: 118512
           line: 1466
           column: 779
   diagnostics:
@@ -2409,14 +2409,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_115369"
+      unit_id: "normative_116285"
       source_span:
         start:
-          offset: 115369
+          offset: 116285
           line: 1458
           column: 1
         end:
-          offset: 115391
+          offset: 116307
           line: 1458
           column: 23
 projection_metadata:
@@ -2426,5 +2426,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:042a20302dbfca6016fb47066aae1b78ddbdd3b883573b2ef23cfee2155f1932"
-  generated_content_sha256: "sha256:a2a18ebe0f2b05363d7203396d7f1d3c6637c444ebfb808e7a953bbf254f40ae"
+    sha256: "sha256:3d178d1f2af1cc0480d5e5f38e51c88c382ff639370bb6e02f210b6fff663a0e"
+  generated_content_sha256: "sha256:7ec4ff7af84051aab222aa73c37a7e2198fc0d09d8f73959e6f84be409b6b92f"

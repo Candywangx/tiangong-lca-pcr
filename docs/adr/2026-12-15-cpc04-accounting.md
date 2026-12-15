@@ -18,3 +18,11 @@ The retained [official response archive](https://github.com/Candywangx/tiangong-
 | road_freight | /support/flowproperties/52 | /support/unitgroups/5 | t*km |
 
 The first property is Volume at the documented delivery conditions. Normal Volume at /support/flowproperties/60 shares its unit group but requires an independently established basis. The second property measures cargo mass times distance. Neither identifies a supplier, compressor route or vehicle. Both product UUIDs remain unverified.
+
+## Additional boundary and allocation decisions
+
+- 04352 records the gross discharge of each ion separately. Net attribution requires a traceable unchanged return to the same waterbody with reconciled stocks and no repeated deduction. A producer reversal transfers the lot's inherited burdens and removes its original output credit before the new form enters a separate pool. Independent downstream processing keeps the original release.
+- 04933 distinguishes natural shore deposits from waste handed over for recovery. A cleanup contract alone cannot establish either status. Record the point of entry, document the transition to product status and exclude cleanup quantities from the released mass denominator.
+- 04934 applies the asset protocol to every contributing stage. Reconcile concurrent equipment use against one service register and exclude overlapping supplier coverage.
+
+The revised inventories contain 37 rows for 04352, 44 for 04933 and 81 for 04934 in each language. The 73 previously selected flow bindings remain unchanged. The 89 unresolved rows include three newly specified inputs. Retained [shrimp identity evidence](https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json) does not establish `returned_whole`. The [algal identity evidence](https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/final-repair/04933/row-uuid-audit.json) does not establish `shore_cast_resource` or `shore_cast_waste`. The three UUIDs remain blank pending direct verification. These changes do not establish commercial production, ecological representativeness or supplier compatibility.
