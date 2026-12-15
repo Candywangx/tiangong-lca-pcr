@@ -473,8 +473,8 @@ N 是报告周期中观察到的、正且有限的同质已完成单元数，完
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc95995-3 | official_guidance | 联合国统计司，CPC3.0 子类95995，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95995 | 青年儿童学生协会俱乐部兄弟会童军及明示住宿63210排除，不供资源强度 |
-| un-cpc95-3 | official_guidance | 联合国统计司，CPC3.0 第95类，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 独立住宿普通教育医疗社会文化娱乐体育接口 |
+| un-cpc95995-3 | official_guidance | 联合国统计司，CPC 3.0 子类95995，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95995 | 青年儿童学生协会俱乐部兄弟会童军及明示住宿63210排除，不供资源强度 |
+| un-cpc95-3 | official_guidance | 联合国统计司，CPC 3.0 第95类，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 独立住宿普通教育医疗社会文化娱乐体育接口 |
 | girlguiding-programme | official_guidance | Girlguiding，The Girlguiding programme，https://www.girlguiding.org.uk/information-for-volunteers/programme-and-activities/the-girlguiding-programme/ | 实际定期单元志愿规划印刷资源，特定框架非通用年龄性别徽章质量时长 |
 | girlguiding-activities | official_guidance | Girlguiding，What girls do in our programme，https://www.girlguiding.org.uk/what-we-do/our-badges-and-activities/programme-for-every-girl/what-girls-do-programme/ | 实际团体自主居家活动完成记录，机构时间阶段奖项数非默认 |
 | scoutsg-programme | official_guidance | Singapore Scout Association，Programmes & Resources，https://www.scout.sg/programmes-and-resources/ | 实际非正规青年项目多兴趣分部支持，不是通用国家框架年龄用品套装 |

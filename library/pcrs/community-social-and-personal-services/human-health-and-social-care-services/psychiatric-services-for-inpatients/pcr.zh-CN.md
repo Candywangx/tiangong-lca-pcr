@@ -621,6 +621,6 @@ sync_with: pcr.en-US.md
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
 | unsd-cpc3-2025 | official_guidance | UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 506–510. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 医院精神科类别及相邻边界 |
-| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), chapters 6–9, PDF pp. 30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 通用服务功能单位、生命周期边界及物理分配；本PCR患者统计和驱动为明确的作者操作化规则，不是本标准的临床规定 |
+| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), chapters 6–9, PDF pp. 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 通用服务功能单位、生命周期边界及物理分配；本PCR患者统计和驱动为明确的作者操作化规则，不是本标准的临床规定 |
 | who-waste-2024 | official_guidance | WHO, Health-care waste, 24 October 2024, Types of waste and Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste | 分类及实际处理路径；未采用全球比例或医院数字作为精神科范围 |
 | rcpsych-ect | official_guidance | Royal College of Psychiatrists, Electroconvulsive therapy (ECT), What does ECT involve? https://www.rcpsych.ac.uk/patients-and-carers/treatments-and-wellbeing/ect | 仅条件ECT资源路径；未采用默认药品、剂量、频率或疗效因子 |

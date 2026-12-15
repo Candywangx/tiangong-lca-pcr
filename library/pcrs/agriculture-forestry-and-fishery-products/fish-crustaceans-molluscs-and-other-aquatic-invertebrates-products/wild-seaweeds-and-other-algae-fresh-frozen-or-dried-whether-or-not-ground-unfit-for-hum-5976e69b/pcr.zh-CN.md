@@ -88,7 +88,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 | wild_collection | 野生收集与卸岸转运 | required | 自行收集或有据回收接收。外购产品由兼容上游供应方覆盖。 | foreground production | 每 1 kg 参考流 |
 | conditioning | 调理、包装与出厂放行 | required | 清理、冻/干/磨碎、储存按实际路线纳入 | foreground production | 每 1 kg 参考流 |
 
-所有行均为每 1 kg 参考流。使用 cp_mass 确定同物态 B；中间转移只链接一次，不另加上游负荷。鲜品无需虚构干燥/冷冻，日晒无需虚构热投入；条件未发生需记录证据。非零实际海水、其他燃料、化学品、包装、设备资本品或外包服务必须逐原子交换扩充；不得用一条“其他投入”代替。机械采收或其他藻种没有现场适用证据时不得宣称生态完整性。
+所有行均为每 1 kg 参考流。使用 cp_mass_conditioning 确定同物态 B；中间转移只链接一次，不另加上游负荷。鲜品无需虚构干燥/冷冻，日晒无需虚构热投入；条件未发生需记录证据。非零实际海水、其他燃料、化学品、包装、设备资本品或外包服务必须逐原子交换扩充；不得用一条“其他投入”代替。机械采收或其他藻种没有现场适用证据时不得宣称生态完整性。
 
 ### 过程：野生收集与卸岸转运（`wild_collection`）
 
@@ -108,7 +108,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_activity`
+- 采集协议：`cp_activity_wild_collection`
 - 来源：`fao-seaweed-industry-2003`
 
 ###### 柴油（`vehicle_diesel`）
@@ -123,7 +123,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_activity`
+- 采集协议：`cp_activity_wild_collection`
 - 来源：`fao-seaweed-industry-2003`
 
 ###### 润滑油（`lubricant`）
@@ -140,7 +140,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_activity`
+- 采集协议：`cp_activity_wild_collection`
 - 来源：`fao-seaweed-industry-2003`
 
 ###### 聚酰胺6采集网（`collection_net`）
@@ -155,7 +155,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集计算（`calculated_from_collection`）
-- 采集协议：`cp_capital`
+- 采集协议：`cp_capital_wild_collection`
 - 来源：`ghg-product-standard-2011`
 
 ###### 柴油货车陆路货运服务（`outsourced_freight`）
@@ -170,7 +170,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集计算（`calculated_from_collection`）
-- 采集协议：`cp_transport`
+- 采集协议：`cp_transport_wild_collection`
 - 来源：`ghg-product-standard-2011`
 
 ##### 废物流
@@ -187,7 +187,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mass`
+- 采集协议：`cp_mass_wild_collection`
 - 来源：
 
 ##### 基本流
@@ -204,7 +204,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mass`
+- 采集协议：`cp_mass_wild_collection`
 - 来源：`fao-seaweed-industry-2003`
 
 ###### 淡水环境中的野生藻生物质（`freshwater_biomass_resource`）
@@ -219,7 +219,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mass`
+- 采集协议：`cp_mass_wild_collection`
 - 来源：`ghg-product-standard-2011`
 
 ###### 岸滩自然漂积的野生藻生物质（`shore_cast_resource`）
@@ -234,7 +234,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mass`
+- 采集协议：`cp_mass_wild_collection`
 - 来源：
 
 #### 输出
@@ -253,7 +253,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mass`
+- 采集协议：`cp_mass_wild_collection`
 - 来源：`fao-seaweed-industry-2003`
 
 ##### 废物流
@@ -272,7 +272,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste`
+- 采集协议：`cp_waste_wild_collection`
 - 来源：`fao-seaweed-industry-2003`
 
 ###### 废聚酰胺6网材（`retired_net`）
@@ -287,7 +287,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集计算（`calculated_from_collection`）
-- 采集协议：`cp_capital`
+- 采集协议：`cp_capital_wild_collection`
 - 来源：`ghg-product-standard-2011`
 
 ##### 基本流
@@ -306,7 +306,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_wild_collection`
 - 来源：`ghg-product-standard-2011`
 
 ###### 化石甲烷，排入空气（`collection_ch4`）
@@ -323,7 +323,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_wild_collection`
 - 来源：`ghg-product-standard-2011`
 
 ###### 一氧化二氮，排入空气（`collection_n2o`）
@@ -340,7 +340,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_wild_collection`
 - 来源：`ghg-product-standard-2011`
 
 ###### 氮氧化物，以二氧化氮计，排入空气（`collection_nox`）
@@ -355,7 +355,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_wild_collection`
 - 来源：`ghg-product-standard-2011`
 
 ###### 一氧化碳，排入空气（`collection_co`）
@@ -372,7 +372,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_wild_collection`
 - 来源：`ghg-product-standard-2011`
 
 ###### 二氧化硫，排入空气（`collection_so2`）
@@ -389,7 +389,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_wild_collection`
 - 来源：`ghg-product-standard-2011`
 
 ###### 非甲烷挥发性有机物，排入空气（`collection_nmvoc`）
@@ -406,7 +406,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_wild_collection`
 - 来源：`ghg-product-standard-2011`
 
 ###### 颗粒物，粒径未指定，排入空气（`collection_pm`）
@@ -423,7 +423,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_wild_collection`
 - 来源：`ghg-product-standard-2011`
 
 ### 过程：调理、包装与出厂放行（`conditioning`）
@@ -444,7 +444,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mass`
+- 采集协议：`cp_mass_conditioning`
 - 来源：`fao-seaweed-industry-2003`
 
 ###### 工艺用水（`wash_water`）
@@ -459,7 +459,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_activity`
+- 采集协议：`cp_activity_conditioning`
 - 来源：`fao-seaweed-industry-2003`
 
 ###### 电力，交流电（`processing_electricity`）
@@ -474,7 +474,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_activity`
+- 采集协议：`cp_activity_conditioning`
 - 来源：`fao-seaweed-industry-2003`
 
 ###### 天然气（`drying_gas`）
@@ -491,7 +491,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_activity`
+- 采集协议：`cp_activity_conditioning`
 - 来源：`fao-seaweed-industry-2003`
 
 ###### 外购热风热量（`purchased_heat`）
@@ -508,7 +508,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_activity`
+- 采集协议：`cp_activity_conditioning`
 - 来源：`fao-seaweed-industry-2003`
 
 ###### 1,1,1,2-四氟乙烷（R134a）（`refrigerant_makeup`）
@@ -585,7 +585,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_activity`
+- 采集协议：`cp_activity_conditioning`
 - 来源：`fao-seaweed-industry-2003`
 
 ##### 废物流
@@ -608,7 +608,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mass`
+- 采集协议：`cp_mass_conditioning`
 - 来源：`fao-seaweed-industry-2003`
 
 ##### 废物流
@@ -627,7 +627,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste`
+- 采集协议：`cp_waste_conditioning`
 - 来源：`fao-seaweed-industry-2003`
 
 ###### 分离砂（`mineral_reject`）
@@ -642,7 +642,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste`
+- 采集协议：`cp_waste_conditioning`
 - 来源：`fao-seaweed-industry-2003`
 
 ###### 藻清洗废水（`wash_effluent`）
@@ -657,7 +657,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste`
+- 采集协议：`cp_waste_conditioning`
 - 来源：`fao-seaweed-industry-2003`
 
 ##### 基本流
@@ -674,7 +674,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mass`
+- 采集协议：`cp_mass_conditioning`
 - 来源：`fao-seaweed-industry-2003`
 
 ###### 1,1,1,2-四氟乙烷，排入空气（`r134a_air`）
@@ -708,7 +708,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_conditioning`
 - 来源：`ghg-product-standard-2011`
 
 ###### 化石甲烷，排入空气（`dryer_ch4`）
@@ -725,7 +725,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_conditioning`
 - 来源：`ghg-product-standard-2011`
 
 ###### 一氧化二氮，排入空气（`dryer_n2o`）
@@ -742,7 +742,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_conditioning`
 - 来源：`ghg-product-standard-2011`
 
 ###### 氮氧化物，以二氧化氮计，排入空气（`dryer_nox`）
@@ -757,7 +757,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_conditioning`
 - 来源：`ghg-product-standard-2011`
 
 ###### 一氧化碳，排入空气（`dryer_co`）
@@ -774,7 +774,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_conditioning`
 - 来源：`ghg-product-standard-2011`
 
 ###### 二氧化硫，排入空气（`dryer_so2`）
@@ -791,7 +791,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_conditioning`
 - 来源：`ghg-product-standard-2011`
 
 ###### 非甲烷挥发性有机物，排入空气（`dryer_nmvoc`）
@@ -808,7 +808,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_conditioning`
 - 来源：`ghg-product-standard-2011`
 
 ###### 颗粒物，粒径未指定，排入空气（`dryer_pm`）
@@ -825,7 +825,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_conditioning`
 - 来源：`ghg-product-standard-2011`
 
 ## 7. 分配与共产品处理
@@ -838,47 +838,55 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 
 ## 8. 前景数据采集、计算与质量规则
 
-资本品与维护按 cp_capital 记录，外包运输按 cp_transport 记录；各自供应数据边界须与清单衔接，包含项不得再以自营燃料或资产重复计入。
+资本品与维护按 cp_capital_wild_collection; cp_capital_conditioning 记录，外包运输按 cp_transport_wild_collection; cp_transport_conditioning 记录；各自供应数据边界须与清单衔接，包含项不得再以自营燃料或资产重复计入。
 
 ### 数据采集协议
 
+各协议仅用于其指定过程中的适用事件。按批次和事件 ID 配对转移两端。共享库存和资产只登记一次，各阶段份额须与同一本总账核对。下游清单行汇总多个阶段时保留来源阶段 ID，不再叠加底层事件。
+
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_mass | wild_collection; conditioning | 生物质、水和物态平衡 | 称量及实验室记录 | 批次号；分类单元/混合物；收集方式/地点/日期；水体类型及实际来源区室；来源；不可食用等级证据；出厂物态；毛/皮/净质量；投入/产出/废物质量；水分 w；干物质 d；盐/灰分；库存变动；首次放行事件号；批次/子批/谱系号；事件类型及父事件；原已计质量；退回/返工/重新放行量；往期负荷引用；期初期末水库存、逐事件组织水、清洗水、冰、制剂带水、蒸发、湿废弃物及夹带水；岸滩地块及来源水体、漂积或废物交接编号、总载重、皮重、游离水、泥沙、垃圾与藻组分、废物状态、回收率、身份变化日期及放行证据 | 经校准称量并声明沥水/去冰；按批次分层代表性取样，采用明确水分/干物质方法，保留原始/重复结果及不确定性；将收货追溯至唯一的首次合格生产放行事件。记录批次/子批/物料谱系编号，区分首次放行、往期成品出库、复检、退回、返工投入产出及重新放行。对关联事件去重并保留往期产品负荷；通过 cp_activity/cp_waste 计量返工电力、燃料、水、材料、更换包装和全部损失。已计物料重新放行不得增加 B。原产品群最终净质量仅核对一次；后续调整结转至原产品群，无新增产量期不得除以零。分配前按组分核对实收载荷。受管废物转移须与回收记录、残余及库存变化匹配。每一实物部分只允许一条进入路径。 | kg；比例 | 每批次及每次物态变化 | 完整代表性季节/时期，包括失败和零产出批次 | 所代表的海洋、半咸水或淡水全部采集场址、转运和出厂库存 | 每 1 kg 参考流 | 秤校准；取样计划；水分方法；批次/库存核对 |
-| cp_activity | wild_collection; conditioning | 燃料、公用工程、制冷剂及包装 | 计量表、发票及库存记录 | 批次号；作业；运行小时；柴油 kg；天然气体积/状态/密度；kWh；交付热量 MJ；水 kg；润滑油 kg；制冷剂充注/回收；包装 kg；期初/期末库存；分配驱动量 | 优先计量实际设备/生产线；将采购与库存变化、维修记录核对；以有依据的实测驱动量分配共享公用工程；记录温度、储存时间并核实上游供应边界。 | kg; kWh; MJ | 每批次或记录的计量间隔 | 与 cp_mass 相同的完整生产期 | 全部可归属作业，包括空转/启动损失 | 每 1 kg 参考流 | 计量精度；发票；库存/维修日志；分配记录 |
-| cp_waste | wild_collection; conditioning | 各独立废物流 | 地磅及处理记录 | 批次号；物流身份；湿质量；水分；污染物/盐度；去向；处理边界；转移凭据；回收产品证据；路径编号、场内处理平衡、外送交接量、直排口、回用量、混合物密度及水分、溶解和悬浮固体、接收环境 | 逐项称量废物，记录实际处置/回收路线，区分直接排放、处理及已售共产品；核对废水和废物平衡。 | kg | 每批次或发运 | 与 cp_mass 相同的生产期 | 全部产生废物及实际接收设施 | 每 1 kg 参考流 | 转移凭据；分析；接收设施确认 |
-| cp_emissions | wild_collection; conditioning | 各独立基本排放 | 测量或有记录的计算 | 批次号；设备；燃料质量；因子；因子来源/年份/单位；燃料质量规格；控制措施；烟囱/发动机测试；污染物及区室；制冷剂期初/期末充注、补充/回收 | 采用污染物实测或有依据的兼容因子与燃料/活动记录；核对制冷剂质量平衡，逐物质计算排放；未知项不得记为零。 | kg；因子原生单位 | 每次测试/维修及批次活动 | 与 cp_mass 相同的时期及运行工况 | 仅自有船舶、车辆、干燥和制冷设备 | 每 1 kg 参考流 | 测试报告；因子适用性；燃料及制冷剂核对 |
+| cp_mass_wild_collection | wild_collection | 生物质、水和物态平衡 | 称量及实验室记录 | 批次号；分类单元/混合物；收集方式/地点/日期；水体类型及实际来源区室；来源；不可食用等级证据；出厂物态；毛/皮/净质量；投入/产出/废物质量；水分 w；干物质 d；盐/灰分；库存变动；首次放行事件号；批次/子批/谱系号；事件类型及父事件；原已计质量；退回/返工/重新放行量；往期负荷引用；期初期末水库存、逐事件组织水、清洗水、冰、制剂带水、蒸发、湿废弃物及夹带水；岸滩地块及来源水体、漂积或废物交接编号、总载重、皮重、游离水、泥沙、垃圾与藻组分、废物状态、回收率、身份变化日期及放行证据 | 经校准称量并声明沥水/去冰；按批次分层代表性取样，采用明确水分/干物质方法，保留原始/重复结果及不确定性；将收货追溯至唯一的首次合格生产放行事件。记录批次/子批/物料谱系编号，区分首次放行、往期成品出库、复检、退回、返工投入产出及重新放行。对关联事件去重并保留往期产品负荷；通过 cp_activity_wild_collection/cp_waste_wild_collection 计量返工电力、燃料、水、材料、更换包装和全部损失。已计物料重新放行不得增加 B。原产品群最终净质量仅核对一次；后续调整结转至原产品群，无新增产量期不得除以零。分配前按组分核对实收载荷。受管废物转移须与回收记录、残余及库存变化匹配。每一实物部分只允许一条进入路径。 | kg；比例 | 每批次及每次物态变化 | 完整代表性季节/时期，包括失败和零产出批次 | 仅限 wild_collection 阶段的适用活动。所代表的海洋、半咸水或淡水全部采集场址、转运和出厂库存 | 每 1 kg 参考流 | 秤校准；取样计划；水分方法；批次/库存核对 |
+| cp_mass_conditioning | conditioning | 生物质、水和物态平衡 | 称量及实验室记录 | 批次号；分类单元/混合物；收集方式/地点/日期；水体类型及实际来源区室；来源；不可食用等级证据；出厂物态；毛/皮/净质量；投入/产出/废物质量；水分 w；干物质 d；盐/灰分；库存变动；首次放行事件号；批次/子批/谱系号；事件类型及父事件；原已计质量；退回/返工/重新放行量；往期负荷引用；期初期末水库存、逐事件组织水、清洗水、冰、制剂带水、蒸发、湿废弃物及夹带水；岸滩地块及来源水体、漂积或废物交接编号、总载重、皮重、游离水、泥沙、垃圾与藻组分、废物状态、回收率、身份变化日期及放行证据 | 经校准称量并声明沥水/去冰；按批次分层代表性取样，采用明确水分/干物质方法，保留原始/重复结果及不确定性；将收货追溯至唯一的首次合格生产放行事件。记录批次/子批/物料谱系编号，区分首次放行、往期成品出库、复检、退回、返工投入产出及重新放行。对关联事件去重并保留往期产品负荷；通过 cp_activity_conditioning/cp_waste_conditioning 计量返工电力、燃料、水、材料、更换包装和全部损失。已计物料重新放行不得增加 B。原产品群最终净质量仅核对一次；后续调整结转至原产品群，无新增产量期不得除以零。分配前按组分核对实收载荷。受管废物转移须与回收记录、残余及库存变化匹配。每一实物部分只允许一条进入路径。 | kg；比例 | 每批次及每次物态变化 | 完整代表性季节/时期，包括失败和零产出批次 | 仅限 conditioning 阶段的适用活动。所代表的海洋、半咸水或淡水全部采集场址、转运和出厂库存 | 每 1 kg 参考流 | 秤校准；取样计划；水分方法；批次/库存核对 |
+| cp_activity_wild_collection | wild_collection | 燃料、公用工程、制冷剂及包装 | 计量表、发票及库存记录 | 批次号；作业；运行小时；柴油 kg；天然气体积/状态/密度；kWh；交付热量 MJ；水 kg；润滑油 kg；制冷剂充注/回收；包装 kg；期初/期末库存；分配驱动量 | 优先计量实际设备/生产线；将采购与库存变化、维修记录核对；以有依据的实测驱动量分配共享公用工程；记录温度、储存时间并核实上游供应边界。 | kg; kWh; MJ | 每批次或记录的计量间隔 | 与 cp_mass_wild_collection 相同的完整生产期 | 仅限 wild_collection 阶段的适用活动。全部可归属作业，包括空转/启动损失 | 每 1 kg 参考流 | 计量精度；发票；库存/维修日志；分配记录 |
+| cp_activity_conditioning | conditioning | 燃料、公用工程、制冷剂及包装 | 计量表、发票及库存记录 | 批次号；作业；运行小时；柴油 kg；天然气体积/状态/密度；kWh；交付热量 MJ；水 kg；润滑油 kg；制冷剂充注/回收；包装 kg；期初/期末库存；分配驱动量 | 优先计量实际设备/生产线；将采购与库存变化、维修记录核对；以有依据的实测驱动量分配共享公用工程；记录温度、储存时间并核实上游供应边界。 | kg; kWh; MJ | 每批次或记录的计量间隔 | 与 cp_mass_conditioning 相同的完整生产期 | 仅限 conditioning 阶段的适用活动。全部可归属作业，包括空转/启动损失 | 每 1 kg 参考流 | 计量精度；发票；库存/维修日志；分配记录 |
+| cp_waste_wild_collection | wild_collection | 各独立废物流 | 地磅及处理记录 | 批次号；物流身份；湿质量；水分；污染物/盐度；去向；处理边界；转移凭据；回收产品证据；路径编号、场内处理平衡、外送交接量、直排口、回用量、混合物密度及水分、溶解和悬浮固体、接收环境 | 逐项称量废物，记录实际处置/回收路线，区分直接排放、处理及已售共产品；核对废水和废物平衡。 | kg | 每批次或发运 | 与 cp_mass_wild_collection 相同的生产期 | 仅限 wild_collection 阶段的适用活动。全部产生废物及实际接收设施 | 每 1 kg 参考流 | 转移凭据；分析；接收设施确认 |
+| cp_waste_conditioning | conditioning | 各独立废物流 | 地磅及处理记录 | 批次号；物流身份；湿质量；水分；污染物/盐度；去向；处理边界；转移凭据；回收产品证据；路径编号、场内处理平衡、外送交接量、直排口、回用量、混合物密度及水分、溶解和悬浮固体、接收环境 | 逐项称量废物，记录实际处置/回收路线，区分直接排放、处理及已售共产品；核对废水和废物平衡。 | kg | 每批次或发运 | 与 cp_mass_conditioning 相同的生产期 | 仅限 conditioning 阶段的适用活动。全部产生废物及实际接收设施 | 每 1 kg 参考流 | 转移凭据；分析；接收设施确认 |
+| cp_emissions_wild_collection | wild_collection | 各独立基本排放 | 测量或有记录的计算 | 批次号；设备；燃料质量；因子；因子来源/年份/单位；燃料质量规格；控制措施；烟囱/发动机测试；污染物及区室；制冷剂期初/期末充注、补充/回收 | 采用污染物实测或有依据的兼容因子与燃料/活动记录；核对制冷剂质量平衡，逐物质计算排放；未知项不得记为零。 | kg；因子原生单位 | 每次测试/维修及批次活动 | 与 cp_mass_wild_collection 相同的时期及运行工况 | 仅限 wild_collection 阶段的适用活动。仅自有船舶、车辆、干燥和制冷设备 | 每 1 kg 参考流 | 测试报告；因子适用性；燃料及制冷剂核对 |
+| cp_emissions_conditioning | conditioning | 各独立基本排放 | 测量或有记录的计算 | 批次号；设备；燃料质量；因子；因子来源/年份/单位；燃料质量规格；控制措施；烟囱/发动机测试；污染物及区室；制冷剂期初/期末充注、补充/回收 | 采用污染物实测或有依据的兼容因子与燃料/活动记录；核对制冷剂质量平衡，逐物质计算排放；未知项不得记为零。 | kg；因子原生单位 | 每次测试/维修及批次活动 | 与 cp_mass_conditioning 相同的时期及运行工况 | 仅限 conditioning 阶段的适用活动。仅自有船舶、车辆、干燥和制冷设备 | 每 1 kg 参考流 | 测试报告；因子适用性；燃料及制冷剂核对 |
 | cp_ecology | wild_collection | 生态语境及碳去向 | 场址及管理记录 | 水体类型及实际来源区室；场址多边形；栖息地；分类单元；移除生物质；作业强度；兼捕；采收许可；恢复；监测；基线；碳含量；去向 | 记录海洋、半咸水或淡水场址及实际来源区室的碳库和扰动证据及限制，并由适任者审查；FAO/NRW海洋大型藻建议不作为淡水或微藻路线因子；区分实际碳含量、经证明的大气移除和长期去向。 | kg；面积；有记录观测 | 每次采集作业及监测 | 声明季节及观测期 | 实际海洋、半咸水或淡水采集面积及可归属影响 | 每 1 kg 参考流 | 许可；野外记录；独立生态审查 |
-| cp_capital | wild_collection; conditioning | 资本品及维护更换部件 | 资产、采购及维修台账 | 资产/部件编号；材料及质量；制造/安装日期；采购量；在用/库存/报废变化；维护更换量；已完成服务；有证据的预期总寿命服务；各批服务驱动量；制造和处理供应边界 | 维持两个关联视图：有日期的未分配资产/材料实物台账，以及派生的分配后 LCI 服务台账。称量或核对可追溯材料清单；按资产/部件/事件编号记录完整安装、更换、内部转移、在用/期初/期末库存、维修、退役及废物转移量。仅用未分配实物量核对守恒；分配后制造或废物服务份额不能证明实物守恒。按实测运行小时、作业次数或因果产出选择同一服务驱动量；用维修/制造商/实际退役记录论证总寿命服务和不确定性。期初资产保留尚未分摊负荷，更换部件独立计算，不能重置整机寿命。 | kg；小时或有记录服务量 | 每次资产、维护及退役事件，按批次归属 | 与 cp_mass 相同时期，包含在用资产寿命证据 | 实际使用的网、设备和部件；制造及实际处理边界 | 每 1 kg 参考流 | 资产台账；称量/材料清单；运行日志；寿命依据及敏感性；供应边界 |
-| cp_transport | wild_collection; conditioning | 各外包运输段 | 运单及承运人记录 | 批次号；承运人；车辆/船舶技术；各段起终点；实载质量 kg；实际距离 km；载荷率；空载/回程；温控；分配；供应方计入燃料/资本/排放 | 逐段核对运单、称量和路线/行驶记录；明确运输质量是否含包装和冰，不将运输毛质量替换产品净质量 B。核实供应数据的 t*km 单位、距离/空载和燃烧覆盖；同段自营燃料与外包服务互斥。 | kg；km；t*km | 每次运输 | 与 cp_mass 相同批次/时期 | 采集地点至出厂前的全部外包段 | 每 1 kg 参考流 | 运单；载荷称量；路线记录；供应边界及重复计入核对 |
-| cp_r134a | conditioning | R134a补充、内部回收/再充注、储存及排放 | 三类区室库存及转移台账 | 时期及事件号；设备/钢瓶/储存编号；制冷剂身份；设备充注 E0/E1；实际外部来源充注 F 及其泄漏补充子集 F_makeup；移入内部回收库 I；内部再充注 R；回收库库存 S0/S1；外部接收进入S的回收制冷剂 A；未用钢瓶库存 U0/U1；进入未用钢瓶库存的外购接收 P；外运/销毁/退供方 O_E/O_S/O_U；其他转移 T_in/T_out及去向；分区室实测泄漏；称量/皮重/不确定性；往期库存负荷引用；新料/回收来源批号；A来源与I来源库内分账；各用途实际充注；C0_primary/C0_reclaimed；供方初充已含份额；同设备h_pool/H_life及证据；受益产品群 | 对每次接收、充注、移出、回收、外运/销毁及盘存称量净R134a，排除钢瓶皮重。分别建立设备、回收储存及未用钢瓶台账。每项内部转移使用共同事件号、来源、去向及相等净质量配对；I进入S，R离开S，仅当F来自未用库存时才从U扣除。区分外部直接充注、新料与回收来源、初始充注及泄漏补充；对回收库I来源与外购A来源逐批分账，按可追溯实际发料或有证据的混合规则归属，未知来源不能假定零或任意指定。核实设备供方是否已含初充制造及份额；未嵌入部分使用同一设备服务驱动量和寿命证据，期初未分摊负荷结转；同一事件不能既算内部移出又算外部外运。分别记录三类区室期初/期末库存，并将期末结转至下期，包括内部回收库存；不得取消跨期库存变化。按有证据的计量不确定性核对实测泄漏与平衡残差；原因不明或负残差记为未解决，不自动当作泄漏或零。 | kg | 每次接收、充注、回收、转移、维修、外运及盘存 | 与cp_mass相同声明时期及批次归属，并保持跨期库存连续性及同设备服务证据 | 所代表的全部R134a回路、回收储存及未用钢瓶 | 每 1 kg 参考流 | 净称量/皮重；事件配对转移日志；盘存；维修及回收凭证；外部接收/退回/销毁记录；泄漏测试及不确定性 |
+| cp_capital_wild_collection | wild_collection | 资本品及维护更换部件 | 资产、采购及维修台账 | 资产/部件编号；材料及质量；制造/安装日期；采购量；在用/库存/报废变化；维护更换量；已完成服务；有证据的预期总寿命服务；各批服务驱动量；制造和处理供应边界 | 维持两个关联视图：有日期的未分配资产/材料实物台账，以及派生的分配后 LCI 服务台账。称量或核对可追溯材料清单；按资产/部件/事件编号记录完整安装、更换、内部转移、在用/期初/期末库存、维修、退役及废物转移量。仅用未分配实物量核对守恒；分配后制造或废物服务份额不能证明实物守恒。按实测运行小时、作业次数或因果产出选择同一服务驱动量；用维修/制造商/实际退役记录论证总寿命服务和不确定性。期初资产保留尚未分摊负荷，更换部件独立计算，不能重置整机寿命。 | kg；小时或有记录服务量 | 每次资产、维护及退役事件，按批次归属 | 与 cp_mass_wild_collection 相同时期，包含在用资产寿命证据 | 仅限 wild_collection 阶段的适用活动。实际使用的网、设备和部件；制造及实际处理边界 | 每 1 kg 参考流 | 资产台账；称量/材料清单；运行日志；寿命依据及敏感性；供应边界 |
+| cp_capital_conditioning | conditioning | 资本品及维护更换部件 | 资产、采购及维修台账 | 资产/部件编号；材料及质量；制造/安装日期；采购量；在用/库存/报废变化；维护更换量；已完成服务；有证据的预期总寿命服务；各批服务驱动量；制造和处理供应边界 | 维持两个关联视图：有日期的未分配资产/材料实物台账，以及派生的分配后 LCI 服务台账。称量或核对可追溯材料清单；按资产/部件/事件编号记录完整安装、更换、内部转移、在用/期初/期末库存、维修、退役及废物转移量。仅用未分配实物量核对守恒；分配后制造或废物服务份额不能证明实物守恒。按实测运行小时、作业次数或因果产出选择同一服务驱动量；用维修/制造商/实际退役记录论证总寿命服务和不确定性。期初资产保留尚未分摊负荷，更换部件独立计算，不能重置整机寿命。 | kg；小时或有记录服务量 | 每次资产、维护及退役事件，按批次归属 | 与 cp_mass_conditioning 相同时期，包含在用资产寿命证据 | 仅限 conditioning 阶段的适用活动。实际使用的网、设备和部件；制造及实际处理边界 | 每 1 kg 参考流 | 资产台账；称量/材料清单；运行日志；寿命依据及敏感性；供应边界 |
+| cp_transport_wild_collection | wild_collection | 各外包运输段 | 运单及承运人记录 | 批次号；承运人；车辆/船舶技术；各段起终点；实载质量 kg；实际距离 km；载荷率；空载/回程；温控；分配；供应方计入燃料/资本/排放 | 逐段核对运单、称量和路线/行驶记录；明确运输质量是否含包装和冰，不将运输毛质量替换产品净质量 B。核实供应数据的 t*km 单位、距离/空载和燃烧覆盖；同段自营燃料与外包服务互斥。 | kg；km；t*km | 每次运输 | 与 cp_mass_wild_collection 相同批次/时期 | 仅限 wild_collection 阶段的适用活动。采集地点至出厂前的全部外包段 | 每 1 kg 参考流 | 运单；载荷称量；路线记录；供应边界及重复计入核对 |
+| cp_transport_conditioning | conditioning | 各外包运输段 | 运单及承运人记录 | 批次号；承运人；车辆/船舶技术；各段起终点；实载质量 kg；实际距离 km；载荷率；空载/回程；温控；分配；供应方计入燃料/资本/排放 | 逐段核对运单、称量和路线/行驶记录；明确运输质量是否含包装和冰，不将运输毛质量替换产品净质量 B。核实供应数据的 t*km 单位、距离/空载和燃烧覆盖；同段自营燃料与外包服务互斥。 | kg；km；t*km | 每次运输 | 与 cp_mass_conditioning 相同批次/时期 | 仅限 conditioning 阶段的适用活动。采集地点至出厂前的全部外包段 | 每 1 kg 参考流 | 运单；载荷称量；路线记录；供应边界及重复计入核对 |
+| cp_r134a | conditioning | R134a补充、内部回收/再充注、储存及排放 | 三类区室库存及转移台账 | 时期及事件号；设备/钢瓶/储存编号；制冷剂身份；设备充注 E0/E1；实际外部来源充注 F 及其泄漏补充子集 F_makeup；移入内部回收库 I；内部再充注 R；回收库库存 S0/S1；外部接收进入S的回收制冷剂 A；未用钢瓶库存 U0/U1；进入未用钢瓶库存的外购接收 P；外运/销毁/退供方 O_E/O_S/O_U；其他转移 T_in/T_out及去向；分区室实测泄漏；称量/皮重/不确定性；往期库存负荷引用；新料/回收来源批号；A来源与I来源库内分账；各用途实际充注；C0_primary/C0_reclaimed；供方初充已含份额；同设备h_pool/H_life及证据；受益产品群 | 对每次接收、充注、移出、回收、外运/销毁及盘存称量净R134a，排除钢瓶皮重。分别建立设备、回收储存及未用钢瓶台账。每项内部转移使用共同事件号、来源、去向及相等净质量配对；I进入S，R离开S，仅当F来自未用库存时才从U扣除。区分外部直接充注、新料与回收来源、初始充注及泄漏补充；对回收库I来源与外购A来源逐批分账，按可追溯实际发料或有证据的混合规则归属，未知来源不能假定零或任意指定。核实设备供方是否已含初充制造及份额；未嵌入部分使用同一设备服务驱动量和寿命证据，期初未分摊负荷结转；同一事件不能既算内部移出又算外部外运。分别记录三类区室期初/期末库存，并将期末结转至下期，包括内部回收库存；不得取消跨期库存变化。按有证据的计量不确定性核对实测泄漏与平衡残差；原因不明或负残差记为未解决，不自动当作泄漏或零。 | kg | 每次接收、充注、回收、转移、维修、外运及盘存 | 与cp_mass_conditioning相同声明时期及批次归属，并保持跨期库存连续性及同设备服务证据 | 所代表的全部R134a回路、回收储存及未用钢瓶 | 每 1 kg 参考流 | 净称量/皮重；事件配对转移日志；盘存；维修及回收凭证；外部接收/退回/销毁记录；泄漏测试及不确定性 |
 
 ### 计算规则
 
 | rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| normalize_batch | 所有清单行 | 维持两个不叠加视图：(1) 用于质量、库存及内部转移核对的未分配实物事件台账；(2) 用于产品及寿命服务负荷的归属 LCI 台账。先核实物守恒再分配，不得将原台账总量与其分配后量相加。每个最终 LCI 行仅计算一次 q = 可归属产品群数量 / B；若该行数量已包含 / B，不得再除。B 仅计唯一首次合格生产放行，排除往期成品出库、复检、退回及返工重新放行。继承在制品/成品库存和失败批次负荷，将实际返工投入/包装及损失归于原产品群，不重复计产量。无新增产量期保留原产品群调整或单独披露返工服务视图，不得除以零或稀释负荷。 | 批次交换量; B; cp_mass; cp_activity; cp_waste; cp_emissions | 每 1 kg 参考流的数量 | ghg-product-standard-2011 |
-| moisture_balance | shore_cast_resource, shore_cast_waste, freshwater_biomass_resource, wild_biomass_resource, landed_algae, incoming_algae, gate_product, algal_reject, evaporation, wash_water, wash_effluent, mineral_reject | 每实测物流干物质 = 湿质量 × (1 - w)；分别核对组织干物质、保留盐/杂质、废水固体及库存。去除水量按完整水平衡计算，不采用固定鲜干比。 分配前，期初水 + 进料组织水 + 清洗等供水（含冰和制剂带水）= 期末水 + 产品带水 + 废藻、泥沙等残余带水 + 外送废水中的水 + 最终直排水 + 蒸发水。各阶段计配对转移，仅合并时抵消。混合物质量乘实测水分，扣除溶解与悬浮固体。场内处理产出只计一次。未明差额保留未解决。 | 湿质量; w; 库存; cp_mass; cp_waste; cp_activity | 湿/干平衡及补充干物质结果 | fao-seaweed-industry-2003 |
-| electricity_mj | processing_electricity | MJ = 表计 kWh × 3.6；将实际可归属 MJ 分配后除以 B。 | kWh; B; cp_activity | 每 1 kg 参考流的 MJ |  |
-| elementary_emissions | collection_co2, collection_ch4, collection_n2o, collection_nox, collection_co, collection_so2, collection_nmvoc, collection_pm, dryer_co2, dryer_ch4, dryer_n2o, dryer_nox, dryer_co, dryer_so2, dryer_nmvoc, dryer_pm | 逐物质排放 kg = 实测 kg 或实测燃料 × 经核实适用因子；明确单位换算并分配/除以 B。不得以 CO2 当量结果代替基本物质数量。 | 燃料; 因子; B; cp_emissions | 每 1 kg 参考流的物质 kg | ghg-product-standard-2011 |
-| capital_service | collection_net, retired_net | 先用完整安装、内部转移、在用库存、退役及废物转移质量核对带日期的资产/部件实物台账；该守恒式不引入服务分配。另算各 LCI 服务份额 = 有证据的制造质量或实际退役/处理数量 × 产品群服务量 / 经举证寿命总服务量。该归属 LCI 份额仅除以 B 一次，不再加原始实物量，也不得作为实际废物守恒证据。维护材料/服务单独实记，保留期初存货及未分摊负荷，避免重复已含制造/处置，并披露寿命变化/敏感性；不设固定寿命或假定退役。 | 资产/部件质量; 批次服务量; 寿命总服务量; B; cp_capital | 每 1 kg 参考流的分摊资本/退役量及兼容处理服务 | ghg-product-standard-2011 |
-| freight_service | outsourced_freight | 逐段运输服务 = 实载质量 kg /1000 × 实际距离 km；按实际分配份额求和后除以 B。空载/回程按供应边界处理；不以该吨公里重复计算已包含燃料、车辆制造或排放。 | 各段质量 kg; 各段距离 km; 分配份额; B; cp_transport | 每 1 kg 参考流的 t*km | ghg-product-standard-2011 |
+| normalize_batch | 所有清单行 | 维持两个不叠加视图：(1) 用于质量、库存及内部转移核对的未分配实物事件台账；(2) 用于产品及寿命服务负荷的归属 LCI 台账。先核实物守恒再分配，不得将原台账总量与其分配后量相加。每个最终 LCI 行仅计算一次 q = 可归属产品群数量 / B；若该行数量已包含 / B，不得再除。B 仅计唯一首次合格生产放行，排除往期成品出库、复检、退回及返工重新放行。继承在制品/成品库存和失败批次负荷，将实际返工投入/包装及损失归于原产品群，不重复计产量。无新增产量期保留原产品群调整或单独披露返工服务视图，不得除以零或稀释负荷。 | 批次交换量; B; cp_mass_wild_collection; cp_mass_conditioning; cp_activity_wild_collection; cp_activity_conditioning; cp_waste_wild_collection; cp_waste_conditioning; cp_emissions_wild_collection; cp_emissions_conditioning | 每 1 kg 参考流的数量 | ghg-product-standard-2011 |
+| moisture_balance | shore_cast_resource, shore_cast_waste, freshwater_biomass_resource, wild_biomass_resource, landed_algae, incoming_algae, gate_product, algal_reject, evaporation, wash_water, wash_effluent, mineral_reject | 每实测物流干物质 = 湿质量 × (1 - w)；分别核对组织干物质、保留盐/杂质、废水固体及库存。去除水量按完整水平衡计算，不采用固定鲜干比。 分配前，期初水 + 进料组织水 + 清洗等供水（含冰和制剂带水）= 期末水 + 产品带水 + 废藻、泥沙等残余带水 + 外送废水中的水 + 最终直排水 + 蒸发水。各阶段计配对转移，仅合并时抵消。混合物质量乘实测水分，扣除溶解与悬浮固体。场内处理产出只计一次。未明差额保留未解决。 | 湿质量; w; 库存; cp_mass_wild_collection; cp_mass_conditioning; cp_waste_wild_collection; cp_waste_conditioning; cp_activity_wild_collection; cp_activity_conditioning | 湿/干平衡及补充干物质结果 | fao-seaweed-industry-2003 |
+| electricity_mj | processing_electricity | MJ = 表计 kWh × 3.6；将实际可归属 MJ 分配后除以 B。 | kWh; B; cp_activity_wild_collection; cp_activity_conditioning | 每 1 kg 参考流的 MJ |  |
+| elementary_emissions | collection_co2, collection_ch4, collection_n2o, collection_nox, collection_co, collection_so2, collection_nmvoc, collection_pm, dryer_co2, dryer_ch4, dryer_n2o, dryer_nox, dryer_co, dryer_so2, dryer_nmvoc, dryer_pm | 逐物质排放 kg = 实测 kg 或实测燃料 × 经核实适用因子；明确单位换算并分配/除以 B。不得以 CO2 当量结果代替基本物质数量。 | 燃料; 因子; B; cp_emissions_wild_collection; cp_emissions_conditioning | 每 1 kg 参考流的物质 kg | ghg-product-standard-2011 |
+| capital_service | collection_net, retired_net | 先用完整安装、内部转移、在用库存、退役及废物转移质量核对带日期的资产/部件实物台账；该守恒式不引入服务分配。另算各 LCI 服务份额 = 有证据的制造质量或实际退役/处理数量 × 产品群服务量 / 经举证寿命总服务量。该归属 LCI 份额仅除以 B 一次，不再加原始实物量，也不得作为实际废物守恒证据。维护材料/服务单独实记，保留期初存货及未分摊负荷，避免重复已含制造/处置，并披露寿命变化/敏感性；不设固定寿命或假定退役。 | 资产/部件质量; 批次服务量; 寿命总服务量; B; cp_capital_wild_collection; cp_capital_conditioning | 每 1 kg 参考流的分摊资本/退役量及兼容处理服务 | ghg-product-standard-2011 |
+| freight_service | outsourced_freight | 逐段运输服务 = 实载质量 kg /1000 × 实际距离 km；按实际分配份额求和后除以 B。空载/回程按供应边界处理；不以该吨公里重复计算已包含燃料、车辆制造或排放。 | 各段质量 kg; 各段距离 km; 分配份额; B; cp_transport_wild_collection; cp_transport_conditioning | 每 1 kg 参考流的 t*km | ghg-product-standard-2011 |
 | r134a_equipment_balance | refrigerant_makeup, r134a_initial_primary, r134a_reclaimed_makeup, r134a_initial_reclaimed, r134a_air | 残差 L_E = E0 + F + R + T_Ein - E1 - I - O_E - T_Eout。E0/E1为设备期初/期末充注；F为从外部直接或未用钢瓶实际充入的量，分别标明初充、非回收补漏F_makeup及直接回收源补漏；R为从回收库实际充注，须按I来源内部回收、A来源外购回收及初充/补漏逐事件拆分；I为移入内部回收储存；O_E为直接外部外运/销毁；其他T项须明确来源/去向。同一充注事件的F与R来源互斥；I不是外部外运。 | E0; F; R; T_Ein; E1; I; O_E; T_Eout; cp_r134a | 设备残差kg，与实测泄漏分开 | ghg-product-standard-2011 |
 | r134a_recovered_store_balance | refrigerant_makeup, r134a_initial_primary, r134a_reclaimed_makeup, r134a_initial_reclaimed, r134a_air | 残差 L_S = S0 + I + A + T_Sin - S1 - R - O_S - T_Sout。S0/S1为内部回收库期初/期末库存；A为外部接收进入S的回收料；不经储存的外部直接充注列F，不能再以A增加S；O_S为外部外运/销毁；其他T项保留来源/去向。I与R均与设备事件配对，保留回收品质/来源，将S1结转为下期S0；不得因储存属于内部而取消S1-S0。 | S0; I; A; T_Sin; S1; R; O_S; T_Sout; cp_r134a | 回收库残差kg，与实测泄漏分开 | ghg-product-standard-2011 |
 | r134a_unused_cylinder_balance | refrigerant_makeup, r134a_initial_primary, r134a_reclaimed_makeup, r134a_initial_reclaimed, r134a_air | 残差 L_U = U0 + P + T_Uin - U1 - F_U - O_U - T_Uout。U0/U1为未用钢瓶期初/期末净制冷剂库存；P为实际进入未用钢瓶库存的外购接收；F_U为实际从该库存充注的F子集；外部直接充注列F，同一事件不得同时列F_U/P。O_U分别标明退供方、外运或销毁。内部回收料列S，不是新购P。全部内部转移配对，并保留跨期库存及负荷来源。 | U0; P; T_Uin; U1; F_U; O_U; T_Uout; cp_r134a | 未用钢瓶残差kg及外购/充注核对 | ghg-product-standard-2011 |
 | r134a_release_quantity | refrigerant_makeup, r134a_initial_primary, r134a_reclaimed_makeup, r134a_initial_reclaimed, r134a_air | 将各L_E/L_S/L_U残差与直接实测泄漏分开。仅完整平衡且经不确定性审查的残差可支持估计排放；未知转移、负值或原因不明残差仍未解决。每区室采用实测泄漏或其已接受估计一次，不得两者相加；适用排放总质量为E/S/U互不重复的合计。产品行仅用F_makeup，不用P、I或内部回收再充注R。外购回收料A须按来源批号追踪接收、期初/期末库存、充注用途及外运；实际补漏量Q_A_makeup由r134a_reclaimed_makeup计一次，初充制造由对应初充行按同一设备服务归属，不能把A全部接收量直接摊当期B。不得把外部供应隐藏为I来源内部回收，也不得再次计其后续内部转移。将可归属产品/排放kg分配给所代表产品群，仅除以B一次；内部配对转移仅在相同完整边界/时期内抵消，不能通过删除储存期初/期末库存抵消。 | F_makeup; L_E; L_S; L_U; 分区室实测泄漏; B; cp_r134a | 每 1 kg 参考流的外部补充kg及排放kg，并披露未解决残差 | ghg-product-standard-2011 |
-| r134a_initial_supply_attribution | r134a_initial_primary, r134a_initial_reclaimed | 逐设备及外供路线计算未嵌入初充制造/再生供应量 = C0_route_unembedded × h_pool / H_life；再仅除以B一次。C0_route_unembedded为有质量/来源证据且未计入设备供应数据的初充部分；若设备供方已含该部分，独立供应量为零但实物充注仍完整进入E/S/U台账。h_pool与H_life须用该同一设备、同一服务单位及产品群归属，服务份额跨期不超过经论证全寿命总量，保留未分摊负荷及重估记录。内部回收再用不新建制造负荷；经常性补漏/实际再生服务按实际受益记录另归属，不能把实物充注、库存或泄漏按寿命缩放。缺少证据时不采用安装期全部C0/B作为默认。 | C0_route_unembedded; h_pool; H_life; B; 设备供方初充包含证明; 来源批号; cp_r134a; cp_capital | 每 1 kg 参考流的未嵌入初充供应量及负荷，独立于完整实物平衡 | ghg-product-standard-2011 |
+| r134a_initial_supply_attribution | r134a_initial_primary, r134a_initial_reclaimed | 逐设备及外供路线计算未嵌入初充制造/再生供应量 = C0_route_unembedded × h_pool / H_life；再仅除以B一次。C0_route_unembedded为有质量/来源证据且未计入设备供应数据的初充部分；若设备供方已含该部分，独立供应量为零但实物充注仍完整进入E/S/U台账。h_pool与H_life须用该同一设备、同一服务单位及产品群归属，服务份额跨期不超过经论证全寿命总量，保留未分摊负荷及重估记录。内部回收再用不新建制造负荷；经常性补漏/实际再生服务按实际受益记录另归属，不能把实物充注、库存或泄漏按寿命缩放。缺少证据时不采用安装期全部C0/B作为默认。 | C0_route_unembedded; h_pool; H_life; B; 设备供方初充包含证明; 来源批号; cp_r134a; cp_capital_conditioning | 每 1 kg 参考流的未嵌入初充供应量及负荷，独立于完整实物平衡 | ghg-product-standard-2011 |
 
 ### 数据质量要求
 
 | requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | dq_identity | 全部生物质行 | 核实野生来源、分类单元、实际非人类食用等级、物态及兼容上游负荷；通用流身份不足以证明。 | 来源/等级及供应记录 |
-| dq_period | 所有清单行 | 覆盖同一代表期、场址和批次；披露季节性、失败、缺口、分配、库存结转及不确定性。 | cp_mass; cp_activity; cp_waste; cp_emissions |
+| dq_period | 所有清单行 | 覆盖同一代表期、场址和批次；披露季节性、失败、缺口、分配、库存结转及不确定性。 | cp_mass_wild_collection; cp_mass_conditioning; cp_activity_wild_collection; cp_activity_conditioning; cp_waste_wild_collection; cp_waste_conditioning; cp_emissions_wild_collection; cp_emissions_conditioning |
 | dq_ranges | 主要投入及废物 | 不建立默认数量、水分、得率、能耗或损失数值范围。采用采集记录及有依据的测量/平衡容差。不匹配的历史或养殖案例不得提供类别范围。 | 批次测量证据 |
 | dq_ecology | wild_collection | 披露栖息地、恢复和碳去向不确定性；生态系统表征不完整的清单不得声称生态中性或碳移除。 | cp_ecology; nrw-seaweed-hand-harvesting-2022 |
-| dq_release_uniqueness | 所有清单行 | 首次生产放行须有批次/子批/物料谱系及事件级唯一性；另核往期成品、复检、退回和返工，保留继承负荷及实际返工投入/损失。不得将同一产品质量再次计入 B 或隐瞒无新增产量产品群。 | cp_mass; cp_activity; cp_waste |
-| dq_ledger_views | collection_net, retired_net | 安装/库存/退役/废物/内部转移实物量保留未分配、日期及质量平衡；独立归属 LCI 服务台账只归一一次，不得作为实物守恒证据。 | cp_capital; normalize_batch; capital_service |
+| dq_release_uniqueness | 所有清单行 | 首次生产放行须有批次/子批/物料谱系及事件级唯一性；另核往期成品、复检、退回和返工，保留继承负荷及实际返工投入/损失。不得将同一产品质量再次计入 B 或隐瞒无新增产量产品群。 | cp_mass_wild_collection; cp_mass_conditioning; cp_activity_wild_collection; cp_activity_conditioning; cp_waste_wild_collection; cp_waste_conditioning |
+| dq_ledger_views | collection_net, retired_net | 安装/库存/退役/废物/内部转移实物量保留未分配、日期及质量平衡；独立归属 LCI 服务台账只归一一次，不得作为实物守恒证据。 | cp_capital_wild_collection; cp_capital_conditioning; normalize_batch; capital_service |
 
 ## 9. 校验规则
 

@@ -616,8 +616,8 @@ A通路治理协调清单采实际通知登记会议记录访问行政决定、�
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc3-95999 | official_guidance | 联合国统计司CPC3.0子类95999（2025）；https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95999 | 业主租户非倡导及未另分类会员服务，仅类别不给数量分母。 |
-| un-cpc3-95 | official_guidance | 联合国统计司CPC3.0大类95（2025）；https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 会员范围及独立住宿教育医疗社会文体边界，不含全地产。 |
+| un-cpc3-95999 | official_guidance | 联合国统计司CPC 3.0子类95999（2025）；https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95999 | 业主租户非倡导及未另分类会员服务，仅类别不给数量分母。 |
+| un-cpc3-95 | official_guidance | 联合国统计司CPC 3.0大类95（2025）；https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 会员范围及独立住宿教育医疗社会文体边界，不含全地产。 |
 | nsw-strata-roles | official_guidance | NSW政府，Who’s who in strata，2026-06-22更新；https://www.nsw.gov.au/housing-and-construction/strata/roles | 当地共同体决定记录职务委托行政及楼宇物业角色分界，不泛化法律阈值或强度。 |
 | reston-governance | official_guidance | Reston Association，Governance，观察2026-12-14；https://www.reston.org/101/Governance | 第一方会员监督委员会会议财务行政实例，混合组合按任务资格，不整体纳。 |
 | reston-documents | official_guidance | Reston Association，Governing Documents，观察2026-12-14；https://www.reston.org/218/Governing-Documents | 实际会籍权利治理文件及公共地产责任，当地契约不作通法。 |

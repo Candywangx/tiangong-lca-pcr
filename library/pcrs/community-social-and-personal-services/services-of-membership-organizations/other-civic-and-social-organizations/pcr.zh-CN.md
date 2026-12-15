@@ -459,8 +459,8 @@ N 为声明周期中观察到正且有限、完成且匹配不重叠的单元数
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc95998-3 | official_guidance | 联合国统计司 CPC3.0 子类95998，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95998 | 消费者汽车社交结识协会含俱乐部会所服务边界，无物理率单元定数 |
-| un-cpc95-3 | official_guidance | 联合国统计司 CPC3.0 大类95，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 独立住宿普通教育健康社会文化娱乐体育接口 |
+| un-cpc95998-3 | official_guidance | 联合国统计司 CPC 3.0 子类95998，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95998 | 消费者汽车社交结识协会含俱乐部会所服务边界，无物理率单元定数 |
+| un-cpc95-3 | official_guidance | 联合国统计司 CPC 3.0 大类95，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 独立住宿普通教育健康社会文化娱乐体育接口 |
 | which-governance | official_guidance | Which? 治理，https://www.which.co.uk/about-which/governance-overview-avYon8B79ffr | 实际慈善研究倡导及独立商业组合，不定通用法律实体结构财务分配 |
 | which-campaigns | official_guidance | Which? 倡导，https://www.which.co.uk/campaigns | 实际消费者参与信息倡导路线，不采用政策成功支持签名总量或资源率 |
 | aaa-exchange | official_guidance | AAA Exchange，About AAA，https://exchange.aaa.com/about-aaa/ | 汽车俱乐部公众代表与不同路援维修旅行印刷信息路线，不采用互异统计为当前总量或LCA因子 |

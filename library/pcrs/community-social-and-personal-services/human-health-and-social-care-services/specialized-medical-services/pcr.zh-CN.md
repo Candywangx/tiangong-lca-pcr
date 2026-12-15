@@ -859,8 +859,8 @@ sync_with: pcr.en-US.md
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| unsd-cpc3-2025 | official_guidance | UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), PDF pp.507–509. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整类别及相邻产出边界 |
-| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), chapters 6–9, PDF pp.30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用服务单位/边界/物理分配；临床采集公式及资本/ICT/出行扩展为PCR作者方法 |
+| unsd-cpc3-2025 | official_guidance | UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), PDF pp. 507–509. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整类别及相邻产出边界 |
+| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), chapters 6–9, PDF pp. 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用服务单位/边界/物理分配；临床采集公式及资本/ICT/出行扩展为PCR作者方法 |
 | who-waste-2024 | official_guidance | WHO Health-care waste (24 October 2024), Types of waste / Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste | 废物分类和实际处理；不采用全球医院废物强度 |
 | niddk-hemodialysis | official_guidance | NIDDK Hemodialysis, What happens during hemodialysis? https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis | 滤器、液体及管路路径及中心/家庭范围；不采用通用水量、配方或时间表 |
 | nci-chemotherapy | official_guidance | NCI Chemotherapy to Treat Cancer, How chemotherapy is given / Where / How often. https://www.cancer.gov/about-cancer/treatment/types/chemotherapy | 药品/输液路径及周期与单次区别；具体药品为条件示例，不是NCI处方方案 |

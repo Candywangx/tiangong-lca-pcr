@@ -484,7 +484,7 @@ sync_with: pcr.en-US.md
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc30-95991 | official_guidance | 联合国统计司，CPC3.0，95991：https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95991 | 会员组织人权倡议及信息/政治影响/筹款范围 |
-| un-cpc30-95 | official_guidance | 联合国统计司，CPC3.0，第95类：https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 区分住宿、教育、医疗/社会及文化体育功能 |
+| un-cpc30-95991 | official_guidance | 联合国统计司，CPC 3.0，95991：https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95991 | 会员组织人权倡议及信息/政治影响/筹款范围 |
+| un-cpc30-95 | official_guidance | 联合国统计司，CPC 3.0，第95类：https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 区分住宿、教育、医疗/社会及文化体育功能 |
 | coe-human-rights-activism | official_guidance | 欧洲委员会，Compass，Human Rights Activism and the Role of NGOs：https://www.coe.int/en/web/compass/human-rights-activism-and-the-role-of-ngos | 区分信息、倡议/游说及直接援助活动；仅为描述背景，不提供CPC身份或环境强度 |
 | ghg-product-standard-2011 | standard | WRI/WBCSD，Product Life Cycle Accounting and Reporting Standard，2011，第6—9章：https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 一般明确服务功能/时长/质量、可归属过程及分配原则；86400秒单位及详细协议由本文制定 |

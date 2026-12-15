@@ -32,7 +32,7 @@ Unlike functions, sites, native extents, material states or service modes are no
 | --- | --- |
 | canonical_pcr_id | pcr.community-social-and-personal-services.human-health-and-social-care-services.dental-services |
 | classification_refs | CPC 3.0 93123; exact |
-| covered_products | Full section1 dental clinical functions including inpatient dentistry and oral surgery |
+| covered_products | Full section 1 dental clinical functions including inpatient dentistry and oral surgery |
 | excluded_products | Product manufacture/sale alone, non-dental clinical functions and duplicated independent support |
 | representative_product | One completed defined dental case with fixed function/site/material/extent, quality/endpoint and mode; not a numeric proxy for all dentistry |
 | production_route | Assessment/defined plan → actual dental task and required diagnosis/anaesthesia → deliverable or bounded-course endpoint; parallel reprocessing and waste handoff |
@@ -63,9 +63,9 @@ Declare all qualifiers in dataset metadata. Count property/group support only di
 
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
-| case_count | reference product | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | cp_case reconciles complete matching case count N >0; raw service output N normalizes to1; do not divide literal1 again. |
+| case_count | reference product | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | cp_case reconciles complete matching case count N >0; raw service output N normalizes to 1; do not divide literal 1 again. |
 | native_separation | dental_case | Native extent | declared native unit | Retain tooth count, material mass, visits, time and imaging extent separately. Patient dose is not electricity and visit count does not replace a complete course. |
-| conversion | all inventory rows | Actual flow dimension | declared row unit | Count-to-mass uses supported matching item mass; length-to-mass uses actual matching linear density, such as wire. Volume needs matching positive density and gas conditions; separate formulation/ingredient. Convert kWh toMJ by3.6 once. |
+| conversion | all inventory rows | Actual flow dimension | declared row unit | Count-to-mass uses supported matching item mass; length-to-mass uses actual matching linear density, such as wire. Volume needs matching positive density and gas conditions; separate formulation/ingredient. Convert kWh toMJ by 3.6 once. |
 
 ## 5. System Boundary
 
@@ -111,7 +111,7 @@ Measure the actual dental unit, suction/vacuum, compressor, imaging and attribut
 
 - Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Energy / kWh
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -125,7 +125,7 @@ Record actual supplied water grade/quality, irrigation and line-maintenance use;
 
 - Selected flow: Water supplied to the dental delivery unit
 - Flow property / unit: Volume / m3
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -139,7 +139,7 @@ Conditional preventive-care formulation candidate; require actual product compos
 
 - Selected flow: Sodium fluoride dental varnish
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -153,7 +153,7 @@ Only for the actual restorative route; identify formulation and tooth/surface ex
 
 - Selected flow: Resin-based dental restorative composite paste
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -167,7 +167,7 @@ Only for actual placement where used in the declared setting/period; record supp
 
 - Selected flow: Encapsulated dental amalgam
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -181,7 +181,7 @@ Only for the actual endodontic formulation and root/canal extent; record point m
 
 - Selected flow: Gutta-percha root canal point
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -195,7 +195,7 @@ Only for an actual zirconia crown; retain tooth/site, design, fitted mass and la
 
 - Selected flow: Zirconia dental crown
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -209,7 +209,7 @@ Only the actual removable-prosthesis design and arch/teeth extent; record compos
 
 - Selected flow: Polymethyl methacrylate denture
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -223,7 +223,7 @@ Only for a matching actual orthodontic stage; record wire specification, issued/
 
 - Selected flow: Stainless-steel orthodontic archwire
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -237,7 +237,7 @@ Only for the actually specified implant route; preserve material/design, sites, 
 
 - Selected flow: Titanium dental implant fixture
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -251,7 +251,7 @@ Only the actual local-anaesthetic formulation, including its concentration and a
 
 - Selected flow: Lidocaine dental injectable solution
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -265,7 +265,7 @@ Only where actually used for sedation/anaesthesia in the declared case; record f
 
 - Selected flow: Propofol injectable emulsion
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -279,7 +279,7 @@ Only when actually supplied; record chemical-specific stocks, delivery and pipel
 
 - Selected flow: Nitrous oxide for dental sedation
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -293,7 +293,7 @@ Only actual oxygen supplied for the declared case; preserve gas conditions, mass
 
 - Selected flow: Medical oxygen
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -307,7 +307,7 @@ Only the actual single-use needle design and quantity; record mass independently
 
 - Selected flow: Stainless-steel dental injection needle
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -321,7 +321,7 @@ If this actual disposable design is used, record consumed mass, contamination an
 
 - Selected flow: Polyvinyl chloride saliva ejector
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -355,7 +355,7 @@ Only actual nitrous-oxide-specific air release, including scavenged gas vented o
 
 - Selected flow: Dinitrogen monoxide, to air
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -375,7 +375,7 @@ Only the actual integrated delivery-unit configuration; retain manufacture, repa
 
 - Selected flow: Dental delivery unit
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -389,7 +389,7 @@ Only the actual handpiece/attachment and supported reuse life; record each actua
 
 - Selected flow: Reusable dental handpiece
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -403,7 +403,7 @@ Only for an actual extraction/oral-surgery route using this instrument; track co
 
 - Selected flow: Reusable stainless-steel dental extraction forceps
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -417,7 +417,7 @@ Only the actual modality/configuration, exam/site and acquisition extent; retain
 
 - Selected flow: Dental X-ray imaging apparatus
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -431,7 +431,7 @@ Only for actual onsite steam sterilization; lifetime manufacturing differs from 
 
 - Selected flow: Steam sterilizer
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -445,7 +445,7 @@ Attribute actual construction/repair/retirement by supported whole-life occupied
 
 - Selected flow: Dental care premises
 - Flow property / unit: Area / m2
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -465,7 +465,7 @@ Measure actual cleaning/sterilization loads and attributable idle, failed and re
 
 - Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Energy / kWh
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -479,7 +479,7 @@ Measure the actual cleaning/rinsing and in-scope steam-generation supply; retain
 
 - Selected flow: Purified water for dental instrument reprocessing
 - Flow property / unit: Volume / m3
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -493,7 +493,7 @@ Only the actual compatible single formulation; record concentration, stock/consu
 
 - Selected flow: Protease-based dental instrument cleaning detergent
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -511,7 +511,7 @@ Measure actual aspirated/line-cleaning discharge with saliva/blood, material/dru
 
 - Selected flow: Dental suction wastewater for treatment
 - Flow property / unit: Volume / m3
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -525,7 +525,7 @@ Only actual separator sludge, with wet/dry basis, measured mercury composition a
 
 - Selected flow: Mercury-bearing dental amalgam separator sludge
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -539,7 +539,7 @@ Only actual unusable unused formulation; distinguish usable inventory returns, c
 
 - Selected flow: Unused encapsulated dental amalgam
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -553,7 +553,7 @@ Record actual discarded solution and concentration separately from usable return
 
 - Selected flow: Unused lidocaine dental injectable solution
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -567,7 +567,7 @@ Only actual discarded emulsion from the included anaesthetic route; retain formu
 
 - Selected flow: Unused propofol injectable emulsion
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -581,7 +581,7 @@ Weigh actual needle sharps after container tare; distinguish cartridge/syringe/c
 
 - Selected flow: Used stainless-steel dental injection needle
 - Flow property / unit: Mass / kg
-- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section8 requires, then normalize once by positive N.
+- Amount rule: Produce this card native total from matched-case originals; allocate only unassigned shared pools. Scale any supplier inventory by its actual reference as section 8 requires, then normalize once by positive N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -594,7 +594,7 @@ Weigh actual needle sharps after container tare; distinguish cartridge/syringe/c
 | rule_id | Rule | source_ids |
 | --- | --- | --- |
 | allocation_native | Stratify function/site/material/mode and assign actual issues/submeters directly. Allocate shared chair/device, suction/compression/support with supported load-time or actual area-use drivers only for unassigned pools. Already assigned batch/asset/supply totals never receive another share; allocations plus residuals reconcile totals. | ghg-product-2011 |
-| allocation_lifetime | Manufacturing equivalents differ from purchases, opening in-use stock and current physical retirement. Lifetime cumulative fractions cover all users/periods, idle/reserved and early-retirement responsibility with preserved revisions and explicit remaining shares; complete-life closure conserves to1. Already lifetime-allocated per-use native services and expanded assets are exclusive. | ghg-product-2011 |
+| allocation_lifetime | Manufacturing equivalents differ from purchases, opening in-use stock and current physical retirement. Lifetime cumulative fractions cover all users/periods, idle/reserved and early-retirement responsibility with preserved revisions and explicit remaining shares; complete-life closure conserves to 1. Already lifetime-allocated per-use native services and expanded assets are exclusive. | ghg-product-2011 |
 | allocation_interface | Fabricated products, subcontract imaging/anaesthesia, inpatient support and reprocessing use actual functional references/stages. Complete modules replace covered resources without another same service/manufacture. Recovery is not an automatic avoided-production credit; require an explicit method and destination. | ghg-product-2011; epa-dental-effluent |
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
@@ -615,9 +615,9 @@ Weigh actual needle sharps after container tare; distinguish cartridge/syringe/c
 | cp_supplier | dental | supplier-backed exchanges in dental | Actual supplier reference and scope companion record | actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage | Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for dental. Link shared records by source ID and count each quantity once across processes. | actual native supplier unit | each actual supplier version/scope binding | actual supplier coverage period and life stages | supplier and selected service scope | per reference flow | original supplier reference/stage/quality/configuration evidence, scaling and replacement record |
 | cp_supplier_assets | assets | supplier-backed exchanges in assets | Actual supplier reference and scope companion record | actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage | Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for assets. Link shared records by source ID and count each quantity once across processes. | actual native supplier unit | each actual supplier version/scope binding | actual supplier coverage period and life stages | supplier and selected service scope | per reference flow | original supplier reference/stage/quality/configuration evidence, scaling and replacement record |
 | cp_supplier_reprocess | reprocess | supplier-backed exchanges in reprocess | Actual supplier reference and scope companion record | actual finite positive R; unit/property; reference flow/native function/extent; quality/state; technology/configuration; geography/period/version; covered life stages; complete-or-split choice; native_service-or-expanded_lifetime choice; attributed q_native; V_R and explicit replacement coverage | Link this companion to every supplier-inventory import and the specific collection protocol; verify unit/function/quality/stage, record exact q_native / R scaling and removed overlapping scope. Unknown R or mismatch blocks the import. Use only applicable fields for reprocess. Link shared records by source ID and count each quantity once across processes. | actual native supplier unit | each actual supplier version/scope binding | actual supplier coverage period and life stages | supplier and selected service scope | per reference flow | original supplier reference/stage/quality/configuration evidence, scaling and replacement record |
-| cp_asset_dental | dental | asset use and shared lifetime drivers in dental | Persistent whole-life asset ledger | actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all N unit and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation | Verify and scale actual supplier references through supplier_native without defaulting to1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for dental. Link shared records by source ID and count each quantity once across processes. | Item(s); kg; m2 | each service unit, batch, transfer or meter interval | complete matched service cohort and attributed support period | actual institutions/devices and covered providers | per reference flow | original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence |
-| cp_asset | assets | dental_unit; handpiece; forceps; dental_xray; sterilizer; building | Persistent whole-life asset ledger | actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all N unit and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation | Verify and scale actual supplier references through supplier_native without defaulting to1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for assets. Link shared records by source ID and count each quantity once across processes. | Item(s); kg; m2 | each service unit, batch, transfer or meter interval | complete matched service cohort and attributed support period | actual institutions/devices and covered providers | per reference flow | original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence |
-| cp_asset_reprocess | reprocess | asset use and shared lifetime drivers in reprocess | Persistent whole-life asset ledger | actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all N unit and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation | Verify and scale actual supplier references through supplier_native without defaulting to1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for reprocess. Link shared records by source ID and count each quantity once across processes. | Item(s); kg; m2 | each service unit, batch, transfer or meter interval | complete matched service cohort and attributed support period | actual institutions/devices and covered providers | per reference flow | original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence |
+| cp_asset_dental | dental | asset use and shared lifetime drivers in dental | Persistent whole-life asset ledger | actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all N unit and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation | Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for dental. Link shared records by source ID and count each quantity once across processes. | Item(s); kg; m2 | each service unit, batch, transfer or meter interval | complete matched service cohort and attributed support period | actual institutions/devices and covered providers | per reference flow | original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence |
+| cp_asset | assets | dental_unit; handpiece; forceps; dental_xray; sterilizer; building | Persistent whole-life asset ledger | actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all N unit and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation | Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for assets. Link shared records by source ID and count each quantity once across processes. | Item(s); kg; m2 | each service unit, batch, transfer or meter interval | complete matched service cohort and attributed support period | actual institutions/devices and covered providers | per reference flow | original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence |
+| cp_asset_reprocess | reprocess | asset use and shared lifetime drivers in reprocess | Persistent whole-life asset ledger | actual asset Q_asset distinct from supplier R; configuration; manufacture/repair/retirement stages; whole-life driver L; all N unit and other beneficiary drivers; idle/reserved/early-retirement responsibility; booked fractions; explicit remaining share; original denominators, dated revisions and linked adjustments; actual supplier R/unit/property/function/quality/configuration, covered stages and exclusive representation | Verify and scale actual supplier references through supplier_native without defaulting to 1; choose asset_native or actual native-service representation exclusively. Reconcile users/periods, preserved revisions, remaining responsibility and lifetime closure, without duplicate stages or second lifetime division. Use only applicable fields for reprocess. Link shared records by source ID and count each quantity once across processes. | Item(s); kg; m2 | each service unit, batch, transfer or meter interval | complete matched service cohort and attributed support period | actual institutions/devices and covered providers | per reference flow | original records, measurement/calibration, scope/complete denominators, conserved balances and audit evidence |
 
 ### Calculation Rules
 
@@ -625,17 +625,17 @@ These are authored operational equations, not clinical-source intensity values. 
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| service_normalization | all inventory rows | For every non-reference row normalized exchange = A / N with finite A >=0 and positive actual completed-unit count N in one fixed mode/function/native-extent stratum. Raw service output is N Item(s), normalized output1 Item(s); never divide literal1 again. This is the sole division by N. | cp_case; A; N | exchange per reference flow | ghg-product-2011 |
+| service_normalization | all inventory rows | For every non-reference row normalized exchange = A / N with finite A >=0 and positive actual completed-unit count N in one fixed mode/function/native-extent stratum. Raw service output is N Item(s), normalized output 1 Item(s); never divide literal 1 again. This is the sole division by N. | cp_case; A; N | exchange per reference flow | ghg-product-2011 |
 | native_pool | all inventory rows except dental_case | A = raw direct cohort total + pool P × cohort driver D / all-user driver T when a shared pool is allocated. D sums matched workload over all N units, T covers all users plus assigned idle/QC/failed/cancelled work in the same place/period. Remove direct assignments from P first; require finite nonnegative terms, T >0 and 0 <= D <= T. If no overlapping pool exists, set P=0 and A=direct total without evaluating D/T. Allocations plus residuals conserve each pool; no normalization here. | cp_case; each native protocol; P; D; T | attributed raw cohort total A | ghg-product-2011 |
 | supplier_native | all inventory rows | Whenever importing a supplier inventory vector V_R, record its actual finite positive reference amount R, unit/property, reference flow/function, native extent, quality/state, technology/configuration, geography/period/version and covered life stages. Match these to raw cohort native demand q_native, finite and nonnegative; q_native is the attributed raw native amount A from native_pool; after a documented compatible unit conversion, raw cohort inventory = (q_native / R) × V_R. No assumption R=1 and no fee/function substitution is allowed. This is upstream vector scaling, not division by service count N; service_normalization alone divides the resulting raw cohort inventory by N. Choose either a complete-lifecycle supplier inventory for its declared scope or disjoint stage inventories whose combined coverage is documented; omit duplicate explicit stages/flows. Choose either native_service representation with its true supplier service flow/quantity and already allocated lifetime coverage, or expanded_lifetime physical-asset representation from asset_native. These are exclusive for the same scope: do not divide a per-use service inventory by lifetime again, or apply a service reference to a physical asset card. A native service replacement needs its own exact service exchange and removes covered asset/resources. Unknown R, unit/function/quality or stage coverage is an unresolved supplier input. | cp_supplier; cp_supplier_assets; cp_supplier_reprocess; applicable native protocols; q_native; R; V_R | raw cohort supplier inventory vector |  |
-| stock_formulation | dental_water; fluoride; composite; amalgam; gutta_percha; crown; denture; archwire; implant; lidocaine; propofol; needle; saliva_ejector; n2o; oxygen | For each specific product raw cohort consumption = opening attributable stock + external receipts - closing usable stock - usable external returns/transfers out. Internal returns already in closing stock are not subtracted again. Alternatively use reconciled issues - usable returns to the same stock; never add both methods. Reconcile consumption to administered/analytical use, opened-unused loss, waste and other evidenced destinations. Volume × positive matching density gives mass. Active ingredient/solute mass = formulation mass × supported mass fraction, or volume × mass-per-volume concentration with compatible units; fractions within0–1. Do not duplicate full-formulation packaging with explicit bag/packaging rows. | cp_material; cp_gas; stock/issue/destination records | raw cohort product consumption and separate ingredient quantity |  |
+| stock_formulation | dental_water; fluoride; composite; amalgam; gutta_percha; crown; denture; archwire; implant; lidocaine; propofol; needle; saliva_ejector; n2o; oxygen | For each specific product raw cohort consumption = opening attributable stock + external receipts - closing usable stock - usable external returns/transfers out. Internal returns already in closing stock are not subtracted again. Alternatively use reconciled issues - usable returns to the same stock; never add both methods. Reconcile consumption to administered/analytical use, opened-unused loss, waste and other evidenced destinations. Volume × positive matching density gives mass. Active ingredient/solute mass = formulation mass × supported mass fraction, or volume × mass-per-volume concentration with compatible units; fractions within 0–1. Do not duplicate full-formulation packaging with explicit bag/packaging rows. | cp_material; cp_gas; stock/issue/destination records | raw cohort product consumption and separate ingredient quantity |  |
 | gas_native | n2o; oxygen | Gas mass = measured volume × supported density at matching temperature/absolute pressure; liquid mass = volume × batch density. Units match, density/absolute temperature/pressure are positive and quantities finite nonnegative. Preserve actual delivered, stocked, lost, recovered and transformed boundaries by substance and sum matching records over the raw cohort; no generic flow or emitted fraction. | cp_gas; volume; density; temperature; pressure | raw cohort chemical mass |  |
 | asset_native | dental_unit; handpiece; forceps; dental_xray; sterilizer; building | Only for expanded_lifetime representation, raw cohort physical asset quantity q_asset = actual asset quantity Q_asset × sum of matched lifetime-use drivers over all N units / supported whole-life driver L. Q_asset is the actual asset quantity and is distinct from supplier reference R. Require finite nonnegative quantities, L >0, matching configuration/driver units and cross-beneficiary fractions <=1. Use occupied area-time for buildings and supported operating-use/cycle drivers for devices, with idle/reserved responsibility and uncertain future use recorded. Pass q_asset first to native_pool as a direct native quantity without an overlapping asset pool; after attribution, supplier_native scales a matching physical-asset supplier vector by resulting A / R, never by asset quantity alone unless documented R=1. Choose complete lifecycle or non-overlapping stage coverage; never combine with an already lifetime-allocated native service for the same scope. This rule produces only unnormalized physical q_asset, not an already scaled supplier vector. After attribution and supplier-vector scaling, service_normalization divides each respective raw quantity by N once. | cp_asset_dental; cp_asset; cp_asset_reprocess; cp_supplier; cp_supplier_assets; cp_supplier_reprocess; Q_asset; all cohort drivers; L; R; V_R | raw cohort physical-asset quantity and matched scaled inventory |  |
-| lifetime_close | dental_unit; handpiece; forceps; dental_xray; sterilizer; building | For each asset and inventory-scope ledger, reconcile sum of all booked beneficiary fractions plus explicit remaining fraction =1 at each revision. Include all users, periods, idle/reserved-capacity responsibility and early-retirement/unfulfilled-use responsibility; a fraction is not erased because no completed service received it. Preserve original denominators, assumptions, dated revisions, previously booked fractions and linked adjustments; never silently overwrite history or restart the asset. At actual lifetime closure, remaining fraction must be zero only after a documented consistent assignment to actual responsible beneficiaries/residual accounts, with no overlap and a closed total of1. Until then retain the explicit remaining fraction and do not claim complete lifetime allocation. Revised life estimates must reconcile prior booking and future/residual responsibility rather than rescale history invisibly. | cp_asset_dental; cp_asset; cp_asset_reprocess; original/revised lifetime ledgers; all beneficiaries; residual accounts | auditable lifetime closure or explicit remaining share |  |
+| lifetime_close | dental_unit; handpiece; forceps; dental_xray; sterilizer; building | For each asset and inventory-scope ledger, reconcile sum of all booked beneficiary fractions plus explicit remaining fraction =1 at each revision. Include all users, periods, idle/reserved-capacity responsibility and early-retirement/unfulfilled-use responsibility; a fraction is not erased because no completed service received it. Preserve original denominators, assumptions, dated revisions, previously booked fractions and linked adjustments; never silently overwrite history or restart the asset. At actual lifetime closure, remaining fraction must be zero only after a documented consistent assignment to actual responsible beneficiaries/residual accounts, with no overlap and a closed total of 1. Until then retain the explicit remaining fraction and do not claim complete lifetime allocation. Revised life estimates must reconcile prior booking and future/residual responsibility rather than rescale history invisibly. | cp_asset_dental; cp_asset; cp_asset_reprocess; original/revised lifetime ledgers; all beneficiaries; residual accounts | auditable lifetime closure or explicit remaining share |  |
 | count_mass | crown; denture; archwire; implant; needle; saliva_ejector | Actual native count × supported matching batch/design/material item mass = raw mass; length × supported matching linear density = raw mass. Units match, item/linear mass is positive and actual count/length finite nonnegative. No cross-specification catalog/fee conversion. If supplier R already uses matching count/length, retain that native dimension without unnecessary mass conversion. | cp_material; matching measurement/specification | raw material mass or compatible native quantity |  |
 | batch_native | reprocess_power; reprocess_water; cleaner | For mixed batches, split the shared remainder over all actual beneficiaries, including cases outside the target cohort, and sum only the target cohort shares. Reconcile the batch total and keep directly assigned materials out of the shared remainder. Retain idle/QC; assigned amounts receive no second share. No N division here and no overlap between reprocessing and manufacturing-lifetime stages. | cp_reprocess; batch/load records | raw cohort reprocessing amounts | cdc-dental-reprocessing |
 | release_native | n2o_air | For the same species/boundary raw cohort release = attributed input + opening process retention - closing retention - supported metabolism/transformation - external recovery - actual destruction - other non-air transfers, with finite nonnegative disjoint terms. Measure or reconcile a nonnegative result; negative/missing terms require review, never zero-clamping. Outdoor scavenging remains air release; total NOx is not N2O. Supply consumption and release are independent; purchases/topups do not establish release. Normalize once at the end. | cp_gas; cp_release; supported actual species balance | raw cohort N2O release mass |  |
-| mercury_native | amalgam; amalgam_sludge; unused_amalgam; suction_wastewater | Keep mercury mass separate from formulation or wet/dry sludge mass. Each mercury amount = corresponding material mass × supported actual mercury fraction within0–1. Same-boundary raw cohort balance: mercury in consumed new formulation + mercury released by actual legacy-restoration removal + opening line/separator retention = mercury retained in new restorations + closing retention + segregated waste mercury + remaining wastewater mercury + actual separately evidenced environmental release/other destinations. Legacy removal is a memo source of existing material, not newly manufactured input or repeated upstream burden. Measure capture; unknown capture/release remains a gap, not sewer transfer treated as an elementary water release. Actual environmental release requires a specific species/compartment card. Destinations are disjoint, inputs finite nonnegative and negative/unexplained residuals require review, with no default capture rate. | cp_mercury; cp_mercury_reprocess; actual formulation/legacy/retention/destination records | raw cohort formulation/sludge and separate mercury destinations | epa-dental-effluent |
+| mercury_native | amalgam; amalgam_sludge; unused_amalgam; suction_wastewater | Keep mercury mass separate from formulation or wet/dry sludge mass. Each mercury amount = corresponding material mass × supported actual mercury fraction within 0–1. Same-boundary raw cohort balance: mercury in consumed new formulation + mercury released by actual legacy-restoration removal + opening line/separator retention = mercury retained in new restorations + closing retention + segregated waste mercury + remaining wastewater mercury + actual separately evidenced environmental release/other destinations. Legacy removal is a memo source of existing material, not newly manufactured input or repeated upstream burden. Measure capture; unknown capture/release remains a gap, not sewer transfer treated as an elementary water release. Actual environmental release requires a specific species/compartment card. Destinations are disjoint, inputs finite nonnegative and negative/unexplained residuals require review, with no default capture rate. | cp_mercury; cp_mercury_reprocess; actual formulation/legacy/retention/destination records | raw cohort formulation/sludge and separate mercury destinations | epa-dental-effluent |
 | waste_native | suction_wastewater; amalgam_sludge; unused_amalgam; lidocaine_waste; propofol_waste; needle_waste | Use tare-corrected measured raw cohort masses/volumes and actual composition to reconcile each recipient/treatment. Segregated mercury and drug liquids are not also mixed suction wastewater. Recipient treatment emissions belong to its covered inventory, not duplicate onsite release; recovery gives no automatic credit. | cp_waste; cp_mercury; cp_mercury_reprocess; transfer/treatment records | raw cohort specific waste amounts | who-healthcare-waste-2024 |
 
 ### Data Quality Requirements
@@ -651,7 +651,7 @@ These are authored operational equations, not clinical-source intensity values. 
 | rule_id | Rule | source_ids |
 | --- | --- | --- |
 | validate_category | Verify dental clinical function across the full category; inpatient dentistry/oral surgery does not change to another whole-admission category merely by hospital setting. Material fabrication/sale alone is not the reference function. | un-cpc-2025 |
-| validate_case | Require all qualifiers, one unique dental_case product output of1 Item(s), N >0 and matching function/site/material/extent/mode; verify stages/quality, with no generic visit/tooth-to-course conversion. | ghg-product-2011 |
+| validate_case | Require all qualifiers, one unique dental_case product output of 1 Item(s), N >0 and matching function/site/material/extent/mode; verify stages/quality, with no generic visit/tooth-to-course conversion. | ghg-product-2011 |
 | validate_accounting | Separate raw quantities, attribution, supplier q/R and service normalization; actual finite positive R and unit/function/quality/stages must match. Complete/split stages and native-service/expanded-lifetime representations are exclusive. Manufacturing equivalents are not current purchases/retirement; all lifetime beneficiaries plus remaining share conserve total with preserved revisions. | ghg-product-2011 |
 | validate_pathways | Verify actual device processing, imaging/anaesthesia scope and N2O species balance; new/legacy mercury, captured sludge, unused formulation and remaining wastewater have disjoint destinations. Unknown fractions are not zero; wastewater transfer is not onsite environmental release. | cdc-dental-reprocessing; epa-dental-effluent |
 | validate_gaps | Verify conditions, identity/property/unit and supply/treatment scope per atomic flow. Applicable unmeasured flows, unverified UUIDs and unsupported ranges/lifetimes/disposal remain gaps, preventing scientific-approval, actual-inventory-completeness or publication claims. | who-healthcare-waste-2024 |
@@ -672,9 +672,9 @@ These are authored operational equations, not clinical-source intensity values. 
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc-2025 | official_guidance | UNSD CPC Version3.0 Explanatory Notes (30 June2025), pp.506–508, especially93123 on507. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | Full dental category/inpatient dental exception; case strata/LCA units are author methods |
-| ghg-product-2011 | official_guidance | GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), printed pp.28,31,36,62–63. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | Service-unit/shared-attribution principles, GHG only; detailed equations/capital/closure/reference matching are author rules, not all-impact LCA factors |
-| cdc-dental-reprocessing | official_guidance | CDC Sterilization and Disinfection (15 May2024), patient-care items, Process, Monitoring and environmental sections. https://www.cdc.gov/dental-infection-control/hcp/summary/sterilization-disinfection.html (retrieved2026-12-09) | Actual device cleaning/reprocessing/monitoring/failure context, no universal cycle or consumption |
-| epa-dental-effluent | official_guidance | EPA Dental Effluent Guidelines, Background and separator/wastewater discussion. https://www.epa.gov/eg/dental-effluent-guidelines (retrieved2026-12-09) | Placement/legacy removal, separator sludge/wastewater context; US technical/regulatory context is not a global legal determination; no numeric release/capture factor adopted |
-| fda-xray-imaging | official_guidance | FDA Medical X-ray Imaging, Description and imaging-team QA/dose records. https://www.fda.gov/radiation-emitting-products/medical-imaging/medical-x-ray-imaging (retrieved2026-12-09) | Actual imaging protocol/quality-record context, not dental-device identity/default exposure/energy |
-| who-healthcare-waste-2024 | official_guidance | WHO Health-care waste (24 October2024), Types of waste and Environmental and climate impact. https://www.who.int/news-room/fact-sheets/detail/health-care-waste (retrieved2026-12-09) | Specific contamination/actual-disposal context, no institutional mean waste fractions |
+| un-cpc-2025 | official_guidance | UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), pp. 506–508, especially 93123 on 507. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | Full dental category/inpatient dental exception; case strata/LCA units are author methods |
+| ghg-product-2011 | official_guidance | GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), printed pp. 28, 31, 36, 62–63. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | Service-unit/shared-attribution principles, GHG only; detailed equations/capital/closure/reference matching are author rules, not all-impact LCA factors |
+| cdc-dental-reprocessing | official_guidance | CDC Sterilization and Disinfection (15 May 2024), patient-care items, Process, Monitoring and environmental sections. https://www.cdc.gov/dental-infection-control/hcp/summary/sterilization-disinfection.html (retrieved 2026-12-09) | Actual device cleaning/reprocessing/monitoring/failure context, no universal cycle or consumption |
+| epa-dental-effluent | official_guidance | EPA Dental Effluent Guidelines, Background and separator/wastewater discussion. https://www.epa.gov/eg/dental-effluent-guidelines (retrieved 2026-12-09) | Placement/legacy removal, separator sludge/wastewater context; US technical/regulatory context is not a global legal determination; no numeric release/capture factor adopted |
+| fda-xray-imaging | official_guidance | FDA Medical X-ray Imaging, Description and imaging-team QA/dose records. https://www.fda.gov/radiation-emitting-products/medical-imaging/medical-x-ray-imaging (retrieved 2026-12-09) | Actual imaging protocol/quality-record context, not dental-device identity/default exposure/energy |
+| who-healthcare-waste-2024 | official_guidance | WHO Health-care waste (24 October 2024), Types of waste and Environmental and climate impact. https://www.who.int/news-room/fact-sheets/detail/health-care-waste (retrieved 2026-12-09) | Specific contamination/actual-disposal context, no institutional mean waste fractions |

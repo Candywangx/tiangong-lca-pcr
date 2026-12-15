@@ -1145,7 +1145,7 @@ dataset_production:
   calculation_rules:
     - id: native_state
       applies_to: "all inventory rows"
-      rule: "Declare pool_unallocated (raw all-user native pool), cohort_attributed (already F), or per_F (already normalized). For disjoint native quantities only X_attr=X_direct_F+(d/H)*X_shared_all, H>0; all-user shares sum to1. Direct-F or previously attributed outputs are not multiplied by another share; remaining shared pool=0. per_F retains prior attribution/normalization proof and is not divided by N_F again. Use measured causal drivers specific to reagent/run/equipment/load/stage, including standby and failed workload, not one unqualified test count across unlike methods."
+      rule: "Declare pool_unallocated (raw all-user native pool), cohort_attributed (already F), or per_F (already normalized). For disjoint native quantities only X_attr=X_direct_F+(d/H)*X_shared_all, H>0; all-user shares sum to 1. Direct-F or previously attributed outputs are not multiplied by another share; remaining shared pool=0. per_F retains prior attribution/normalization proof and is not divided by N_F again. Use measured causal drivers specific to reagent/run/equipment/load/stage, including standby and failed workload, not one unqualified test count across unlike methods."
       inputs:
         - "all quantity protocols"
         - cp_service
@@ -1173,7 +1173,7 @@ dataset_production:
         - who-lqms-2011
     - id: calc_batch
       applies_to: "glucose_reagent, glucose_calibrator, serum_control, agar, ethanol, pipette_tip"
-      rule: "Trace direct patient aliquot use/retests to their originating intended F case, regardless of final success; technical repeat does not create another reference output. Shared QC/calibration/blank/setup/failed-shared-run burden in batch/support interval b is X_shared_ib. Assign a_iFb=d_iFb/sum_g d_igb with positive all-beneficiary denominator and evidenced physical assay-time/dispensed-volume/slot-load driver; X_iF=sum_b(X_direct_iFb+a_iFb*X_shared_ib). Include all beneficiary patient/assay cohorts and their failed attempts, not only successful reports. Calibration/control support valid across future batches/windows keeps one support ledger with cumulative shares<=1 and closure to1; do not charge its whole burden independently to each batch/year. Unknown beneficiaries/driver remain a gap. Once X_iF is cohort_attributed, do not reapply native_state share."
+      rule: "Trace direct patient aliquot use/retests to their originating intended F case, regardless of final success; technical repeat does not create another reference output. Shared QC/calibration/blank/setup/failed-shared-run burden in batch/support interval b is X_shared_ib. Assign a_iFb=d_iFb/sum_g d_igb with positive all-beneficiary denominator and evidenced physical assay-time/dispensed-volume/slot-load driver; X_iF=sum_b(X_direct_iFb+a_iFb*X_shared_ib). Include all beneficiary patient/assay cohorts and their failed attempts, not only successful reports. Calibration/control support valid across future batches/windows keeps one support ledger with cumulative shares<=1 and closure to 1; do not charge its whole burden independently to each batch/year. Unknown beneficiaries/driver remain a gap. Once X_iF is cohort_attributed, do not reapply native_state share."
       inputs:
         - cp_batch
         - "assay-specific consumable/run records"
@@ -1193,7 +1193,7 @@ dataset_production:
         - who-lqms-2011
     - id: calc_building
       applies_to: "building"
-      rule: "Pool Q_area=A_all*y_W*(d/H), H>0; direct-F Q_area=sum A_F*y_F without another share. With full-asset A_all>0 and evidenced life L>0, native Q_area service OR B_attr=B_life*Q_area/(A_all*L), not both or another life division. Cumulative all-user/all-period shares<=1 with closure1, idle/safety-capacity/early-retirement responsibilities and preserved revision ledger. Actual biosafety/ventilation requirements are recorded; no universal m2 per test."
+      rule: "Pool Q_area=A_all*y_W*(d/H), H>0; direct-F Q_area=sum A_F*y_F without another share. With full-asset A_all>0 and evidenced life L>0, native Q_area service OR B_attr=B_life*Q_area/(A_all*L), not both or another life division. Cumulative all-user/all-period shares<=1 with closure at 1, idle/safety-capacity/early-retirement responsibilities and preserved revision ledger. Actual biosafety/ventilation requirements are recorded; no universal m2 per test."
       inputs:
         - cp_building
       output: "Q_area m2*year OR B_attr"
@@ -1264,7 +1264,7 @@ dataset_production:
         - who-lqms-2011
     - id: normalize_service
       applies_to: "all inventory rows"
-      rule: "N_F>0 is the deduplicated count of completed authorized patient F services with requested assay/panel scope delivered. Rejected/invalid/cancelled samples, technical replicates, QC/calibration/blank runs and report copies/amendments do not create extra completed F units; their attributable resources remain. For each nonreference raw cohort X_attr, amount_per_F=X_attr/N_F once; already per_F is not divided again. Raw reference output=N_F Item(s), normalized=N_F/N_F=1 Item(s); never literal1/N_F. Specimen, aliquot, analytical run, analyte result, fixed panel and report are different counts; any conversion uses explicit actual one-to-many mapping and complete delivered panel definition, not a generic ratio."
+      rule: "N_F>0 is the deduplicated count of completed authorized patient F services with requested assay/panel scope delivered. Rejected/invalid/cancelled samples, technical replicates, QC/calibration/blank runs and report copies/amendments do not create extra completed F units; their attributable resources remain. For each nonreference raw cohort X_attr, amount_per_F=X_attr/N_F once; already per_F is not divided again. Raw reference output=N_F Item(s), normalized=N_F/N_F=1 Item(s); never literal 1/N_F. Specimen, aliquot, analytical run, analyte result, fixed panel and report are different counts; any conversion uses explicit actual one-to-many mapping and complete delivered panel definition, not a generic ratio."
       inputs:
         - cp_service
         - cp_batch
@@ -1310,23 +1310,23 @@ published_dataset_profile:
 data_sources:
   - id: "unsd-cpc3-2025"
     type: "official_guidance"
-    reference: "UNSD CPC Version3.0 Explanatory Notes (30June2025), PDF508, adjacent507–510. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), PDF 508, adjacent 507–510. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
     used_for: "Human medical laboratory category and explicit pet/livestock exclusions"
   - id: "ghg-product-2011"
     type: "standard"
-    reference: "WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    reference: "WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
     used_for: "General service reference, boundary and physical allocation only; laboratory equations and capital/data/travel choices are authored extensions"
   - id: "who-waste-2024"
     type: "official_guidance"
-    reference: "WHO Health-care waste, 24October2024, Types of waste/Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste"
+    reference: "WHO Health-care waste, 24 October 2024, Types of waste/Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste"
     used_for: "Specific infectious/chemical and other actual waste fates; no universal hospital/laboratory waste intensity imported"
   - id: "who-lqms-2011"
     type: "handbook"
-    reference: "WHO Laboratory quality management system: handbook, 2011 Version1.1, chapter4 inventory,5 sample management,6–8 QC; original PDF49–76,89–102. https://www.who.int/publications/i/item/9789241548274"
+    reference: "WHO Laboratory quality management system: handbook, 2011 Version 1.1, chapter 4 inventory, 5 sample management, 6–8 QC; original PDF 49–76, 89–102. https://www.who.int/publications/i/item/9789241548274"
     used_for: "Original inventory/sample collection/rejection/retention/transport/disposal and QC/repeat/reporting context. Concrete reagent/material examples are conditional actual-route candidates, not WHO assay recipes. This historical handbook does not establish current accreditation or reproduce a current ISO standard."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e77f36f6872d2353f4f038c41a7f55f16ff7bf375fc87761a8678c92905d0a84"
+  source_sha256: "sha256:4f63d160efd0c46924da36546437bc5997a98a2751de6723d4424f3d0db2568e"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5637"
@@ -1425,15 +1425,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_66974"
+    - unit_id: "normative_66981"
       family: "validation"
       span:
         start:
-          offset: 66974
+          offset: 66981
           line: 620
           column: 1
         end:
-          offset: 68710
+          offset: 68717
           line: 628
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_service | reference_service | Require human F and positive N_F, complete target/panel/matrix/method/report qualifiers, actual technical authorization and count mapping; incomplete panels, invalid samples and QC are not additional completed patient tests. | `unsd-cpc3-2025`; `who-lqms-2011` |\n| validate_quantities | all inventory rows | Audit native quantity state, stock/formulation/density, batch/support allocation, cold/transport payload, sample fate and asset cumulative ledgers. Same-stage supplier q/R and single N_F normalization must be explicit and nonduplicative. Any unknown applicable route or unexplained/negative balance remains a study blocker; never clip or label not_applicable. For specimens verify same-boundary/W opening+externalin+reagents=closing+disjoint externalout/solidwaste/liquidwaste/evidenced other materialout; analysis/aliquot/internal transfer not extra sinks, retained liquid not duplicated, unknown transformation/loss remainsgap. For transport verify eachlegmass timesits owndistance then sum, loading/unloading, direct F versus full-load attribution once, R as supplier scaling not second allocation, and empty-leg responsibility retained despite zero payload; preserve soleN_F normalization. | `ghg-product-2011` |\n| validate_identity | all inventory rows | Verify every atomic flow/type/official localized name and property/unit chain before UUID-bound handoff. Reference product and unverified rows remain manifest-tracked, never replaced by count/time properties. Machine pass is not complete identities, scientific approval, assay validity or clinical efficacy. | `ghg-product-2011` |\n\n"
@@ -1453,11 +1453,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 66974
+              offset: 66981
               line: 620
               column: 1
             end:
-              offset: 66996
+              offset: 67003
               line: 620
               column: 23
           text: "## 9. Validation Rules"
@@ -1555,40 +1555,40 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_service"
       identity_kind: "explicit"
-      unit_id: "normative_66974"
+      unit_id: "normative_66981"
       source_span:
         start:
-          offset: 67069
+          offset: 67076
           line: 624
           column: 1
         end:
-          offset: 67372
+          offset: 67379
           line: 624
           column: 304
     - pointer: "/validation_rules/1"
       rule_id: "validate_quantities"
       identity_kind: "explicit"
-      unit_id: "normative_66974"
+      unit_id: "normative_66981"
       source_span:
         start:
-          offset: 67373
+          offset: 67380
           line: 625
           column: 1
         end:
-          offset: 68334
+          offset: 68341
           line: 625
           column: 962
     - pointer: "/validation_rules/2"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_66974"
+      unit_id: "normative_66981"
       source_span:
         start:
-          offset: 68335
+          offset: 68342
           line: 626
           column: 1
         end:
-          offset: 68708
+          offset: 68715
           line: 626
           column: 374
   diagnostics:
@@ -1630,14 +1630,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_66974"
+      unit_id: "normative_66981"
       source_span:
         start:
-          offset: 66974
+          offset: 66981
           line: 620
           column: 1
         end:
-          offset: 66996
+          offset: 67003
           line: 620
           column: 23
 projection_metadata:
@@ -1647,5 +1647,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e77f36f6872d2353f4f038c41a7f55f16ff7bf375fc87761a8678c92905d0a84"
-  generated_content_sha256: "sha256:175382ae4cbeb0b769ded5637277d64af47e44071aa87bd37edcc476d8b5c449"
+    sha256: "sha256:4f63d160efd0c46924da36546437bc5997a98a2751de6723d4424f3d0db2568e"
+  generated_content_sha256: "sha256:81e008f5d4ed908715281feb5e9a4b1a08a198092ad62604f9dfc5c32ddef2c5"

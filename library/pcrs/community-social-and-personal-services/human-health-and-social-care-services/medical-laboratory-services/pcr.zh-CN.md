@@ -641,7 +641,7 @@ sync_with: pcr.en-US.md
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| unsd-cpc3-2025 | official_guidance | UNSD CPC Version3.0 Explanatory Notes (30June2025), PDF508, adjacent507–510. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 人体医学实验室类别及明确宠物/家畜排除 |
-| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用服务参考、边界及物理分配；实验室公式及资本/数据/出行选择为作者扩展 |
-| who-waste-2024 | official_guidance | WHO Health-care waste, 24October2024, Types of waste/Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste | 具体感染性/化学及其他实际废物归趋；不移用通用医院/实验室废物强度 |
-| who-lqms-2011 | handbook | WHO Laboratory quality management system: handbook, 2011 Version1.1, chapter4 inventory,5 sample management,6–8 QC; original PDF49–76,89–102. https://www.who.int/publications/i/item/9789241548274 | 原始库存/样本采集/拒收/保留/运输/处置及QC/重复/报告背景。具体试剂/材料例为条件实际路径候选，不是WHO分析配方。此历史手册不确定当前认可，也不复现现行ISO标准。 |
+| unsd-cpc3-2025 | official_guidance | UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), PDF 508, adjacent 507–510. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 人体医学实验室类别及明确宠物/家畜排除 |
+| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用服务参考、边界及物理分配；实验室公式及资本/数据/出行选择为作者扩展 |
+| who-waste-2024 | official_guidance | WHO Health-care waste, 24 October 2024, Types of waste/Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste | 具体感染性/化学及其他实际废物归趋；不移用通用医院/实验室废物强度 |
+| who-lqms-2011 | handbook | WHO Laboratory quality management system: handbook, 2011 Version 1.1, chapter 4 inventory, 5 sample management, 6–8 QC; original PDF 49–76, 89–102. https://www.who.int/publications/i/item/9789241548274 | 原始库存/样本采集/拒收/保留/运输/处置及QC/重复/报告背景。具体试剂/材料例为条件实际路径候选，不是WHO分析配方。此历史手册不确定当前认可，也不复现现行ISO标准。 |

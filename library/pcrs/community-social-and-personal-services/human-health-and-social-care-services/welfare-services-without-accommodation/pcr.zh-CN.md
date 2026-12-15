@@ -566,6 +566,6 @@ sync_with: pcr.en-US.md
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc-2025 | official_guidance | UNSD,CPC3.0 Explanatory Notes,30 June2025,PDF390–392,410–413,497–498,506,508–512; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整93530援助租金补贴食品券资格认定及家庭预算辅导，明确排除913公共行政，实际金融法律会计税务临床住宿社会邻类。不采辖区资格收入福利批准资源成功数值。 |
-| ghg-product-2011 | standard | WRI/WBCSD,Product Life Cycle Accounting and Reporting Standard(2011),printed28–29,36,42,62–63; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 一般功能单位生命周期数据物理分配；案例转移库存在制同寿命终端原生R及数量状态公式为声明前景控制，不是福利强度政策或金融建议。 |
-| epa-fugitive-2020 | official_guidance | US EPA,Fugitive Emissions Guidance(December2020),PDF11–12,15; https://19january2021snapshot.epa.gov/sites/static/files/2020-12/documents/fugitiveemissions.pdf | 储存收发制冷剂及额定capacity平衡情境，实际安装及外供未用批次控制另行自定，不采用采购气体捷径默认泄漏或GWP。 |
+| un-cpc-2025 | official_guidance | UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, PDF 390–392, 410–413, 497–498, 506, 508–512; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整93530援助租金补贴食品券资格认定及家庭预算辅导，明确排除913公共行政，实际金融法律会计税务临床住宿社会邻类。不采辖区资格收入福利批准资源成功数值。 |
+| ghg-product-2011 | standard | WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), printed 28–29, 36, 42, 62–63; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 一般功能单位生命周期数据物理分配；案例转移库存在制同寿命终端原生R及数量状态公式为声明前景控制，不是福利强度政策或金融建议。 |
+| epa-fugitive-2020 | official_guidance | US EPA, Fugitive Emissions Guidance(December 2020), PDF 11–12, 15; https://19january2021snapshot.epa.gov/sites/static/files/2020-12/documents/fugitiveemissions.pdf | 储存收发制冷剂及额定capacity平衡情境，实际安装及外供未用批次控制另行自定，不采用采购气体捷径默认泄漏或GWP。 |

@@ -5,7 +5,7 @@ product_category_identity:
   canonical_pcr_id: "pcr.community-social-and-personal-services.human-health-and-social-care-services.other-human-health-services-n-e-c"
   classification_refs: "CPC 3.0: 9 Community, social and personal services > 93 Human health and social care services > 931 Human health services > 9319 Other human health services > 93199 Other human health services n.e.c."
   covered_products: "Actual qualified non-doctor residual paramedical F profiles, including all UN examples"
-  excluded_products: "Specific9311/93121–23/93191–97 functions; social care; education/fitness; goods-only sale"
+  excluded_products: "Specific 9311/93121–23/93191–97 functions; social care; education/fitness; goods-only sale"
   representative_product: "One defined actual function/need/modality service session OR bounded course F"
   production_route: "Qualified assessment/applicability > actual selected tasks/communication > recorded delivery endpoint and actual follow-up"
   market_state: "Provided qualified service, not verified cure or a substitute for another therapy"
@@ -874,7 +874,7 @@ dataset_production:
   calculation_rules:
     - id: native_state
       applies_to: "all inventory rows"
-      rule: "Declare pool_unallocated, cohort_attributed or per_F. For disjoint raw native pools X_attr=X_direct_F+(d/H)*X_shared_all, H>0, 0<=d<=H and all-user shares sum to1. Direct or already attributed equipment/area/travel/native outputs have shared residual0 and receive no second share. per_F quantities retain proof of prior attribution/normalization and bypass further N_F division. Use actual causal physical task/load/time/space drivers including failed work and assigned idle/standby; count share alone does not establish equal intensity across modalities or needs."
+      rule: "Declare pool_unallocated, cohort_attributed or per_F. For disjoint raw native pools X_attr=X_direct_F+(d/H)*X_shared_all, H>0, 0<=d<=H and all-user shares sum to 1. Direct or already attributed equipment/area/travel/native outputs have shared residual 0 and receive no second share. per_F quantities retain proof of prior attribution/normalization and bypass further N_F division. Use actual causal physical task/load/time/space drivers including failed work and assigned idle/standby; count share alone does not establish equal intensity across modalities or needs."
       inputs:
         - "all native protocols"
         - cp_service
@@ -883,7 +883,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_power
       applies_to: "service_power"
-      rule: "E=(meter_end_kWh-meter_start_kWh)*3.6 MJ/kWh, with resets/import/export and actual AC boundary reconciled; direct-F or disjoint shared pool assigned once. Battery/DC measurements require actual charging/loss bridge, not100% efficiency. Deduct supplier-covered/submetered device/linen/digital energy once."
+      rule: "E=(meter_end_kWh-meter_start_kWh)*3.6 MJ/kWh, with resets/import/export and actual AC boundary reconciled; direct-F or disjoint shared pool assigned once. Battery/DC measurements require actual charging/loss bridge, not 100% efficiency. Deduct supplier-covered/submetered device/linen/digital energy once."
       inputs:
         - cp_service_power
       output: "E_attr MJ"
@@ -917,7 +917,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_device
       applies_to: "tablet, scale, couch"
-      rule: "All-user Q_device=(h_active_all+h_idle_all)*(d/H), H>0, or direct-F Q_device=h_active_F+h_idle_F without another share; mixed pools are disjoint. Result is cohort_attributed device*h, including opening in-use asset responsibility. With evidenced H_life>0 and matched driver/idle convention, expanded B_attr=B_life*Q_device/H_life is an alternative to native service q/R, never both or another life division. Across all users/periods cumulative sum(Q_device/H_life)<=1 with closure1 including assigned idle/early retirement. Unknown life requires an explicit evidence/uncertainty scenario pending review, no default life. Preserve original shares/revision history and reassess remaining shares on changes."
+      rule: "All-user Q_device=(h_active_all+h_idle_all)*(d/H), H>0, or direct-F Q_device=h_active_F+h_idle_F without another share; mixed pools are disjoint. Result is cohort_attributed device*h, including opening in-use asset responsibility. With evidenced H_life>0 and matched driver/idle convention, expanded B_attr=B_life*Q_device/H_life is an alternative to native service q/R, never both or another life division. Across all users/periods cumulative sum(Q_device/H_life)<=1 with closure at 1 including assigned idle/early retirement. Unknown life requires an explicit evidence/uncertainty scenario pending review, no default life. Preserve original shares/revision history and reassess remaining shares on changes."
       inputs:
         - cp_tablet
         - cp_scale
@@ -927,7 +927,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_building
       applies_to: "building"
-      rule: "All-user pool Q_area=A_all*y_W*(d/H), H>0; direct-F Q_area=sum A_F*y_F without another share. With full-asset A_all>0 and actual/evidenced life L>0 choose native Q_area service or B_attr=B_life*Q_area/(A_all*L), not both or another life division. All-user/all-period cumulative shares<=1 with closure1, reserved/idle/early-retirement responsibility and historical revisions retained. Unknown lifetime remains a declared pending-review scenario; no fixed area/life per therapy."
+      rule: "All-user pool Q_area=A_all*y_W*(d/H), H>0; direct-F Q_area=sum A_F*y_F without another share. With full-asset A_all>0 and actual/evidenced life L>0 choose native Q_area service or B_attr=B_life*Q_area/(A_all*L), not both or another life division. All-user/all-period cumulative shares<=1 with closure at 1, reserved/idle/early-retirement responsibility and historical revisions retained. Unknown lifetime remains a declared pending-review scenario; no fixed area/life per therapy."
       inputs:
         - cp_building
       output: "Q_area m2*year OR B_attr"
@@ -935,7 +935,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_laundry
       applies_to: "laundry"
-      rule: "q_laundry=sum actual dry towel kg submitted per wash cycle, with actual shared-load responsibility, supplier R/dry-mass/covered stages matched. Textile manufacture/replacement/retirement is not laundering: if included, use a separate exact textile product/lifetime-equivalent ledger including opening in-use towels and actual/evidenced total life uses, cumulative shares<=1 with closure1, unknown-life scenarios and preserved revisions; physical new purchases and current physical disposal are not added again after lifecycle allocation. Complete textile/laundry bundles versus split life/wash stages are exclusive. No assumed towel or wash count per session."
+      rule: "q_laundry=sum actual dry towel kg submitted per wash cycle, with actual shared-load responsibility, supplier R/dry-mass/covered stages matched. Textile manufacture/replacement/retirement is not laundering: if included, use a separate exact textile product/lifetime-equivalent ledger including opening in-use towels and actual/evidenced total life uses, cumulative shares<=1 with closure at 1, unknown-life scenarios and preserved revisions; physical new purchases and current physical disposal are not added again after lifecycle allocation. Complete textile/laundry bundles versus split life/wash stages are exclusive. No assumed towel or wash count per session."
       inputs:
         - cp_laundry
       output: "q_attr dry textile kg"
@@ -943,7 +943,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_transport
       applies_to: "travel"
-      rule: "q_vehicle_attr=sum_leg km_leg*a_legF, using actual causal route/stop responsibility a_legF=d_legF/H_leg, H_leg>0 and shares across beneficiaries sum to1. Keep multi-client routes, actual mode, failed access and assigned return/deadhead; multiple tasks/participants at a stop do not duplicate the full trip. Result is already F attributed. Whole purchased transport q/R or own vehicle/fuel/power/capital/emission expansion are exclusive per leg/stage. Any own combustion needs actual fuel/composition/carbon bridge and separate substance emissions; do not infer avoided travel by assuming remote and physical interventions are equivalent."
+      rule: "q_vehicle_attr=sum_leg km_leg*a_legF, using actual causal route/stop responsibility a_legF=d_legF/H_leg, H_leg>0 and shares across beneficiaries sum to 1. Keep multi-client routes, actual mode, failed access and assigned return/deadhead; multiple tasks/participants at a stop do not duplicate the full trip. Result is already F attributed. Whole purchased transport q/R or own vehicle/fuel/power/capital/emission expansion are exclusive per leg/stage. Any own combustion needs actual fuel/composition/carbon bridge and separate substance emissions; do not infer avoided travel by assuming remote and physical interventions are equivalent."
       inputs:
         - cp_travel
       output: "q_attr vehicle*km"
@@ -980,7 +980,7 @@ dataset_production:
         - ghg-product-2011
     - id: supplier_scale
       applies_to: "all inventory rows"
-      rule: "Record finite positive native supplier R, unit U, actual function/formulation, quality/capacity and covered stages. q must match dimension and service/material meaning; cross-dimension conversion requires actual evidence, otherwise pending. Raw cohort route B_cohort=B_R*(X_attr/R), B_perF=B_cohort/N_F once. Already per_F route B_perF=B_R*(x_perF/R) with no further N_F division. Same-stage routes are exclusive; R is not assumed1, and device count/hour, kg, trip/km or therapy unit are not interchangeable. Native-service vector and alternative expanded lifecycle B_attr are not additive. Exclude covered-stage overlaps before scaling."
+      rule: "Record finite positive native supplier R, unit U, actual function/formulation, quality/capacity and covered stages. q must match dimension and service/material meaning; cross-dimension conversion requires actual evidence, otherwise pending. Raw cohort route B_cohort=B_R*(X_attr/R), B_perF=B_cohort/N_F once. Already per_F route B_perF=B_R*(x_perF/R) with no further N_F division. Same-stage routes are exclusive; R is not assumed 1, and device count/hour, kg, trip/km or therapy unit are not interchangeable. Native-service vector and alternative expanded lifecycle B_attr are not additive. Exclude covered-stage overlaps before scaling."
       inputs:
         - "each actual supplier protocol"
         - quantity_state
@@ -990,7 +990,7 @@ dataset_production:
         - ghg-product-2011
     - id: normalize_service
       applies_to: "all inventory rows"
-      rule: "For one homogeneous qualified residual-category F, N_F>0 counts actual completed defined delivery endpoints, not improvement/safety/success. For a bounded course, completion/termination and actual prescribed/planned versus delivered tasks/sessions and follow-up are declared; complete-course burden traces all linked resources across windows/providers and is not a fixed session multiplier or annual-resources/discharge ratio. Session and course remain separate F results. Raw reference output=N_F Item(s), normalized=N_F/N_F=1 Item(s), never literal1/N_F. Nonreference raw cohort X_attr/N_F once; already per_F remains unchanged. Failed/partial/cancelled work, readiness and actual adverse-event/escalation resources retain their responsibility but do not fabricate completed F units."
+      rule: "For one homogeneous qualified residual-category F, N_F>0 counts actual completed defined delivery endpoints, not improvement/safety/success. For a bounded course, completion/termination and actual prescribed/planned versus delivered tasks/sessions and follow-up are declared; complete-course burden traces all linked resources across windows/providers and is not a fixed session multiplier or annual-resources/discharge ratio. Session and course remain separate F results. Raw reference output=N_F Item(s), normalized=N_F/N_F=1 Item(s), never literal 1/N_F. Nonreference raw cohort X_attr/N_F once; already per_F remains unchanged. Failed/partial/cancelled work, readiness and actual adverse-event/escalation resources retain their responsibility but do not fabricate completed F units."
       inputs:
         - cp_service
         - "all native protocols"
@@ -1000,7 +1000,7 @@ dataset_production:
   data_quality_requirements:
     - id: dq_function
       applies_to: "reference_service"
-      requirement: "Retain modality/functional need, recipient baseline, actual task/quality/duration and professional responsibility; unlike therapies or channels do not become comparable because both are counted as1. Clinical safety/effectiveness/equivalence require separate evidence; statistical inclusion, low materials or dilution is not endorsement."
+      requirement: "Retain modality/functional need, recipient baseline, actual task/quality/duration and professional responsibility; unlike therapies or channels do not become comparable because both are counted as 1. Clinical safety/effectiveness/equivalence require separate evidence; statistical inclusion, low materials or dilution is not endorsement."
       evidence: "unsd-cpc3-2025; nccih-acupuncture; nccih-homeopathy"
     - id: dq_trace
       applies_to: "all inventory rows"
@@ -1033,15 +1033,15 @@ published_dataset_profile:
 data_sources:
   - id: "unsd-cpc3-2025"
     type: "official_guidance"
-    reference: "UNSD CPC Version3.0 Explanatory Notes (30June2025), PDF509 (93199) and506–510 neighbors. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), PDF 509 (93199) and 506–510 neighbors. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
     used_for: "Full residual category, all five source examples, qualified non-doctor note and adjacent distinctions"
   - id: "ghg-product-2011"
     type: "standard"
-    reference: "WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    reference: "WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
     used_for: "General service unit/boundary/allocation only; native equations and capital/digital/travel/fate choices are authored extensions"
   - id: "who-waste-2024"
     type: "official_guidance"
-    reference: "WHO Health-care waste (24October2024), Types of waste/Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste"
+    reference: "WHO Health-care waste (24 October 2024), Types of waste/Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste"
     used_for: "Actual sharps/chemical/other waste segregation and treatment; no universal healthcare quantity range adopted"
   - id: "nccih-acupuncture"
     type: "official_guidance"
@@ -1053,18 +1053,18 @@ data_sources:
     used_for: "Different physical formulation/carrier possibilities, evidence/safety limitations and prohibition on inferring zero material or efficacy from dilution; no recipe or regulatory claim adopted"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:960c2596e4cde109113c03c84d888c194a387e2824c6b0e51f7c3ece4f78e884"
+  source_sha256: "sha256:c6c10227ac6f57b64d468ee8e31c9626358cfcdd50ba2d4719732b4eb7303de3"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6650"
+    - unit_id: "normative_6651"
       family: "system_boundary"
       span:
         start:
-          offset: 6650
+          offset: 6651
           line: 59
           column: 1
         end:
-          offset: 9408
+          offset: 9409
           line: 78
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented actual human functional need and qualified non-doctor responsibility, residual-category review and selected F |\n| starting_condition_role | Service entry, not proof of therapeutic value or reason to omit upstream resources |\n| product_classification_scope | CPC 3.0 93199 |\n| recursive_input_rule | Bound purchased health/digital/transport/laundry/asset modules by exact F or material/function/native unit/quality and stages; retain upstream inventory, stop at verified module and remove overlaps |\n| upstream_dataset_requirement | Matched actual formulations/materials, utility, device/premises, travel/digital/laundry and waste sources with positive native R and covered stages |\n| disclosure | Residual applicability; modality and evidence limits; session/course/channel/tasks; supplier stage and shared capacity; actual materials/fates; failures/standby; stock/asset history; identity gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| sb_scope | delivery | All five UN examples remain category input: acupuncture, aroma therapy, speech therapy, homeopathy, nutrition therapy. Actual datasets must define the specific function and needs rather than a generic wellness/treatment average. Physician diagnosis, nursing, physiotherapy and other specific categories are separate even when provider tasks overlap; ordinary education/sport, self-administered commodity use and retail are not qualified F output. | `unsd-cpc3-2025` |\n| sb_actual_resources | all inventory rows | Include actual assessment/preparation, delivered task/contact, required hygiene, equipment/premises lifecycle, documentation/follow-up, travel/digital support, laundry and waste responsibility. Cards are a minimal conditional resource set, not a modality-specific prescription or an exhaustive roster. Add each actual other formulation, carrier, food, textile life provision, device, energy/fuel/refrigerant, packaging, waste and elementary substance separately; no generic remedy/medical-supply/waste selector. Customer-supplied inputs are not zero because not bought by the practitioner. | `ghg-product-2011`; `who-waste-2024` |\n| sb_absence | all inventory rows | Only evidenced physical absence permits not_applicable. Applicable missing measurements/identity, uncertain oil/material fates or unknown service quality remain gaps, never zero. If actual cooling/fuel/onsite production is included, instantiate exact substances and native stock/charge/carbon/energy/fate bridges, separating internal recovery/transfer and complete supplier-covered stages; topups or product use do not prove air release. | `ghg-product-2011` |\n\n"
@@ -1084,11 +1084,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6650
+              offset: 6651
               line: 59
               column: 1
             end:
-              offset: 6671
+              offset: 6672
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -1104,15 +1104,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24283"
+    - unit_id: "normative_24284"
       family: "allocation"
       span:
         start:
-          offset: 24283
+          offset: 24284
           line: 439
           column: 1
         end:
-          offset: 25427
+          offset: 25428
           line: 446
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_physical | all inventory rows | Subdivide/direct-measure first; only unallocated residual pools receive documented causal shares once. Shared premises, practitioner time, group sessions and devices require actual function/load/capacity responsibility, not assumed equal therapeutic value. Staff person-time is a driver record, not automatically a completed recipient-service count or an elementary emission. | `ghg-product-2011` |\n| alloc_overlap | all inventory rows | Same-stage supplier bundles versus split resources are exclusive. Allocate each actual joint/group task and capacity once; duplicate participants, providers or report/communication copies do not create a second whole session. Economic fallback requires justified failure of physical drivers and sensitivity. No credit for claimed cure, symptom change, avoided medical treatment, reduced visits or substituted therapy without independent matched evidence and an explicitly reviewed study model; this PCR supplies no such default. | `ghg-product-2011` |\n\n"
@@ -1132,11 +1132,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24283
+              offset: 24284
               line: 439
               column: 1
             end:
-              offset: 24323
+              offset: 24324
               line: 439
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1152,15 +1152,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_52288"
+    - unit_id: "normative_52308"
       family: "validation"
       span:
         start:
-          offset: 52288
+          offset: 52308
           line: 503
           column: 1
         end:
-          offset: 53658
+          offset: 53678
           line: 511
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_applicability | reference_service | Require qualified non-doctor responsibility, actual human paramedical function, no more specific category and explicit F need/task/quality/duration/channel. Health/wellness branding, physician activity, retail or ordinary teaching/fitness is not automatic residual-class output. | `unsd-cpc3-2025` |\n| validate_pipeline | all inventory rows | Require positive N_F and actual task completion, raw versus attributed versus per_F state, one physical share, actual dimension-matched positive supplier R, one normalization and nonduplicated supplier/asset/stock/waste stages. Session/course count conversion requires actual history, not a generic multiplier. Unexplained/negative material balances or unknown applicable routes remain blockers, not clipped or not_applicable. | `ghg-product-2011` |\n| validate_identity | all inventory rows | Before UUID-bound handoff verify each atomic flow, type, official localized name and property/unit chain against actual direct records. Reference product remains unresolved under the candidate contract; quantity properties do not substitute for identity. Machine pass does not establish identity completeness, scientific/clinical approval or safe/effective treatment. | `ghg-product-2011` |\n\n"
@@ -1180,11 +1180,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 52288
+              offset: 52308
               line: 503
               column: 1
             end:
-              offset: 52310
+              offset: 52330
               line: 503
               column: 23
           text: "## 9. Validation Rules"
@@ -1204,154 +1204,154 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_scope"
       identity_kind: "explicit"
-      unit_id: "normative_6650"
+      unit_id: "normative_6651"
       source_span:
         start:
-          offset: 7742
+          offset: 7743
           line: 74
           column: 1
         end:
-          offset: 8233
+          offset: 8234
           line: 74
           column: 492
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_actual_resources"
       identity_kind: "explicit"
-      unit_id: "normative_6650"
+      unit_id: "normative_6651"
       source_span:
         start:
-          offset: 8234
+          offset: 8235
           line: 75
           column: 1
         end:
-          offset: 8909
+          offset: 8910
           line: 75
           column: 676
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_absence"
       identity_kind: "explicit"
-      unit_id: "normative_6650"
+      unit_id: "normative_6651"
       source_span:
         start:
-          offset: 8910
+          offset: 8911
           line: 76
           column: 1
         end:
-          offset: 9406
+          offset: 9407
           line: 76
           column: 497
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_physical"
       identity_kind: "explicit"
-      unit_id: "normative_24283"
+      unit_id: "normative_24284"
       source_span:
         start:
-          offset: 24396
+          offset: 24397
           line: 443
           column: 1
         end:
-          offset: 24834
+          offset: 24835
           line: 443
           column: 439
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_overlap"
       identity_kind: "explicit"
-      unit_id: "normative_24283"
+      unit_id: "normative_24284"
       source_span:
         start:
-          offset: 24835
+          offset: 24836
           line: 444
           column: 1
         end:
-          offset: 25425
+          offset: 25426
           line: 444
           column: 591
     - pointer: "/validation_rules/0"
       rule_id: "validate_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_52288"
+      unit_id: "normative_52308"
       source_span:
         start:
-          offset: 52383
+          offset: 52403
           line: 507
           column: 1
         end:
-          offset: 52729
+          offset: 52749
           line: 507
           column: 347
     - pointer: "/validation_rules/1"
       rule_id: "validate_pipeline"
       identity_kind: "explicit"
-      unit_id: "normative_52288"
+      unit_id: "normative_52308"
       source_span:
         start:
-          offset: 52730
+          offset: 52750
           line: 508
           column: 1
         end:
-          offset: 53222
+          offset: 53242
           line: 508
           column: 493
     - pointer: "/validation_rules/2"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_52288"
+      unit_id: "normative_52308"
       source_span:
         start:
-          offset: 53223
+          offset: 53243
           line: 509
           column: 1
         end:
-          offset: 53656
+          offset: 53676
           line: 509
           column: 434
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6650"
+      unit_id: "normative_6651"
       source_span:
         start:
-          offset: 6650
+          offset: 6651
           line: 59
           column: 1
         end:
-          offset: 6671
+          offset: 6672
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6650"
+      unit_id: "normative_6651"
       source_span:
         start:
-          offset: 6699
+          offset: 6700
           line: 63
           column: 1
         end:
-          offset: 7669
+          offset: 7670
           line: 70
           column: 214
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24283"
+      unit_id: "normative_24284"
       source_span:
         start:
-          offset: 24283
+          offset: 24284
           line: 439
           column: 1
         end:
-          offset: 24323
+          offset: 24324
           line: 439
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_52288"
+      unit_id: "normative_52308"
       source_span:
         start:
-          offset: 52288
+          offset: 52308
           line: 503
           column: 1
         end:
-          offset: 52310
+          offset: 52330
           line: 503
           column: 23
 projection_metadata:
@@ -1361,5 +1361,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:960c2596e4cde109113c03c84d888c194a387e2824c6b0e51f7c3ece4f78e884"
-  generated_content_sha256: "sha256:6f581ba4c501a69cae654e8ed8cd64962e48ea539da1596a139d0189cf129c82"
+    sha256: "sha256:c6c10227ac6f57b64d468ee8e31c9626358cfcdd50ba2d4719732b4eb7303de3"
+  generated_content_sha256: "sha256:874b259c0e053c6c8e198d4908b9a499cfd70c1c22abba613085c9a62a9cd942"

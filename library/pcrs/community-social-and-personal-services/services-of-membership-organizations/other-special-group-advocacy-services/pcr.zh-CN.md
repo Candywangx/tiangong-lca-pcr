@@ -623,8 +623,8 @@ Disability Rights UK同时描述信息、网络和政策影响及其它商业活
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc3-95993 | official_guidance | 联合国统计司，CPC3.0子类95993解释，2025；https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 公众教育/影响及社区社会活动/设施支持的特殊群体保护改善范围，不给数量或通用配方。 |
-| un-cpc3-95 | official_guidance | 联合国统计司，CPC3.0大类95解释，2025；https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 独立住宿/教育/医疗社会/文体边界，不自动排除95993明示公众意识教育。 |
+| un-cpc3-95993 | official_guidance | 联合国统计司，CPC 3.0子类95993解释，2025；https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 公众教育/影响及社区社会活动/设施支持的特殊群体保护改善范围，不给数量或通用配方。 |
+| un-cpc3-95 | official_guidance | 联合国统计司，CPC 3.0大类95解释，2025；https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 独立住宿/教育/医疗社会/文体边界，不自动排除95993明示公众意识教育。 |
 | druk-functions | official_guidance | Disability Rights UK，About Us，观察2026-12-14；https://www.disabilityrightsuk.org/about-us/ | 一手信息、网络、政策/参与及独立商业流实例，不限英国，不给通用访问格式或数值因子。 |
 | mrg-functions | official_guidance | Minority Rights Group，What we do，页面观察2026-12-14；https://minorityrights.org/about-us/what-we-do/ | 一手少数/原住群体出版、意识提升、倡导及独立诉讼/培训功能。不采数值/效果声称。 |
 | runnymede-boundaries | official_guidance | Runnymede Trust，FAQs，观察2026-12-14；https://www.runnymedetrust.org/about/faqs | 一手教育资源与个案支持/课程限制，展示提供方差异，不是全类别排除。 |

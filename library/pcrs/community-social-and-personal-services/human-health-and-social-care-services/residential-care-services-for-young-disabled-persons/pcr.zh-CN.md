@@ -572,7 +572,7 @@ UN注释未给全球统一数值年龄门槛。记录实际年龄、研究/辖�
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| unsd-cpc3-2025 | official_guidance | UNSD CPC Version3.0 Explanatory Notes (30June2025), PDF509–510: 93210,93221–23 and93301–04; 931–933 neighboring functions. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整年轻残疾人机构类别及准确相邻排除；未提供数值年龄门槛 |
-| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 通用服务单位/边界/分配背景；入住、物理驱动、库存、供应及复用寿命公式为作者操作化；来源本身为GHG专项 |
+| unsd-cpc3-2025 | official_guidance | UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), PDF 509–510: 93210, 93221–23 and 93301–04; 931–933 neighboring functions. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整年轻残疾人机构类别及准确相邻排除；未提供数值年龄门槛 |
+| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 通用服务单位/边界/分配背景；入住、物理驱动、库存、供应及复用寿命公式为作者操作化；来源本身为GHG专项 |
 | who-assistive-technology | official_guidance | WHO Assistive technology, Overview/Who can benefit/What needs to be done. https://www.who.int/news-room/fact-sheets/detail/assistive-technology | 个体认知/沟通/听力/移动/自理/视力需求及实体/数字产品背景；不采用固定器具清单、寿命、照护方案或避免医疗信用 |
-| who-waste-2024 | official_guidance | WHO Health-care waste (24October2024), Types of waste/Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste | 适用时实际生活/污染/化学废物分类及处理；不推住宿废物均感染或套全球医院废物率 |
+| who-waste-2024 | official_guidance | WHO Health-care waste (24 October 2024), Types of waste/Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste | 适用时实际生活/污染/化学废物分类及处理；不推住宿废物均感染或套全球医院废物率 |

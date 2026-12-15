@@ -628,10 +628,10 @@ sync_with: pcr.en-US.md
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc3-95996 | official_guidance | 联合国统计司，CPC3.0子类95996解释，2025；https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 会员组织或基金会拨款，典型教育科研社区社会目的及明确排信贷7113，不给物理分母。 |
-| un-cpc3-95 | official_guidance | 联合国统计司，CPC3.0大类95解释，2025；https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 独立教育医疗社会住宿文体产品，不自动纳全部受资助活动。 |
+| un-cpc3-95996 | official_guidance | 联合国统计司，CPC 3.0子类95996解释，2025；https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 会员组织或基金会拨款，典型教育科研社区社会目的及明确排信贷7113，不给物理分母。 |
+| un-cpc3-95 | official_guidance | 联合国统计司，CPC 3.0大类95解释，2025；https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 独立教育医疗社会住宿文体产品，不自动纳全部受资助活动。 |
 | ford-process | official_guidance | Ford Foundation，How we make grants，观察2026-12-14；https://www.fordfoundation.org/work/our-grants/how-we-make-grants/ | 申请评审授予和访问集会书面报告实例，区分拨款与可偿还投资；不采当前项目资格概率、支出比例或固定强度。 |
 | macarthur-process | official_guidance | MacArthur Foundation，An Opportunity for Transparency: Illustrating Our Grant Process，观察2026-12-14；https://www.macfound.org/press/perspectives/an-opportunity-for-transparency-illustrating-our-grant-process | 典型邀请项目建议评审决定及项目差异，不设通用邀请、时长或案件单位。 |
 | wellcome-progress | official_guidance | Wellcome，How to report grant progress，观察2026-12-14；https://wellcome.org/research-funding/guidance/managing-grant/how-report-grant-progress | 实际监督、累计报告、结束后及转拨行政责任，不设通用日程或资助项目足迹效果。 |
-| wellcome-close | official_guidance | Wellcome，How to get the final10% of grant funds，观察2026-12-14；https://wellcome.org/research-funding/guidance/how-to-claim-funds-from-Wellcome/final-payment-expenditure-reports | 最终财务报告、核对、支付结项实例，标题比例及提供方时限不是PCR通用数量或规则。 |
+| wellcome-close | official_guidance | Wellcome，How to get the final 10% of grant funds，观察2026-12-14；https://wellcome.org/research-funding/guidance/how-to-claim-funds-from-Wellcome/final-payment-expenditure-reports | 最终财务报告、核对、支付结项实例，标题比例及提供方时限不是PCR通用数量或规则。 |
 | ghg-product-2011 | standard | WRI/WBCSD，《产品生命周期核算和报告标准》，2011，第6–9章；https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 通用服务规模持续期质量、披露边界过程图分配架构；案件数/在制寿命库存水尾部为需实际证据的作者实施，不是全影响认证。 |

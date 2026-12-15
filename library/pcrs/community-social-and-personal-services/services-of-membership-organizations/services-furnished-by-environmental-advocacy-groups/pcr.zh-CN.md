@@ -441,8 +441,8 @@ N 是报告周期内观察到的、正且有限的同质已完成包数量。共
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc95992-3 | official_guidance | 联合国统计司，CPC3.0 子类95992，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95992 | 环境自然保护野生动物组织信息政治影响筹款范围，不提供资源率效果因子 |
-| un-cpc95-3 | official_guidance | 联合国统计司，CPC3.0 第95类，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 独立普通住宿教育医疗社会文化娱乐体育接口 |
+| un-cpc95992-3 | official_guidance | 联合国统计司，CPC 3.0 子类95992，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95992 | 环境自然保护野生动物组织信息政治影响筹款范围，不提供资源率效果因子 |
+| un-cpc95-3 | official_guidance | 联合国统计司，CPC 3.0 第95类，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 独立普通住宿教育医疗社会文化娱乐体育接口 |
 | wwf-campaign | official_guidance | WWF-UK，Campaign for Nature With WWF，https://www.wwf.org.uk/act/campaign-with-us | 实际联署社区信息政策对话，同页生态恢复不自动倡导，不提供普遍强度效果因子 |
 | gpau-work | official_guidance | Greenpeace Australia Pacific，How Greenpeace Works，https://www.greenpeace.org.au/about-us/how-we-work/ | 实际调查公众联系会议行动传播路径，不要求通用船舶策略政治或资源强度 |
 | gpi-fundraising | official_guidance | Greenpeace International，Our values，Fundraising Principles，https://www.greenpeace.org/international/about/values/ | 实际捐赠筹款责任，其资助限制非通用LCA边界或捐赠资格 |

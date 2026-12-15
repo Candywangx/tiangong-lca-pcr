@@ -568,9 +568,9 @@ sync_with: pcr.en-US.md
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| unsd-cpc3-2025 | official_guidance | UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp.506–510 (93192 and neighbors on508). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整类别/功能及相邻产出边界 |
-| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), chapters6–9, PDF pp.30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用服务功能单位、范围及分配；护理公式/资本/出行/数字选择为作者扩展 |
+| unsd-cpc3-2025 | official_guidance | UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 506–510 (93192 and neighbors on 508). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整类别/功能及相邻产出边界 |
+| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), chapters 6–9, PDF pp. 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用服务功能单位、范围及分配；护理公式/资本/出行/数字选择为作者扩展 |
 | who-waste-2024 | official_guidance | WHO Health-care waste (24 October 2024), Types of waste and Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste | 分类及实际处理路线；不采用通用医院/护理废物强度 |
 | nhs-district-nursing | official_guidance | Sandwell and West Birmingham NHS Trust, District Nursing, Services / What happens during your visit? https://www.swbh.nhs.uk/services/district-nursing/ | 实际护理评估/任务/建议示例；当地成人/足不出户资格不强加全类别，不规定具体材料/剂量 |
-| gov-health-visiting | official_guidance | GOV.UK Part2: health visiting (ages0to5), updated12March2026, needs/levels/reviews/growth monitoring. https://www.gov.uk/government/publications/delivery-of-the-healthy-child-programme/part-2-health-visiting-ages-0-to-5 | 产妇儿童预防护理、变化需求/强度及责任；当地法定时间表和年龄限制不通用化 |
+| gov-health-visiting | official_guidance | GOV.UK Part 2: health visiting (ages 0 to 5), updated 12 March 2026, needs/levels/reviews/growth monitoring. https://www.gov.uk/government/publications/delivery-of-the-healthy-child-programme/part-2-health-visiting-ages-0-to-5 | 产妇儿童预防护理、变化需求/强度及责任；当地法定时间表和年龄限制不通用化 |
 | nhs-digital-health-visiting | official_guidance | Kent Community Health NHS Foundation Trust, Contact health visiting. https://family.kentcht.nhs.uk/support/your-family/health-visiting-services-for-you/contact-health-visiting/ | 仅实际电话/文字/诊所建议入口示例；渠道/联系邀请不能证明合格完整护理事件 |

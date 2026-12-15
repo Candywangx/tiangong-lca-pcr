@@ -524,8 +524,8 @@ sync_with: pcr.en-US.md
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| unsd-cpc3-2025 | official_guidance | UNSD CPC Version3.0 Explanatory Notes (30June2025), PDF509 (93199) and506–510 neighbors. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整剩余类别、全部五种原文示例、合格非医师注释及相邻区别 |
-| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用服务单位/边界/分配；原生公式和资本/数字/出行/归趋选择为作者扩展 |
-| who-waste-2024 | official_guidance | WHO Health-care waste (24October2024), Types of waste/Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste | 实际锐器/化学/其他废物分类及处理；不采用通用医疗数量范围 |
+| unsd-cpc3-2025 | official_guidance | UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), PDF 509 (93199) and 506–510 neighbors. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整剩余类别、全部五种原文示例、合格非医师注释及相邻区别 |
+| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用服务单位/边界/分配；原生公式和资本/数字/出行/归趋选择为作者扩展 |
+| who-waste-2024 | official_guidance | WHO Health-care waste (24 October 2024), Types of waste/Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste | 实际锐器/化学/其他废物分类及处理；不采用通用医疗数量范围 |
 | nccih-acupuncture | official_guidance | NCCIH Acupuncture: Effectiveness and Safety, What is acupuncture?/Is acupuncture safe? https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety | 实际针/电刺激方法示例及来源特定安全/证据边界，不是通用剂量/针数或比较疗效因子 |
 | nccih-homeopathy | official_guidance | NCCIH Homeopathy, What is homeopathy?/effectiveness and safety sections. https://www.nccih.nih.gov/health/homeopathy | 不同物理配方/载体可能性、证据/安全限制及不从稀释推零材料或疗效；不采用配方或法规断言 |

@@ -649,8 +649,8 @@ GHG产品标准提供通用服务功能单位、过程图、披露边界及分�
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc3-95920 | official_guidance | 联合国统计司，CPC3.0子类95920解释，2025；https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 政治公职组织信息/公关/筹款范围，不定义分母或资源强度。 |
-| un-cpc3-95 | official_guidance | 联合国统计司，CPC3.0大类95解释，2025；https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 独立住宿/教育/医疗社会/文化娱乐体育排除，不定义组织全部足迹。 |
+| un-cpc3-95920 | official_guidance | 联合国统计司，CPC 3.0子类95920解释，2025；https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 政治公职组织信息/公关/筹款范围，不定义分母或资源强度。 |
+| un-cpc3-95 | official_guidance | 联合国统计司，CPC 3.0大类95解释，2025；https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 独立住宿/教育/医疗社会/文化娱乐体育排除，不定义组织全部足迹。 |
 | fec-party-receipts | official_guidance | 美国联邦选举委员会，政党委员会收款记录，观察2026-12-14；https://www.fec.gov/help-candidates-and-committees/keeping-political-party-records/recording-receipts/ | 美国特定的实际收货、实物货物/服务及日期实例，不采全球法律门槛、物理因子或公开捐赠者信息义务。 |
 | ec-material-resources | official_guidance | 英国选举委员会，竞选材料开支，观察2026-12-14；https://www.electoralcommission.org.uk/voting-and-elections/campaigning-your-vote/spending-campaign-material | 实际印刷/数字/媒体/活动/运输资源路径，不采策略、法律支出期/门槛或通用路径/强度规定。 |
 | ghg-product-2011 | standard | WRI/WBCSD，《产品生命周期核算和报告标准》，2011，第6–9章；https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 通用服务功能单位、边界、过程图和分配背景；工作包、资源、库存、资产及保存为需实际数据的作者适配，不是碳标准全部影响认证。 |

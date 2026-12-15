@@ -621,6 +621,6 @@ sync_with: pcr.en-US.md
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc-2025 | official_guidance | UNSD,CPC3.0 Explanatory Notes,30 June2025,PDF354–356,498–500,506,508–512; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整93510日间照护场所及基础游戏相关教学和明确营地排除；实际教育残疾专门住宿临床家长咨询普通住宿边界。不采全球资格年龄配比强度或发展成功数值。 |
-| ghg-product-2011 | standard | WRI/WBCSD,Product Life Cycle Accounting and Reporting Standard(2011),printed28–29,36,42,62–63; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 一般分析单位生命周期数据及物理分配；儿童时间库存在制寿命终端原生R公式为声明前景控制，不是托育实测因子或全球托育处方。 |
-| epa-fugitive-2020 | official_guidance | US EPA,Fugitive Emissions Guidance(December2020),PDF11–12,15; https://19january2021snapshot.epa.gov/sites/static/files/2020-12/documents/fugitiveemissions.pdf | 储存收发制冷剂及额定容量平衡情境；实际充注和外供未用批次控制另行自定，不采默认泄漏GWP或采购气体捷径。 |
+| un-cpc-2025 | official_guidance | UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, PDF 354–356, 498–500, 506, 508–512; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整93510日间照护场所及基础游戏相关教学和明确营地排除；实际教育残疾专门住宿临床家长咨询普通住宿边界。不采全球资格年龄配比强度或发展成功数值。 |
+| ghg-product-2011 | standard | WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), printed 28–29, 36, 42, 62–63; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 一般分析单位生命周期数据及物理分配；儿童时间库存在制寿命终端原生R公式为声明前景控制，不是托育实测因子或全球托育处方。 |
+| epa-fugitive-2020 | official_guidance | US EPA, Fugitive Emissions Guidance(December 2020), PDF 11–12, 15; https://19january2021snapshot.epa.gov/sites/static/files/2020-12/documents/fugitiveemissions.pdf | 储存收发制冷剂及额定容量平衡情境；实际充注和外供未用批次控制另行自定，不采默认泄漏GWP或采购气体捷径。 |

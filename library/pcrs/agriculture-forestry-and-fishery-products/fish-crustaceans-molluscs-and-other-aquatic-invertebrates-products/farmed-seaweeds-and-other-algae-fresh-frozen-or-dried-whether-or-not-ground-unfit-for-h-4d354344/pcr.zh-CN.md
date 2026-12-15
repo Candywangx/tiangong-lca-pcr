@@ -88,7 +88,7 @@ sync_with: pcr.en-US.md
 | conditioning | 状态调理 | conditional | 实际清洗、冻结、干燥或研磨 | foreground_production | 每 1 kg 参考流 |
 | release | 放行与残余责任 | required | 所有批次；废物及排放行仅在适用时启用 | foreground_production | 每 1 kg 参考流 |
 
-分开维护两套账。首先采用cp_stage/cp_water逐批逐阶段核对未作负荷分配的物理投入、产出、库存变化、损失、湿质量、干固体和水。内部转移双方保留相同质量、状态及采样基准；负荷分配比例不得改变物理转移质量。随后对共用外部投入和服务建立单独负荷归属视图。已核对物理视图及已归属负荷视图均仅一次归一至同一首次净放行产品千克数，不在每个下游阶段重复归一转移。仅在合并相连前景阶段时抵消匹配内部转移对。鲜品绕过路线在放行端直接接收其实测收获产出份额；调理及绕过份额之和等于扣除库存/损失后的实测收获产出，不是两份整股产出。无场内繁殖时，propagation表示有据外购种苗接收备料阶段并保留供应方育苗负担。缺失起始繁殖材料及其他实际投入仍须分别新增具体行。不同状态分别建最终放行账：参考数据集仅以其选定声明状态作最终分母。其他鲜/冻/干分支保留独立物理共产品记录并作有据负荷归属，不得合并为鲜干混合参考产出。条件性不存在须有证据。未设类别数量范围。
+分开维护两套账。首先采用各阶段的转移与水量采集协议逐批逐阶段核对未作负荷分配的物理投入、产出、库存变化、损失、湿质量、干固体和水。内部转移双方保留相同质量、状态及采样基准；负荷分配比例不得改变物理转移质量。随后对共用外部投入和服务建立单独负荷归属视图。已核对物理视图及已归属负荷视图均仅一次归一至同一首次净放行产品千克数，不在每个下游阶段重复归一转移。仅在合并相连前景阶段时抵消匹配内部转移对。鲜品绕过路线在放行端直接接收其实测收获产出份额；调理及绕过份额之和等于扣除库存/损失后的实测收获产出，不是两份整股产出。无场内繁殖时，propagation表示有据外购种苗接收备料阶段并保留供应方育苗负担。缺失起始繁殖材料及其他实际投入仍须分别新增具体行。不同状态分别建最终放行账：参考数据集仅以其选定声明状态作最终分母。其他鲜/冻/干分支保留独立物理共产品记录并作有据负荷归属，不得合并为鲜干混合参考产出。条件性不存在须有证据。未设类别数量范围。
 
 ### 阶段转移连接
 
@@ -115,13 +115,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：养殖海藻营养繁殖种苗
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_propagation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_propagation`
 - 来源：`fao-seaweed-2003`
 
 ###### 微藻接种培养物（`micro_seed`）
@@ -130,13 +130,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：微藻接种培养物
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_propagation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_propagation`
 - 来源：`osu-algal-biomass-2015`
 
 ###### 电力，交流电（`nursery_power`）
@@ -145,13 +145,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_propagation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_propagation`
 - 来源：`fao-seaweed-2003`; `osu-algal-biomass-2015`
 
 ###### 淡水（`nursery_water`）
@@ -160,13 +160,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：淡水 `3842fefe-c0b0-4181-a247-bb3aa8daab4f`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_propagation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_propagation`
 - 来源：
 
 ##### 废物流
@@ -183,13 +183,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：已备养殖大型藻种苗
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_propagation记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_propagation`
 - 来源：
 
 ###### 已备微藻接种悬液（`micro_seed_out`）
@@ -198,13 +198,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：已备微藻接种悬液
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_propagation记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_propagation`
 - 来源：
 
 ##### 废物流
@@ -217,13 +217,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：水蒸气 `fe0acd60-3ddc-11dd-ac04-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_water记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_water_propagation记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_propagation`
 - 来源：
 
 ###### 返入海洋的液态水（`propagation_water_to_sea`）
@@ -232,13 +232,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：返入海洋的液态水
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_water记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_water_propagation记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_propagation`
 - 来源：
 
 ###### 返入河流的液态水（`propagation_water_to_river`）
@@ -247,13 +247,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：返入河流的液态水
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_water记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_water_propagation记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_propagation`
 - 来源：
 
 ### 过程：养殖与维护（`cultivation`）
@@ -268,13 +268,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：已备养殖大型藻种苗
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_cultivation记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_cultivation`
 - 来源：
 
 ###### 已备微藻接种悬液（`micro_seed_in`）
@@ -283,13 +283,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：已备微藻接种悬液
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_cultivation记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_cultivation`
 - 来源：
 
 ###### 电力，交流电（`culture_power`）
@@ -298,13 +298,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_cultivation`
 - 来源：`doe-algal-production`; `osu-algal-biomass-2015`
 
 ###### 柴油（`farm_diesel`）
@@ -313,13 +313,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_cultivation`
 - 来源：
 
 ###### 淡水（`culture_water`）
@@ -328,13 +328,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：淡水 `3842fefe-c0b0-4181-a247-bb3aa8daab4f`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_cultivation`
 - 来源：`doe-algal-production`
 
 ###### 硝酸钠，工业产品（`sodium_nitrate`）
@@ -343,13 +343,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：硝酸钠，工业产品 `0ed3a538-83f8-546f-8677-dd21a7cca03a`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_cultivation`
 - 来源：`osu-algal-biomass-2015`
 
 ###### 磷酸二氢钾（`phosphate_salt`）
@@ -358,13 +358,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：磷酸二氢钾
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_cultivation`
 - 来源：`osu-algal-biomass-2015`
 
 ###### 七水硫酸镁（`magnesium_salt`）
@@ -373,13 +373,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：七水硫酸镁 `099ef12e-1a6c-4cfc-a320-fe42bd363a91`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_cultivation`
 - 来源：`osu-algal-biomass-2015`
 
 ###### 七水硫酸亚铁（`iron_salt`）
@@ -388,13 +388,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：七水硫酸亚铁
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_cultivation`
 - 来源：`osu-algal-biomass-2015`
 
 ###### 氯化钠（`culture_salt`）
@@ -403,13 +403,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：氯化钠
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_cultivation`
 - 来源：`osu-algal-biomass-2015`
 
 ###### 碳酸氢钠（`bicarbonate`）
@@ -418,13 +418,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：碳酸氢钠 `4aef6625-223e-4097-8b0d-97eb9a3e1cb1`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_cultivation`
 - 来源：`osu-algal-biomass-2015`
 
 ###### 葡萄糖（`glucose`）
@@ -433,13 +433,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：葡萄糖 `7c6f0597-0a8b-4677-abca-a5f59b1c012c`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_cultivation`
 - 来源：`osu-algal-biomass-2015`
 
 ###### 供应气态二氧化碳（`supplied_co2`）
@@ -448,13 +448,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：供应气态二氧化碳
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_cultivation`
 - 来源：`doe-algal-production`; `osu-algal-biomass-2015`
 
 ###### 压缩空气（`compressed_air`）
@@ -463,13 +463,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：压缩空气
 - 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / 体积单位 `93a60a57-a3c8-12da-a746-0800200c9a66` / m3
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_cultivation`
 - 来源：`osu-algal-biomass-2015`
 
 ###### 聚丙烯养殖绳（`pp_rope`）
@@ -478,13 +478,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：聚丙烯养殖绳
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_assets记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_assets_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_assets`
+- 采集协议：`cp_assets_cultivation`
 - 来源：`fao-seaweed-2003`; `doe-algal-production`
 
 ###### 高密度聚乙烯养殖浮具（`hdpe_float`）
@@ -493,13 +493,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：高密度聚乙烯养殖浮具
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_assets记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_assets_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_assets`
+- 采集协议：`cp_assets_cultivation`
 - 来源：`fao-seaweed-2003`; `doe-algal-production`
 
 ###### 混凝土系泊锚（`concrete_anchor`）
@@ -508,13 +508,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：混凝土系泊锚
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_assets记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_assets_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_assets`
+- 采集协议：`cp_assets_cultivation`
 - 来源：`fao-seaweed-2003`; `doe-algal-production`
 
 ###### 高密度聚乙烯池塘衬膜（`pond_liner`）
@@ -523,13 +523,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：高密度聚乙烯池塘衬膜
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_assets记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_assets_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_assets`
+- 采集协议：`cp_assets_cultivation`
 - 来源：`fao-seaweed-2003`; `doe-algal-production`
 
 ###### 玻璃光生物反应器管（`reactor_tube`）
@@ -538,13 +538,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：玻璃光生物反应器管
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_assets记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_assets_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_assets`
+- 采集协议：`cp_assets_cultivation`
 - 来源：`fao-seaweed-2003`; `doe-algal-production`
 
 ##### 废物流
@@ -557,13 +557,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：海水 `172a3db9-6556-11dd-ad8b-0800200c9a66`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_cultivation`
 - 来源：
 
 ###### 自然资源淡水（`freshwater_intake`）
@@ -572,13 +572,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：自然资源淡水
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_cultivation记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_cultivation`
 - 来源：
 
 #### 输出
@@ -591,13 +591,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：收获前养殖大型藻作物组织
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_cultivation记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_cultivation`
 - 来源：
 
 ###### 微藻培养液（`micro_crop_out`）
@@ -606,13 +606,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：微藻培养液
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_cultivation记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_cultivation`
 - 来源：
 
 ##### 废物流
@@ -623,13 +623,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：废弃聚丙烯养殖绳
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按 cp_residual 记录实际报废日期和全部实物量。每 1 kg 参考流另记按寿命服务份额归属的外送处理量，与实物量分开。
+- 数量规则：按 cp_residual_cultivation 记录实际报废日期和全部实物量。每 1 kg 参考流另记按寿命服务份额归属的外送处理量，与实物量分开。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_residual`
+- 采集协议：`cp_residual_cultivation`
 - 来源：
 
 ##### 基本流
@@ -640,13 +640,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：水蒸气 `fe0acd60-3ddc-11dd-ac04-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_water记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_water_cultivation记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_cultivation`
 - 来源：
 
 ###### 返入海洋的液态水（`cultivation_water_to_sea`）
@@ -655,13 +655,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：返入海洋的液态水
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_water记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_water_cultivation记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_cultivation`
 - 来源：
 
 ###### 返入河流的液态水（`cultivation_water_to_river`）
@@ -670,13 +670,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：返入河流的液态水
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_water记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_water_cultivation记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_cultivation`
 - 来源：
 
 ### 过程：收获与浓缩（`harvesting`）
@@ -691,13 +691,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：收获前养殖大型藻作物组织
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_harvesting记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_harvesting`
 - 来源：
 
 ###### 微藻培养液（`micro_crop_in`）
@@ -706,13 +706,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：微藻培养液
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_harvesting记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_harvesting`
 - 来源：
 
 ###### 电力，交流电（`harvest_power`）
@@ -721,13 +721,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_harvesting记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_harvesting`
 - 来源：`doe-algal-logistics`
 
 ###### 柴油（`harvest_diesel`）
@@ -736,13 +736,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_harvesting记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_harvesting`
 - 来源：
 
 ###### 氯化铁溶液（`coagulant`）
@@ -751,13 +751,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：氯化铁溶液
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_harvesting记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_harvesting`
 - 来源：
 
 ##### 废物流
@@ -774,13 +774,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：已收获沥水养殖大型藻组织
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_harvesting记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_harvesting`
 - 来源：
 
 ###### 已收获浓缩微藻生物质膏（`micro_harvest_out`）
@@ -789,13 +789,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：已收获浓缩微藻生物质膏
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_harvesting记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_harvesting`
 - 来源：
 
 ##### 废物流
@@ -806,13 +806,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：藻体收获水相废液
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_residual记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_residual_harvesting记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_residual`
+- 采集协议：`cp_residual_harvesting`
 - 来源：`doe-algal-logistics`
 
 ##### 基本流
@@ -823,13 +823,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：返入海洋的液态水
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_water记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_water_harvesting记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_harvesting`
 - 来源：
 
 ###### 返入河流的液态水（`harvesting_water_to_river`）
@@ -838,13 +838,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：返入河流的液态水
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_water记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_water_harvesting记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_harvesting`
 - 来源：
 
 ### 过程：状态调理（`conditioning`）
@@ -859,13 +859,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：已收获沥水养殖大型藻组织
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_conditioning记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_conditioning`
 - 来源：
 
 ###### 已收获浓缩微藻生物质膏（`micro_condition_in`）
@@ -874,13 +874,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：已收获浓缩微藻生物质膏
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_conditioning记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_conditioning`
 - 来源：
 
 ###### 电力，交流电（`condition_power`）
@@ -889,13 +889,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_conditioning记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_conditioning`
 - 来源：
 
 ###### 淡水（`wash_water`）
@@ -904,13 +904,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：淡水 `3842fefe-c0b0-4181-a247-bb3aa8daab4f`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_conditioning记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_conditioning`
 - 来源：
 
 ###### 热能（`dry_heat`）
@@ -919,13 +919,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：热能 `4f19a302-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_conditioning记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_conditioning`
 - 来源：
 
 ###### 天然气（`dry_gas`）
@@ -934,13 +934,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：天然气
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_conditioning记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_conditioning`
 - 来源：
 
 ###### 制冷剂，R134a（四氟乙烷）（`r134a_input`）
@@ -1002,13 +1002,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：已调理养殖大型藻生物质
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_conditioning记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_conditioning`
 - 来源：
 
 ###### 已调理养殖微藻生物质（`micro_condition_out`）
@@ -1017,13 +1017,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：已调理养殖微藻生物质
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_conditioning记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_conditioning`
 - 来源：
 
 ###### 回收的1,1,1,2-四氟乙烷（`r134a_recovered`）
@@ -1064,13 +1064,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：藻体清洗废水
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_residual记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_residual_conditioning记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_residual`
+- 采集协议：`cp_residual_conditioning`
 - 来源：
 
 ##### 基本流
@@ -1081,13 +1081,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：水蒸气 `fe0acd60-3ddc-11dd-ac04-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_water记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_water_conditioning记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_conditioning`
 - 来源：
 
 ###### 返入海洋的液态水（`conditioning_water_to_sea`）
@@ -1096,13 +1096,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：返入海洋的液态水
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_water记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_water_conditioning记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_conditioning`
 - 来源：
 
 ###### 返入河流的液态水（`conditioning_water_to_river`）
@@ -1111,13 +1111,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：返入河流的液态水
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_water记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_water_conditioning记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_conditioning`
 - 来源：
 
 ###### HFC-134a（`r134a_air`）
@@ -1147,13 +1147,13 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 
 - 选定流：已调理养殖大型藻生物质
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_release记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_release`
 - 来源：
 
 ###### 已调理养殖微藻生物质（`micro_release_in`）
@@ -1162,13 +1162,13 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 
 - 选定流：已调理养殖微藻生物质
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_release记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_release`
 - 来源：
 
 ###### 已收获沥水养殖大型藻组织（`macro_bypass_in`）
@@ -1177,13 +1177,13 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 
 - 选定流：已收获沥水养殖大型藻组织
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_release记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_release`
 - 来源：
 
 ###### 已收获浓缩微藻生物质膏（`micro_bypass_in`）
@@ -1192,13 +1192,13 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 
 - 选定流：已收获浓缩微藻生物质膏
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_stage记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
+- 数量规则：按cp_stage_release记录每 1 kg 参考流的已核对物理数量；在负荷分配前保留原始转移/水/制冷剂总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_stage`
+- 采集协议：`cp_stage_release`
 - 来源：
 
 ###### 聚乙烯包装薄膜（`pe_film`）
@@ -1207,13 +1207,13 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 
 - 选定流：聚乙烯包装薄膜
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_release记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_release`
 - 来源：
 
 ###### 瓦楞纸箱（`board_box`）
@@ -1222,13 +1222,13 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 
 - 选定流：瓦楞纸箱
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_exchange记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_exchange_release记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_exchange`
+- 采集协议：`cp_exchange_release`
 - 来源：
 
 ###### 公路货运服务（`road_freight`）
@@ -1277,13 +1277,13 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 
 - 选定流：不合格养殖藻类生物质
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_residual记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_residual_release记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_residual`
+- 采集协议：`cp_residual_release`
 - 来源：
 
 ###### 废藻类培养排污液（`culture_purge`）
@@ -1292,13 +1292,13 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 
 - 选定流：废藻类培养排污液
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_residual记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_residual_release记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_residual`
+- 采集协议：`cp_residual_release`
 - 来源：
 
 ##### 基本流
@@ -1309,13 +1309,13 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_emissions记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_emissions_release记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_release`
 - 来源：`ghg-product-2011`
 
 ###### 二氧化碳（生物源）（`bio_co2`）
@@ -1324,13 +1324,13 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 
 - 选定流：二氧化碳（生物源） `08a91e70-3ddc-11dd-9c15-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_emissions记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_emissions_release记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_release`
 - 来源：`ghg-product-2011`
 
 ###### 一氧化二氮（`n2o`）
@@ -1339,28 +1339,28 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 
 - 选定流：一氧化二氮 `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_emissions记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_emissions_release记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_release`
 - 来源：`ghg-product-2011`
 
 ###### 甲烷 (化石源)（`methane_fossil`）
 
-所选基本流为排入空气、子介质未特指、普通时段；不将室内、城市近地面或长期排放身份混用。仅记录有据化石碳来源的实际甲烷，包括化石CO2或其他化石碳投入经生物转化形成的甲烷。按cp_carbon/cp_emissions计物种质量及来源分率；溯源缺失不假定生物源。
+所选基本流为排入空气、子介质未特指、普通时段；不将室内、城市近地面或长期排放身份混用。仅记录有据化石碳来源的实际甲烷，包括化石CO2或其他化石碳投入经生物转化形成的甲烷。按cp_carbon_release/cp_emissions_release计物种质量及来源分率；溯源缺失不假定生物源。
 
 - 选定流：甲烷 (化石源) `08a91e70-3ddc-11dd-9610-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_emissions记录每 1 kg 参考流有据化石来源甲烷，来源分率证据按cp_carbon采集。
+- 数量规则：按cp_emissions_release记录每 1 kg 参考流有据化石来源甲烷，来源分率证据按cp_carbon_release采集。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_release`
 - 来源：`ghg-product-2011`
 
 ###### 排入空气的生物源甲烷（`methane`）
@@ -1369,13 +1369,13 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 
 - 选定流：排入空气的生物源甲烷
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_emissions记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_emissions_release记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_release`
 - 来源：`ghg-product-2011`
 
 ###### 排入水体的硝酸根（`nitrate`）
@@ -1384,13 +1384,13 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 
 - 选定流：排入水体的硝酸根
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_emissions记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_emissions_release记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_release`
 - 来源：`ghg-product-2011`
 
 ###### 磷酸盐（`phosphate`）
@@ -1399,13 +1399,13 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 
 - 选定流：磷酸盐 `08a91e70-3ddc-11dd-9789-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按cp_emissions记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
+- 数量规则：按cp_emissions_release记录每 1 kg 参考流归属数量；不存在时记录不适用证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_emissions`
+- 采集协议：`cp_emissions_release`
 - 来源：`ghg-product-2011`
 
 ## 7. 分配与共产品处理
@@ -1420,39 +1420,69 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 
 ### 数据采集协议
 
+各协议仅用于其指定过程中的适用事件。按批次和事件 ID 配对转移两端。共享库存和资产只登记一次，各阶段份额须与同一本总账核对。下游清单行汇总多个阶段时保留来源阶段 ID，不再叠加底层事件。
+
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_release | release | reference_product | 称重及批次记录 | 批次；物种；来源；非食用判定；状态；毛/皮/净重；沥水/解冻；水分；干固体；灰分/盐；首次放行；库存；产品/种苗/在制/成品库存实测碳含量；湿基/干基/无灰基含量基准；配对水分灰分换算；总碳/有机/无机碳方法及采样日；碳来源分率及证据；检出限和不确定性；首次事件和母批编号、验收毛重及扣除项、买方规格、实测留存载水量与方法、组织质量、退回、返工和原计产量 | 校准称重，配对代表水分/固体检测，批次和库存核对。各期初期末库存及阶段转移的碳kg及来源分率关联cp_carbon；保留固体与载水碳子账，不重复总碳检测已含组成。 各状态均按约定沥水或解冻规程采用首次验收净供应质量。扣除包装、外加冰、游离液、分离滴液及超规格稀释水，保留组织水及原有盐。微藻膏符合买方规格的非游离留存载水单独实测并计入一次，不得另选仅组织质量为分母。验收证据或适用的载水证据不足时禁止归一。 | kg；质量分数 | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
-| cp_exchange | all_processes | 各原子投入 | 表计及采购记录 | row_id；供应方；化学身份；纯度；浓度；路线；表差；采购；库存；退回；工时；分配份额；含碳row_id（supplied_co2、glucose、bicarbonate、燃料及其他各实际碳投入）；供应kg；组成/纯度/水合形态；含碳基准和方法；有供应/采样证据的化石/生物/未知来源分率；气体实际体积、绝压、温度、湿度、供应方换算数据及溶液水分 | 表计、称重消耗和发票；实际配方；材料/用途分列；核对总量及服务。按cp_carbon采用实际原供组成；不设通用藻类CO2需求或葡萄糖纯度。碳来源按溯源判定，不按生物过程标签判定。 | kg; kWh; MJ; m3; t*km | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
-| cp_assets | all_processes | 各实际物件 | 资产台账 | asset_id；整件边界；材料/安装质量kg；已含初充kg；更换维护物件质量kg；安装报废；生产期实测服务h或产量kg；有据预计/实际寿命服务h或产量kg；产品服务份额；证据和不确定性；设备/初充批次关联；供应数据集初充制造已含/未含；初充kg及供应负荷证据；相同生产期/寿命服务分子分母及产品份额；初充负荷累计已归属及余留结转；提前报废/寿命改变证据；按去向记录退出日期及实物量、处理凭证、供应方重叠项、已提负担和各生产期服务量；逐服务事件工艺编号及地点、共享资产编号、所有者、供应边界及已含部分、工艺与用户份额、闲置与失败服务、分配依据 | 实测原始资产/组件质量并查服务台账。按calc_asset_service采用有据兼容寿命分母；使用一种因果服务基准，不同时按小时和处理量分摊。实际更换维护计一次；排除完整物件数据集已含组件及资产供应已含初充制冷剂。未知寿命或供应范围保留待解及敏感性，不猜寿命。按calc_initial_charge_burden将资产未含初充制造/再生关联同设备服务分母；物理制冷剂kg留在cp_refrigerant，回路充注和泄漏不乘资产服务比。逐项盘查繁育、养殖、采收、调理和放行实际资产。每项资产只建一份台账，各阶段日志关联该台账。识别供应方清单内已含的外包资产。对未单列资产贡献的阶段，记录有据的不适用原因或缺口。 | kg; h | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
-| cp_residual | all_processes | 各残余流 | 称重及分析 | 来源；质量；水分；固体；盐；碳氮磷；回用/内部量；运输；处理；接收 | 逐流称量、代表分析、配对转移账并追踪至最终处理 对 spent_rope，将报废日期、数量和实际处理按 calc_asset_service 关联资产台账。 | kg | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
-| cp_emissions | all_processes | 各排放物种 | 监测或平衡 | 物种；介质；碳源；气体流量；浓度；方法；燃料分析；制冷剂充注/回收；因子；不确定性 | 适用直测或有据场址平衡/模型；区分技术投入、排放和处理；不得猜零 | kg | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
-| cp_stage | all_processes | 各配对藻体转移 | 阶段称重及采样 | transfer_id；源/接收row_id；批次；物种/藻株；路线；发送接收阶段/时间；鲜冻干状态；毛皮净质量kg；游离/载水kg；干固体及灰分盐分分数；样本编号、采样位置和检测方法；期初期末在制品/种苗库存；沥水/解冻损失；去向份额；产品/种苗/在制/成品库存实测碳含量；湿基/干基/无灰基含量基准；配对水分灰分换算；总碳/有机/无机碳方法及采样日；碳来源分率及证据；检出限和不确定性 | 校准秤或经核体积流量乘实测密度；代表性发送/接收配对采样，记录水/固体方法及保样条件。先核未分配原始湿质量、干固体及载水/游离水，差异解决后才归属负荷。双方用同一转移凭证；鲜品绕过及调理份额分记。各期初期末库存及阶段转移的碳kg及来源分率关联cp_carbon；保留固体与载水碳子账，不重复总碳检测已含组成。 | kg; 质量分数 | 每批/转移/事件 | 完整生产期，含库存失败及适用资产安装报废 | 各实际贡献阶段及供应方 | 每 1 kg 参考流 | 校准；配对凭证；原始账；不确定性；未解缺口 |
-| cp_water | all_processes | 各物理水去向 | 水平衡 | 阶段；批次；水来源及取水计量kg；外购水kg；进出藻体带水kg；回用转移编号；期初期末水库存kg；沥水/解冻水kg；蒸发kg；外送处理废水中水kg；最终排口水kg；受纳介质/地点；溶解盐氮磷及样本编号；不确定性；溶液与冰投入、湿残余及制剂水分、实测或有据反应水项及不确定性 | 逐实际路线计量采样；水质量与废水总质量及溶解/悬浮固体分开。将原始水投入加期初库存，与产品/转移带水、蒸发、送处理水、最终直返水及期末库存核对。内部返水对仅在合并时抵消；无默认损耗或信用。 对所有载水物流执行 calc_water，含液体混凝剂及湿滤饼。 | kg | 每批/转移/事件 | 完整生产期，含库存失败及适用资产安装报废 | 各实际贡献阶段及供应方 | 每 1 kg 参考流 | 校准；配对凭证；原始账；不确定性；未解缺口 |
+| cp_release | release | reference_product | 称重及批次记录 | 批次；物种；来源；非食用判定；状态；毛/皮/净重；沥水/解冻；水分；干固体；灰分/盐；首次放行；库存；产品/种苗/在制/成品库存实测碳含量；湿基/干基/无灰基含量基准；配对水分灰分换算；总碳/有机/无机碳方法及采样日；碳来源分率及证据；检出限和不确定性；首次事件和母批编号、验收毛重及扣除项、买方规格、实测留存载水量与方法、组织质量、退回、返工和原计产量 | 校准称重，配对代表水分/固体检测，批次和库存核对。各期初期末库存及阶段转移的碳kg及来源分率关联cp_carbon_release；保留固体与载水碳子账，不重复总碳检测已含组成。 各状态均按约定沥水或解冻规程采用首次验收净供应质量。扣除包装、外加冰、游离液、分离滴液及超规格稀释水，保留组织水及原有盐。微藻膏符合买方规格的非游离留存载水单独实测并计入一次，不得另选仅组织质量为分母。验收证据或适用的载水证据不足时禁止归一。 | kg；质量分数 | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_exchange_propagation | propagation | 各原子投入 | 表计及采购记录 | row_id；供应方；化学身份；纯度；浓度；路线；表差；采购；库存；退回；工时；分配份额；含碳row_id（supplied_co2、glucose、bicarbonate、燃料及其他各实际碳投入）；供应kg；组成/纯度/水合形态；含碳基准和方法；有供应/采样证据的化石/生物/未知来源分率；气体实际体积、绝压、温度、湿度、供应方换算数据及溶液水分 | 表计、称重消耗和发票；实际配方；材料/用途分列；核对总量及服务。按cp_carbon_propagation采用实际原供组成；不设通用藻类CO2需求或葡萄糖纯度。碳来源按溯源判定，不按生物过程标签判定。 | kg; kWh; MJ; m3; t*km | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 propagation 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_exchange_cultivation | cultivation | 各原子投入 | 表计及采购记录 | row_id；供应方；化学身份；纯度；浓度；路线；表差；采购；库存；退回；工时；分配份额；含碳row_id（supplied_co2、glucose、bicarbonate、燃料及其他各实际碳投入）；供应kg；组成/纯度/水合形态；含碳基准和方法；有供应/采样证据的化石/生物/未知来源分率；气体实际体积、绝压、温度、湿度、供应方换算数据及溶液水分 | 表计、称重消耗和发票；实际配方；材料/用途分列；核对总量及服务。按cp_carbon_cultivation采用实际原供组成；不设通用藻类CO2需求或葡萄糖纯度。碳来源按溯源判定，不按生物过程标签判定。 | kg; kWh; MJ; m3; t*km | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 cultivation 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_exchange_harvesting | harvesting | 各原子投入 | 表计及采购记录 | row_id；供应方；化学身份；纯度；浓度；路线；表差；采购；库存；退回；工时；分配份额；含碳row_id（supplied_co2、glucose、bicarbonate、燃料及其他各实际碳投入）；供应kg；组成/纯度/水合形态；含碳基准和方法；有供应/采样证据的化石/生物/未知来源分率；气体实际体积、绝压、温度、湿度、供应方换算数据及溶液水分 | 表计、称重消耗和发票；实际配方；材料/用途分列；核对总量及服务。按cp_carbon_harvesting采用实际原供组成；不设通用藻类CO2需求或葡萄糖纯度。碳来源按溯源判定，不按生物过程标签判定。 | kg; kWh; MJ; m3; t*km | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 harvesting 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_exchange_conditioning | conditioning | 各原子投入 | 表计及采购记录 | row_id；供应方；化学身份；纯度；浓度；路线；表差；采购；库存；退回；工时；分配份额；含碳row_id（supplied_co2、glucose、bicarbonate、燃料及其他各实际碳投入）；供应kg；组成/纯度/水合形态；含碳基准和方法；有供应/采样证据的化石/生物/未知来源分率；气体实际体积、绝压、温度、湿度、供应方换算数据及溶液水分 | 表计、称重消耗和发票；实际配方；材料/用途分列；核对总量及服务。按cp_carbon_conditioning采用实际原供组成；不设通用藻类CO2需求或葡萄糖纯度。碳来源按溯源判定，不按生物过程标签判定。 | kg; kWh; MJ; m3; t*km | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 conditioning 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_exchange_release | release | 各原子投入 | 表计及采购记录 | row_id；供应方；化学身份；纯度；浓度；路线；表差；采购；库存；退回；工时；分配份额；含碳row_id（supplied_co2、glucose、bicarbonate、燃料及其他各实际碳投入）；供应kg；组成/纯度/水合形态；含碳基准和方法；有供应/采样证据的化石/生物/未知来源分率；气体实际体积、绝压、温度、湿度、供应方换算数据及溶液水分 | 表计、称重消耗和发票；实际配方；材料/用途分列；核对总量及服务。按cp_carbon_release采用实际原供组成；不设通用藻类CO2需求或葡萄糖纯度。碳来源按溯源判定，不按生物过程标签判定。 | kg; kWh; MJ; m3; t*km | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 release 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_assets_propagation | propagation | 各实际物件 | 资产台账 | asset_id；整件边界；材料/安装质量kg；已含初充kg；更换维护物件质量kg；安装报废；生产期实测服务h或产量kg；有据预计/实际寿命服务h或产量kg；产品服务份额；证据和不确定性；设备/初充批次关联；供应数据集初充制造已含/未含；初充kg及供应负荷证据；相同生产期/寿命服务分子分母及产品份额；初充负荷累计已归属及余留结转；提前报废/寿命改变证据；按去向记录退出日期及实物量、处理凭证、供应方重叠项、已提负担和各生产期服务量；逐服务事件工艺编号及地点、共享资产编号、所有者、供应边界及已含部分、工艺与用户份额、闲置与失败服务、分配依据 | 实测原始资产/组件质量并查服务台账。按calc_asset_service采用有据兼容寿命分母；使用一种因果服务基准，不同时按小时和处理量分摊。实际更换维护计一次；排除完整物件数据集已含组件及资产供应已含初充制冷剂。未知寿命或供应范围保留待解及敏感性，不猜寿命。按calc_initial_charge_burden将资产未含初充制造/再生关联同设备服务分母；物理制冷剂kg留在cp_refrigerant，回路充注和泄漏不乘资产服务比。逐项盘查繁育、养殖、采收、调理和放行实际资产。每项资产只建一份台账，各阶段日志关联该台账。识别供应方清单内已含的外包资产。对未单列资产贡献的阶段，记录有据的不适用原因或缺口。 | kg; h | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 propagation 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_assets_cultivation | cultivation | 各实际物件 | 资产台账 | asset_id；整件边界；材料/安装质量kg；已含初充kg；更换维护物件质量kg；安装报废；生产期实测服务h或产量kg；有据预计/实际寿命服务h或产量kg；产品服务份额；证据和不确定性；设备/初充批次关联；供应数据集初充制造已含/未含；初充kg及供应负荷证据；相同生产期/寿命服务分子分母及产品份额；初充负荷累计已归属及余留结转；提前报废/寿命改变证据；按去向记录退出日期及实物量、处理凭证、供应方重叠项、已提负担和各生产期服务量；逐服务事件工艺编号及地点、共享资产编号、所有者、供应边界及已含部分、工艺与用户份额、闲置与失败服务、分配依据 | 实测原始资产/组件质量并查服务台账。按calc_asset_service采用有据兼容寿命分母；使用一种因果服务基准，不同时按小时和处理量分摊。实际更换维护计一次；排除完整物件数据集已含组件及资产供应已含初充制冷剂。未知寿命或供应范围保留待解及敏感性，不猜寿命。按calc_initial_charge_burden将资产未含初充制造/再生关联同设备服务分母；物理制冷剂kg留在cp_refrigerant，回路充注和泄漏不乘资产服务比。逐项盘查繁育、养殖、采收、调理和放行实际资产。每项资产只建一份台账，各阶段日志关联该台账。识别供应方清单内已含的外包资产。对未单列资产贡献的阶段，记录有据的不适用原因或缺口。 | kg; h | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 cultivation 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_assets_harvesting | harvesting | 各实际物件 | 资产台账 | asset_id；整件边界；材料/安装质量kg；已含初充kg；更换维护物件质量kg；安装报废；生产期实测服务h或产量kg；有据预计/实际寿命服务h或产量kg；产品服务份额；证据和不确定性；设备/初充批次关联；供应数据集初充制造已含/未含；初充kg及供应负荷证据；相同生产期/寿命服务分子分母及产品份额；初充负荷累计已归属及余留结转；提前报废/寿命改变证据；按去向记录退出日期及实物量、处理凭证、供应方重叠项、已提负担和各生产期服务量；逐服务事件工艺编号及地点、共享资产编号、所有者、供应边界及已含部分、工艺与用户份额、闲置与失败服务、分配依据 | 实测原始资产/组件质量并查服务台账。按calc_asset_service采用有据兼容寿命分母；使用一种因果服务基准，不同时按小时和处理量分摊。实际更换维护计一次；排除完整物件数据集已含组件及资产供应已含初充制冷剂。未知寿命或供应范围保留待解及敏感性，不猜寿命。按calc_initial_charge_burden将资产未含初充制造/再生关联同设备服务分母；物理制冷剂kg留在cp_refrigerant，回路充注和泄漏不乘资产服务比。逐项盘查繁育、养殖、采收、调理和放行实际资产。每项资产只建一份台账，各阶段日志关联该台账。识别供应方清单内已含的外包资产。对未单列资产贡献的阶段，记录有据的不适用原因或缺口。 | kg; h | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 harvesting 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_assets_conditioning | conditioning | 各实际物件 | 资产台账 | asset_id；整件边界；材料/安装质量kg；已含初充kg；更换维护物件质量kg；安装报废；生产期实测服务h或产量kg；有据预计/实际寿命服务h或产量kg；产品服务份额；证据和不确定性；设备/初充批次关联；供应数据集初充制造已含/未含；初充kg及供应负荷证据；相同生产期/寿命服务分子分母及产品份额；初充负荷累计已归属及余留结转；提前报废/寿命改变证据；按去向记录退出日期及实物量、处理凭证、供应方重叠项、已提负担和各生产期服务量；逐服务事件工艺编号及地点、共享资产编号、所有者、供应边界及已含部分、工艺与用户份额、闲置与失败服务、分配依据 | 实测原始资产/组件质量并查服务台账。按calc_asset_service采用有据兼容寿命分母；使用一种因果服务基准，不同时按小时和处理量分摊。实际更换维护计一次；排除完整物件数据集已含组件及资产供应已含初充制冷剂。未知寿命或供应范围保留待解及敏感性，不猜寿命。按calc_initial_charge_burden将资产未含初充制造/再生关联同设备服务分母；物理制冷剂kg留在cp_refrigerant，回路充注和泄漏不乘资产服务比。逐项盘查繁育、养殖、采收、调理和放行实际资产。每项资产只建一份台账，各阶段日志关联该台账。识别供应方清单内已含的外包资产。对未单列资产贡献的阶段，记录有据的不适用原因或缺口。 | kg; h | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 conditioning 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_assets_release | release | 各实际物件 | 资产台账 | asset_id；整件边界；材料/安装质量kg；已含初充kg；更换维护物件质量kg；安装报废；生产期实测服务h或产量kg；有据预计/实际寿命服务h或产量kg；产品服务份额；证据和不确定性；设备/初充批次关联；供应数据集初充制造已含/未含；初充kg及供应负荷证据；相同生产期/寿命服务分子分母及产品份额；初充负荷累计已归属及余留结转；提前报废/寿命改变证据；按去向记录退出日期及实物量、处理凭证、供应方重叠项、已提负担和各生产期服务量；逐服务事件工艺编号及地点、共享资产编号、所有者、供应边界及已含部分、工艺与用户份额、闲置与失败服务、分配依据 | 实测原始资产/组件质量并查服务台账。按calc_asset_service采用有据兼容寿命分母；使用一种因果服务基准，不同时按小时和处理量分摊。实际更换维护计一次；排除完整物件数据集已含组件及资产供应已含初充制冷剂。未知寿命或供应范围保留待解及敏感性，不猜寿命。按calc_initial_charge_burden将资产未含初充制造/再生关联同设备服务分母；物理制冷剂kg留在cp_refrigerant，回路充注和泄漏不乘资产服务比。逐项盘查繁育、养殖、采收、调理和放行实际资产。每项资产只建一份台账，各阶段日志关联该台账。识别供应方清单内已含的外包资产。对未单列资产贡献的阶段，记录有据的不适用原因或缺口。 | kg; h | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 release 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_residual_propagation | propagation | 各残余流 | 称重及分析 | 来源；质量；水分；固体；盐；碳氮磷；回用/内部量；运输；处理；接收 | 逐流称量、代表分析、配对转移账并追踪至最终处理 对 spent_rope，将报废日期、数量和实际处理按 calc_asset_service 关联资产台账。 | kg | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 propagation 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_residual_cultivation | cultivation | 各残余流 | 称重及分析 | 来源；质量；水分；固体；盐；碳氮磷；回用/内部量；运输；处理；接收 | 逐流称量、代表分析、配对转移账并追踪至最终处理 对 spent_rope，将报废日期、数量和实际处理按 calc_asset_service 关联资产台账。 | kg | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 cultivation 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_residual_harvesting | harvesting | 各残余流 | 称重及分析 | 来源；质量；水分；固体；盐；碳氮磷；回用/内部量；运输；处理；接收 | 逐流称量、代表分析、配对转移账并追踪至最终处理 对 spent_rope，将报废日期、数量和实际处理按 calc_asset_service 关联资产台账。 | kg | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 harvesting 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_residual_conditioning | conditioning | 各残余流 | 称重及分析 | 来源；质量；水分；固体；盐；碳氮磷；回用/内部量；运输；处理；接收 | 逐流称量、代表分析、配对转移账并追踪至最终处理 对 spent_rope，将报废日期、数量和实际处理按 calc_asset_service 关联资产台账。 | kg | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 conditioning 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_residual_release | release | 各残余流 | 称重及分析 | 来源；质量；水分；固体；盐；碳氮磷；回用/内部量；运输；处理；接收 | 逐流称量、代表分析、配对转移账并追踪至最终处理 对 spent_rope，将报废日期、数量和实际处理按 calc_asset_service 关联资产台账。 | kg | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 release 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_emissions_propagation | propagation | 各排放物种 | 监测或平衡 | 物种；介质；碳源；气体流量；浓度；方法；燃料分析；制冷剂充注/回收；因子；不确定性 | 适用直测或有据场址平衡/模型；区分技术投入、排放和处理；不得猜零 | kg | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 propagation 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_emissions_cultivation | cultivation | 各排放物种 | 监测或平衡 | 物种；介质；碳源；气体流量；浓度；方法；燃料分析；制冷剂充注/回收；因子；不确定性 | 适用直测或有据场址平衡/模型；区分技术投入、排放和处理；不得猜零 | kg | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 cultivation 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_emissions_harvesting | harvesting | 各排放物种 | 监测或平衡 | 物种；介质；碳源；气体流量；浓度；方法；燃料分析；制冷剂充注/回收；因子；不确定性 | 适用直测或有据场址平衡/模型；区分技术投入、排放和处理；不得猜零 | kg | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 harvesting 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_emissions_conditioning | conditioning | 各排放物种 | 监测或平衡 | 物种；介质；碳源；气体流量；浓度；方法；燃料分析；制冷剂充注/回收；因子；不确定性 | 适用直测或有据场址平衡/模型；区分技术投入、排放和处理；不得猜零 | kg | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 conditioning 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_emissions_release | release | 各排放物种 | 监测或平衡 | 物种；介质；碳源；气体流量；浓度；方法；燃料分析；制冷剂充注/回收；因子；不确定性 | 适用直测或有据场址平衡/模型；区分技术投入、排放和处理；不得猜零 | kg | 每批及每表计周期 | 一个完整代表生产期，含失败和停机 | 仅限 release 阶段的适用活动。各贡献场址及外包阶段 | 每 1 kg 参考流 | 校准；保管链；供接记录；核对；不确定性 |
+| cp_stage_propagation | propagation | 各配对藻体转移 | 阶段称重及采样 | transfer_id；源/接收row_id；批次；物种/藻株；路线；发送接收阶段/时间；鲜冻干状态；毛皮净质量kg；游离/载水kg；干固体及灰分盐分分数；样本编号、采样位置和检测方法；期初期末在制品/种苗库存；沥水/解冻损失；去向份额；产品/种苗/在制/成品库存实测碳含量；湿基/干基/无灰基含量基准；配对水分灰分换算；总碳/有机/无机碳方法及采样日；碳来源分率及证据；检出限和不确定性 | 校准秤或经核体积流量乘实测密度；代表性发送/接收配对采样，记录水/固体方法及保样条件。先核未分配原始湿质量、干固体及载水/游离水，差异解决后才归属负荷。双方用同一转移凭证；鲜品绕过及调理份额分记。各期初期末库存及阶段转移的碳kg及来源分率关联cp_carbon_propagation；保留固体与载水碳子账，不重复总碳检测已含组成。 | kg; 质量分数 | 每批/转移/事件 | 完整生产期，含库存失败及适用资产安装报废 | 仅限 propagation 阶段的适用活动。各实际贡献阶段及供应方 | 每 1 kg 参考流 | 校准；配对凭证；原始账；不确定性；未解缺口 |
+| cp_stage_cultivation | cultivation | 各配对藻体转移 | 阶段称重及采样 | transfer_id；源/接收row_id；批次；物种/藻株；路线；发送接收阶段/时间；鲜冻干状态；毛皮净质量kg；游离/载水kg；干固体及灰分盐分分数；样本编号、采样位置和检测方法；期初期末在制品/种苗库存；沥水/解冻损失；去向份额；产品/种苗/在制/成品库存实测碳含量；湿基/干基/无灰基含量基准；配对水分灰分换算；总碳/有机/无机碳方法及采样日；碳来源分率及证据；检出限和不确定性 | 校准秤或经核体积流量乘实测密度；代表性发送/接收配对采样，记录水/固体方法及保样条件。先核未分配原始湿质量、干固体及载水/游离水，差异解决后才归属负荷。双方用同一转移凭证；鲜品绕过及调理份额分记。各期初期末库存及阶段转移的碳kg及来源分率关联cp_carbon_cultivation；保留固体与载水碳子账，不重复总碳检测已含组成。 | kg; 质量分数 | 每批/转移/事件 | 完整生产期，含库存失败及适用资产安装报废 | 仅限 cultivation 阶段的适用活动。各实际贡献阶段及供应方 | 每 1 kg 参考流 | 校准；配对凭证；原始账；不确定性；未解缺口 |
+| cp_stage_harvesting | harvesting | 各配对藻体转移 | 阶段称重及采样 | transfer_id；源/接收row_id；批次；物种/藻株；路线；发送接收阶段/时间；鲜冻干状态；毛皮净质量kg；游离/载水kg；干固体及灰分盐分分数；样本编号、采样位置和检测方法；期初期末在制品/种苗库存；沥水/解冻损失；去向份额；产品/种苗/在制/成品库存实测碳含量；湿基/干基/无灰基含量基准；配对水分灰分换算；总碳/有机/无机碳方法及采样日；碳来源分率及证据；检出限和不确定性 | 校准秤或经核体积流量乘实测密度；代表性发送/接收配对采样，记录水/固体方法及保样条件。先核未分配原始湿质量、干固体及载水/游离水，差异解决后才归属负荷。双方用同一转移凭证；鲜品绕过及调理份额分记。各期初期末库存及阶段转移的碳kg及来源分率关联cp_carbon_harvesting；保留固体与载水碳子账，不重复总碳检测已含组成。 | kg; 质量分数 | 每批/转移/事件 | 完整生产期，含库存失败及适用资产安装报废 | 仅限 harvesting 阶段的适用活动。各实际贡献阶段及供应方 | 每 1 kg 参考流 | 校准；配对凭证；原始账；不确定性；未解缺口 |
+| cp_stage_conditioning | conditioning | 各配对藻体转移 | 阶段称重及采样 | transfer_id；源/接收row_id；批次；物种/藻株；路线；发送接收阶段/时间；鲜冻干状态；毛皮净质量kg；游离/载水kg；干固体及灰分盐分分数；样本编号、采样位置和检测方法；期初期末在制品/种苗库存；沥水/解冻损失；去向份额；产品/种苗/在制/成品库存实测碳含量；湿基/干基/无灰基含量基准；配对水分灰分换算；总碳/有机/无机碳方法及采样日；碳来源分率及证据；检出限和不确定性 | 校准秤或经核体积流量乘实测密度；代表性发送/接收配对采样，记录水/固体方法及保样条件。先核未分配原始湿质量、干固体及载水/游离水，差异解决后才归属负荷。双方用同一转移凭证；鲜品绕过及调理份额分记。各期初期末库存及阶段转移的碳kg及来源分率关联cp_carbon_conditioning；保留固体与载水碳子账，不重复总碳检测已含组成。 | kg; 质量分数 | 每批/转移/事件 | 完整生产期，含库存失败及适用资产安装报废 | 仅限 conditioning 阶段的适用活动。各实际贡献阶段及供应方 | 每 1 kg 参考流 | 校准；配对凭证；原始账；不确定性；未解缺口 |
+| cp_stage_release | release | 各配对藻体转移 | 阶段称重及采样 | transfer_id；源/接收row_id；批次；物种/藻株；路线；发送接收阶段/时间；鲜冻干状态；毛皮净质量kg；游离/载水kg；干固体及灰分盐分分数；样本编号、采样位置和检测方法；期初期末在制品/种苗库存；沥水/解冻损失；去向份额；产品/种苗/在制/成品库存实测碳含量；湿基/干基/无灰基含量基准；配对水分灰分换算；总碳/有机/无机碳方法及采样日；碳来源分率及证据；检出限和不确定性 | 校准秤或经核体积流量乘实测密度；代表性发送/接收配对采样，记录水/固体方法及保样条件。先核未分配原始湿质量、干固体及载水/游离水，差异解决后才归属负荷。双方用同一转移凭证；鲜品绕过及调理份额分记。各期初期末库存及阶段转移的碳kg及来源分率关联cp_carbon_release；保留固体与载水碳子账，不重复总碳检测已含组成。 | kg; 质量分数 | 每批/转移/事件 | 完整生产期，含库存失败及适用资产安装报废 | 仅限 release 阶段的适用活动。各实际贡献阶段及供应方 | 每 1 kg 参考流 | 校准；配对凭证；原始账；不确定性；未解缺口 |
+| cp_water_propagation | propagation | 各物理水去向 | 水平衡 | 阶段；批次；水来源及取水计量kg；外购水kg；进出藻体带水kg；回用转移编号；期初期末水库存kg；沥水/解冻水kg；蒸发kg；外送处理废水中水kg；最终排口水kg；受纳介质/地点；溶解盐氮磷及样本编号；不确定性；溶液与冰投入、湿残余及制剂水分、实测或有据反应水项及不确定性 | 逐实际路线计量采样；水质量与废水总质量及溶解/悬浮固体分开。将原始水投入加期初库存，与产品/转移带水、蒸发、送处理水、最终直返水及期末库存核对。内部返水对仅在合并时抵消；无默认损耗或信用。 对所有载水物流执行 calc_water，含液体混凝剂及湿滤饼。 | kg | 每批/转移/事件 | 完整生产期，含库存失败及适用资产安装报废 | 仅限 propagation 阶段的适用活动。各实际贡献阶段及供应方 | 每 1 kg 参考流 | 校准；配对凭证；原始账；不确定性；未解缺口 |
+| cp_water_cultivation | cultivation | 各物理水去向 | 水平衡 | 阶段；批次；水来源及取水计量kg；外购水kg；进出藻体带水kg；回用转移编号；期初期末水库存kg；沥水/解冻水kg；蒸发kg；外送处理废水中水kg；最终排口水kg；受纳介质/地点；溶解盐氮磷及样本编号；不确定性；溶液与冰投入、湿残余及制剂水分、实测或有据反应水项及不确定性 | 逐实际路线计量采样；水质量与废水总质量及溶解/悬浮固体分开。将原始水投入加期初库存，与产品/转移带水、蒸发、送处理水、最终直返水及期末库存核对。内部返水对仅在合并时抵消；无默认损耗或信用。 对所有载水物流执行 calc_water，含液体混凝剂及湿滤饼。 | kg | 每批/转移/事件 | 完整生产期，含库存失败及适用资产安装报废 | 仅限 cultivation 阶段的适用活动。各实际贡献阶段及供应方 | 每 1 kg 参考流 | 校准；配对凭证；原始账；不确定性；未解缺口 |
+| cp_water_harvesting | harvesting | 各物理水去向 | 水平衡 | 阶段；批次；水来源及取水计量kg；外购水kg；进出藻体带水kg；回用转移编号；期初期末水库存kg；沥水/解冻水kg；蒸发kg；外送处理废水中水kg；最终排口水kg；受纳介质/地点；溶解盐氮磷及样本编号；不确定性；溶液与冰投入、湿残余及制剂水分、实测或有据反应水项及不确定性 | 逐实际路线计量采样；水质量与废水总质量及溶解/悬浮固体分开。将原始水投入加期初库存，与产品/转移带水、蒸发、送处理水、最终直返水及期末库存核对。内部返水对仅在合并时抵消；无默认损耗或信用。 对所有载水物流执行 calc_water，含液体混凝剂及湿滤饼。 | kg | 每批/转移/事件 | 完整生产期，含库存失败及适用资产安装报废 | 仅限 harvesting 阶段的适用活动。各实际贡献阶段及供应方 | 每 1 kg 参考流 | 校准；配对凭证；原始账；不确定性；未解缺口 |
+| cp_water_conditioning | conditioning | 各物理水去向 | 水平衡 | 阶段；批次；水来源及取水计量kg；外购水kg；进出藻体带水kg；回用转移编号；期初期末水库存kg；沥水/解冻水kg；蒸发kg；外送处理废水中水kg；最终排口水kg；受纳介质/地点；溶解盐氮磷及样本编号；不确定性；溶液与冰投入、湿残余及制剂水分、实测或有据反应水项及不确定性 | 逐实际路线计量采样；水质量与废水总质量及溶解/悬浮固体分开。将原始水投入加期初库存，与产品/转移带水、蒸发、送处理水、最终直返水及期末库存核对。内部返水对仅在合并时抵消；无默认损耗或信用。 对所有载水物流执行 calc_water，含液体混凝剂及湿滤饼。 | kg | 每批/转移/事件 | 完整生产期，含库存失败及适用资产安装报废 | 仅限 conditioning 阶段的适用活动。各实际贡献阶段及供应方 | 每 1 kg 参考流 | 校准；配对凭证；原始账；不确定性；未解缺口 |
+| cp_water_release | release | 各物理水去向 | 水平衡 | 阶段；批次；水来源及取水计量kg；外购水kg；进出藻体带水kg；回用转移编号；期初期末水库存kg；沥水/解冻水kg；蒸发kg；外送处理废水中水kg；最终排口水kg；受纳介质/地点；溶解盐氮磷及样本编号；不确定性；溶液与冰投入、湿残余及制剂水分、实测或有据反应水项及不确定性 | 逐实际路线计量采样；水质量与废水总质量及溶解/悬浮固体分开。将原始水投入加期初库存，与产品/转移带水、蒸发、送处理水、最终直返水及期末库存核对。内部返水对仅在合并时抵消；无默认损耗或信用。 对所有载水物流执行 calc_water，含液体混凝剂及湿滤饼。 | kg | 每批/转移/事件 | 完整生产期，含库存失败及适用资产安装报废 | 仅限 release 阶段的适用活动。各实际贡献阶段及供应方 | 每 1 kg 参考流 | 校准；配对凭证；原始账；不确定性；未解缺口 |
 | cp_freight | release | 各实际货运段 | 载重及距离 | leg_id；起讫点；供应方；日期；实际货物/包装载运质量kg；路线距离km；货票份额；外购服务单位及账单量；供应方载荷利用率及空返边界；已含供应交付段 | 称量含载运包装的载重并核实际路线距离。按calc_freight汇总（载运kg / 1000）乘载货段km；其他账单单位按供应合同有据换算。空返燃油/排放须含于供应服务模型或另有据自营操作，不能虚构货物吨公里。排除供应数据集已含段及自营燃油行。 | kg; km; t*km | 每批/转移/事件 | 完整生产期，含库存失败及适用资产安装报废 | 各实际贡献阶段及供应方 | 每 1 kg 参考流 | 校准；配对凭证；原始账；不确定性；未解缺口 |
 | cp_refrigerant | conditioning | 各R134a供应/回收/泄漏账 | 采购充注及回收 | 回路E、回收储存R及未用钢瓶U区室编号；各自期初期末制冷剂库存S0/S1 kg；配对转移编号T_E_R、T_R_E、T_U_E及其他各内部转移kg；按区室分列外入X_in kg（独立采购、实际初充补充、资产预充或外来回收气）；按区室分列外出X_out kg（接纳再用外送、销毁及每项有据其他转移）；直测泄漏；事件/日期/接收方；供应负荷边界；不确定性；初充/经常性事件编号；外来合成/再生来源及原生路线；同设备asset_id/批次；初充供应制造/再生是否含于资产供应并留边界证据；未含初充物理I0 kg；同资产生产期服务、寿命服务及产品份额；初充上游负荷向量及期初期末/累计负荷结转；外部维护/再生服务范围及已含供应 | 分别称量核对设备回路、回收罐及未用钢瓶。每次内部回收/复充在同一期双方配对；内部库存增减不能消失。每项其他转移必须具编号、kg、时间及明确源/去向，不用未知差额补账。资产预充为接收区室的实际外来物理到货，但供应数据集已含时仅作完整资产组成子账，不重复独立制冷剂负荷。钢瓶未用采购量不等于充注或泄漏。采用calc_refrigerant并披露未闭合/不确定平衡。初充制造/再生、经常性补充及物理库存/排放分账。资产未含初充供应采用calc_initial_charge_burden；经常性外来补充及实际外部维护/再生归属其服务生产期，核库存变化、分配和供应重叠。购入完整服务已含再生供应/再生负荷时不再重复增加。内部回收复充不产生采购或新制造分配。 | kg | 每批/转移/事件 | 完整生产期，含库存失败及适用资产安装报废 | 各实际贡献阶段及供应方 | 每 1 kg 参考流 | 校准；配对凭证；原始账；不确定性；未解缺口 |
-| cp_carbon | all_processes | 各含碳流、库存及释放 | 含碳检测及溯源 | row_id/转移/库存/区室编号；产品/种苗/在制/成品期初期末kg；湿基/干基/无灰基含碳基准kg C/kg；TC/TOC/TIC方法及样本；配对干固体灰分；实际CO2/葡萄糖/碳酸氢盐/燃料及其他投入组成纯度水合形态；化石/生物/其他有据/未知来源分率及证据；进水/返水/送处理/回用水体积L或kg及密度kg/L；DIC和DOC mg C/L；悬浮颗粒碳分列；水气期初期末碳库存；气体物种kg或声明条件下实测流量浓度；采样频率代表性、检出定量限及不确定性 | 取得实际有代表性藻体/库存及水含碳检测，或明确合理的供应/组成/方法证据；记录实际采样、保样、方法、基准换算及不确定性。各库存转移及含碳投入关联cp_release/cp_stage/cp_exchange。DIC/DOC为分析碳总量，不是虚构的合集基本流；需要交换时另核实际碳物种及受纳介质。按可追溯供应/混合证据拆来源分率；相同碳基准上化石、生物、其他单独有据来源及未知的非负分率之和为一。已知其他来源单列，不强归化石/生物类。未知分率明确保留，不将所有生物产出称生物源。不得编测量、用通用因子或缺项当零；证据缺失则碳平衡不完整。 | kg C; kg C/kg; mg C/L; L; kg/L | 每批/阶段/库存期及代表性水气采样间隔 | 相同完整生产期及库存边界 | 各实际含碳阶段及外部交换 | 每 1 kg 参考流 | 检测溯源基准记录、配对库存核对及明确未知项 |
+| cp_carbon_propagation | propagation | 各含碳流、库存及释放 | 含碳检测及溯源 | row_id/转移/库存/区室编号；产品/种苗/在制/成品期初期末kg；湿基/干基/无灰基含碳基准kg C/kg；TC/TOC/TIC方法及样本；配对干固体灰分；实际CO2/葡萄糖/碳酸氢盐/燃料及其他投入组成纯度水合形态；化石/生物/其他有据/未知来源分率及证据；进水/返水/送处理/回用水体积L或kg及密度kg/L；DIC和DOC mg C/L；悬浮颗粒碳分列；水气期初期末碳库存；气体物种kg或声明条件下实测流量浓度；采样频率代表性、检出定量限及不确定性 | 取得实际有代表性藻体/库存及水含碳检测，或明确合理的供应/组成/方法证据；记录实际采样、保样、方法、基准换算及不确定性。各库存转移及含碳投入关联cp_release/cp_stage_propagation/cp_exchange_propagation。DIC/DOC为分析碳总量，不是虚构的合集基本流；需要交换时另核实际碳物种及受纳介质。按可追溯供应/混合证据拆来源分率；相同碳基准上化石、生物、其他单独有据来源及未知的非负分率之和为一。已知其他来源单列，不强归化石/生物类。未知分率明确保留，不将所有生物产出称生物源。不得编测量、用通用因子或缺项当零；证据缺失则碳平衡不完整。 | kg C; kg C/kg; mg C/L; L; kg/L | 每批/阶段/库存期及代表性水气采样间隔 | 相同完整生产期及库存边界 | 仅限 propagation 阶段的适用活动。各实际含碳阶段及外部交换 | 每 1 kg 参考流 | 检测溯源基准记录、配对库存核对及明确未知项 |
+| cp_carbon_cultivation | cultivation | 各含碳流、库存及释放 | 含碳检测及溯源 | row_id/转移/库存/区室编号；产品/种苗/在制/成品期初期末kg；湿基/干基/无灰基含碳基准kg C/kg；TC/TOC/TIC方法及样本；配对干固体灰分；实际CO2/葡萄糖/碳酸氢盐/燃料及其他投入组成纯度水合形态；化石/生物/其他有据/未知来源分率及证据；进水/返水/送处理/回用水体积L或kg及密度kg/L；DIC和DOC mg C/L；悬浮颗粒碳分列；水气期初期末碳库存；气体物种kg或声明条件下实测流量浓度；采样频率代表性、检出定量限及不确定性 | 取得实际有代表性藻体/库存及水含碳检测，或明确合理的供应/组成/方法证据；记录实际采样、保样、方法、基准换算及不确定性。各库存转移及含碳投入关联cp_release/cp_stage_cultivation/cp_exchange_cultivation。DIC/DOC为分析碳总量，不是虚构的合集基本流；需要交换时另核实际碳物种及受纳介质。按可追溯供应/混合证据拆来源分率；相同碳基准上化石、生物、其他单独有据来源及未知的非负分率之和为一。已知其他来源单列，不强归化石/生物类。未知分率明确保留，不将所有生物产出称生物源。不得编测量、用通用因子或缺项当零；证据缺失则碳平衡不完整。 | kg C; kg C/kg; mg C/L; L; kg/L | 每批/阶段/库存期及代表性水气采样间隔 | 相同完整生产期及库存边界 | 仅限 cultivation 阶段的适用活动。各实际含碳阶段及外部交换 | 每 1 kg 参考流 | 检测溯源基准记录、配对库存核对及明确未知项 |
+| cp_carbon_harvesting | harvesting | 各含碳流、库存及释放 | 含碳检测及溯源 | row_id/转移/库存/区室编号；产品/种苗/在制/成品期初期末kg；湿基/干基/无灰基含碳基准kg C/kg；TC/TOC/TIC方法及样本；配对干固体灰分；实际CO2/葡萄糖/碳酸氢盐/燃料及其他投入组成纯度水合形态；化石/生物/其他有据/未知来源分率及证据；进水/返水/送处理/回用水体积L或kg及密度kg/L；DIC和DOC mg C/L；悬浮颗粒碳分列；水气期初期末碳库存；气体物种kg或声明条件下实测流量浓度；采样频率代表性、检出定量限及不确定性 | 取得实际有代表性藻体/库存及水含碳检测，或明确合理的供应/组成/方法证据；记录实际采样、保样、方法、基准换算及不确定性。各库存转移及含碳投入关联cp_release/cp_stage_harvesting/cp_exchange_harvesting。DIC/DOC为分析碳总量，不是虚构的合集基本流；需要交换时另核实际碳物种及受纳介质。按可追溯供应/混合证据拆来源分率；相同碳基准上化石、生物、其他单独有据来源及未知的非负分率之和为一。已知其他来源单列，不强归化石/生物类。未知分率明确保留，不将所有生物产出称生物源。不得编测量、用通用因子或缺项当零；证据缺失则碳平衡不完整。 | kg C; kg C/kg; mg C/L; L; kg/L | 每批/阶段/库存期及代表性水气采样间隔 | 相同完整生产期及库存边界 | 仅限 harvesting 阶段的适用活动。各实际含碳阶段及外部交换 | 每 1 kg 参考流 | 检测溯源基准记录、配对库存核对及明确未知项 |
+| cp_carbon_conditioning | conditioning | 各含碳流、库存及释放 | 含碳检测及溯源 | row_id/转移/库存/区室编号；产品/种苗/在制/成品期初期末kg；湿基/干基/无灰基含碳基准kg C/kg；TC/TOC/TIC方法及样本；配对干固体灰分；实际CO2/葡萄糖/碳酸氢盐/燃料及其他投入组成纯度水合形态；化石/生物/其他有据/未知来源分率及证据；进水/返水/送处理/回用水体积L或kg及密度kg/L；DIC和DOC mg C/L；悬浮颗粒碳分列；水气期初期末碳库存；气体物种kg或声明条件下实测流量浓度；采样频率代表性、检出定量限及不确定性 | 取得实际有代表性藻体/库存及水含碳检测，或明确合理的供应/组成/方法证据；记录实际采样、保样、方法、基准换算及不确定性。各库存转移及含碳投入关联cp_release/cp_stage_conditioning/cp_exchange_conditioning。DIC/DOC为分析碳总量，不是虚构的合集基本流；需要交换时另核实际碳物种及受纳介质。按可追溯供应/混合证据拆来源分率；相同碳基准上化石、生物、其他单独有据来源及未知的非负分率之和为一。已知其他来源单列，不强归化石/生物类。未知分率明确保留，不将所有生物产出称生物源。不得编测量、用通用因子或缺项当零；证据缺失则碳平衡不完整。 | kg C; kg C/kg; mg C/L; L; kg/L | 每批/阶段/库存期及代表性水气采样间隔 | 相同完整生产期及库存边界 | 仅限 conditioning 阶段的适用活动。各实际含碳阶段及外部交换 | 每 1 kg 参考流 | 检测溯源基准记录、配对库存核对及明确未知项 |
+| cp_carbon_release | release | 各含碳流、库存及释放 | 含碳检测及溯源 | row_id/转移/库存/区室编号；产品/种苗/在制/成品期初期末kg；湿基/干基/无灰基含碳基准kg C/kg；TC/TOC/TIC方法及样本；配对干固体灰分；实际CO2/葡萄糖/碳酸氢盐/燃料及其他投入组成纯度水合形态；化石/生物/其他有据/未知来源分率及证据；进水/返水/送处理/回用水体积L或kg及密度kg/L；DIC和DOC mg C/L；悬浮颗粒碳分列；水气期初期末碳库存；气体物种kg或声明条件下实测流量浓度；采样频率代表性、检出定量限及不确定性 | 取得实际有代表性藻体/库存及水含碳检测，或明确合理的供应/组成/方法证据；记录实际采样、保样、方法、基准换算及不确定性。各库存转移及含碳投入关联cp_release/cp_stage_release/cp_exchange_release。DIC/DOC为分析碳总量，不是虚构的合集基本流；需要交换时另核实际碳物种及受纳介质。按可追溯供应/混合证据拆来源分率；相同碳基准上化石、生物、其他单独有据来源及未知的非负分率之和为一。已知其他来源单列，不强归化石/生物类。未知分率明确保留，不将所有生物产出称生物源。不得编测量、用通用因子或缺项当零；证据缺失则碳平衡不完整。 | kg C; kg C/kg; mg C/L; L; kg/L | 每批/阶段/库存期及代表性水气采样间隔 | 相同完整生产期及库存边界 | 仅限 release 阶段的适用活动。各实际含碳阶段及外部交换 | 每 1 kg 参考流 | 检测溯源基准记录、配对库存核对及明确未知项 |
 
 ### 计算规则
 
 | rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| calc_normalize | 所有清单行 | 先按cp_stage/cp_water核原始未分配物理账和配对转移。共用外部投入另建负荷分配。每项已核物理交换或已归属负荷仅一次除以同一首次净放行千克；转移质量不得乘负荷分配比例。reference_product恰为1千克。制冷剂初充制造/再生在本次单一归一前采用单独记录的设备寿命服务份额，不以完整安装I0除生产期产量替代该负荷贡献。物理充注/泄漏及碳水平衡质量不乘制造服务份额。 | cp_release; cp_exchange; cp_stage; cp_water; cp_assets; cp_freight; cp_refrigerant; cp_residual; cp_emissions | 每 1 kg 参考流交换 | ghg-product-2011 |
-| calc_solids | 阶段及参考质量 | 干固体=净质量乘实测干固体分数；水分分数=水质量 / 对应湿质量。声明灰分/盐是否纳入；核对阶段固体、损失和库存变化。归一/归属前，按transfer_id比较发送接收湿质量和干固体kg；每项阶段差异须由库存结转、实测沥水及实际固体损失解释。 膏体使用含留存载水的验收湿基分母。组织和干固体分报，载水中的水已含在实测总水分中，不得重扣或由干固体推定组织质量。 | cp_stage; cp_release; cp_residual; cp_water | 固体/水账 |  |
-| calc_carbon | 碳平衡 | 每项流/库存碳kg = 物料kg乘碳质量分数；由实测湿基/干基/无灰基含量及配对水分灰分记录换至相同原供基准。水中DIC碳kg = 水体积L乘DIC mg C/L / 1000000；DOC同样换算。若由kg推体积，采用适用实测密度kg/L。区分固体已含颗粒碳及总碳检测已含溶解碳，不重复增加。实际CO2/CH4释放用实测物种kg乘经核分子式/组成的碳质量分数，再按有据化石/生物/未知来源分率拆分。对各来源s：闭合差_s = 期初碳库存_s + 外部碳流入_s - 外部碳流出_s - 期末碳库存_s；保留各产品、种苗/在制、培养液/水、供应碳及残余库存，以及气体释放和实际物理环境交换。仅同一边界时段匹配内部碳转移可抵消，库存变化保留。非零或未知闭合差待解，不假定为大气摄取、中和或固碳。生物转化不能将化石来源碳变成生物源CO2或CH4。不设通用生物量含碳或CO2需求因子。 | cp_carbon; cp_release; cp_stage; cp_exchange; cp_water; cp_residual; cp_emissions | 按来源分列kg C及明确未解闭合差 | ghg-product-2011 |
-| calc_water | 阶段水账 | 期初水 + 外来水和冰 + 生物质、混凝剂、营养液、清洗剂等物料带水 + 反应产水 + 内收水 = 期末水 + 产品、湿滤饼、废弃物等带水 + 蒸发水 + 外送处理物流中水 + 最终直排水 + 反应耗水 + 内发水。各组分只计一次。湿质量乘扣除全部溶质及悬浮固体后的实测水分，体积以实际密度换算。重要反应水项须有实测或有据化学计量支持。转移按编号匹配后抵消。重要项缺失或差额未明时保留未闭合。 | cp_water; cp_stage; cp_residual; cp_exchange | 未分配水平衡 |  |
-| calc_asset_service | 各资产服务份额 | 归属资产质量kg = 实际整件或不重叠组件质量kg × 生产期服务量 / 有据兼容寿命服务量 × 合理产品服务份额。服务基准选择产出kg或运行h，分子分母相同。仅在生产期服务分子包含多个功能时再应用产品服务份额；已仅含目标产品的分子不得重复乘份额。实际更换维护按其各自服务期纳入；原始安装质量和不确定寿命另留。所得负荷贡献按calc_normalize一次归一；不减少物理账安装报废质量。资产未含初充制冷剂供应按calc_initial_charge_burden采用完全相同设备服务基准、分子分母及不重复产品份额。 退役时按收集处理、再用、库存和海上遗失分列完整实物量及日期。仅将未内含的末端处理负担按各目标服务量除以实际寿命总服务量分摊至全部受益生产期，产品份额只用一次。提前退役也须将历期预提与实际总额核对，追调原批，禁止尾期独担。环境损失另列。共享资产同一服务区间在各阶段及用户间仅分配一次，含并行使用。全部已分份额与单列未用容量合计须与总区间一致。先合计互不重叠的目标份额再按寿命归属，禁止各阶段各计完整区间或重复施加分子已含的产品份额。按资产、生命周期环节及期间排除供应方重叠。 | cp_assets; cp_release | 独立于物理库存的资产负荷服务量 |  |
+| calc_normalize | 所有清单行 | 先按各阶段的转移与水量采集协议核原始未分配物理账和配对转移。共用外部投入另建负荷分配。每项已核物理交换或已归属负荷仅一次除以同一首次净放行千克；转移质量不得乘负荷分配比例。reference_product恰为1千克。制冷剂初充制造/再生在本次单一归一前采用单独记录的设备寿命服务份额，不以完整安装I0除生产期产量替代该负荷贡献。物理充注/泄漏及碳水平衡质量不乘制造服务份额。 | cp_release; cp_exchange_propagation; cp_exchange_cultivation; cp_exchange_harvesting; cp_exchange_conditioning; cp_exchange_release; cp_stage_propagation; cp_stage_cultivation; cp_stage_harvesting; cp_stage_conditioning; cp_stage_release; cp_water_propagation; cp_water_cultivation; cp_water_harvesting; cp_water_conditioning; cp_water_release; cp_assets_propagation; cp_assets_cultivation; cp_assets_harvesting; cp_assets_conditioning; cp_assets_release; cp_freight; cp_refrigerant; cp_residual_propagation; cp_residual_cultivation; cp_residual_harvesting; cp_residual_conditioning; cp_residual_release; cp_emissions_propagation; cp_emissions_cultivation; cp_emissions_harvesting; cp_emissions_conditioning; cp_emissions_release | 每 1 kg 参考流交换 | ghg-product-2011 |
+| calc_solids | 阶段及参考质量 | 干固体=净质量乘实测干固体分数；水分分数=水质量 / 对应湿质量。声明灰分/盐是否纳入；核对阶段固体、损失和库存变化。归一/归属前，按transfer_id比较发送接收湿质量和干固体kg；每项阶段差异须由库存结转、实测沥水及实际固体损失解释。 膏体使用含留存载水的验收湿基分母。组织和干固体分报，载水中的水已含在实测总水分中，不得重扣或由干固体推定组织质量。 | cp_stage_propagation; cp_stage_cultivation; cp_stage_harvesting; cp_stage_conditioning; cp_stage_release; cp_release; cp_residual_propagation; cp_residual_cultivation; cp_residual_harvesting; cp_residual_conditioning; cp_residual_release; cp_water_propagation; cp_water_cultivation; cp_water_harvesting; cp_water_conditioning; cp_water_release | 固体/水账 |  |
+| calc_carbon | 碳平衡 | 每项流/库存碳kg = 物料kg乘碳质量分数；由实测湿基/干基/无灰基含量及配对水分灰分记录换至相同原供基准。水中DIC碳kg = 水体积L乘DIC mg C/L / 1000000；DOC同样换算。若由kg推体积，采用适用实测密度kg/L。区分固体已含颗粒碳及总碳检测已含溶解碳，不重复增加。实际CO2/CH4释放用实测物种kg乘经核分子式/组成的碳质量分数，再按有据化石/生物/未知来源分率拆分。对各来源s：闭合差_s = 期初碳库存_s + 外部碳流入_s - 外部碳流出_s - 期末碳库存_s；保留各产品、种苗/在制、培养液/水、供应碳及残余库存，以及气体释放和实际物理环境交换。仅同一边界时段匹配内部碳转移可抵消，库存变化保留。非零或未知闭合差待解，不假定为大气摄取、中和或固碳。生物转化不能将化石来源碳变成生物源CO2或CH4。不设通用生物量含碳或CO2需求因子。 | cp_carbon_propagation; cp_carbon_cultivation; cp_carbon_harvesting; cp_carbon_conditioning; cp_carbon_release; cp_release; cp_stage_propagation; cp_stage_cultivation; cp_stage_harvesting; cp_stage_conditioning; cp_stage_release; cp_exchange_propagation; cp_exchange_cultivation; cp_exchange_harvesting; cp_exchange_conditioning; cp_exchange_release; cp_water_propagation; cp_water_cultivation; cp_water_harvesting; cp_water_conditioning; cp_water_release; cp_residual_propagation; cp_residual_cultivation; cp_residual_harvesting; cp_residual_conditioning; cp_residual_release; cp_emissions_propagation; cp_emissions_cultivation; cp_emissions_harvesting; cp_emissions_conditioning; cp_emissions_release | 按来源分列kg C及明确未解闭合差 | ghg-product-2011 |
+| calc_water | 阶段水账 | 期初水 + 外来水和冰 + 生物质、混凝剂、营养液、清洗剂等物料带水 + 反应产水 + 内收水 = 期末水 + 产品、湿滤饼、废弃物等带水 + 蒸发水 + 外送处理物流中水 + 最终直排水 + 反应耗水 + 内发水。各组分只计一次。湿质量乘扣除全部溶质及悬浮固体后的实测水分，体积以实际密度换算。重要反应水项须有实测或有据化学计量支持。转移按编号匹配后抵消。重要项缺失或差额未明时保留未闭合。 | cp_water_propagation; cp_water_cultivation; cp_water_harvesting; cp_water_conditioning; cp_water_release; cp_stage_propagation; cp_stage_cultivation; cp_stage_harvesting; cp_stage_conditioning; cp_stage_release; cp_residual_propagation; cp_residual_cultivation; cp_residual_harvesting; cp_residual_conditioning; cp_residual_release; cp_exchange_propagation; cp_exchange_cultivation; cp_exchange_harvesting; cp_exchange_conditioning; cp_exchange_release | 未分配水平衡 |  |
+| calc_asset_service | 各资产服务份额 | 归属资产质量kg = 实际整件或不重叠组件质量kg × 生产期服务量 / 有据兼容寿命服务量 × 合理产品服务份额。服务基准选择产出kg或运行h，分子分母相同。仅在生产期服务分子包含多个功能时再应用产品服务份额；已仅含目标产品的分子不得重复乘份额。实际更换维护按其各自服务期纳入；原始安装质量和不确定寿命另留。所得负荷贡献按calc_normalize一次归一；不减少物理账安装报废质量。资产未含初充制冷剂供应按calc_initial_charge_burden采用完全相同设备服务基准、分子分母及不重复产品份额。 退役时按收集处理、再用、库存和海上遗失分列完整实物量及日期。仅将未内含的末端处理负担按各目标服务量除以实际寿命总服务量分摊至全部受益生产期，产品份额只用一次。提前退役也须将历期预提与实际总额核对，追调原批，禁止尾期独担。环境损失另列。共享资产同一服务区间在各阶段及用户间仅分配一次，含并行使用。全部已分份额与单列未用容量合计须与总区间一致。先合计互不重叠的目标份额再按寿命归属，禁止各阶段各计完整区间或重复施加分子已含的产品份额。按资产、生命周期环节及期间排除供应方重叠。 | cp_assets_propagation; cp_assets_cultivation; cp_assets_harvesting; cp_assets_conditioning; cp_assets_release; cp_release | 独立于物理库存的资产负荷服务量 |  |
 | calc_freight | road_freight | 载货段服务t*km = 载运质量kg / 1000 × 实际段距离km；仅汇总归属且不重叠路段。实际货票份额只用一次。核供应数据集载荷/空返约定及账单单位换算；空驶不得虚构产品质量，其燃油排放保留于披露运输模型。 | cp_freight; cp_release | 外购服务t*km |  |
-| calc_refrigerant | R134a充注及损失 | 对k属于{运行回路E、内部回收储存R、未用供应钢瓶U}逐区室计算带符号平衡差B_k = S0_k + X_in_k - X_out_k + sum(T_j_k) - sum(T_k_j) - S1_k；同一时段边界，单位kg。E到R回收是回路负转移及储存正转移，R到E复充反向记录，不是新采购。X_in按实际接收区室计外部初充/补充、外来回收供应及预充各一次；X_out含实测外送再用、销毁及逐项具名其他外出。仅跨全部纳入区室求和且同一期双方匹配时，内部转移抵消：B_total = sum(S0) + sum(X_in) - sum(X_out) - sum(S1)。实测泄漏L_k单列，未解闭合差 = B_k - L_k，不自动成为核实泄漏或负排放。库存增加保留于S1。先保留物理平衡，再另归属供应/资产负荷；独立供应量排除完整资产已计预充。 | cp_refrigerant; cp_emissions | 分列供应数量、充注平衡及泄漏结果 |  |
-| calc_initial_charge_burden | 资产未含初充R134a供应制造/再生 | I0为完整资产供应边界未含制造/再生的实际初充物理供应kg。s_asset = 生产期设备服务 / 有据设备寿命服务，再乘该设备同一合理产品份额；服务分子已仅含目标产品时不再重复乘份额。每参考kg初充供应等效负荷量 = I0 × s_asset / 生产期净放行产品kg。该量关联实际匹配的合成供应或再生供应上游清单；这是制造/再生负荷视图，不是新物理质量或泄漏。资产供应已含初充制造/再生时，重复独立初充负荷为零，但完整物理I0仍计一次。各生产期保留初充上游负荷向量及累计归属/结转，不每期重复初充制造，也不在报废时丢掉余留负荷。寿命、分母、供应是否已含或负荷结转未知则待解，不编默认寿命或让负荷消失。经常性外来补充/维护依实际生产期服务消耗及库存另计。回路/储存物理kg及实测排放不变，仅用calc_refrigerant做质量闭合。 | cp_assets; cp_refrigerant; cp_release | 初充供应负荷量及明确余留负荷结转 |  |
+| calc_refrigerant | R134a充注及损失 | 对k属于{运行回路E、内部回收储存R、未用供应钢瓶U}逐区室计算带符号平衡差B_k = S0_k + X_in_k - X_out_k + sum(T_j_k) - sum(T_k_j) - S1_k；同一时段边界，单位kg。E到R回收是回路负转移及储存正转移，R到E复充反向记录，不是新采购。X_in按实际接收区室计外部初充/补充、外来回收供应及预充各一次；X_out含实测外送再用、销毁及逐项具名其他外出。仅跨全部纳入区室求和且同一期双方匹配时，内部转移抵消：B_total = sum(S0) + sum(X_in) - sum(X_out) - sum(S1)。实测泄漏L_k单列，未解闭合差 = B_k - L_k，不自动成为核实泄漏或负排放。库存增加保留于S1。先保留物理平衡，再另归属供应/资产负荷；独立供应量排除完整资产已计预充。 | cp_refrigerant; cp_emissions_propagation; cp_emissions_cultivation; cp_emissions_harvesting; cp_emissions_conditioning; cp_emissions_release | 分列供应数量、充注平衡及泄漏结果 |  |
+| calc_initial_charge_burden | 资产未含初充R134a供应制造/再生 | I0为完整资产供应边界未含制造/再生的实际初充物理供应kg。s_asset = 生产期设备服务 / 有据设备寿命服务，再乘该设备同一合理产品份额；服务分子已仅含目标产品时不再重复乘份额。每参考kg初充供应等效负荷量 = I0 × s_asset / 生产期净放行产品kg。该量关联实际匹配的合成供应或再生供应上游清单；这是制造/再生负荷视图，不是新物理质量或泄漏。资产供应已含初充制造/再生时，重复独立初充负荷为零，但完整物理I0仍计一次。各生产期保留初充上游负荷向量及累计归属/结转，不每期重复初充制造，也不在报废时丢掉余留负荷。寿命、分母、供应是否已含或负荷结转未知则待解，不编默认寿命或让负荷消失。经常性外来补充/维护依实际生产期服务消耗及库存另计。回路/储存物理kg及实测排放不变，仅用calc_refrigerant做质量闭合。 | cp_assets_propagation; cp_assets_cultivation; cp_assets_harvesting; cp_assets_conditioning; cp_assets_release; cp_refrigerant; cp_release | 初充供应负荷量及明确余留负荷结转 |  |
 
 ### 数据质量要求
 
 | requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | dq_identity | 批次及引用身份 | 养殖来源及实际不适于人类食用状态独立于去向证明。UUID绑定前核实际化学、状态、路线、介质和官方双语名；属性身份不核实流身份。 | cp_release |
-| dq_campaign | 代表性 | 覆盖季节、失败、闲耗和完整周期；实验室/历史案例值不是类别基准或范围。 | cp_exchange; cp_release |
-| dq_complete | 全部交换 | 逐条件行核实际配方、BOM、表计和处置账；缺失交换逐项新增。披露实测、估计、不可得数量及不确定性。 | cp_exchange; cp_assets; cp_residual |
+| dq_campaign | 代表性 | 覆盖季节、失败、闲耗和完整周期；实验室/历史案例值不是类别基准或范围。 | cp_exchange_propagation; cp_exchange_cultivation; cp_exchange_harvesting; cp_exchange_conditioning; cp_exchange_release; cp_release |
+| dq_complete | 全部交换 | 逐条件行核实际配方、BOM、表计和处置账；缺失交换逐项新增。披露实测、估计、不可得数量及不确定性。 | cp_exchange_propagation; cp_exchange_cultivation; cp_exchange_harvesting; cp_exchange_conditioning; cp_exchange_release; cp_assets_propagation; cp_assets_cultivation; cp_assets_harvesting; cp_assets_conditioning; cp_assets_release; cp_residual_propagation; cp_residual_cultivation; cp_residual_harvesting; cp_residual_conditioning; cp_residual_release |
 | dq_comparison | 比较 | 须物种、营养路线、功能/质量、状态、水分/固体、边界、分配、时间和地域兼容；干固体作附加信息，不暗换参考。 | cp_release |
 
 ## 9. 校验规则
@@ -1460,7 +1490,7 @@ HFC-134a，CAS811-97-2，为普通时段排入空气、子介质未特指的基�
 | rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | v_reference | 参考产品 | 须全部限定、首次放行质量、状态、水分协议、干固体及reference_product关联；拒绝湿干分母替换。未核产品UUID不能自动匹配。 拒绝任意扣除留存载水、买方规格缺失、供应计量口径不匹配及重复放行。 |  |
-| v_coverage | 清单 | 查实际路线、原子配方、资产、运输、损失、库存及最终废物处理完整性。缺必需测量或漏路线为不完整，不能通过。 要求水组分闭合并核对含历期的寿命处理负担归属。按 cp_assets 逐阶段核对资产台账，含共用制冷及外包作业。范围证据缺失或服务重复不得判定完整。 |  |
+| v_coverage | 清单 | 查实际路线、原子配方、资产、运输、损失、库存及最终废物处理完整性。缺必需测量或漏路线为不完整，不能通过。 要求水组分闭合并核对含历期的寿命处理负担归属。按 cp_assets_propagation; cp_assets_cultivation; cp_assets_harvesting; cp_assets_conditioning; cp_assets_release 逐阶段核对资产台账，含共用制冷及外包作业。范围证据缺失或服务重复不得判定完整。 |  |
 | v_carbon | 碳 | 查来源/介质平衡，并排除无据负采购、固碳、营养、废物或替代信用。养殖摄取本身不证明净移除。 | ghg-product-2011 |
 | v_reporting | 证据 | 报告已查/跳过项、来源局限、不确定性和未解决身份/范围。技术一致性与科学、翻译、方法及监管批准分开。 |  |
 | v_initial_refrigerant_burden | 初充供应、设备服务及泄漏 | 核对同设备批次、资产供应已含边界、初充物理kg、匹配生产期/寿命服务基准及产品份额、上游供应/再生清单、累计负荷结转及不重复资产已含初充。未按所需服务归属而将完整初充制造全计安装期，须拒绝。经常性外来供应/维护另核，核外来再生补漏及初充身份限制，不把场内复充作新购。物理初充/库存及实测泄漏不得按制造分配缩小；寿命/供应边界未知使负荷归属不完整。 |  |

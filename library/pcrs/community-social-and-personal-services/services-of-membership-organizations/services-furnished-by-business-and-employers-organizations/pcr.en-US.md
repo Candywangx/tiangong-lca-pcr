@@ -132,7 +132,7 @@ Include only purchased delivered heat; fuel and combustion belong upstream when 
 
 ###### Office tap water (`tap_water`)
 
-The retained selected identity is Production mix, in factory with a mass reference, not a delivered-to-premises flow. Its verified secondary property is0.001m3 per kg of that factory output only; it proves neither equal factory/site quantities nor distribution coverage. Reconcile actual per-source factory injections, distribution storage/carryover, losses and deliveries to every user before assigning factory-equivalent quantity to this service class. Add actual uncovered pumping, treatment, infrastructure, transport and distribution-loss support once; remove only proved supplier-bundled stages. Unknown source, delivery scope or quantity/stage bridge is a study gap, not assumed equal volume or a default loss factor.
+The retained selected identity is Production mix, in factory with a mass reference, not a delivered-to-premises flow. Its verified secondary property is 0.001m3 per kg of that factory output only; it proves neither equal factory/site quantities nor distribution coverage. Reconcile actual per-source factory injections, distribution storage/carryover, losses and deliveries to every user before assigning factory-equivalent quantity to this service class. Add actual uncovered pumping, treatment, infrastructure, transport and distribution-loss support once; remove only proved supplier-bundled stages. Unknown source, delivery scope or quantity/stage bridge is a study gap, not assumed equal volume or a default loss factor.
 
 - Selected flow: Tap water `3a8411b6-e476-4f98-9d77-0d492661a07f`
 - Flow property / unit: Volume / m3

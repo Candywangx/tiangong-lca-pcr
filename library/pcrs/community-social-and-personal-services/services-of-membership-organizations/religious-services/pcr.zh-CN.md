@@ -583,8 +583,8 @@ N 是报告周期内实际观察到的、不重叠且匹配的已完成单元数
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc95910-3 | official_guidance | 联合国统计司，CPC3.0 子类95910，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95910 | 明示礼拜培训研习仪式退修传教范围，不提供物理强度绩效 |
-| un-cpc95-3 | official_guidance | 联合国统计司，CPC3.0 第95类，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 独立功能排除，并保留子类明示例外 |
+| un-cpc95910-3 | official_guidance | 联合国统计司，CPC 3.0 子类95910，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95910 | 明示礼拜培训研习仪式退修传教范围，不提供物理强度绩效 |
+| un-cpc95-3 | official_guidance | 联合国统计司，CPC 3.0 第95类，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 独立功能排除，并保留子类明示例外 |
 | coe-wedding-2026 | official_guidance | 英国国教会，Wedding administration，更新于2026年10月29日，https://www.churchofengland.org/resources/parishes/life-events-resources/wedding-administration | 准备行政场所照明可选支持条件示例，不是通用法律收费资格仪式资源率 |
 | amaravati-retreat | official_guidance | Amaravati佛教寺院，Retreat Centre Frequently Asked Questions，https://amaravati.org/retreat-centre/frequently-asked-questions/ | 实际宗教退修支持捐赠背景，不规定通用住宿饮食年龄日程或服务强度 |
 | coe-energy | official_guidance | 英国国教会，The Energy Footprint Tool，更新于2026年10月30日，https://www.churchofengland.org/resources/parishes/environment-net-zero-carbon/energy-footprint-tool | 实际年度能源账单仪表建筑数据采集示例，其机构报告排除或电价核算不是LCA排除或零排放因子 |

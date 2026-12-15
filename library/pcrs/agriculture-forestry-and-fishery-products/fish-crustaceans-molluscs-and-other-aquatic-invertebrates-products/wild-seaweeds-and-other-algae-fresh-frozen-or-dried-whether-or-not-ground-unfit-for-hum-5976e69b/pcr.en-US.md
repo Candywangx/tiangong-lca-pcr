@@ -88,7 +88,7 @@ The generic Algae identity denotes category-level physical biomass (native Produ
 | wild_collection | Wild collection, landing and transfer | required | Own collection or documented recovery intake. A compatible upstream provider covers purchased product. | foreground production | per 1 kg reference flow |
 | conditioning | Conditioning, packing and gate release | required | Cleaning, freezing/drying/milling and storage according to actual route | foreground production | per 1 kg reference flow |
 
-All rows are per 1 kg reference flow. Establish same-state B through cp_mass; link internal transfers once without adding duplicate upstream burdens. Do not invent drying/freezing for fresh output or heat input for solar drying; document absent conditions. Extend every actual seawater, other fuel, chemical, packaging component, relevant capital item or outsourced service as an atomic exchange; never use one “other inputs” selector. Without site-applicability evidence, mechanized harvesting and other taxa cannot claim complete ecological characterization.
+All rows are per 1 kg reference flow. Establish same-state B through cp_mass_conditioning; link internal transfers once without adding duplicate upstream burdens. Do not invent drying/freezing for fresh output or heat input for solar drying; document absent conditions. Extend every actual seawater, other fuel, chemical, packaging component, relevant capital item or outsourced service as an atomic exchange; never use one “other inputs” selector. Without site-applicability evidence, mechanized harvesting and other taxa cannot claim complete ecological characterization.
 
 ### Process: Wild collection, landing and transfer (`wild_collection`)
 
@@ -108,7 +108,7 @@ Only diesel-powered vessels; each alternative fuel needs a separate card.
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_activity`
+- Collection protocol: `cp_activity_wild_collection`
 - Sources: `fao-seaweed-industry-2003`
 
 ###### Diesel fuel (`vehicle_diesel`)
@@ -123,7 +123,7 @@ Only own diesel vehicles; outsourced transport must use separately recorded supp
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_activity`
+- Collection protocol: `cp_activity_wild_collection`
 - Sources: `fao-seaweed-industry-2003`
 
 ###### Lubricating oil (`lubricant`)
@@ -140,7 +140,7 @@ Where used by collection or transfer equipment.
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_activity`
+- Collection protocol: `cp_activity_wild_collection`
 - Sources: `fao-seaweed-industry-2003`
 
 ###### Polyamide 6 collection net (`collection_net`)
@@ -155,7 +155,7 @@ Only a physically used net with verified polyamide 6 composition. Record origina
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_capital`
+- Collection protocol: `cp_capital_wild_collection`
 - Sources: `ghg-product-standard-2011`
 
 ###### Road freight transport by diesel truck (`outsourced_freight`)
@@ -170,7 +170,7 @@ Only outsourced legs from collection site to pre-gate locations. Record actual v
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_transport`
+- Collection protocol: `cp_transport_wild_collection`
 - Sources: `ghg-product-standard-2011`
 
 ##### Waste flows
@@ -187,7 +187,7 @@ Only for shore-cast algae already in the waste system at an evidenced handover i
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mass`
+- Collection protocol: `cp_mass_wild_collection`
 - Sources:
 
 ##### Elementary flows
@@ -204,7 +204,7 @@ Only own removal from marine water; document the actual marine resource compartm
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mass`
+- Collection protocol: `cp_mass_wild_collection`
 - Sources: `fao-seaweed-industry-2003`
 
 ###### Wild algal biomass, in freshwater environment (`freshwater_biomass_resource`)
@@ -219,7 +219,7 @@ Only own wild-algae collection from freshwater. Record lake, river or other actu
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mass`
+- Collection protocol: `cp_mass_wild_collection`
 - Sources: `ghg-product-standard-2011`
 
 ###### Naturally stranded wild algal biomass on the shore (`shore_cast_resource`)
@@ -234,7 +234,7 @@ Only for direct collection of natural deposits outside waste management. Record 
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mass`
+- Collection protocol: `cp_mass_wild_collection`
 - Sources:
 
 #### Outputs
@@ -253,7 +253,7 @@ Use this product transfer only after documented product status. Material still u
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mass`
+- Collection protocol: `cp_mass_wild_collection`
 - Sources: `fao-seaweed-industry-2003`
 
 ##### Waste flows
@@ -272,7 +272,7 @@ Where spent oil leaves the process.
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste`
+- Collection protocol: `cp_waste_wild_collection`
 - Sources: `fao-seaweed-industry-2003`
 
 ###### Waste polyamide 6 netting (`retired_net`)
@@ -287,7 +287,7 @@ Only evidenced actual retirement of polyamide 6 netting; keep dated installation
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_capital`
+- Collection protocol: `cp_capital_wild_collection`
 - Sources: `ghg-product-standard-2011`
 
 ##### Elementary flows
@@ -306,7 +306,7 @@ When vessel/vehicle combustion occurs; use actual compartment and size/species d
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_wild_collection`
 - Sources: `ghg-product-standard-2011`
 
 ###### Methane, fossil, to air (`collection_ch4`)
@@ -323,7 +323,7 @@ When vessel/vehicle combustion occurs; use actual compartment and size/species d
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_wild_collection`
 - Sources: `ghg-product-standard-2011`
 
 ###### Dinitrogen monoxide, to air (`collection_n2o`)
@@ -340,7 +340,7 @@ When vessel/vehicle combustion occurs; use actual compartment and size/species d
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_wild_collection`
 - Sources: `ghg-product-standard-2011`
 
 ###### Nitrogen oxides, as nitrogen dioxide, to air (`collection_nox`)
@@ -355,7 +355,7 @@ When vessel/vehicle combustion occurs; use actual compartment and size/species d
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_wild_collection`
 - Sources: `ghg-product-standard-2011`
 
 ###### Carbon monoxide, to air (`collection_co`)
@@ -372,7 +372,7 @@ When vessel/vehicle combustion occurs; use actual compartment and size/species d
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_wild_collection`
 - Sources: `ghg-product-standard-2011`
 
 ###### Sulfur dioxide, to air (`collection_so2`)
@@ -389,7 +389,7 @@ When vessel/vehicle combustion occurs; use actual compartment and size/species d
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_wild_collection`
 - Sources: `ghg-product-standard-2011`
 
 ###### Non-methane volatile organic compounds, to air (`collection_nmvoc`)
@@ -406,7 +406,7 @@ When vessel/vehicle combustion occurs; use actual compartment and size/species d
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_wild_collection`
 - Sources: `ghg-product-standard-2011`
 
 ###### Particulate matter, unspecified size, to air (`collection_pm`)
@@ -423,7 +423,7 @@ When vessel/vehicle combustion occurs; use actual compartment and size/species d
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_wild_collection`
 - Sources: `ghg-product-standard-2011`
 
 ### Process: Conditioning, packing and gate release (`conditioning`)
@@ -444,7 +444,7 @@ Match a documented product transfer or a compatible purchased product. Do not cl
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mass`
+- Collection protocol: `cp_mass_conditioning`
 - Sources: `fao-seaweed-industry-2003`
 
 ###### Process water (`wash_water`)
@@ -459,7 +459,7 @@ Only freshwater washing; seawater abstraction/discharge requires separate atomic
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_activity`
+- Collection protocol: `cp_activity_conditioning`
 - Sources: `fao-seaweed-industry-2003`
 
 ###### Electricity, alternating current (`processing_electricity`)
@@ -474,7 +474,7 @@ Include only actual electric operations; identify supply mix, voltage and losses
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_activity`
+- Collection protocol: `cp_activity_conditioning`
 - Sources: `fao-seaweed-industry-2003`
 
 ###### Natural gas (`drying_gas`)
@@ -491,7 +491,7 @@ Only onsite natural-gas drying; record each other fuel separately.
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_activity`
+- Collection protocol: `cp_activity_conditioning`
 - Sources: `fao-seaweed-industry-2003`
 
 ###### Purchased hot-air heat (`purchased_heat`)
@@ -508,7 +508,7 @@ Only purchased heat; exclude own dryer fuel generation from this heat input.
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_activity`
+- Collection protocol: `cp_activity_conditioning`
 - Sources: `fao-seaweed-industry-2003`
 
 ###### 1,1,1,2-Tetrafluoroethane (R134a) (`refrigerant_makeup`)
@@ -585,7 +585,7 @@ Only when present; add every other actual package component individually.
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_activity`
+- Collection protocol: `cp_activity_conditioning`
 - Sources: `fao-seaweed-industry-2003`
 
 ##### Waste flows
@@ -608,7 +608,7 @@ Record this specific exchange and its batch evidence.
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mass`
+- Collection protocol: `cp_mass_conditioning`
 - Sources: `fao-seaweed-industry-2003`
 
 ##### Waste flows
@@ -627,7 +627,7 @@ Record this specific exchange and its batch evidence.
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste`
+- Collection protocol: `cp_waste_conditioning`
 - Sources: `fao-seaweed-industry-2003`
 
 ###### Separated sand (`mineral_reject`)
@@ -642,7 +642,7 @@ Where sand is removed.
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste`
+- Collection protocol: `cp_waste_conditioning`
 - Sources: `fao-seaweed-industry-2003`
 
 ###### Algae-washing wastewater (`wash_effluent`)
@@ -657,7 +657,7 @@ Only the fraction handed to external treatment belongs here. Model onsite treatm
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste`
+- Collection protocol: `cp_waste_conditioning`
 - Sources: `fao-seaweed-industry-2003`
 
 ##### Elementary flows
@@ -674,7 +674,7 @@ Drying/drainage volatilization actually crossing to air; never equate all wet ma
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mass`
+- Collection protocol: `cp_mass_conditioning`
 - Sources: `fao-seaweed-industry-2003`
 
 ###### 1,1,1,2-Tetrafluoroethane, to air (`r134a_air`)
@@ -708,7 +708,7 @@ When onsite dryer combustion occurs; use actual compartment and size/species def
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_conditioning`
 - Sources: `ghg-product-standard-2011`
 
 ###### Methane, fossil, to air (`dryer_ch4`)
@@ -725,7 +725,7 @@ When onsite dryer combustion occurs; use actual compartment and size/species def
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_conditioning`
 - Sources: `ghg-product-standard-2011`
 
 ###### Dinitrogen monoxide, to air (`dryer_n2o`)
@@ -742,7 +742,7 @@ When onsite dryer combustion occurs; use actual compartment and size/species def
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_conditioning`
 - Sources: `ghg-product-standard-2011`
 
 ###### Nitrogen oxides, as nitrogen dioxide, to air (`dryer_nox`)
@@ -757,7 +757,7 @@ When onsite dryer combustion occurs; use actual compartment and size/species def
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_conditioning`
 - Sources: `ghg-product-standard-2011`
 
 ###### Carbon monoxide, to air (`dryer_co`)
@@ -774,7 +774,7 @@ When onsite dryer combustion occurs; use actual compartment and size/species def
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_conditioning`
 - Sources: `ghg-product-standard-2011`
 
 ###### Sulfur dioxide, to air (`dryer_so2`)
@@ -791,7 +791,7 @@ When onsite dryer combustion occurs; use actual compartment and size/species def
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_conditioning`
 - Sources: `ghg-product-standard-2011`
 
 ###### Non-methane volatile organic compounds, to air (`dryer_nmvoc`)
@@ -808,7 +808,7 @@ When onsite dryer combustion occurs; use actual compartment and size/species def
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_conditioning`
 - Sources: `ghg-product-standard-2011`
 
 ###### Particulate matter, unspecified size, to air (`dryer_pm`)
@@ -825,7 +825,7 @@ When onsite dryer combustion occurs; use actual compartment and size/species def
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions`
+- Collection protocol: `cp_emissions_conditioning`
 - Sources: `ghg-product-standard-2011`
 
 ## 7. Allocation and Co-product Handling
@@ -838,47 +838,55 @@ When onsite dryer combustion occurs; use actual compartment and size/species def
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-Record capital and maintenance through cp_capital and outsourced freight through cp_transport; reconcile provider scope with inventory and do not repeat included own fuel or asset burdens.
+Record capital and maintenance through cp_capital_wild_collection; cp_capital_conditioning and outsourced freight through cp_transport_wild_collection; cp_transport_conditioning; reconcile provider scope with inventory and do not repeat included own fuel or asset burdens.
 
 ### Data Collection Protocols
 
+Use each protocol only for its named process and applicable events. Match both sides of a transfer by lot and event ID. Record shared stocks and assets once, then reconcile stage shares to that single ledger. Where a downstream row consolidates several stages, retain the originating stage IDs and do not add the underlying events again.
+
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_mass | wild_collection; conditioning | biomass, water and state balance | weighing and laboratory record | batch id; taxon/mixture; collection mode/location/date; waterbody type and actual source compartment; origin; unfitness grade evidence; gate state; gross/tare/net mass; input/output/reject masses; moisture w; dry matter d; salt/ash; stock movements; first-release event id; batch/sublot/genealogy ids; event type and parent event; original counted mass; return/rework/re-release quantities; prior-period burden reference; opening and closing water stocks; tissue, wash water, ice, formulation water, evaporation, wet rejects and entrained water by event; shore parcel and source waterbody; deposition or waste handover ID; gross load, tare, free water, sand, litter and algal fractions; waste status, recovery yield, status-change date and release evidence | Calibrated scales with declared drainage/ice removal; representative sampling across batch strata and documented water/dry-matter method; retain raw/replicate results and uncertainty. Trace receipts to the unique first qualified production-release event. Record batch/sublot/material-genealogy ids and distinguish first release, old finished-stock dispatch, retest, return, rework input/output and re-release. Deduplicate linked events and preserve prior-period product burdens; measure rework electricity, fuel, water, materials, replacement packaging and all losses through cp_activity/cp_waste. Re-release cannot increase B for already counted material. Reconcile the cohort final net mass once; carry later adjustments to that original cohort and disclose zero-new-output periods without normalizing by zero. Reconcile each received load by component before allocation. Match managed waste transfers to recovery records, residuals and stock changes. Require one entry route per physical portion. | kg; fraction | each batch and state change | complete representative season/period including failed and zero-output batches | all collection sites, transfers and gate stocks represented | per 1 kg reference flow | scale calibration; sample plan; moisture method; lot/stock reconciliation |
-| cp_activity | wild_collection; conditioning | fuel, utilities, refrigerant and packaging | meter, invoice and stock record | batch id; operation; operating hours; diesel kg; gas volume/state/density; kWh; delivered heat MJ; water kg; lubricant kg; refrigerant charge/recovery; packaging kg; opening/closing stocks; allocation driver | Meter actual equipment/line where possible; reconcile purchases with stock changes and maintenance logs; allocate shared utilities by justified measured drivers. Record temperatures and storage time and verify upstream provider boundary. | kg; kWh; MJ | each batch or logged meter interval | same complete production period as cp_mass | all attributable operations including idle/startup losses | per 1 kg reference flow | meter accuracy; invoices; stock/service logs; allocation record |
-| cp_waste | wild_collection; conditioning | separate waste streams | weighbridge and treatment record | batch id; stream identity; wet mass; moisture; contaminant/salinity; destination; treatment boundary; transfer note; recovered product evidence; route ID; onsite treatment balance; external handover kg; direct outlet; reused kg; mixture density and water fraction; dissolved and suspended solids; receiving compartment | Weigh each waste stream separately, document actual disposal/recovery route and distinguish direct discharge, treatment and sold co-product; reconcile wastewater and reject balances. | kg | each batch or dispatch | same production period as cp_mass | all generated waste and actual receiving facilities | per 1 kg reference flow | transfer notes; analysis; receiving-facility confirmation |
-| cp_emissions | wild_collection; conditioning | individual elementary emissions | measurement or documented calculation | batch id; equipment; fuel mass; factor; factor source/year/unit; fuel quality; control; stack/engine test; pollutant and compartment; refrigerant opening/closing charge, additions/recovery | Use measured pollutant tests or justified compatible factors with fuel/activity records; reconcile refrigerant mass balance and calculate each emitted substance separately. Record unknowns rather than zero. | kg; factor-native units | each test/maintenance event and batch activity | same period and operating regimes as cp_mass | own vessel, vehicle, dryer and cold equipment only | per 1 kg reference flow | test report; factor applicability; fuel and refrigerant reconciliation |
+| cp_mass_wild_collection | wild_collection | biomass, water and state balance | weighing and laboratory record | batch id; taxon/mixture; collection mode/location/date; waterbody type and actual source compartment; origin; unfitness grade evidence; gate state; gross/tare/net mass; input/output/reject masses; moisture w; dry matter d; salt/ash; stock movements; first-release event id; batch/sublot/genealogy ids; event type and parent event; original counted mass; return/rework/re-release quantities; prior-period burden reference; opening and closing water stocks; tissue, wash water, ice, formulation water, evaporation, wet rejects and entrained water by event; shore parcel and source waterbody; deposition or waste handover ID; gross load, tare, free water, sand, litter and algal fractions; waste status, recovery yield, status-change date and release evidence | Calibrated scales with declared drainage/ice removal; representative sampling across batch strata and documented water/dry-matter method; retain raw/replicate results and uncertainty. Trace receipts to the unique first qualified production-release event. Record batch/sublot/material-genealogy ids and distinguish first release, old finished-stock dispatch, retest, return, rework input/output and re-release. Deduplicate linked events and preserve prior-period product burdens; measure rework electricity, fuel, water, materials, replacement packaging and all losses through cp_activity_wild_collection/cp_waste_wild_collection. Re-release cannot increase B for already counted material. Reconcile the cohort final net mass once; carry later adjustments to that original cohort and disclose zero-new-output periods without normalizing by zero. Reconcile each received load by component before allocation. Match managed waste transfers to recovery records, residuals and stock changes. Require one entry route per physical portion. | kg; fraction | each batch and state change | complete representative season/period including failed and zero-output batches | wild_collection only, where applicable. all collection sites, transfers and gate stocks represented | per 1 kg reference flow | scale calibration; sample plan; moisture method; lot/stock reconciliation |
+| cp_mass_conditioning | conditioning | biomass, water and state balance | weighing and laboratory record | batch id; taxon/mixture; collection mode/location/date; waterbody type and actual source compartment; origin; unfitness grade evidence; gate state; gross/tare/net mass; input/output/reject masses; moisture w; dry matter d; salt/ash; stock movements; first-release event id; batch/sublot/genealogy ids; event type and parent event; original counted mass; return/rework/re-release quantities; prior-period burden reference; opening and closing water stocks; tissue, wash water, ice, formulation water, evaporation, wet rejects and entrained water by event; shore parcel and source waterbody; deposition or waste handover ID; gross load, tare, free water, sand, litter and algal fractions; waste status, recovery yield, status-change date and release evidence | Calibrated scales with declared drainage/ice removal; representative sampling across batch strata and documented water/dry-matter method; retain raw/replicate results and uncertainty. Trace receipts to the unique first qualified production-release event. Record batch/sublot/material-genealogy ids and distinguish first release, old finished-stock dispatch, retest, return, rework input/output and re-release. Deduplicate linked events and preserve prior-period product burdens; measure rework electricity, fuel, water, materials, replacement packaging and all losses through cp_activity_conditioning/cp_waste_conditioning. Re-release cannot increase B for already counted material. Reconcile the cohort final net mass once; carry later adjustments to that original cohort and disclose zero-new-output periods without normalizing by zero. Reconcile each received load by component before allocation. Match managed waste transfers to recovery records, residuals and stock changes. Require one entry route per physical portion. | kg; fraction | each batch and state change | complete representative season/period including failed and zero-output batches | conditioning only, where applicable. all collection sites, transfers and gate stocks represented | per 1 kg reference flow | scale calibration; sample plan; moisture method; lot/stock reconciliation |
+| cp_activity_wild_collection | wild_collection | fuel, utilities, refrigerant and packaging | meter, invoice and stock record | batch id; operation; operating hours; diesel kg; gas volume/state/density; kWh; delivered heat MJ; water kg; lubricant kg; refrigerant charge/recovery; packaging kg; opening/closing stocks; allocation driver | Meter actual equipment/line where possible; reconcile purchases with stock changes and maintenance logs; allocate shared utilities by justified measured drivers. Record temperatures and storage time and verify upstream provider boundary. | kg; kWh; MJ | each batch or logged meter interval | same complete production period as cp_mass_wild_collection | wild_collection only, where applicable. all attributable operations including idle/startup losses | per 1 kg reference flow | meter accuracy; invoices; stock/service logs; allocation record |
+| cp_activity_conditioning | conditioning | fuel, utilities, refrigerant and packaging | meter, invoice and stock record | batch id; operation; operating hours; diesel kg; gas volume/state/density; kWh; delivered heat MJ; water kg; lubricant kg; refrigerant charge/recovery; packaging kg; opening/closing stocks; allocation driver | Meter actual equipment/line where possible; reconcile purchases with stock changes and maintenance logs; allocate shared utilities by justified measured drivers. Record temperatures and storage time and verify upstream provider boundary. | kg; kWh; MJ | each batch or logged meter interval | same complete production period as cp_mass_conditioning | conditioning only, where applicable. all attributable operations including idle/startup losses | per 1 kg reference flow | meter accuracy; invoices; stock/service logs; allocation record |
+| cp_waste_wild_collection | wild_collection | separate waste streams | weighbridge and treatment record | batch id; stream identity; wet mass; moisture; contaminant/salinity; destination; treatment boundary; transfer note; recovered product evidence; route ID; onsite treatment balance; external handover kg; direct outlet; reused kg; mixture density and water fraction; dissolved and suspended solids; receiving compartment | Weigh each waste stream separately, document actual disposal/recovery route and distinguish direct discharge, treatment and sold co-product; reconcile wastewater and reject balances. | kg | each batch or dispatch | same production period as cp_mass_wild_collection | wild_collection only, where applicable. all generated waste and actual receiving facilities | per 1 kg reference flow | transfer notes; analysis; receiving-facility confirmation |
+| cp_waste_conditioning | conditioning | separate waste streams | weighbridge and treatment record | batch id; stream identity; wet mass; moisture; contaminant/salinity; destination; treatment boundary; transfer note; recovered product evidence; route ID; onsite treatment balance; external handover kg; direct outlet; reused kg; mixture density and water fraction; dissolved and suspended solids; receiving compartment | Weigh each waste stream separately, document actual disposal/recovery route and distinguish direct discharge, treatment and sold co-product; reconcile wastewater and reject balances. | kg | each batch or dispatch | same production period as cp_mass_conditioning | conditioning only, where applicable. all generated waste and actual receiving facilities | per 1 kg reference flow | transfer notes; analysis; receiving-facility confirmation |
+| cp_emissions_wild_collection | wild_collection | individual elementary emissions | measurement or documented calculation | batch id; equipment; fuel mass; factor; factor source/year/unit; fuel quality; control; stack/engine test; pollutant and compartment; refrigerant opening/closing charge, additions/recovery | Use measured pollutant tests or justified compatible factors with fuel/activity records; reconcile refrigerant mass balance and calculate each emitted substance separately. Record unknowns rather than zero. | kg; factor-native units | each test/maintenance event and batch activity | same period and operating regimes as cp_mass_wild_collection | wild_collection only, where applicable. own vessel, vehicle, dryer and cold equipment only | per 1 kg reference flow | test report; factor applicability; fuel and refrigerant reconciliation |
+| cp_emissions_conditioning | conditioning | individual elementary emissions | measurement or documented calculation | batch id; equipment; fuel mass; factor; factor source/year/unit; fuel quality; control; stack/engine test; pollutant and compartment; refrigerant opening/closing charge, additions/recovery | Use measured pollutant tests or justified compatible factors with fuel/activity records; reconcile refrigerant mass balance and calculate each emitted substance separately. Record unknowns rather than zero. | kg; factor-native units | each test/maintenance event and batch activity | same period and operating regimes as cp_mass_conditioning | conditioning only, where applicable. own vessel, vehicle, dryer and cold equipment only | per 1 kg reference flow | test report; factor applicability; fuel and refrigerant reconciliation |
 | cp_ecology | wild_collection | ecological context and carbon fate | site and management record | waterbody type and actual source compartment; site polygon; habitat; taxa; biomass removed; effort; bycatch; harvest permit; recovery; monitoring; baseline; carbon content; fate | Document marine, brackish or freshwater site-specific stock, source-compartment and disturbance evidence and limitations with competent review; FAO/NRW marine-macroalgal advice is not a freshwater or microalgal factor; distinguish factual carbon content from proven atmospheric removal and long-term fate. | kg; area; documented observation | each collection campaign and monitoring event | declared season and observation period | actual marine, brackish or freshwater collection area and attributable effects | per 1 kg reference flow | permit; field records; independent ecological review |
-| cp_capital | wild_collection; conditioning | capital assets and maintenance replacement components | asset, purchase and maintenance ledger | asset/component id; material and mass; manufacturing/installation date; purchase quantity; in-use/stock/retirement changes; replacement mass; completed service; evidenced projected total lifetime service; batch service driver; manufacturing and treatment provider scope | Maintain two linked views: a dated unallocated physical asset/material ledger and a derived allocated LCI service ledger. Weigh or verify traceable bills of material; record full installation, replacement, internal transfer, in-use/opening/closing stock, repair, retirement and waste dispatch quantities by asset/component/event id. Use only these unallocated quantities for physical balances; allocated manufacturing or waste-service shares cannot establish physical conservation. Select one measured hour/trip/causal-output driver consistently and substantiate total lifetime service and uncertainty from maintenance/manufacturer/actual retirement records. Opening assets carry unallocated burdens; replacement components are calculated separately and do not reset the whole asset life. | kg; hours or documented service quantity | each asset, maintenance and retirement event with batch attribution | same period as cp_mass with in-use lifetime evidence | actual nets, equipment and components; manufacturing and actual treatment boundaries | per 1 kg reference flow | asset ledger; weighing/BOM; operating logs; lifetime support and sensitivity; provider scope |
-| cp_transport | wild_collection; conditioning | each outsourced transport leg | waybill and carrier record | batch id; carrier; vehicle/vessel technology; leg endpoints; actual load kg; actual distance km; load factor; empty/return leg; temperature control; allocation; provider-included fuel/capital/emissions | Verify each leg against waybills, load weighing and route/travel records. Declare inclusion of packaging/ice in transported mass; transport gross mass does not replace product net B. Verify provider t*km unit, distance/empty-leg and combustion coverage; own fuel and outsourced service are mutually exclusive for the same leg. | kg; km; t*km | each shipment | same batches/period as cp_mass | all outsourced legs from collection location to pre-gate locations | per 1 kg reference flow | waybill; load weighing; route record; provider scope and double-count check |
-| cp_r134a | conditioning | R134a make-up, internal recovery/recharge, storage and emissions | three-compartment stock and transfer ledger | period and event id; equipment/cylinder/store id; refrigerant identity; E0/E1 equipment charge; F external-origin actually charged and F_makeup subset; I removed into internal recovered store; R internally recharged; S0/S1 recovered-store stock; A recovered refrigerant externally received into S; U0/U1 unused-cylinder stock; P external purchases received into unused-cylinder stock; O_E/O_S/O_U exports/destruction/supplier returns; T_in/T_out other transfers and destination; measured leakage by compartment; scale/tare/uncertainty; prior-stock burden reference; virgin/reclaimed lot origin; separate A-origin and I-origin stock; actual charge by purpose; C0_primary/C0_reclaimed; asset-provider-embedded initial portion; same-asset h_pool/H_life and evidence; benefiting cohort | Weigh net R134a excluding cylinder tare at each receipt, charge, removal, recovery, export/destruction and stock count. Use equipment, recovered storage and unused-cylinder ledgers separately. Pair every internal transfer by common event id, source, destination and equal net mass; I enters S, R leaves S, and F leaves U only when its source is that unused stock. Distinguish external direct charging, fresh and recovered origin, initial charge and leak make-up; keep internal-I and external-A recovered stocks by lot and attribute actual issues using traceable records or an evidenced mixing rule, never silently zeroing unknown origin or arbitrarily choosing it. Verify the asset-provider-embedded initial manufacture and fraction; use the same asset service driver/lifetime evidence for the unembedded part and carry unallocated opening burdens; do not double count one transfer as both internal removal and external export. Record each compartment opening/closing stock and carry closing stock to the next period, including internal recovered stock; never cancel cross-period inventory change. Reconcile measured leakage against the balance residual within evidenced measurement uncertainty; record an unexplained or negative residual as unresolved, not automatically as leakage or zero. | kg | each receipt, charge, recovery, transfer, service, dispatch and stock count | same declared period and batch attribution as cp_mass with cross-period stock continuity | every represented R134a circuit, recovered store and unused cylinder | per 1 kg reference flow | net weighing/tare; event-paired transfer log; stock counts; maintenance and recovery certificates; external receipt/return/destruction record; leak test and uncertainty |
+| cp_capital_wild_collection | wild_collection | capital assets and maintenance replacement components | asset, purchase and maintenance ledger | asset/component id; material and mass; manufacturing/installation date; purchase quantity; in-use/stock/retirement changes; replacement mass; completed service; evidenced projected total lifetime service; batch service driver; manufacturing and treatment provider scope | Maintain two linked views: a dated unallocated physical asset/material ledger and a derived allocated LCI service ledger. Weigh or verify traceable bills of material; record full installation, replacement, internal transfer, in-use/opening/closing stock, repair, retirement and waste dispatch quantities by asset/component/event id. Use only these unallocated quantities for physical balances; allocated manufacturing or waste-service shares cannot establish physical conservation. Select one measured hour/trip/causal-output driver consistently and substantiate total lifetime service and uncertainty from maintenance/manufacturer/actual retirement records. Opening assets carry unallocated burdens; replacement components are calculated separately and do not reset the whole asset life. | kg; hours or documented service quantity | each asset, maintenance and retirement event with batch attribution | same period as cp_mass_wild_collection with in-use lifetime evidence | wild_collection only, where applicable. actual nets, equipment and components; manufacturing and actual treatment boundaries | per 1 kg reference flow | asset ledger; weighing/BOM; operating logs; lifetime support and sensitivity; provider scope |
+| cp_capital_conditioning | conditioning | capital assets and maintenance replacement components | asset, purchase and maintenance ledger | asset/component id; material and mass; manufacturing/installation date; purchase quantity; in-use/stock/retirement changes; replacement mass; completed service; evidenced projected total lifetime service; batch service driver; manufacturing and treatment provider scope | Maintain two linked views: a dated unallocated physical asset/material ledger and a derived allocated LCI service ledger. Weigh or verify traceable bills of material; record full installation, replacement, internal transfer, in-use/opening/closing stock, repair, retirement and waste dispatch quantities by asset/component/event id. Use only these unallocated quantities for physical balances; allocated manufacturing or waste-service shares cannot establish physical conservation. Select one measured hour/trip/causal-output driver consistently and substantiate total lifetime service and uncertainty from maintenance/manufacturer/actual retirement records. Opening assets carry unallocated burdens; replacement components are calculated separately and do not reset the whole asset life. | kg; hours or documented service quantity | each asset, maintenance and retirement event with batch attribution | same period as cp_mass_conditioning with in-use lifetime evidence | conditioning only, where applicable. actual nets, equipment and components; manufacturing and actual treatment boundaries | per 1 kg reference flow | asset ledger; weighing/BOM; operating logs; lifetime support and sensitivity; provider scope |
+| cp_transport_wild_collection | wild_collection | each outsourced transport leg | waybill and carrier record | batch id; carrier; vehicle/vessel technology; leg endpoints; actual load kg; actual distance km; load factor; empty/return leg; temperature control; allocation; provider-included fuel/capital/emissions | Verify each leg against waybills, load weighing and route/travel records. Declare inclusion of packaging/ice in transported mass; transport gross mass does not replace product net B. Verify provider t*km unit, distance/empty-leg and combustion coverage; own fuel and outsourced service are mutually exclusive for the same leg. | kg; km; t*km | each shipment | same batches/period as cp_mass_wild_collection | wild_collection only, where applicable. all outsourced legs from collection location to pre-gate locations | per 1 kg reference flow | waybill; load weighing; route record; provider scope and double-count check |
+| cp_transport_conditioning | conditioning | each outsourced transport leg | waybill and carrier record | batch id; carrier; vehicle/vessel technology; leg endpoints; actual load kg; actual distance km; load factor; empty/return leg; temperature control; allocation; provider-included fuel/capital/emissions | Verify each leg against waybills, load weighing and route/travel records. Declare inclusion of packaging/ice in transported mass; transport gross mass does not replace product net B. Verify provider t*km unit, distance/empty-leg and combustion coverage; own fuel and outsourced service are mutually exclusive for the same leg. | kg; km; t*km | each shipment | same batches/period as cp_mass_conditioning | conditioning only, where applicable. all outsourced legs from collection location to pre-gate locations | per 1 kg reference flow | waybill; load weighing; route record; provider scope and double-count check |
+| cp_r134a | conditioning | R134a make-up, internal recovery/recharge, storage and emissions | three-compartment stock and transfer ledger | period and event id; equipment/cylinder/store id; refrigerant identity; E0/E1 equipment charge; F external-origin actually charged and F_makeup subset; I removed into internal recovered store; R internally recharged; S0/S1 recovered-store stock; A recovered refrigerant externally received into S; U0/U1 unused-cylinder stock; P external purchases received into unused-cylinder stock; O_E/O_S/O_U exports/destruction/supplier returns; T_in/T_out other transfers and destination; measured leakage by compartment; scale/tare/uncertainty; prior-stock burden reference; virgin/reclaimed lot origin; separate A-origin and I-origin stock; actual charge by purpose; C0_primary/C0_reclaimed; asset-provider-embedded initial portion; same-asset h_pool/H_life and evidence; benefiting cohort | Weigh net R134a excluding cylinder tare at each receipt, charge, removal, recovery, export/destruction and stock count. Use equipment, recovered storage and unused-cylinder ledgers separately. Pair every internal transfer by common event id, source, destination and equal net mass; I enters S, R leaves S, and F leaves U only when its source is that unused stock. Distinguish external direct charging, fresh and recovered origin, initial charge and leak make-up; keep internal-I and external-A recovered stocks by lot and attribute actual issues using traceable records or an evidenced mixing rule, never silently zeroing unknown origin or arbitrarily choosing it. Verify the asset-provider-embedded initial manufacture and fraction; use the same asset service driver/lifetime evidence for the unembedded part and carry unallocated opening burdens; do not double count one transfer as both internal removal and external export. Record each compartment opening/closing stock and carry closing stock to the next period, including internal recovered stock; never cancel cross-period inventory change. Reconcile measured leakage against the balance residual within evidenced measurement uncertainty; record an unexplained or negative residual as unresolved, not automatically as leakage or zero. | kg | each receipt, charge, recovery, transfer, service, dispatch and stock count | same declared period and batch attribution as cp_mass_conditioning with cross-period stock continuity | every represented R134a circuit, recovered store and unused cylinder | per 1 kg reference flow | net weighing/tare; event-paired transfer log; stock counts; maintenance and recovery certificates; external receipt/return/destruction record; leak test and uncertainty |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| normalize_batch | all inventory rows | Keep two non-additive views: (1) the unallocated physical event ledger for mass/stock/internal-transfer closure; (2) the attributed LCI ledger for product and lifetime-service burdens. Reconcile physical balances before allocation; do not add ledger totals to their allocated counterparts. For each final LCI row, q = attributable cohort amount / B exactly once; if its amount already contains / B, do not divide again. B counts unique first qualified production release only, excluding old finished-stock dispatch, retest, return and rework re-release. Inherit WIP/finished-stock burdens and failed-batch burdens; add actual rework inputs/packaging and losses against the original cohort without duplicate output credit. Zero-new-output periods retain the original-cohort adjustment or separately disclosed rework-service view, never a zero divisor or burden dilution. | batch exchange; B; cp_mass; cp_activity; cp_waste; cp_emissions | amount per 1 kg reference flow | ghg-product-standard-2011 |
-| moisture_balance | shore_cast_resource, shore_cast_waste, freshwater_biomass_resource, wild_biomass_resource, landed_algae, incoming_algae, gate_product, algal_reject, evaporation, wash_water, wash_effluent, mineral_reject | For each measured stream, dry matter = wet mass × (1 - w); reconcile tissue dry matter, retained salts/foreign matter, wastewater solids and stocks separately. Water removed follows the complete water balance, not a fixed fresh-to-dry ratio. Before allocation, opening water + incoming tissue water + wash and other supply water including ice and formulations = closing water + product water + water in rejects, sand and other residues + offsite effluent water + final direct water + evaporation. Include paired transfers at each stage and cancel them only at consolidation. Use mixture kg × measured water fraction, excluding dissolved and suspended solids. Count onsite treatment outputs once. Keep unknown closure unresolved. | wet mass; w; stocks; cp_mass; cp_waste; cp_activity | wet/dry balance and supplementary dry-matter result | fao-seaweed-industry-2003 |
-| electricity_mj | processing_electricity | MJ = metered kWh × 3.6; allocate actual attributable MJ then divide by B. | kWh; B; cp_activity | MJ per 1 kg reference flow |  |
-| elementary_emissions | collection_co2, collection_ch4, collection_n2o, collection_nox, collection_co, collection_so2, collection_nmvoc, collection_pm, dryer_co2, dryer_ch4, dryer_n2o, dryer_nox, dryer_co, dryer_so2, dryer_nmvoc, dryer_pm | For each substance, emitted kg = measured kg or measured fuel × verified applicable factor; unit-convert explicitly and allocate/divide by B. Do not use a CO2-equivalent result as an elementary substance amount. | fuel; factor; B; cp_emissions | substance kg per 1 kg reference flow | ghg-product-standard-2011 |
-| capital_service | collection_net, retired_net | First close the dated physical asset/component ledger using full installation, internal-transfer, in-use stock, retirement and waste-dispatch masses; no service allocation enters that conservation equation. Separately derive each LCI service share = evidenced manufacturing mass or actual retirement/treatment quantity × cohort service / evidenced total lifetime service. Normalize that attributed LCI share by B once only; do not add the raw physical amount again or use the LCI share as physical waste evidence. Record actual maintenance materials/services separately, preserve opening stock and unallocated burdens, avoid repeated included manufacture/disposal, and disclose lifetime changes/sensitivity; no fixed lifetime or assumed retirement. | asset/component mass; batch service; lifetime total service; B; cp_capital | allocated capital/retirement amount and compatible treatment per 1 kg reference flow | ghg-product-standard-2011 |
-| freight_service | outsourced_freight | Leg service = actual load kg /1000 × actual km; sum actual allocated legs and divide by B. Treat empty/return legs consistently with provider scope; do not use tonne-distance to repeat included fuel, vehicle manufacture or emissions. | leg mass kg; leg distance km; allocation share; B; cp_transport | t*km per 1 kg reference flow | ghg-product-standard-2011 |
+| normalize_batch | all inventory rows | Keep two non-additive views: (1) the unallocated physical event ledger for mass/stock/internal-transfer closure; (2) the attributed LCI ledger for product and lifetime-service burdens. Reconcile physical balances before allocation; do not add ledger totals to their allocated counterparts. For each final LCI row, q = attributable cohort amount / B exactly once; if its amount already contains / B, do not divide again. B counts unique first qualified production release only, excluding old finished-stock dispatch, retest, return and rework re-release. Inherit WIP/finished-stock burdens and failed-batch burdens; add actual rework inputs/packaging and losses against the original cohort without duplicate output credit. Zero-new-output periods retain the original-cohort adjustment or separately disclosed rework-service view, never a zero divisor or burden dilution. | batch exchange; B; cp_mass_wild_collection; cp_mass_conditioning; cp_activity_wild_collection; cp_activity_conditioning; cp_waste_wild_collection; cp_waste_conditioning; cp_emissions_wild_collection; cp_emissions_conditioning | amount per 1 kg reference flow | ghg-product-standard-2011 |
+| moisture_balance | shore_cast_resource, shore_cast_waste, freshwater_biomass_resource, wild_biomass_resource, landed_algae, incoming_algae, gate_product, algal_reject, evaporation, wash_water, wash_effluent, mineral_reject | For each measured stream, dry matter = wet mass × (1 - w); reconcile tissue dry matter, retained salts/foreign matter, wastewater solids and stocks separately. Water removed follows the complete water balance, not a fixed fresh-to-dry ratio. Before allocation, opening water + incoming tissue water + wash and other supply water including ice and formulations = closing water + product water + water in rejects, sand and other residues + offsite effluent water + final direct water + evaporation. Include paired transfers at each stage and cancel them only at consolidation. Use mixture kg × measured water fraction, excluding dissolved and suspended solids. Count onsite treatment outputs once. Keep unknown closure unresolved. | wet mass; w; stocks; cp_mass_wild_collection; cp_mass_conditioning; cp_waste_wild_collection; cp_waste_conditioning; cp_activity_wild_collection; cp_activity_conditioning | wet/dry balance and supplementary dry-matter result | fao-seaweed-industry-2003 |
+| electricity_mj | processing_electricity | MJ = metered kWh × 3.6; allocate actual attributable MJ then divide by B. | kWh; B; cp_activity_wild_collection; cp_activity_conditioning | MJ per 1 kg reference flow |  |
+| elementary_emissions | collection_co2, collection_ch4, collection_n2o, collection_nox, collection_co, collection_so2, collection_nmvoc, collection_pm, dryer_co2, dryer_ch4, dryer_n2o, dryer_nox, dryer_co, dryer_so2, dryer_nmvoc, dryer_pm | For each substance, emitted kg = measured kg or measured fuel × verified applicable factor; unit-convert explicitly and allocate/divide by B. Do not use a CO2-equivalent result as an elementary substance amount. | fuel; factor; B; cp_emissions_wild_collection; cp_emissions_conditioning | substance kg per 1 kg reference flow | ghg-product-standard-2011 |
+| capital_service | collection_net, retired_net | First close the dated physical asset/component ledger using full installation, internal-transfer, in-use stock, retirement and waste-dispatch masses; no service allocation enters that conservation equation. Separately derive each LCI service share = evidenced manufacturing mass or actual retirement/treatment quantity × cohort service / evidenced total lifetime service. Normalize that attributed LCI share by B once only; do not add the raw physical amount again or use the LCI share as physical waste evidence. Record actual maintenance materials/services separately, preserve opening stock and unallocated burdens, avoid repeated included manufacture/disposal, and disclose lifetime changes/sensitivity; no fixed lifetime or assumed retirement. | asset/component mass; batch service; lifetime total service; B; cp_capital_wild_collection; cp_capital_conditioning | allocated capital/retirement amount and compatible treatment per 1 kg reference flow | ghg-product-standard-2011 |
+| freight_service | outsourced_freight | Leg service = actual load kg /1000 × actual km; sum actual allocated legs and divide by B. Treat empty/return legs consistently with provider scope; do not use tonne-distance to repeat included fuel, vehicle manufacture or emissions. | leg mass kg; leg distance km; allocation share; B; cp_transport_wild_collection; cp_transport_conditioning | t*km per 1 kg reference flow | ghg-product-standard-2011 |
 | r134a_equipment_balance | refrigerant_makeup, r134a_initial_primary, r134a_reclaimed_makeup, r134a_initial_reclaimed, r134a_air | Residual L_E = E0 + F + R + T_Ein - E1 - I - O_E - T_Eout. E0/E1 are opening/closing equipment charge; F is actual charge from direct external delivery or unused cylinders, split into initial charge, non-reclaimed make-up F_makeup and direct reclaimed-origin make-up; R is actual charge from recovered storage, split by internal-I versus external-A origin and by initial/make-up purpose at event level; I is removal into internal recovered storage; O_E is direct external export/destruction; other T terms require named source/destination. F and R are mutually exclusive origins of the same charge event. I is not external export. | E0; F; R; T_Ein; E1; I; O_E; T_Eout; cp_r134a | equipment residual kg, distinct from measured leakage | ghg-product-standard-2011 |
 | r134a_recovered_store_balance | refrigerant_makeup, r134a_initial_primary, r134a_reclaimed_makeup, r134a_initial_reclaimed, r134a_air | Residual L_S = S0 + I + A + T_Sin - S1 - R - O_S - T_Sout. S0/S1 are opening/closing internal recovered stock; A is externally received recovered material entering S; direct deliveries charged without storage are in F and never added to S through A; O_S is external export/destruction; other T terms retain source/destination. Pair I and R with equipment events, retain recovered quality/origin, and carry S1 into next period S0; do not cancel S1-S0 merely because storage is internal. | S0; I; A; T_Sin; S1; R; O_S; T_Sout; cp_r134a | recovered-store residual kg, distinct from measured leakage | ghg-product-standard-2011 |
 | r134a_unused_cylinder_balance | refrigerant_makeup, r134a_initial_primary, r134a_reclaimed_makeup, r134a_initial_reclaimed, r134a_air | Residual L_U = U0 + P + T_Uin - U1 - F_U - O_U - T_Uout. U0/U1 are unused-cylinder opening/closing net refrigerant stock; P is actual external purchase receipt into unused-cylinder stock; F_U is the subset of F actually charged from that stock; directly charged external deliveries are in F but not F_U/P for the same event. O_U identifies supplier returns, external export or destruction separately. Internal recovered material belongs in S, not a fresh purchase P. Pair all internal transfers and preserve cross-period stock and burden origin. | U0; P; T_Uin; U1; F_U; O_U; T_Uout; cp_r134a | unused-cylinder residual kg and external-purchase/charge reconciliation | ghg-product-standard-2011 |
 | r134a_release_quantity | refrigerant_makeup, r134a_initial_primary, r134a_reclaimed_makeup, r134a_initial_reclaimed, r134a_air | Keep each L_E/L_S/L_U residual separate from directly measured leakage. Only a complete balanced and uncertainty-reviewed residual may support an estimated emission; unknown transfers or negative/unexplained residuals remain unresolved. Use measured leakage or its accepted estimate for each compartment once, never both; total eligible emitted mass is the non-overlapping sum across E/S/U. The product row uses only F_makeup, not P, I or internal-recovery recharge R. Track receipt A, opening/closing stock, charge purpose and exports by externally reclaimed lot. Actual Q_A_makeup is counted once by r134a_reclaimed_makeup; initial-charge manufacture uses its route-specific initial row and the same asset service attribution, never the whole receipt A/current B. Do not conceal external supply as internal-I recovery or count its later internal transfer again. Allocate attributable product/emission kg to the represented cohort and divide by B once; internal paired transfers cancel only within the same complete boundary/period, never by deleting opening/closing storage stocks. | F_makeup; L_E; L_S; L_U; measured compartment leakage; B; cp_r134a | external make-up kg and emitted kg per 1 kg reference flow, with unresolved residuals disclosed | ghg-product-standard-2011 |
-| r134a_initial_supply_attribution | r134a_initial_primary, r134a_initial_reclaimed | For each asset and external supply route, unembedded initial manufacturing/reclamation supply amount = C0_route_unembedded × h_pool / H_life; then divide by B once. C0_route_unembedded is the quality/origin-evidenced initial portion absent from the asset provider dataset; if the provider already includes it, duplicate standalone supply is zero while full physical charge still enters E/S/U ledgers. h_pool and H_life use that same asset, service unit and cohort attribution; cumulative shares cannot exceed the evidenced lifetime total, with unallocated burdens and re-estimation carried across periods. Internal recovered reuse creates no new manufacture; recurring make-up/actual reclamation service follows actual beneficiary records separately. Never lifetime-scale physical charge, stock or leakage. Missing evidence does not justify full installation-period C0/B as a default. | C0_route_unembedded; h_pool; H_life; B; asset-provider initial-inclusion evidence; origin lot; cp_r134a; cp_capital | unembedded initial supply quantity/burden per 1 kg reference flow, separate from full physical balance | ghg-product-standard-2011 |
+| r134a_initial_supply_attribution | r134a_initial_primary, r134a_initial_reclaimed | For each asset and external supply route, unembedded initial manufacturing/reclamation supply amount = C0_route_unembedded × h_pool / H_life; then divide by B once. C0_route_unembedded is the quality/origin-evidenced initial portion absent from the asset provider dataset; if the provider already includes it, duplicate standalone supply is zero while full physical charge still enters E/S/U ledgers. h_pool and H_life use that same asset, service unit and cohort attribution; cumulative shares cannot exceed the evidenced lifetime total, with unallocated burdens and re-estimation carried across periods. Internal recovered reuse creates no new manufacture; recurring make-up/actual reclamation service follows actual beneficiary records separately. Never lifetime-scale physical charge, stock or leakage. Missing evidence does not justify full installation-period C0/B as a default. | C0_route_unembedded; h_pool; H_life; B; asset-provider initial-inclusion evidence; origin lot; cp_r134a; cp_capital_conditioning | unembedded initial supply quantity/burden per 1 kg reference flow, separate from full physical balance | ghg-product-standard-2011 |
 
 ### Data Quality Requirements
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_identity | all biomass rows | Confirm wild origin, taxon, actual non-human-food grade, state and compatible upstream burden. Generic flow identity is insufficient for those claims. | origin/grade and supplier records |
-| dq_period | all inventory rows | Cover the same representative period, sites and batches; disclose seasonality, failures, gaps, allocation, stock carryover and uncertainty. | cp_mass; cp_activity; cp_waste; cp_emissions |
+| dq_period | all inventory rows | Cover the same representative period, sites and batches; disclose seasonality, failures, gaps, allocation, stock carryover and uncertainty. | cp_mass_wild_collection; cp_mass_conditioning; cp_activity_wild_collection; cp_activity_conditioning; cp_waste_wild_collection; cp_waste_conditioning; cp_emissions_wild_collection; cp_emissions_conditioning |
 | dq_ranges | major inputs and wastes | No default numerical amount, moisture, yield, energy or loss range is established. Use collected records and justified measurement/balance tolerances. Unmatched historical or cultivated cases cannot supply category ranges. | batch measurement evidence |
 | dq_ecology | wild_collection | Disclose habitat, recovery and carbon-fate uncertainties; an inventory with incomplete ecosystem characterization cannot claim ecological neutrality or carbon removal. | cp_ecology; nrw-seaweed-hand-harvesting-2022 |
-| dq_release_uniqueness | all inventory rows | Require batch/sublot/material-genealogy and event-level uniqueness for first production release. Reconcile old finished stock, retest, returns and rework separately; preserve inherited burdens and actual rework inputs/losses. Never count the same product mass again in B or hide a zero-new-output cohort. | cp_mass; cp_activity; cp_waste |
-| dq_ledger_views | collection_net, retired_net | Physical installation/stock/retirement/waste/internal transfers remain unallocated, dated and mass-balanced; the separate attributed LCI service ledger is normalized once and never used as physical conservation evidence. | cp_capital; normalize_batch; capital_service |
+| dq_release_uniqueness | all inventory rows | Require batch/sublot/material-genealogy and event-level uniqueness for first production release. Reconcile old finished stock, retest, returns and rework separately; preserve inherited burdens and actual rework inputs/losses. Never count the same product mass again in B or hide a zero-new-output cohort. | cp_mass_wild_collection; cp_mass_conditioning; cp_activity_wild_collection; cp_activity_conditioning; cp_waste_wild_collection; cp_waste_conditioning |
+| dq_ledger_views | collection_net, retired_net | Physical installation/stock/retirement/waste/internal transfers remain unallocated, dated and mass-balanced; the separate attributed LCI service ledger is normalized once and never used as physical conservation evidence. | cp_capital_wild_collection; cp_capital_conditioning; normalize_batch; capital_service |
 
 ## 9. Validation Rules
 
