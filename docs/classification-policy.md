@@ -22,8 +22,8 @@ checkPaths:
   - builder/**
   - classifications/**
 lastReviewedAt: "2026-12-15"
-lastReviewedCommit: "ccc148fecde68b6c42d7b3317517696baf89c109"
-lastReviewedNote: "Reviewed fork PR #66. Existing mapping bytes and decisions are preserved. Seven narrower edges use separate material records and six obsolete locators were removed by regeneration. The 92590 rule requires an external written determination for each supply. Reviewed byte-preserving accepted-edge insertion and automatic root dependency attachment for new clean batch worktrees. Existing mapping order, evidence, approval and publication boundaries remain unchanged; package-specific dependency setup remains explicit. Checked the 99000 restoration and accepted narrower 98000 service against the regenerated coverage and retained 92200 known-unmapped case."
+lastReviewedCommit: "893210efca56949920d6b427be8c7efc6bdfd454"
+lastReviewedNote: "Reviewed the single accepted 88909 mapping and preservation of the separate historical canopy decision. Reviewed fork PR #66. Existing mapping bytes and decisions are preserved. Seven narrower edges use separate material records and six obsolete locators were removed by regeneration. The 92590 rule requires an external written determination for each supply. Reviewed byte-preserving accepted-edge insertion and automatic root dependency attachment for new clean batch worktrees. Existing mapping order, evidence, approval and publication boundaries remain unchanged; package-specific dependency setup remains explicit. Checked the 99000 restoration and accepted narrower 98000 service against the regenerated coverage and retained 92200 known-unmapped case."
 ---
 
 # Classification Policy
@@ -82,6 +82,9 @@ External classification codes must not become PCR directory names. If two classi
 When integrating separate decisions, distinguish an earlier hold on a shared proxy from later acceptance of
 individual methods. A narrower mapping can require an external classification decision for the precise supply.
 In that case, the accepted edge alone cannot establish that a particular delivery qualifies.
+
+The [CPC 88909 restoration](adr/2026-12-15-restore-cpc-88909-original-identity.md) retains the original ID for the complete umbrella service.
+The historical detached-canopy review applies only to the archived files and provides no accepted mapping.
 
 ## Coverage Read Model
 
