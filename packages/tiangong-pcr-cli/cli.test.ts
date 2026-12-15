@@ -267,37 +267,43 @@ test("coverage summary is bounded and coverage list exposes stable pagination co
     "--format",
     "json",
   ]));
-  const page = json(runCli([
-    "coverage",
-    "list",
-    "--classification",
-    "cpc:3.0",
-    "--status",
-    "unmapped",
-    "--page-size",
-    "2",
-    "--format",
-    "json",
-  ]));
-
   assert.deepEqual(summary.summary, record(cpcCoverageIndex.summary));
   assert.equal(record(summary.completeness).bounded, true);
   assert.equal(record(summary.completeness).entry_details_included, false);
   assert.equal(Object.hasOwn(summary, "entries"), false);
   match(summary.next_command, /coverage list --classification cpc:3\.0/);
 
-  assert.deepEqual(page.filters, { status: "unmapped" });
-  assert.equal(record(page.completeness).page, 1);
-  assert.equal(record(page.completeness).page_size, 2);
-  assert.equal(record(page.completeness).returned_count, 2);
-  assert.equal(record(page.completeness).total_count, record(cpcCoverageIndex.summary).unmapped);
-  assert.equal(record(page.completeness).has_more, true);
-  assert.ok(array(page.items).every((entry) => record(entry).coverage_status === "unmapped"));
-  assert.ok(array(page.items).every((entry) => record(entry).mapping === null));
-  match(page.next_command, /--status unmapped/);
-  match(page.next_command, /--page 2/);
-  match(page.next_command, /--root /);
-  match(page.next_command, /--format json/);
+  // Use the mapped page to exercise pagination even when all leaves are covered.
+  for (const status of ["mapped", "unmapped"] as const) {
+    const page = json(runCli([
+      "coverage", "list", "--classification", "cpc:3.0", "--status", status,
+      "--page-size", "2", "--format", "json",
+    ]));
+    const total = number(record(cpcCoverageIndex.summary)[status]);
+    const items = array(page.items);
+    const completeness = record(page.completeness);
+    assert.deepEqual(page.filters, { status });
+    assert.equal(completeness.page, 1);
+    assert.equal(completeness.page_size, 2);
+    assert.equal(completeness.returned_count, Math.min(total, 2));
+    assert.equal(items.length, completeness.returned_count);
+    assert.equal(completeness.total_count, total);
+    assert.equal(completeness.has_more, total > 2);
+    assert.equal(page.previous_command, null);
+    for (const item of items) {
+      assert.equal(record(item).coverage_status, status);
+      if (status === "unmapped") assert.equal(record(item).mapping, null);
+      else assert.ok(string(record(record(item).mapping).pcr_id));
+    }
+    if (total > 2) {
+      match(page.next_command, new RegExp(`--status ${status}`));
+      match(page.next_command, /--page 2/);
+      match(page.next_command, /--root /);
+      match(page.next_command, /--format json/);
+    } else {
+      assert.equal(page.next_command, null);
+    }
+  }
 });
 
 test("guidance help routes authoring and existing-data review with source-cited topic selection", () => {
@@ -346,6 +352,16 @@ test("resolve prints deterministic classification mapping as JSON", () => {
 
 test("resolve returns retired classification leaves as known unmapped coverage", (t) => {
   const root = createCatalogFixture(t, "92200");
+  const page = json(runCliAtRoot(root, [
+    "coverage", "list", "--classification", "cpc:3.0", "--status", "unmapped",
+    "--page-size", "2", "--format", "json",
+  ]));
+  assert.equal(record(page.completeness).total_count, 1);
+  assert.equal(record(page.completeness).has_more, false);
+  assert.equal(page.next_command, null);
+  assert.deepEqual(array(page.items).map((item) => record(item).code), ["92200"]);
+  assert.equal(record(array(page.items)[0]).mapping, null);
+
   const result = json(runCliAtRoot(root, [
     "resolve",
     "--classification",

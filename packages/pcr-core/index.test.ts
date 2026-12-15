@@ -1131,7 +1131,9 @@ test("restored CPC 99000 resolves by its original identity and narrower mapping"
     (entry) => entry.record_kind === "legacy_scaffold_reference",
   ).length;
   assert.ok(methodologyCount > 0);
-  assert.ok(legacyScaffoldCount > 0);
+  const materialIndex = parseYaml(readFileSync(path.join(repoRoot, "library/indexes/pcr-index.yaml"), "utf8"));
+  assert.equal(methodologyCount, record(materialIndex.summary).total);
+  assert.equal(legacyScaffoldCount, all.filter((entry) => entry.content_maturity === "empty_scaffold").length);
   assert.equal(methodologyCount + legacyScaffoldCount, all.length);
   assert.equal(all.filter((entry) => entry.id === pilot99000PcrId && entry.record_kind === "methodology").length, 1);
 });
