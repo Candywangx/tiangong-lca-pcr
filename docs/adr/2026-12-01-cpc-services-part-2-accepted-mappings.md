@@ -747,8 +747,10 @@ lastReviewedAt: 2026-12-02
 
 ## CPC 88909
 
+> 以下为分体伞面稿的历史决定。[整伞方法恢复原 ID 的决定](2026-12-15-restore-cpc-88909-original-identity.md)保留了该稿的历史哈希，分体交付仍不在接受范围内。
+
 **2026-12-02 撤回原 narrower 接受决定，状态为 manual_review。** 原 PCR ID 和候选方法保留，正式 mapping 删除该正向边，不自动映射至 88215，也不创建替代身份。WCO HS 第 66 章注 2 排除分体纺织部件和伞面，原 CPC 2.1 38922/HS 66.03 对照及 ISIC 3290 关联不足以支持本方法的 88909 服务归属。
 
 恢复条件：取得能直接区分 88909 与 88215 的权威 CPC 3.0 服务分类依据，核实实际订单的客户来料权属、加工范围和分体交付条件，再独立审阅。商品税则裁定不能直接代替服务分类决定。
 
-[原决定与修订记录](../reviews/cpc-services-20261129/part-2/decisions.md#cpc-88909)；[当前四文件审阅](../reviews/cpc-services-20261129/part-2/content-amendments.md#cpc-88909)。当前派生 coverage 对无正向边显示 unmapped；manual_review 依据保留在本决定、manifest 和修订清单中，不手改派生索引。
+[原决定与修订记录](../reviews/cpc-services-20261129/part-2/decisions.md#cpc-88909)；[当时的四文件审阅](../reviews/cpc-services-20261129/part-2/content-amendments.md#cpc-88909)。当时的派生 coverage 对无正向边显示 unmapped；manual_review 依据保留在本决定、manifest 和修订清单中，不手改派生索引。

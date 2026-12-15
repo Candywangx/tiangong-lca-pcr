@@ -1,14 +1,20 @@
 # PR #66 verification record
 
-On 2026-12-15 the controller applied the review of the [initial fork snapshot](https://github.com/Candywangx/tiangong-lca-pcr/commit/4c68bd6d4330a47abc6f35c227c7d2e86758cfd8) to seven unpublished candidates. The retained identities, accepted relations and release states are unchanged. The shared 44720/44730 proxy and the detached canopy remain on hold. The 92590 decision selects a method for an independently classified supply. A school record alone cannot assign the code.
+On 2026-12-15 the controller applied the review of the [initial fork snapshot](https://github.com/Candywangx/tiangong-lca-pcr/commit/4c68bd6d4330a47abc6f35c227c7d2e86758cfd8) to seven unpublished candidates. That review preserved the candidate identities, accepted relations and release states at the time. The shared 44720/44730 proxy and the detached canopy remain on hold. The 92590 decision selects a method for an independently classified supply. A school record alone cannot assign the code.
+
+## Current 88909 identity
+
+The [restoration decision](../../adr/2026-12-15-restore-cpc-88909-original-identity.md) binds the complete umbrella service to `other-manufacturing-services-n-e-c`.
+The [new machine receipt](88909-restoration/machine.json) and [independent review](88909-restoration/factual.json) cover the restored files.
+The detached canopy remains outside the accepted scope. The table and snapshot manifest below document the historical [fork PR #66](https://github.com/Candywangx/tiangong-lca-pcr/pull/66) submission.
 
 ## Files and independent review
 
-The [snapshot manifest](snapshots.json) gives the previous and revised four-file SHA-256 digests and retrieval links. The seven linked author commits are ancestors of the documentation commit in this PR. All 28 revised files were checked against the [combined content commit](https://github.com/Candywangx/tiangong-lca-pcr/commit/ccc148fecde68b6c42d7b3317517696baf89c109). To verify either version, hash each file directly from Git with `git show <commit>:<pcr_path>/<filename> | shasum -a 256`. The previous bytes for all seven are available at `snapshot_commit` even when a local author commit is absent on GitHub.
+The [snapshot manifest](snapshots.json) gives the previous and revised four-file SHA-256 digests and retrieval links. The seven linked author commits are ancestors of the documentation commit in fork PR #66. All 28 revised files were checked against the [combined content commit](https://github.com/Candywangx/tiangong-lca-pcr/commit/ccc148fecde68b6c42d7b3317517696baf89c109). To verify either version, hash each file directly from Git with `git show <commit>:<pcr_path>/<filename> | shasum -a 256`. The previous bytes for all seven are available at `snapshot_commit` even when a local author commit is absent on GitHub.
 
 The controller authored the corrections in separate checkouts. Three separate AI reviewers examined the final bytes against the source records, grouping 44720 with 44730, 88767 with 88909, and 88720 with 88825 and 92590. The decisions link or embed the machine and F01–F07 reports. The author rounds count the content commits per task in this repair. Historical task and turn identifiers were unavailable in the original handoff. The original 44730 files came from working files without a dedicated author commit. Historical author labels and local hashes describe provenance only. No private workspace or order records are required to verify these snapshots.
 
-| CPC | Decision and current receipts | Author commit | Rows | Unbound | Variable range needs | Measurement checks |
+| CPC | Decision and receipts at fork #66 | Author commit | Rows | Unbound | Variable range needs | Measurement checks |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | 44720 | [Review](../../adr/cpc44720-lot-acceptance-20261212.md) | [239dcb3515](https://github.com/Candywangx/tiangong-lca-pcr/commit/239dcb351568e0bc3df97a7b5d917cd497ebaade) | 7 | 6 | 4 | 38 |
 | 44730 | [Review](../../adr/2026-12-12-accept-44730-plant-production-mix.md) | [77d9e4348f](https://github.com/Candywangx/tiangong-lca-pcr/commit/77d9e4348fc3e08826ca7ed39193d1d298ea4137) | 9 | 0 | 8 | 48 |
