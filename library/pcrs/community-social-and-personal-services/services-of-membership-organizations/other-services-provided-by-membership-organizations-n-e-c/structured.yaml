@@ -654,7 +654,7 @@ process_inventory:
           property_unit: "Area time / m2-hour"
           description: "Actual occupied/assigned hall area and time with supplied furniture, utility and capital coverage disclosed; complete supplied hall and own same components are mutually exclusive."
           amount:
-            expression: "Actual disjoint attributable native quantity for the complete declared service/cohort / Q; cp_supplier."
+            expression: "Actual disjoint attributable native quantity for the complete declared service/cohort / Q; cp_supplier_activity."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -662,7 +662,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_supplier
+              collection_protocol_id: cp_supplier_activity
               source_ids:
                 - ghg-product-2011
             ranges: []
@@ -755,11 +755,23 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "Logs, conventions, coverage matrix and future-tail evidence"
     - protocol_id: cp_supplier
-      process_id: "p_records_p_activity"
-      flow_role: "Complete association notice/record print and meeting service"
+      process_id: "p_records"
+      flow_role: "outsourced_print"
       record_type: "native supplier/use record"
       raw_fields: "format/pages/sides/paper; accepted/rejected/unused/returned/WIP states; meeting area/time; service/stage/cohort; native R/unit/configuration/stages; overlap"
-      collection_method: "Reconcile supplied printing/meeting and actual material/utility/capital/treatment coverage, stock/cohort responsibility and native R; booking alone does not establish delivery"
+      collection_method: "Reconcile supplied printing/meeting and actual material/utility/capital/treatment coverage, stock/cohort responsibility and native R; booking alone does not establish delivery. Use only applicable fields for p_records. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); m2-hour; supplier-native unit"
+      frequency: "Each receipt/meeting and close"
+      temporal_coverage: "Complete responsible stages/tails"
+      site_scope: "Actual providers and declared member participants"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Print/use/dispatch/returns, specification/R and stage coverage"
+    - protocol_id: cp_supplier_activity
+      process_id: "p_activity"
+      flow_role: "venue"
+      record_type: "native supplier/use record"
+      raw_fields: "format/pages/sides/paper; accepted/rejected/unused/returned/WIP states; meeting area/time; service/stage/cohort; native R/unit/configuration/stages; overlap"
+      collection_method: "Reconcile supplied printing/meeting and actual material/utility/capital/treatment coverage, stock/cohort responsibility and native R; booking alone does not establish delivery. Use only applicable fields for p_activity. Link shared records by source ID and count each quantity once across processes."
       unit: "Item(s); m2-hour; supplier-native unit"
       frequency: "Each receipt/meeting and close"
       temporal_coverage: "Complete responsible stages/tails"
@@ -837,6 +849,7 @@ dataset_production:
       rule: "Supplier multiples = attributable same-dimension native quantity / finite positive native R. Match function, product specification, hardware/format, stages, geography/year and unit. If quantity is already per reference flow, never divide by Q again. A full supplied service and its same material/energy/capital components are mutually exclusive. No matching unit/function/configuration bridge means unavailable."
       inputs:
         - cp_supplier
+        - cp_supplier_activity
         - cp_professional
         - cp_utilities
         - cp_waste
@@ -868,6 +881,7 @@ dataset_production:
       rule: "Print quantities retain actual format/pages/sides/paper and measured mass/specification bridges. Meeting m2-hour = disjoint responsible area × actual elapsed seconds/3600, with assigned readiness where justified. Identify actual stage function; an invoice/booking does not prove delivered service. Reconcile unused/rejected/WIP/finished documents and original burden plus future delivery/disposal once; exclude the same own components already in complete supply. Scale matching native R and normalize once."
       inputs:
         - cp_supplier
+        - cp_supplier_activity
         - cp_material
         - cp_service
       output: "Native print Item(s) or meeting m2-hour per reference flow"
@@ -1038,7 +1052,7 @@ data_sources:
     used_for: "General service magnitude/duration/quality, boundary and allocation background. Eligibility, one-unit/Q, native bridges and stock/WIP/lifetime/tail implementation are authored adaptations needing actual evidence."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bff6ce9c52a17b79969b55c201dc85ac380a7cbc519f23f6b0195117bd7f41d1"
+  source_sha256: "sha256:2c6e192d814201a0e613f222a0f59d2f59073b0eff730661733beb0e4fa9b031"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_11041"
@@ -1089,15 +1103,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40378"
+    - unit_id: "normative_40396"
       family: "allocation"
       span:
         start:
-          offset: 40378
+          offset: 40396
           line: 538
           column: 1
         end:
-          offset: 42743
+          offset: 42761
           line: 548
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivide | stages, service types and independent products | Separate route A/B and actual functions, task/continuing-period strata, advocacy/specific membership and independent housing/facility/utility/professional outputs. Subdivide direct resources before common allocation; parent/local/supplier stages consolidate once, never by transferred cash. | un-cpc3-95999; ghg-product-2011 |\n| a_causal | shared native pools | For each one-resource pool use evidenced causal meter, task/load, room-area-time or staff-task-time shares. Partition across all beneficiaries/outputs, including failed/idle/readiness and free services, so shares sum to one. A mixed sum of kg, MJ, items and money is never one pool. | ghg-product-2011 |\n| a_residual | common association burdens | Use actual task/period workload or another evidenced causal driver across all responsible users, paid/free members, nonmembers/other outputs, failed/open work and idle readiness. Do not put all resources on attendees, active requests or dues-paying members while ignoring fulfilled availability and other beneficiaries. If causal relations cannot be supported, justify another residual relationship and sensitivity; money is only a disclosed fallback allocation convention, excluding unrelated financial transfers. | ghg-product-2011 |\n| a_assets | own assets and building | Allocate actual configured equipment over positive whole-life use on one consistent driver, including every beneficiary, idle/readiness periods, historical allocated shares and future remaining fraction. Track cumulative disjoint manufacture/maintenance/end-of-life shares; no full manufacture each period, no negative/over-one shares, closed lifetime ledger reconciles to one. Building service uses evidenced whole-life area-time and matching supplier reference, not a generic service life. Complete bought-service capital and the same own capital are mutually exclusive. | ghg-product-2011 |\n| a_no_effect_credit | all outputs | No negative resource or avoided-impact credit for property values, cash savings, governance/representation outcomes, community benefits or remote substitution. Staff/volunteer/member time is a resource driver, not a wage or metabolic material flow. | ghg-product-2011 |\n\n"
@@ -1117,11 +1131,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40378
+              offset: 40396
               line: 538
               column: 1
             end:
-              offset: 40418
+              offset: 40436
               line: 538
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1137,16 +1151,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_62490"
+    - unit_id: "normative_63403"
       family: "validation"
       span:
         start:
-          offset: 62490
-          line: 591
+          offset: 63403
+          line: 592
           column: 1
         end:
-          offset: 64515
-          line: 602
+          offset: 65428
+          line: 603
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | association_service_output | Require one output1 Item(s), declared service function/extent/quality/duration and positive finite homogeneous Q; unresolved service identity remains explicit. Author reference conventions are not source-fixed quantities. | ghg-product-2011 |\n| v_function | complete category | Require route A actual nonadvocacy homeowner/tenant association function OR substantiated route B residual determination with specific membership/independent-product exclusions. Unknown-purpose organizations and administration of an excluded function are not automatically residual. | un-cpc3-95999; un-cpc3-95 |\n| v_quantity | all inventory rows | Each row has one atomic exchange and per-reference denominator; derived quantities use calculated_value with a collection protocol. Verify finite native quantities, positive R, dimension/configuration/state bridges and one Q division. No monetary material flow or default intensity. | ghg-product-2011 |\n| v_reconcile | resources and obligations | Preserve failed/cancelled/open/idle/readiness work, task-stage WIP/finished original burdens, all-user historical capital, purchased/donated raw stock and future tails. Reconcile complete suppliers, native R, plant/delivered water and site/plant wastewater without default identities/factors. | ghg-product-2011 |\n| v_identity | reference and selected flows | Use confirmed direct-read identities and official localized names; count/unit support does not verify association-service identity. Retain historical observation provenance; failed new authentication is no evidence of absence. | ghg-product-2011 |\n| v_outcome | dataset interpretation | Dues/levies/reserves/rent/insurance principal/pass-through funds, housing value and claimed community or representation outcomes are not physical output or negative resource credit. Mechanical checks do not approve methodology or legal status. | un-cpc3-95999 |\n\n"
       headings:
@@ -1165,12 +1179,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 62490
-              line: 591
+              offset: 63403
+              line: 592
               column: 1
             end:
-              offset: 62512
-              line: 591
+              offset: 63425
+              line: 592
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1332,145 +1346,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_40378"
+      unit_id: "normative_40396"
       source_span:
         start:
-          offset: 40491
+          offset: 40509
           line: 542
           column: 1
         end:
-          offset: 40882
+          offset: 40900
           line: 542
           column: 392
     - pointer: "/allocation_rules/1"
       rule_id: "a_causal"
       identity_kind: "explicit"
-      unit_id: "normative_40378"
+      unit_id: "normative_40396"
       source_span:
         start:
-          offset: 40883
+          offset: 40901
           line: 543
           column: 1
         end:
-          offset: 41221
+          offset: 41239
           line: 543
           column: 339
     - pointer: "/allocation_rules/2"
       rule_id: "a_residual"
       identity_kind: "explicit"
-      unit_id: "normative_40378"
+      unit_id: "normative_40396"
       source_span:
         start:
-          offset: 41222
+          offset: 41240
           line: 544
           column: 1
         end:
-          offset: 41801
+          offset: 41819
           line: 544
           column: 580
     - pointer: "/allocation_rules/3"
       rule_id: "a_assets"
       identity_kind: "explicit"
-      unit_id: "normative_40378"
+      unit_id: "normative_40396"
       source_span:
         start:
-          offset: 41802
+          offset: 41820
           line: 545
           column: 1
         end:
-          offset: 42434
+          offset: 42452
           line: 545
           column: 633
     - pointer: "/allocation_rules/4"
       rule_id: "a_no_effect_credit"
       identity_kind: "explicit"
-      unit_id: "normative_40378"
+      unit_id: "normative_40396"
       source_span:
         start:
-          offset: 42435
+          offset: 42453
           line: 546
           column: 1
         end:
-          offset: 42741
+          offset: 42759
           line: 546
           column: 307
     - pointer: "/validation_rules/0"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_62490"
+      unit_id: "normative_63403"
       source_span:
         start:
-          offset: 62585
-          line: 595
+          offset: 63498
+          line: 596
           column: 1
         end:
-          offset: 62872
-          line: 595
+          offset: 63785
+          line: 596
           column: 288
     - pointer: "/validation_rules/1"
       rule_id: "v_function"
       identity_kind: "explicit"
-      unit_id: "normative_62490"
+      unit_id: "normative_63403"
       source_span:
         start:
-          offset: 62873
-          line: 596
+          offset: 63786
+          line: 597
           column: 1
         end:
-          offset: 63220
-          line: 596
+          offset: 64133
+          line: 597
           column: 348
     - pointer: "/validation_rules/2"
       rule_id: "v_quantity"
       identity_kind: "explicit"
-      unit_id: "normative_62490"
+      unit_id: "normative_63403"
       source_span:
         start:
-          offset: 63221
-          line: 597
+          offset: 64134
+          line: 598
           column: 1
         end:
-          offset: 63560
-          line: 597
+          offset: 64473
+          line: 598
           column: 340
     - pointer: "/validation_rules/3"
       rule_id: "v_reconcile"
       identity_kind: "explicit"
-      unit_id: "normative_62490"
+      unit_id: "normative_63403"
       source_span:
         start:
-          offset: 63561
-          line: 598
+          offset: 64474
+          line: 599
           column: 1
         end:
-          offset: 63918
-          line: 598
+          offset: 64831
+          line: 599
           column: 358
     - pointer: "/validation_rules/4"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_62490"
+      unit_id: "normative_63403"
       source_span:
         start:
-          offset: 63919
-          line: 599
+          offset: 64832
+          line: 600
           column: 1
         end:
-          offset: 64212
-          line: 599
+          offset: 65125
+          line: 600
           column: 294
     - pointer: "/validation_rules/5"
       rule_id: "v_outcome"
       identity_kind: "explicit"
-      unit_id: "normative_62490"
+      unit_id: "normative_63403"
       source_span:
         start:
-          offset: 64213
-          line: 600
+          offset: 65126
+          line: 601
           column: 1
         end:
-          offset: 64513
-          line: 600
+          offset: 65426
+          line: 601
           column: 301
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1631,27 +1645,27 @@ normative_context:
           column: 241
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40378"
+      unit_id: "normative_40396"
       source_span:
         start:
-          offset: 40378
+          offset: 40396
           line: 538
           column: 1
         end:
-          offset: 40418
+          offset: 40436
           line: 538
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_62490"
+      unit_id: "normative_63403"
       source_span:
         start:
-          offset: 62490
-          line: 591
+          offset: 63403
+          line: 592
           column: 1
         end:
-          offset: 62512
-          line: 591
+          offset: 63425
+          line: 592
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1660,5 +1674,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bff6ce9c52a17b79969b55c201dc85ac380a7cbc519f23f6b0195117bd7f41d1"
-  generated_content_sha256: "sha256:229a9179da93a6686f6ea3d592a986091a4ce2c22c7d348597470fc70b78a45e"
+    sha256: "sha256:2c6e192d814201a0e613f222a0f59d2f59073b0eff730661733beb0e4fa9b031"
+  generated_content_sha256: "sha256:77fc375ae09b25406cd3e4ee978957be88e33377e14b6c07a46a1bf84258df11"

@@ -506,7 +506,7 @@ process_inventory:
           name: "Untreated office sewage at site sewer connection"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Collect volume at the activity/association site's sewer connection and identify the receiving network/treatment. A supply-minus-measured-non-sewer-use estimate must retain its uncertainty. This site-boundary waste flow has no selected UUID. A treatment-plant-inlet identity is usable only with a verified stage/volume bridge assigning conveyance, losses, infiltration/inflow and their treatment burdens to this site's share without overlap; never assume site discharge equals plant inlet volume. Keep the site's measured volume separate from downstream volumes. Do not use a default density or a secondary mass relation without specific evidence. This is a waste flow, not direct discharge to the environment."
+          description: "Collect volume at the activity/association site's sewer connection and identify the receiving network/treatment. An estimate requires the full calc_sewage balance and uncertainty. This site-boundary waste flow has no selected UUID. A treatment-plant-inlet identity is usable only with a verified stage/volume bridge assigning conveyance, losses, infiltration/inflow and their treatment burdens to this site's share without overlap; never assume site discharge equals plant inlet volume. Keep the site's measured volume separate from downstream volumes. Do not use a default density or a secondary mass relation without specific evidence. This is a waste flow, not direct discharge to the environment."
           amount:
             expression: "Attributed quantity of this specific exchange per reference flow; collect under cp_waste and divide the attributed study-period quantity once by Q."
             value_mode: "calculated_value"
@@ -600,8 +600,8 @@ dataset_production:
       process_id: "shared_support"
       flow_role: "recovered paper; refuse; site sewage"
       record_type: "transfer and boundary-specific water-balance ledger"
-      raw_fields: "stream/grade; solid mass; sewer-connection volume; receiving network and plant; supply/non-sewer use; separate downstream inlet volume; bridge evidence; conveyance/loss/infiltration responsibilities; treatment scope; uncertainty"
-      collection_method: "Weigh solid streams separately. Meter site sewage or retain a site supply-minus-measured-non-sewer balance. Keep it at the site sewer connection. A plant-inlet dataset requires an evidenced stage/volume bridge and disjoint conveyance, loss and infiltration/inflow burdens; absent that evidence leave the site flow identity unresolved. No site=plant shortcut or default1000kg/m3 relation. Attribute each stream quantity and divide by Q once; reconcile downstream services to their native reference"
+      raw_fields: "stream/grade; solid mass; sewer-connection volume; receiving network and plant; supply/non-sewer use; separate downstream inlet volume; bridge evidence; conveyance/loss/infiltration responsibilities; treatment scope; uncertainty. All water sources, stock change, evaporation, exports, actual nonwater mass or water fraction, mixture density and uncertainty."
+      collection_method: "Weigh solid streams separately. Measure site sewage at the outlet or use calc_sewage with full evidence. Keep it at the site sewer connection. A plant-inlet dataset requires an evidenced stage/volume bridge and disjoint conveyance, loss and infiltration/inflow burdens; absent that evidence leave the site flow identity unresolved. No site=plant shortcut or default1000kg/m3 relation. Attribute each stream quantity and divide by Q once; reconcile downstream services to their native reference"
       unit: "kg; m3"
       frequency: "every collection; monthly site sewage"
       temporal_coverage: "same study window"
@@ -705,6 +705,15 @@ dataset_production:
         - cp_allocation
       output: "row unit per reference flow"
       source_ids: []
+    - id: calc_sewage
+      applies_to: "sewage"
+      rule: "Prefer measured site sewer m3. Otherwise close the same site and period in kg: M_water = water in all delivered and other inputs + opening water stocks - closing water stocks - evaporation - other disjoint non-sewer water outputs. Include water in mixtures once and cancel internal reuse. Derive mixed sewage mass M_mix = M_water + measured nonwater mass or M_water / evidenced water mass fraction in (0,1]. Site volume = M_mix / measured or supported positive density of that mixture in kg/m3. Never use plant inflow or factory water production in place of site discharge. Require finite nonnegative quantities and review missing terms or unexplained residuals. Allocate across all users and normalize by Q once under calc_normalize."
+      inputs:
+        - cp_waste
+        - cp_allocation
+        - "site stocks and mixture evidence"
+      output: "m3 per reference flow"
+      source_ids: []
     - id: calc_hobby_material
       applies_to: "rose_stems; cotton_fabric"
       rule: "Per material, raw depletion = unused opening + all external receipts - unused closing - disjoint unused external returns/transfers. Attribute actual activity consumption after unassigned WIP/finished carryover and disjoint unassigned transfer, including real losses/distribution with one original-burden owner; divide by Q once"
@@ -794,7 +803,7 @@ data_sources:
     used_for: "General explicit service-unit, attributable-process and allocation principles; 3600-second unit and detailed inventory/asset/stock/bridge rules authored here"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:225437460f24b58e841763cd5b0a5258fe528721ea28505294221eaac6be511b"
+  source_sha256: "sha256:b4942aef16ba5cf1be9c71dad87891ca7beaf1e08ac3a53128c3c33bd5fd42dc"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_9001"
@@ -845,15 +854,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33879"
+    - unit_id: "normative_33870"
       family: "allocation"
       span:
         start:
-          offset: 33879
+          offset: 33870
           line: 386
           column: 1
         end:
-          offset: 36017
+          offset: 36008
           line: 394
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nDisaggregate group/session/site/partner and actual material/equipment duties before allocating (`ghg-product-standard-2011`). Complete resource pools span all club functions and hobbies, independent professional/education/goods/venue outputs and genuinely shared private/member users. Meter direct use; use causal room-area × actual occupancy-time, measured equipment/runtime/storage/traffic or evidenced preparation/administration effort as appropriate. Record driver units, full denominators and all shares, summing to one; staff-hours remain a driver, not reference output. A materials-intensive craft hour is not interchangeable with a reading-circle hour. Do not default every burden to membership fees, member count or an equal share per unrelated club-hour.\n\nParticipant-owned/shared resources used for an organized association session carry an evidenced association-use share, while unrelated private use stays out. If member/club/independent-product boundaries cannot be substantiated, report the uncertainty or combined configuration rather than assigning everything or zero to the association. Shared club/area/federation activity and its actual resources count once. Real guest performers, venue hire, licensed content or externally taught material used to realize the service retain supplier identity/native-unit bridges; independent market products are separately attributed, not relabelled as club output.\n\nKeep retained reusable objects/assets, transferred unfinished/finished hobby materials and actual wastes distinct. Reconcile original material burden and future storage/use/treatment responsibility once; take-home possession is neither an automatic waste output nor a market substitution credit. When an independent tangible co-product is actually supplied, disclose full functional allocation and its physical quantity. Recovered paper and specific residues use the actual receiving/recycling/treatment approach without an automatic credit. Donations, resale price, awards, participant wellbeing and environmental claims are not physical co-products or avoided emissions.\n\n"
@@ -873,11 +882,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33879
+              offset: 33870
               line: 386
               column: 1
             end:
-              offset: 33919
+              offset: 33910
               line: 386
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -893,16 +902,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53712"
+    - unit_id: "normative_54677"
       family: "validation"
       span:
         start:
-          offset: 53712
-          line: 436
+          offset: 54677
+          line: 437
           column: 1
         end:
-          offset: 55401
-          line: 442
+          offset: 56366
+          line: 443
           column: 1
       markdown: "## 9. Validation Rules\n\nRequire actual eligible association function and sports/games/professional-art/independent-product distinction. Verify same hobby/function/capacity/quality/material/channel configuration, actual service intervals/timezone/partial windows/interruption and physical-instance overlap. Q must be positive and the reference output exactly 1 Item(s); attendees, staff shifts, private leisure, fees and wellbeing are not substitutes. Do not merge dissimilar material-intensive and discussion activities or multiply joint groups.\n\nCheck every actual atomic exchange/protocol, actual route coverage, calculated_value/calculated_from_collection metadata and one matched Q normalization. Reconcile all external purchased/donated/unused-return material, unused exports, WIP/finished/reusable/take-home objects, actual residues/states and original-burden/storage/treatment owners. Verify whole-life historical/idle/all-user equipment and venue allocation, positive native R/function/units/stages, and purchased/self-operated exclusions. Tap-water gate G versus site D needs evidenced quantity/stage/all-user allocation; sewage site-to-plant needs its own stage/volume bridge; no default loss/density/mass factor. Add actual missing garden/craft chemicals/ingredients/energy/fuel/refrigerant flows with specific identity and collected/derived quantities before declaring completeness. Unverified identities, unsupported allocation, unknown material handover/fate, native-unit bridges or activity duration remain incomplete. Mechanical checks do not certify artistic quality, qualifications, hobby/wellbeing benefit, scientific approval or comparability of different activities.\n\n"
       headings:
@@ -921,12 +930,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53712
-              line: 436
+              offset: 54677
+              line: 437
               column: 1
             end:
-              offset: 53734
-              line: 436
+              offset: 54699
+              line: 437
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1036,67 +1045,67 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_33879"
+      unit_id: "normative_33870"
       source_span:
         start:
-          offset: 33921
+          offset: 33912
           line: 388
           column: 1
         end:
-          offset: 34685
+          offset: 34676
           line: 388
           column: 765
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_33879"
+      unit_id: "normative_33870"
       source_span:
         start:
-          offset: 34687
+          offset: 34678
           line: 390
           column: 1
         end:
-          offset: 35341
+          offset: 35332
           line: 390
           column: 655
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_33879"
+      unit_id: "normative_33870"
       source_span:
         start:
-          offset: 35343
+          offset: 35334
           line: 392
           column: 1
         end:
-          offset: 36015
+          offset: 36006
           line: 392
           column: 673
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_53712"
+      unit_id: "normative_54677"
       source_span:
         start:
-          offset: 53736
-          line: 438
+          offset: 54701
+          line: 439
           column: 1
         end:
-          offset: 54257
-          line: 438
+          offset: 55222
+          line: 439
           column: 522
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_53712"
+      unit_id: "normative_54677"
       source_span:
         start:
-          offset: 54259
-          line: 440
+          offset: 55224
+          line: 441
           column: 1
         end:
-          offset: 55399
-          line: 440
+          offset: 56364
+          line: 441
           column: 1141
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1125,27 +1134,27 @@ normative_context:
           column: 296
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33879"
+      unit_id: "normative_33870"
       source_span:
         start:
-          offset: 33879
+          offset: 33870
           line: 386
           column: 1
         end:
-          offset: 33919
+          offset: 33910
           line: 386
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53712"
+      unit_id: "normative_54677"
       source_span:
         start:
-          offset: 53712
-          line: 436
+          offset: 54677
+          line: 437
           column: 1
         end:
-          offset: 53734
-          line: 436
+          offset: 54699
+          line: 437
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1154,5 +1163,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:225437460f24b58e841763cd5b0a5258fe528721ea28505294221eaac6be511b"
-  generated_content_sha256: "sha256:525db877383fa37c42f76377e524526e66db2a45c8d85cba26b8d9039edb4f8b"
+    sha256: "sha256:b4942aef16ba5cf1be9c71dad87891ca7beaf1e08ac3a53128c3c33bd5fd42dc"
+  generated_content_sha256: "sha256:63649267a8d204c570b6386b5c3b6178e9972ac3bf69e48ffdc416108230e297"

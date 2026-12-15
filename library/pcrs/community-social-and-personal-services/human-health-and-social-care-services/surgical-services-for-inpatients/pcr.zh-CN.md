@@ -473,7 +473,7 @@ Item(s)只计数指定病例，既非床日也非手术小时，亦不建立天�
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_material`
+- 采集协议：`cp_material_reprocess`
 - 来源：`cdc-sterilization-2023`
 
 ###### 电力，交流电（`sterile_power`）
@@ -582,7 +582,7 @@ Item(s)只计数指定病例，既非床日也非手术小时，亦不建立天�
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_release`
+- 采集协议：`cp_release_reprocess`
 - 来源：`cdc-sterilization-2023`
 
 ### 过程：归属病房及重症护理（`ward`）
@@ -603,7 +603,7 @@ Item(s)只计数指定病例，既非床日也非手术小时，亦不建立天�
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_material`
+- 采集协议：`cp_material_ward`
 - 来源：`cabg-lca-2025`
 
 ###### 已制备住院患者膳食（`meal`）
@@ -618,7 +618,7 @@ Item(s)只计数指定病例，既非床日也非手术小时，亦不建立天�
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_material`
+- 采集协议：`cp_material_ward`
 - 来源：`ghg-product-2011`
 
 ###### 电力，交流电（`ward_power`）
@@ -633,7 +633,7 @@ Item(s)只计数指定病例，既非床日也非手术小时，亦不建立天�
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_energy`
+- 采集协议：`cp_energy_ward`
 - 来源：`cabg-lca-2025`
 
 ###### 头孢唑林注射制剂（`cefazolin`）
@@ -648,7 +648,7 @@ Item(s)只计数指定病例，既非床日也非手术小时，亦不建立天�
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_medicine`
+- 采集协议：`cp_medicine_ward`
 
 ###### 可复用棉床单（`linen`）
 
@@ -662,7 +662,7 @@ Item(s)只计数指定病例，既非床日也非手术小时，亦不建立天�
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_asset`
+- 采集协议：`cp_asset_ward`
 - 来源：`cabg-lca-2025`
 
 ### 过程：共享设施、资产及废物交接（`facility`）
@@ -683,7 +683,7 @@ Item(s)只计数指定病例，既非床日也非手术小时，亦不建立天�
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_material`
+- 采集协议：`cp_material_facility`
 - 来源：`cdc-sterilization-2023`
 
 ###### 医疗住院建筑（`building`）
@@ -698,7 +698,7 @@ Item(s)只计数指定病例，既非床日也非手术小时，亦不建立天�
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_asset`
+- 采集协议：`cp_asset_facility`
 - 来源：`ghg-product-2011`
 
 ###### 麻醉工作站（`anaesthesia_machine`）
@@ -713,12 +713,12 @@ Item(s)只计数指定病例，既非床日也非手术小时，亦不建立天�
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_asset`
+- 采集协议：`cp_asset_facility`
 - 来源：`cabg-lca-2025`
 
 ###### 现场锅炉用天然气（`natural_gas`）
 
-仅在现场燃烧供应所分配热量或蒸汽时纳入；采用燃料计量和实测热值，不重复计入外购蒸汽上游。
+仅在现场燃烧供应所分配热量或蒸汽时纳入；采用燃料计量和实测热值，不重复计入外购蒸汽上游。本行保留全部净耗用的供应责任，燃烧排放计算仅采用燃烧端投入。
 
 - 选定流：现场锅炉用天然气
 - 流属性/单位：能量 / MJ
@@ -728,7 +728,7 @@ Item(s)只计数指定病例，既非床日也非手术小时，亦不建立天�
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_energy`
+- 采集协议：`cp_energy_facility`
 - 来源：`ghg-product-2011`
 
 #### 输出
@@ -839,7 +839,7 @@ Item(s)只计数指定病例，既非床日也非手术小时，亦不建立天�
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
-- 采集协议：`cp_release`
+- 采集协议：`cp_release_facility`
 - 来源：`ghg-product-2011`
 
 ## 7. 分配与共产品处理
@@ -858,13 +858,23 @@ Item(s)只计数指定病例，既非床日也非手术小时，亦不建立天�
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_episode | surgery | episode | 病例及阶段台账 | 病例标识；层；适应证；严重度；急诊属性；方式；手术次数；各阶段时间戳；病房和重症占用小时；终点；结局 | 用临床管理记录核实入院及终点，匿名化个人身份；区分病例、手术及阶段计时。 | Item(s); h | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
-| cp_energy | surgery; ward; facility | or_power; ward_power; natural_gas | 计量与负荷时间台账 | 表计；kWh；燃料MJ；热值；供应地域、组合及电压；阶段；负荷时间；待机；区域；全部用户分母 | 分阶段计量，区分燃气或热量与电力；核对总用量、待机和上游范围。 | kWh; MJ | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
+| cp_energy | surgery | or_power | 计量与负荷时间台账 | 表计；kWh；供应地域、组合及电压；阶段；负荷时间；待机；区域；全部用户分母 | 分阶段计量，区分燃气或热量与电力；核对总用量、待机和上游范围。仅采集 surgery 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | kWh | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
+| cp_energy_ward | ward | ward_power | 计量与负荷时间台账 | 表计；kWh；供应地域、组合及电压；阶段；负荷时间；待机；区域；全部用户分母 | 分阶段计量，区分燃气或热量与电力；核对总用量、待机和上游范围。仅采集 ward 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | kWh | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
+| cp_energy_facility | facility | natural_gas | 计量与负荷时间台账 | 表计；kWh；燃料MJ；热值；供应地域、组合及电压；阶段；负荷时间；待机；区域；全部用户分母。记录计量点、燃料牌号、同期库存期初期末、外部收货及未用转出、燃烧端读数、损失和非燃烧用途去向、密度、低位热值及证据。 | 分阶段计量，区分燃气或热量与电力；核对总用量、待机和上游范围。仅采集 facility 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | kWh; MJ | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
 | cp_gas | surgery | oxygen; nitrous_oxide; sevoflurane; desflurane; isoflurane; insufflation_co2 | 逐化学品库存及交付台账 | 药剂；质量或体积；温度；压力；密度；麻醉机记录；钢瓶及药瓶库存；退回；溢出；泄漏；回收；销毁 | 逐化学品核对，包括管道损失与回收；保留有记录的转化及不确定性。 | kg | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
-| cp_medicine | surgery; ward | propofol; bupivacaine; cefazolin; red_cells | 逐制剂药品台账 | 产品/制剂/浓度/活性成分；选择逐病例或跨期库存边界及时段；毛发出/可用退回/已净耗用状态；药房病区期初期末未耗用库存，含未实际退回的可用留存及待确定去向隔离未用产品；外部收货/互斥未用外退转出；内部药房病区领退；给药/拆封未用/过期/废弃/溢出质量及去向；包装 | 按medicine_balance互斥选择逐病例实物记录或同边界跨期库存核对。逐病例须排除全部未耗用可用留存，不只扣实际退回；已净值不再次扣退。跨期同边界内部领退抵消，损耗及废物去向保留且仅计一次；称量或用可追溯体积密度，分开制剂及包装。 | kg | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
-| cp_material | surgery; reprocess; ward; facility | saline_irrigation; drape; glove; implant; swab_input; needle_input; wrap_input; ward_water; meal; hypochlorite | 具体材料及植入物台账 | 单一材料或产品；组成；质量；拆封未用量；植入量；批次；包装 | 观察称量每项实物，包括拆封未用损耗；记录植入物及操作适用性，不推定通用套装。 | kg; m3; Item(s) | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
+| cp_medicine | surgery | red_cells; propofol; bupivacaine | 逐制剂药品台账 | 产品/制剂/浓度/活性成分；选择逐病例或跨期库存边界及时段；毛发出/可用退回/已净耗用状态；药房病区期初期末未耗用库存，含未实际退回的可用留存及待确定去向隔离未用产品；外部收货/互斥未用外退转出；内部药房病区领退；给药/拆封未用/过期/废弃/溢出质量及去向；包装 | 按medicine_balance互斥选择逐病例实物记录或同边界跨期库存核对。逐病例须排除全部未耗用可用留存，不只扣实际退回；已净值不再次扣退。跨期同边界内部领退抵消，损耗及废物去向保留且仅计一次；称量或用可追溯体积密度，分开制剂及包装。仅采集 surgery 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | kg | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
+| cp_medicine_ward | ward | cefazolin | 逐制剂药品台账 | 产品/制剂/浓度/活性成分；选择逐病例或跨期库存边界及时段；毛发出/可用退回/已净耗用状态；药房病区期初期末未耗用库存，含未实际退回的可用留存及待确定去向隔离未用产品；外部收货/互斥未用外退转出；内部药房病区领退；给药/拆封未用/过期/废弃/溢出质量及去向；包装 | 按medicine_balance互斥选择逐病例实物记录或同边界跨期库存核对。逐病例须排除全部未耗用可用留存，不只扣实际退回；已净值不再次扣退。跨期同边界内部领退抵消，损耗及废物去向保留且仅计一次；称量或用可追溯体积密度，分开制剂及包装。仅采集 ward 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | kg | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
+| cp_material | surgery | swab_input; needle_input; saline_irrigation; drape; glove; implant | 具体材料及植入物台账 | 单一材料或产品；组成；质量；拆封未用量；植入量；批次；包装 | 观察称量每项实物，包括拆封未用损耗；记录植入物及操作适用性，不推定通用套装。仅采集 surgery 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | kg; m3; Item(s) | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
+| cp_material_reprocess | reprocess | wrap_input | 具体材料及植入物台账 | 单一材料或产品；组成；质量；拆封未用量；植入量；批次；包装 | 观察称量每项实物，包括拆封未用损耗；记录植入物及操作适用性，不推定通用套装。仅采集 reprocess 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | kg; m3; Item(s) | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
+| cp_material_ward | ward | ward_water; meal | 具体材料及植入物台账 | 单一材料或产品；组成；质量；拆封未用量；植入量；批次；包装 | 观察称量每项实物，包括拆封未用损耗；记录植入物及操作适用性，不推定通用套装。仅采集 ward 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | kg; m3; Item(s) | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
+| cp_material_facility | facility | hypochlorite | 具体材料及植入物台账 | 单一材料或产品；组成；质量；拆封未用量；植入量；批次；包装 | 观察称量每项实物，包括拆封未用损耗；记录植入物及操作适用性，不推定通用套装。仅采集 facility 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | kg; m3; Item(s) | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
 | cp_sterile | reprocess | sterile_power; steam; wash_water; enzyme_detergent; h2o2; eto | 逐批复用处理台账 | 批次；器械说明；路线；载荷；成功及失败循环；kWh；蒸汽MJ；水立方米；各化学品千克；外包范围 | 核读完整循环记录及表计，保留实际器械路线、装载及失败工作；用有证据的物理载荷驱动一次分配。 | kWh; MJ; m3; kg | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
-| cp_asset | surgery; ward; facility | scalpel_share; linen; building; anaesthesia_machine | 持续全寿命资产台账 | 实际整资产量Q_whole及实体设计配置；换为选定行Item(s)、kg或m2的实测物理规格，含真实单件/组组成、干质量或覆盖楼面面积；制造维修报废阶段；全寿命驱动L及全部N病例匹配驱动；历史全用户累计份额/闲置预留责任；实际有限正供应参考量R及单位实体功能配置和阶段；兼容行单位至供应单位桥接；整资产或已按寿命分摊每用服务表示；洗涤再处理报废覆盖 | 独立核对整资产身份和物理规格，不以供应R替代，记录每次实际换算和阶段范围。按asset_native及lifetime_attribution形成原始病例组物理量，仅归属未分配池，执行一次匹配q_supplier/R供应向量缩放及唯一病例归一。同覆盖阶段每用服务与物理寿命展开互斥，缺参考/规格/桥接阻止供应数值链接；保留跨用户时期历史份额及互斥制造维修再处理报废。 | Item(s); kg; m2 | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
-| cp_release | surgery; reprocess; facility | n2o_air; sevo_air; des_air; iso_air; eto_air; co2_air; insufflation_fossil_co2_air; insufflation_biogenic_co2_air | 逐物种及环境介质排放台账 | 物种；CO2化石或生物来源及供应方证据；来源分账的原始病例组投入；留存、代谢、回收及销毁质量；排放千克；环境介质；治理；方法；不确定性 | 实测或采用经审查的路线和物种特定平衡；区分工作场所转移、室外排放和实际销毁；不使用通用排放比例。 | kg | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
+| cp_asset | surgery | scalpel_share | 持续全寿命资产台账 | 实际整资产量Q_whole及实体设计配置；换为选定行Item(s)、kg或m2的实测物理规格，含真实单件/组组成、干质量或覆盖楼面面积；制造维修报废阶段；全寿命驱动L及全部N病例匹配驱动；历史全用户累计份额/闲置预留责任；实际有限正供应参考量R及单位实体功能配置和阶段；兼容行单位至供应单位桥接；整资产或已按寿命分摊每用服务表示；洗涤再处理报废覆盖 | 独立核对整资产身份和物理规格，不以供应R替代，记录每次实际换算和阶段范围。按asset_native及lifetime_attribution形成原始病例组物理量，仅归属未分配池，执行一次匹配q_supplier/R供应向量缩放及唯一病例归一。同覆盖阶段每用服务与物理寿命展开互斥，缺参考/规格/桥接阻止供应数值链接；保留跨用户时期历史份额及互斥制造维修再处理报废。仅采集 surgery 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | Item(s); kg; m2 | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
+| cp_asset_ward | ward | linen | 持续全寿命资产台账 | 实际整资产量Q_whole及实体设计配置；换为选定行Item(s)、kg或m2的实测物理规格，含真实单件/组组成、干质量或覆盖楼面面积；制造维修报废阶段；全寿命驱动L及全部N病例匹配驱动；历史全用户累计份额/闲置预留责任；实际有限正供应参考量R及单位实体功能配置和阶段；兼容行单位至供应单位桥接；整资产或已按寿命分摊每用服务表示；洗涤再处理报废覆盖 | 独立核对整资产身份和物理规格，不以供应R替代，记录每次实际换算和阶段范围。按asset_native及lifetime_attribution形成原始病例组物理量，仅归属未分配池，执行一次匹配q_supplier/R供应向量缩放及唯一病例归一。同覆盖阶段每用服务与物理寿命展开互斥，缺参考/规格/桥接阻止供应数值链接；保留跨用户时期历史份额及互斥制造维修再处理报废。仅采集 ward 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | Item(s); kg; m2 | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
+| cp_asset_facility | facility | building; anaesthesia_machine | 持续全寿命资产台账 | 实际整资产量Q_whole及实体设计配置；换为选定行Item(s)、kg或m2的实测物理规格，含真实单件/组组成、干质量或覆盖楼面面积；制造维修报废阶段；全寿命驱动L及全部N病例匹配驱动；历史全用户累计份额/闲置预留责任；实际有限正供应参考量R及单位实体功能配置和阶段；兼容行单位至供应单位桥接；整资产或已按寿命分摊每用服务表示；洗涤再处理报废覆盖 | 独立核对整资产身份和物理规格，不以供应R替代，记录每次实际换算和阶段范围。按asset_native及lifetime_attribution形成原始病例组物理量，仅归属未分配池，执行一次匹配q_supplier/R供应向量缩放及唯一病例归一。同覆盖阶段每用服务与物理寿命展开互斥，缺参考/规格/桥接阻止供应数值链接；保留跨用户时期历史份额及互斥制造维修再处理报废。仅采集 facility 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | Item(s); kg; m2 | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
+| cp_release | surgery | insufflation_fossil_co2_air; insufflation_biogenic_co2_air; n2o_air; sevo_air; des_air; iso_air | 逐物种及环境介质排放台账 | 物种；CO2化石或生物来源及供应方证据；来源分账的原始病例组投入；留存、代谢、回收及销毁质量；排放千克；环境介质；治理；方法；不确定性 | 实测或采用经审查的路线和物种特定平衡；区分工作场所转移、室外排放和实际销毁；不使用通用排放比例。仅采集 surgery 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | kg | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
+| cp_release_reprocess | reprocess | eto_air | 逐物种及环境介质排放台账 | 物种；CO2化石或生物来源及供应方证据；来源分账的原始病例组投入；留存、代谢、回收及销毁质量；排放千克；环境介质；治理；方法；不确定性 | 实测或采用经审查的路线和物种特定平衡；区分工作场所转移、室外排放和实际销毁；不使用通用排放比例。仅采集 reprocess 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | kg | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
+| cp_release_facility | facility | co2_air | 逐物种及环境介质排放台账 | 物种；CO2化石或生物来源及供应方证据；来源分账的原始病例组投入；留存、代谢、回收及销毁质量；排放千克；环境介质；治理；方法；不确定性。记录计量点、燃料牌号、同期库存期初期末、外部收货及未用转出、燃烧端读数、损失和非燃烧用途去向、密度、低位热值及证据。 | 实测或采用经审查的路线和物种特定平衡；区分工作场所转移、室外排放和实际销毁；不使用通用排放比例。仅采集 facility 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | kg | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
 | cp_waste | facility | swabs; needle_waste; tissue; propofol_waste; wrap_waste; wastewater | 分流废物及接收方台账 | 具体流；组成及污染；千克或立方米；容器皮重；来源阶段；接收方；运输；处理；最终残留；上游覆盖 | 称量分流固液废物、计量混合废水并核对接收票据；保留危险废物及药物身份与处理路线。 | kg; m3 | 每病例、每批次或表计时段 | 完整住院及归属支持时期 | 实际机构及分包范围 | 每参考流 | 原始账目、校准、收支平衡、完整分母及审计记录 |
 
 ### 计算规则
@@ -877,13 +887,13 @@ Item(s)只计数指定病例，既非床日也非手术小时，亦不建立天�
 | --- | --- | --- | --- | --- | --- |
 | episode_normalization | all inventory rows | 对每个非参考行，仅将已归属的病例组原生单位总量A除以同层正的实际病例数N一次；其他规则不执行除以N。原始服务产出为N Item(s)，参考产出为1 Item(s)，不可再次除字面值1。病例组原始量及已归一值必须标明且不可混合。保留失败及闲置工作并核对所有层和残余。 | cp_episode; attributed raw cohort native totals; N | 每参考流交换量 | ghg-product-2011 |
 | batch_attribution | sterile_power; steam; wash_water; enzyme_detergent; h2o2; eto; wrap_input | 对每个成功或失败批次的每一原生资源，先追溯可直接归属的病例量。只把剩余共享量按有据批次驱动分给全部实际装载和受益者，包括目标手术分层以外的装载。仅汇总目标队列份额和直接归属量得到A。直接领用的包装不得再次分配。核对全部归属量与剩余量之和等于批次实测总量。A作为已归属量传递，共享池不得重复覆盖。仅执行一次episode_normalization。 | cp_sterile; cp_episode | 原始病例组复用处理原生单位总量 | cdc-sterilization-2023 |
-| lifetime_attribution | scalpel_share; linen; building; anaesthesia_machine | 用asset_native从全部N个匹配病例形成原始病例组选定行资产量q_row；native_pool将已归属量作直接A且重叠P=0。引入供应清单向量V_R时，按有证物理规格将A仅一次换到其真实相容原生单位q_supplier；原始病例组上游清单 = (q_supplier / R) × V_R，R须真实有限正，实体配置功能质量及阶段匹配。R不是资产量且不默认1。整建筑按Item(s)供数而行按m2时须匹配建筑实测面积，kg/item或组/item同样须实际组成质量。原生资产交换为A/N，各原始上游向量仅由episode_normalization除N；此缩放不是第二次归属或除寿命。完整生命周期或互不重叠阶段互斥，去除已含报废再处理。已按寿命分配每用服务须以自身精确服务交换及真实原生需求/R替换覆盖物理资产阶段，不直接作Item(s)、kg或m2物理清单，也不再除资产寿命。缺供应R、物理桥接或实体阶段匹配时保留未解并阻止数值引入。同范围采用带上游链接的资产交换或匹配展开清单之一，不把两者当独立负担叠加。核对历史份额及外包覆盖。 | cp_asset; cp_episode; asset_native; A; q_supplier; R; V_R; physical unit bridge | 原始病例组资产量 | cabg-lca-2025 |
-| species_balance | n2o_air; sevo_air; des_air; iso_air; eto_air; co2_air; insufflation_fossil_co2_air; insufflation_biogenic_co2_air | 用release_native为每种实际物质建立同一边界的原始病例组平衡，分别保留投入、留存、代谢或转化、回收、销毁及非空气残留；缺项保持缺口。这些原始质量总量进入native_pool时不得另加重叠共享池，且仅由episode_normalization除以N。 | cp_gas; cp_release; cp_sterile | 原始病例组逐物种排放质量 | cabg-lca-2025 |
-| native_pool | all inventory rows except episode | 对每项资源及同层病例组，A = 直接归属的原始病例组原生单位总量 + 共享池P × 病例组驱动量D / 全用户驱动量T。D为全部N个病例匹配驱动量之和；T覆盖同一共享池、地点和时期所有用户及归属闲置或取消工作责任。先从P扣除直接归属量。已归属病例组的资产或排放总量作为直接总量进入，重叠P = 0且直接取A为直接总量，不计算D / T。原生项须有限，N > 0；分配P时T > 0、0 <= D <= T，并满足分配与残余守恒。本规则仅产生原始病例组A；仅episode_normalization计算A / N。 | cp_episode; cp_energy; cp_material; cp_sterile; cp_asset; cp_release; raw cohort direct total; P; D; T | 已归属原始病例组原生单位总量A | ghg-product-2011 |
+| lifetime_attribution | scalpel_share; linen; building; anaesthesia_machine | 用asset_native从全部N个匹配病例形成原始病例组选定行资产量q_row；native_pool将已归属量作直接A且重叠P=0。引入供应清单向量V_R时，按有证物理规格将A仅一次换到其真实相容原生单位q_supplier；原始病例组上游清单 = (q_supplier / R) × V_R，R须真实有限正，实体配置功能质量及阶段匹配。R不是资产量且不默认1。整建筑按Item(s)供数而行按m2时须匹配建筑实测面积，kg/item或组/item同样须实际组成质量。原生资产交换为A/N，各原始上游向量仅由episode_normalization除N；此缩放不是第二次归属或除寿命。完整生命周期或互不重叠阶段互斥，去除已含报废再处理。已按寿命分配每用服务须以自身精确服务交换及真实原生需求/R替换覆盖物理资产阶段，不直接作Item(s)、kg或m2物理清单，也不再除资产寿命。缺供应R、物理桥接或实体阶段匹配时保留未解并阻止数值引入。同范围采用带上游链接的资产交换或匹配展开清单之一，不把两者当独立负担叠加。核对历史份额及外包覆盖。 | cp_asset; cp_asset_ward; cp_asset_facility; cp_episode; asset_native; A; q_supplier; R; V_R; physical unit bridge | 原始病例组资产量 | cabg-lca-2025 |
+| species_balance | n2o_air; sevo_air; des_air; iso_air; eto_air; co2_air; insufflation_fossil_co2_air; insufflation_biogenic_co2_air | 用release_native为每种实际物质建立同一边界的原始病例组平衡，分别保留投入、留存、代谢或转化、回收、销毁及非空气残留；缺项保持缺口。这些原始质量总量进入native_pool时不得另加重叠共享池，且仅由episode_normalization除以N。 | cp_gas; cp_release; cp_release_reprocess; cp_release_facility; cp_sterile | 原始病例组逐物种排放质量 | cabg-lca-2025 |
+| native_pool | all inventory rows except episode | 对每项资源及同层病例组，A = 直接归属的原始病例组原生单位总量 + 共享池P × 病例组驱动量D / 全用户驱动量T。D为全部N个病例匹配驱动量之和；T覆盖同一共享池、地点和时期所有用户及归属闲置或取消工作责任。先从P扣除直接归属量。已归属病例组的资产或排放总量作为直接总量进入，重叠P = 0且直接取A为直接总量，不计算D / T。原生项须有限，N > 0；分配P时T > 0、0 <= D <= T，并满足分配与残余守恒。本规则仅产生原始病例组A；仅episode_normalization计算A / N。 | cp_episode; cp_energy; cp_energy_ward; cp_energy_facility; cp_material; cp_material_reprocess; cp_material_ward; cp_material_facility; cp_sterile; cp_asset; cp_asset_ward; cp_asset_facility; cp_release; cp_release_reprocess; cp_release_facility; raw cohort direct total; P; D; T | 已归属原始病例组原生单位总量A | ghg-product-2011 |
 | gas_mass | oxygen; nitrous_oxide; sevoflurane; desflurane; isoflurane; insufflation_co2 | 气体实测体积用相同所述温度和压力下有证据的密度换成质量；液体体积用批次液体密度。单位兼容，密度、绝对温度和压力为正，各项有限非负，保留化学品及CO2来源身份。将匹配病例记录加总为原始病例组质量并保留库存、交付和损失边界；原始总量先进入native_pool，再经episode_normalization仅归一一次。不可将已归一气体量与原始平衡项混用。 | cp_gas; volume; density; temperature; pressure; episode cohort | 原始病例组药剂质量 |  |
-| medicine_balance | propofol; bupivacaine; cefazolin; red_cells | 每制剂及边界互斥选择一条实物采集路线。(1)逐病例记录：原始净投入 = 病例特定毛发出质量 - 全部仍未耗用产品库存量（可用/可复用实际退回、超过终点留存结转未用量及去向待定隔离未用产品）+ 未含于发出量的另行归属真实供给损失。仅有证所有仍未耗用产品库存量（含未退可用留存）已排除才接受，已净耗用记录不再次扣退。(2)跨期药房病区库存账：原始边界净耗用 = 期初未耗用产品库存 + 外部收货 - 期末未耗用产品库存 - 互斥未用外退/转出。期初期末覆盖相同地点产品时段，含病区未退可用库存及实际去向待定的隔离未用产品。同边界内地点间领退抵消；若边界仅病区，药房流入作为外收一次，不再算第二份全院耗用。连续期账一致衔接，包含期初库存被使用。本平衡包含实际已从产品库存移出的拆封未用、过期、溢出或废弃物，保留实测损失/废物去向，不再加已含损失。未用产品仍留存不因无退货记录就被当耗用或废物。相同范围不叠加(1)(2)。制剂质量核对至给药、真实损失废物及其他有证去向；追踪全部用户/其他病例和剩余，仅native_pool归属未分配池后由episode_normalization唯一归一。负数不明残差或库存边界未知保持未解不截零。活性成分仅由实测制剂质量×有证质量分数，或实测溶液体积×有证质量体积浓度求得，单位基准兼容且分数0–1。完整制剂与互不重叠成分/制剂加工上游清单互斥，退回/留存未用产品不记耗用或处置。 | cp_medicine; chosen boundary/route; stock/issues/returns/losses; formulation/concentration; all-user destinations | 原始病例组制剂投入及独立活性成分数量，尚未归一 |  |
-| asset_native | scalpel_share; linen; building; anaesthesia_machine | 物理寿命展开表示先用实测配置特定物理规格，将实际整资产量Q_whole换为选定行单位Q_row；按适用真实单件/组、干kg/item或m2/建筑，不默认件数=kg=m2。Q_row是实际整资产在该行单位表达的量，不是供应参考R。原始病例组q_row = Q_row × 全部N匹配病例寿命利用驱动量之和 / 有证全寿命驱动L。L >0，驱动单位兼容，各量有限非负，跨全部用户时期累计份额 <=1。建筑用占用面积时间，器械复用品用有证实际循环或运行时间，保留容量、闲置预留责任、历史及未来利用不确定性。本规则仅产生原始病例组物理q_row；native_pool以无重叠池直接A接收，lifetime_attribution作有证行至供应单位桥接和一次q_supplier/R向量缩放，仅episode_normalization将各自原始量/向量除N一次。每用或已覆盖制造再处理报废阶段互斥，不二次寿命分配或逐病例加病例组重归一。物理规格或单位桥接未知是缺证，不默认质量面积或R。 | cp_asset; Q_whole; measured physical specifications; Q_row; all N episode drivers; L; historical fractions | 原始病例组资产原生单位量 |  |
-| release_native | n2o_air; sevo_air; des_air; iso_air; eto_air; co2_air; insufflation_fossil_co2_air; insufflation_biogenic_co2_air | 对每种化学品、CO2来源及边界，所有项均为同一完整N病例组在归一前归属的原始质量：排放质量 = 病例组投入 + 期初留存 - 期末留存 - 有证据代谢或转化质量 - 外部回收质量 - 实际销毁质量 - 转出的非空气残留。各项有限非负，结果须独立核对且非负；平衡项缺证据时应实测。抽除后排至室外仍为空气排放。充气CO2投入及排放按有证据的化石及生物来源分账；来源不明保持未解决，混合来源比例须有证据且总和为一，不将充气CO2归入现场燃烧。仅对co2_air，实测化石燃烧CO2，或用原始病例组燃料质量 × 有证据碳分数 × 有证据氧化分数 × 44/12；分数在0–1内，燃料能量转换需有证据的正热值。避免外购热量锅炉重复。每项原始排放总量进入native_pool时重叠P = 0，仅由episode_normalization除一次。 | cp_gas; cp_release; cp_sterile; cp_energy; same raw cohort; chemical/fuel/CO2-origin evidence | 原始病例组逐物种及来源特定排放质量 |  |
+| medicine_balance | propofol; bupivacaine; cefazolin; red_cells | 每制剂及边界互斥选择一条实物采集路线。(1)逐病例记录：原始净投入 = 病例特定毛发出质量 - 全部仍未耗用产品库存量（可用/可复用实际退回、超过终点留存结转未用量及去向待定隔离未用产品）+ 未含于发出量的另行归属真实供给损失。仅有证所有仍未耗用产品库存量（含未退可用留存）已排除才接受，已净耗用记录不再次扣退。(2)跨期药房病区库存账：原始边界净耗用 = 期初未耗用产品库存 + 外部收货 - 期末未耗用产品库存 - 互斥未用外退/转出。期初期末覆盖相同地点产品时段，含病区未退可用库存及实际去向待定的隔离未用产品。同边界内地点间领退抵消；若边界仅病区，药房流入作为外收一次，不再算第二份全院耗用。连续期账一致衔接，包含期初库存被使用。本平衡包含实际已从产品库存移出的拆封未用、过期、溢出或废弃物，保留实测损失/废物去向，不再加已含损失。未用产品仍留存不因无退货记录就被当耗用或废物。相同范围不叠加(1)(2)。制剂质量核对至给药、真实损失废物及其他有证去向；追踪全部用户/其他病例和剩余，仅native_pool归属未分配池后由episode_normalization唯一归一。负数不明残差或库存边界未知保持未解不截零。活性成分仅由实测制剂质量×有证质量分数，或实测溶液体积×有证质量体积浓度求得，单位基准兼容且分数0–1。完整制剂与互不重叠成分/制剂加工上游清单互斥，退回/留存未用产品不记耗用或处置。 | cp_medicine; cp_medicine_ward; chosen boundary/route; stock/issues/returns/losses; formulation/concentration; all-user destinations | 原始病例组制剂投入及独立活性成分数量，尚未归一 |  |
+| asset_native | scalpel_share; linen; building; anaesthesia_machine | 物理寿命展开表示先用实测配置特定物理规格，将实际整资产量Q_whole换为选定行单位Q_row；按适用真实单件/组、干kg/item或m2/建筑，不默认件数=kg=m2。Q_row是实际整资产在该行单位表达的量，不是供应参考R。原始病例组q_row = Q_row × 全部N匹配病例寿命利用驱动量之和 / 有证全寿命驱动L。L >0，驱动单位兼容，各量有限非负，跨全部用户时期累计份额 <=1。建筑用占用面积时间，器械复用品用有证实际循环或运行时间，保留容量、闲置预留责任、历史及未来利用不确定性。本规则仅产生原始病例组物理q_row；native_pool以无重叠池直接A接收，lifetime_attribution作有证行至供应单位桥接和一次q_supplier/R向量缩放，仅episode_normalization将各自原始量/向量除N一次。每用或已覆盖制造再处理报废阶段互斥，不二次寿命分配或逐病例加病例组重归一。物理规格或单位桥接未知是缺证，不默认质量面积或R。 | cp_asset; cp_asset_ward; cp_asset_facility; Q_whole; measured physical specifications; Q_row; all N episode drivers; L; historical fractions | 原始病例组资产原生单位量 |  |
+| release_native | n2o_air; sevo_air; des_air; iso_air; eto_air; co2_air; insufflation_fossil_co2_air; insufflation_biogenic_co2_air | 现场锅炉分配前按牌号对账。燃料净供给量 = 未用期初库存 + 外部收货 - 未用期末库存 - 互斥的未用退回及外转，内部转移抵消。同一质量基准下，consumed_kg = burned_kg + precombustion_loss_kg + other_nonburn_use_kg。净耗用全部承担供应负担。采用燃烧器入口实测量时不再扣损失，或从净耗用扣除有据且互斥的燃烧前损耗和其他非燃烧用途。泄漏、溢洒及放空按实际物种与去向另记，不混入烟囱排放。体积按同状态密度换算，能量按同含湿基准的正低位热值换算。各项须有限非负，缺证或不闭合时复核，不默认零损失。 以下物种收支式仅适用于非燃烧流。对每种化学品、CO2来源及边界，所有项均为同一完整N病例组在归一前归属的原始质量：排放质量 = 病例组投入 + 期初留存 - 期末留存 - 有证据代谢或转化质量 - 外部回收质量 - 实际销毁质量 - 转出的非空气残留。各项有限非负，结果须独立核对且非负；平衡项缺证据时应实测。抽除后排至室外仍为空气排放。充气CO2投入及排放按有证据的化石及生物来源分账；来源不明保持未解决，混合来源比例须有证据且总和为一，不将充气CO2归入现场燃烧。仅对co2_air，实测化石燃烧CO2，或用burned_kg × 有证据的化石碳质量分数 × 有证据氧化分数 × 44/12；分数在0–1内，燃料能量转换需有证据的正热值。避免外购热量锅炉重复。每项原始排放总量进入native_pool时重叠P = 0，仅由episode_normalization除一次。 | cp_gas; cp_release; cp_release_reprocess; cp_release_facility; cp_sterile; cp_energy_facility; same raw cohort; chemical/fuel/CO2-origin evidence; 燃料平衡和燃烧端记录 | 原始病例组逐物种及来源特定排放质量 |  |
 
 ### 数据质量要求
 
@@ -892,7 +902,7 @@ Item(s)只计数指定病例，既非床日也非手术小时，亦不建立天�
 | quality_case | episode | 使用匿名化病例级原始记录，完整保留排除理由、病例层、终点、结局及分母。不得以费用或混合床日替代服务。 | cp_episode |
 | quality_route | all inventory rows | 所有路径条件须与实际临床记录一致；数据采集不构成治疗建议或对不同路线临床等效的认定。 | cp_episode; cp_sterile |
 | quality_scope | all inventory rows | 优先同期实测，说明机构、地域、时期、技术和样本；上游补足逐项匹配功能与边界。GHG方法来源不建立全部环境影响因子。 | ghg-product-2011; cabg-lca-2025 |
-| quality_gaps | all inventory rows | 明确UUID、范围、排放比例、寿命、药品上游及废物去向缺口；缺失不记为零，不用单中心研究构造全行业范围。 | cp_release; cp_asset; cp_waste |
+| quality_gaps | all inventory rows | 明确UUID、范围、排放比例、寿命、药品上游及废物去向缺口；缺失不记为零，不用单中心研究构造全行业范围。 | cp_release; cp_release_reprocess; cp_release_facility; cp_asset; cp_asset_ward; cp_asset_facility; cp_waste |
 
 ## 9. 校验规则
 

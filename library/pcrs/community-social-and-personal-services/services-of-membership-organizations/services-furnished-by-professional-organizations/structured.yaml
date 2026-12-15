@@ -293,9 +293,9 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane (R134a), supply"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only equipment actually using R134a. Upstream supply follows external-origin unused-batch receipts/stocks and unused external returns; internally recovered material neither creates nor subtracts external procurement. Keep that supply ledger independent of the complete free-stock/installed-charge/recovery/export/destruction release balance under calc_refrigerant. Equipment initial charge already covered in asset supply is excluded only from overlapping upstream supply, not from physical charge accounting. Other species require separate cards."
+          description: "Only equipment actually using R134a. Upstream supply follows external-origin unused-batch receipts/stocks and unused external returns; internally recovered material neither creates nor subtracts external procurement. Keep that supply ledger independent of the complete free-stock/installed-charge/recovery/export/destruction release balance under calc_refrigerant. Equipment initial charge already covered in asset supply is excluded only from overlapping upstream supply, not from physical charge accounting. Other species require separate cards. Separate charged equipment from bulk receipts. Use calc_refrigerant for the lifetime share of initial manufacture. Do not add physical kg to manufacturing equivalents."
           amount:
-            expression: "Actual disjoint attributable native quantity for the declared period / N; cp_stock."
+            expression: "Attributed physical bulk supply consumed in the period (kg) / N once, from cp_stock."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -460,7 +460,7 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Only actual paper consumption for bundle information/administration. Include all external raw-paper receipts regardless of purchase or donation; deduct only unused raw-paper returns/transfers and closing unused stock. Paper embodied in distributed documents and rejects/losses remains consumed; reconcile work-in-progress/finished-document carryover by cohort under calc_paper. Separate ink, envelopes and external complete printing when used."
           amount:
-            expression: "Actual disjoint attributable native quantity for the declared period / N; cp_stock."
+            expression: "Actual disjoint attributable native quantity for the declared period / N; cp_stock_information."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -468,7 +468,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_stock
+              collection_protocol_id: cp_stock_information
               source_ids:
                 - ghg-product-2011
             ranges: []
@@ -633,12 +633,24 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "Meter/source/operator balance, density/state, all-user/source attribution, native R/stage and missing-data evidence"
     - protocol_id: cp_stock
-      process_id: "p_support_p_information"
-      flow_role: "Gas, refrigerant and paper consumption"
+      process_id: "p_support"
+      flow_role: "natural_gas; refrigerant_input"
       record_type: "physical stock ledger"
-      raw_fields: "species/specification; opening; receipts; external returns/transfers; usable closing; unit; gas state and calorific value; equipment charge; external-origin refrigerant batch IDs, unused opening/closing and unused external returns; recovered stock separately; paper external receipts including donations and unused returns; unused raw-paper return/transfer IDs; opening/closing embodied paper in WIP/finished documents; cohort and loss/delivery/disposal ledger"
-      collection_method: "Reconcile inventory with receipts and measured consumption; internal movements cancel; separate purchases, use and emission. For refrigerant use only its dedicated external-origin supply and complete physical balance; do not mix internally recovered closing stock with unused external batches. For paper include every external raw receipt, deduct only unused raw-paper returns/transfers, and reconcile raw/WIP/finished-document cohort carryover separately; never deduct member-distributed printed documents as unused stock"
+      raw_fields: "Species and unit, gas state and calorific value, opening and closing stocks, external receipts and unused returns or transfers, equipment charge, unused external-origin refrigerant batches and separate recovered stocks. Initial fill by asset and original batch, uncovered manufacture stages, use by cohort, lifetime use and prior shares."
+      collection_method: "Reconcile gas consumption and emissions separately. Use the dedicated external-origin refrigerant supply and physical release ledgers. Cancel internal transfers and exclude recovered material from unused external stocks. Use only applicable fields for p_support. Link shared records by source ID and count each quantity once across processes. Keep physical fills separate from the lifetime manufacturing shares in calc_refrigerant."
       unit: "kg; MJ"
+      frequency: "Receipt/use and period close"
+      temporal_coverage: "Same annual interval"
+      site_scope: "Responsible store, office and equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Stock counts, supplier specification, reconciliation and missing-data flags"
+    - protocol_id: cp_stock_information
+      process_id: "p_information"
+      flow_role: "copy_paper"
+      record_type: "physical stock ledger"
+      raw_fields: "Raw paper grade and unit, opening and closing unused stocks, external receipts including donations and unused returns, disjoint unused returns and transfers, embodied paper in opening and closing WIP and finished documents, loss, delivery and disposal by cohort"
+      collection_method: "Reconcile receipts, consumption and carryover across raw, unfinished and finished stocks. Cancel internal transfers. Distributed documents never count as unused returns. Use only applicable fields for p_information. Link shared records by source ID and count each quantity once across processes."
+      unit: "kg"
       frequency: "Receipt/use and period close"
       temporal_coverage: "Same annual interval"
       site_scope: "Responsible store, office and equipment"
@@ -720,6 +732,7 @@ dataset_production:
         - cp_membership
         - cp_utilities
         - cp_stock
+        - cp_stock_information
         - cp_digital
         - cp_travel
         - cp_assets
@@ -747,7 +760,7 @@ dataset_production:
       applies_to: "copy_paper"
       rule: "Raw-paper consumption kg = opening unused raw paper + all external raw-paper receipts, including donated paper and external unused returns - closing unused raw paper - disjoint external returns/transfers of unused raw paper. Internal movements cancel. Distributed printed member documents and rejects/losses stay in consumption. Reconcile a separate embodied-paper WIP/finished-document ledger: transfer the associated existing supply burden from opening carryover to its responsible delivered cohort, and defer closing future-cohort burden without counting it as newly acquired raw paper or deleting the physical withdrawal. Allocate attributable failed printing/losses to the responsible cohort; bridge raw consumption and embodied opening/closing states to each cohort exactly once. Retain unused raw stock and future WIP/finished-document burden for later cohorts. Delivery and document disposal remain with the responsible cohort/tail once; do not deduct distributed documents as unused paper or recount historical supply when drawing opening carryover. Divide the resulting cohort-attributed paper supply by N once."
       inputs:
-        - cp_stock
+        - cp_stock_information
         - "raw-paper ledger"
         - "embodied WIP/finished-document ledger"
         - "cohort and loss records"
@@ -777,11 +790,12 @@ dataset_production:
         - ghg-product-2011
     - id: calc_refrigerant
       applies_to: "refrigerant_input; r134a_air"
-      rule: "For one closed boundary, release kg = opening free stock + opening installed charge + external free refrigerant receipts + external inflow in equipment - closing free stock - closing installed charge - disjoint external returns/exports/transfers - verified destruction inside the boundary. Recovery to retained stock and recharge are internal movements and cancel. External destruction after export is not a second deduction. Missing terms, a negative or unexplained residual require review, never zero-clamping or automatic top-up leakage. Corroborate actual atmospheric loss before recording it. For upstream supplied R134a use opening unused external-origin batch stock + actual external unused refrigerant receipts (paid, donated or externally supplied reclaimed material) - closing unused external-origin batch stock - disjoint unused external returns/transfers. Internally recovered 1 kg with no external receipts changes neither external supply nor unused external-origin closing stock; keep it in the separate recovered-stock and complete physical charge/release ledger. Equipment initial-charge supply already embedded in the asset inventory is excluded from overlapping upstream supply only; retain its physical charge in the release ledger. Assign each actual supply and release pool to the same beneficiaries/period, then divide by N once."
+      rule: "For one closed boundary, release kg = opening free stock + opening installed charge + external free refrigerant receipts + external inflow in equipment - closing free stock - closing installed charge - disjoint external returns/exports/transfers - verified destruction inside the boundary. Recovery to retained stock and recharge are internal movements and cancel. External destruction after export is not a second deduction. Missing terms, a negative or unexplained residual require review, never zero-clamping or automatic top-up leakage. Corroborate actual atmospheric loss before recording it. For upstream supplied R134a use opening unused external-origin batch stock + actual external unused refrigerant receipts (paid, donated or externally supplied reclaimed material) - closing unused external-origin batch stock - disjoint unused external returns/transfers. Internally recovered 1 kg with no external receipts changes neither external supply nor unused external-origin closing stock; keep it in the separate recovered-stock and complete physical charge/release ledger. Equipment initial-charge supply already embedded in the asset inventory is excluded from overlapping upstream supply only; retain its physical charge in the release ledger. Assign each actual supply and release pool to the same beneficiaries/period, then divide by N once. For manufacture only, separate initial fill from operating supply before attribution. Remove initial-fill kg from any bulk total used for operating manufacturing demand. For each asset, including those installed earlier, M_init_eq = uncovered initial kg × u / L. Use only manufacture not embedded in asset supply. Use the same driver for cohort use u (already including its share) and finite positive lifetime use L across all beneficiaries including assigned idle capacity. Keep 0 ≤ u ≤ L and cumulative shares ≤ 1, closing to 1 at retirement with prior shares preserved. Allocate actual operating replacements and handling losses separately. Scale each uncovered manufacturing stage by its own matching supplier reference using M_init_eq or attributed operating kg, normalized by N once. Never charge the full initial manufacture at installation or add the physical kg again. Keep physical stock, installation, transport, release and treatment on their own event boundaries. Missing history or lifetime evidence requires review."
       inputs:
         - cp_stock
         - cp_emissions
         - "equipment and external-origin batch ledgers"
+        - "initial fill and asset use history"
       output: "separate consumed supply kg and atmospheric release kg per reference flow"
       source_ids:
         - ghg-product-2011
@@ -891,7 +905,7 @@ data_sources:
     used_for: "Service magnitude/duration/quality, process maps, disclosed boundaries and allocation hierarchy; this PCR's broader resource/asset/retention implementation is an explicit adaptation and requires study-specific evidence."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6dc6dc672d5cfc04830e72b3a04943ca5f869d726c135dcc2227b7897752137e"
+  source_sha256: "sha256:ef02eb20fa5ba076f766237dbc1f4c6446e3613add214e0622cf540689eae05c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8876"
@@ -942,15 +956,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32558"
+    - unit_id: "normative_32751"
       family: "allocation"
       span:
         start:
-          offset: 32558
+          offset: 32751
           line: 458
           column: 1
         end:
-          offset: 35094
+          offset: 35287
           line: 470
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_separate | bundle and distinct outputs | First trace direct resources and subdivide membership, publishing, training, certification, conferences, consulting and funded projects by actual supplied function. Separate employer/trade-union duties even within one legal organization. | un-cpc3-95120; ghg-product-2011 |\n| a_driver | shared resources | Use causal meter/workload/room-area-time/staff-task-time shares for each resource; choose a driver demonstrated to explain that resource. Across every co-user and output, shares sum to one. Include failed work, idle readiness and free/life membership; do not erase them through billed hours. | ghg-product-2011 |\n| a_class | class and federation | Trace direct class benefits first; allocate inseparable collective representation over entitlement exposure only when that reasonably explains supply. Unequal class rights require distinct ledgers or evidenced weighting, never dues-derived physical equivalence. Federation and chapter ledgers reconcile the same task once. | rsc-classes; ghg-product-2011 |\n| a_fallback | unresolved common processes | If causal/physical allocation cannot be supported, disclose a justified other relationship, including net service-revenue allocation only for the residual shared burden. Exclude pass-through grants/taxes/donations unrelated to supplied outputs; test an alternative driver. Money remains an allocation key, not an exchange UUID or service denominator. | ghg-product-2011 |\n| a_assets | facilities and equipment | For each configured asset use period use / positive total lifetime use on one consistent driver, then service share; include all users, idle periods and end-of-life. Record accumulated shares, remaining fraction and revised lifetime. Never charge full manufacture every year; cumulative disjoint shares cannot exceed one and the closed asset ledger reconciles to one. Building allocation uses consistent lifetime area-time, not an assumed generic life. | ghg-product-2011 |\n\nThis is an attributional service inventory. Representation, negotiating outcomes, volunteer time, prestige and access to member discounts create no automatic material co-product, avoided-travel credit or negative emission. Volunteer work is captured in the resource/task ledger where it drives actual service resources, not invented human metabolic or wage flows. No source establishes a universal resource intensity or class weight.\n\n"
@@ -970,11 +984,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32558
+              offset: 32751
               line: 458
               column: 1
             end:
-              offset: 32598
+              offset: 32791
               line: 458
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -990,16 +1004,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55727"
+    - unit_id: "normative_57624"
       family: "validation"
       span:
         start:
-          offset: 55727
-          line: 514
+          offset: 57624
+          line: 515
           column: 1
         end:
-          offset: 57362
-          line: 525
+          offset: 59259
+          line: 526
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | membership_output | Require one linked product output of 1 Item(s), the complete declared entitlement definition and positive finite N; unverified UUID identity remains explicitly unavailable. | un-cpc3-95120 |\n| v_class | cp_membership | Reject mixing incompatible membership rights, individual/institutional units or incomplete periods without an explicit disjoint composition model. Financial transfers and event attendance cannot replace delivered entitlement time. | rsc-classes |\n| v_dimension | all inventory rows | Require the same per-reference-flow denominator and native numerator units; electricity MJ conversion must match 3.6; no fabricated density, calorific value, asset lifetime or intensity. | ghg-product-2011 |\n| v_overlap | all processes | Check supplier/component, chapter/federation, class/output, stock/consumption and realized/future-tail overlap; every relevant allocation share reconciles over all co-users. | ghg-product-2011 |\n| v_identity | all inventory rows | Use only direct-read-confirmed matching UUIDs and official Chinese displays. Count, mass and energy properties do not verify a service/product identity. Flag absent or inconsistent candidate identities; do not select by search rank. | un-cpc3-95120 |\n| v_limits | published dataset | State coverage, missing flows, proxy and lifetime/tail uncertainty; scientific/methodological and service-identity approval are separate from mechanical checking. No automatic equivalence or professional/policy outcome claim. | ghg-product-2011 |\n\n"
       headings:
@@ -1018,12 +1032,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55727
-              line: 514
+              offset: 57624
+              line: 515
               column: 1
             end:
-              offset: 55749
-              line: 514
+              offset: 57646
+              line: 515
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1120,158 +1134,158 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_separate"
       identity_kind: "explicit"
-      unit_id: "normative_32558"
+      unit_id: "normative_32751"
       source_span:
         start:
-          offset: 32671
+          offset: 32864
           line: 462
           column: 1
         end:
-          offset: 32989
+          offset: 33182
           line: 462
           column: 319
     - pointer: "/allocation_rules/1"
       rule_id: "a_driver"
       identity_kind: "explicit"
-      unit_id: "normative_32558"
+      unit_id: "normative_32751"
       source_span:
         start:
-          offset: 32990
+          offset: 33183
           line: 463
           column: 1
         end:
-          offset: 33334
+          offset: 33527
           line: 463
           column: 345
     - pointer: "/allocation_rules/2"
       rule_id: "a_class"
       identity_kind: "explicit"
-      unit_id: "normative_32558"
+      unit_id: "normative_32751"
       source_span:
         start:
-          offset: 33335
+          offset: 33528
           line: 464
           column: 1
         end:
-          offset: 33726
+          offset: 33919
           line: 464
           column: 392
     - pointer: "/allocation_rules/3"
       rule_id: "a_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_32558"
+      unit_id: "normative_32751"
       source_span:
         start:
-          offset: 33727
+          offset: 33920
           line: 465
           column: 1
         end:
-          offset: 34143
+          offset: 34336
           line: 465
           column: 417
     - pointer: "/allocation_rules/4"
       rule_id: "a_assets"
       identity_kind: "explicit"
-      unit_id: "normative_32558"
+      unit_id: "normative_32751"
       source_span:
         start:
-          offset: 34144
+          offset: 34337
           line: 466
           column: 1
         end:
-          offset: 34657
+          offset: 34850
           line: 466
           column: 514
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_32558"
+      unit_id: "normative_32751"
       source_span:
         start:
-          offset: 34659
+          offset: 34852
           line: 468
           column: 1
         end:
-          offset: 35092
+          offset: 35285
           line: 468
           column: 434
     - pointer: "/validation_rules/0"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_55727"
+      unit_id: "normative_57624"
       source_span:
         start:
-          offset: 55822
-          line: 518
+          offset: 57719
+          line: 519
           column: 1
         end:
-          offset: 56048
-          line: 518
+          offset: 57945
+          line: 519
           column: 227
     - pointer: "/validation_rules/1"
       rule_id: "v_class"
       identity_kind: "explicit"
-      unit_id: "normative_55727"
+      unit_id: "normative_57624"
       source_span:
         start:
-          offset: 56049
-          line: 519
+          offset: 57946
+          line: 520
           column: 1
         end:
-          offset: 56323
-          line: 519
+          offset: 58220
+          line: 520
           column: 275
     - pointer: "/validation_rules/2"
       rule_id: "v_dimension"
       identity_kind: "explicit"
-      unit_id: "normative_55727"
+      unit_id: "normative_57624"
       source_span:
         start:
-          offset: 56324
-          line: 520
+          offset: 58221
+          line: 521
           column: 1
         end:
-          offset: 56568
-          line: 520
+          offset: 58465
+          line: 521
           column: 245
     - pointer: "/validation_rules/3"
       rule_id: "v_overlap"
       identity_kind: "explicit"
-      unit_id: "normative_55727"
+      unit_id: "normative_57624"
       source_span:
         start:
-          offset: 56569
-          line: 521
+          offset: 58466
+          line: 522
           column: 1
         end:
-          offset: 56793
-          line: 521
+          offset: 58690
+          line: 522
           column: 225
     - pointer: "/validation_rules/4"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_55727"
+      unit_id: "normative_57624"
       source_span:
         start:
-          offset: 56794
-          line: 522
+          offset: 58691
+          line: 523
           column: 1
         end:
-          offset: 57080
-          line: 522
+          offset: 58977
+          line: 523
           column: 287
     - pointer: "/validation_rules/5"
       rule_id: "v_limits"
       identity_kind: "explicit"
-      unit_id: "normative_55727"
+      unit_id: "normative_57624"
       source_span:
         start:
-          offset: 57081
-          line: 523
+          offset: 58978
+          line: 524
           column: 1
         end:
-          offset: 57360
-          line: 523
+          offset: 59257
+          line: 524
           column: 280
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1372,27 +1386,27 @@ normative_context:
           column: 180
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32558"
+      unit_id: "normative_32751"
       source_span:
         start:
-          offset: 32558
+          offset: 32751
           line: 458
           column: 1
         end:
-          offset: 32598
+          offset: 32791
           line: 458
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55727"
+      unit_id: "normative_57624"
       source_span:
         start:
-          offset: 55727
-          line: 514
+          offset: 57624
+          line: 515
           column: 1
         end:
-          offset: 55749
-          line: 514
+          offset: 57646
+          line: 515
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1401,5 +1415,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6dc6dc672d5cfc04830e72b3a04943ca5f869d726c135dcc2227b7897752137e"
-  generated_content_sha256: "sha256:21f2e6f9c4c67839c2a2a50e3e4b13e27032dc44c9592364edf3d22e25c24ac4"
+    sha256: "sha256:ef02eb20fa5ba076f766237dbc1f4c6446e3613add214e0622cf540689eae05c"
+  generated_content_sha256: "sha256:366c804b7d3b36703de1d4fd501bee5049b1f671efaa760567266079c6e6ac10"

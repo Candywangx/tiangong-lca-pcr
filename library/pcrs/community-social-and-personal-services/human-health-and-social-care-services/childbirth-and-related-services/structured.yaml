@@ -479,7 +479,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_materials
+              collection_protocol_id: cp_materials_support
               source_ids:
                 - ghg-product-2011
             ranges: []
@@ -891,11 +891,23 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "role/scope proof; stage closure; recipient joins; not inferred full delivery"
     - protocol_id: cp_materials
-      process_id: "p_care_p_support"
-      flow_role: "each product/gas exchange"
+      process_id: "p_care"
+      flow_role: "glove; gauze; syringe; needle; cord_clamp; maternity_pad; oxytocin; oxygen; nitrous_input; nitrous_air"
       record_type: "stock, issue and gas records"
       raw_fields: "package/recipient; product/lot/formulation/concentration; n/net unit kg or gross/tare; volume and matched density; unused external stock open/close, receipts/disjoint unused returns/transfers; actual supplied/administered/discarded product; gas temperature/absolute pressure/phase/moisture/composition/density; complete cylinder/pipeline gas opening/closing, returns, recovery/export, verified destruction/retention and actual beneficiary share; raw/attributed/per-reference state"
-      collection_method: "Reconcile batches/actual care and recipient records; derive native product quantities and complete gas balances; source a matching premix dataset separately; no dose or leakage default"
+      collection_method: "Reconcile batches/actual care and recipient records; derive native product quantities and complete gas balances; source a matching premix dataset separately; no dose or leakage default. Use only applicable fields for p_care. Link shared records by source ID and count each quantity once across processes."
+      unit: "native unit"
+      frequency: "each issue/use and complete stock/system period"
+      temporal_coverage: "same actual packages and matched supply period"
+      site_scope: "actual product/gas system and all recipients"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "consumption not purchases; condition/density bridge; disjoint recovery; negative/unexplained residual review"
+    - protocol_id: cp_materials_support
+      process_id: "p_support"
+      flow_role: "hypochlorite"
+      record_type: "stock, issue and gas records"
+      raw_fields: "package/recipient; product/lot/formulation/concentration; n/net unit kg or gross/tare; volume and matched density; unused external stock open/close, receipts/disjoint unused returns/transfers; actual supplied/administered/discarded product; gas temperature/absolute pressure/phase/moisture/composition/density; complete cylinder/pipeline gas opening/closing, returns, recovery/export, verified destruction/retention and actual beneficiary share; raw/attributed/per-reference state"
+      collection_method: "Reconcile batches/actual care and recipient records; derive native product quantities and complete gas balances; source a matching premix dataset separately; no dose or leakage default. Use only applicable fields for p_support. Link shared records by source ID and count each quantity once across processes."
       unit: "native unit"
       frequency: "each issue/use and complete stock/system period"
       temporal_coverage: "same actual packages and matched supply period"
@@ -957,6 +969,7 @@ dataset_production:
       rule: "For a liquid, m_form_kg = V_L × rho_kg_per_L, or V_L = n × v_container_L. For a dry counted product, m_form_kg = n × m_unit_kg; alternatively weigh gross minus tare. Use actual formulation/lot density, fill volume or unit mass with explicit unit conversion and supplier evidence; n and V_L are finite nonnegative and density/unit mass are finite positive. If converting active ingredient, m_active_kg = c × m_form_kg with documented mass fraction 0 <= c <= 1; the inverse m_form_kg = m_active_kg / c requires c > 0 and the same formulation. Volume concentration requires its stated dimensional bridge, not an assumed mass fraction. Exclude container/packaging mass. At the same provider stock boundary, m_consumed = stock_open + receipts_including_transfers_in - stock_close - returns_and_transfers_out; external receipt/dispatch categories are disjoint. It includes administered and discarded formulation: reconcile these components and do not add waste again. Reconstruct from administered plus discarded records only as an alternative complete route, not an added input. All stock/transfer terms use the same formulation kg. Divide the resulting attributable kg by Q once."
       inputs:
         - cp_materials
+        - cp_materials_support
         - n
         - V_L
         - rho_kg_per_L
@@ -1047,6 +1060,7 @@ dataset_production:
       rule: "Read actual finite positive R_native and matching unit, function/quality/capacity and covered stages. Raw/attributed cohort path: multiply supplier vector by A_native/R_native, then divide by Q once. Already per-reference path: multiply by I_native/R_native without another Q. These paths are alternatives. Full lifecycle modules and split manufacture/maintenance/end-of-life are alternatives for the same burden; native service vectors and expanded lifetime-asset vectors are also exclusive. Never assume R=1 or expand a complete service into the same components twice."
       inputs:
         - cp_materials
+        - cp_materials_support
         - cp_support
         - cp_transfer
         - cp_waste
@@ -1100,11 +1114,11 @@ dataset_production:
     - id: dq_native
       applies_to: "all inventory rows"
       requirement: "Occurrence or evidenced absence; native quantities, attribution state, finite positive applicable R/denominators and disjoint scopes; add all actual unlisted exchanges."
-      evidence: "cp_materials; cp_support; cp_transfer; cp_waste; ghg-product-2011"
+      evidence: "cp_materials; cp_materials_support; cp_support; cp_transfer; cp_waste; ghg-product-2011"
     - id: dq_life
       applies_to: "stock, capital and public dataset"
       requirement: "Unused inventory retained, gas balance and complete lifetime history conserved; disclose geography/year, proxies, missing identities and uncertainty; pseudonymous records only."
-      evidence: "cp_materials; cp_support; ghg-product-2011"
+      evidence: "cp_materials; cp_materials_support; cp_support; ghg-product-2011"
 validation_rules:
   - rule_id: validation_rule_1
     applies_to: "foreground_dataset_conformance"
@@ -1145,7 +1159,7 @@ data_sources:
     used_for: "Segregated hazards and actual treatment context; global waste proportions/bed-day rates not used."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e24bce5348e47464b91c1f3a73e9a5701d7d132ed858245a1ef3c379d69c8407"
+  source_sha256: "sha256:4c9fbca2e1df717c82a9e3b8cba0e8b0bc2c64bbff2afd68720d8f1af5b2254f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6924"
@@ -1196,15 +1210,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40670"
+    - unit_id: "normative_40678"
       family: "allocation"
       span:
         start:
-          offset: 40670
+          offset: 40678
           line: 703
           column: 1
         end:
-          offset: 42545
+          offset: 42553
           line: 714
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nDirect recipient-specific material/gas/visit quantities remain direct. Subdivide support meters and tasks first. Only an unallocated common native pool B receives a physical-driver share w_j/W: weights are finite nonnegative, W = sum(w_j) finite positive, and all users/periods, including outside services, standby, failed attempts and losses, reconcile to B. Use demonstrated load/time, measured washing mass/cycle, care-space area-time, actual equipment utilization or disjoint route measures; do not default to equal births, infant count or revenue. An already attributed total is not allocated again. Economic allocation is a disclosed sensitivity only when no defensible physical relation can be established (`ghg-product-2011`).\n\nMother and newborn are service recipients, not automatically two co-products. Keep actual direct ledgers and shared pools disjoint; multiple births and a receiving-provider episode never create duplicate full-package outputs. Stage-specific packages and different durations/needs/outcomes remain separate; any composition model reports its weights and component inventories rather than asserting comparable clinical function. Asset/reusable manufacture, maintenance and end-of-life follow actual or evidenced lifetime service and all-user cumulative histories, including readiness and early retirement.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_state | all quantities | Preserve raw/attributed/per-reference states; allocate only raw common pools and normalize cohort totals once. | ghg-product-2011 |\n| a_recipients | mother/newborn and cross-provider contributions | Actual duties and supplied components determine recipient and stage attribution; no duplicate full mother/newborn/receiving outputs. | who-midwifery-2024; who-maternal-2016; ghg-product-2011 |\n\n"
@@ -1224,11 +1238,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40670
+              offset: 40678
               line: 703
               column: 1
             end:
-              offset: 40710
+              offset: 40718
               line: 703
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1244,16 +1258,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_62410"
+    - unit_id: "normative_63860"
       family: "validation"
       span:
         start:
-          offset: 62410
-          line: 755
+          offset: 63860
+          line: 756
           column: 1
         end:
-          offset: 63598
-          line: 761
+          offset: 65048
+          line: 762
           column: 1
       markdown: "## 9. Validation Rules\n\nRequire one unique care_output and matching stage/recipient scope, all qualifiers and finite positive Q. Check complete delivery versus planned/partial/failed stages and keep actual adverse outcomes/resources. Require actual qualified role/function rather than deciding by location. Check maternal/newborn direct/shared ledgers, recipient-specific referral and actual receiving scope; unresolved included receiving care is incomplete.\n\nVerify one atomic exchange per card, actual external-batch consumption, matched formulation/gas conditions, correct raw/attributed/per-reference state, unallocated-only physical shares and one-time normalization. Native supplier R/function/unit/stages must match; complete service/lifetime modules and expanded components cannot duplicate. Check whole-life history, voice/energy, actual visits, complete gas balance and actual waste routes. All unverified identities and missing applicable data remain explicit. A mechanical pass is not clinical permission, safe-setting advice, scientific review or methodology approval. Sources: `un-cpc-2025`; `ghg-product-2011`; `who-midwifery-2024`; `who-maternal-2016`; `who-waste-2024`.\n\n"
       headings:
@@ -1272,12 +1286,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 62410
-              line: 755
+              offset: 63860
+              line: 756
               column: 1
             end:
-              offset: 62432
-              line: 755
+              offset: 63882
+              line: 756
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1387,80 +1401,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_40670"
+      unit_id: "normative_40678"
       source_span:
         start:
-          offset: 40712
+          offset: 40720
           line: 705
           column: 1
         end:
-          offset: 41446
+          offset: 41454
           line: 705
           column: 735
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_40670"
+      unit_id: "normative_40678"
       source_span:
         start:
-          offset: 41448
+          offset: 41456
           line: 707
           column: 1
         end:
-          offset: 42050
+          offset: 42058
           line: 707
           column: 603
     - pointer: "/allocation_rules/2"
       rule_id: "a_state"
       identity_kind: "explicit"
-      unit_id: "normative_40670"
+      unit_id: "normative_40678"
       source_span:
         start:
-          offset: 42123
+          offset: 42131
           line: 711
           column: 1
         end:
-          offset: 42283
+          offset: 42291
           line: 711
           column: 161
     - pointer: "/allocation_rules/3"
       rule_id: "a_recipients"
       identity_kind: "explicit"
-      unit_id: "normative_40670"
+      unit_id: "normative_40678"
       source_span:
         start:
-          offset: 42284
+          offset: 42292
           line: 712
           column: 1
         end:
-          offset: 42543
+          offset: 42551
           line: 712
           column: 260
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62410"
+      unit_id: "normative_63860"
       source_span:
         start:
-          offset: 62434
-          line: 757
+          offset: 63884
+          line: 758
           column: 1
         end:
-          offset: 62868
-          line: 757
+          offset: 64318
+          line: 758
           column: 435
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62410"
+      unit_id: "normative_63860"
       source_span:
         start:
-          offset: 62870
-          line: 759
+          offset: 64320
+          line: 760
           column: 1
         end:
-          offset: 63596
-          line: 759
+          offset: 65046
+          line: 760
           column: 727
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1573,75 +1587,75 @@ normative_context:
           column: 188
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40670"
+      unit_id: "normative_40678"
       source_span:
         start:
-          offset: 40670
+          offset: 40678
           line: 703
           column: 1
         end:
-          offset: 40710
+          offset: 40718
           line: 703
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_40670"
+      unit_id: "normative_40678"
       source_span:
         start:
-          offset: 40712
+          offset: 40720
           line: 705
           column: 1
         end:
-          offset: 41446
+          offset: 41454
           line: 705
           column: 735
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_40670"
+      unit_id: "normative_40678"
       source_span:
         start:
-          offset: 41448
+          offset: 41456
           line: 707
           column: 1
         end:
-          offset: 42050
+          offset: 42058
           line: 707
           column: 603
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_40670"
+      unit_id: "normative_40678"
       source_span:
         start:
-          offset: 42123
+          offset: 42131
           line: 711
           column: 1
         end:
-          offset: 42283
+          offset: 42291
           line: 711
           column: 161
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_40670"
+      unit_id: "normative_40678"
       source_span:
         start:
-          offset: 42284
+          offset: 42292
           line: 712
           column: 1
         end:
-          offset: 42543
+          offset: 42551
           line: 712
           column: 260
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_62410"
+      unit_id: "normative_63860"
       source_span:
         start:
-          offset: 62410
-          line: 755
+          offset: 63860
+          line: 756
           column: 1
         end:
-          offset: 62432
-          line: 755
+          offset: 63882
+          line: 756
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1650,5 +1664,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e24bce5348e47464b91c1f3a73e9a5701d7d132ed858245a1ef3c379d69c8407"
-  generated_content_sha256: "sha256:8df06cfebfd52202c290da8697ffbe5c6be0f33ceb13bda8bf110fa04227091d"
+    sha256: "sha256:4c9fbca2e1df717c82a9e3b8cba0e8b0bc2c64bbff2afd68720d8f1af5b2254f"
+  generated_content_sha256: "sha256:b52537d342d64c8cabe5d25d6b9fd4c97b7bae69522a14e6ee73bc38d2db445d"

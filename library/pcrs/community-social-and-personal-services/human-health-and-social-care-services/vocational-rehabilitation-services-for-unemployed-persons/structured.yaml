@@ -251,7 +251,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_services
+              collection_protocol_id: cp_services_digital
               source_ids:
                 - ghg-product-2011
                 - eu-integrated-support-2016
@@ -261,7 +261,7 @@ process_inventory:
           name: "Hosted participant-record data-storage service"
           flow_type: "product"
           property_unit: "Data volume-time / GB h"
-          description: "Actual retained case records with supplier byte/replica/retention conventions; compute, network transfer and local equipment/power are separate unless explicitly inside the complete module."
+          description: "Actual retained case records with supplier byte/replica/retention conventions; compute, network transfer and local equipment/power are separate unless explicitly inside the complete module. Report decimal GB in inventory and keep supplier-native quantities separate under calc_digital."
           amount:
             expression: "Actual attributable native cohort quantity / Q; Actual retained case records with supplier byte/replica/retention conventions; compute, network transfer and local equipment/power are separate unless explicitly inside the complete module."
             value_mode: "calculated_value"
@@ -271,7 +271,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_services
+              collection_protocol_id: cp_services_digital
               source_ids:
                 - ghg-product-2011
                 - eu-integrated-support-2016
@@ -306,7 +306,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_services
+              collection_protocol_id: cp_services_support
               source_ids:
                 - ghg-product-2011
                 - eu-integrated-support-2016
@@ -547,11 +547,23 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "gross-issue/net-use/return closure; future stock retained"
     - protocol_id: cp_practice
-      process_id: "p_rehab_p_waste"
+      process_id: "p_rehab"
       flow_role: "conditional actual practical-material/goods route"
       record_type: "physical-stock/production/fate ledger"
       raw_fields: "specific material/good/waste ID/native unit/state/moisture/composition; all-site opening/receipts/closing/gross issues/unused internal returns/participant-held future stock/disjoint unused external returns-transfers; WIP opening-closing, actual goods count/same-configuration net kg/waste-releases/other added materials; actual use-sale-gift-disposal/acceptance/fate; separate social-service-production stages/all-user burden-allocation evidence; opening/closing unused stock and WIP are disjoint physical states/scopes, internal returns appear once in all-site unused stock and future-unit WIP responsibility is separately identified"
-      collection_method: "Activate only actual routes with each specific exchange card; reconcile unallocated physical balance and separate allocated service-burden derivative, not gross issue/goods count as service Q"
+      collection_method: "Activate only actual routes with each specific exchange card; reconcile unallocated physical balance and separate allocated service-burden derivative, not gross issue/goods count as service Q. Use only applicable fields for p_rehab. Link shared records by source ID and count each quantity once across processes."
+      unit: "native material/goods unit; kg"
+      frequency: "each actual practical batch/stock period"
+      temporal_coverage: "actual practical responsibility period"
+      site_scope: "all material custody sites/beneficiary functions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "physical quantities distinct from burden shares; absent-goods route evidenced"
+    - protocol_id: cp_practice_waste
+      process_id: "p_waste"
+      flow_role: "conditional actual practical-material/goods route"
+      record_type: "physical-stock/production/fate ledger"
+      raw_fields: "specific material/good/waste ID/native unit/state/moisture/composition; all-site opening/receipts/closing/gross issues/unused internal returns/participant-held future stock/disjoint unused external returns-transfers; WIP opening-closing, actual goods count/same-configuration net kg/waste-releases/other added materials; actual use-sale-gift-disposal/acceptance/fate; separate social-service-production stages/all-user burden-allocation evidence; opening/closing unused stock and WIP are disjoint physical states/scopes, internal returns appear once in all-site unused stock and future-unit WIP responsibility is separately identified"
+      collection_method: "Activate only actual routes with each specific exchange card; reconcile unallocated physical balance and separate allocated service-burden derivative, not gross issue/goods count as service Q. Use only applicable fields for p_waste. Link shared records by source ID and count each quantity once across processes."
       unit: "native material/goods unit; kg"
       frequency: "each actual practical batch/stock period"
       temporal_coverage: "actual practical responsibility period"
@@ -559,11 +571,35 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "physical quantities distinct from burden shares; absent-goods route evidenced"
     - protocol_id: cp_assets
-      process_id: "p_rehab_p_digital_p_support"
-      flow_role: "each actual device/asset"
+      process_id: "p_rehab"
+      flow_role: "laptop"
       record_type: "physical provenance/whole-life ledger"
       raw_fields: "device ID/configuration/physical purchase-borrow-rental-donation-transfer/in-use/retirement; laptop-specific architecture/battery-charger coverage/charge links; actual supplier R/unit/function/capacity/manufacture-maintenance-end-of-life; measured unit net kg/same-unit service-readiness h or cycles cohort-lifetime driver, all-prior-owner-user-period allocated/remaining shares/early-retirement scenario; terminal measured dry-net mass/composition/fate or supported scenario/same-lifetime disposal shares"
-      collection_method: "Verify each actual device/history, no universal battery or manufacture reset on transfer; native equipment-service versus expanded life and full versus split lifecycle paths exclusive"
+      collection_method: "Verify each actual device/history, no universal battery or manufacture reset on transfer; native equipment-service versus expanded life and full versus split lifecycle paths exclusive. Use only applicable fields for p_rehab. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; native driver"
+      frequency: "each asset event/allocation period"
+      temporal_coverage: "whole life or disclosed forecast scenario"
+      site_scope: "all owners/users/periods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "finite positive life/R; full history/remaining closure"
+    - protocol_id: cp_assets_digital
+      process_id: "p_digital"
+      flow_role: "asset use and shared lifetime drivers in p_digital"
+      record_type: "physical provenance/whole-life ledger"
+      raw_fields: "device ID/configuration/physical purchase-borrow-rental-donation-transfer/in-use/retirement; laptop-specific architecture/battery-charger coverage/charge links; actual supplier R/unit/function/capacity/manufacture-maintenance-end-of-life; measured unit net kg/same-unit service-readiness h or cycles cohort-lifetime driver, all-prior-owner-user-period allocated/remaining shares/early-retirement scenario; terminal measured dry-net mass/composition/fate or supported scenario/same-lifetime disposal shares"
+      collection_method: "Verify each actual device/history, no universal battery or manufacture reset on transfer; native equipment-service versus expanded life and full versus split lifecycle paths exclusive. Use only applicable fields for p_digital. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; native driver"
+      frequency: "each asset event/allocation period"
+      temporal_coverage: "whole life or disclosed forecast scenario"
+      site_scope: "all owners/users/periods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "finite positive life/R; full history/remaining closure"
+    - protocol_id: cp_assets_support
+      process_id: "p_support"
+      flow_role: "asset use and shared lifetime drivers in p_support"
+      record_type: "physical provenance/whole-life ledger"
+      raw_fields: "device ID/configuration/physical purchase-borrow-rental-donation-transfer/in-use/retirement; laptop-specific architecture/battery-charger coverage/charge links; actual supplier R/unit/function/capacity/manufacture-maintenance-end-of-life; measured unit net kg/same-unit service-readiness h or cycles cohort-lifetime driver, all-prior-owner-user-period allocated/remaining shares/early-retirement scenario; terminal measured dry-net mass/composition/fate or supported scenario/same-lifetime disposal shares"
+      collection_method: "Verify each actual device/history, no universal battery or manufacture reset on transfer; native equipment-service versus expanded life and full versus split lifecycle paths exclusive. Use only applicable fields for p_support. Link shared records by source ID and count each quantity once across processes."
       unit: "Item(s); kg; native driver"
       frequency: "each asset event/allocation period"
       temporal_coverage: "whole life or disclosed forecast scenario"
@@ -571,11 +607,35 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "finite positive life/R; full history/remaining closure"
     - protocol_id: cp_services
-      process_id: "p_rehab_p_digital_p_support"
-      flow_role: "assessment/communication/storage/transport native services"
+      process_id: "p_rehab"
+      flow_role: "assessment"
       record_type: "actual delivery/supplier records"
-      raw_fields: "each service actual R/unit/function/quality/extent/capacity/covered stages; assessment accepted counts/stages/duration; call carrier IDs/actual connected seconds/group beneficiaries; storage interval bytes/start-end seconds/bytes_per_GB/replica-compression billing/retention tails; transport actual leg mode/km/passenger load-vehicle count/h/empty-return-wait/responsibility; raw-attributed-per-reference quantity state"
-      collection_method: "Match actual quantity/R to each service’s own native definition, not one contact/call as complete service and no repeated carrier legs/module internal resources"
+      raw_fields: "each service actual R/unit/function/quality/extent/capacity/covered stages; assessment accepted counts/stages/duration; raw-attributed-per-reference quantity state"
+      collection_method: "Match actual quantity/R to each service’s own native definition, not one contact/call as complete service and no repeated carrier legs/module internal resources. Use only applicable fields for p_rehab. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); s; min; GB h; native transport unit"
+      frequency: "each delivery/retention interval"
+      temporal_coverage: "actual stages/bounded support tails"
+      site_scope: "all participant/staff/collaborator/supplier users"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "positive finite matching-function R; no duplicate module expansion"
+    - protocol_id: cp_services_digital
+      process_id: "p_digital"
+      flow_role: "voice; storage"
+      record_type: "actual delivery/supplier records"
+      raw_fields: "each service actual R/unit/function/quality/extent/capacity/covered stages; call carrier IDs/actual connected seconds/group beneficiaries; storage interval bytes/start-end seconds/bytes_per_native_unit/replica-compression billing/retention tails; raw-attributed-per-reference quantity state. Original byte log, decimal GB and separate supplier-native units, byte factors and time basis."
+      collection_method: "Match actual quantity/R to each service’s own native definition, not one contact/call as complete service and no repeated carrier legs/module internal resources. Use only applicable fields for p_digital. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); s; min; GB h; native transport unit"
+      frequency: "each delivery/retention interval"
+      temporal_coverage: "actual stages/bounded support tails"
+      site_scope: "all participant/staff/collaborator/supplier users"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "positive finite matching-function R; no duplicate module expansion"
+    - protocol_id: cp_services_support
+      process_id: "p_support"
+      flow_role: "transport"
+      record_type: "actual delivery/supplier records"
+      raw_fields: "each service actual R/unit/function/quality/extent/capacity/covered stages; transport actual leg mode/km/passenger load-vehicle count/h/empty-return-wait/responsibility; raw-attributed-per-reference quantity state"
+      collection_method: "Match actual quantity/R to each service’s own native definition, not one contact/call as complete service and no repeated carrier legs/module internal resources. Use only applicable fields for p_support. Link shared records by source ID and count each quantity once across processes."
       unit: "Item(s); s; min; GB h; native transport unit"
       frequency: "each delivery/retention interval"
       temporal_coverage: "actual stages/bounded support tails"
@@ -655,6 +715,7 @@ dataset_production:
       rule: "Within each identical material/state/native unit, net consumption = all unused opening + external receipts - all unused closing - disjoint unused external returns/transfers. Closing includes returned/activity-site/participant-held future stock; internal issues/returns are not new purchases. Gross issues minus unused returns/retention/transfers provide a subsidiary bridge reconciled to the whole-boundary stock without repeated deductions. Net=gross-tare; goods kg=measured count×evidenced same-configuration net kg/item. Opening WIP+actual net inputs=closing WIP+goods+waste/releases/fates, requiring same material/moisture/composition and actual added-material/transformation bridges, not unit yield. Record physical quantities/use-sale-gift-disposal separately; subdivide joint burdens then use evidenced physical relations, sharing resource-burden pools once only. Allocated service burdens are not an unallocated mass balance and goods have no automatic avoided burden. Unused stock and WIP must not overlap, and the net-input balance above has no second internal reusable-return term on its right. Bounded algebra check only: with no opening/closing unused activity-site stock, gross issue I and internal unused return R give net withdrawal C=I-R; opening WIP+C=closing WIP+goods+waste/releases, without R added again. When activity-site opening/closing unused stock exists, reconcile it through the all-site stock bridge rather than omit it. Future-unit WIP responsibility is not automatically all assigned to current delivered Q."
       inputs:
         - cp_practice
+        - cp_practice_waste
         - cp_materials
         - "gross issues"
         - "unused returns/retention"
@@ -670,6 +731,8 @@ dataset_production:
       rule: "For asset j, f_j, cohort=u_j, cohort/u_j, lifetime with identical driver definition/unit and finite positive life; manufacture-equivalent items=f_j, cohort×1 physical asset, not assumed R=1. kg references need measured same-configuration net kg/item; native equipment-service-hour R excludes expanded lifecycle vectors. Borrow/lease/donation/transfer retains all-prior-owner-user-period allocated/remaining shares; separate physical purchases/in-use/retirement from equivalents. Cumulative≤1, allocated+remaining conserved, complete actual life including readiness/idle/early retirement closes to1. Unknown actual end-of-life needs a supported disclosed scenario reconciled with history later. For split disposal first add specific waste rows: A_disposal_cohort, r_kg=sum_j(f_j, cohort×m_terminal_j, r, drynet_kg), same manufacture share and evidenced terminal dry-net mass/composition/fate. A is already attributed, no further share/full current retirement added, then actual R and sole/Q. Full-lifecycle/rental end-of-life excludes split disposal. Zero-use loss/retirement directly assigns one evidenced physical manufacture/end-of-life responsibility without zero-life division or invented mass/life."
       inputs:
         - cp_assets
+        - cp_assets_digital
+        - cp_assets_support
         - cp_waste
         - "same-unit driver/history/remaining shares"
         - "terminal mass/fate"
@@ -756,17 +819,21 @@ dataset_production:
       rule: "Actual finite positive R_native must match native unit AND function/stage, need-quality/extent-duration/channel-capacity/covered lifecycle. Assessment counts, call minutes, vehicle/passenger-km and service units are not equivalent by similar dimension. Cohort path: supplier vector×A_native/R_native then /Q once; already per-reference path: vector×I_native/R_native without another /Q; exclusive. Transport native quantities use actual same-leg d_km×real passenger/vehicle count or measured hours/responsibility, preserving empty-return/wait without occupancy defaults. Full purchased versus repeated own stages and native asset-service versus lifecycle expansion are exclusive."
       inputs:
         - cp_services
+        - cp_services_digital
+        - cp_services_support
         - cp_episode
         - cp_assets
+        - cp_assets_digital
+        - cp_assets_support
         - "actual native R/function/stages"
       output: "semantic/native supplier multiplier"
       source_ids:
         - ghg-product-2011
     - id: calc_digital
       applies_to: "storage"
-      rule: "GB h=sum(bytes_k/bytes_per_GB×elapsed_seconds_k/3600), segmented at actual stored-volume changes. bytes_per_GB is finite positive and data/time finite nonnegative. Actual replica/compression/metadata/retention convention matches finite positive supplier R_GBh; do not multiply replicas already included. Retention tails are explicit/bounded, unit counts do not imply record sizes; scale native quantity under quantity-state/actual-R controls and normalize once."
+      rule: "Inventory GB h = sum((bytes_k / 1000000000) × elapsed_seconds_k / 3600). Split at every change of stored bytes, configuration or responsibility. Require finite nonnegative bytes and elapsed time. Match logical or physical storage, compression, metadata and replication to the supplier boundary. Count bundled replicas once. Keep bounded retention beyond completion and actual deletion evidence. Never infer bytes from service counts. Inventory uses decimal GB (1 GB = 1000000000 bytes). For each supplier, reconstruct the same segments from original bytes using its evidenced positive bytes per native unit (1 GiB = 1073741824 bytes) and matching time basis. Divide only native demand by the matching finite positive native reference R. Never label GiB as GB or sum both representations. Attribute once and divide only cohort quantities by Q once."
       inputs:
-        - cp_services
+        - cp_services_digital
         - "byte/time intervals"
         - convention
         - "replica/retention"
@@ -778,7 +845,7 @@ dataset_production:
       applies_to: "voice"
       rule: "Minutes=sum(unique_actual_connected_seconds)/60. A group call on one carrier is not multiplied by persons; count distinct actual carrier legs once within supplier scope. Use finite nonnegative seconds/finite positive matching R_min, actual beneficiary attribution then native q/R/sole/Q; already per-reference quantities are not divided again. Minutes do not imply device energy/video bytes/employment success."
       inputs:
-        - cp_services
+        - cp_services_digital
         - "actual carrier/seconds"
         - "native R"
       output: "min per reference flow/supplier multiplier"
@@ -790,7 +857,10 @@ dataset_production:
       inputs:
         - cp_waste
         - cp_practice
+        - cp_practice_waste
         - cp_assets
+        - cp_assets_digital
+        - cp_assets_support
         - "net weights"
         - "actual flow/time"
         - fate
@@ -810,11 +880,11 @@ dataset_production:
     - id: dq_physical
       applies_to: "materials/practice/assets"
       requirement: "All-site unused stock/gross issue/net consumption/returns and physical goods distinct from burden allocation; borrowed history/remaining/same-life end-of-life conserved."
-      evidence: "cp_materials; cp_practice; cp_assets; cp_waste"
+      evidence: "cp_materials; cp_practice; cp_practice_waste; cp_assets; cp_assets_digital; cp_assets_support; cp_waste"
     - id: dq_native
       applies_to: "all suppliers/support"
       requirement: "Evidence positive actual R/unit/function/scope, each device architecture/charge state, all-user preparation/vacancy, quantity-state/single normalization."
-      evidence: "cp_services; cp_facility; cp_cooling"
+      evidence: "cp_services; cp_services_digital; cp_services_support; cp_facility; cp_cooling"
     - id: dq_disclosure
       applies_to: "applied dataset"
       requirement: "Restrict sensitive unemployment/health/case evidence; add every actual omitted row, missing identity/applicable quantity reviewed not zero."
@@ -855,7 +925,7 @@ data_sources:
     used_for: "Stored/acquisition/disbursement/nominal-capacity balance context; actual-installed/external-batch controls authored without default leakage/GWP."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e7c5fa5724dce46be9e2f29d4aa1e8299379e72f1274a30aee691390d70e42a9"
+  source_sha256: "sha256:05e35204cb96e3c0251470c7de6c036f288ea634d07d9f65cc6ff4da70b1809f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7583"
@@ -906,15 +976,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28180"
+    - unit_id: "normative_28300"
       family: "allocation"
       span:
         start:
-          offset: 28180
+          offset: 28300
           line: 421
           column: 1
         end:
-          offset: 29670
+          offset: 29790
           line: 427
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nDirectly assign actual tasks/stages and subdivide assessment/support, actual teaching, goods production and facility meters wherever possible. Only unallocated native resource pool B receives A_j=B×w_j/W with finite positive W=sum(w_j) and finite nonnegative weights; already attributed amounts are not shared again. Validate case workload/actual group service, device use-readiness, space-time or actual transport-load relationships separately and close all users/stages. Do not give each participant a whole group session’s resource. Retain preparation/failure/cancellation/vacancy/bounded follow-up by actual responsibility rather than allocate only to successes.\n\nActual practical goods and social services do not share dimension/function. Preserve the unallocated joint process’s complete physical stock/input/WIP/goods/waste ledger and first subdivide genuinely separate production/assistance stages. Unavoidable joint burdens require an evidenced underlying physical relationship. Physical output quantities are not multiplied by burden shares; an allocated service-burden derivative must not be mixed with full physical outputs and claimed as the same physical balance. Goods/gifts/waste fates create no automatic substitution credit and employment or benefit money is not environmental output. If physical relationships cannot be established, economic allocation is a disclosed sensitivity without a universal ratio (`ghg-product-2011`).\n\n"
@@ -934,11 +1004,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28180
+              offset: 28300
               line: 421
               column: 1
             end:
-              offset: 28220
+              offset: 28340
               line: 421
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -954,16 +1024,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56681"
+    - unit_id: "normative_63019"
       family: "validation"
       span:
         start:
-          offset: 56681
-          line: 473
+          offset: 63019
+          line: 478
           column: 1
         end:
-          offset: 57947
-          line: 479
+          offset: 64285
+          line: 484
           column: 1
       markdown: "## 9. Validation Rules\n\nRequire one rehab_output and finite positive Q with matching function/task-phase/extent/quality/channel/duration definition. Verify social-assistance predominance rather than education/recruitment/welfare function; unemployment status alone is insufficient. Close actual delivery/group benefit/preparation/no-show/failure/withdrawal/bounded-follow-up responsibility without denominator/credit/resource deletion from employment/completion/attendance rates.\n\nVerify all stocks/gross issues/unused returns/future retention, practical-goods/WIP/fates and distinct burden allocation; each actual exchange needs a concrete row. Match actual native R/module scope, one all-user share for unallocated pools only and sole/Q for cohort quantities. Full-versus-split, own-versus-purchased and native asset-service-versus-lifecycle paths are exclusive. Evidence old-asset history/remaining/same-share terminal dry-net disposal, device architecture/charging-meter non-duplication, fuel calorific and refrigerant balance. Retain missing applicable quantities/identities for review, not zero. Check is not employment/benefit/clinical/legal/scientific approval. Sources: `un-cpc-2025`; `eu-integrated-support-2016`; `ghg-product-2011`; `epa-fugitive-2020`.\n\n"
       headings:
@@ -982,12 +1052,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56681
-              line: 473
+              offset: 63019
+              line: 478
               column: 1
             end:
-              offset: 56703
-              line: 473
+              offset: 63041
+              line: 478
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1058,54 +1128,54 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_28180"
+      unit_id: "normative_28300"
       source_span:
         start:
-          offset: 28222
+          offset: 28342
           line: 423
           column: 1
         end:
-          offset: 28888
+          offset: 29008
           line: 423
           column: 667
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_28180"
+      unit_id: "normative_28300"
       source_span:
         start:
-          offset: 28890
+          offset: 29010
           line: 425
           column: 1
         end:
-          offset: 29668
+          offset: 29788
           line: 425
           column: 779
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_56681"
+      unit_id: "normative_63019"
       source_span:
         start:
-          offset: 56705
-          line: 475
+          offset: 63043
+          line: 480
           column: 1
         end:
-          offset: 57160
-          line: 475
+          offset: 63498
+          line: 480
           column: 456
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_56681"
+      unit_id: "normative_63019"
       source_span:
         start:
-          offset: 57162
-          line: 477
+          offset: 63500
+          line: 482
           column: 1
         end:
-          offset: 57945
-          line: 477
+          offset: 64283
+          line: 482
           column: 784
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1134,27 +1204,27 @@ normative_context:
           column: 220
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28180"
+      unit_id: "normative_28300"
       source_span:
         start:
-          offset: 28180
+          offset: 28300
           line: 421
           column: 1
         end:
-          offset: 28220
+          offset: 28340
           line: 421
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56681"
+      unit_id: "normative_63019"
       source_span:
         start:
-          offset: 56681
-          line: 473
+          offset: 63019
+          line: 478
           column: 1
         end:
-          offset: 56703
-          line: 473
+          offset: 63041
+          line: 478
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1163,5 +1233,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e7c5fa5724dce46be9e2f29d4aa1e8299379e72f1274a30aee691390d70e42a9"
-  generated_content_sha256: "sha256:e80d483fdfc7ea2724f76d1f766ed148dd52b14633c9a1a65b64d6063fcb3804"
+    sha256: "sha256:05e35204cb96e3c0251470c7de6c036f288ea634d07d9f65cc6ff4da70b1809f"
+  generated_content_sha256: "sha256:6d74b6bfb040dcefc52d2a8fd92a078a97aff5f1bf609ce00f553fe4d4050d87"

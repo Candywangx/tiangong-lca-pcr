@@ -508,7 +508,7 @@ process_inventory:
           name: "IP data transmission service"
           flow_type: "product"
           property_unit: "Data volume / GB"
-          description: "When event traffic occurs; record actual bytes and supplier GB convention, network boundary and reference; no universal energy-per-GB assumption."
+          description: "When event traffic occurs; record actual bytes and supplier GB convention, network boundary and reference; no universal energy-per-GB assumption. Report decimal GB in inventory and keep supplier-native quantities separate under calc_digital."
           amount:
             expression: "Actual disjoint native quantity for full declared events/support period / Q; When event traffic occurs; record actual bytes and supplier GB convention, network boundary and reference; no universal energy-per-GB assumption."
             value_mode: "calculated_value"
@@ -568,7 +568,7 @@ process_inventory:
           name: "Digital medical-record storage service"
           flow_type: "product"
           property_unit: "Storage service / GB month"
-          description: "When record retention is service-attributable; record stored bytes and duration, redundancy and supplier month convention; include declared retention tail."
+          description: "When record retention is service-attributable; record stored bytes and duration, redundancy and supplier month convention; include declared retention tail. Report decimal GB in inventory and keep supplier-native quantities separate under calc_digital."
           amount:
             expression: "Actual disjoint native quantity for full declared events/support period / Q; When record retention is service-attributable; record stored bytes and duration, redundancy and supplier month convention; include declared retention tail."
             value_mode: "calculated_value"
@@ -1230,7 +1230,7 @@ dataset_production:
       process_id: "p_digital"
       flow_role: "connectivity, compute, storage and endpoints"
       record_type: "session/meter/supplier/asset records"
-      raw_fields: "event/session IDs; provider/patient endpoint; connected seconds; actual bytes; GB convention; vCPU-seconds; stored bytes×time; retention/redun­dancy; supplier month seconds/R/native scope; measured AC supply W/seconds or Wh and measurement point; DC/battery readings tagged separately; matched recharge, charging losses and charge-stock changes if used; device ID, lifetime driver, readiness, stock/retirement and cumulative share"
+      raw_fields: "event/session IDs; provider/patient endpoint; connected seconds; actual bytes; GB convention; vCPU-seconds; stored bytes×time; retention/redun­dancy; supplier month seconds/R/native scope; measured AC supply W/seconds or Wh and measurement point; DC/battery readings tagged separately; matched recharge, charging losses and charge-stock changes if used; device ID, lifetime driver, readiness, stock/retirement and cumulative share. Original byte log, decimal GB and separate supplier-native units, byte factors and time basis."
       collection_method: "Join actual clinical workflow to network/hosting logs and endpoint measurements; reconcile native supplier boundaries and disjoint own assets/power; protect patient identifiers"
       unit: "native unit"
       frequency: "each session; meter interval; retention period"
@@ -1439,7 +1439,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_digital
       applies_to: "endpoint_electricity; network_data; voice_call; cloud_compute; cloud_storage"
-      rule: "Endpoint E_MJ = measured_AC_supply_W × active_or_assigned_ready_seconds / 1000000, or measured_AC_supply_Wh / 1000 × 3.6; do not add both routes. This formula applies at the verified AC supply point. Device/battery DC energy is not the same exchange: require actual attributable AC recharge measurement or a separately evidenced charging-loss/stock-change bridge; an unknown bridge remains a gap, not zero or assumed loss-free charging. Voice minutes = connected_seconds / 60. Data GB = actual_bytes / bytes_per_supplier_GB. Compute vCPU h = sum(vCPU × seconds) / 3600. Storage GB month = sum_interval[stored_GB_interval × interval_seconds / seconds_in_applicable_supplier_month]. Split intervals at storage-volume changes and supplier billing-month boundaries. Use a fixed denominator only when the supplier defines a fixed month, including declared retention and redundancy once. All quantities are finite nonnegative; GB/month conventions and supplier R are finite positive and explicit. Match native supplier boundary before scaling, allocate only actual attributable use, then divide by Q once; no assumed W per endpoint or kWh per GB."
+      rule: "Endpoint E_MJ = measured_AC_supply_W × active_or_assigned_ready_seconds / 1000000, or measured_AC_supply_Wh / 1000 × 3.6; do not add both routes. This formula applies at the verified AC supply point. Device/battery DC energy is not the same exchange: require actual attributable AC recharge measurement or a separately evidenced charging-loss/stock-change bridge; an unknown bridge remains a gap, not zero or assumed loss-free charging. Voice minutes = connected_seconds / 60. Data GB = actual_bytes / 1000000000. Compute vCPU h = sum(vCPU × seconds) / 3600. Storage GB month = sum_interval[(stored_bytes_interval / 1000000000) × interval_seconds / seconds_in_applicable_supplier_month]. Split intervals at storage-volume changes and supplier billing-month boundaries. Use a fixed denominator only when the supplier defines a fixed month, including declared retention and redundancy once. All quantities are finite nonnegative; GB/month conventions and supplier R are finite positive and explicit. Match native supplier boundary before scaling, allocate only actual attributable use, then divide by Q once; no assumed W per endpoint or kWh per GB. Inventory uses decimal GB (1 GB = 1000000000 bytes). For each supplier, reconstruct the same segments from original bytes using its evidenced positive bytes per native unit (1 GiB = 1073741824 bytes) and matching time basis. Divide only native demand by the matching finite positive native reference R. Never label GiB as GB or sum both representations."
       inputs:
         - cp_digital
         - "measured power/time"
@@ -1527,7 +1527,7 @@ data_sources:
     used_for: "Hazard segregation and actual treatment context; global proportions and bed-day averages are not used as primary-care defaults."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6e30d2c973a1fcb086d4eded337a9c28a181ebba3b7d6f947a58dfe52e8446e0"
+  source_sha256: "sha256:4ee75eb006a335865b451d3d552941144f04ce471eddafdd0c253458a4c3739a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6633"
@@ -1578,15 +1578,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55026"
+    - unit_id: "normative_55218"
       family: "allocation"
       span:
         start:
-          offset: 55026
+          offset: 55218
           line: 967
           column: 1
         end:
-          offset: 56911
+          offset: 57103
           line: 978
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nDirectly assign event-specific supplied products, tests, digital transactions and actual visit legs. Subdivide clinical rooms, endpoints and support meters where possible. A complete shared pool B is one native exchange quantity in one stated unit; A_j = B × w_j / W with finite nonnegative w_j and finite W = sum(w_j) > 0. All beneficiary shares, including other services, failed/cancelled work, standby and losses, reconcile to the complete pool. Validate a physical relation for each driver: measured load/time for power, actual network traffic or validated platform workload for communications, room area-time for premises, measured use for consumables and actual disjoint legs/load for travel. A visit count or provider revenue is not automatically a physical driver (`ghg-product-2011`).\n\nCapital and reusable items use the same-unit evidenced lifetime driver and cumulative fractions, not one new device or vehicle per contact. Shared physician/patient endpoints and hybrid service components are assigned once. Readiness, rework and actual failed attempts retain a responsible beneficiary. Economic allocation is a disclosed sensitivity only when a defensible physical relation cannot be established. Do not award avoided travel/clinical-service credits without a separately evidenced equivalent counterfactual.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_pool | all shared pools | Prefer direct assignment/subdivision, then demonstrated physical drivers with positive complete denominators and all-recipient conservation. | ghg-product-2011 |\n| a_channels | hybrid contributions | A clinical function and its digital/physical adjuncts form one declared output; do not double count supplier scopes or presume cross-channel clinical equivalence. | un-cpc-2025; who-telemedicine-2022; ghg-product-2011 |\n\n"
@@ -1606,11 +1606,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55026
+              offset: 55218
               line: 967
               column: 1
             end:
-              offset: 55066
+              offset: 55258
               line: 967
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1626,15 +1626,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_81034"
+    - unit_id: "normative_81683"
       family: "validation"
       span:
         start:
-          offset: 81034
+          offset: 81683
           line: 1022
           column: 1
         end:
-          offset: 82350
+          offset: 82999
           line: 1028
           column: 1
       markdown: "## 9. Validation Rules\n\nReject normalization when Q or any applicable supplier R, density, lifetime or total driver is missing/nonfinite/nonpositive. Verify one unique service_output, complete event grouping, required qualifiers and EN/ZH denominator agreement. Check every card is one atomic exchange; retain unresolved identities explicitly. Reconcile batch consumption, all beneficiaries, whole-life capital history, actual digital native dimensions, travel legs and complete stored/installed refrigerant balance. Unused procurement belongs to future consumption; internal recovery is not new supply. Clinical products, tests and referred care require actual fulfilment/scope evidence rather than inference from a prescription or referral.\n\nKeep prevention/check-up, assessment/diagnosis, general treatment and follow-up functions, physical/mental needs, complexity and face-to-face/home/telephone/video/asynchronous channels visible. A case-mix-weighted composition may describe the declared population only with its weights and component inventories; it does not establish equal clinical function or replace stratified reporting. No mechanical pass is clinical, scientific or methodology approval. Sources: `un-cpc-2025`; `ghg-product-2011`; `who-primary-care-2026`; `who-telemedicine-2022`; `who-waste-2024`.\n\n"
@@ -1654,11 +1654,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 81034
+              offset: 81683
               line: 1022
               column: 1
             end:
-              offset: 81056
+              offset: 81705
               line: 1022
               column: 23
           text: "## 9. Validation Rules"
@@ -1769,79 +1769,79 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_55026"
+      unit_id: "normative_55218"
       source_span:
         start:
-          offset: 55068
+          offset: 55260
           line: 969
           column: 1
         end:
-          offset: 55861
+          offset: 56053
           line: 969
           column: 794
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_55026"
+      unit_id: "normative_55218"
       source_span:
         start:
-          offset: 55863
+          offset: 56055
           line: 971
           column: 1
         end:
-          offset: 56387
+          offset: 56579
           line: 971
           column: 525
     - pointer: "/allocation_rules/2"
       rule_id: "a_pool"
       identity_kind: "explicit"
-      unit_id: "normative_55026"
+      unit_id: "normative_55218"
       source_span:
         start:
-          offset: 56460
+          offset: 56652
           line: 975
           column: 1
         end:
-          offset: 56651
+          offset: 56843
           line: 975
           column: 192
     - pointer: "/allocation_rules/3"
       rule_id: "a_channels"
       identity_kind: "explicit"
-      unit_id: "normative_55026"
+      unit_id: "normative_55218"
       source_span:
         start:
-          offset: 56652
+          offset: 56844
           line: 976
           column: 1
         end:
-          offset: 56909
+          offset: 57101
           line: 976
           column: 258
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_81034"
+      unit_id: "normative_81683"
       source_span:
         start:
-          offset: 81058
+          offset: 81707
           line: 1024
           column: 1
         end:
-          offset: 81776
+          offset: 82425
           line: 1024
           column: 719
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_81034"
+      unit_id: "normative_81683"
       source_span:
         start:
-          offset: 81778
+          offset: 82427
           line: 1026
           column: 1
         end:
-          offset: 82348
+          offset: 82997
           line: 1026
           column: 571
   diagnostics:
@@ -1955,74 +1955,74 @@ normative_context:
           column: 211
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55026"
+      unit_id: "normative_55218"
       source_span:
         start:
-          offset: 55026
+          offset: 55218
           line: 967
           column: 1
         end:
-          offset: 55066
+          offset: 55258
           line: 967
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_55026"
+      unit_id: "normative_55218"
       source_span:
         start:
-          offset: 55068
+          offset: 55260
           line: 969
           column: 1
         end:
-          offset: 55861
+          offset: 56053
           line: 969
           column: 794
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_55026"
+      unit_id: "normative_55218"
       source_span:
         start:
-          offset: 55863
+          offset: 56055
           line: 971
           column: 1
         end:
-          offset: 56387
+          offset: 56579
           line: 971
           column: 525
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_55026"
+      unit_id: "normative_55218"
       source_span:
         start:
-          offset: 56460
+          offset: 56652
           line: 975
           column: 1
         end:
-          offset: 56651
+          offset: 56843
           line: 975
           column: 192
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_55026"
+      unit_id: "normative_55218"
       source_span:
         start:
-          offset: 56652
+          offset: 56844
           line: 976
           column: 1
         end:
-          offset: 56909
+          offset: 57101
           line: 976
           column: 258
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_81034"
+      unit_id: "normative_81683"
       source_span:
         start:
-          offset: 81034
+          offset: 81683
           line: 1022
           column: 1
         end:
-          offset: 81056
+          offset: 81705
           line: 1022
           column: 23
 projection_metadata:
@@ -2032,5 +2032,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6e30d2c973a1fcb086d4eded337a9c28a181ebba3b7d6f947a58dfe52e8446e0"
-  generated_content_sha256: "sha256:351d95407fd6efa342f3409309c4c2166fd0565119c985310b7bc2385bae99f3"
+    sha256: "sha256:4ee75eb006a335865b451d3d552941144f04ce471eddafdd0c253458a4c3739a"
+  generated_content_sha256: "sha256:3a0a411534fb6119ee2800b32c5d2650f0881d3987d791ac3bb38be4ea261d3a"

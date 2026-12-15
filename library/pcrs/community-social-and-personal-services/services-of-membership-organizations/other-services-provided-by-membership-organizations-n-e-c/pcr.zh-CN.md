@@ -514,13 +514,13 @@ A通路治理协调清单采实际通知登记会议记录访问行政决定、�
 
 - 选定流：室内会议厅占用服务
 - 流属性/单位：面积时间 / m2-hour
-- 数量规则：完整声明服务群体实际不重叠归属原生数量/Q；cp_supplier。
+- 数量规则：完整声明服务群体实际不重叠归属原生数量/Q；cp_supplier_activity。
 - 数值来源模式：calculated_value（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：calculated_from_collection（`calculated_from_collection`）
-- 采集协议：`cp_supplier`
+- 采集协议：`cp_supplier_activity`
 - 来源：`ghg-product-2011`
 
 ##### 废物流
@@ -555,7 +555,8 @@ A通路治理协调清单采实际通知登记会议记录访问行政决定、�
 | cp_utilities | p_support | 电力、热量、厂门水及配送 | 计量/源网络登记 | 独立资源；原生单位；日期读数；电压地理；交付体积质量及实际密度；源厂质量；配送损失产率及兼容平衡；泵网络阶段；R；份额 | 各资源分核，自来水先证源至交付量及配送范围再用厂门产品；缺密度/产率/平衡不得猜。完整交付水与相同自有厂门/配送构成互斥 | kWh; MJ; kg; m3 | 每月及服务关闭 | 实际负责阶段群体 | 提供方/供应商及声明行政终端 | 每参考流 | 计量源厂交付平衡、密度状态、损失桥接、R和阶段份额证据 |
 | cp_material | p_records | 原纸及墨粉耗用 | 实体库存/批次 | 规格；单位；期初未用原料；全部外来收货含捐赠/未用退回；期末未用；互斥外部未用退货/转出键；期初/末在制成品内含量；损耗；发放/群体 | 分开核对原料耗用与内含结转；内部抵消，印刷发放/废次品/损耗保留；完整外部印刷与相同原料互斥 | kg | 收货/使用及关闭 | 完整责任服务/群体及结转 | 全部实际库房/印刷提供方 | 每参考流 | 盘点、捐赠/收货、原生规格及在制成品/处置责任台账 |
 | cp_digital | p_records | 计算、传输及存储 | 供应商/终端用量 | 负荷配置；实际vCPU及秒；原始传输存储bytes或明确已换单位值；清单十进制GB与供应GB/GiB及原生每单位字节；容量变更时间；各自然计费月起止计费时区完整月实际秒；实际子段秒；适用时固定原生月时长证据；已换算标志；冗余地域保存群体；正R；供应终端覆盖 | 导出原始遥测保单位和换算状态，清单bytes仅换十进制GB一次，供应原生另桥不重复字节转换。存储按实际自然计费月及容量边界分段，分别用各完整月长算后求和；固定原生月须证据并从同原始段重建，不假月份或重复流。完整供应与自有终端构成互斥 | vCPU-hour; GB; GB-month; MJ | 负荷/每月及保存关闭 | 实际使用及分配未来保存 | 全部声明供应商、分支及终端 | 每参考流 | 日志、约定、覆盖矩阵及未来尾部证据 |
-| cp_supplier | p_records; p_activity | 完整协会通知记录印刷及会议 | 供应使用账 | 格式页面单双面纸；验收废次品未用退回在制；会议面积时间；服务阶段群体；R单位配置阶段；重叠 | 核实际供应印刷会议及物料能源资本处理范围、库存群体责任R，预约不独证交付 | Item(s); m2-hour; supplier-native unit | 每收货会议及关闭 | 完整负责阶段尾部 | 实际供应及声明会员参与 | 每参考流 | 印刷使用发放退回、规格R及阶段覆盖 |
+| cp_supplier | p_records | outsourced_print | 供应使用账 | 格式页面单双面纸；验收废次品未用退回在制；会议面积时间；服务阶段群体；R单位配置阶段；重叠 | 核实际供应印刷会议及物料能源资本处理范围、库存群体责任R，预约不独证交付。仅采集 p_records 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | Item(s); m2-hour; supplier-native unit | 每收货会议及关闭 | 完整负责阶段尾部 | 实际供应及声明会员参与 | 每参考流 | 印刷使用发放退回、规格R及阶段覆盖 |
+| cp_supplier_activity | p_activity | venue | 供应使用账 | 格式页面单双面纸；验收废次品未用退回在制；会议面积时间；服务阶段群体；R单位配置阶段；重叠 | 核实际供应印刷会议及物料能源资本处理范围、库存群体责任R，预约不独证交付。仅采集 p_activity 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | Item(s); m2-hour; supplier-native unit | 每收货会议及关闭 | 完整负责阶段尾部 | 实际供应及声明会员参与 | 每参考流 | 印刷使用发放退回、规格R及阶段覆盖 |
 | cp_professional | p_professional | 秘书簿记支付支持 | 供应任务时间交易账 | 角色任务交付；协会阶段；实测秘书簿记秒；人时钟表时；R配置阶段；交易类型状态请求失败重试结算退回；重叠 | 核对采购捐赠实际供应，桥角色时间原生交易状态和R；内部职务时间与完整外购互斥，货币储备不建物理需求 | secretary-person-hour; bookkeeper-person-hour; Item(s) | 每任务交易及关闭 | 完整负责跨度后续 | 实际协会供应及声明参与 | 每参考流 | 任务时间交易、原生规格R及重叠矩阵 |
 | cp_travel | p_activity | 服务旅行 | 实际行程登记 | 用途/服务；路线；距离；人数；方式/舱位/牵引；日期；供应R；共享受益者 | 核对实际票据/旅行，区分请求与实际出行，不记避免旅行；其它方式分列 | passenger-km | 每次行程 | 完整实际责任服务/群体 | 负责旅行及声明必要访问 | 每参考流 | 票据、路线、人数及边界/份额证据 |
 | cp_assets | p_support | 笔记本及建筑份额 | 完整寿命登记 | 配置资产；件数/面积；制造范围；服役日期；期间及全寿命同驱动使用；全部用户/闲置；累计和剩余份额；维护/处置；原生R | 盘点自有/借用资产，证明正寿命，核对历史/当前/未来份额，排除相同完整供应内含资本 | Item(s); m2-year; native driver | 年度/变更/退役 | 实际期间及全寿命基准 | 全部历史/当前/未来受益者 | 每参考流 | 资产及面积时间登记、寿命证据、累计台账及重叠控制 |
@@ -567,10 +568,10 @@ A通路治理协调清单采实际通知登记会议记录访问行政决定、�
 | --- | --- | --- | --- | --- | --- |
 | calc_service | association_service_output | Q计预声明同功能任务或持续期间规模质量渠道时长层正面合格唯一已交付单位，1 Item(s)由作者定。持续可用性须实际履行权利覆盖，不仅请求或时间。会议通知会员不默认完整单位，失败取消开放保责任不造产出，Q=0保绝对账。 | cp_service | 正有限Q；参考1 Item(s)；零Q独立绝对清单 | |
 | calc_normalize | all inventory rows | 各原生实测/推导期间或群体量，以有记录的分层份额归属一次，再仅除以Q一次，参考产出保持1 Item(s)。不将异质量纲资源合成一个物理池。 | all linked protocols; cp_service; resource-specific share | 原生单位每参考流 | ghg-product-2011 |
-| calc_supplier | all inventory rows | 供应商倍数 = 归属同量纲原生数量/正有限原生R，匹配功能、产品规格、硬件/格式、阶段、地理/年份及单位。已每参考流的量不得再次除以Q。完整服务与相同材料/能源/资本构成互斥。缺功能/配置/单位桥接则不可用。 | cp_supplier; cp_professional; cp_utilities; cp_waste; cp_digital; cp_travel; cp_assets; native R | 无量纲供应倍数；每参考流原生交换 | ghg-product-2011 |
+| calc_supplier | all inventory rows | 供应商倍数 = 归属同量纲原生数量/正有限原生R，匹配功能、产品规格、硬件/格式、阶段、地理/年份及单位。已每参考流的量不得再次除以Q。完整服务与相同材料/能源/资本构成互斥。缺功能/配置/单位桥接则不可用。 | cp_supplier; cp_supplier_activity; cp_professional; cp_utilities; cp_waste; cp_digital; cp_travel; cp_assets; native R | 无量纲供应倍数；每参考流原生交换 | ghg-product-2011 |
 | calc_kwh | electricity | 电表kWh乘3.6得MJ再分配归一；不重复电力供应已含上游效率。 | cp_utilities | MJ每参考流 | |
 | calc_material | copy_paper; toner | 原料耗用 = 期初未用原料 + 全部外部收货（含捐赠/未用退回）- 期末未用原料 - 互斥外部未用退货/转出，内部移动抵消。发放印刷文件、废次品及损耗保留。另设在制/成品内含台账，把期初既有负荷转给负责群体，期末未来群体负荷递延，不新增原料收货或删除实体领用。失败印刷/损耗保留实际责任，取用结转不重复历史供应，交付/处置尾部归该群体一次。完整外部印刷排除相同自有原料。所得归属供应仅除以Q一次。 | cp_material; raw and embodied WIP/finished ledgers; dispatch/loss/cohort records | 每参考流实际归属供应kg | |
-| calc_print_facility | outsourced_print; venue | 印刷量保实际格式页面纸及实测质量规格桥接；会议m2小时=不重叠负责面积乘实际秒/3600，有理由时含待命。明确阶段功能，发票预约不证明交付。未用废次品在制成品及原负荷和未来交付处置各一次，完整供应已含自有构成排除。匹配R缩放归一一次。 | cp_supplier; cp_material; cp_service | 每参考流印刷Item(s)或会议m2小时 | |
+| calc_print_facility | outsourced_print; venue | 印刷量保实际格式页面纸及实测质量规格桥接；会议m2小时=不重叠负责面积乘实际秒/3600，有理由时含待命。明确阶段功能，发票预约不证明交付。未用废次品在制成品及原负荷和未来交付处置各一次，完整供应已含自有构成排除。匹配R缩放归一一次。 | cp_supplier; cp_supplier_activity; cp_material; cp_service | 每参考流印刷Item(s)或会议m2小时 | |
 | calc_professional | secretariat; bookkeeping; payment_processing | 各供应角色人时=实际负责角色秒总和/3600，明确任务交付配置；R为钟表时或完整件服务须另桥。内部时间驱动资源与相同完整外购不双计。支付依实际原生类型状态含失败重试结算退回，费用本金会费不是量，一交易不为最终协会单位。匹配正功能单位阶段R，仅除Q一次。 | cp_professional; actual task/time/transaction ledger; native R | 每参考流角色人时或实际处理Item(s) | |
 | calc_digital | cloud_compute; network_data; cloud_storage | vCPU小时=实际vCPU乘秒数总和/3600，匹配配置。清单传输GB严格十进制：原始传输字节/1,000,000,000，仅换一次；保留遥测是原始bytes还是已换算量。供应商原生GB/GiB另分，1 GiB=1,073,741,824 bytes；原生需求=清单十进制GB乘1,000,000,000/供应原生单位实际字节数，再除正原生R。已换GB不得再次除字节因子，也不把GiB直接显示为清单GB。存储按声明供应商计费时区，在每实际自然计费月边界及每容量变化处分段。清单GB-month=逐月m逐子段i求和[(存储bytes_i/1,000,000,000)乘实际子段秒_i/该完整自然计费月实际秒_m]。各二月三月等采用各自实际月长及声明时间基准，不将跨月总和除任意单月长度；已换存储GB直接使用，不再除字节因子。供应商固定时长月仅在其参考明确证明时长约定时采用；原生月份或字节约定不同时，按同一不重叠原始容量时间分段重建相同需求的原生表达，再按R缩放。不得以假定固定月换已汇总自然月结果，不把显示和原生两种表达加成两条流。记录月起止时区、各输入单位状态及已作换算，明确冗余地域、历史当前未来保存责任和缺口。供应未含终端交流电时才另实测，直流电池量须有交流充电损失桥。无默认kWh/GB、终端功率或固定时长月。服务群体归属后仅除Q一次，已每参考需求不再次归一。 | cp_digital; original bytes/capacity/time segments; inventory decimal units; supplier-native byte/month evidence; actual billing month bounds/time zone; native R | 每参考流vCPU小时、十进制GB、自然计费月GB-month或终端MJ，附不重叠供应原生桥 | ghg-product-2011 |
 | calc_assets | laptop_supply; building | 设备份额 = 群体驱动使用/正的全寿命同驱动使用，覆盖全部受益者及闲置/待命，分配实际配置资产及不重叠维护/处置。保留历史累计及修订后剩余寿命，闭账份额为一。建筑m2年 = 不重叠负责面积乘实际秒数/正的供应商年份秒数，其原生服务库存须将全寿命制造/维护/处置按核实全寿命面积时间摊销。以整栋件数参考的建筑须有独立量纲/寿命桥接。排除完整服务已含相同资本，匹配R且归一一次。 | cp_assets; lifetime/area/time; all-user ledger; native R | 每参考流资产Item(s)或建筑m2年 | ghg-product-2011 |

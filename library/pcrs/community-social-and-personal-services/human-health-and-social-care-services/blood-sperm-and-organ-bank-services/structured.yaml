@@ -445,7 +445,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_bank
+              collection_protocol_id: cp_bank_support
               source_ids:
                 - ghg-product-2011
                 - who-blood-2002
@@ -466,7 +466,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_assets
+              collection_protocol_id: cp_assets_support
               source_ids:
                 - ghg-product-2011
                 - un-cpc-2025
@@ -476,7 +476,7 @@ process_inventory:
           name: "Hosted specimen-record data-storage service"
           flow_type: "product"
           property_unit: "Data volume-time / GB h"
-          description: "Only actual hosted retention of specimen catalogue/traceability records; record supplier byte convention, storage interval, included replicas and stage boundary. Compute, network transfer, voice and local equipment are separate when actually supplied."
+          description: "Only actual hosted retention of specimen catalogue/traceability records; record supplier byte convention, storage interval, included replicas and stage boundary. Compute, network transfer, voice and local equipment are separate when actually supplied. Report decimal GB in inventory and keep supplier-native quantities separate under calc_digital."
           amount:
             expression: "Actual attributable native cohort quantity / Q; Only actual hosted retention of specimen catalogue/traceability records; record supplier byte convention, storage interval, included replicas and stage boundary. Compute, network transfer, voice and local equipment are separate when actually supplied."
             value_mode: "calculated_value"
@@ -526,7 +526,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_materials
+              collection_protocol_id: cp_materials_support
               source_ids:
                 - ghg-product-2011
                 - who-waste-2024
@@ -649,11 +649,23 @@ allocation_rules:
 dataset_production:
   collection_protocols:
     - protocol_id: cp_bank
-      process_id: "p_bank_p_support"
-      flow_role: "Actual task, specimen custody, assay/matching and transport"
+      process_id: "p_bank"
+      flow_role: "nat_test; hla_test; bank_output"
       record_type: "task/lineage/acceptance and handover ledger"
       raw_fields: "function/extent/outcome; task/pseudonymous donor/specimen/split-pool parents/search IDs; homogeneous native unit/quality and opening/received/produced/closing/released/transferred/discarded/converted quantity; interval start/end and quantity changes, container capacity/occupied-reserved load and target conditions; prior stages/burdens; acceptance, test method/loci/resolution and actual assay/repeat counts; transport endpoints/mode/payload/distance/time/temperature/empty-return responsibility; actual supplier R/unit/included stages; Q and quantity state"
-      collection_method: "Reconcile actual collection/testing, stock events and handover per object with cross-provider history; reconcile homogeneous units and lineage, not false conservation of unlike counts; match actual supplier function/R"
+      collection_method: "Reconcile actual collection/testing, stock events and handover per object with cross-provider history; reconcile homogeneous units and lineage, not false conservation of unlike counts; match actual supplier function/R. Use only applicable fields for p_bank. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); native specimen unit; h; km"
+      frequency: "each task/event/transport leg"
+      temporal_coverage: "complete history and declared task interval"
+      site_scope: "all objects/providers and success/failure/custody functions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "actual task acceptance, all stock fates and positive Q; no mixing unlike functions"
+    - protocol_id: cp_bank_support
+      process_id: "p_support"
+      flow_role: "cold_transport"
+      record_type: "task/lineage/acceptance and handover ledger"
+      raw_fields: "function/extent/outcome; task/pseudonymous donor/specimen/split-pool parents/search IDs; homogeneous native unit/quality and opening/received/produced/closing/released/transferred/discarded/converted quantity; interval start/end and quantity changes, container capacity/occupied-reserved load and target conditions; prior stages/burdens; acceptance, test method/loci/resolution and actual assay/repeat counts; transport endpoints/mode/payload/distance/time/temperature/empty-return responsibility; actual supplier R/unit/included stages; Q and quantity state"
+      collection_method: "Reconcile actual collection/testing, stock events and handover per object with cross-provider history; reconcile homogeneous units and lineage, not false conservation of unlike counts; match actual supplier function/R. Use only applicable fields for p_support. Link shared records by source ID and count each quantity once across processes."
       unit: "Item(s); native specimen unit; h; km"
       frequency: "each task/event/transport leg"
       temporal_coverage: "complete history and declared task interval"
@@ -661,11 +673,23 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "actual task acceptance, all stock fates and positive Q; no mixing unlike functions"
     - protocol_id: cp_materials
-      process_id: "p_bank_p_support"
-      flow_role: "each actual material/formulation"
+      process_id: "p_bank"
+      flow_role: "blood_bag; cryovial; organ_bag; glycerol"
       record_type: "batch stock/use and weighing records"
       raw_fields: "specific product/formulation/concentration/native unit; external-origin unused opening/receipts/closing/disjoint unused returns/transfers; count/net unit mass, gross/tare, liquid volume/same-product phase-temperature-density and concentration basis; actual consumption/loss/packaging; quantity state/beneficiaries"
-      collection_method: "Derive consumed batches from counts and actual-use records using calibrated weighing or evidenced net quantity/density; separate formulation/active ingredient/packaging"
+      collection_method: "Derive consumed batches from counts and actual-use records using calibrated weighing or evidenced net quantity/density; separate formulation/active ingredient/packaging. Use only applicable fields for p_bank. Link shared records by source ID and count each quantity once across processes."
+      unit: "kg; L; Item(s)"
+      frequency: "each use and matched stock period"
+      temporal_coverage: "declared tasks/matched period"
+      site_scope: "actual processing/hygiene stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "stock closure, density/concentration proof, unused future stock retained"
+    - protocol_id: cp_materials_support
+      process_id: "p_support"
+      flow_role: "hypochlorite"
+      record_type: "batch stock/use and weighing records"
+      raw_fields: "specific product/formulation/concentration/native unit; external-origin unused opening/receipts/closing/disjoint unused returns/transfers; count/net unit mass, gross/tare, liquid volume/same-product phase-temperature-density and concentration basis; actual consumption/loss/packaging; quantity state/beneficiaries"
+      collection_method: "Derive consumed batches from counts and actual-use records using calibrated weighing or evidenced net quantity/density; separate formulation/active ingredient/packaging. Use only applicable fields for p_support. Link shared records by source ID and count each quantity once across processes."
       unit: "kg; L; Item(s)"
       frequency: "each use and matched stock period"
       temporal_coverage: "declared tasks/matched period"
@@ -685,11 +709,23 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "all-state closure; separate consumption/release and retained future stock"
     - protocol_id: cp_assets
-      process_id: "p_cold_p_support"
-      flow_role: "each actual durable asset"
+      process_id: "p_cold"
+      flow_role: "refrigerator; dewar"
       record_type: "physical and whole-life allocation ledger"
       raw_fields: "asset ID/configuration/capacity, actual native R/unit/function/covered stages; purchases/opening in-use/retirement separate from manufacturing equivalents; same-unit/definition cohort and lifetime driver, all-user/period cumulative/remaining shares, readiness/idle/replacement/early retirement; predicted-life scenario and actual closure"
-      collection_method: "Derive manufacturing equivalents from actual asset/lifetime evidence and complete history; verify native R; full-lifecycle and split-stage supplier paths exclusive"
+      collection_method: "Derive manufacturing equivalents from actual asset/lifetime evidence and complete history; verify native R; full-lifecycle and split-stage supplier paths exclusive. Use only applicable fields for p_cold. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); native driver unit"
+      frequency: "each asset event/allocation period"
+      temporal_coverage: "complete life or disclosed projected scenario"
+      site_scope: "all users/periods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "finite positive life/R; cumulative≤1 and whole-life total1"
+    - protocol_id: cp_assets_support
+      process_id: "p_support"
+      flow_role: "workstation"
+      record_type: "physical and whole-life allocation ledger"
+      raw_fields: "asset ID/configuration/capacity, actual native R/unit/function/covered stages; purchases/opening in-use/retirement separate from manufacturing equivalents; same-unit/definition cohort and lifetime driver, all-user/period cumulative/remaining shares, readiness/idle/replacement/early retirement; predicted-life scenario and actual closure"
+      collection_method: "Derive manufacturing equivalents from actual asset/lifetime evidence and complete history; verify native R; full-lifecycle and split-stage supplier paths exclusive. Use only applicable fields for p_support. Link shared records by source ID and count each quantity once across processes."
       unit: "Item(s); native driver unit"
       frequency: "each asset event/allocation period"
       temporal_coverage: "complete life or disclosed projected scenario"
@@ -700,7 +736,7 @@ dataset_production:
       process_id: "p_support"
       flow_role: "facility water/energy/building and information support"
       record_type: "meter/zone/supplier records"
-      raw_fields: "water meter opening/closing readings and unit/factor, or directly measured m3; disjoint zone m2/start-end seconds, supplier-year seconds and whole-life area-time; record byte quantity/interval start-end, bytes_per_GB, replica convention and actual supplier native GB h R; actual function/capacity/stages, common pool/all-beneficiary drivers; overlap with local energy/assets"
+      raw_fields: "water meter opening/closing readings and unit/factor, or directly measured m3; disjoint zone m2/start-end seconds, supplier-year seconds and whole-life area-time; record byte quantity/interval start-end, bytes_per_native_unit, replica convention and actual supplier native GB h R; actual function/capacity/stages, common pool/all-beneficiary drivers; overlap with local energy/assets. Original byte log, decimal GB and separate supplier-native units, byte factors and time basis."
       collection_method: "Subdivide meters/zones; trace actual retained data-time and supplier native R; use evidenced whole-life infrastructure allocation without repeating metered utilities"
       unit: "m3; m2 year; GB h"
       frequency: "meter/retention interval"
@@ -726,6 +762,7 @@ dataset_production:
       rule: "Label each quantity raw unallocated cohort B, already attributed cohort A or already per-reference I. Only B receives evidenced w/W to obtain A; only A divides by the matching finite positive Q once; I is neither shared nor divided again. Q counts actual accepted function; zero-task periods retain responsibility for review."
       inputs:
         - cp_bank
+        - cp_bank_support
         - "all protocols"
       output: "native quantity per reference flow"
       source_ids:
@@ -735,6 +772,7 @@ dataset_production:
       rule: "For each specific externally supplied product, consumed_native = unused_open + external_receipts - unused_close - disjoint_unused_returns - disjoint_unused_transfers. Terms use one native unit and are finite nonnegative; internal issues are not new purchases. Missing/negative/unexplained residual requires review. Count-to-kg = count × evidenced_net_unit_kg; liquid kg = volume_L × same_product_density_kg_per_L, with finite positive density and declared temperature/phase; net = gross - tare. Active ingredient is formulation kg × fraction only for an evidenced mass fraction, not a substitute for whole formulation; volume percent is not assumed mass fraction. Reconcile losses/packaging/waste separately, then apply the quantity-state rule."
       inputs:
         - cp_materials
+        - cp_materials_support
         - stock
         - count
         - "net unit mass"
@@ -750,6 +788,7 @@ dataset_production:
       rule: "Within each homogeneous specimen-native unit, opening + received + produced = closing + released + transferred_out + discarded + consumed_or_converted. Quantities are finite nonnegative; never assume 1:1 equivalence across bags/straws/embryos/tissues/organs. Reconcile split/pool parent-child lineage through actual quantity/volume/mass conversion; parent and child are not both final tasks by default. Handover/release/in-stock/disposal align to function: release Q counts actual qualified delivery, custody Q actual fulfilled non-overlapping contracted intervals, catalogue/matching Q actual completed specified-extent tasks with outcome strata. No-match/disposal is not invented qualified release."
       inputs:
         - cp_bank
+        - cp_bank_support
         - "native specimen stock"
         - lineage
         - acceptance
@@ -763,6 +802,7 @@ dataset_production:
       rule: "Specimen-unit-hours H = sum(n_k × (end_k_seconds-start_k_seconds)/3600), using disjoint intervals split at actual quantity changes. Homogeneous n is finite nonnegative and elapsed time nonnegative; different container size/conditions are not one H. Facility driver K = sum(actual_occupied_or_reserved_capacity_k × elapsed_hours_k), with identical driver definition/unit and validated physical relation. All users, quarantine/expiry/no-match/readiness and unoccupied-capacity responsibility reconcile to the full pool with finite positive W. H or K is not final banking Q; qualified-release history traces past custody resources without repeating covered stages."
       inputs:
         - cp_bank
+        - cp_bank_support
         - cp_cold
         - "quantity/time"
         - capacity
@@ -837,6 +877,7 @@ dataset_production:
       rule: "For each actual asset f = u_cohort/u_lifetime, with identical driver definition/unit, finite positive life and finite nonnegative cohort driver; manufacturing-equivalent items = f × 1 physical asset item, not assumed supplier R=1. Match actual configuration/capacity/native R; record purchases, opening in-use and current retirement separately. Manufacture/maintenance/end-of-life uses a full module or disjoint stages once. Cumulative all-user/period shares cannot exceed1; complete actual life including readiness/idle/early retirement closes to1. Predicted life retains remaining shares/scenario uncertainty and reconciles at actual closure, rather than repeating full manufacture each period."
       inputs:
         - cp_assets
+        - cp_assets_support
         - "same-unit cohort/lifetime driver"
         - history
         - "native R"
@@ -848,7 +889,9 @@ dataset_production:
       rule: "Actual supplier R_native must be finite positive and match native unit AND bank function, specimen type/quality, assay method/loci/resolution, consignment payload/route/temperature and covered lifecycle stages. Shared Item(s) does not equate tests, consignments, specimens and tasks. Raw/already attributed cohort path: vector × A_native/R_native, then /Q once; already per-reference path: vector × I_native/R_native without another /Q. Paths are exclusive. Full purchased banking/assay/cold-chain/transport/asset-service modules exclude repeated own stages; native service-reference and expanded lifetime-vector paths are also exclusive. Actual supplier kg km or h derives from actual payload/distance/time, not a generic per-task coefficient."
       inputs:
         - cp_bank
+        - cp_bank_support
         - cp_assets
+        - cp_assets_support
         - cp_support
         - "actual R and native scope"
       output: "dimensionless semantic/native supplier multiplier"
@@ -856,7 +899,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_digital
       applies_to: "digital_storage"
-      rule: "GB h = sum(bytes_k / bytes_per_GB × elapsed_seconds_k/3600), segmented at actual stored-volume changes. bytes_per_GB is a finite positive supplier convention and data/time are finite nonnegative. Declare billed logical/replica/compression/metadata scope; R_GBh must be finite positive on the same convention. Do not multiply replicas again when already included. Retain traceability-retention tails beyond the task; record/specimen counts do not imply byte volume. Scale the native quantity by matching R and divide only cohort quantities by Q once."
+      rule: "Inventory GB h = sum((bytes_k / 1000000000) × elapsed_seconds_k / 3600). Split at every change of stored bytes, configuration or responsibility. Require finite nonnegative bytes and elapsed time. Match logical or physical storage, compression, metadata and replication to the supplier boundary. Count bundled replicas once. Keep bounded retention beyond completion and actual deletion evidence. Never infer bytes from service counts. Inventory uses decimal GB (1 GB = 1000000000 bytes). For each supplier, reconstruct the same segments from original bytes using its evidenced positive bytes per native unit (1 GiB = 1073741824 bytes) and matching time basis. Divide only native demand by the matching finite positive native reference R. Never label GiB as GB or sum both representations. Attribute once and divide only cohort quantities by Q once."
       inputs:
         - cp_support
         - "actual byte intervals"
@@ -883,19 +926,19 @@ dataset_production:
     - id: dq_function
       applies_to: "bank_output"
       requirement: "Whole bank category with actual function/extent/specimen-quality/interval/outcome strata; no task/specimen/transplant equivalence."
-      evidence: "un-cpc-2025; cp_bank"
+      evidence: "un-cpc-2025; cp_bank; cp_bank_support"
     - id: dq_custody
       applies_to: "all specimens"
       requirement: "Native stock, lineage, historic custody/handover and matching/fates close; explicit donor-institution/recipient-treatment boundary and restricted sensitive records."
-      evidence: "cp_bank; who-blood-2002; who-semen-2021"
+      evidence: "cp_bank; cp_bank_support; who-blood-2002; who-semen-2021"
     - id: dq_loss
       applies_to: "actual failures/expiry/readiness"
       requirement: "Separate actual cold-chain consumption/release ledgers; retain all failure/loss/readiness responsibility without universal temperature, boil-off rate or life."
-      evidence: "cp_cold; cp_bank; epa-fugitive-2020"
+      evidence: "cp_cold; cp_bank; cp_bank_support; epa-fugitive-2020"
     - id: dq_native
       applies_to: "all inputs/suppliers"
       requirement: "Match actual quantities/native R/function/stages, conserve whole-life history and normalize once; add all omitted actual flows, unknown is not zero."
-      evidence: "cp_materials; cp_assets; cp_support; cp_waste; ghg-product-2011"
+      evidence: "cp_materials; cp_materials_support; cp_assets; cp_assets_support; cp_support; cp_waste; ghg-product-2011"
 validation_rules:
   - rule_id: validation_rule_1
     applies_to: "foreground_dataset_conformance"
@@ -940,7 +983,7 @@ data_sources:
     used_for: "Actual biological/pathological/infectious/chemical/sharps segregation/treatment; no global fractions or bed-day rates."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6cb5ee8ed3552878090a99d7a1b80035074140e7612e412bf7dfe54f1da22c0e"
+  source_sha256: "sha256:1af85ddbf6db99721e4dcb9c062e89e6aaeb1b99897f511b1db800f36ae31795"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6531"
@@ -991,15 +1034,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33349"
+    - unit_id: "normative_33469"
       family: "allocation"
       span:
         start:
-          offset: 33349
+          offset: 33469
           line: 507
           column: 1
         end:
-          offset: 34905
+          offset: 35025
           line: 513
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nDirectly assign object-specific supplies and exclusive stages, then subdivide meters, assets or tasks. Only an unallocated native pool B receives A_j = B × w_j/W, with finite positive W = sum(w_j) and finite nonnegative weights; already attributed quantities are not shared again. Validate separate physical relations for pull-down and base load using actual thermal load, occupied/reserved capacity-time, processing cycles, matching-search work or another demonstrated driver. Equal specimen counts do not imply equal cooling/processing/matching. Reconcile every object, other function, quarantine, readiness, no-match, disposal and idle responsibility to the full pool. Without a valid driver retain pending allocation/review rather than inventing Q or deleting the pool (`ghg-product-2011`).\n\nMultiple components or storage containers derived from a donor have parent-child lineage; one donation does not imply one qualified release and unlike specimens cannot be pooled by generic count. Custody, release and independent matching-task boundaries and historical contributions are exclusive stage by stage: a complete release dataset already containing historic custody cannot add a repeated full custody module. Stage supplier modules combine disjoint stages only. Failed/expired resources follow actual service responsibility; do not invent delivered transplantation/successful matching or avoided burdens. Economic allocation is a disclosed sensitivity only if a physical relationship cannot be established.\n\n"
@@ -1019,11 +1062,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33349
+              offset: 33469
               line: 507
               column: 1
             end:
-              offset: 33389
+              offset: 33509
               line: 507
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1039,16 +1082,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55543"
+    - unit_id: "normative_59726"
       family: "validation"
       span:
         start:
-          offset: 55543
-          line: 554
+          offset: 59726
+          line: 557
           column: 1
         end:
-          offset: 56731
-          line: 560
+          offset: 60914
+          line: 563
           column: 1
       markdown: "## 9. Validation Rules\n\nRequire one bank_output and finite positive Q for the same function/extent/quality/interval. Check final tasks do not duplicate nested assay/matching/custody stages. Native specimen lineage/stock/time and actual qualified release, continuing custody or no-match outcomes must match function; do not average unlike specimens or tasks. Retain zero-Q period responsibility and all rejected/expired/failed resources, empty transport return and cooling readiness.\n\nCheck atomic exchanges, purchase-to-consumption stocks, all liquid/gas nitrogen and independent external-batch bridge, R134a stored/installed and independent batch balance, actual phase/pressure/density, supplier R/covered stages, whole-life building/asset closure, data-retention tails and single normalization. Review biological-object historic institutional burdens; no invented human upstream or zero institutional input because donation is unpaid. Retain unverified identities and missing applicable data; a check pass is not clinical/compliance/scientific/methodology approval. Sources: `un-cpc-2025`; `ghg-product-2011`; `who-blood-2002`; `who-semen-2021`; `epa-fugitive-2020`; `who-waste-2024`.\n\n"
       headings:
@@ -1067,12 +1110,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55543
-              line: 554
+              offset: 59726
+              line: 557
               column: 1
             end:
-              offset: 55565
-              line: 554
+              offset: 59748
+              line: 557
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1130,54 +1173,54 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_33349"
+      unit_id: "normative_33469"
       source_span:
         start:
-          offset: 33391
+          offset: 33511
           line: 509
           column: 1
         end:
-          offset: 34185
+          offset: 34305
           line: 509
           column: 795
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_33349"
+      unit_id: "normative_33469"
       source_span:
         start:
-          offset: 34187
+          offset: 34307
           line: 511
           column: 1
         end:
-          offset: 34903
+          offset: 35023
           line: 511
           column: 717
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_55543"
+      unit_id: "normative_59726"
       source_span:
         start:
-          offset: 55567
-          line: 556
+          offset: 59750
+          line: 559
           column: 1
         end:
-          offset: 56025
-          line: 556
+          offset: 60208
+          line: 559
           column: 459
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_55543"
+      unit_id: "normative_59726"
       source_span:
         start:
-          offset: 56027
-          line: 558
+          offset: 60210
+          line: 561
           column: 1
         end:
-          offset: 56729
-          line: 558
+          offset: 60912
+          line: 561
           column: 703
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1206,27 +1249,27 @@ normative_context:
           column: 180
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33349"
+      unit_id: "normative_33469"
       source_span:
         start:
-          offset: 33349
+          offset: 33469
           line: 507
           column: 1
         end:
-          offset: 33389
+          offset: 33509
           line: 507
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55543"
+      unit_id: "normative_59726"
       source_span:
         start:
-          offset: 55543
-          line: 554
+          offset: 59726
+          line: 557
           column: 1
         end:
-          offset: 55565
-          line: 554
+          offset: 59748
+          line: 557
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1235,5 +1278,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6cb5ee8ed3552878090a99d7a1b80035074140e7612e412bf7dfe54f1da22c0e"
-  generated_content_sha256: "sha256:abe6d4ee702facbd2fd4645bf6f00c03d16b02d5ac44081937181a48afef7d8f"
+    sha256: "sha256:1af85ddbf6db99721e4dcb9c062e89e6aaeb1b99897f511b1db800f36ae31795"
+  generated_content_sha256: "sha256:83f2300b18920320981a7a491fbb9f36bd68148a2f9b1b4242581b27f4f5f2a1"

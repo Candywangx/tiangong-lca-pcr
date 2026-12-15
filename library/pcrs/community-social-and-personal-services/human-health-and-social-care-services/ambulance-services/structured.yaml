@@ -431,7 +431,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_assets
+              collection_protocol_id: cp_assets_care
               source_ids:
                 - ghg-product-2011
                 - who-ambulance-2025
@@ -451,7 +451,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_assets
+              collection_protocol_id: cp_assets_care
               source_ids:
                 - ghg-product-2011
                 - who-ambulance-2025
@@ -528,7 +528,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_assets
+              collection_protocol_id: cp_assets_support
               source_ids:
                 - ghg-product-2011
                 - who-ambulance-2025
@@ -568,7 +568,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_materials
+              collection_protocol_id: cp_materials_support
               source_ids:
                 - ghg-product-2011
                 - who-ambulance-2025
@@ -746,11 +746,23 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "consumption not receipts; no litres/km default; AC/DC/stock/loss distinction; all-phase closure"
     - protocol_id: cp_materials
-      process_id: "p_care_p_support"
-      flow_role: "each clinical or hygiene product"
+      process_id: "p_care"
+      flow_role: "oxygen; glove"
       record_type: "batch and care/cleaning record"
       raw_fields: "task/recipient/phase; actual product/formulation/concentration; unused batch opening/receipts/closing/disjoint unused returns/transfers; count/net unit mass/gross-tare; liquid volume and same-product density; oxygen cylinder/system mass or volume/absolute pressure/temperature/phase/moisture/composition/density; actual delivered/used/discarded quantities; supplier R and container/onsite-production scope; raw/attributed/per-reference state"
-      collection_method: "Derive actual consumed native product quantities from stock and actual use; separate supplies, active ingredient, packaging and waste; no standard clinical quantity inferred from capability"
+      collection_method: "Derive actual consumed native product quantities from stock and actual use; separate supplies, active ingredient, packaging and waste; no standard clinical quantity inferred from capability. Use only applicable fields for p_care. Link shared records by source ID and count each quantity once across processes."
+      unit: "native unit"
+      frequency: "each issue/use and stock period"
+      temporal_coverage: "same actual tasks/support period"
+      site_scope: "actual clinical/hygiene responsibilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "batch closure; density/gas conditions; no dose/permission claim"
+    - protocol_id: cp_materials_support
+      process_id: "p_support"
+      flow_role: "hypochlorite"
+      record_type: "batch and care/cleaning record"
+      raw_fields: "task/recipient/phase; actual product/formulation/concentration; unused batch opening/receipts/closing/disjoint unused returns/transfers; count/net unit mass/gross-tare; liquid volume and same-product density; oxygen cylinder/system mass or volume/absolute pressure/temperature/phase/moisture/composition/density; actual delivered/used/discarded quantities; supplier R and container/onsite-production scope; raw/attributed/per-reference state"
+      collection_method: "Derive actual consumed native product quantities from stock and actual use; separate supplies, active ingredient, packaging and waste; no standard clinical quantity inferred from capability. Use only applicable fields for p_support. Link shared records by source ID and count each quantity once across processes."
       unit: "native unit"
       frequency: "each issue/use and stock period"
       temporal_coverage: "same actual tasks/support period"
@@ -758,11 +770,35 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "batch closure; density/gas conditions; no dose/permission claim"
     - protocol_id: cp_assets
-      process_id: "p_transport_p_care_p_support"
-      flow_role: "each vehicle/vessel/aircraft/clinical/ICT asset"
+      process_id: "p_transport"
+      flow_role: "road_vehicle; water_vehicle; helicopter; fixed_wing"
       record_type: "physical and allocation history"
       raw_fields: "asset ID/configuration/capacity; actual supplier R/unit/function/stages; purchases/in-use opening/current retirements separate; manufacture/maintenance/replacement/end-of-life scope; same-unit cohort/lifetime driver by component: km, engine/flight hours, cycles or service/readiness hours as evidenced; all-user/period cumulative and remaining fractions; idle/backup/early retirement responsibility; native service vs expanded lifecycle path"
-      collection_method: "Match actual mode/configuration; derive manufacturing equivalents by evidenced lifetime history and disjoint beneficiaries; unlike driver units never added; complete modules and component stages not duplicated"
+      collection_method: "Match actual mode/configuration; derive manufacturing equivalents by evidenced lifetime history and disjoint beneficiaries; unlike driver units never added; complete modules and component stages not duplicated. Use only applicable fields for p_transport. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); native driver unit"
+      frequency: "each asset event and allocation period"
+      temporal_coverage: "actual/full-life or disclosed scenario with reconciliation"
+      site_scope: "all users, modes and provider/supplier stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "positive finite lifetime/R; cumulative conservation; no new vehicle/device per transfer"
+    - protocol_id: cp_assets_care
+      process_id: "p_care"
+      flow_role: "stretcher; defibrillator"
+      record_type: "physical and allocation history"
+      raw_fields: "asset ID/configuration/capacity; actual supplier R/unit/function/stages; purchases/in-use opening/current retirements separate; manufacture/maintenance/replacement/end-of-life scope; same-unit cohort/lifetime driver by component: km, engine/flight hours, cycles or service/readiness hours as evidenced; all-user/period cumulative and remaining fractions; idle/backup/early retirement responsibility; native service vs expanded lifecycle path"
+      collection_method: "Match actual mode/configuration; derive manufacturing equivalents by evidenced lifetime history and disjoint beneficiaries; unlike driver units never added; complete modules and component stages not duplicated. Use only applicable fields for p_care. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); native driver unit"
+      frequency: "each asset event and allocation period"
+      temporal_coverage: "actual/full-life or disclosed scenario with reconciliation"
+      site_scope: "all users, modes and provider/supplier stages"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "positive finite lifetime/R; cumulative conservation; no new vehicle/device per transfer"
+    - protocol_id: cp_assets_support
+      process_id: "p_support"
+      flow_role: "workstation"
+      record_type: "physical and allocation history"
+      raw_fields: "asset ID/configuration/capacity; actual supplier R/unit/function/stages; purchases/in-use opening/current retirements separate; manufacture/maintenance/replacement/end-of-life scope; same-unit cohort/lifetime driver by component: km, engine/flight hours, cycles or service/readiness hours as evidenced; all-user/period cumulative and remaining fractions; idle/backup/early retirement responsibility; native service vs expanded lifecycle path"
+      collection_method: "Match actual mode/configuration; derive manufacturing equivalents by evidenced lifetime history and disjoint beneficiaries; unlike driver units never added; complete modules and component stages not duplicated. Use only applicable fields for p_support. Link shared records by source ID and count each quantity once across processes."
       unit: "Item(s); native driver unit"
       frequency: "each asset event and allocation period"
       temporal_coverage: "actual/full-life or disclosed scenario with reconciliation"
@@ -824,6 +860,7 @@ dataset_production:
       rule: "For a liquid, m_form_kg = V_L × rho_kg_per_L, or V_L = n × v_container_L. For a dry counted product, m_form_kg = n × m_unit_kg; alternatively weigh gross minus tare. Use actual formulation/lot density, fill volume or unit mass with explicit unit conversion and supplier evidence; n and V_L are finite nonnegative and density/unit mass are finite positive. If converting active ingredient, m_active_kg = c × m_form_kg with documented mass fraction 0 <= c <= 1; the inverse m_form_kg = m_active_kg / c requires c > 0 and the same formulation. Volume concentration requires its stated dimensional bridge, not an assumed mass fraction. Exclude container/packaging mass. At the same provider stock boundary, m_consumed = stock_open + receipts_including_transfers_in - stock_close - returns_and_transfers_out; external receipt/dispatch categories are disjoint. It includes administered and discarded formulation: reconcile these components and do not add waste again. Reconstruct from administered plus discarded records only as an alternative complete route, not an added input. All stock/transfer terms use the same formulation kg. Divide the resulting attributable kg by Q once."
       inputs:
         - cp_materials
+        - cp_materials_support
         - n
         - V_L
         - rho_kg_per_L
@@ -935,6 +972,8 @@ dataset_production:
       rule: "For each actual asset a/component, f_a = u_a_cohort / u_a_lifetime, same validated driver definition/unit, finite positive lifetime and finite nonnegative cohort driver. Manufacturing-equivalent item quantity = f_a × 1 physical asset item; this does not assume supplier R=1. Match mode/configuration and actual native supplier R before vector scaling. Driver may be km, engine/flight hours, cycles or service/readiness time when evidenced, but unlike units or definitions are not added. Keep physical purchases, opening in-use assets and retirement separate from manufacturing equivalents. Allocate complete manufacture/maintenance/end-of-life or disjoint stages once, and keep all-user/period cumulative/remaining shares, readiness, replacement and early-retirement responsibility. The fractional item result is an attributed cohort quantity. Divide it by Q for a per-transfer item amount, or scale the cohort supplier inventory by its matched R and divide that inventory by Q once. A per-transfer input follows the per-reference route without another division."
       inputs:
         - cp_assets
+        - cp_assets_care
+        - cp_assets_support
         - "asset ID"
         - "actual u_a_cohort/u_a_lifetime"
         - "native R"
@@ -947,6 +986,8 @@ dataset_production:
       inputs:
         - cp_mission
         - cp_assets
+        - cp_assets_care
+        - cp_assets_support
         - cp_support
         - "actual native R and scope"
       output: "dimensionless semantic/native supplier multiplier"
@@ -978,7 +1019,7 @@ dataset_production:
     - id: dq_native
       applies_to: "all inventories and suppliers"
       requirement: "Actual native quantities and matched R/function/capacity/stages, consumption stocks, AC/DC point and lifetime/history; unknown applicable mode-specific inputs/emissions are gaps, not zero or generic proxies."
-      evidence: "cp_operation; cp_assets; cp_support; cp_cooling"
+      evidence: "cp_operation; cp_assets; cp_assets_care; cp_assets_support; cp_support; cp_cooling"
     - id: dq_public
       applies_to: "published dataset"
       requirement: "Disclose geography/year, mode/need/support composition, supplier/proxy gaps, unresolved identities and uncertainty; public records aggregate sensitive patient/endpoints while retaining restricted actual evidence."
@@ -1023,7 +1064,7 @@ data_sources:
     used_for: "Hazard segregation and actual treatment context; no global fractions or hospital bed-day rates."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bf0e8a674e456402418b7d080a221bdc383492a0c5a09e78693640009fd72408"
+  source_sha256: "sha256:4c697ae8df952229783fe0b161458393798f19c4c7b782458d6e29c02a6469c4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7277"
@@ -1074,15 +1115,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34197"
+    - unit_id: "normative_34223"
       family: "allocation"
       span:
         start:
-          offset: 34197
+          offset: 34223
           line: 583
           column: 1
         end:
-          offset: 36148
+          offset: 36174
           line: 594
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nFirst directly assign observed patient-specific supplies and exclusive mission phases; subdivide meters/assets/tasks where possible. An already attributed quantity is not shared again. For an unallocated pool B in one native unit, A_j = B × w_j/W with finite nonnegative weights and finite positive W = sum(w_j). All patients, other services, empty/repositioning work, dispatch, readiness, aborted tasks and losses must reconcile to the complete pool. Validate the physical relationship separately for fuel/charging, common vehicle phases, clinical-support load, dispatch and capacity readiness. Do not assume equal patients/stops or use revenue by default (`ghg-product-2011`).\n\nA multi-patient leg has one vehicle movement and several patient trajectories; staff/escorts are not additional patients. Attribute common capacity and support using documented actual use/load/time or another demonstrated physical driver, preserving all-recipient totals. An empty return shared with the next mission is assigned once, not fully charged to both. Readiness is assigned by actual capability/capacity coverage and responsibility, not deleted for low workload or converted into fictitious completed patients. Keep road/water/air and support/need strata separate. Economic allocation is a disclosed sensitivity only when a defensible physical relation cannot be established.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_pool | all shared phases | Only unallocated native pools receive shares; all-user responsibility and actual physical drivers preserve empty/readiness/aborted resources. | ghg-product-2011; who-ambulance-2025 |\n| a_semantics | patients, missions and modules | Patient count, mission count and native distance/time modules are semantically distinct even if item dimensions match; require actual bridges and exclude duplicated stages. | un-cpc-2025; ghg-product-2011 |\n\n"
@@ -1102,11 +1143,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34197
+              offset: 34223
               line: 583
               column: 1
             end:
-              offset: 34237
+              offset: 34263
               line: 583
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1122,16 +1163,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_60042"
+    - unit_id: "normative_63760"
       family: "validation"
       span:
         start:
-          offset: 60042
-          line: 639
+          offset: 63760
+          line: 642
           column: 1
         end:
-          offset: 61235
-          line: 645
+          offset: 64953
+          line: 648
           column: 1
       markdown: "## 9. Validation Rules\n\nRequire one transfer_output and finite positive Q in the declared function/mode/support/capacity/need stratum. Check actual patient trajectories/terminal scope rather than counted calls, vehicles, legs, crew or referrals. Do not normalize Q=0 readiness periods or delete aborted/empty/waiting burdens. Keep patient-km, vehicle-km, duration, capacity and transfer units separate; verify actual bridges to any supplier basis.\n\nCheck every card is atomic, actual external consumption rather than receipts, AC supply versus DC/unused charge, correct raw/attributed/per-reference state and only one allocation/normalization. Preserve complete vehicle/clinical/ICT/station lifetime history and actual cooling storage/charge balance. Match supplier R and covered stages; no complete module plus duplicated own operation, no receiving-hospital output inside core ambulance by assumption. Add actual unlisted flows and retain missing applicable data and unverified identities. A target check pass is not clinical, operating-compliance, scientific or methodology approval. Sources: `un-cpc-2025`; `who-ambulance-2025`; `ghg-product-2011`; `epa-fugitive-2020`; `who-waste-2024`.\n\n"
       headings:
@@ -1150,12 +1191,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 60042
-              line: 639
+              offset: 63760
+              line: 642
               column: 1
             end:
-              offset: 60064
-              line: 639
+              offset: 63782
+              line: 642
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1252,80 +1293,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_34197"
+      unit_id: "normative_34223"
       source_span:
         start:
-          offset: 34239
+          offset: 34265
           line: 585
           column: 1
         end:
-          offset: 34917
+          offset: 34943
           line: 585
           column: 679
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_34197"
+      unit_id: "normative_34223"
       source_span:
         start:
-          offset: 34919
+          offset: 34945
           line: 587
           column: 1
         end:
-          offset: 35604
+          offset: 35630
           line: 587
           column: 686
     - pointer: "/allocation_rules/2"
       rule_id: "a_pool"
       identity_kind: "explicit"
-      unit_id: "normative_34197"
+      unit_id: "normative_34223"
       source_span:
         start:
-          offset: 35677
+          offset: 35703
           line: 591
           column: 1
         end:
-          offset: 35890
+          offset: 35916
           line: 591
           column: 214
     - pointer: "/allocation_rules/3"
       rule_id: "a_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_34197"
+      unit_id: "normative_34223"
       source_span:
         start:
-          offset: 35891
+          offset: 35917
           line: 592
           column: 1
         end:
-          offset: 36146
+          offset: 36172
           line: 592
           column: 256
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_60042"
+      unit_id: "normative_63760"
       source_span:
         start:
-          offset: 60066
-          line: 641
+          offset: 63784
+          line: 644
           column: 1
         end:
-          offset: 60489
-          line: 641
+          offset: 64207
+          line: 644
           column: 424
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_60042"
+      unit_id: "normative_63760"
       source_span:
         start:
-          offset: 60491
-          line: 643
+          offset: 64209
+          line: 646
           column: 1
         end:
-          offset: 61233
-          line: 643
+          offset: 64951
+          line: 646
           column: 743
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1426,75 +1467,75 @@ normative_context:
           column: 190
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34197"
+      unit_id: "normative_34223"
       source_span:
         start:
-          offset: 34197
+          offset: 34223
           line: 583
           column: 1
         end:
-          offset: 34237
+          offset: 34263
           line: 583
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_34197"
+      unit_id: "normative_34223"
       source_span:
         start:
-          offset: 34239
+          offset: 34265
           line: 585
           column: 1
         end:
-          offset: 34917
+          offset: 34943
           line: 585
           column: 679
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_34197"
+      unit_id: "normative_34223"
       source_span:
         start:
-          offset: 34919
+          offset: 34945
           line: 587
           column: 1
         end:
-          offset: 35604
+          offset: 35630
           line: 587
           column: 686
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_34197"
+      unit_id: "normative_34223"
       source_span:
         start:
-          offset: 35677
+          offset: 35703
           line: 591
           column: 1
         end:
-          offset: 35890
+          offset: 35916
           line: 591
           column: 214
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_34197"
+      unit_id: "normative_34223"
       source_span:
         start:
-          offset: 35891
+          offset: 35917
           line: 592
           column: 1
         end:
-          offset: 36146
+          offset: 36172
           line: 592
           column: 256
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_60042"
+      unit_id: "normative_63760"
       source_span:
         start:
-          offset: 60042
-          line: 639
+          offset: 63760
+          line: 642
           column: 1
         end:
-          offset: 60064
-          line: 639
+          offset: 63782
+          line: 642
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1503,5 +1544,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bf0e8a674e456402418b7d080a221bdc383492a0c5a09e78693640009fd72408"
-  generated_content_sha256: "sha256:fa2e88f63c1a1f49b5b1ced319ce256b618d6f3bd39958c09abd04ff4afb8b8d"
+    sha256: "sha256:4c697ae8df952229783fe0b161458393798f19c4c7b782458d6e29c02a6469c4"
+  generated_content_sha256: "sha256:626eaa901321d3f4c78961854311b6f3e7b3f711fbd83e2702869611956b3666"

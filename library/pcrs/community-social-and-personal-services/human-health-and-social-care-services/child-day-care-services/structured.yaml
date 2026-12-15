@@ -426,7 +426,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_materials
+              collection_protocol_id: cp_materials_facility
               source_ids:
                 - ghg-product-2011
             ranges: []
@@ -445,7 +445,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_materials
+              collection_protocol_id: cp_materials_facility
               source_ids:
                 - ghg-product-2011
             ranges: []
@@ -690,11 +690,23 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "effective handover, finite positive Q, state strata and complete capacity ledger"
     - protocol_id: cp_materials
-      process_id: "p_care_p_facility"
-      flow_role: "each consumable/formulation"
+      process_id: "p_care"
+      flow_role: "diaper; soap"
       record_type: "batch stock/measurement"
       raw_fields: "specific product/formulation/concentration basis; external-origin unused opening/receipts/closing/disjoint unused returns/transfers; count/net-unit kg, gross/tare, liquid L/same-state temperature/density; actual use/loss/packaging/quantity state/beneficiaries"
-      collection_method: "Reconcile batch stock/actual use with calibrated weighing or evidenced net quantity/density; separate whole formulation from active ingredient/container/waste"
+      collection_method: "Reconcile batch stock/actual use with calibrated weighing or evidenced net quantity/density; separate whole formulation from active ingredient/container/waste. Use only applicable fields for p_care. Link shared records by source ID and count each quantity once across processes."
+      unit: "kg; L; Item(s)"
+      frequency: "each use and stock period"
+      temporal_coverage: "matched service period"
+      site_scope: "actual care/hygiene/laundry responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "consumption not purchases; future stock and actual losses retained"
+    - protocol_id: cp_materials_facility
+      process_id: "p_facility"
+      flow_role: "laundry_detergent; disinfectant"
+      record_type: "batch stock/measurement"
+      raw_fields: "specific product/formulation/concentration basis; external-origin unused opening/receipts/closing/disjoint unused returns/transfers; count/net-unit kg, gross/tare, liquid L/same-state temperature/density; actual use/loss/packaging/quantity state/beneficiaries"
+      collection_method: "Reconcile batch stock/actual use with calibrated weighing or evidenced net quantity/density; separate whole formulation from active ingredient/container/waste. Use only applicable fields for p_facility. Link shared records by source ID and count each quantity once across processes."
       unit: "kg; L; Item(s)"
       frequency: "each use and stock period"
       temporal_coverage: "matched service period"
@@ -713,12 +725,24 @@ dataset_production:
       site_scope: "all meal users/losses"
       aggregation_rule: "per reference flow"
       quality_evidence: "evidenced consumed stocks and WIP, full-module/own-stage exclusivity, no universal menu/portion"
-    - protocol_id: cp_laundry
-      process_id: "p_care_p_facility"
-      flow_role: "linen circulation/laundering"
+    - protocol_id: cp_laundry_care
+      process_id: "p_care"
+      flow_role: "linen issue, return and circulation"
       record_type: "piece/batch linen and laundry manifests"
       raw_fields: "linen ID/material, opening all clean/in-use/in-wash pieces, new purchase/borrow/rental-in, closing all usable/in-use/in-wash, returns/transfers/physical retirements/loss; internal wash circulation; conditioned-dry kg/piece and supplier dry-mass convention/evidenced wet-moisture bridge; dispatched/accepted-clean/rewash passes/all users; actual R delivered-clean kg versus wash-pass kg and linen-rental/manufacture versus operation scope; lifetime-driver links; sheet j ID linked to lifetime f_j, cohort, evidenced terminal dry mass/composition/fate, or supported scenario ID/source/uncertainty when not yet known"
-      collection_method: "Count physical textiles and match native laundry basis; internal circulation is not purchase. Retain actual rewash/loss/lifetime shares rather than treating purchases as current use; keep current physical retirement/loss as a separate quantity/fate ledger, not direct current-Q lifecycle disposal; bridge split end-of-life using the same lifetime shares"
+      collection_method: "Count physical textiles and match native laundry basis; internal circulation is not purchase. Retain actual rewash/loss/lifetime shares rather than treating purchases as current use; keep current physical retirement/loss as a separate quantity/fate ledger, not direct current-Q lifecycle disposal; bridge split end-of-life using the same lifetime shares. Use only applicable fields for p_care. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg dry; cycles"
+      frequency: "each circulation/wash/stock period"
+      temporal_coverage: "full circulation history/service period"
+      site_scope: "all textiles/users"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "separate physical/manufacture-equivalent/laundered quantities; evidenced dry/wet basis; physical retirement distinct from already attributed lifecycle disposal kg"
+    - protocol_id: cp_laundry
+      process_id: "p_facility"
+      flow_role: "laundry"
+      record_type: "piece/batch linen and laundry manifests"
+      raw_fields: "linen ID/material, opening all clean/in-use/in-wash pieces, new purchase/borrow/rental-in, closing all usable/in-use/in-wash, returns/transfers/physical retirements/loss; internal wash circulation; conditioned-dry kg/piece and supplier dry-mass convention/evidenced wet-moisture bridge; dispatched/accepted-clean/rewash passes/all users; actual R delivered-clean kg versus wash-pass kg and linen-rental/manufacture versus operation scope; lifetime-driver links; sheet j ID linked to lifetime f_j, cohort, evidenced terminal dry mass/composition/fate, or supported scenario ID/source/uncertainty when not yet known"
+      collection_method: "Count physical textiles and match native laundry basis; internal circulation is not purchase. Retain actual rewash/loss/lifetime shares rather than treating purchases as current use; keep current physical retirement/loss as a separate quantity/fate ledger, not direct current-Q lifecycle disposal; bridge split end-of-life using the same lifetime shares. Use only applicable fields for p_facility. Link shared records by source ID and count each quantity once across processes."
       unit: "Item(s); kg dry; cycles"
       frequency: "each circulation/wash/stock period"
       temporal_coverage: "full circulation history/service period"
@@ -726,11 +750,23 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "separate physical/manufacture-equivalent/laundered quantities; evidenced dry/wet basis; physical retirement distinct from already attributed lifecycle disposal kg"
     - protocol_id: cp_assets
-      process_id: "p_care_p_facility"
-      flow_role: "durable assets/reusable products"
+      process_id: "p_care"
+      flow_role: "care_bed; laptop; bedsheet; toy_block"
       record_type: "physical/whole-life allocation ledger"
       raw_fields: "asset ID/configuration/capacity/provenance, purchases/in-use/borrow/lease/donation/transfer/retirement; actual native R/unit/function/stages; measured physical-unit net kg/components; same-unit cohort/lifetime driver such as service/readiness h or actual cycles; pre-entry/all-user-period cumulative/remaining shares; readiness/idle/replacement/early retirement/projected scenario; sheet j manufacture and split end-of-life share the same all-user f_j, cohort history, evidenced terminal dry kg/composition/fate or supported scenario, and full-lifecycle/rental end-of-life coverage flag; for the administrative laptop only, actual architecture/battery manufacture coverage, actual service-readiness driver and charging measurement links, not another device’s fields  ; cot/block/sheet/laptop own architecture, all-owner history and same manufacture/terminal shares; no assumed batteries for unpowered products; family-supplied/borrowed assets do not reset life"
-      collection_method: "Verify provenance/prior allocations; borrowing/moving does not reset manufacturing life. Allocate on evidenced same-unit complete history and reconcile actual retirement; sheet split-lifecycle disposal uses that same f_j, cohort without additionally charging full current physical retirement to this cohort"
+      collection_method: "Verify provenance/prior allocations; borrowing/moving does not reset manufacturing life. Allocate on evidenced same-unit complete history and reconcile actual retirement; sheet split-lifecycle disposal uses that same f_j, cohort without additionally charging full current physical retirement to this cohort. Use only applicable fields for p_care. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; native driver"
+      frequency: "each asset event/period"
+      temporal_coverage: "whole life or disclosed projected scenario"
+      site_scope: "all owners/users/periods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "finite positive life/R; allocated plus remaining shares conserved; lifetime disposal shares conserve terminal mass"
+    - protocol_id: cp_assets_facility
+      process_id: "p_facility"
+      flow_role: "asset use and shared lifetime drivers in p_facility"
+      record_type: "physical/whole-life allocation ledger"
+      raw_fields: "asset ID/configuration/capacity/provenance, purchases/in-use/borrow/lease/donation/transfer/retirement; actual native R/unit/function/stages; measured physical-unit net kg/components; same-unit cohort/lifetime driver such as service/readiness h or actual cycles; pre-entry/all-user-period cumulative/remaining shares; readiness/idle/replacement/early retirement/projected scenario; sheet j manufacture and split end-of-life share the same all-user f_j, cohort history, evidenced terminal dry kg/composition/fate or supported scenario, and full-lifecycle/rental end-of-life coverage flag; for the administrative laptop only, actual architecture/battery manufacture coverage, actual service-readiness driver and charging measurement links, not another device’s fields  ; cot/block/sheet/laptop own architecture, all-owner history and same manufacture/terminal shares; no assumed batteries for unpowered products; family-supplied/borrowed assets do not reset life"
+      collection_method: "Verify provenance/prior allocations; borrowing/moving does not reset manufacturing life. Allocate on evidenced same-unit complete history and reconcile actual retirement; sheet split-lifecycle disposal uses that same f_j, cohort without additionally charging full current physical retirement to this cohort. Use only applicable fields for p_facility. Link shared records by source ID and count each quantity once across processes."
       unit: "Item(s); kg; native driver"
       frequency: "each asset event/period"
       temporal_coverage: "whole life or disclosed projected scenario"
@@ -749,12 +785,24 @@ dataset_production:
       site_scope: "complete facility and all transport beneficiaries"
       aggregation_rule: "per reference flow"
       quality_evidence: "retained readiness/vacancy, positive R/all-user closure"
-    - protocol_id: cp_carriers
-      process_id: "p_food_p_facility"
-      flow_role: "actual fuel/combustion releases"
+    - protocol_id: cp_carriers_food
+      process_id: "p_food"
+      flow_role: "cooking fuel and its share of combustion emissions"
       record_type: "stock/meter/composition records"
       raw_fields: "each fuel phase/composition/moisture, all storage/use-system unused opening/receipts/closing/disjoint unused returns/transfers; liquid L/kg-L density, gas reported-state m3/same-state kg-m3 density/absolute P/T; energy MJ/matching NCV_MJ-kg; fossil C mass fraction/oxidation, same-unit CO2/C molar masses or applicable factor/native unit/capture destinations; all users/stages/quantity state; fuel grade and period, meter location, stock changes, burner or engine input, pre-combustion losses by species and destination, supporting readings and conversions"
-      collection_method: "Reconcile all stock/meter states, internal filling not purchase; derive actual release from composition/applicable factors without default NCV/efficiency/leakage"
+      collection_method: "Reconcile all stock/meter states, internal filling not purchase; derive actual release from composition/applicable factors without default NCV/efficiency/leakage. Use only applicable fields for p_food. Link shared records by source ID and count each quantity once across processes."
+      unit: "kg; L; m3; MJ"
+      frequency: "each batch/closed combustion period"
+      temporal_coverage: "full kitchen/heating/hot-water/readiness period"
+      site_scope: "all fuel users/systems"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "consumption not purchase; matched state/basis, negative residual reviewed"
+    - protocol_id: cp_carriers
+      process_id: "p_facility"
+      flow_role: "natural_gas; combustion_co2"
+      record_type: "stock/meter/composition records"
+      raw_fields: "each fuel phase/composition/moisture, all storage/use-system unused opening/receipts/closing/disjoint unused returns/transfers; liquid L/kg-L density, gas reported-state m3/same-state kg-m3 density/absolute P/T; energy MJ/matching NCV_MJ-kg; fossil C mass fraction/oxidation, same-unit CO2/C molar masses or applicable factor/native unit/capture destinations; all users/stages/quantity state; fuel grade and period, meter location, stock changes, burner or engine input, pre-combustion losses by species and destination, supporting readings and conversions"
+      collection_method: "Reconcile all stock/meter states, internal filling not purchase; derive actual release from composition/applicable factors without default NCV/efficiency/leakage. Use only applicable fields for p_facility. Link shared records by source ID and count each quantity once across processes."
       unit: "kg; L; m3; MJ"
       frequency: "each batch/closed combustion period"
       temporal_coverage: "full kitchen/heating/hot-water/readiness period"
@@ -825,6 +873,7 @@ dataset_production:
       rule: "For each specific externally supplied product, consumed_native = unused_open + external_receipts - unused_close - disjoint_unused_returns - disjoint_unused_transfers. Terms use one native unit and are finite nonnegative; internal issues are not new purchases. Missing/negative/unexplained residual requires review. Count-to-kg = count × evidenced_net_unit_kg; liquid kg = volume_L × same_product_density_kg_per_L, with finite positive density and declared temperature/phase; net = gross - tare. Active ingredient is formulation kg × fraction only for an evidenced mass fraction, not a substitute for whole formulation; volume percent is not assumed mass fraction. Reconcile losses/packaging/waste separately, then apply the quantity-state rule. All-unused opening/closing includes stores, point-of-use and internally returned unused remnants. An internal return already included in closing stock is not deducted again; gross issue/return ledgers only reconcile physical movements. WIP/future finished goods are disjoint from unused stock and follow calc_food without repeated closing deduction."
       inputs:
         - cp_materials
+        - cp_materials_facility
         - cp_food
         - "stocks/count/net mass/volume/density/concentration"
       output: "product kg per reference flow"
@@ -836,6 +885,7 @@ dataset_production:
       inputs:
         - cp_food
         - cp_materials
+        - cp_materials_facility
         - "all-unused stocks/disjoint external returns/transfers"
         - "gross issues/internal returns"
         - "WIP/future batches"
@@ -848,8 +898,10 @@ dataset_production:
       applies_to: "bedsheet; laundry; retired_sheet"
       rule: "Physical textiles in one piece definition: opening_all_states + new_external_pieces + borrowed_or_rented_in = closing_all_states + disjoint_returns_or_transfers_out + physical_retirements + documented_loss. Opening/closing include clean/in-use/in-wash; internal clean returns are not new pieces. Dispatched or accepted-clean dry kg = sum(actual_pieces × evidenced_same_article_conditioned_dry_kg_per_piece), or direct weighing on the same basis. Wet kg needs a measured moisture/conditioning bridge, not an assumed dry/wet ratio. For supplier R in accepted-clean delivered kg use actual accepted-clean kg; for wash-pass kg use actual per-pass dry kg including rewashes. A delivered module already containing internal rewashes is not multiplied by rewash count again. Physical retired kg is measured separately and manufacturing equivalents follow the lifetime rule; complete rental lifecycle excludes repeated manufacture/end-of-life. Here physical_retirements and documented_loss are current physical stock/fate records, not direct current-Q service-lifecycle disposal. In the split route, retired_sheet uses already attributed cohort kg bridged from each sheet’s same lifetime f_j, cohort and terminal dry mass/composition/fate; calc_waste specifies disposal/native-R scaling. Do not additionally add full current physical retirement."
       inputs:
+        - cp_laundry_care
         - cp_laundry
         - cp_assets
+        - cp_assets_facility
         - "all-state stock"
         - pieces
         - "dry mass"
@@ -869,6 +921,8 @@ dataset_production:
       rule: "For each actual asset f = u_cohort/u_lifetime with identical driver definition/unit, finite positive life and finite nonnegative cohort driver; manufacturing-equivalent items = f × 1 physical item, not assumed supplier R=1. A kg-referenced R needs measured same-configuration net kg/item to bridge equivalents, not invented bed mass. Use evidenced service/readiness h or matching cycles without adding unlike drivers. Borrowed/leased/donated/moved assets retain prior all-owner/user allocated and remaining shares; free price/new institution does not reset manufacture. Record purchases/in-use/retirement separately. Cumulative all-user/period shares≤1, allocated plus remaining conserved, complete actual life including readiness/idle/early retirement closes to1. Projected life is a disclosed scenario reconciled at retirement, not repeated full manufacture each period. For an item lost/retired before usable life, directly assign one physical manufacture and disjoint end-of-life to the evidenced responsible pool and close its ledger without zero-life division or invented life1. For sheet j, f_j, cohort is exactly the same supported all-user lifetime share used for manufacture. Split end-of-life uses the same history/remaining shares, not another disposal allocation. Evidence terminal dry mass/composition/fate by measurement or, when not yet known, a supported scenario with disclosed source/uncertainty. Reconcile history and remaining shares together at actual end-of-life rather than charging the retirement-period cohort the full amount. Across the complete actual life sum(f_j, cohort)=1 and fate-specific allocated disposal kg close to that item’s evidenced terminal dry kg. Preserve the zero-usable-life loss/retirement exception: directly assign one evidenced physical manufacture and end-of-life to its responsible pool; terminal mass/fate still need measurement or a supported scenario, without invented weight, life or disposal route. Cot frames, wooden blocks, sheets and laptops each retain their own architecture and same-definition lifetime driver; unpowered cot frames/wooden toys do not acquire assumed batteries. For every actual split-end-of-life asset, likewise use the same manufacture f_j, cohort times evidenced terminal dry-net mass/composition/fate to obtain attributed disposal kg, followed by calc_waste native q/R and sole/Q; add each actual omitted asset-waste row atomically rather than placing it in cotton-sheet waste."
       inputs:
         - cp_assets
+        - cp_assets_facility
+        - cp_laundry_care
         - cp_laundry
         - "actual same-unit lifetime driver"
         - "net kg/item"
@@ -921,6 +975,7 @@ dataset_production:
       applies_to: "natural_gas"
       rule: "For each fuel consumed_kg = unused_open_kg + external_receipts_kg - unused_close_kg - disjoint_unused_returns_or_transfers_kg, including all unused storage/use-system stock; internal filling is not purchase. Liquid kg = measured_L × same_state_density_kg_per_L; gas kg = volume_m3_at_reported_state × density_kg_per_m3_at_same_state. Retain actual/standard reported-volume T/absolute P/composition/moisture and density evidence rather than mixing standard and actual quantities. For energy measurement kg = measured_MJ / matching_NCV_MJ_per_kg with finite positive NCV on the matching net-calorific/moisture basis; routes are exclusive. Density is finite positive, no default NCV/efficiency; apply quantity-state controls to actual consumption. Use net fuel consumption for supply only. Reconcile actual combustion separately under calc_combustion."
       inputs:
+        - cp_carriers_food
         - cp_carriers
         - stocks
         - "liquid/gas state"
@@ -933,6 +988,7 @@ dataset_production:
       applies_to: "combustion_co2"
       rule: "For each on-site gas use, reconcile each fuel and period separately before allocation. On a common mass basis, consumed_kg = burned_kg + noncombustion_loss_kg. Keep the full net consumption in fuel supply burdens. Use measured burner or engine input without a second deduction, or derive burned_kg by subtracting verified disjoint pre-combustion losses from net consumption. Reconcile transfers and reusable returns in stock first. Track leaks, spills and venting once by actual species and destination, separating recovery, treatment and release. Require finite nonnegative terms. Flag missing evidence or imbalance for review without assuming zero losses or inferring combustion from an unexplained residual. For both carbon and factor routes set m_fuel_kg = burned_kg and use only the corresponding burned energy for E_fuel_MJ. Use one evidenced route per fuel. Carbon route: for a fuel measured as energy, m_fuel_kg = E_fuel_MJ / NCV_MJ_per_kg on the matching net-calorific and moisture basis; for measured burned mass use it directly. m_CO2_kg = m_fuel_kg × c_fossil_C_kg_per_kg × oxidation_fraction × (molar_mass_CO2 / molar_mass_C). Alternatively use a verified applicable EF_kgCO2_per_MJ × E_fuel_MJ or EF_kgCO2_per_kg × m_fuel_kg with matching native basis. Do not add alternative routes. Fuel amounts/factors are finite nonnegative; NCV and molar masses finite positive, with both molar masses in the same mass-per-mole unit; fossil-carbon and oxidation fractions lie between zero and one. Retain composition/factor provenance, technology, geography/year, capture boundary and uncertainty; no default carbon fraction or factor is supplied. For the carbon route, formed CO2 minus verified captured/exported or retained CO2 gives atmospheric release; a net-release factor already including capture must not be reduced again. Capture destinations and any negative or unexplained balance require reconciliation. Keep biogenic CO2 separate and avoid upstream supplier combustion duplication. Allocate the actual own-combustion kg pool and divide by Q once."
       inputs:
+        - cp_carriers_food
         - cp_carriers
         - "net consumption"
         - "pre-combustion losses and destinations"
@@ -964,8 +1020,10 @@ dataset_production:
       rule: "Require finite positive actual R_native matching native unit AND child-care-time function/need/quality, meal type/portion, dry-textile quality/laundry convention, transport mode/load/route or asset capacity and covered stages. Shared Item(s) does not equate meals, journeys, beds and child-hours. Raw/already attributed cohort path: supplier vector × A_native/R_native then /Q once; already per-reference path: vector × I_native/R_native without another /Q. Paths are exclusive. Native service modules and expanded lifetime vectors are exclusive, as are complete purchased modules and repeated internal ingredient/energy/asset/end-of-life stages. For passenger-km/vehicle-km/h transport R derive matching quantities from actual same-leg distance×real passenger load or actual vehicle legs/time, not assumed occupancy or per-child-hour coefficients; retain empty-return/wait responsibility."
       inputs:
         - cp_food
+        - cp_laundry_care
         - cp_laundry
         - cp_assets
+        - cp_assets_facility
         - cp_facility
         - "actual native R/function/stages"
       output: "dimensionless semantic/native supplier multiplier"
@@ -977,6 +1035,8 @@ dataset_production:
       inputs:
         - cp_waste
         - cp_assets
+        - cp_assets_facility
+        - cp_laundry_care
         - cp_laundry
         - cp_food
         - "net/gross/tare"
@@ -1017,11 +1077,11 @@ dataset_production:
     - id: dq_physical
       applies_to: "food/linen/assets/energy"
       requirement: "Evidence consumed stocks/current physical fates, borrowed remaining life/all-owner history, dry/wet and gas states, native R and single normalization."
-      evidence: "cp_food; cp_laundry; cp_assets; cp_carriers; cp_cooling"
+      evidence: "cp_food; cp_laundry_care; cp_laundry; cp_assets; cp_assets_facility; cp_carriers_food; cp_carriers; cp_cooling"
     - id: dq_complete
       applies_to: "published dataset"
       requirement: "Add every actual omitted atomic flow, retain missing eligibility/time/history/supplier identity for review, restrict sensitive child evidence; unknown is not zero."
-      evidence: "cp_materials; cp_waste; ghg-product-2011"
+      evidence: "cp_materials; cp_materials_facility; cp_waste; ghg-product-2011"
 validation_rules:
   - rule_id: validation_rule_1
     applies_to: "foreground_dataset_conformance"
@@ -1058,7 +1118,7 @@ data_sources:
     used_for: "Stored/acquired/disbursed refrigerant and nominal-capacity balance context; actual charge and external-origin unused-batch consumption controls separately authored. No default leakage/GWP or purchased-gas shortcut."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7e7cd692e50338141ad3f69e38c6df27b71c0c0934fb074ed9f8876c9b466304"
+  source_sha256: "sha256:6c30fa759d752650580d841574964759c237727a882c5c1fec21af92abb62355"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8415"
@@ -1109,15 +1169,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36670"
+    - unit_id: "normative_36688"
       family: "allocation"
       span:
         start:
-          offset: 36670
+          offset: 36688
           line: 542
           column: 1
         end:
-          offset: 38092
+          offset: 38110
           line: 548
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nAssign child-specific supplies and exclusive stages directly, subdivide meters/tasks/zones/assets, and share only an unallocated native pool B: A_j=B×w_j/W with finite positive W=sum(w_j) and finite nonnegative weights. Already attributed amounts do not receive another share. Distinct care-task, meal, dry-laundry and space-capacity-time relationships require evidence; child headcount or staff hours are not a universal allocator. Fixed matched child-hours are the final denominator, not a physical-allocation shortcut for every pool.\n\nClose every pool across all children/needs/age strata, accompanying family/guardians, staff, visitors, other programmes and actual periods. Retain preparation/cancellation/no-show, empty capacity, closed periods and actual building/readiness responsibility rather than assume no resource use when children are absent. Zero-Q responsibility remains for review without inventing delivered time. One journey/call/meal enters once for its actual beneficiaries, not once per participant. Full purchased/rental modules and repeated own/split stages are exclusive. Asset/linen manufacture and split terminal disposal use the same all-owner lifetime share/history; physical stock movement differs from lifecycle attribution. Economic allocation is a disclosed sensitivity only when physical relationships cannot be established (`ghg-product-2011`).\n\n"
@@ -1137,11 +1197,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36670
+              offset: 36688
               line: 542
               column: 1
             end:
-              offset: 36710
+              offset: 36728
               line: 542
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1157,16 +1217,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_74904"
+    - unit_id: "normative_80983"
       family: "validation"
       span:
         start:
-          offset: 74904
-          line: 596
+          offset: 80983
+          line: 600
           column: 1
         end:
-          offset: 77310
-          line: 604
+          offset: 83389
+          line: 608
           column: 1
       markdown: "## 9. Validation Rules\n\nRequire one care_output for a defined child-hour, finite positive actual matching-function Q and consistent handover/state/time evidence. Check actual small-child eligibility, primary function/needs/quality and jurisdiction rather than infer classification from age, diagnosis or nursery/kindergarten branding alone. Review education/disability-specialized/residential/clinical/counselling/camp interfaces. Continuous care, partial arrival/departure, sleep/outdoor/meal/play, takeover, preparation/no-show/cancellation and retained capacity remain distinct; adult task or booked-place counts do not replace child-seconds. No duplicate complete output for one child/function/time across providers and no referral-as-delivery assumption.\n\nClose mixed-age children, guardians/companions, staff/visitors/other programmes and preparation/closed-period/standby capacity responsibility. Verify gross issues/internal returns versus net consumed unused stocks, future stock and disjoint WIP/finished-food input-equivalent bridge; do not charge future goods or deduct an internal return twice. Confirm actual meal quality/native R, physical linen/dry-laundry conventions, all-owner borrowed/cot/toy/laptop history and remaining lifetime. Split terminal disposal uses the same manufacture share times evidenced terminal dry-net mass/composition/fate, then native q/R and sole/Q; independent current physical retirement is not an added full service-lifecycle burden. Full/rental end-of-life and split routes are exclusive and zero-usable-life loss retains evidenced direct responsibility without invented mass/life.\n\nMatch device-specific architecture and actual AC/DC/charging-loss stocks, native building area-time, transport legs/load, fuel phase/NCV/fossil carbon/capture and full stored-plus-installed refrigerant balance plus external-batch consumption; negative/unexplained residuals need review, not zero-clamping. Confirm q/R uses actual finite positive R with matching unit/function/quality/stages; only raw unassigned pools receive one all-user share and cohort quantities divide by Q once. Add every actual omitted atomic resource/waste/release, retain unverified identities and missing applicable data explicitly. Environmental checks do not approve safety/clinical/legal practice or establish development success. Sources: `un-cpc-2025`; `ghg-product-2011`; `epa-fugitive-2020`.\n\n"
       headings:
@@ -1185,12 +1245,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 74904
-              line: 596
+              offset: 80983
+              line: 600
               column: 1
             end:
-              offset: 74926
-              line: 596
+              offset: 81005
+              line: 600
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1261,67 +1321,67 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36670"
+      unit_id: "normative_36688"
       source_span:
         start:
-          offset: 36712
+          offset: 36730
           line: 544
           column: 1
         end:
-          offset: 37248
+          offset: 37266
           line: 544
           column: 537
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36670"
+      unit_id: "normative_36688"
       source_span:
         start:
-          offset: 37250
+          offset: 37268
           line: 546
           column: 1
         end:
-          offset: 38090
+          offset: 38108
           line: 546
           column: 841
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_74904"
+      unit_id: "normative_80983"
       source_span:
         start:
-          offset: 74928
-          line: 598
+          offset: 81007
+          line: 602
           column: 1
         end:
-          offset: 75663
-          line: 598
+          offset: 81742
+          line: 602
           column: 736
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_74904"
+      unit_id: "normative_80983"
       source_span:
         start:
-          offset: 75665
-          line: 600
+          offset: 81744
+          line: 604
           column: 1
         end:
-          offset: 76531
-          line: 600
+          offset: 82610
+          line: 604
           column: 867
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_74904"
+      unit_id: "normative_80983"
       source_span:
         start:
-          offset: 76533
-          line: 602
+          offset: 82612
+          line: 606
           column: 1
         end:
-          offset: 77308
-          line: 602
+          offset: 83387
+          line: 606
           column: 776
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1350,27 +1410,27 @@ normative_context:
           column: 243
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36670"
+      unit_id: "normative_36688"
       source_span:
         start:
-          offset: 36670
+          offset: 36688
           line: 542
           column: 1
         end:
-          offset: 36710
+          offset: 36728
           line: 542
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_74904"
+      unit_id: "normative_80983"
       source_span:
         start:
-          offset: 74904
-          line: 596
+          offset: 80983
+          line: 600
           column: 1
         end:
-          offset: 74926
-          line: 596
+          offset: 81005
+          line: 600
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1379,5 +1439,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7e7cd692e50338141ad3f69e38c6df27b71c0c0934fb074ed9f8876c9b466304"
-  generated_content_sha256: "sha256:1fb38ec850d8b6bfc68708c5961e2b9c400664f5e1105907d04e488b4539646f"
+    sha256: "sha256:6c30fa759d752650580d841574964759c237727a882c5c1fec21af92abb62355"
+  generated_content_sha256: "sha256:9ce6f1eb6958f27eaa27a4c8ec009dc8872a24ed72421cf1aba85285c8c2a4af"
