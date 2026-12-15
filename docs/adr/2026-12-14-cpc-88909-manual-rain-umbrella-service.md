@@ -2,24 +2,26 @@
 title: CPC 88909 手动直杆雨伞整伞来料加工服务映射
 docType: decision
 scope: repo
-status: accepted
+status: superseded
 authoritative: true
 owner: tiangong-lca-pcr
 language: zh-CN
-lastReviewedAt: "2026-12-14"
+lastReviewedAt: "2026-12-15"
 ---
 
 # 接受手动直杆雨伞整伞来料加工服务的窄范围映射
 
+> 本文记录 2026 年 12 月 14 日的决定与当时的回执。[12 月 15 日恢复决定](2026-12-15-restore-cpc-88909-original-identity.md)已更新目标 ID 和核验记录，整伞适用范围不变。
+
 `codex-cpc-88909-controller` 于 `2026-12-14T12:36:33.572Z` 接受 CPC 3.0 88909 到
 `pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.manual-rain-umbrella-toll-manufacturing` 的 `narrower` 映射。
-[英文原文](../../library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/manual-rain-umbrella-toll-manufacturing/pcr.en-US.md)与[中文方法](../../library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/manual-rain-umbrella-toll-manufacturing/pcr.zh-CN.md)共用此身份。
+[英文原文](https://github.com/Candywangx/tiangong-lca-pcr/blob/893210efca56949920d6b427be8c7efc6bdfd454/library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/manual-rain-umbrella-toll-manufacturing/pcr.en-US.md)与[中文方法](https://github.com/Candywangx/tiangong-lca-pcr/blob/893210efca56949920d6b427be8c7efc6bdfd454/library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/manual-rain-umbrella-toll-manufacturing/pcr.zh-CN.md)共用此身份。
 
 ## 交付边界与身份
 
 本次接受的服务从客户提供成品伞布和全新预装伞架开始，覆盖裁剪、缝制、装配和整伞功能检查，止于手动直杆雨伞首次验收并交还。客户始终拥有两项主要投入、在制品及成品，并另付加工费。每把验收通过且交还的整伞计一件服务。合格品净质量只用于核对保管账，不增加服务数量或第二份产品供应。
 
-[2026-12-02 的撤回决定](https://github.com/Candywangx/tiangong-lca-pcr/blob/4c68bd6d4330a47abc6f35c227c7d2e86758cfd8/docs/adr/2026-12-01-cpc-services-part-2-accepted-mappings.md#cpc-88909)继续适用于[分体式机织遮阳伞替换伞面](../../library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/other-manufacturing-services-n-e-c/pcr.zh-CN.md)。原记录、原 ID 和 `manual_review` 状态均保留。分体交付不符合新方法，即使伞架随货发运也须排除未装配的订单。新方法需独立核对伞架、配件、整伞开合及交还，不能沿用按分体伞面放行的参考流。库中已有的[手动折叠伞产品方法](../../library/pcrs/other-transportable-goods-except-metal-products-machinery-and-equipment/furniture-other-transportable-goods-n-e-c/umbrellas-sun-umbrellas-walking-sticks-seat-sticks-whips-riding-crops-and-the-like/pcr.en-US.md)和[自动开伞直杆伞架产品方法](../../library/pcrs/other-transportable-goods-except-metal-products-machinery-and-equipment/furniture-other-transportable-goods-n-e-c/parts-trimmings-and-accessories-of-umbrellas-sun-umbrellas-walking-sticks-seat-sticks-w-93a9667b/pcr.en-US.md)也不能替代客户持有实物所有权的整伞加工服务。原 88215 映射保持不变。
+[2026-12-02 的撤回决定](https://github.com/Candywangx/tiangong-lca-pcr/blob/4c68bd6d4330a47abc6f35c227c7d2e86758cfd8/docs/adr/2026-12-01-cpc-services-part-2-accepted-mappings.md#cpc-88909)继续适用于[分体式机织遮阳伞替换伞面](https://github.com/Candywangx/tiangong-lca-pcr/blob/893210efca56949920d6b427be8c7efc6bdfd454/library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/other-manufacturing-services-n-e-c/pcr.zh-CN.md)。当时的 fork 保留了原 ID 下的分体伞面候选稿和 `manual_review` 标记。分体交付不符合新方法，即使伞架随货发运也须排除未装配的订单。新方法需独立核对伞架、配件、整伞开合及交还，不能沿用按分体伞面放行的参考流。库中已有的[手动折叠伞产品方法](../../library/pcrs/other-transportable-goods-except-metal-products-machinery-and-equipment/furniture-other-transportable-goods-n-e-c/umbrellas-sun-umbrellas-walking-sticks-seat-sticks-whips-riding-crops-and-the-like/pcr.en-US.md)和[自动开伞直杆伞架产品方法](../../library/pcrs/other-transportable-goods-except-metal-products-machinery-and-equipment/furniture-other-transportable-goods-n-e-c/parts-trimmings-and-accessories-of-umbrellas-sun-umbrellas-walking-sticks-seat-sticks-w-93a9667b/pcr.en-US.md)也不能替代客户持有实物所有权的整伞加工服务。原 88215 映射保持不变。
 
 ## 分类依据
 

@@ -1,6 +1,12 @@
 # Fork PR #66 verification record
 
-On 2026-12-15 the controller applied the review of the [initial fork snapshot](https://github.com/Candywangx/tiangong-lca-pcr/commit/4c68bd6d4330a47abc6f35c227c7d2e86758cfd8) to seven unpublished candidates. The retained identities, accepted relations and release states are unchanged. The shared 44720/44730 proxy and the detached canopy remain on hold. The 92590 decision selects a method for an independently classified supply. A school record alone cannot assign the code.
+On 2026-12-15 the controller applied the review of the [initial fork snapshot](https://github.com/Candywangx/tiangong-lca-pcr/commit/4c68bd6d4330a47abc6f35c227c7d2e86758cfd8) to seven unpublished candidates. That review preserved the candidate identities, accepted relations and release states at the time. The shared 44720/44730 proxy and the detached canopy remain on hold. The 92590 decision selects a method for an independently classified supply. A school record alone cannot assign the code.
+
+## Current 88909 identity
+
+The [restoration decision](../../adr/2026-12-15-restore-cpc-88909-original-identity.md) binds the complete umbrella service to `other-manufacturing-services-n-e-c`.
+The [new machine receipt](88909-restoration/machine.json) and [independent review](88909-restoration/factual.json) cover the restored files.
+The detached canopy remains outside the accepted scope. The table and snapshot manifest below document the historical [fork PR #66](https://github.com/Candywangx/tiangong-lca-pcr/pull/66) submission.
 
 ## Files and independent review
 
@@ -8,7 +14,7 @@ The [snapshot manifest](snapshots.json) gives the previous and revised four-file
 
 The controller authored the corrections in separate checkouts. Three separate AI reviewers examined the final bytes against the source records, grouping 44720 with 44730, 88767 with 88909, and 88720 with 88825 and 92590. The decisions link or embed the machine and F01–F07 reports. The author rounds count the content commits per task in this repair. Historical task and turn identifiers were unavailable in the original handoff. The original 44730 files came from working files without a dedicated author commit. Historical author labels and local hashes describe provenance only. No private workspace or order records are required to verify these snapshots.
 
-| CPC | Decision and current receipts | Author commit | Rows | Unbound | Variable range needs | Measurement checks |
+| CPC | Decision and receipts at fork #66 | Author commit | Rows | Unbound | Variable range needs | Measurement checks |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | 44720 | [Review](../../adr/cpc44720-lot-acceptance-20261212.md) | [239dcb3515](https://github.com/Candywangx/tiangong-lca-pcr/commit/239dcb351568e0bc3df97a7b5d917cd497ebaade) | 7 | 6 | 4 | 38 |
 | 44730 | [Review](../../adr/2026-12-12-accept-44730-plant-production-mix.md) | [77d9e4348f](https://github.com/Candywangx/tiangong-lca-pcr/commit/77d9e4348fc3e08826ca7ed39193d1d298ea4137) | 9 | 0 | 8 | 48 |
@@ -39,7 +45,7 @@ The following synthetic inputs check the rule text and arithmetic. They are neit
 
 ## Combined upstream delivery
 
-The [51 candidates from fork PR #62](../cpc-91-92-20261203/README.md) and the seven in [the fork #66 snapshot](https://github.com/Candywangx/tiangong-lca-pcr/tree/893210efca56949920d6b427be8c7efc6bdfd454/docs/reviews/cpc-seven-20261215) add 58 narrower mappings to upstream main at `e11e3f8e3`. Coverage rises from 1,946 to 2,004 of 2,877 leaves. All 232 candidate files match the fork snapshots byte for byte. The [92590 decision](../../adr/2026-12-14-cpc-92590-shared-tertiary-instruction.md) applies only after a written classification of the specific supply. These mappings grant no scientific approval or publication.
+The [51 candidates from fork PR #62](../cpc-91-92-20261203/README.md) and the seven in [the fork #66 snapshot](https://github.com/Candywangx/tiangong-lca-pcr/tree/893210efca56949920d6b427be8c7efc6bdfd454/docs/reviews/cpc-seven-20261215) add 58 narrower mappings to upstream main at `e11e3f8e3`. Coverage rises from 1,946 to 2,004 of 2,877 leaves. All 58 use their original IDs. The 228 files for the other 57 methods match the merged fork snapshots byte for byte. The four 88909 files match the restoration receipts above. The [92590 decision](../../adr/2026-12-14-cpc-92590-shared-tertiary-instruction.md) applies only after a written classification of the specific supply. These mappings grant no scientific approval or publication.
 
 ## Earlier seven-method portability check
 
