@@ -1,6 +1,6 @@
 import {compileViewerBrowserAssets} from "./scripts/browser-assets.ts";
 import {isUnknownRecord,unknownField,errorMessage,errorCode,type UnknownRecord} from "../pcr-core/src/types.ts";
-import type {PcrIdAlias} from "../pcr-core/src/pcr-id-aliases.ts";
+import {readPcrIdAliases, type PcrIdAlias} from "../pcr-core/src/pcr-id-aliases.ts";
 import type {ChildProcess} from "node:child_process";
 import type {Server,IncomingHttpHeaders} from "node:http";
 import type {FetchOptions} from "./static/viewer-core.ts";
@@ -653,7 +653,7 @@ test("bounded candidate check reads every selected PCR and runs global contracts
   }
   assert.deepEqual(gates.map((event) => event.gate).sort(), ["aliases", "catalog", "coverage", "full_contract"]);
   const byGate = Object.fromEntries(gates.map((event) => [event.gate, event]));
-  assert.ok(numberField(byGate.aliases,"entry_count") > 0);
+  assert.equal(numberField(byGate.aliases, "entry_count"), readPcrIdAliases({ root: repoRoot }).length);
   assert.ok(numberField(byGate.catalog,"entry_count") > 0);
   assert.ok(numberField(byGate.coverage,"source_count") > 0);
   assert.ok(numberField(byGate.coverage,"entry_count") > 0);

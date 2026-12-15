@@ -180,8 +180,8 @@ they are checked before catalog lookup, cannot chain or cycle, and must not be s
 `resolve --pcr` returns the locator and a copyable next command, while content commands fail with
 `PCR_LEGACY_ID_REDIRECT`. For CPC `99000`, the [identity restoration decision](docs/adr/2026-12-10-restore-cpc-99000-original-identity.md) reinstates the original PCR ID and directory. Its accepted narrower edge is governed by the mapping ADR.
 Remaining legacy directories are compatibility artifacts. Inventory them from canonical manifests under
-`library/pcrs/`; `library/indexes/pcr-index.yaml` separately enumerates material records. Bulk physical migration
-is not complete.
+`library/pcrs/`; `library/indexes/pcr-index.yaml` separately enumerates material records. The legacy inventory and the alias
+registry can each be empty. Check both independently of classification coverage.
 
 ## Builder CLI and Authoring Docs
 
