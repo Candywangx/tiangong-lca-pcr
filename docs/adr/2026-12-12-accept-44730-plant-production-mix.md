@@ -4,7 +4,7 @@ Accept one `narrower` relation to the [retained original PCR](../../library/pcrs
 
 ## Scope of the decision
 
-The [November review](../reviews/pcr149-original-ids-20261127/44720-44730.json) held a common two-class proxy because it lacked a distinct supported output. That decision still applies to the shared draft. The shared draft retains its four files. The separate [44720 lot decision](cpc44720-lot-acceptance-20261212.md) and this production mix now each have their own accepted narrower edge. No edge targets the proxy.
+The [November review](../reviews/pcr149-original-ids-20261127/44720-44730.json) held a common two-class proxy because it lacked a distinct supported output. The hold still applies to the [archived four-file snapshot](2026-12-15-archive-shared-44720-44730-candidate.md). The separate [44720 lot decision](cpc44720-lot-acceptance-20261212.md) and this production mix now each have their own accepted narrower edge. No edge targets the proxy.
 
 The [UNSD CPC 3.0 pre-edited white cover](https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf) (October 2026, PDF page 508) bounds 44730 separately from 44720. The public Tiangong product flow `04306d03-5db2-4bcb-8c2d-1ec0fa152737` explicitly records 44730, manufactured finished goods, a production mix at the plant and a mass reference. This supports a category-level environmental account. Neither source establishes the classification or acceptance of any particular lot.
 

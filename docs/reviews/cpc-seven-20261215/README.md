@@ -1,6 +1,6 @@
 # Fork PR #66 verification record
 
-On 2026-12-15 the controller applied the review of the [initial fork snapshot](https://github.com/Candywangx/tiangong-lca-pcr/commit/4c68bd6d4330a47abc6f35c227c7d2e86758cfd8) to seven unpublished candidates. That review preserved the candidate identities, accepted relations and release states at the time. The shared 44720/44730 proxy and the detached canopy remain on hold. The 92590 decision selects a method for an independently classified supply. A school record alone cannot assign the code.
+On 2026-12-15 the controller applied the review of the [initial fork snapshot](https://github.com/Candywangx/tiangong-lca-pcr/commit/4c68bd6d4330a47abc6f35c227c7d2e86758cfd8) to seven unpublished candidates. That review preserved the candidate identities, accepted relations and release states at the time. The [shared 44720/44730 proxy](../../adr/2026-12-15-archive-shared-44720-44730-candidate.md) is archived. The detached canopy remains on hold. The 92590 decision selects a method for an independently classified supply. A school record alone cannot assign the code.
 
 ## Current 88909 identity
 
