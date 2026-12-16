@@ -326,9 +326,9 @@ process_inventory:
           flow_ref:
             uuid: "d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record actual purchased cleaning or makeup water; distinguish it from seawater abstraction and internal circulation. The native tap-water row identifies treated supply water on a mass basis; it does not certify site water quality or establish treatment, distribution, geography or a provider."
+          description: "Record actual purchased cleaning or makeup water; distinguish it from seawater abstraction and internal circulation. Use calc_utility_supply to reconcile the plant and delivery boundaries. Activate only for actual external supply. The native tap-water row identifies treated supply water on a mass basis; it does not certify site water quality or establish treatment, distribution, geography or a provider."
           amount:
-            expression: "Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_grow_water; keep burden allocation in the separate linked view"
+            expression: "Under cp_grow_water retain physical site kg / Q and the separate attributed plant-supply kg / Q including attributable losses. Never sum these views or add plant supply to a complete delivered provider."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -513,9 +513,9 @@ process_inventory:
           flow_ref:
             uuid: "d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record actual wash and raw-dressing water and its discharge destination. The native tap-water row identifies treated supply water on a mass basis; actual food-contact water quality, supply boundary and provider compatibility require separate evidence."
+          description: "Record actual wash and raw-dressing water and its discharge destination. Use calc_utility_supply to reconcile the plant and delivery boundaries. Activate only for actual external supply. The native tap-water row identifies treated supply water on a mass basis; actual food-contact water quality, supply boundary and provider compatibility require separate evidence."
           amount:
-            expression: "Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_dress_water; keep burden allocation in the separate linked view"
+            expression: "Under cp_dress_water retain physical site kg / Q and the separate attributed plant-supply kg / Q including attributable losses. Never sum these views or add plant supply to a complete delivered provider."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -730,7 +730,7 @@ process_inventory:
           flow_ref:
             uuid: "210b4222-adda-4097-9e79-f2c9a6c172e4"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Conditional only on R134a equipment actually installed and on externally supplied refrigerant matching the selected native conventional chemical-synthesis route at plant. This row covers synthesis-route initial charge and maintenance supply in separate accounts; it does not cover external reclaimed or other-route refrigerant. Use the distinct reclaimed makeup/initial rows below where applicable; other actual routes require their own specific rows and compatible identities. Retain physical initial charged kg in the equipment register. If the complete equipment provider already includes the matching initial synthesis-supply burden, do not duplicate it; otherwise attribute that one-time supply by the same lifetime-service share as the equipment. Actual synthesis-route maintenance issues remain actual operating quantities. The native chemical-synthesis restriction is binding identity scope, not merely an unverified provider choice. Actual purity, geography, packaging, charging losses and compatible supplier inventory remain separate checks. Onsite recovered recharge remains an internal transfer with actual recovery processing, not a purchase."
+          description: "Conditional only on R134a equipment actually installed and on externally supplied refrigerant matching the selected native conventional chemical-synthesis route at plant. This row covers synthesis-route initial charge and maintenance supply in separate accounts; it does not cover external reclaimed or other-route refrigerant. Use the distinct reclaimed makeup/initial rows below where applicable; other actual routes require their own specific rows and compatible identities. Exclude pre-use losses accounted for under calc_handling_supply. Retain physical initial charged kg in the equipment register. If the complete equipment provider already includes the matching initial synthesis-supply burden, do not duplicate it; otherwise attribute that one-time supply by the same lifetime-service share as the equipment. Actual synthesis-route maintenance issues remain actual operating quantities. The native chemical-synthesis restriction is binding identity scope, not merely an unverified provider choice. Actual purity, geography, packaging, charging losses and compatible supplier inventory remain separate checks. Onsite recovered recharge remains an internal transfer with actual recovery processing, not a purchase."
           amount:
             expression: "Synthesis-route service-attributed unembedded initial supply plus actual synthesis-route external maintenance supply, divided once by Q; collect under cp_r134a_supply; preserve the physical charge ledger"
             value_mode: "calculated_value"
@@ -751,7 +751,7 @@ process_inventory:
           flow_ref:
             uuid: "a4facd51-1e5c-422e-8461-e9562c045164"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Conditional only on documented externally reclaimed, charging-suitable R134a supplied for leakage makeup of actual industrial cold-room/freezer equipment. The selected native makeup identity is not restricted to virgin origin, but its industrial cold-room/freezer makeup purpose remains binding. It does not cover initial fill, other equipment purposes, collected spent refrigerant or untreated waste. Independently verify reclamation source, purity/grade, supplier reclamation process and upstream allocation/boundary; the UUID does not prove those facts and reclamation is not assumed burden-free. This row records external purchases/issues only; onsite recovered-store recharge is an internal transfer and cannot enter it. No freezing of the shrimp product is implied by the equipment identity."
+          description: "Conditional only on documented externally reclaimed, charging-suitable R134a supplied for leakage makeup of actual industrial cold-room/freezer equipment. The selected native makeup identity is not restricted to virgin origin, but its industrial cold-room/freezer makeup purpose remains binding. It does not cover initial fill, other equipment purposes, collected spent refrigerant or untreated waste. Independently verify reclamation source, purity/grade, supplier reclamation process and upstream allocation/boundary; the UUID does not prove those facts and reclamation is not assumed burden-free. This row records external purchases/issues only; onsite recovered-store recharge is an internal transfer and cannot enter it. No freezing of the shrimp product is implied by the equipment identity. Exclude pre-use losses accounted for under calc_handling_supply."
           amount:
             expression: "Actual external reclaimed cold-room makeup issued from route-separated stocks, divided once by Q; collect under cp_r134a_reclaimed_makeup"
             value_mode: "calculated_value"
@@ -770,7 +770,7 @@ process_inventory:
           name: "Externally reclaimed R134a refrigerant for initial charge"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Conditional on actual externally reclaimed, charging-suitable R134a used for initial equipment fill. This is a concrete product supply, not collected spent/waste refrigerant or onsite recovered-store recharge. The native synthesis UUID and makeup-only UUID do not identify this route/use; its product UUID remains unresolved. Verify reclamation grade/source, actual supplier processing, inherited/reclamation burdens and boundary before model use. Keep physical initial kg unchanged; attribute only unembedded one-time supply burden by equipment lifetime service, with no duplicate charge already inside the capital provider."
+          description: "Conditional on actual externally reclaimed, charging-suitable R134a used for initial equipment fill. This is a concrete product supply, not collected spent/waste refrigerant or onsite recovered-store recharge. The native synthesis UUID and makeup-only UUID do not identify this route/use; its product UUID remains unresolved. Verify reclamation grade/source, actual supplier processing, inherited/reclamation burdens and boundary before model use. Keep physical initial kg unchanged; attribute only unembedded one-time supply burden by equipment lifetime service, with no duplicate charge already inside the capital provider. Exclude pre-use losses accounted for under calc_handling_supply."
           amount:
             expression: "Service-attributed unembedded external reclaimed initial supply, divided once by Q; collect under cp_r134a_reclaimed_initial; retain actual physical initial charge"
             value_mode: "calculated_value"
@@ -781,6 +781,46 @@ process_inventory:
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_r134a_reclaimed_initial
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: r134a_synthetic_handling
+          role: "Synthetic R134a supply lost before charging"
+          name: "refrigerant, R134a (tetrafluoroethane)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "210b4222-adda-4097-9e79-f2c9a6c172e4"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only confirmed loss of externally supplied, conventionally synthesized R134a after receipt and before first use of that lot. Verify the at-plant route, grade and provider coverage. Exclude refrigerant actually charged, returned or carried forward. Apply the route-specific stock balance in calc_handling_supply."
+          amount:
+            expression: "Use the attributable unembedded supply lost on this route from cp_r134a_handling, divided by Q once. Keep physical loss and direct release separate from this input."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_r134a_handling
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: r134a_reclaimed_handling
+          role: "Reclaimed R134a supply lost before charging"
+          name: "Externally reclaimed R134a, charging grade"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only externally reclaimed, charging-grade R134a lost after receipt and before the lot is first used. Verify reclamation and upstream coverage. Exclude spent refrigerant, internal recovery and charged quantities. The synthesis and freezer make-up identities do not establish this product UUID. Apply the route-specific stock balance in calc_handling_supply."
+          amount:
+            expression: "Use the attributable unembedded supply lost on this route from cp_r134a_handling, divided by Q once. Keep physical loss and direct release separate from this input."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_r134a_handling
               source_ids:
                 - ghg-product-standard-2011
             ranges: []
@@ -1033,8 +1073,8 @@ dataset_production:
       process_id: "grow"
       flow_role: "grow_water"
       record_type: "foreground_record"
-      raw_fields: "meter total; batch; water quality; supply; density when volume converted"
-      collection_method: "Read calibrated water meter; retain m3 raw total and measured or supplier density at known conditions for kg conversion."
+      raw_fields: "meter total; batch; water quality; supply; density when volume converted Utility source and meter IDs, plant output, storage by lot, all deliveries, returns, network losses, allocation driver, provider scope, water m3 and density at recorded conditions"
+      collection_method: "Read calibrated water meter; retain m3 raw total and measured or supplier density at known conditions for kg conversion. Match source and delivery records over the same interval under calc_utility_supply."
       unit: "kg"
       frequency: "each event; meter interval; cohort close"
       temporal_coverage: "complete actual cohorts in reporting pool including startup, idle, losses and failures"
@@ -1045,8 +1085,8 @@ dataset_production:
       process_id: "dress"
       flow_role: "dress_water"
       record_type: "foreground_record"
-      raw_fields: "meter total; batch; water quality; supply; density when volume converted"
-      collection_method: "Read calibrated water meter; retain m3 raw total and measured or supplier density at known conditions for kg conversion."
+      raw_fields: "meter total; batch; water quality; supply; density when volume converted Utility source and meter IDs, plant output, storage by lot, all deliveries, returns, network losses, allocation driver, provider scope, water m3 and density at recorded conditions"
+      collection_method: "Read calibrated water meter; retain m3 raw total and measured or supplier density at known conditions for kg conversion. Match source and delivery records over the same interval under calc_utility_supply."
       unit: "kg"
       frequency: "each event; meter interval; cohort close"
       temporal_coverage: "complete actual cohorts in reporting pool including startup, idle, losses and failures"
@@ -1293,6 +1333,18 @@ dataset_production:
       site_scope: "identified R134a equipment and cohort services"
       aggregation_rule: "per reference flow"
       quality_evidence: "technician mass records, calibrated cylinder weighing, recovery receipts, provider overlap audit and uncertainty"
+    - protocol_id: cp_r134a_handling
+      process_id: "release"
+      flow_role: "r134a_synthetic_handling; r134a_reclaimed_handling"
+      record_type: "foreground_record"
+      raw_fields: "Supplier, route, lot, container, event date and ID, first-use status, opening/closing unused kg, receipts, transfers, first charges, returns, other exits, measured loss and fate, uncertainty, asset and service shares, provider overlap"
+      collection_method: "Weigh by lot with recorded tare. Pair transfer records and link to cp_r134a by event. Check route, stock origin, prior burdens and loss evidence before allocation."
+      unit: "kg"
+      frequency: "Each handling event and period close"
+      temporal_coverage: "Full cohort including unused stocks carried across periods"
+      site_scope: "All contributing stores and equipment"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibrated weights, custody records, loss reports and supplier inventories"
     - protocol_id: cp_released_shrimp
       process_id: "release"
       flow_role: "released_shrimp"
@@ -1366,6 +1418,14 @@ dataset_production:
       output: "separate physical and attributed results per reference flow"
       source_ids:
         - ghg-product-standard-2011
+    - id: calc_utility_supply
+      applies_to: "grow_water; dress_water"
+      rule: "For each water source use kg from measured mass or volume times density at matching conditions. For each source and interval close opening stock + plant output + imports = closing stock + all net deliveries + exports + evidenced losses. Trace stored quantities with their original burdens. Reconcile internal transfers once. Match site receipts to actual use and site stock changes. Attribute plant output to users by traced deliveries and their share of network losses using measured route drivers across all users. For a shared loss pool L allocate L times each nonnegative driver divided by the positive sum of drivers. Reconcile the shares to L, retaining idle losses and losses on stored supply. Use direct losses only once. Preserve site quantities separately from this upstream attribution. Never assume equal plant and site amounts. Add uncovered distribution energy, treatment and infrastructure once. If a delivered provider already covers production and losses, use the matching delivered exchange instead of adding plant supply or those losses. Missing source, loss or coverage evidence leaves the bridge unresolved."
+      inputs:
+        - cp_grow_water
+        - cp_dress_water
+      output: "Separate attributed plant and physical site quantities before normalization"
+      source_ids: []
     - id: calc_yield
       applies_to: "dress_input; prepared_transfer; heads; shells; rejects; returned_whole"
       rule: "Record raw input, prepared wet product, heads, shells, rejects and water gain/loss separately. Yield = prepared net shrimp / raw whole shrimp, using paired measured masses and a declared drainage basis. Neither whole-to-peeled nor species-to-species equivalence is assumed. Use either the actual returned lot or the harvest receipt for each physical portion, never both."
@@ -1412,7 +1472,7 @@ dataset_production:
         - ghg-product-standard-2011
     - id: calc_refrigerant_supply
       applies_to: "r134a_supply; r134a_reclaimed_makeup; r134a_reclaimed_initial; r134a"
-      rule: "Keep three mutually exclusive external supply accounts. For conventional chemical-synthesis supply S, B_S = I0_S_unembedded×H_pool/H_life + U_S. For external reclaimed initial fill RI, B_RI = I0_RI_unembedded×H_pool/H_life. For external reclaimed cold-room makeup RM, B_RM = U_RM. An unembedded initial amount is zero only if evidence shows its matching route-specific initial supply burden is already inside the capital provider; physical initial charged kg never become zero or get multiplied by a service share. U_S and U_RM are actual route-separated external maintenance issues, each reconciled using its opening unused-supply stock, external receipts/returns, closing stock and separately recorded non-use transfers/losses; neither includes initial fill or onsite recovered recharge. Record internal recovered-store movements separately and retain actual recovery processing. Each external provider includes its actual manufacture or reclamation/upstream allocation and treatment boundary; never assume reclaimed supply has zero burdens or avoided-virgin credit. Apply one final Q normalization after the route-specific numerator is derived. Physical circuit additions and measured leakage follow cp_r134a; do not equate supply with emissions. Audit capital/provider operation and retirement overlaps and retain unknown boundaries explicitly. Use the target-only H_pool of calc_asset_service for each cooling asset, without further product scaling. Track opening, attributed and remaining initial burdens across pools and settle early retirement. Assign shared maintenance and leakage by causal use separately from lifetime manufacture."
+      rule: "Keep three mutually exclusive accounts for charged external supply. Separate pre-use losses under calc_handling_supply. For conventional chemical-synthesis supply S, B_S = I0_S_unembedded×H_pool/H_life + U_S. For external reclaimed initial fill RI, B_RI = I0_RI_unembedded×H_pool/H_life. For external reclaimed cold-room makeup RM, B_RM = U_RM. An unembedded initial amount is zero only if evidence shows its matching route-specific initial supply burden is already inside the capital provider; physical initial charged kg never become zero or get multiplied by a service share. U_S and U_RM are actual route-separated external maintenance issues, each reconciled using its opening unused-supply stock, external receipts/returns, closing stock and separately recorded non-use transfers/losses; neither includes initial fill or onsite recovered recharge. Record internal recovered-store movements separately and retain actual recovery processing. Each external provider includes its actual manufacture or reclamation/upstream allocation and treatment boundary; never assume reclaimed supply has zero burdens or avoided-virgin credit. Apply one final Q normalization after the route-specific numerator is derived. Physical circuit additions and measured leakage follow cp_r134a; do not equate supply with emissions. Audit capital/provider operation and retirement overlaps and retain unknown boundaries explicitly. Use the target-only H_pool of calc_asset_service for each cooling asset, without further product scaling. Track opening, attributed and remaining initial burdens across pools and settle early retirement. Assign shared maintenance and leakage by causal use separately from lifetime manufacture."
       inputs:
         - cp_r134a_supply
         - cp_r134a_reclaimed_makeup
@@ -1422,6 +1482,14 @@ dataset_production:
       output: "distinct synthesis/reclaimed supply kg before final Q normalization, separate from full physical charge and leakage"
       source_ids:
         - ghg-product-standard-2011
+    - id: calc_handling_supply
+      applies_to: "r134a_synthetic_handling; r134a_reclaimed_handling"
+      rule: "For each supplier lot and route, close unused opening kg + external receipts + traced transfers in = closing unused kg + first charges + returns and other documented exits + transfers out + confirmed pre-use loss. Use disjoint events and cancel matched internal transfers. Trace externally reclaimed lots even in shared recovered stores. Do not treat unexplained residuals as loss. Carry stored supply burdens across periods. Account for the upstream production or reclamation of confirmed losses once, including losses when no charge occurs. Exclude quantities already covered in supplier or asset burdens. Keep these losses outside charged initial and make-up kg. Attribute commissioning losses on the same lifetime service basis as the associated initial supply. Assign routine losses by documented causal shares across all users including idle and failed operations. For each route, the attributable supply in kg is the sum of unembedded loss kg per event times its beneficiary share. Require nonnegative shares summing to one over all beneficiaries and periods. Normalize once. Retain full physical kg. Count only evidenced atmospheric releases in the existing air ledger once, with no second release for the same loss. Internal recovered gas carries no new supply burden. Missing origin or attribution stays unresolved."
+      inputs:
+        - cp_r134a_handling
+        - cp_r134a
+      output: "Attributed pre-use supply losses in kg by route per reference flow"
+      source_ids: []
     - id: calc_inbound_freight
       applies_to: "inbound_reefer"
       rule: "For each actual refrigerated-diesel-truck leg, T_leg = carried cargo kg / 1000 × actual leg distance km; sum these unnormalized t*km only for the declared reporting pool. Cargo includes actual transported product/material, packing and other hauled mass, not just net shrimp. Retain vehicle/load factor, empty-return allocation, temperature control and provider service boundary; select a matching t*km provider with those conditions. If its billed native unit is hours, vehicle-km or another service, create that separate unit-consistent card instead of converting without evidence. Supplier-included, outsourced and own-vehicle legs are mutually exclusive ledger tags: do not add service already embedded upstream; own vehicles use actual specific fuel, electricity, refrigerant and emission rows instead of the outsourced provider. No distance, load factor or emission factor is prescribed."
@@ -1474,6 +1542,14 @@ validation_rules:
     applies_to: "model"
     rule: "Report checked and skipped scope, unresolved UUIDs, missing supplier inventory, measurement uncertainty and representativeness. Engineering checks do not establish scientific approval or publication readiness."
     source_ids: []
+  - rule_id: v_utility_supply
+    applies_to: "grow_water; dress_water"
+    rule: "Check source and user balances, non-overlapping coverage and a single normalization. Reject unsupported unit yields or duplicate delivery burdens."
+    source_ids: []
+  - rule_id: v_handling_supply
+    applies_to: "r134a_synthetic_handling; r134a_reclaimed_handling"
+    rule: "Reconcile loss lots with charged, unused, returned and exported stock. Reject omitted upstream loss burdens, duplicate supply or release, and inferred emissions from unexplained stock differences."
+    source_ids: []
 published_dataset_profile:
   dataset_role: "Conditional foreground aquaculture production through first saleable release"
   downstream_use: "secondary_dataset; background_dataset"
@@ -1509,7 +1585,7 @@ data_sources:
     used_for: "Authoritative GHG inventory boundary/disclosure, allocation and valueless-waste treatment principles only. Capital/non-attributable inclusion is permitted with disclosure; this PCR chooses capital inclusion, first-release partial boundary, two-ledger implementation, asset-service formula and failed-pool design. No full-standard conformity, all-impact completeness or shrimp-production evidence is established."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:dd56339bfaaf2cc08349b3fb2a7e1d096c976defc87870f8907843f17a7c7901"
+  source_sha256: "sha256:a6a42287e4fe564d2907954d02b8ea6611087104308e045e6116f32078d645e1"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6588"
@@ -1560,16 +1636,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_52089"
+    - unit_id: "normative_54748"
       family: "allocation"
       span:
         start:
-          offset: 52089
-          line: 717
+          offset: 54748
+          line: 747
           column: 1
         end:
-          offset: 54295
-          line: 725
+          offset: 56954
+          line: 755
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_separate | all_processes | Keep an unallocated physical ledger of every purchase, transfer, stock, product, co-product, waste and emission; never multiply physical heads/shells, transfers or waste masses by economic/service shares to force a balance. Assign upstream and common-process burden vectors separately by direct metering/subdivision first, then justified causal drivers; if allocation is unavoidable use documented physical relationships, or economic/other justified relationships when these cannot be established. Record factors and ensure applicable shares sum to one. Physical-inventory and attributed-LCI views are alternative linked views, never additive totals. GHG chapter 9 supports this burden-allocation hierarchy; the separate-ledger implementation and asset service driver are PCR choices. | ghg-product-standard-2011 |\n| a_dress | dressing_coproducts | Retain actual unallocated masses and waste/product status of heads, shells and rejects. For valuable co-products, preserve their burden vector and the chosen physical or justified economic allocation basis; if causal evidence is insufficient, disclose that gap and report mass/economic sensitivities without claiming universal causality. Use same-period net prices and measured sale quantities. Allocation changes attributed burdens only, not the raw dressing mass balance or measured yield. The Asian study supplies a sensitivity precedent, not a cold-water shrimp factor. | ghg-product-standard-2011; asian-aquaculture-2015 |\n| a_loss | all_losses | Retain the physical mortality/waste masses and their incurred production/treatment burdens; no production burden is allocated to valueless waste as though it were a saleable co-product. GHG chapter 9 supports retaining waste treatment in the product system. This attributional PCR additionally selects no assumed avoided-feed, sequestration, nutrient-removal or substitution credit; those restrictions are PCR choices, not a claim that the source prescribes every possible LCA scenario. Disclose separate consequential scenarios. | ghg-product-standard-2011 |\n\n"
       headings:
@@ -1588,12 +1664,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 52089
-              line: 717
+              offset: 54748
+              line: 747
               column: 1
             end:
-              offset: 52129
-              line: 717
+              offset: 54788
+              line: 747
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1608,18 +1684,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_93097"
+    - unit_id: "normative_99906"
       family: "validation"
       span:
         start:
-          offset: 93097
-          line: 793
+          offset: 99906
+          line: 826
           column: 1
         end:
-          offset: 95170
-          line: 802
+          offset: 102455
+          line: 837
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_applicable | category | Reject unsupported farmed origin, other taxa, wild harvest, mere wild holding, frozen/thawed or processed states. Require an evidenced live whole or raw fresh/chilled terminal lot and disclose the commercial-route evidence gap. Without traceable species-specific grow-out and saleable release, block a positive-output dataset. Industry-average use additionally requires representative commercial evidence. | cpc30-04352; eumofa-coldwater; awi-crango |\n| v_mass | released_shrimp | Check Q > 0, net kg, separate species/state/form, reference output 1 kg, same denominator in all cards/protocols and single normalization. Check raw dressing mass balance, recorded yield, excluded ice/water/packaging and retained loss burden. |  |\n| v_boundary | all inventory rows | Check each activated actual exchange, upstream evidence, stock vectors and waste/emission fate. Internal transfer totals match; no duplicated hatchery, ice energy, transport, treatment or first-release count. Conditional absence requires recorded justification, not a zero substituted for unknown. Require closed E/R/U accounts and unique loss events. Match returns to original lots. Correct original Q for permanent rejection, never credit the same kg twice. For same-form rework assign additional ice, power, water, boxes, liners, losses and treatment to the original cohort even across periods. Reconcile each consumable by stock change and receipts. Keep zero-output adjustments unnormalized. For a form change require matched reversals, separate denominators and burden transfer under calc_form_change. Reject duplicate return and harvest quantities, unsupported nutrient deductions and reuse of one intake portion at multiple outlets. |  |\n| v_coverage | model | Report checked and skipped scope, unresolved UUIDs, missing supplier inventory, measurement uncertainty and representativeness. Engineering checks do not establish scientific approval or publication readiness. |  |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_applicable | category | Reject unsupported farmed origin, other taxa, wild harvest, mere wild holding, frozen/thawed or processed states. Require an evidenced live whole or raw fresh/chilled terminal lot and disclose the commercial-route evidence gap. Without traceable species-specific grow-out and saleable release, block a positive-output dataset. Industry-average use additionally requires representative commercial evidence. | cpc30-04352; eumofa-coldwater; awi-crango |\n| v_mass | released_shrimp | Check Q > 0, net kg, separate species/state/form, reference output 1 kg, same denominator in all cards/protocols and single normalization. Check raw dressing mass balance, recorded yield, excluded ice/water/packaging and retained loss burden. |  |\n| v_boundary | all inventory rows | Check each activated actual exchange, upstream evidence, stock vectors and waste/emission fate. Internal transfer totals match; no duplicated hatchery, ice energy, transport, treatment or first-release count. Conditional absence requires recorded justification, not a zero substituted for unknown. Require closed E/R/U accounts and unique loss events. Match returns to original lots. Correct original Q for permanent rejection, never credit the same kg twice. For same-form rework assign additional ice, power, water, boxes, liners, losses and treatment to the original cohort even across periods. Reconcile each consumable by stock change and receipts. Keep zero-output adjustments unnormalized. For a form change require matched reversals, separate denominators and burden transfer under calc_form_change. Reject duplicate return and harvest quantities, unsupported nutrient deductions and reuse of one intake portion at multiple outlets. |  |\n| v_coverage | model | Report checked and skipped scope, unresolved UUIDs, missing supplier inventory, measurement uncertainty and representativeness. Engineering checks do not establish scientific approval or publication readiness. |  |\n| v_utility_supply | grow_water; dress_water | Check source and user balances, non-overlapping coverage and a single normalization. Reject unsupported unit yields or duplicate delivery burdens. |  |\n| v_handling_supply | r134a_synthetic_handling; r134a_reclaimed_handling | Reconcile loss lots with charged, unused, returned and exported stock. Reject omitted upstream loss burdens, duplicate supply or release, and inferred emissions from unexplained stock differences. |  |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1636,12 +1712,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 93097
-              line: 793
+              offset: 99906
+              line: 826
               column: 1
             end:
-              offset: 93119
-              line: 793
+              offset: 99928
+              line: 826
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1712,94 +1788,120 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_separate"
       identity_kind: "explicit"
-      unit_id: "normative_52089"
+      unit_id: "normative_54748"
       source_span:
         start:
-          offset: 52202
-          line: 721
+          offset: 54861
+          line: 751
           column: 1
         end:
-          offset: 53047
-          line: 721
+          offset: 55706
+          line: 751
           column: 846
     - pointer: "/allocation_rules/1"
       rule_id: "a_dress"
       identity_kind: "explicit"
-      unit_id: "normative_52089"
+      unit_id: "normative_54748"
       source_span:
         start:
-          offset: 53048
-          line: 722
+          offset: 55707
+          line: 752
           column: 1
         end:
-          offset: 53709
-          line: 722
+          offset: 56368
+          line: 752
           column: 662
     - pointer: "/allocation_rules/2"
       rule_id: "a_loss"
       identity_kind: "explicit"
-      unit_id: "normative_52089"
+      unit_id: "normative_54748"
       source_span:
         start:
-          offset: 53710
-          line: 723
+          offset: 56369
+          line: 753
           column: 1
         end:
-          offset: 54293
-          line: 723
+          offset: 56952
+          line: 753
           column: 584
     - pointer: "/validation_rules/0"
       rule_id: "v_applicable"
       identity_kind: "explicit"
-      unit_id: "normative_93097"
+      unit_id: "normative_99906"
       source_span:
         start:
-          offset: 93192
-          line: 797
+          offset: 100001
+          line: 830
           column: 1
         end:
-          offset: 93671
-          line: 797
+          offset: 100480
+          line: 830
           column: 480
     - pointer: "/validation_rules/1"
       rule_id: "v_mass"
       identity_kind: "explicit"
-      unit_id: "normative_93097"
+      unit_id: "normative_99906"
       source_span:
         start:
-          offset: 93672
-          line: 798
+          offset: 100481
+          line: 831
           column: 1
         end:
-          offset: 93948
-          line: 798
+          offset: 100757
+          line: 831
           column: 277
     - pointer: "/validation_rules/2"
       rule_id: "v_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_93097"
+      unit_id: "normative_99906"
       source_span:
         start:
-          offset: 93949
-          line: 799
+          offset: 100758
+          line: 832
           column: 1
         end:
-          offset: 94930
-          line: 799
+          offset: 101739
+          line: 832
           column: 982
     - pointer: "/validation_rules/3"
       rule_id: "v_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_93097"
+      unit_id: "normative_99906"
       source_span:
         start:
-          offset: 94931
-          line: 800
+          offset: 101740
+          line: 833
           column: 1
         end:
-          offset: 95168
-          line: 800
+          offset: 101977
+          line: 833
           column: 238
+    - pointer: "/validation_rules/4"
+      rule_id: "v_utility_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_99906"
+      source_span:
+        start:
+          offset: 101978
+          line: 834
+          column: 1
+        end:
+          offset: 102176
+          line: 834
+          column: 199
+    - pointer: "/validation_rules/5"
+      rule_id: "v_handling_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_99906"
+      source_span:
+        start:
+          offset: 102177
+          line: 835
+          column: 1
+        end:
+          offset: 102453
+          line: 835
+          column: 277
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1827,27 +1929,27 @@ normative_context:
           column: 186
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_52089"
+      unit_id: "normative_54748"
       source_span:
         start:
-          offset: 52089
-          line: 717
+          offset: 54748
+          line: 747
           column: 1
         end:
-          offset: 52129
-          line: 717
+          offset: 54788
+          line: 747
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_93097"
+      unit_id: "normative_99906"
       source_span:
         start:
-          offset: 93097
-          line: 793
+          offset: 99906
+          line: 826
           column: 1
         end:
-          offset: 93119
-          line: 793
+          offset: 99928
+          line: 826
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1856,5 +1958,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:dd56339bfaaf2cc08349b3fb2a7e1d096c976defc87870f8907843f17a7c7901"
-  generated_content_sha256: "sha256:85c33eed44d6b3001b189966e5af38661e7fbf6a05364819e6cb483b4bfc29e6"
+    sha256: "sha256:a6a42287e4fe564d2907954d02b8ea6611087104308e045e6116f32078d645e1"
+  generated_content_sha256: "sha256:417032255811674b552a8fee3c413a1155de325fb71d9ad71c3814cb398f7075"

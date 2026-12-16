@@ -118,7 +118,7 @@ measurement_rules:
       name: "Net calorific value"
       uuid: ""
     required_unit: "MJ"
-    rule: "Meter kWh ×3.6 gives MJ; match below-1kV CN supply for the confirmed flow. Different voltage/territory requires a suitable identity and source."
+    rule: "Use this flow only for the Chinese (CN) grid consumption mix of alternating current delivered below 1 kV to the user. Split supplies by meter and route. Convert attributed AC kWh to MJ once using 1 kWh = 3.6 MJ."
   - id: material_stock
     applies_to: "copy_paper, toner"
     required_property_ref:
@@ -437,7 +437,7 @@ process_inventory:
           flow_ref:
             uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value / MJ"
-          description: "Actual purchased low-voltage electricity below 1 kV; keep supplier scope and convert metered kWh to MJ. Other voltage/territory requires matching supply identity. This retained direct-read identity describes CN supply; a different geography requires a separately matched identity."
+          description: "Only metered Chinese (CN) grid consumption mix delivered to users below 1 kV qualifies. Verify location, voltage, period, supply mix and the provider boundary. For other regions, voltage levels or dedicated supplies, use a separately matched flow and provider. Model self-generation from actual inputs and releases once. Do not add generation or network losses a second time when the delivered supply includes them. Leave unmatched supplies unresolved and retain their measured quantities."
           amount:
             expression: "Actual disjoint attributable native quantity for the declared assignment/cohort / Q; cp_utilities."
             value_mode: "calculated_value"
@@ -733,8 +733,8 @@ dataset_production:
       process_id: "p_support"
       flow_role: "Electricity, heat, at-plant water and distribution"
       record_type: "meter/supplier/source-network balance"
-      raw_fields: "separate resource; meter/date/readings/native units; voltage/heat state; each source factory output and density/state; all-user deliveries; network imports/exports; losses; opening/closing network stock; source-to-user contribution/allocation; actual distribution stages and positive R"
-      collection_method: "Reconcile each resource separately. Close source/network water balance on compatible units/state, all users and the same period before attributing plant demand; separately bridge measured volume/mass and native references. No undocumented density/yield or user-delivery=factory-output assumption; preserve distinct complete-delivery versus plant/distribution coverage"
+      raw_fields: "separate resource; meter/date/readings/native units; voltage/heat state; each source factory output and density/state; all-user deliveries; network imports/exports; losses; opening/closing network stock; source-to-user contribution/allocation; actual distribution stages and positive R AC meter ID, location, voltage, supply route, grid mix, provider coverage and disjoint kWh by source"
+      collection_method: "Reconcile each resource separately. Close source/network water balance on compatible units/state, all users and the same period before attributing plant demand; separately bridge measured volume/mass and native references. No undocumented density/yield or user-delivery=factory-output assumption; preserve distinct complete-delivery versus plant/distribution coverage Reconcile grid imports, dedicated purchases and onsite generation separately with meter and contract evidence. Apply the CN grid identity only to the matching below-1 kV user supply."
       unit: "kWh; MJ; kg; m3"
       frequency: "Monthly and period close"
       temporal_coverage: "Same declared assignment/cohort interval and matched supply-network balance; tails separate"
@@ -981,6 +981,10 @@ validation_rules:
     rule: "Require one output 1 Item(s), declared assignment function/extent/quality/duration and positive finite homogeneous Q; unresolved service identity remains explicit. Author reference conventions are not source-fixed quantities."
     source_ids:
       - ghg-product-2011
+  - rule_id: v_power_scope
+    applies_to: "electricity"
+    rule: "Reject this UUID for any supply outside the CN grid consumption mix delivered below 1 kV, including self-generation. Require separate source quantities and coverage evidence before combining burdens."
+    source_ids: []
   - rule_id: v_function
     applies_to: "complete category"
     rule: "Preserve public-awareness education, influence and community/social activity/facility support for special groups; distinguish actual independent legal/care/formal-education and other supplied outputs. Provider identity alone does not establish category."
@@ -1042,18 +1046,18 @@ data_sources:
     used_for: "General service magnitude/duration/quality, disclosed boundary/process map and allocation framework. Assignment count and specific access/stock/assets/tails are authored adaptations requiring primary data, not all-impact certification."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e1b9906464fa1fc70e792efaef44ebcd08f9670d03fd9bbda9dc48ccea9ca3df"
+  source_sha256: "sha256:62154a8b18bbf553e5adea066d5f0b2132e8e06686aa4f58833c36e795d9857f"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_10078"
+    - unit_id: "normative_10146"
       family: "system_boundary"
       span:
         start:
-          offset: 10078
+          offset: 10146
           line: 66
           column: 1
         end:
-          offset: 17472
+          offset: 17540
           line: 97
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual advocacy/support responsibility, declared group/function and expressed access needs, assignment definition and opening raw/WIP/finished materials, assets and retained records. A beneficiary's identity or health condition is context. |\n| starting_condition_role | Entry to actual service preparation and provision; no manufactured disability/ethnicity, guaranteed participation, rights improvement or political effect. |\n| product_classification_scope | Full special-group protection/betterment category, including public education/influence and community/social activity/facility support; no paid-member, single-group or provider-only restriction. |\n| recursive_input_rule | Partner/umbrella/local organization or purchased same-category work has one disjoint responsibility and native supplier boundary; consolidate internal transfers and never add full partner service plus the same components. |\n| upstream_dataset_requirement | Actual paid/donated materials and access services, physical/digital information, utilities/endpoints, venue/travel/facility support, full-life equipment/building shares and waste/retention tails within responsibility, each once. |\n| disclosure | Function and group/access context; requested and supplied extent/quality; partners and distinct legal/care/education outputs; donations/financial transfers; supplier versus own stages; travel/access/endpoints; unused/WIP stocks; all-user capital/idle/historical shares; future tails; missing identities and bridges. |\n\nInclude actual awareness/information preparation and dissemination, collective representation/consultation and community/social activity/facility coordination or support that fulfils the declared special-group advocacy function. Public education and awareness may be delivered through resources, discussions, films, workshops or other actual formats; those labels alone do not convert it into independent formal education. A provider can also supply independent training, professional consulting, litigation or care. Identify the supplied product and contractual responsibility, allocate shared resources and retain native supplier boundaries rather than either absorbing every other activity or excluding genuine awareness work. MRG's provider page lists both advocacy and legal cases; DR UK's page lists both advice/policy work and commercial streams; Runnymede explicitly describes limits to case support/courses. These are provider examples with different boundaries, not category-wide exclusions (`druk-functions`; `mrg-functions`; `runnymede-boundaries`).\n\nDeclare actual requested and supplied accessibility and participation arrangements. Sign/spoken-language interpretation, captioning, Braille or large-print production, remote endpoints, accessible venues and transport are conditional individual contributions when actually used, not a presumed recipe for every disabled or minority person. Record the native supplier service and format, or its disjoint own components, and do not infer that an existing device or volunteered service has zero attributable resource use. A person's body, language or impairment is not a consumable or an emission. No individual medical, ethnic or political identifiers belong in the methodological evidence package.\n\nCommunity/social activities and facility support are explicitly in category scope. Distinguish advocacy coordination, providing access or supporting the activity from an independently delivered treatment, personal care, formal educational course, construction project or cultural/sport product. Actual third-party contributions can be inputs to the declared assignment without relabelling their entire category as advocacy. Funds/grants passed on, membership dues and reimbursement are financial transactions; resource quantities follow actual paid/donated goods/services received or used under documented responsibility. A grant to a hospital, school or community building does not automatically place its entire lifetime operation in the advocacy inventory. Keep the actual administration/support footprint and separately identify any directly supplied project inputs.\n\nMap preparation, partner coordination, physical/digital communications, access services, facility support, actual journeys and records/closure. A complete bought print/access/venue/cloud/transport service and the same own material, utility, capital or labor-service component are alternative representations for the same contribution. Facility support must disclose actual service availability and coverage, not merely funded floor area. All-user historical/current/future manufacture/maintenance/end-of-life and idle/readiness shares apply to actual owned or borrowed equipment/buildings; complete supplier-contained capital is not added again. Supplier invoice price alone neither measures physical service nor establishes zero/complete coverage.\n\nService-owned journeys and declared necessary access/assistance travel or endpoints are counted within the chosen supplied-access responsibility; unrelated household activity and subsequent independent legal/care/education services remain outside. Disclose access/commuting extensions and missing data rather than silently setting them to zero. Site sanitary wastewater and plant influent are distinct reference points: reconcile volume/composition, collection losses/infiltration and native supplier units; no generic 1,000 kg/m3 or unresolved secondary-mass reference is adopted. No avoided travel, alleged discrimination reduction, rights secured, clinical improvement or policy benefit is an automatic inventory credit.\n\nThe cards do not force an own boiler, refrigerant or medical item onto this service. For every actually present additional fuel, refrigerant species, cleaning/material/food/access service, waste or elementary pollutant, add a separate specific card and primary protocol before claiming completeness. A fuel route includes actual own emissions separately from upstream supply; any refrigerant route needs an external-unused-batch supply ledger and a complete closed free-unused/recovered-stock plus installed-charge release ledger, rather than treating top-up as leakage. No universal resource range, energy intensity or access format is prescribed. GHG Product Standard provides a carbon-method framework; the specific assignment, donation/stock/asset/access/tail rules here are authored adaptations requiring actual records, not a claim of all-impact certification (`ghg-product-2011`).\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_category | whole service | Preserve special-group protection/betterment through public education/influence and community/social activity/facility support; distinguish actual independent products by function. | un-cpc3-95993; un-cpc3-95 |\n| b_provider | actual delivery | Inspect each provider's supplied outputs, access responsibilities and partner/service limits, without adopting a whole-organization footprint or a universal branded delivery recipe. | druk-functions; mrg-functions; runnymede-boundaries |\n| b_supply | all processes | Reconcile native supplier stages and own components, paid/donated physical receipts, all-beneficiary assets and actual versus future tails once. | ghg-product-2011 |\n\n"
@@ -1073,11 +1077,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 10078
+              offset: 10146
               line: 66
               column: 1
             end:
-              offset: 10099
+              offset: 10167
               line: 66
               column: 22
           text: "## 5. System Boundary"
@@ -1093,15 +1097,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40129"
+    - unit_id: "normative_40406"
       family: "allocation"
       span:
         start:
-          offset: 40129
+          offset: 40406
           line: 546
           column: 1
         end:
-          offset: 42419
+          offset: 42696
           line: 556
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivide | assignments and independent products | Trace direct resources and separate actual awareness/public-education, representation, community/activity/facility support and independently supplied legal/care/formal-education/construction/cultural/sport outputs. Partner/umbrella/local work is consolidated once. Organizational mission or funding source does not turn every activity into this final advocacy product. | ghg-product-2011; un-cpc3-95993; un-cpc3-95 |\n| a_causal | shared native pools | For each one-resource pool use evidenced causal meter, task/load, room-area-time or staff-task-time shares. Partition across all recipients/outputs, including failed/idle/readiness and free services, so shares sum to one. A mixed sum of kg, MJ, items and money is never one pool. | ghg-product-2011 |\n| a_residual | unseparated common burden | If causal/physical relationships cannot be supported, disclose and justify another relationship and an alternative sensitivity driver. Any residual economic key excludes pass-through funds unrelated to supplied outputs; money, beneficiary identity, alleged rights success and social outcomes cannot become physical equivalence or reference amounts. | ghg-product-2011 |\n| a_assets | own assets and building | Allocate actual configured equipment over positive whole-life use on one consistent driver, including every beneficiary, idle/readiness periods, historical allocated shares and future remaining fraction. Track cumulative disjoint manufacture/maintenance/end-of-life shares; no full manufacture each period, no negative/over-one shares, closed lifetime ledger reconciles to one. Building service uses evidenced whole-life area-time and matching supplier reference, not a generic service life. Complete bought-service capital and the same own capital are mutually exclusive. | ghg-product-2011 |\n| a_no_effect_credit | all outputs | Do not credit avoided travel, alleged reduced discrimination, clinical improvement or changed policies. Actual staff/volunteer tasks are resource drivers, not human metabolic/wage material flows. Delivery and resource accounting do not prove social effectiveness. | ghg-product-2011 |\n\n"
@@ -1121,11 +1125,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40129
+              offset: 40406
               line: 546
               column: 1
             end:
-              offset: 40169
+              offset: 40446
               line: 546
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1141,18 +1145,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_63337"
+    - unit_id: "normative_63898"
       family: "validation"
       span:
         start:
-          offset: 63337
+          offset: 63898
           line: 599
           column: 1
         end:
-          offset: 65341
-          line: 610
+          offset: 66139
+          line: 611
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | advocacy_output | Require one output 1 Item(s), declared assignment function/extent/quality/duration and positive finite homogeneous Q; unresolved service identity remains explicit. Author reference conventions are not source-fixed quantities. | ghg-product-2011 |\n| v_function | complete category | Preserve public-awareness education, influence and community/social activity/facility support for special groups; distinguish actual independent legal/care/formal-education and other supplied outputs. Provider identity alone does not establish category. | un-cpc3-95993; un-cpc3-95 |\n| v_quantity | all inventory rows | Each row has one atomic exchange and per-reference denominator; derived quantities use calculated_value with a collection protocol. Verify finite native quantities, positive R, dimension/configuration/state bridges and one Q division. No monetary material flow or default intensity. | ghg-product-2011 |\n| v_reconcile | resources and tails | Reconcile all physical paid/donated receipts, unused-only deductions, issued/rejected/WIP/finished states and original embodied burdens; shared all-user/idle/historical capital, access supplier components and actual/future tails are disjoint. Actual added fuel/refrigerant routes need complete supply/emission balances before completeness claims. | ghg-product-2011 |\n| v_identity | reference and selected flows | Use confirmed direct-read identities and official localized displays only; count and unit support do not verify a special-group advocacy service. Failed new authentication is no evidence of database absence. | ghg-product-2011 |\n| v_outcome | dataset interpretation | No rights secured, policy change, reduced discrimination or health/social outcome as physical output or avoided-impact credit. Mechanical checking does not approve scientific methodology, legal compliance or social effectiveness. | un-cpc3-95993 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | advocacy_output | Require one output 1 Item(s), declared assignment function/extent/quality/duration and positive finite homogeneous Q; unresolved service identity remains explicit. Author reference conventions are not source-fixed quantities. | ghg-product-2011 |\n| v_power_scope | electricity | Reject this UUID for any supply outside the CN grid consumption mix delivered below 1 kV, including self-generation. Require separate source quantities and coverage evidence before combining burdens. |  |\n| v_function | complete category | Preserve public-awareness education, influence and community/social activity/facility support for special groups; distinguish actual independent legal/care/formal-education and other supplied outputs. Provider identity alone does not establish category. | un-cpc3-95993; un-cpc3-95 |\n| v_quantity | all inventory rows | Each row has one atomic exchange and per-reference denominator; derived quantities use calculated_value with a collection protocol. Verify finite native quantities, positive R, dimension/configuration/state bridges and one Q division. No monetary material flow or default intensity. | ghg-product-2011 |\n| v_reconcile | resources and tails | Reconcile all physical paid/donated receipts, unused-only deductions, issued/rejected/WIP/finished states and original embodied burdens; shared all-user/idle/historical capital, access supplier components and actual/future tails are disjoint. Actual added fuel/refrigerant routes need complete supply/emission balances before completeness claims. | ghg-product-2011 |\n| v_identity | reference and selected flows | Use confirmed direct-read identities and official localized displays only; count and unit support do not verify a special-group advocacy service. Failed new authentication is no evidence of database absence. | ghg-product-2011 |\n| v_outcome | dataset interpretation | No rights secured, policy change, reduced discrimination or health/social outcome as physical output or avoided-impact credit. Mechanical checking does not approve scientific methodology, legal compliance or social effectiveness. | un-cpc3-95993 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1169,11 +1173,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 63337
+              offset: 63898
               line: 599
               column: 1
             end:
-              offset: 63359
+              offset: 63920
               line: 599
               column: 23
           text: "## 9. Validation Rules"
@@ -1193,418 +1197,431 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 11695
+          offset: 11763
           line: 79
           column: 1
         end:
-          offset: 12756
+          offset: 12824
           line: 79
           column: 1062
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 12758
+          offset: 12826
           line: 81
           column: 1
         end:
-          offset: 13454
+          offset: 13522
           line: 81
           column: 697
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 13456
+          offset: 13524
           line: 83
           column: 1
         end:
-          offset: 14326
+          offset: 14394
           line: 83
           column: 871
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 14328
+          offset: 14396
           line: 85
           column: 1
         end:
-          offset: 15076
+          offset: 15144
           line: 85
           column: 749
     - pointer: "/system_boundary/rules/4"
       rule_id: "system_boundary_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 15078
+          offset: 15146
           line: 87
           column: 1
         end:
-          offset: 15801
+          offset: 15869
           line: 87
           column: 724
     - pointer: "/system_boundary/rules/5"
       rule_id: "system_boundary_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 15803
+          offset: 15871
           line: 89
           column: 1
         end:
-          offset: 16690
+          offset: 16758
           line: 89
           column: 888
     - pointer: "/system_boundary/rules/6"
       rule_id: "b_category"
       identity_kind: "explicit"
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 16763
+          offset: 16831
           line: 93
           column: 1
         end:
-          offset: 17004
+          offset: 17072
           line: 93
           column: 242
     - pointer: "/system_boundary/rules/7"
       rule_id: "b_provider"
       identity_kind: "explicit"
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 17005
+          offset: 17073
           line: 94
           column: 1
         end:
-          offset: 17275
+          offset: 17343
           line: 94
           column: 271
     - pointer: "/system_boundary/rules/8"
       rule_id: "b_supply"
       identity_kind: "explicit"
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 17276
+          offset: 17344
           line: 95
           column: 1
         end:
-          offset: 17470
+          offset: 17538
           line: 95
           column: 195
     - pointer: "/allocation_rules/0"
       rule_id: "a_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_40129"
+      unit_id: "normative_40406"
       source_span:
         start:
-          offset: 40242
+          offset: 40519
           line: 550
           column: 1
         end:
-          offset: 40713
+          offset: 40990
           line: 550
           column: 472
     - pointer: "/allocation_rules/1"
       rule_id: "a_causal"
       identity_kind: "explicit"
-      unit_id: "normative_40129"
+      unit_id: "normative_40406"
       source_span:
         start:
-          offset: 40714
+          offset: 40991
           line: 551
           column: 1
         end:
-          offset: 41049
+          offset: 41326
           line: 551
           column: 336
     - pointer: "/allocation_rules/2"
       rule_id: "a_residual"
       identity_kind: "explicit"
-      unit_id: "normative_40129"
+      unit_id: "normative_40406"
       source_span:
         start:
-          offset: 41050
+          offset: 41327
           line: 552
           column: 1
         end:
-          offset: 41462
+          offset: 41739
           line: 552
           column: 413
     - pointer: "/allocation_rules/3"
       rule_id: "a_assets"
       identity_kind: "explicit"
-      unit_id: "normative_40129"
+      unit_id: "normative_40406"
       source_span:
         start:
-          offset: 41463
+          offset: 41740
           line: 553
           column: 1
         end:
-          offset: 42095
+          offset: 42372
           line: 553
           column: 633
     - pointer: "/allocation_rules/4"
       rule_id: "a_no_effect_credit"
       identity_kind: "explicit"
-      unit_id: "normative_40129"
+      unit_id: "normative_40406"
       source_span:
         start:
-          offset: 42096
+          offset: 42373
           line: 554
           column: 1
         end:
-          offset: 42417
+          offset: 42694
           line: 554
           column: 322
     - pointer: "/validation_rules/0"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_63337"
+      unit_id: "normative_63898"
       source_span:
         start:
-          offset: 63432
+          offset: 63993
           line: 603
           column: 1
         end:
-          offset: 63712
+          offset: 64273
           line: 603
           column: 281
     - pointer: "/validation_rules/1"
+      rule_id: "v_power_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_63898"
+      source_span:
+        start:
+          offset: 64274
+          line: 604
+          column: 1
+        end:
+          offset: 64510
+          line: 604
+          column: 237
+    - pointer: "/validation_rules/2"
       rule_id: "v_function"
       identity_kind: "explicit"
-      unit_id: "normative_63337"
+      unit_id: "normative_63898"
       source_span:
         start:
-          offset: 63713
-          line: 604
+          offset: 64511
+          line: 605
           column: 1
         end:
-          offset: 64031
-          line: 604
+          offset: 64829
+          line: 605
           column: 319
-    - pointer: "/validation_rules/2"
+    - pointer: "/validation_rules/3"
       rule_id: "v_quantity"
       identity_kind: "explicit"
-      unit_id: "normative_63337"
+      unit_id: "normative_63898"
       source_span:
         start:
-          offset: 64032
-          line: 605
+          offset: 64830
+          line: 606
           column: 1
         end:
-          offset: 64371
-          line: 605
+          offset: 65169
+          line: 606
           column: 340
-    - pointer: "/validation_rules/3"
+    - pointer: "/validation_rules/4"
       rule_id: "v_reconcile"
       identity_kind: "explicit"
-      unit_id: "normative_63337"
+      unit_id: "normative_63898"
       source_span:
         start:
-          offset: 64372
-          line: 606
+          offset: 65170
+          line: 607
           column: 1
         end:
-          offset: 64777
-          line: 606
+          offset: 65575
+          line: 607
           column: 406
-    - pointer: "/validation_rules/4"
+    - pointer: "/validation_rules/5"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_63337"
+      unit_id: "normative_63898"
       source_span:
         start:
-          offset: 64778
-          line: 607
+          offset: 65576
+          line: 608
           column: 1
         end:
-          offset: 65052
-          line: 607
+          offset: 65850
+          line: 608
           column: 275
-    - pointer: "/validation_rules/5"
+    - pointer: "/validation_rules/6"
       rule_id: "v_outcome"
       identity_kind: "explicit"
-      unit_id: "normative_63337"
+      unit_id: "normative_63898"
       source_span:
         start:
-          offset: 65053
-          line: 608
+          offset: 65851
+          line: 609
           column: 1
         end:
-          offset: 65339
-          line: 608
+          offset: 66137
+          line: 609
           column: 287
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 10078
+          offset: 10146
           line: 66
           column: 1
         end:
-          offset: 10099
+          offset: 10167
           line: 66
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 10127
+          offset: 10195
           line: 70
           column: 1
         end:
-          offset: 11693
+          offset: 11761
           line: 77
           column: 333
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 11695
+          offset: 11763
           line: 79
           column: 1
         end:
-          offset: 12756
+          offset: 12824
           line: 79
           column: 1062
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 12758
+          offset: 12826
           line: 81
           column: 1
         end:
-          offset: 13454
+          offset: 13522
           line: 81
           column: 697
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 13456
+          offset: 13524
           line: 83
           column: 1
         end:
-          offset: 14326
+          offset: 14394
           line: 83
           column: 871
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 14328
+          offset: 14396
           line: 85
           column: 1
         end:
-          offset: 15076
+          offset: 15144
           line: 85
           column: 749
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 15078
+          offset: 15146
           line: 87
           column: 1
         end:
-          offset: 15801
+          offset: 15869
           line: 87
           column: 724
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 15803
+          offset: 15871
           line: 89
           column: 1
         end:
-          offset: 16690
+          offset: 16758
           line: 89
           column: 888
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 16763
+          offset: 16831
           line: 93
           column: 1
         end:
-          offset: 17004
+          offset: 17072
           line: 93
           column: 242
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 17005
+          offset: 17073
           line: 94
           column: 1
         end:
-          offset: 17275
+          offset: 17343
           line: 94
           column: 271
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_10078"
+      unit_id: "normative_10146"
       source_span:
         start:
-          offset: 17276
+          offset: 17344
           line: 95
           column: 1
         end:
-          offset: 17470
+          offset: 17538
           line: 95
           column: 195
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40129"
+      unit_id: "normative_40406"
       source_span:
         start:
-          offset: 40129
+          offset: 40406
           line: 546
           column: 1
         end:
-          offset: 40169
+          offset: 40446
           line: 546
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_63337"
+      unit_id: "normative_63898"
       source_span:
         start:
-          offset: 63337
+          offset: 63898
           line: 599
           column: 1
         end:
-          offset: 63359
+          offset: 63920
           line: 599
           column: 23
 projection_metadata:
@@ -1614,5 +1631,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e1b9906464fa1fc70e792efaef44ebcd08f9670d03fd9bbda9dc48ccea9ca3df"
-  generated_content_sha256: "sha256:aeac450bb4d1db0ac6e31295d5cf78860b5bff59effeaec0ba92284a26a7a9da"
+    sha256: "sha256:62154a8b18bbf553e5adea066d5f0b2132e8e06686aa4f58833c36e795d9857f"
+  generated_content_sha256: "sha256:953f93ea46e6ca384866204a4ec402e1a383f78e89546633e0fbc9ff293eee32"
