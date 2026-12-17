@@ -36,21 +36,28 @@ classification_refs:
     title: "Farmed cold-water shrimps and prawns (Pandalus spp., Crangon crangon), live, fresh or chilled"
     mapping_type: narrower
 version: 0.1.0
-updated_at_utc: '2026-12-10T02:39:13.239302Z'
+updated_at_utc: '2026-12-16T06:05:10Z'
 review_metadata:
+  accounting_revision: docs/adr/2026-12-15-cpc04-accounting.md
   inventory_contract:
     atomic_flows: v1
     localized_flow_names: tiangong_zh_v1
   scope_decision: Conditional category method across farms and brands; no commercial representative production route is established.
-  evidence_review: docs/reviews/cpc04-repair-20261210/final-repair/04352/author-report.md
+  evidence_review: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/final-repair/04352/author-report.md
   unresolved:
     - Scientific review and independent Chinese translation approval remain pending; not publication-ready.
     - Original 04352 terminal/method hold remains unresolved for actual commercial species-specific aquaculture and saleable terminal state. EUMOFA counterevidence applies to common shrimp and Northern prawn, not all Pandalus species.
     - No exact reference-product direct-read match is confirmed. Reference product and intermediate cold-water shrimp UUIDs remain empty; incompatible wild-resource, frozen, white-shrimp and other-farmed-shrimp search candidates are not adopted.
-    - Twenty inventory flow UUIDs remain unverified after actual platform searches and direct reads; each precise unresolved identity and contradictory candidate is recorded below. Confirmed generic physical identities do not establish actual supplier compatibility, material grade, life stage, composition or commercial production.
+    - Twenty-two inventory flow UUIDs remain unverified, including the producer return and reclaimed R134a lost before use. Retained searches and direct reads do not establish those identities. Confirmed generic physical identities do not establish actual supplier compatibility, material grade, life stage, composition or commercial production.
     - No actual farm, supplier inventory, commercial yield, survival, feed ratio, energy demand, asset life, emission factor or safe shelf life is established. Foreground collection is required; quantitative industry ranges are not inferred.
     - Mass, energy and transport property/unitgroup identities use retained official support direct-response bytes and original receipt rehashed locally. This is historical support identity evidence, not a new online authentication; AC and newly adopted flow identities use current-run actual direct responses. None establishes supplier compatibility.
   unresolved_flow_identities:
+    - row_id: r134a_reclaimed_handling
+      process_id: release
+      name: "Externally reclaimed R134a, charging grade"
+      status: unverified
+      uuid: ""
+      reason: "No verified charging-grade reclaimed supply identity for pre-use loss. Synthesis, actual freezer make-up and spent refrigerant are incompatible. Retain the supplier burden pending matching evidence."
     - row_id: tank
       status: unverified
       reason: "Three actual searches returned HDPE/PE resin, plastic parts, fertilizer paste and containers, not a complete HDPE rearing tank. Resin is not the whole asset; no compatible flow selected."
@@ -75,6 +82,12 @@ review_metadata:
     - row_id: dress_input
       status: unverified
       reason: "No precise farmed Pandalus/Crangon live whole harvest identity in actual raw/juvenile/reference searches; rejected white-shrimp, other-farmed, frozen and wild-resource substitutes."
+    - row_id: returned_whole
+      process_id: dress
+      name: Returned whole raw farmed cold-water shrimp for dressing
+      status: unverified
+      uuid: ""
+      reason: Retained harvest and product evidence does not verify a returned whole fresh or chilled lot for raw dressing. Live harvest, wild, frozen and other shrimp identities cannot be substituted.
     - row_id: metabisulfite
       status: unverified
       reason: "Direct f33bf641-68ac-4e46-93f4-834fce0ec5bb has correct CAS/name and Product/Mass but native context says In the air/Oxidation treatment and organic-sulfur classification, contradictory to purchased bath-additive supply. Identity remains unverified rather than silently overriding context."
@@ -112,52 +125,60 @@ review_metadata:
       status: unverified
       reason: "External reclaimed initial-fill product identity remains unconfirmed. The synthesis UUID is route-incompatible and a4facd51 is makeup-only; three bounded external-reclaimed searches failed fetch, which is not platform-wide absence. Independently read alternative 6df483d5 binds a ship already-charged industry estimate with assumed R134a for unspecified sources, not an external qualified reclaimed supply interface. Do not use collected spent/waste refrigerant as charging-grade supply."
   verified_flow_identities:
+    - row_id: r134a_synthetic_handling
+      process_id: release
+      uuid: 210b4222-adda-4097-9e79-f2c9a6c172e4
+      official_name_zh: 制冷剂，R134a（四氟乙烷）
+      scope: "Conventional chemical synthesis at plant only. Only unembedded supply for confirmed pre-use losses, separate from charged quantities and emissions."
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/final-repair/04934/evidence/synthetic_r134a.direct.response.json
+      response_sha256: 4973612a397d4af3752ff356a655f2c8329ba1894a162f1ea167078a8ed9430b
+      receipt: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/final-repair/04934/evidence/synthetic_r134a.source-receipt.json
     - row_id: pump
       uuid: bbd91be4-dc00-44c2-8bc1-f67ee79174a7
-      evidence: docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
     - row_id: artemia
       uuid: 92299b39-8365-40a9-922e-b0fddd5236b2
-      evidence: docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
     - row_id: bicarbonate
       uuid: 4aef6625-223e-4097-8b0d-97eb9a3e1cb1
-      evidence: docs/reviews/cpc04-repair-20261210/final-repair/04352/route-identity-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/final-repair/04352/route-identity-audit.json
     - row_id: grow_water
       uuid: d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36
-      evidence: docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
     - row_id: dress_water
       uuid: d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36
-      evidence: docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
     - row_id: seawater_in
       uuid: 172a3db9-6556-11dd-ad8b-0800200c9a66
-      evidence: docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
     - row_id: sludge
       uuid: 725c8f6e-7975-4155-a250-1f95ef70c508
-      evidence: docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
     - row_id: ammonium
       uuid: 08a91e70-3ddc-11dd-97d5-0050c2490048
-      evidence: docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
     - row_id: phosphate
       uuid: 08a91e70-3ddc-11dd-978a-0050c2490048
-      evidence: docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
     - row_id: r134a_supply
       uuid: 210b4222-adda-4097-9e79-f2c9a6c172e4
-      evidence: docs/reviews/cpc04-repair-20261210/final-repair/04352/route-identity-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/final-repair/04352/route-identity-audit.json
     - row_id: ice
       uuid: 24f9f87d-3f3e-49cb-9413-c7471f5d290b
-      evidence: docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
     - row_id: r134a
       uuid: fe0acd60-3ddc-11dd-a6d2-0050c2490048
-      evidence: docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
     - row_id: grow_electricity
       uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
-      evidence: docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
     - row_id: dress_electricity
       uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
-      evidence: docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
     - row_id: cold_electricity
       uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
-      evidence: docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/04352/row-uuid-audit.json
     - row_id: r134a_reclaimed_makeup
       uuid: a4facd51-1e5c-422e-8461-e9562c045164
-      evidence: docs/reviews/cpc04-repair-20261210/final-repair/04352/route-identity-audit.json
+      evidence: https://github.com/Candywangx/tiangong-lca-pcr/blob/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc04-repair-20261210/final-repair/04352/route-identity-audit.json
   identity_scope_note: Physical flow identities only; actual stages, product conditions, grade, chemistry, compartment, supplier inventories and native-context restrictions remain independently verified. HFC-134a has no native Chinese baseName and retains its native label. Native primary-production, chemical-synthesis and industrial cold-room makeup restrictions bind applicability; external reclaimed initial fill and makeup are distinct from synthesis supply and onsite recovered transfers.
