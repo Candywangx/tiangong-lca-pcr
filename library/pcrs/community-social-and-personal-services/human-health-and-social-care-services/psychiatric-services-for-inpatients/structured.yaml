@@ -819,7 +819,7 @@ dataset_production:
       flow_role: "wastewater"
       record_type: "Measured activity and calculation bridge"
       raw_fields: "Mixedwastewater netmass or sewervolumeV_mix; rho_mix matching composition/temperature/state and uncertainty; same-boundary/W complete liquid/nonwater inputs, outflows, storage change, reuse, separatewasteliquids; water component route inputwatercontents, nonsewer water/storage andevidencedw_H2O or complete M_nonwater; solution water/nonwater deduplication; treatment; d/H; D"
-      collection_method: "Usecalc_support mixture routes: measured mass orV_mix*rho_mix, or complete mixture balance/evidencedcompositionbridge; supply-minus-nonsewer is not automatically mixedwastewaterkg; attribute once then/D"
+      collection_method: "Use calc_support mixture routes: measured mass orV_mix*rho_mix, or complete mixture balance/evidencedcompositionbridge; supply-minus-nonsewer is not automatically mixedwastewaterkg; attribute once then/D"
       unit: "kg"
       frequency: "Each event/meter interval; monthly and W reconciliation"
       temporal_coverage: "W=[t0,t1)"
@@ -1011,7 +1011,7 @@ dataset_production:
       flow_role: "refrigerant_input"
       record_type: "Measured activity and calculation bridge"
       raw_fields: "HFC-134a lot/virgin-reclaimed route; external stock M0/M1,P_new/U_new/T_new; physicalinitialQ_init_W, replenishmentQ_rep_W, stock discard/evidencedlossQ_dis_W and disjoint evidence; systemID/W; operationald/H andD; historicalinitialQ_init_life/provenance; same-capital whole-lifeH_life and alreadyattributedu_WF, all-user/all-period shares/remaining-life history; openingalreadycharged assets; manufacture coverage/actualnativeR kg/stages; nonmanufacturing eventledger/uncertainty"
-      collection_method: "Reconcile physicalQ_sup separately from manufacture usingcalc_refrigerant_supply; uncovered initial manufacture gets one whole-life share, not all installationW; actual replenishment/stock discard uses one same-system W calc_share; match positive supplier R by stage then normalize once/D, never changeS+C"
+      collection_method: "Reconcile physicalQ_sup separately from manufacture using calc_refrigerant_supply; uncovered initial manufacture gets one whole-life share, not all installationW; actual replenishment/stock discard uses one same-system W calc_share; match positive supplier R by stage then normalize once/D, never changeS+C"
       unit: "kg"
       frequency: "Each receipt/fill/recovery lot"
       temporal_coverage: "W=[t0,t1)"
@@ -1047,7 +1047,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_water
       applies_to: "water"
-      rule: "m_water=(V_end-V_start)*rho_water; rho_water>0 in kg/m3 at the recorded conditions; m_attr follows calc_share. This yields supply/water-component mass only; rho_water cannot substitute for mixed-wastewaterrho_mix, and total sewerkg needs the separatecalc_support bridge."
+      rule: "m_water=(V_end-V_start)*rho_water; rho_water>0 in kg/m3 at the recorded conditions; m_attr follows calc_share. This yields supply/water-component mass only; rho_water cannot substitute for mixed-wastewater density rho_mix, and total sewerkg needs the separate calc_support bridge."
       inputs:
         - cp_water
       output: "m_attr kg"
@@ -1125,7 +1125,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_refrigerant_supply
       applies_to: "refrigerant_input"
-      rule: "Retain physicalQ_sup=M0+P_new-M1-U_new-T_new=Q_init_W+Q_rep_W+Q_dis_W, same system and W externally supplied lotkg, with disjoint nonnegative initial filling, actual replenishment and stock discard/evidenced loss. M0/M1 are not installed charge or internal recovery; internal reuse is not newpurchase. Keep a separate manufacture ledger: Q_init_life is evidenced initial-fill mass for this capital, including pre-W already-charged asset history; alpha_WF=u_WF/H_life, H_life>0,withu_WF andH_life in the SAME actual all-user capital service/assigned-availability driver and units. u_WF already includes theF physical share, no furthercalc_share; Q_init_eq=Q_init_life*alpha_WF, not all initial manufacture in installationW. Across all users/periods cumulativealpha<=1 with full-life closure at 1; changed life/early retirement/overrun requires preserved history and revised remaining shares, not reset; missing initial history/life evidence remainsgap. If equipment/building whole-life package already includes initial manufacture, retain physical quantity but exclude that manufacturing contribution without another allocation. ActualQ_rep_W andQ_dis_W follow one same system and W calc_share toQ_oper_attr; operational discard/treatment responsibility stays in actual W, not initial-manufacture amortization. Only for identical manufacture route/covered stages, uncovered manufacture quantityQ_mfg_attr=Q_init_eq+Q_oper_attr; if initial manufacture covered, this row uses onlyQ_oper_attr. Scale matched manufacture vector by actual positive native supplier R kg and divide byD once, or no further/D for proven already normalized quantity; manufacture equivalents are not physicalQ_sup. Retain actual event records for initial transport/installation and other nonmanufacturing stages under their existing declared capital/operational allocation and package coverage: split/match stages, never apply manufacture equivalents indiscriminately to a complete supply package or omit/duplicate stages. Operational stock-disposal remains in actual W. Actual replenishment and fullS+C atmospheric emissions retain actual W; manufacture allocation never removes/alters physical S0/C0/P or calc_refrigerant."
+      rule: "Retain physicalQ_sup=M0+P_new-M1-U_new-T_new=Q_init_W+Q_rep_W+Q_dis_W, same system and W externally supplied lotkg, with disjoint nonnegative initial filling, actual replenishment and stock discard/evidenced loss. M0/M1 are not installed charge or internal recovery; internal reuse is not newpurchase. Keep a separate manufacture ledger: Q_init_life is evidenced initial-fill mass for this capital, including pre-W already-charged asset history; alpha_WF=u_WF/H_life, H_life>0,withu_WF andH_life in the SAME actual all-user capital service/assigned-availability driver and units. u_WF already includes theF physical share, no further calc_share; Q_init_eq=Q_init_life*alpha_WF, not all initial manufacture in installationW. Across all users/periods cumulativealpha<=1 with full-life closure at 1; changed life/early retirement/overrun requires preserved history and revised remaining shares, not reset; missing initial history/life evidence remainsgap. If equipment/building whole-life package already includes initial manufacture, retain physical quantity but exclude that manufacturing contribution without another allocation. ActualQ_rep_W andQ_dis_W follow one same system and W calc_share to Q_oper_attr; operational discard/treatment responsibility stays in actual W, not initial-manufacture amortization. Only for identical manufacture route/covered stages, uncovered manufacture quantityQ_mfg_attr=Q_init_eq+Q_oper_attr; if initial manufacture covered, this row uses onlyQ_oper_attr. Scale matched manufacture vector by actual positive native supplier R kg and divide byD once, or no further/D for proven already normalized quantity; manufacture equivalents are not physicalQ_sup. Retain actual event records for initial transport/installation and other nonmanufacturing stages under their existing declared capital/operational allocation and package coverage: split/match stages, never apply manufacture equivalents indiscriminately to a complete supply package or omit/duplicate stages. Operational stock-disposal remains in actual W. Actual replenishment and fullS+C atmospheric emissions retain actual W; manufacture allocation never removes/alters physical S0/C0/P or calc_refrigerant."
       inputs:
         - cp_refrigerant_input
         - cp_refrigerant
@@ -1153,7 +1153,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_support
       applies_to: "meal, laundry, wastewater"
-      rule: "Meals=sum actual supplied lunch portions with declared menu; laundry=sum dry sheet kg per actual wash cycle; these rules unchanged and not interchangeable with wastewater. WastewaterM_mix is same-boundary/W total mixture kg: use measurednetmass, orV_mix_m3*rho_mix_kg_per_m3,rho_mix>0 measured/evidenced for actual sewage composition/temperature/state, not clean-water density. Alternative: complete mixture mass balanceM_mix=sum all incoming mixturemass-storageincrease-sum nonsewer outgoingmass, disjoint actual terms covering water AND nonwater. A water balance first yields onlyM_water: cover all actual water-bearing inputs, water storage and nonsewer water, including formulation water once; then evidenced same-mixture water mass fraction 0<w_H2O<=1 givesM_mix=M_water/w_H2O, or complete nonwater evidence givesM_mix=M_water+M_nonwater. Choose one route, never sum alternatives; no duplicate finished solution/its water-nonwater components, internal reuse or separately collected waste liquids. Pollutant/COD/element indicators cannot directly substitute total nonwatermass. Reconcile boundary, composition completeness, uncertainty and residuals; missing density/composition/completeness leaves a gap or requires measurement, not water component masquerading as mixture kg or negative residual clippedzero. OnceM_mix formed, applycalc_share once then/D once and retain actual treatment supplier stages."
+      rule: "Meals=sum actual supplied lunch portions with declared menu; laundry=sum dry sheet kg per actual wash cycle; these rules unchanged and not interchangeable with wastewater. WastewaterM_mix is same-boundary/W total mixture kg: use measurednetmass, orV_mix_m3*rho_mix_kg_per_m3,rho_mix>0 measured/evidenced for actual sewage composition/temperature/state, not clean-water density. Alternative: complete mixture mass balanceM_mix=sum all incoming mixture mass-storageincrease-sum nonsewer outgoingmass, disjoint actual terms covering water AND nonwater. A water balance first yields onlyM_water: cover all actual water-bearing inputs, water storage and nonsewer water, including formulation water once; then evidenced same-mixture water mass fraction 0<w_H2O<=1 givesM_mix=M_water/w_H2O, or complete nonwater evidence givesM_mix=M_water+M_nonwater. Choose one route, never sum alternatives; no duplicate finished solution/its water-nonwater components, internal reuse or separately collected waste liquids. Pollutant/COD/element indicators cannot directly substitute total nonwatermass. Reconcile boundary, composition completeness, uncertainty and residuals; missing density/composition/completeness leaves a gap or requires measurement, not water component masquerading as mixture kg or negative residual clippedzero. OnceM_mix formed, apply calc_share once then/D once and retain actual treatment supplier stages."
       inputs:
         - cp_meal
         - cp_laundry
@@ -1245,7 +1245,7 @@ data_sources:
     used_for: "Conditional ECT resource pathway only; no default medicine, dose, frequency or clinical efficacy factor adopted"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:87e6b575dbf300be4d0e0ec12ef8b2604e4032e812a77e11298a1032d084155e"
+  source_sha256: "sha256:bfb96c8c42a513f6dad574d7f33e090cbfca5482b10ba7ac9142e49b81914a77"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4978"
@@ -1344,15 +1344,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_58618"
+    - unit_id: "normative_58634"
       family: "validation"
       span:
         start:
-          offset: 58618
+          offset: 58634
           line: 597
           column: 1
         end:
-          offset: 60809
+          offset: 60825
           line: 607
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_basis | all inventory rows | Require positive D, complete admission/transfer/leave timeline, aligned numerator periods and consistent units. Still-admitted patients contribute activity but not a completed episode. Zero denominator yields no intensity, not zero impact. | `ghg-product-2011` |\n| validate_identity | all inventory rows | Check product/waste/elementary types, atomic identities, actual routes and all UUID property/unit compatibility. Missing UUIDs remain unresolved and block UUID-bound downstream handoff; property/time/count IDs cannot substitute for a service flow. | `ghg-product-2011` |\n| validate_comparison | ward | Comparisons require matched clinical function, cohort and endpoints, both patientday and complete-episode context, matched outsourcing/travel/infrastructure boundaries, allocation and uncertainty. Disclose outcomes, deaths, transfers and readmission/follow-up scope; never infer treatment success or superiority from lower activity. | `ghg-product-2011`; `unsd-cpc3-2025` |\n| validate_refrigerant_capital | refrigerant_input, refrigerant | Reconcile separate physical initial/replenishment/stock discard and manufacture ledgers; uncovered initial manufacture needs same-capital positive lifedriver, all-user/all-period cumulative<=1/full closure at 1 andhistory, not all installationW or a secondshare of attributed quantity. Coveredpackages not chargedmanufacturetwice; matchstagevector/positive R and normalize once/D; operational replenishment/discard and fullS+C emissions keepactualW and unchangedphysicalbalance; unknownlife/coverage remainsgap. | `ghg-product-2011` |\n| validate_wastewater_mass | water, wastewater | Require total mixedwastewaterkg: verify measured mass/matched-state mixture density or complete mixture/water fraction/nonwaterbridge; supplywaterbalance alone not totalmassproof. No duplicate water/finished solution/reuse/separate liquids, indicators not totalnonwatermass; missing evidence/unexplained residual remainsgap, not cleanwaterdensity orzero; same-boundary one attribution/normalization. | `ghg-product-2011` |\n\n"
@@ -1372,11 +1372,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 58618
+              offset: 58634
               line: 597
               column: 1
             end:
-              offset: 58640
+              offset: 58656
               line: 597
               column: 23
           text: "## 9. Validation Rules"
@@ -1461,66 +1461,66 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_basis"
       identity_kind: "explicit"
-      unit_id: "normative_58618"
+      unit_id: "normative_58634"
       source_span:
         start:
-          offset: 58713
+          offset: 58729
           line: 601
           column: 1
         end:
-          offset: 59015
+          offset: 59031
           line: 601
           column: 303
     - pointer: "/validation_rules/1"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_58618"
+      unit_id: "normative_58634"
       source_span:
         start:
-          offset: 59016
+          offset: 59032
           line: 602
           column: 1
         end:
-          offset: 59329
+          offset: 59345
           line: 602
           column: 314
     - pointer: "/validation_rules/2"
       rule_id: "validate_comparison"
       identity_kind: "explicit"
-      unit_id: "normative_58618"
+      unit_id: "normative_58634"
       source_span:
         start:
-          offset: 59330
+          offset: 59346
           line: 603
           column: 1
         end:
-          offset: 59734
+          offset: 59750
           line: 603
           column: 405
     - pointer: "/validation_rules/3"
       rule_id: "validate_refrigerant_capital"
       identity_kind: "explicit"
-      unit_id: "normative_58618"
+      unit_id: "normative_58634"
       source_span:
         start:
-          offset: 59735
+          offset: 59751
           line: 604
           column: 1
         end:
-          offset: 60335
+          offset: 60351
           line: 604
           column: 601
     - pointer: "/validation_rules/4"
       rule_id: "validate_wastewater_mass"
       identity_kind: "explicit"
-      unit_id: "normative_58618"
+      unit_id: "normative_58634"
       source_span:
         start:
-          offset: 60336
+          offset: 60352
           line: 605
           column: 1
         end:
-          offset: 60807
+          offset: 60823
           line: 605
           column: 472
   diagnostics:
@@ -1562,14 +1562,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_58618"
+      unit_id: "normative_58634"
       source_span:
         start:
-          offset: 58618
+          offset: 58634
           line: 597
           column: 1
         end:
-          offset: 58640
+          offset: 58656
           line: 597
           column: 23
 projection_metadata:
@@ -1579,5 +1579,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:87e6b575dbf300be4d0e0ec12ef8b2604e4032e812a77e11298a1032d084155e"
-  generated_content_sha256: "sha256:f540ee06b406ff271ce69f65366d4b1079f7a6b29ce0a57110a537b4873fec25"
+    sha256: "sha256:bfb96c8c42a513f6dad574d7f33e090cbfca5482b10ba7ac9142e49b81914a77"
+  generated_content_sha256: "sha256:67519880a35a381821833c1d77eb33872042cdce26be2226eeb75f1196debb20"

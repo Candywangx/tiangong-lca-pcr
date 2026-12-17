@@ -990,8 +990,8 @@ dataset_production:
       process_id: "cold_chain"
       flow_role: "courier"
       record_type: "Measured native quantity and stage ledger"
-      raw_fields: "Consignment/specimen-to-legl IDs; per-leg loading/unloading/carriedscope, distance_km_l andgross_carried_mass_kg_l under actual payload convention including specimen/packaging; direct-F mass OR full-load pool andd_l/H_l perleg; nativeunit/R/full-load supplier-service coverage and prior attribution; temperature/time, failed/rejected/referred, return/empty-leg responsibility and actual native service; supplier cooling/packaging coverage; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
-      collection_method: "Usecalc_transport per-leg product then sum; F-consignment payload already attributed gets no secondshare, full-load pool one attributionperleg, retainquantity_state; match actual supplier R/nativeunit/stages then existing supplier_scale/normalization once, not specimen grams asvehiclekm; completecourier versus same ownstages exclusive, no invented empty-leg payload/zero burden"
+      raw_fields: "Consignment/specimen-to-legl IDs; per-leg loading/unloading/carriedscope, distance_km_l and gross_carried_mass_kg_l under actual payload convention including specimen/packaging; direct-F mass OR full-load pool and d_l/H_l per leg; nativeunit/R/full-load supplier-service coverage and prior attribution; temperature/time, failed/rejected/referred, return/empty-leg responsibility and actual native service; supplier cooling/packaging coverage; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      collection_method: "Use calc_transport per-leg products, then sum; F-consignment payload already attributed gets no secondshare, full-load pool one attribution per leg, retain quantity_state; match actual supplier R/nativeunit/stages then existing supplier_scale/normalization once, not specimen grams asvehiclekm; completecourier versus same ownstages exclusive, no invented empty-leg payload/zero burden"
       unit: "t*km"
       frequency: "Each lot/run/event/meter interval; reconcile W"
       temporal_coverage: "W=[t0,t1)"
@@ -1062,7 +1062,7 @@ dataset_production:
       process_id: "waste"
       flow_role: "blood_residue"
       record_type: "Measured native quantity and stage ledger"
-      raw_fields: "Specimen/aliquotIDs andcp_specimen same-boundary/W; opening/closing wholeblood stocks; actual boundary-crossing wholebloodwaste netmass, time/contamination/fate; analysis/aliquot as intermediate events only; no duplicate tube-retained blood/separate liquids/other mixtures; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
+      raw_fields: "Specimen/aliquotIDs and cp_specimen same-boundary/W; opening/closing wholeblood stocks; actual boundary-crossing wholebloodwaste netmass, time/contamination/fate; analysis/aliquot as intermediate events only; no duplicate tube-retained blood/separate liquids/other mixtures; quantity_state; direct-F/all-user mode and d/H; supplier R/U/function/quality/capacity/stages; prior attribution/normalization proof; F/W/N_F"
       collection_method: "Reconcile actual terminal wholebloodwaste via cp_specimen/calc_specimen/calc_waste, not an extra waste amount from analysedmass orsamplecount; other matrices/reagentmixtures separately identified. Human specimen is the tested subject, not invented manufactured blood-product supply"
       unit: "kg"
       frequency: "Each lot/run/event/meter interval; reconcile W"
@@ -1135,7 +1135,7 @@ dataset_production:
       flow_role: "matrix_and_fate"
       record_type: "Specimen/aliquot custody ledger"
       raw_fields: "Fixed physical boundary and W; matrix/mixture, parent-child specimenIDs; physical openingM_open and closingM_close stocks including pre-W retained, analysed-but-retained and in-process material; externalreceiptsM_external_in, actual reagentadditionsM_reagents_added/lots; disjoint actual externaltransfersM_external_out, solidwasteM_solid_waste, separate liquidwasteM_liquid_waste, other evidenced physicaloutflowsM_verified_other_out; analysis/aliquot/internal-transfer events and parent-child mass links as intermediate trace only; retained-in-solid liquid versus separate liquidwaste deduplication; dates/temperature/measured mass or matchedcompositiondensity; rejection/recall, final fateowner, residual/uncertainty"
-      collection_method: "Usecalc_specimen same-boundary/W opening-to-closing terminal ledger; weigh or convert each stream with its own state/composition density, not additivevolume; analysis, aliquoting and internal transfers create neither new incoming patient specimens nor terminal sinks; retain custody across W through actual final responsibility"
+      collection_method: "Use calc_specimen same-boundary/W opening-to-closing terminal ledger; weigh or convert each stream with its own state/composition density, not additivevolume; analysis, aliquoting and internal transfers create neither new incoming patient specimens nor terminal sinks; retain custody across W through actual final responsibility"
       unit: "kg"
       frequency: "Each transfer/aliquot/disposal event"
       temporal_coverage: "complete actual custody including W boundaries"
@@ -1202,7 +1202,7 @@ dataset_production:
         - who-lqms-2011
     - id: calc_transport
       applies_to: "courier"
-      rule: "For a matched mass-distance supplier reference, q_tkm=sum_l[(gross_carried_mass_kg_l/1000)*distance_km_l],each leg mass in kg and distance in km from its actual carried consignments/packaging and payload convention. Update loads after loading/unloading; never sum masses first then multiply a chosen leg distance. Full-load-pool route: q_l_all=(m_l_all/1000)*distance_km_l then one actual causal load/route responsibilitys_l=d_l/H_l, H_l>0,toq_l_F. Direct-F-consignment route:q_l_F=(m_l_F/1000)*distance_km_l, without another s_l; mixed routes have disjoint direct/shared pools, q_attr=sum_l q_l_F, retainquantity_state and no second allocation under native_state. Supplier full-load reference R is its actual positive native reference matched in function/unit/quality/capacity/stages, not a second payload-allocation fraction; existing supplier_scale usesq_attr/R andN_F once, alreadyper_F no further normalization. Include attributable failed/rejected/referred samples, returns and declared empty-leg responsibility; empty legs have zero physical payload tonne-kilometres but not zero burden, covered supplier return/empty stages or separately matched native trip/vehicle resources must carry it, never invent payload. IfR isparcel/trip/vehiclekm rather thant*km, use actual evidenced native quantity/bridge, not service equivalence inferred from specimen mass. Complete courier/coldchain versus same own vehicle/fuel/cooling/capital split stages exclusive. Record temperature/time deviations, packaging and specimen versus payloadmass separately; no default payload/occupancy/distance/coldfactor."
+      rule: "For a matched mass-distance supplier reference, q_tkm=sum_l[(gross_carried_mass_kg_l/1000)*distance_km_l],each leg mass in kg and distance in km from its actual carried consignments/packaging and payload convention. Update loads after loading/unloading; never sum masses first then multiply a chosen leg distance. Full-load-pool route: q_l_all=(m_l_all/1000)*distance_km_l then one actual causal load/route responsibility s_l=d_l/H_l, H_l>0,to q_l_F. Direct-F-consignment route:q_l_F=(m_l_F/1000)*distance_km_l, without another s_l; mixed routes have disjoint direct/shared pools, q_attr=sum_l q_l_F, retain quantity_state and no second allocation under native_state. Supplier full-load reference R is its actual positive native reference matched in function/unit/quality/capacity/stages, not a second payload-allocation fraction; existing supplier_scale uses q_attr/R and N_F once, alreadyper_F no further normalization. Include attributable failed/rejected/referred samples, returns and declared empty-leg responsibility; empty legs have zero physical payload tonne-kilometres but not zero burden, covered supplier return/empty stages or separately matched native trip/vehicle resources must carry it, never invent payload. IfR isparcel/trip/vehiclekm rather thant*km, use actual evidenced native quantity/bridge, not service equivalence inferred from specimen mass. Complete courier/coldchain versus same own vehicle/fuel/cooling/capital split stages exclusive. Record temperature/time deviations, packaging and specimen versus payloadmass separately; no default payload/occupancy/distance/coldfactor."
       inputs:
         - cp_courier
         - cp_specimen
@@ -1326,7 +1326,7 @@ data_sources:
     used_for: "Original inventory/sample collection/rejection/retention/transport/disposal and QC/repeat/reporting context. Concrete reagent/material examples are conditional actual-route candidates, not WHO assay recipes. This historical handbook does not establish current accreditation or reproduce a current ISO standard."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4f63d160efd0c46924da36546437bc5997a98a2751de6723d4424f3d0db2568e"
+  source_sha256: "sha256:41a0784aab317b014f3278c6713959cee98ecb68223c3f30110a58c25e611993"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5637"
@@ -1425,15 +1425,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_66981"
+    - unit_id: "normative_66997"
       family: "validation"
       span:
         start:
-          offset: 66981
+          offset: 66997
           line: 620
           column: 1
         end:
-          offset: 68717
+          offset: 68733
           line: 628
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_service | reference_service | Require human F and positive N_F, complete target/panel/matrix/method/report qualifiers, actual technical authorization and count mapping; incomplete panels, invalid samples and QC are not additional completed patient tests. | `unsd-cpc3-2025`; `who-lqms-2011` |\n| validate_quantities | all inventory rows | Audit native quantity state, stock/formulation/density, batch/support allocation, cold/transport payload, sample fate and asset cumulative ledgers. Same-stage supplier q/R and single N_F normalization must be explicit and nonduplicative. Any unknown applicable route or unexplained/negative balance remains a study blocker; never clip or label not_applicable. For specimens verify same-boundary/W opening+externalin+reagents=closing+disjoint externalout/solidwaste/liquidwaste/evidenced other materialout; analysis/aliquot/internal transfer not extra sinks, retained liquid not duplicated, unknown transformation/loss remainsgap. For transport verify eachlegmass timesits owndistance then sum, loading/unloading, direct F versus full-load attribution once, R as supplier scaling not second allocation, and empty-leg responsibility retained despite zero payload; preserve soleN_F normalization. | `ghg-product-2011` |\n| validate_identity | all inventory rows | Verify every atomic flow/type/official localized name and property/unit chain before UUID-bound handoff. Reference product and unverified rows remain manifest-tracked, never replaced by count/time properties. Machine pass is not complete identities, scientific approval, assay validity or clinical efficacy. | `ghg-product-2011` |\n\n"
@@ -1453,11 +1453,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 66981
+              offset: 66997
               line: 620
               column: 1
             end:
-              offset: 67003
+              offset: 67019
               line: 620
               column: 23
           text: "## 9. Validation Rules"
@@ -1555,40 +1555,40 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_service"
       identity_kind: "explicit"
-      unit_id: "normative_66981"
+      unit_id: "normative_66997"
       source_span:
         start:
-          offset: 67076
+          offset: 67092
           line: 624
           column: 1
         end:
-          offset: 67379
+          offset: 67395
           line: 624
           column: 304
     - pointer: "/validation_rules/1"
       rule_id: "validate_quantities"
       identity_kind: "explicit"
-      unit_id: "normative_66981"
+      unit_id: "normative_66997"
       source_span:
         start:
-          offset: 67380
+          offset: 67396
           line: 625
           column: 1
         end:
-          offset: 68341
+          offset: 68357
           line: 625
           column: 962
     - pointer: "/validation_rules/2"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_66981"
+      unit_id: "normative_66997"
       source_span:
         start:
-          offset: 68342
+          offset: 68358
           line: 626
           column: 1
         end:
-          offset: 68715
+          offset: 68731
           line: 626
           column: 374
   diagnostics:
@@ -1630,14 +1630,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_66981"
+      unit_id: "normative_66997"
       source_span:
         start:
-          offset: 66981
+          offset: 66997
           line: 620
           column: 1
         end:
-          offset: 67003
+          offset: 67019
           line: 620
           column: 23
 projection_metadata:
@@ -1647,5 +1647,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4f63d160efd0c46924da36546437bc5997a98a2751de6723d4424f3d0db2568e"
-  generated_content_sha256: "sha256:81e008f5d4ed908715281feb5e9a4b1a08a198092ad62604f9dfc5c32ddef2c5"
+    sha256: "sha256:41a0784aab317b014f3278c6713959cee98ecb68223c3f30110a58c25e611993"
+  generated_content_sha256: "sha256:5cbe675be25bb71e8de94a2abdcf07621c4b6e998d80b8ff6fe08162adcf3299"
