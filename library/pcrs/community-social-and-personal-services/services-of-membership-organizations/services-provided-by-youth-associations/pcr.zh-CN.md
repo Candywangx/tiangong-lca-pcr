@@ -428,7 +428,7 @@ N 是报告周期中观察到的、正且有限的同质已完成单元数，完
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | count_units | association_unit | N = 固定协会功能接受群体范围实际规模时长支持质量的观察到不重叠完成单元，完整集体一次。N 正且有限，N/N = 1 Item(s)，N = 0 无单位结果 | cp_programme | 每个参考流的 Item(s) | |
-| class_normalize | 清单行 | 实际交换失败闲置支持归属类别后除以 N 一次；供应倍率兼容投入/正有限原生 R，匹配功能配置单位属性阶段，展开后归一或归一后展开择一 | N；实际数量份额；适用协议 | 每个参考流的原生单位 | |
+| class_normalize | 清单行 | 实际交换失败闲置支持归属类别后除以 N 一次；供应倍率兼容投入/正有限原生 R，匹配功能配置单位属性阶段，展开后归一或归一后展开择一 | N; 实际数量份额; 适用协议 | 每个参考流的原生单位 | |
 | raw_stock | paper | 各项 kg：C_use = U0 + E - U1 - X，U0/U1 未用原纸，E 全外部采购捐赠未用退入，X 互斥真正未用外离。内部抵消，已发作业文书废次品损耗仍为消耗非 X。类别周期 C_use + B0 - B1 以原负担原纸等价在制成品跨期，不含已发废次品已归属负担，原负担送达处置尾部一次，再归类/N | cp_stock; N | 每个参考流的 kg | |
 | water_bridge | tap_water | 兼容实测体积基准 sum_s G_s + S0 = sum_j D_j + L + S1，每外源 G_s 一次，全部用户外送 D_j 一次，实际配送库存 S0/S1 和有证 L，内部抵消。追选定来源原库存负担全部用户损失余跨期，期末预留期初原负担不重产；类别厂门等价 g_class 非假定场 D 或总 G。仅本核实身份 g_class/(0.001m3/kg)得 kg 再/正匹配 R_kg，或已核兼容体积用 g_class/R_m3。N 归一一次，未含实际配送补一次，仅排证实已包；缺来源库存损失用户阶段参考兼容留缺口，无默认损失 G=D | cp_utilities; N | 每个参考流厂门等价 m3 及兼容供应倍率 | |
 | cloud_computing_time | virtual_compute | 每个实际不重叠实例配置分段 i，以 c_i 为实际分配 vCPU 数、t_i 为实测经过秒数：计算 Q = sum_i(c_i × t_i / 3600) vCPU-hour；并发实例各实际分段一次。遥测已给 vCPU-hour 则直接用，不再乘 c_i；给实例小时则各分段仅乘实际 c_i 一次。匹配指标可用利用率基准和配置，不设通用利用率性能转换。Q 归类后除以 N 一次；供应展开须同 vCPU-hour 配置阶段基准的正原生 R，或有证兼容桥接，未知留缺口，已归一投入不再归一 | cp_participation; N | 每个参考流的计算 vCPU-hour | |
@@ -473,8 +473,8 @@ N 是报告周期中观察到的、正且有限的同质已完成单元数，完
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc95995-3 | official_guidance | 联合国统计司，CPC3.0 子类95995，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95995 | 青年儿童学生协会俱乐部兄弟会童军及明示住宿63210排除，不供资源强度 |
-| un-cpc95-3 | official_guidance | 联合国统计司，CPC3.0 第95类，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 独立住宿普通教育医疗社会文化娱乐体育接口 |
+| un-cpc95995-3 | official_guidance | 联合国统计司，CPC 3.0 子类95995，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95995 | 青年儿童学生协会俱乐部兄弟会童军及明示住宿63210排除，不供资源强度 |
+| un-cpc95-3 | official_guidance | 联合国统计司，CPC 3.0 第95类，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 独立住宿普通教育医疗社会文化娱乐体育接口 |
 | girlguiding-programme | official_guidance | Girlguiding，The Girlguiding programme，https://www.girlguiding.org.uk/information-for-volunteers/programme-and-activities/the-girlguiding-programme/ | 实际定期单元志愿规划印刷资源，特定框架非通用年龄性别徽章质量时长 |
 | girlguiding-activities | official_guidance | Girlguiding，What girls do in our programme，https://www.girlguiding.org.uk/what-we-do/our-badges-and-activities/programme-for-every-girl/what-girls-do-programme/ | 实际团体自主居家活动完成记录，机构时间阶段奖项数非默认 |
 | scoutsg-programme | official_guidance | Singapore Scout Association，Programmes & Resources，https://www.scout.sg/programmes-and-resources/ | 实际非正规青年项目多兴趣分部支持，不是通用国家框架年龄用品套装 |

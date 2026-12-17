@@ -517,7 +517,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_clinical
+              collection_protocol_id: cp_clinical_intervention
               source_ids:
                 - ghg-product-2011
                 - who-maternal-2016
@@ -537,7 +537,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_clinical
+              collection_protocol_id: cp_clinical_intervention
               source_ids:
                 - ghg-product-2011
                 - who-maternal-2016
@@ -913,7 +913,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_gas
+              collection_protocol_id: cp_gas_support
               source_ids:
                 - ghg-product-2011
                 - who-maternal-2016
@@ -963,7 +963,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_gas
+              collection_protocol_id: cp_gas_support
               source_ids:
                 - ghg-product-2011
                 - who-maternal-2016
@@ -1182,11 +1182,23 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "deduplication; timestamps; case mix; maternal/newborn joins"
     - protocol_id: cp_clinical
-      process_id: "p_care_p_intervention"
-      flow_role: "clinical atomic inputs"
+      process_id: "p_care"
+      flow_role: "oxygen; saline; oxytocin; magnesium; ceftriaxone; propofol; bupivacaine; blood; glove; gauze; syringe; needle; catheter; cyclophosphamide"
       record_type: "medication and theatre records"
       raw_fields: "episode; product/formulation; concentration; density; actual volume and container net mass; lot; administered/issued/returned/wasted mass; count-to-mass evidence; devices; supplier R; ward stock_open/stock_close; receipts including transfers-in; returns/transfers-out; net fill and unit; measured volume/count; same-lot density and temperature; mass/volume concentration basis; unit mass or gross/tare; conversion evidence;"
-      collection_method: "Reconcile pharmacy, blood bank, consumable issuance and patient/procedure logs; record each product separately"
+      collection_method: "Reconcile pharmacy, blood bank, consumable issuance and patient/procedure logs; record each product separately. Use only applicable fields for p_care. Link shared records by source ID and count each quantity once across processes."
+      unit: "native unit"
+      frequency: "each issue and procedure"
+      temporal_coverage: "full actual episodes"
+      site_scope: "all involved units"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "stock balance; formulation; supplier native denominator"
+    - protocol_id: cp_clinical_intervention
+      process_id: "p_intervention"
+      flow_role: "suture; drape"
+      record_type: "medication and theatre records"
+      raw_fields: "episode; product/formulation; concentration; density; actual volume and container net mass; lot; administered/issued/returned/wasted mass; count-to-mass evidence; devices; supplier R; ward stock_open/stock_close; receipts including transfers-in; returns/transfers-out; net fill and unit; measured volume/count; same-lot density and temperature; mass/volume concentration basis; unit mass or gross/tare; conversion evidence;"
+      collection_method: "Reconcile pharmacy, blood bank, consumable issuance and patient/procedure logs; record each product separately. Use only applicable fields for p_intervention. Link shared records by source ID and count each quantity once across processes."
       unit: "native unit"
       frequency: "each issue and procedure"
       temporal_coverage: "full actual episodes"
@@ -1194,11 +1206,23 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "stock balance; formulation; supplier native denominator"
     - protocol_id: cp_gas
-      process_id: "p_intervention_p_support"
-      flow_role: "individual gas inputs and releases"
+      process_id: "p_intervention"
+      flow_role: "nitrous_input; sevo_input; co2_input; nitrous_air; sevo_air; co2_air"
+      record_type: "mass balance"
+      raw_fields: "Species, system, period and boundary, opening and closing stocks and other retention, receipts and returns, delivered mass, volume unit, T_K, P_abs, phase, moisture, composition and density source, leak evidence, recovery, destruction, transformation, origin of CO2 and all beneficiaries"
+      collection_method: "Reconcile each clinical species separately under calc_gas. Do not count internal recovery twice. Use only applicable fields for p_intervention. Link shared records by source ID and count each quantity once across processes."
+      unit: "kg"
+      frequency: "each refill and service plus reporting period"
+      temporal_coverage: "episode cohort and complete shared gas-system period"
+      site_scope: "clinical supply and attributable shared network"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "storage/charge ledger closure; disjoint boundary flows; missing-term/residual review;"
+    - protocol_id: cp_gas_support
+      process_id: "p_support"
+      flow_role: "r134a_input; r134a_air"
       record_type: "mass balance"
       raw_fields: "species/system ID; common boundary/period; S_open/S_close stored kg including recovered cylinders; C_open/C_close installed charge kg; P_new external free-gas procurement; T_in other inflow including equipment charge; disjoint O_return/O_export/O_other; D_inside and destruction proof; internal top-up/recovery transfers; volume unit, T_K, P_abs, phase, moisture, composition, density/source; leak corroboration; beneficiaries;  external batch IDs; B_ext_open/B_ext_close unused external-origin stock; P_new purchases; disjoint U_return/U_transfer_out; separately tagged internal recovery; period withdrawals/attributable losses; same-system/period beneficiaries; equipment/building initial-charge manufacture coverage and overlap removal evidence;"
-      collection_method: "Reconcile supply, storage and installed-system ledgers per species; internal transfers are not external receipts/dispatch; review negative or unexplained residuals without zero-clamping;"
+      collection_method: "Reconcile supply, storage and installed-system ledgers per species; internal transfers are not external receipts/dispatch; review negative or unexplained residuals without zero-clamping. Use only applicable fields for p_support. Link shared records by source ID and count each quantity once across processes."
       unit: "kg"
       frequency: "each refill and service plus reporting period"
       temporal_coverage: "episode cohort and complete shared gas-system period"
@@ -1209,7 +1233,7 @@ dataset_production:
       process_id: "p_support"
       flow_role: "utilities, capital and support atomic flows"
       record_type: "meters and supplier/asset records"
-      raw_fields: "meter; time/area/load; recipients; cycle; linen mass; food mass; asset manufacture/maintenance/end-of-life; lifetime service; R; native unit; kWh and period; sheet IDs/dry mass/cohort and lifetime uses; bed/scanner IDs, in-service/retirement, same-unit cohort/lifetime driver; cumulative shares/remaining allocation; ward m2 and elapsed seconds, supplier year seconds; whole-life area-time; each supplier R/native unit/included components; fuel kg or MJ, matching NCV, fossil carbon and oxidation fractions or evidenced EF/applicability, molar masses;"
+      raw_fields: "meter; time/area/load; recipients; cycle; linen mass; food mass; asset manufacture/maintenance/end-of-life; lifetime service; R; native unit; kWh and period; sheet IDs/dry mass/cohort and lifetime uses; bed/scanner IDs, in-service/retirement, same-unit cohort/lifetime driver; cumulative shares/remaining allocation; ward m2 and elapsed seconds, supplier year seconds; whole-life area-time; each supplier R/native unit/included components; fuel kg or MJ, matching NCV, fossil carbon and oxidation fractions or evidenced EF/applicability, molar masses;; fuel grade and period, meter location, stock changes, burner or engine input, pre-combustion losses by species and destination, supporting readings and conversions"
       collection_method: "Submeter where possible; reconcile bills to own and contracted boundaries; validate physical driver and lifetime ledger. Derive each row quantity from dimensioned raw records and reconcile lifetime/period share conservation;"
       unit: "native unit"
       frequency: "meter interval and each asset/service event"
@@ -1275,6 +1299,7 @@ dataset_production:
       rule: "For a liquid, m_form_kg = V_L × rho_kg_per_L, or V_L = n × v_container_L. For a dry counted product, m_form_kg = n × m_unit_kg; alternatively weigh gross minus tare. Use actual formulation/lot density, fill volume or unit mass with explicit unit conversion and supplier evidence; n and V_L are finite nonnegative and density/unit mass are finite positive. If converting active ingredient, m_active_kg = c × m_form_kg with documented mass fraction 0 <= c <= 1; the inverse m_form_kg = m_active_kg / c requires c > 0 and the same formulation. Volume concentration requires its stated dimensional bridge, not an assumed mass fraction. Exclude container/packaging mass. At the same ward stock boundary, m_consumed = stock_open + receipts_including_transfers_in - stock_close - returns_and_transfers_out; external receipt/dispatch categories are disjoint. It includes administered and discarded formulation: reconcile these components and do not add waste again. Reconstruct from administered plus discarded records only as an alternative complete route, not an added input. All stock/transfer terms use the same formulation kg. Divide the resulting attributable kg by Q once."
       inputs:
         - cp_clinical
+        - cp_clinical_intervention
         - n
         - V_L
         - rho_kg_per_L
@@ -1297,6 +1322,7 @@ dataset_production:
       applies_to: "oxygen; nitrous_input; sevo_input; co2_input"
       rule: "m_species_kg = V_m3 × rho_kg_per_m3(T_K, P_abs, composition), with gas density established for the same actual or declared reference temperature, absolute pressure, phase, moisture and composition. If density is for a mixture, multiply mixture mass by its evidenced species mass fraction. Record volume-unit conversion, density source and meter reference conditions; T_K, P_abs and density are finite positive, volume and fractions finite nonnegative, and fractions reconcile to the whole mixture. Do not apply a standard-volume density to uncorrected actual volume or liquid anaesthetic density to a gas volume. Assign and divide kg by Q once."
       inputs:
+        - cp_clinical
         - cp_gas
         - volume
         - temperature
@@ -1348,6 +1374,7 @@ dataset_production:
       rule: "For each supplier dataset, multiplier = attributable_native_quantity / R_native, where numerator and reference R_native have identical declared dimensions and scope. R_native must be finite positive; native quantity finite nonnegative. Multiply the supplier inventory vector by this dimensionless multiplier and normalize by Q only once. For common pools, B is one complete measured native exchange quantity with its stated unit, never a sum of kg, MJ, item and area-time; weights partition that one B. A full-lifecycle dataset and separate manufacture/maintenance/end-of-life components are mutually exclusive for the same burden."
       inputs:
         - cp_clinical
+        - cp_clinical_intervention
         - cp_support
         - cp_waste
         - "native quantities"
@@ -1357,10 +1384,12 @@ dataset_production:
         - ghg-product-2011
     - id: calc_combustion
       applies_to: "combustion_co2"
-      rule: "Use one evidenced route per fuel. Carbon route: for a fuel measured as energy, m_fuel_kg = E_fuel_MJ / NCV_MJ_per_kg on the matching net-calorific and moisture basis; for measured fuel mass use it directly. m_CO2_kg = m_fuel_kg × c_fossil_C_kg_per_kg × oxidation_fraction × (molar_mass_CO2 / molar_mass_C). Alternatively use a verified applicable EF_kgCO2_per_MJ × E_fuel_MJ or EF_kgCO2_per_kg × m_fuel_kg with matching native basis. Do not add alternative routes. Fuel amounts/factors are finite nonnegative; NCV and molar masses finite positive; fossil-carbon and oxidation fractions lie between zero and one. Retain composition/factor provenance, technology, geography/year, capture boundary and uncertainty; no default carbon fraction or factor is supplied. For the carbon route, formed CO2 minus verified captured/exported or retained CO2 gives atmospheric release; a net-release factor already including capture must not be reduced again. Capture destinations and any negative or unexplained balance require reconciliation. Keep biogenic CO2 separate and avoid upstream supplier combustion duplication. Allocate the actual own-combustion kg pool and divide by Q once."
+      rule: "For boiler gas and standby generator diesel, reconcile each fuel and period separately before allocation. On a common mass basis, consumed_kg = burned_kg + noncombustion_loss_kg. Keep the full net consumption in fuel supply burdens. Use measured burner or engine input without a second deduction, or derive burned_kg by subtracting verified disjoint pre-combustion losses from net consumption. Reconcile transfers and reusable returns in stock first. Track leaks, spills and venting once by actual species and destination, separating recovery, treatment and release. Require finite nonnegative terms. Flag missing evidence or imbalance for review without assuming zero losses or inferring combustion from an unexplained residual. For both carbon and factor routes set m_fuel_kg = burned_kg and use only the corresponding burned energy for E_fuel_MJ. Use one evidenced route per fuel. Carbon route: for a fuel measured as energy, m_fuel_kg = E_fuel_MJ / NCV_MJ_per_kg on the matching net-calorific and moisture basis; for measured burned mass use it directly. m_CO2_kg = m_fuel_kg × c_fossil_C_kg_per_kg × oxidation_fraction × (molar_mass_CO2 / molar_mass_C). Alternatively use a verified applicable EF_kgCO2_per_MJ × E_fuel_MJ or EF_kgCO2_per_kg × m_fuel_kg with matching native basis. Do not add alternative routes. Fuel amounts/factors are finite nonnegative; NCV and molar masses finite positive; fossil-carbon and oxidation fractions lie between zero and one. Retain composition/factor provenance, technology, geography/year, capture boundary and uncertainty; no default carbon fraction or factor is supplied. For the carbon route, formed CO2 minus verified captured/exported or retained CO2 gives atmospheric release; a net-release factor already including capture must not be reduced again. Capture destinations and any negative or unexplained balance require reconciliation. Keep biogenic CO2 separate and avoid upstream supplier combustion duplication. Allocate the actual own-combustion kg pool and divide by Q once."
       inputs:
         - cp_support
-        - "fuel mass or energy"
+        - "net consumption"
+        - "pre-combustion losses and destinations"
+        - "burned mass or corresponding energy"
         - NCV
         - "fossil carbon"
         - oxidation
@@ -1372,7 +1401,7 @@ dataset_production:
       applies_to: "r134a_input; r134a_air"
       rule: "Use a single closed boundary and period for storage S and installed charge C, all in kg. E_R134a = S_open + C_open + P_new + T_in - S_close - C_close - O_return - O_export - O_other - D_inside. P_new is externally procured free refrigerant; T_in is other external inflow including charge arriving in equipment. External outputs O_return, O_export and O_other are mutually exclusive dispatch categories; recovery/export is counted once. D_inside is verified destruction/transformation inside this boundary only; externally destroyed exported gas remains one external output, not a second D_inside deduction. Top-up from storage into equipment and recovery from equipment to retained storage are internal transfers: neither is P_new nor an external output. New installation charge remains in C_close; recovered gas retained on site remains in S_close. Record installation, replacement and decommissioning with the same terms. All masses are finite nonnegative; missing terms, a negative residual or any unexplained residual require review, never clamp to zero or infer leakage from top-ups alone. Only a reconciled, corroborated atmospheric release is assigned once to declared beneficiaries and divided by Q. For the separate r134a_input upstream quantity, use an external-origin batch consumption bridge: B_ext_used_kg = B_ext_open_kg + P_new_kg - B_ext_close_kg - U_return_kg - U_transfer_out_kg. B_ext_open/B_ext_close are unused externally supplied batch stock available for future withdrawal, separately identified from internally recovered refrigerant. U_return and U_transfer_out are disjoint unused returns/external transfers, not amounts already subtracted in B_ext_close. Internal recovery and recharging create no new purchase and never enter P_new. Reconcile batch IDs and stock movements with the physical S+C ledger, but do not substitute this consumption bridge for that release balance. Assign only the resulting current-period externally supplied consumption, including its attributable losses, to beneficiaries of the same system and period, then divide by Q once; purchased stock still on hand belongs to future consumption, not the current closed-episode cohort. Missing, negative or unexplained batch residuals require review. If an initial-charge manufacture burden is already in an equipment/building supplier inventory, exclude that overlapping upstream burden from this input while retaining the complete physical batch and S+C quantity ledger; any separately modelled initial-charge manufacture follows the evidenced capital-life allocation once."
       inputs:
-        - cp_gas
+        - cp_gas_support
         - S_open
         - C_open
         - P_new
@@ -1397,7 +1426,7 @@ dataset_production:
     - id: dq_coverage
       applies_to: "all inventory rows"
       requirement: "Each conditional exchange has occurrence or documented absence; add all unlisted actual exchanges. Unmeasured use is a gap."
-      evidence: "cp_clinical; cp_gas; cp_support; cp_waste"
+      evidence: "cp_clinical; cp_clinical_intervention; cp_gas; cp_gas_support; cp_support; cp_waste"
     - id: dq_context
       applies_to: "all supplier datasets"
       requirement: "Record geography/year, technology, product formulation, native R > 0, lifecycle boundary and overlap map; proxy differences and uncertainty are disclosed."
@@ -1409,7 +1438,7 @@ dataset_production:
     - id: dq_dimension_lifetime
       applies_to: "quantity bridges, suppliers and capital"
       requirement: "Density, unit bridges, native R and lifetime denominators are evidenced finite positive; cumulative asset and whole-life allocation conserves the complete burden; refrigerants retain storage and installed-charge ledgers; negative/unexplained residuals require review without zero-clamping."
-      evidence: "cp_clinical; cp_support; cp_gas; ghg-product-2011"
+      evidence: "cp_clinical; cp_clinical_intervention; cp_support; cp_gas; cp_gas_support; ghg-product-2011"
 validation_rules:
   - rule_id: validation_rule_1
     applies_to: "foreground_dataset_conformance"
@@ -1446,7 +1475,7 @@ data_sources:
     used_for: "Hazard segregation and actual treatment-route context only; global bed-day averages and waste percentages are not used as inventory defaults."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:42bedfc66376e147ea75e4cba6501fe74696181e802861d8313bfaef79493e76"
+  source_sha256: "sha256:4c82ad2b97c7f86eadf29d0246a03de4c64145f7e246636d78ec30c371c7997c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6436"
@@ -1497,15 +1526,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49369"
+    - unit_id: "normative_49411"
       family: "allocation"
       span:
         start:
-          offset: 49369
+          offset: 49411
           line: 909
           column: 1
         end:
-          offset: 51676
+          offset: 51718
           line: 922
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nFirst assign patient-specific medicines, disposables and device/procedure use directly; subdivide metered zones and support departments where possible. For unavoidable common burdens use a demonstrated physical driver: metered energy/load for utilities, sterilizer load/cycle for sterile supply, measured linen mass for laundry, actual food quantity for nutrition, theatre occupancy/equipment time for procedures, and occupied plus attributable readiness area-time for wards and capital. The GHG allocation hierarchy supports this general approach; the specific drivers are foreground protocol choices requiring validation, not WHO-prescribed hospital factors (`ghg-product-2011`).\n\nFor each common pool retain total burden B, a nonnegative weight w for each beneficiary, W = sum(w) > 0, and share B × w/W; shares must sum to the complete pool and include out-of-scope recipients, standby, cancelled work and losses. Economic allocation is a disclosed sensitivity only if a defensible physical relation cannot be established; no revenue, procedure count, childbirth count or bed-day is automatically a physical relation. Allocate capital using verified lifetime service, actual utilization and attributable readiness; do not assume a fixed reuse or amortization life.\n\nMother and newborn are patients, not saleable co-products. Assign direct resources to each record; split common resources once by evidenced driver or report one explicitly linked package. Never count maternal episode, delivery event and newborn as three identical reference outputs. Failed procedures, complications, stillbirths and deaths remain in their actual cohort; do not remove their burdens to improve apparent efficiency. Report cohort composition before comparing pathways.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_hierarchy | all shared pools | Avoid allocation by direct assignment/subdivision first; require a demonstrated physical relationship before choosing an allocation driver. | ghg-product-2011 |\n| a_validation | support and mother/newborn pools | Validate protocol-specific driver, positive complete-pool denominator and nonoverlapping shares; no universal bed-day, procedure or childbirth factor. | ghg-product-2011; who-maternal-2016 |\n\n"
@@ -1525,11 +1554,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49369
+              offset: 49411
               line: 909
               column: 1
             end:
-              offset: 49409
+              offset: 49451
               line: 909
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1545,16 +1574,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_71502"
+    - unit_id: "normative_74934"
       family: "validation"
       span:
         start:
-          offset: 71502
-          line: 964
+          offset: 74934
+          line: 966
           column: 1
         end:
-          offset: 72586
-          line: 970
+          offset: 76018
+          line: 972
           column: 1
       markdown: "## 9. Validation Rules\n\nReject normalization when Q, a supplier R or an allocation W is missing, zero or negative; check unique spells, finite quantities and full episode coverage. Check all required qualifiers, service direction, atomic flow names, native dimensions and one-time allocation. Reconcile stock, mother/newborn linkage, capital lifetime shares and each waste/gas balance. Flag unresolved database identities and incomplete supplier/clinical scope explicitly; a passing syntax or measurement check is not clinical, scientific or methodology approval.\n\nVerify independent strata for no delivery, vaginal delivery, caesarean delivery and non-obstetric gynaecological pathways, with actual severity and ICU use disclosed; do not assume each stratum occurs at every facility. Declare case, bed-day, operation and childbirth denominators separately and preserve multiple births as one maternal delivery event. Treatment is modelled as delivered, not selected to reduce environmental impacts. Sources: `un-cpc-2025`; `ghg-product-2011`; `who-maternal-2016`; `who-waste-2024`.\n\n"
       headings:
@@ -1573,12 +1602,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 71502
-              line: 964
+              offset: 74934
+              line: 966
               column: 1
             end:
-              offset: 71524
-              line: 964
+              offset: 74956
+              line: 966
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1662,93 +1691,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49369"
+      unit_id: "normative_49411"
       source_span:
         start:
-          offset: 49411
+          offset: 49453
           line: 911
           column: 1
         end:
-          offset: 50092
+          offset: 50134
           line: 911
           column: 682
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49369"
+      unit_id: "normative_49411"
       source_span:
         start:
-          offset: 50094
+          offset: 50136
           line: 913
           column: 1
         end:
-          offset: 50678
+          offset: 50720
           line: 913
           column: 585
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49369"
+      unit_id: "normative_49411"
       source_span:
         start:
-          offset: 50680
+          offset: 50722
           line: 915
           column: 1
         end:
-          offset: 51163
+          offset: 51205
           line: 915
           column: 484
     - pointer: "/allocation_rules/3"
       rule_id: "a_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_49369"
+      unit_id: "normative_49411"
       source_span:
         start:
-          offset: 51236
+          offset: 51278
           line: 919
           column: 1
         end:
-          offset: 51431
+          offset: 51473
           line: 919
           column: 196
     - pointer: "/allocation_rules/4"
       rule_id: "a_validation"
       identity_kind: "explicit"
-      unit_id: "normative_49369"
+      unit_id: "normative_49411"
       source_span:
         start:
-          offset: 51432
+          offset: 51474
           line: 920
           column: 1
         end:
-          offset: 51674
+          offset: 51716
           line: 920
           column: 243
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71502"
+      unit_id: "normative_74934"
       source_span:
         start:
-          offset: 71526
-          line: 966
+          offset: 74958
+          line: 968
           column: 1
         end:
-          offset: 72065
-          line: 966
+          offset: 75497
+          line: 968
           column: 540
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71502"
+      unit_id: "normative_74934"
       source_span:
         start:
-          offset: 72067
-          line: 968
+          offset: 75499
+          line: 970
           column: 1
         end:
-          offset: 72584
-          line: 968
+          offset: 76016
+          line: 970
           column: 518
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1837,87 +1866,87 @@ normative_context:
           column: 270
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49369"
+      unit_id: "normative_49411"
       source_span:
         start:
-          offset: 49369
+          offset: 49411
           line: 909
           column: 1
         end:
-          offset: 49409
+          offset: 49451
           line: 909
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_49369"
+      unit_id: "normative_49411"
       source_span:
         start:
-          offset: 49411
+          offset: 49453
           line: 911
           column: 1
         end:
-          offset: 50092
+          offset: 50134
           line: 911
           column: 682
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_49369"
+      unit_id: "normative_49411"
       source_span:
         start:
-          offset: 50094
+          offset: 50136
           line: 913
           column: 1
         end:
-          offset: 50678
+          offset: 50720
           line: 913
           column: 585
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_49369"
+      unit_id: "normative_49411"
       source_span:
         start:
-          offset: 50680
+          offset: 50722
           line: 915
           column: 1
         end:
-          offset: 51163
+          offset: 51205
           line: 915
           column: 484
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_49369"
+      unit_id: "normative_49411"
       source_span:
         start:
-          offset: 51236
+          offset: 51278
           line: 919
           column: 1
         end:
-          offset: 51431
+          offset: 51473
           line: 919
           column: 196
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_49369"
+      unit_id: "normative_49411"
       source_span:
         start:
-          offset: 51432
+          offset: 51474
           line: 920
           column: 1
         end:
-          offset: 51674
+          offset: 51716
           line: 920
           column: 243
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_71502"
+      unit_id: "normative_74934"
       source_span:
         start:
-          offset: 71502
-          line: 964
+          offset: 74934
+          line: 966
           column: 1
         end:
-          offset: 71524
-          line: 964
+          offset: 74956
+          line: 966
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1926,5 +1955,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:42bedfc66376e147ea75e4cba6501fe74696181e802861d8313bfaef79493e76"
-  generated_content_sha256: "sha256:35a4e937a3029e6f0f2d1b8e85f18dcc9d77ccbf39dccb0fefed52864e883ea6"
+    sha256: "sha256:4c82ad2b97c7f86eadf29d0246a03de4c64145f7e246636d78ec30c371c7997c"
+  generated_content_sha256: "sha256:2ee1ae8410b96e336574bc179bcee28fe40eca104b9129c0137f354e71e4fe67"

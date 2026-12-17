@@ -46,7 +46,7 @@ UN完整子类包括老人探访及援助服务，属于老年人和残疾人的
 | 参考流属性 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | 参考单位 | Item(s) |
-| 必需限定信息 | 实际老人/辖区/研究资格/来源；社会主功能及相邻；老人/需求/任务/程度/质量/时长/角色；家庭/社区/远程/团体/直接照护者终点；W/N_F；准备/失败/返程/备用/追踪；全家庭/照护者/职员受益者及物理份额；餐食供应与仅援助范围；原生R/阶段；材料/织物/设备历史及归趋；不确定性 |
+| 必需限定信息 | 实际老人/辖区/研究资格/来源; 社会主功能及相邻; 老人/需求/任务/程度/质量/时长/角色; 家庭/社区/远程/团体/直接照护者终点; W/N_F; 准备/失败/返程/备用/追踪; 全家庭/照护者/职员受益者及物理份额; 餐食供应与仅援助范围; 原生R/阶段; 材料/织物/设备历史及归趋; 不确定性 |
 
 参考产品UUID留空并在manifest声明未解决。已核验数量属性/单位组仅计明确接触，不是产品身份或服务等价。社会探访、个人援助、餐食供应、陪同、照护者介导任务、远程和团体交付在需求/质量/程度/时长不同时分属不同F，不是互换单位。家属或职员参与者不自动为另一老人产出。
 
@@ -488,15 +488,15 @@ UN完整子类包括老人探访及援助服务，属于老年人和残疾人的
 
 以下为作者前景LCA操作方法，待科学审核。UN定义老人探访/援助；WHO提供更广个体需求/家庭社区/照护者背景，含本类外独立医疗/住宿路径；GHG提供通用服务/边界/物理分配背景。它们均不规定本接触单位、年龄、任务菜单、团体人数、时长、设备、寿命或资源/健康因子。输入有限，数量/时间非负，实测密度/单位质量/寿命/原生R/驱动及N_F分母为正，匹配F/功能/单位/周期。适用换算或质量未知仍为缺口。
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_count | reference_service | 对预声明一个F/W，N_F=目的/任务程度、质量、实际时长及渠道有据的唯一实际履行老人社会探访/援助接触数。直接社会互动或实践任务履行可为终点，不要求临床/福利改善。照护者介导援助须实际关联且履行老人导向任务，不按每家属/照护者/职员自动增接触。团体/远程/异步任务终点及不同需求/强度/渠道分层各自定义。登记、预约、在家、仅出席或消息不作完成产出。部分/失败工作另记实际资源，N_F>0，原始N_F归一N_F/N_F=1 Item(s)。 | cp_service; cp_reference_service | N_F Item(s) | `ghg-product-2011` |
 | calc_share | all inventory rows | 标记pool_unallocated、cohort_attributed或per_F。互斥原始池q_attr=q_directF+(d_F/H_all)*q_shared，H_all>0、0<=d_F<=H_all。一次实际全受益者物理划分覆盖老人、家庭/家属/照护者、人员/志愿者及其他活动/对象，份额和为1。采用任务/负载/面积时间/干负载/路线/容量责任，不按同年龄/出席等分或归属整户。已归属F量不再分配。准备/失败/运输/备用责任留实际F或明确容量/失败账，不靠膨胀服务产出数吸收。 | 各原生协议; cp_service | q_attr | `ghg-product-2011` |
 | calc_power | service_power | E_MJ=(末kWh-初kWh)*3.6，核对重置/进出电及实际交流使用点。直接任务/设备负荷和互斥剩余池对真实家庭/中心/办公室受益者分配一次。实际直流/电池须实测交流输入或实际充电/损失桥接，不假定100%效率。供应已含水壶/平板/洗涤/语音阶段剔除一次，不因出访归属整户消费。 | cp_service_power | E_attr MJ | `ghg-product-2011` |
 | calc_heat | heat | 实测热MJ，实际GJ*1000=MJ。匹配分区/周期及物理任务/负载/面积时间池，含归属就绪、完整住所/中心/办公室受益者及实际归属理由。完整外购热与同现场燃料阶段互斥，不设每年龄/访视热因子。 | cp_heat | heat_attr MJ | `ghg-product-2011` |
 | calc_water | water | 采用实测质量或m_kg=V_m3*rho_kg_per_m3，实际密度/条件为正，核对饮用/滞留/蒸发/储量/非排水/排水出口。实际任务量或剩余全用户池归属一次，剔除供应已含洗涤/餐阶段，不按访数计整户水。 | cp_water | water_attr kg | `ghg-product-2011` |
-| calc_stock | soap, detergent, paper | 逐准确配方/产品/批次，Q_net=U0+外部接收-U1-外部未用退回-外部转交为未用库净提取。内部可复用未消耗返库R进入库平衡/U1或后续毛领G，不再外扣。G外实际未用库丢弃/损失S下，Q_net=G-R+S。期初末未消耗在制W0/W1不纳U0/U1，毛工序W0+G=使用+工序丢弃+R+W1+工序损失，各实际项互斥。因此材料使用量Q_use=Q_net+W0-W1=使用+工序丢弃+工序损失+S进入原生管线，未用/在制库存及其上游负担历史随存量保留至使用，不先计期末存量再重计。数量乘实测干单件质量或实际体积乘正密度，成品配方/浓度及单位准确；有效组分/容器不是成品质量。实际外供完整阶段与拆分成分/水/打印互斥。 | 各准确库存协议 | Q_use native material quantity | `ghg-product-2011` |
-| calc_meal | meal, meal_waste | 逐实际规定菜单/份量，q_meal=期初未用+接收-期末未用-未用退回-范围外转交，核对供餐及实际归属变质/丢弃餐。仅代办购物/搬运家庭商品不是支持活动对其消耗，分配前声明餐食供应与仅援助功能，只比较匹配服务包。记录全部老人/照护者/职员/其他份量、实际R餐及供应/运输/加热/包装/废物阶段。现场食材备餐须各实际食材和烹饪/能量/水资源，不为内部产餐另加外供餐背景。不设标准饮食/份量/废物率。 | cp_meal; cp_meal_waste; actual food records | q_attr menu-specific meals | `ghg-product-2011` |
+| calc_stock | soap, detergent, paper | 逐准确配方/产品/批次，Q_net = U0 + 外部接收量 external_receipts - U1 - 外部未用退回量 external_unused_returns - 外部转交量 external_transfers为未用库净提取。内部可复用未消耗返库R进入库平衡/U1或后续毛领G，不再外扣。G外实际未用库丢弃/损失S下，Q_net=G-R+S。期初末未消耗在制W0/W1不纳U0/U1，毛工序W0 + G = 使用量 + 工序丢弃量 process_discard + R + W1 + 工序损失 process_loss，各实际项互斥。因此材料使用量Q_use=Q_net+W0-W1=使用+工序丢弃+工序损失+S进入原生管线，未用/在制库存及其上游负担历史随存量保留至使用，不先计期末存量再重计。数量乘实测干单件质量或实际体积乘正密度，成品配方/浓度及单位准确；有效组分/容器不是成品质量。实际外供完整阶段与拆分成分/水/打印互斥。 | 各准确库存协议 | Q_use native material quantity | `ghg-product-2011` |
+| calc_meal | meal, meal_waste | 逐实际规定菜单/份量，q_meal = 期初未用量 opening_unused + 接收量 - 期末未用量 closing_unused - 未用退回量 unused_returns - 范围外转交量 outside_transfers，核对供餐及实际归属变质/丢弃餐。仅代办购物/搬运家庭商品不是支持活动对其消耗，分配前声明餐食供应与仅援助功能，只比较匹配服务包。记录全部老人/照护者/职员/其他份量、实际R餐及供应/运输/加热/包装/废物阶段。现场食材备餐须各实际食材和烹饪/能量/水资源，不为内部产餐另加外供餐背景。不设标准饮食/份量/废物率。 | cp_meal; cp_meal_waste; actual food records | q_attr menu-specific meals | `ghg-product-2011` |
 | calc_textile | washcloth, cloth_waste | 巾实物采购/期初未用或在用/新旧借用接收/领用/归还/转交/报废为独立账。逐巾j，alpha_jF=u_jF/H_jlife采用相同实际全受益者服务/使用/洗涤驱动，H_jlife>0；新巾当量投入Q_newEq=sum alpha_jF，含期初在用/个人/借用巾及保留历史/剩余寿命情景，不按当前采购计。拆分寿命处置kg=sum alpha_jF*m_jretire，采用实际干报废/去向或有据情景，当前实物报废M_ret,W不再加计。完整寿命模块与制造/洗涤/修补/处置拆分互斥。全用户/全时期累计寿命份额<=1，完整寿命闭合1，寿命变化/提前报废/超额须保留历史重估剩余份额，不重置/截去超额。 仍待使用的物品保留在库存账。经核实首次使用前即遗失或报废且无正寿命服务驱动时，将一件实物的制造负担及实际发生、单列范围的处置负担追溯到有据责任池。核对退货、替换及供应商已覆盖阶段。不得虚构使用次数或对同一物品再计寿命份额。 | cp_washcloth; cp_cloth_waste | new-cloth equivalents and lifecycle disposal kg | `ghg-product-2011` |
 | calc_laundry | laundry | q_dry=sum每洗/重洗循环实际归属F干巾kg。实际湿运输质量须实测干/含水桥接，混合家庭/对象/照护者/职员负载按实际干负荷责任拆一次。已归属F kg不再乘份额。匹配实际R干kg及洗/烘/化学品/能量/水/运输覆盖阶段，外购完整阶段与现场拆分洗衣剂/水/电互斥。巾寿命制造/处置不自动纳洗涤。 | cp_laundry | q_attr drycloth kg | `ghg-product-2011` |
 | calc_device | tablet, kettle, frame | 逐实际设备保留所有/保管、期初新/旧/在用/借用、转交/归还、其他个人/家属/照护者/职员使用及实际同一寿命驱动。选择使用设备小时或含归属备用/故障的可用小时，分子与H_life>0同单位。Q_device为已归属F原生device*h，不再分配。原生供应服务R device*h与展开B_attr=B_life*Q_device/H_life互斥，不再除寿命。已含制造/供电/电池/维护/修理/终阶段不重复。个人/借用/旧资产既非零也非再新制造，转交不是退役/避免采购；全用户/全时期累计完整寿命份额<=1且闭合1，保留历史分配并在寿命变化/提前退役/超额时修订剩余份额。每自身实际驱动/供电/充电/电池架构决定是否存在，手动缺席有据，未知非缺席。 | cp_tablet; cp_kettle; cp_frame | Q_device device*h或B_attr | `ghg-product-2011` |
@@ -510,7 +510,7 @@ UN完整子类包括老人探访及援助服务，属于老年人和残疾人的
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 质量要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_social_need | reference_service | 实际老人资格/来源及社会探访/援助主功能；个体功能/社会需求、偏好/可及/沟通、人员/志愿者角色和所需/交付任务质量/时长/渠道。WHO综合长期照护背景不确定分类或临床需求。不设统一衰退/诊断/年龄或必需器具。 | `unsd-cpc3-2025`; `who-ltc-2021` |
 | dq_trace | all inventory rows | 代表性实际工作量/需求/季节、样本量、直接/团体/远程/照护者约定及履行任务证据，失败/准备/返程/备用/追踪责任、材料/配方库存、织物/设备/供电历史、原生R/阶段及物理全用户驱动。披露身份/归趋未知、不确定性、寿命/容量情景及隐私限制。不仅选改善或探访成功个案。 | `ghg-product-2011` |
@@ -537,8 +537,8 @@ UN完整子类包括老人探访及援助服务，属于老年人和残疾人的
 
 ## 11. 数据源
 
-| 数据源编号 | 类型 | 参考文献 | 用途 |
+| Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| unsd-cpc3-2025 | official_guidance | UNSD CPC Version3.0 Explanatory Notes (30June2025), complete originalPDF51193491/9349/93411/93493,50893192,50993221/93210,510–512935/residential and44985330. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整老人探访/援助类别及实际医疗/护理/住宿/其他社会/清洁相邻 |
-| who-ltc-2021 | official_guidance | WHO Framework for countries to achieve an integrated continuum of long-term care (2021,ISBN9789240038844), complete originalPDF16–19 and38–39. https://iris.who.int/server/api/core/bitstreams/7eea5d40-06e6-4702-b42d-6f89c7c70474/content | 仅更广个体功能/社会需求、家庭/社区场所及正式/非正式照护者背景。综合医疗/住宿路径不定义93491，不采用临床/成本/年龄/照护比/收益或资源默认 |
-| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), originalPDF30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用GHG服务单位/边界/物理分配，接触/原生R/库存/寿命/失败/受益者操作为PCR作者LCA方法 |
+| unsd-cpc3-2025 | official_guidance | UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), original PDF pages 511 (93491/9349/93411/93493), 508 (93192), 509 (93221/93210), 510–512 (935/residential) and 449 (85330). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整老人探访/援助类别及实际医疗/护理/住宿/其他社会/清洁相邻 |
+| who-ltc-2021 | official_guidance | WHO Framework for countries to achieve an integrated continuum of long-term care (2021, ISBN 9789240038844), complete original PDF 16–19 and 38–39. https://iris.who.int/server/api/core/bitstreams/7eea5d40-06e6-4702-b42d-6f89c7c70474/content | 仅更广个体功能/社会需求、家庭/社区场所及正式/非正式照护者背景。综合医疗/住宿路径不定义93491，不采用临床/成本/年龄/照护比/收益或资源默认 |
+| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), original PDF 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用GHG服务单位/边界/物理分配，接触/原生R/库存/寿命/失败/受益者操作为PCR作者LCA方法 |

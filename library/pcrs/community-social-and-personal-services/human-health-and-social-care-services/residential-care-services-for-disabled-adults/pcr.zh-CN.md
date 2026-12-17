@@ -46,7 +46,7 @@ sync_with: pcr.en-US.md
 | 参考流属性 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | 参考单位 | Item(s) |
-| 必需限定信息 | 成人年龄/资格/来源及过渡；照护功能及具体相邻排除；个体需求、任务、强度及所需/实际质量；实际在场、工作/日间/社区或其他离院及供应方外出照护范围；W/H_occ/D；容量/预留/空置；供应/原生R/阶段；个人/借用/共用器具及织物历史；实际食品/卫生/运输/归趋；不确定性 |
+| 必需限定信息 | 成人年龄/资格/来源及过渡; 照护功能及具体相邻排除; 个体需求; 任务; 强度及所需/实际质量; 实际在场; 工作/日间/社区或其他离院及供应方外出照护范围; W/H_occ/D; 容量/预留/空置; 供应/原生R/阶段; 个人/借用/共用器具及织物历史; 实际食品/卫生/运输/归趋; 不确定性 |
 
 参考服务产品UUID按候选契约留空未解决。独立核验数量属性/单位组仅支持计数明确24入住居民小时单位，不提供产品身份、通用成人年龄、相等照护质量或与医疗/教育/日间服务等价。服务包价格、支付标签、一条消息、人员分钟、床位预留或独立性变化不替代本产出。
 
@@ -523,15 +523,15 @@ sync_with: pcr.en-US.md
 
 以下为PCR作者前景操作方法，待科学审核。UN定义统计类别；GHG提供通用服务LCA单位/边界/分配背景；WHO提供个体辅助功能或实际废物背景。它们不规定这些入住/寿命/资源公式、年龄门槛、照护方案、饮食或行业范围。数量有限，流逝时长/材料量非负，匹配密度/单位质量/寿命/驱动/供应/D分母为正。未知是缺口，不是零或not_applicable。
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| calc_census | reference_service | 对一个F及W=[t0,t1)，H_occ=去重实际居民在场区间与W及合格成人住宿照护责任交集的时长h之和。扣除住院/外出/请假区间；实际部分日保留分数。D=H_occ/24 h>0。夜间点名、许可床位、预留空置小时、人员时间和出院数不替代本实测分母。原始产出D再D/D=1 Item(s)。另报实际外出陪护小时、保留床小时、空置/容量及未成功接收/准备，不转为入住小时。 | cp_census; cp_reference_service | D Item(s) | `ghg-product-2011` |
+| calc_census | reference_service | 对一个F及W=[t0,t1)，H_occ=去重实际居民在场区间与W及合格成人住宿照护责任交集的时长（小时）duration_h 之和。扣除住院/外出/请假区间；实际部分日保留分数。D=H_occ/24 h>0。夜间点名、许可床位、预留空置小时、人员时间和出院数不替代本实测分母。原始产出D再D/D=1 Item(s)。另报实际外出陪护小时、保留床小时、空置/容量及未成功接收/准备，不转为入住小时。 | cp_census; cp_reference_service | D Item(s) | `ghg-product-2011` |
 | calc_share | all inventory rows | 原生quantity_state标为pool_unallocated、cohort_attributed或per_F。互斥池X_attr=X_direct_F+(d/H)*X_shared_all；H>0、0<=d<=H。全用户驱动覆盖全部受益者及匹配周期，含适用其他年龄/服务/人员；完整分配和为1。已归属原生量共享剩余为0，不再乘份额。采用实测任务/负载/面积时间/质量/路线责任，不假定需求相同。归属空置/预留/备用负担保留于负责队列或独立披露容量账户，不消失且不膨胀D。 | 各原生协议; cp_census | X_attr | `ghg-product-2011` |
-| calc_power | service_power | E_MJ=(末kWh-初kWh)*3.6，核对表重置/进出电及交流边界。直接及互斥全用户实测负载池只归属一次，含备用/空置。设备直流电须实际交流输入/充电效率/损失记录。供应已含厨房/洗涤/供热/充电电量只扣一次。 | cp_service_power | E_attr MJ | `ghg-product-2011` |
+| calc_power | service_power | 由电表期末和期初读数计算 E_MJ = (end_kWh - start_kWh) × 3.6，核对表重置/进出电及交流边界。直接及互斥全用户实测负载池只归属一次，含备用/空置。设备直流电须实际交流输入/充电效率/损失记录。供应已含厨房/洗涤/供热/充电电量只扣一次。 | cp_service_power | E_attr MJ | `ghg-product-2011` |
 | calc_heat | heat | 实测外购热MJ；实际原生GJ时GJ*1000=MJ。按分区/负载/面积时间对全体受益者归属一次，保留空置但供暖责任。不仅凭电量或环境温度换算。 | cp_heat | heat_attr MJ | `ghg-product-2011` |
 | calc_water | water | m_kg=V_m3*rho_kg_per_m3，密度/条件实际有据且为正，或实测质量；核对储量、饮用/烹饪及排水/非排水出口。直接任务量或剩余全用户池归属一次，含实际人员/其他服务用量。 | cp_water | water_attr kg | `ghg-product-2011` |
-| calc_stock | rice, soap, disinfectant, glove, pad | 逐准确产品/配方/批次，Q_cons=期初未用+外部接收-期末未用-未用退回-外部转移；核对使用+可归属丢弃+有据损失。未用采购为库存非消耗。数量乘实测干成品/单位材料质量并匹配流；溶液m_kg=V_mL/1000*rho_kg_per_L，rho>0。浓度w_active=m_active/m_solution不替代成品溶液质量；浓缩液+水稀释与外购成品配方互斥。产品、包装、有效组分、废物及供应阶段分开。其他实际食物/化学品/材料各自原子行/协议，不设通用饮食或照护剂量。 | 各库存协议 | 原生消耗量 | `ghg-product-2011` |
-| calc_meal | meal, meal_waste, rice, rice_waste | 外供特定菜单餐供给q=期初未用餐+接收-期末未用-退回/转出；核对实际供餐及归属变质/未供餐、实际份量/质量和全部对象。现场烹饪则采用各生食材库存、实测烹饪水/能量及批次质量/得率：生食材+加水=供出食物+食物废物+蒸发/其他有据出口+储量变化。按实测份量/质量/需求分配实际批次，不从通用餐数推米质量或假定饮食统一。现场内部成餐不作外购餐背景。其他实际菜单/食材及具体废物分别增补。 | cp_meal; cp_rice; 具体厨房/废物记录 | 菜单餐数及实际食品kg | `ghg-product-2011` |
+| calc_stock | rice, soap, disinfectant, glove, pad | 逐准确产品/配方/批次，Q_cons=期初未用量 opening_unused + 外部接收量 external_receipts - 期末未用量 closing_unused - 未用退回量 unused_returns - 外部转移量 external_transfers；核对使用+可归属丢弃+有据损失。未用采购为库存非消耗。数量乘实测干成品/单位材料质量并匹配流；溶液m_kg=V_mL/1000*rho_kg_per_L，rho>0。浓度w_active=m_active/m_solution不替代成品溶液质量；浓缩液+水稀释与外购成品配方互斥。产品、包装、有效组分、废物及供应阶段分开。其他实际食物/化学品/材料各自原子行/协议，不设通用饮食或照护剂量。 | 各库存协议 | 原生消耗量 | `ghg-product-2011` |
+| calc_meal | meal, meal_waste, rice, rice_waste | 外供特定菜单餐供给q = 期初未用餐数 opening_unused_meals + 接收餐数 - 期末未用餐数 closing_unused - 退回或转出餐数；核对实际供餐及归属变质/未供餐、实际份量/质量和全部对象。现场烹饪则采用各生食材库存、实测烹饪水/能量及批次质量/得率：生食材+加水=供出食物+食物废物+蒸发/其他有据出口+储量变化。按实测份量/质量/需求分配实际批次，不从通用餐数推米质量或假定饮食统一。现场内部成餐不作外购餐背景。其他实际菜单/食材及具体废物分别增补。 | cp_meal; cp_rice; 具体厨房/废物记录 | 菜单餐数及实际食品kg | `ghg-product-2011` |
 | calc_textile | sheet, sheet_waste | 床单实物库存独立记录期初未用/在用、新/旧接收、借用/转交、归还及报废，内部领用不再算采购。逐床单j，alpha_jF=u_jF/H_jlife，采用相同有据全用户寿命服务驱动（如实际洗涤循环），H_jlife>0；进入新床单当量卡Q_newEq=sum alpha_jF。纳入期初在用/借用/旧床单并保留历史份额及实际剩余寿命情景，不计全部新采购或仅当前报废。拆分路线F处置kg=sum alpha_jF*m_jretire，采用实际干报废质量/去向或有据情景；当前实物报废M_ret,W是另一账，不再加给F。完整寿命模块与制造/洗涤/修补/处置拆分互斥。跨全部用户和时期累计寿命份额<=1，完整寿命闭合为1。寿命变化/提前退役须重估剩余份额并保留历史，不重置或截去超额。 仍待使用的物品保留在库存账。经核实首次使用前即遗失或报废且无正寿命服务驱动时，将一件实物的制造负担及实际发生、单列范围的处置负担追溯到有据责任池。核对退货、替换及供应商已覆盖阶段。不得虚构使用次数或对同一物品再计寿命份额。 | cp_sheet; cp_sheet_waste | 新床单当量；寿命处置kg | `ghg-product-2011` |
 | calc_laundry | laundry | q_dry=sum逐实际洗涤/重洗循环归属F的干床单kg。湿运输质量须实测含水/干质量桥接。共享负载按实际干负荷责任及全用户分配；已归属F的kg不再乘份额。匹配供应R干kg及洗/烘/化学品/能量/运输覆盖，外包完整阶段与现场展开水/洗涤剂/能源/燃料不可并记。床单制造独立，除非明确包内。 | cp_laundry | q_attr dry kg | `ghg-product-2011` |
 | calc_aid | wheelchair, communication, hoist | 逐实际辅助器具记录新/旧/借用期初库存、所有/保管及借用/转交责任区间。选择有据归属可用小时（含归属闲置/故障）或实际使用小时；F分子与完整寿命H_life严格采用同一驱动，不以使用小时除日历寿命。Q_device=sum归属F设备小时是原生服务交换；直接F保管/可用小时已归属，不再乘s或calc_share。共享池小时按全用户责任分配一次。实际供应R device*h原生服务与展开B_attr=B_life*(Q_device/H_life)互斥，不再二次除寿命。居民/家属所有及外部工作/日间/社区使用须明确F责任，不因存放住所就把整台个人设备归给住宿。电动移动器具含实际交流充电；电池制造纳设备寿命或另建准确电池寿命供应，不并记。借用/旧物转交保留历史寿命份额，既非零负担也不再新制造；转交/归还不是处置或避免新购信用。供应向量已含制造、维护、充电、修理、处置从重复前景阶段剔除。全用户/全时期累计完整寿命份额<=1，完整寿命闭合1；寿命变化/提前退役或历史未知时保留历史分配、重算剩余份额。 | cp_wheelchair; cp_communication; cp_hoist | Q_device device*h或B_attr | `ghg-product-2011` |
@@ -545,7 +545,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 质量要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_residence | reference_service | 保留成人定义/来源、实际年龄/过渡、完整障碍/需求范围及同质照护任务/强度/质量/可及分层。机构全天候能力不同于在场数量。披露外出照护、部分日、空置/保留容量及混合医疗/教育边界。不编寿命、标准饮食/人员/照护强度或年龄门槛。 | `unsd-cpc3-2025`; `who-assistive-technology` |
 | dq_records | all inventory rows | 观察代表性实际工作量/季节及需求组合；披露样本量、实际库存/寿命/借用和物理驱动证据、未来寿命情景、未完成/失败/备用责任、供应阶段不确定性和身份/归趋缺口。采用保护隐私居民键。分类及LCA不批准临床照护方案或据此取消所需支持。 | `ghg-product-2011` |
@@ -574,10 +574,10 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-| 数据源编号 | 类型 | 参考文献 | 用途 |
+| Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| unsd-cpc3-2025 | official_guidance | UNSD CPC Version3.0 Explanatory Notes (30June2025), PDF509–510: 93210,93221–23 and93301–04; adult93223 continues onPDF510;931–933 neighboring functions. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整成人身体/智力/感官住宿类别及实际相邻功能/年龄排除；未提供数值成人门槛 |
-| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 通用服务单位/边界/分配背景；入住、物理驱动、库存、供应及复用寿命公式为作者操作化；来源本身为GHG专项 |
+| unsd-cpc3-2025 | official_guidance | UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), PDF 509–510: 93210, 93221–23 and 93301–04; adult 93223 continues on PDF 510;931–933 neighboring functions. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整成人身体/智力/感官住宿类别及实际相邻功能/年龄排除；未提供数值成人门槛 |
+| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 通用服务单位/边界/分配背景；入住、物理驱动、库存、供应及复用寿命公式为作者操作化；来源本身为GHG专项 |
 | who-assistive-technology | official_guidance | WHO Assistive technology, Overview/Who can benefit/What needs to be done. https://www.who.int/news-room/fact-sheets/detail/assistive-technology | 个体认知/沟通/听力/移动/自理/视力需求及实体/数字产品背景；不采用固定器具清单、寿命、照护方案或避免医疗信用 |
-| who-waste-2024 | official_guidance | WHO Health-care waste (24October2024), Types of waste/Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste | 适用时实际生活/污染/化学废物分类及处理；不推住宿废物均感染或套全球医院废物率 |
-| who-disability-2026 | official_guidance | WHO Disability (1December2026), Overview/Factors contributing to health inequities/WHO response. https://www.who.int/news-room/fact-sheets/detail/disability-and-health | 成人个体需求多样性、环境/信息/参与障碍及决策背景；不采用健康率、经济收益、法律断言或照护配方 |
+| who-waste-2024 | official_guidance | WHO Health-care waste (24 October 2024), Types of waste/Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste | 适用时实际生活/污染/化学废物分类及处理；不推住宿废物均感染或套全球医院废物率 |
+| who-disability-2026 | official_guidance | WHO Disability (1 December 2026), Overview/Factors contributing to health inequities/WHO response. https://www.who.int/news-room/fact-sheets/detail/disability-and-health | 成人个体需求多样性、环境/信息/参与障碍及决策背景；不采用健康率、经济收益、法律断言或照护配方 |

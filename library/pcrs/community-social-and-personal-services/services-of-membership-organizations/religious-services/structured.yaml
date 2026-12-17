@@ -119,7 +119,7 @@ measurement_rules:
       name: "Actual measured dimension"
       uuid: ""
     required_unit: "declared row unit"
-    rule: "Convert electricity kWh to MJ once by3.6; preserve actual dry/wet food/linen/stock conditions. Do not equate site sanitary m3 to treatment-plant-inlet m3 or apply an unverified generic density."
+    rule: "Convert electricity kWh to MJ once by 3.6; preserve actual dry/wet food/linen/stock conditions. Do not equate site sanitary m3 to treatment-plant-inlet m3 or apply an unverified generic density."
 process_map:
   - id: service
     name: "Religious-service planning and delivery"
@@ -177,7 +177,7 @@ process_inventory:
           property_unit: "Net calorific value / MJ"
           description: "For actual Chinese <1kV grid-average AC only; match actual geography/mix/voltage or select a different identity. Include attributed lighting, sound, computing, cooking and standby once."
           amount:
-            expression: "Allocated measured kWh times3.6 divided by N"
+            expression: "Allocated measured kWh times 3.6 divided by N"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -213,7 +213,7 @@ process_inventory:
           flow_ref:
             uuid: "3a8411b6-e476-4f98-9d77-0d492661a07f"
           property_unit: "Volume / m3"
-          description: "The retained selected identity is Production mix, in factory with a mass reference, not a delivered-to-premises flow. Its verified secondary property is0.001m3 per kg of that factory output only; it proves neither equal factory/site quantities nor distribution coverage. Reconcile actual per-source factory injections, distribution storage/carryover, losses and deliveries to every user before assigning factory-equivalent quantity to this service class. Add actual uncovered pumping, treatment, infrastructure, transport and distribution-loss support once; remove only proved supplier-bundled stages. Unknown source, delivery scope or quantity/stage bridge is a study gap, not assumed equal volume or a default loss factor. This bridge sets no universal water/sewer density or ritual/baptism water requirement."
+          description: "The retained selected identity is Production mix, in factory with a mass reference, not a delivered-to-premises flow. Its verified secondary property is 0.001m3 per kg of that factory output only; it proves neither equal factory/site quantities nor distribution coverage. Reconcile actual per-source factory injections, distribution storage/carryover, losses and deliveries to every user before assigning factory-equivalent quantity to this service class. Add actual uncovered pumping, treatment, infrastructure, transport and distribution-loss support once; remove only proved supplier-bundled stages. Unknown source, delivery scope or quantity/stage bridge is a study gap, not assumed equal volume or a default loss factor. This bridge sets no universal water/sewer density or ritual/baptism water requirement."
           amount:
             expression: "Source- and stock-traced factory-equivalent m3 assigned to this class, including its evidenced distribution-loss responsibility, divided by N; site meter/landlord delivery volume alone does not establish this factory quantity"
             value_mode: "calculated_value"
@@ -257,7 +257,7 @@ process_inventory:
           name: "Specified completed religious-service episode"
           flow_type: "product"
           property_unit: "Number of items / Item(s)"
-          description: "Actual N is the independently counted completed class output. One group episode is counted once. Literal1 is the normalized N/N result, not an externally prescribed performance rate or observed raw total."
+          description: "Actual N is the independently counted completed class output. One group episode is counted once. Literal 1 is the normalized N/N result, not an externally prescribed performance rate or observed raw total."
           amount:
             expression: "1 Item(s)"
             value_mode: "calculated_value"
@@ -538,9 +538,9 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane refrigerant"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only actual HFC-134a circuits. Track unused external-origin batches by provenance and original burden id separately from recovered material. S_new = U0 + I_u - U1 - X_u: U0/U1 are opening/closing unused external-origin stocks with unassigned upstream burden, I_u is all qualifying external unused receipts including purchases, donations and unused returns, and X_u is mutually exclusive external unused returns/exports leaving that burden responsibility. Cylinder withdrawal alone does not establish new supply: onsite recovery/storage/recharge never enters I_u or creates new manufacture. Carry original burden ids on returns/transfers and do not reassign an already assigned burden. Initial charge already embedded in an equipment/asset supplier is excluded; separately evidenced uncovered initial charge is assigned once and not also entered as unused receipt. Do not equate any supply with air release."
+          description: "Only actual HFC-134a circuits. Track unused external-origin batches by provenance and original burden id separately from recovered material. S_new = U0 + I_u - U1 - X_u: U0/U1 are opening/closing unused external-origin stocks with unassigned upstream burden, I_u is all qualifying external unused receipts including purchases, donations and unused returns, and X_u is mutually exclusive external unused returns/exports leaving that burden responsibility. Cylinder withdrawal alone does not establish new supply: onsite recovery/storage/recharge never enters I_u or creates new manufacture. Carry original burden ids on returns/transfers and do not reassign an already assigned burden. Initial charge already embedded in an equipment/asset supplier is excluded; separately evidenced uncovered initial charge is assigned once and not also entered as unused receipt. Do not equate any supply with air release. Separate charged equipment from bulk receipts. Use refrigerant_ledgers for the lifetime share of initial manufacture. Do not add physical kg to manufacturing equivalents."
           amount:
-            expression: "Assigned S_new plus separately evidenced uncovered initial-charge upstream mass, in kg, divided by N; provenance and embedded-stage exclusions follow cp_cooling"
+            expression: "Attributed physical bulk supply consumed in the period (kg) / N once, from cp_cooling."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -754,8 +754,8 @@ dataset_production:
       process_id: "cooling"
       flow_role: "hfc134a_supply; hfc134a_air"
       record_type: "source-burden and complete physical-stock dual ledger"
-      raw_fields: "actual HFC-134a; source batch/original burden id and assigned status; unused external-origin U0/I_u/U1/X_u including purchases/donations/unused returns; separate recovered stock/reuse; all installed/unused/recovered T0/T1; disjoint I_ext/O_ext; verified D_on; uncovered versus embedded initial charge; class and recipient"
-      collection_method: "Source ledger S_new = U0 + I_u - U1 - X_u uses only unused external-origin batches with unassigned upstream burden; external unused departures are disjoint, internal recovery/recharge is not I_u, and returned or transferred original burdens cannot be charged twice. Record separately any evidenced uncovered initial equipment charge once, never also as unused receipt or embedded asset manufacture. Physical ledger E_air = T0 + I_ext - T1 - O_ext - D_on covers every installed, unused and retained recovered kg. I_ext includes disjoint unused receipts, external recovered-gas receipts and charge on imported equipment; O_ext includes disjoint unused returns/exports, recovered-gas transfers/treatment, charge on exported equipment and any other verified non-air departure. Boundary-crossing ids make categories mutually exclusive. D_on counts verified onsite destruction only, with offsite destruction shipments in O_ext instead. Onsite recovered storage remains T, and internal cylinder/circuit transfers cancel physically without creating a source burden. Investigate missing origin/stock/flow, negative or unclosed balances and uncertainty; do not clip, infer zero or equate withdrawals/purchases with new supply or emissions"
+      raw_fields: "actual HFC-134a; source batch/original burden id and assigned status; unused external-origin U0/I_u/U1/X_u including purchases/donations/unused returns; separate recovered stock/reuse; all installed/unused/recovered T0/T1; disjoint I_ext/O_ext; verified D_on; uncovered versus embedded initial charge; class and recipient. Initial fill by asset and original batch, uncovered manufacture stages, use by cohort, lifetime use and prior shares."
+      collection_method: "Source ledger S_new = U0 + I_u - U1 - X_u uses only unused external-origin batches with unassigned upstream burden; external unused departures are disjoint, internal recovery/recharge is not I_u, and returned or transferred original burdens cannot be charged twice. Record separately any evidenced uncovered initial equipment charge once, never also as unused receipt or embedded asset manufacture. Physical ledger E_air = T0 + I_ext - T1 - O_ext - D_on covers every installed, unused and retained recovered kg. I_ext includes disjoint unused receipts, external recovered-gas receipts and charge on imported equipment; O_ext includes disjoint unused returns/exports, recovered-gas transfers/treatment, charge on exported equipment and any other verified non-air departure. Boundary-crossing ids make categories mutually exclusive. D_on counts verified onsite destruction only, with offsite destruction shipments in O_ext instead. Onsite recovered storage remains T, and internal cylinder/circuit transfers cancel physically without creating a source burden. Investigate missing origin/stock/flow, negative or unclosed balances and uncertainty; do not clip, infer zero or equate withdrawals/purchases with new supply or emissions. Keep physical fills separate from the lifetime manufacturing shares in refrigerant_ledgers."
       unit: "kg for unused/recovered/installed stock, source burden, each crossing, destruction and release separately"
       frequency: "each source receipt/service/transfer and annual closure"
       temporal_coverage: "same cycle and actual retirement tails, carrying source/burden ids across periods"
@@ -817,7 +817,7 @@ dataset_production:
       source_ids: []
     - id: electricity_units
       applies_to: "electricity"
-      rule: "Convert actual kWh to MJ by3.6 once before class/N assignment; supplier expansion must not repeat the conversion"
+      rule: "Convert actual kWh to MJ by 3.6 once before class/N assignment; supplier expansion must not repeat the conversion"
       inputs:
         - cp_utilities
         - N
@@ -833,10 +833,11 @@ dataset_production:
       source_ids: []
     - id: refrigerant_ledgers
       applies_to: "hfc134a_supply; hfc134a_air"
-      rule: "All terms kg. S_new = U0 + I_u - U1 - X_u for unused external-origin, unassigned-burden batches; include purchased/donated/unused-return receipts and disjoint external unused returns/exports, preserving original burden ids. Recovered onsite gas/storage/recharge is neither I_u nor new supply. Add only separately evidenced uncovered initial charge, once and not also as unused receipt or asset-embedded manufacture. E_air = T0 + I_ext - T1 - O_ext - D_on, with T including all installed/unused/recovered stocks, disjoint actual external inputs/non-air outputs, and verified onsite destruction only. Offsite destruction shipment belongs only to O_ext; onsite retained recovery remains T. Internal movements never become external crossings or emissions. Resolve missing provenance/stock/flows and ledger uncertainty rather than clip residuals; attribute supply burden and actual air release separately and divide each by N once"
+      rule: "All terms kg. S_new = U0 + I_u - U1 - X_u for unused external-origin, unassigned-burden batches; include purchased/donated/unused-return receipts and disjoint external unused returns/exports, preserving original burden ids. Recovered onsite gas/storage/recharge is neither I_u nor new supply. Record initial fill in the physical ledger once, distinguishing bulk withdrawals and charge arriving in equipment. E_air = T0 + I_ext - T1 - O_ext - D_on, with T including all installed/unused/recovered stocks, disjoint actual external inputs/non-air outputs, and verified onsite destruction only. Offsite destruction shipment belongs only to O_ext; onsite retained recovery remains T. Internal movements never become external crossings or emissions. Resolve missing provenance/stock/flows and ledger uncertainty rather than clip residuals; attribute supply burden and actual air release separately and divide each by N once. For manufacture only, separate initial fill from operating supply before attribution. Remove initial-fill kg from any bulk total used for operating manufacturing demand. For each asset, including those installed earlier, M_init_eq = uncovered initial kg × u / L. Use only manufacture not embedded in asset supply. Use the same driver for cohort use u (already including its share) and finite positive lifetime use L across all beneficiaries including assigned idle capacity. Keep 0 ≤ u ≤ L and cumulative shares ≤ 1, closing to 1 at retirement with prior shares preserved. Allocate actual operating replacements and handling losses separately. Scale each uncovered manufacturing stage by its own matching supplier reference using M_init_eq or attributed operating kg, normalized by N once. Never charge the full initial manufacture at installation or add the physical kg again. Keep physical stock, installation, transport, release and treatment on their own event boundaries. Missing history or lifetime evidence requires review."
       inputs:
         - cp_cooling
         - N
+        - "initial fill and asset use history"
       output: "kg for each exchange per reference flow"
       source_ids: []
   data_quality_requirements:
@@ -902,15 +903,15 @@ published_dataset_profile:
 data_sources:
   - id: "un-cpc95910-3"
     type: "official_guidance"
-    reference: "United Nations Statistics Division, CPC3.0 subclass95910, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95910"
+    reference: "United Nations Statistics Division, CPC 3.0 subclass 95910, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95910"
     used_for: "Explicit religious worship/training/study/rites/retreat/mission scope, not physical intensity or performance"
   - id: "un-cpc95-3"
     type: "official_guidance"
-    reference: "United Nations Statistics Division, CPC3.0 division95, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95"
+    reference: "United Nations Statistics Division, CPC 3.0 division 95, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95"
     used_for: "Independent-function exclusions with explicit subclass exceptions preserved"
   - id: "coe-wedding-2026"
     type: "official_guidance"
-    reference: "Church of England, Wedding administration, updated29October2026, https://www.churchofengland.org/resources/parishes/life-events-resources/wedding-administration"
+    reference: "Church of England, Wedding administration, updated 29 October 2026, https://www.churchofengland.org/resources/parishes/life-events-resources/wedding-administration"
     used_for: "Conditional example of preparation, administration, premises/lighting and optional support; no universal law, fee, eligibility, rite or resource rate"
   - id: "amaravati-retreat"
     type: "official_guidance"
@@ -918,26 +919,26 @@ data_sources:
     used_for: "Actual religious-retreat/support/donation context; not universal lodging/diet/age/schedule or service-intensity rules"
   - id: "coe-energy"
     type: "official_guidance"
-    reference: "Church of England, The Energy Footprint Tool, updated30October2026, https://www.churchofengland.org/resources/parishes/environment-net-zero-carbon/energy-footprint-tool"
+    reference: "Church of England, The Energy Footprint Tool, updated 30 October 2026, https://www.churchofengland.org/resources/parishes/environment-net-zero-carbon/energy-footprint-tool"
     used_for: "Actual annual utility bill/meter/building data collection example; its institutional reporting exclusions or tariff accounting are not LCA exclusions or zero-emission factors"
   - id: "ghg-product-2011"
     type: "standard"
-    reference: "WRI/WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), chapters6–9, https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    reference: "WRI/WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), chapters 6–9, https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
     used_for: "General functional-unit, attributable-boundary, data and allocation principles. Episode/stock/native-R/lifetime/dual-ledger specifications are this PCR's operational rules, not published religious industry measurements"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7913088b96fda8758c74a71212e1cb2d702924621f15ebafc4eaf5945221026c"
+  source_sha256: "sha256:924fb391a905849a2593927a6814102403d3a85e75dad7ec4d4409411df78033"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8475"
+    - unit_id: "normative_8477"
       family: "system_boundary"
       span:
         start:
-          offset: 8475
+          offset: 8477
           line: 65
           column: 1
         end:
-          offset: 13094
+          offset: 13096
           line: 88
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual service request/plan and recipient unit with specified religious function, programme and episode boundaries; existing participants and buildings are not newly produced per ceremony |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Full 95910 religious worship, training/study, specialized rites, religious-house retreats and missionary services; independent products have explicit interfaces |\n| recursive_input_rule | A supplied religious module enters once with a finite declared function/stage boundary; remove its covered native resources and never count an included component as a second whole episode |\n| upstream_dataset_requirement | Actual utilities, consumables, food, linen care, transport/digital supply, full relevant building/equipment lifecycle, combustion/cooling species and waste handling through actual destinations |\n| disclosure | Tradition/function and programme, recipient grouping/scale/duration/completion, support/site/geography/cycle, supplier R/stages, stock/carryover and all-user assets, direct releases, omitted/uncertain routes |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| boundary_function | Preserve explicit religious study and religious-house retreats; identify actual programme versus independently supplied ordinary schooling, lodging, health/social/cultural services. Include the complete declared rite and its own preparation/records/follow-up, not just its public minutes. | un-cpc95910-3; un-cpc95-3; coe-wedding-2026; amaravati-retreat |\n| boundary_resources | Include actual premises operation, setup/cleaning, administrative and digital work, clergy/volunteer/participant travel attributable to delivery, actual ritual consumables and waste. For integral retreats include actual residential support, food, laundering and utilities; free donated inputs and volunteer operation do not imply zero physical burden. | coe-wedding-2026; amaravati-retreat; coe-energy; ghg-product-2011 |\n| boundary_conditional | No universal religious-material kit or menu. Screen actual candle/incense/oil/flowers/textile/paper/food/chemical use, heating fuel, transport and gas/refrigerant routes, and add each actual product and emission species separately with its protocol. The specific examples below are conditional, not sufficient for unlike actual functions. | ghg-product-2011 |\n| boundary_overlap | Complete purchased venue/retreat support/meal/laundry/digital/transport datasets exclude their covered native utilities, ingredients and assets for the same stages. Declare all gaps, actual unit/property bridge and positive native R before substitution. Integral residential retreat resources stay within the declared religious bundle; a room-only supplier input does not reclassify that bundle. Selected tap water is factory production; actual factory-to-site distribution, stocks/losses, source mix and all-user responsibility require a separate measured quantity and stage bridge. Add only uncovered actual delivery stages, avoid overlap with utility/asset/complete supplier stages, and retain unknown bridges as study gaps rather than assuming factory and meter volumes equal. | ghg-product-2011; amaravati-retreat |\n| boundary_lifetime | Include attributable buildings, ritual/digital equipment and textiles manufacture, maintenance and end-of-life over their full lifetime and all beneficiaries, including nonreligious uses and idle responsibility. Leased/borrowed/donated assets need supported burden allocation; early retirement retains remaining responsibility. Do not assume old premises are burden-free or newly manufacture a whole asset each episode. | ghg-product-2011 |\n| boundary_destinations | Follow actual residues/wastewater/food/wax/paper through delivery, use and treatment; actual contaminant/species/recipient determines the exchange. Site sewer transfer differs from plant influent; disclose collection losses/dilution/infiltration and other loads where bridging them. A transfer to waste treatment is not an onsite elementary release, and carbon recovery is not an automatic credit. | ghg-product-2011 |\n| boundary_failure | Include cancellation/failed preparation, standby and consumed idle support under documented class responsibility without inventing completed output. If N = 0, report actual resource inventory and no per-episode result. Disclose justified exclusions with significance/uncertainty assessment; no universal cutoff or spiritual/missionary outcome credit. | ghg-product-2011 |\n\n"
@@ -957,11 +958,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8475
+              offset: 8477
               line: 65
               column: 1
             end:
-              offset: 8496
+              offset: 8498
               line: 65
               column: 22
           text: "## 5. System Boundary"
@@ -977,15 +978,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33679"
+    - unit_id: "normative_33781"
       family: "allocation"
       span:
         start:
-          offset: 33679
+          offset: 33781
           line: 510
           column: 1
         end:
-          offset: 35171
+          offset: 35273
           line: 519
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocate_subdivide | Assign dedicated episode resources directly and subdivide independently supplied products first. Preserve religious training and integral retreat support within their declared functions. Do not use fees, donations or free attendance to remove physical input burden. | un-cpc95910-3; ghg-product-2011 |\n| allocate_causal | Shared rooms/building utilities use actual meters or justified area-time/occupancy/conditioning drivers; preparation/administration uses actual task records; transport uses actual journey purpose and participants; digital provision uses actual utilization. Attendance alone does not linearly scale fixed setup, heating or an entire ceremony. | ghg-product-2011 |\n| allocate_closure | For every shared resource retain all religious/nonreligious products, user classes, periods and idle/residual shares; shares are nonnegative and sum to one. Assign failed/cancelled preparation and standby responsibility without adding completed episodes. Report N = 0 without division. | ghg-product-2011 |\n| allocate_fallback | When physical relationships cannot be supported, disclose a justified alternative including economic allocation with sensitivity. Funds, grants and donations remain financial transfers, never physical religious output. No credits for spiritual or missionary outcomes, social effects or presumed recovery displacement. | ghg-product-2011 |\n\n"
@@ -1005,11 +1006,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33679
+              offset: 33781
               line: 510
               column: 1
             end:
-              offset: 33719
+              offset: 33821
               line: 510
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1025,15 +1026,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54556"
+    - unit_id: "normative_55931"
       family: "validation"
       span:
         start:
-          offset: 54556
+          offset: 55931
           line: 560
           column: 1
         end:
-          offset: 56171
+          offset: 57546
           line: 570
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_category | Verify religious worship/training/study/rite/retreat/mission function with actual interfaces. Do not erase explicit religious training or retreats using ordinary-education/accommodation exclusions; independently supplied other functions remain separate. | un-cpc95910-3; un-cpc95-3 |\n| validate_output | Require homogeneous episode definition, individual/family/group boundary, actual size/roles/duration/quality, unique completed N and cancellation/partial-delivery ledger. One complete collective episode is one output; N = 0 cannot be normalized. | ghg-product-2011 |\n| validate_atomic | Each actual exchange is one specific material/service/waste/emission with compatible unit, measured/calculated evidence and protocol. Actual composition/species and destination require matching identities, not a generic religious-supplies row. | ghg-product-2011 |\n| validate_conservation | Reconcile positive supplier R and only one normalization, own/bought stages, stock/donation/carryover/tails, lifetime all-user shares and cooling dual ledgers. Site wastewater and plant inlet require an actual compatible bridge; unresolved material gaps prevent study-completeness claims. | ghg-product-2011 |\n| validate_claims | Disclose missing identities/data and significance/uncertainty; no claim of spiritual efficacy, doctrinal equivalence, religious superiority, legal compliance or avoided emissions from this physical inventory. Compare only matched declared functions under justified study conditions. | ghg-product-2011 |\n\n"
@@ -1053,11 +1054,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54556
+              offset: 55931
               line: 560
               column: 1
             end:
-              offset: 54578
+              offset: 55953
               line: 560
               column: 23
           text: "## 9. Validation Rules"
@@ -1077,258 +1078,258 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_function"
       identity_kind: "explicit"
-      unit_id: "normative_8475"
+      unit_id: "normative_8477"
       source_span:
         start:
-          offset: 9742
+          offset: 9744
           line: 80
           column: 1
         end:
-          offset: 10119
+          offset: 10121
           line: 80
           column: 378
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_resources"
       identity_kind: "explicit"
-      unit_id: "normative_8475"
+      unit_id: "normative_8477"
       source_span:
         start:
-          offset: 10120
+          offset: 10122
           line: 81
           column: 1
         end:
-          offset: 10564
+          offset: 10566
           line: 81
           column: 445
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_conditional"
       identity_kind: "explicit"
-      unit_id: "normative_8475"
+      unit_id: "normative_8477"
       source_span:
         start:
-          offset: 10565
+          offset: 10567
           line: 82
           column: 1
         end:
-          offset: 10949
+          offset: 10951
           line: 82
           column: 385
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_overlap"
       identity_kind: "explicit"
-      unit_id: "normative_8475"
+      unit_id: "normative_8477"
       source_span:
         start:
-          offset: 10950
+          offset: 10952
           line: 83
           column: 1
         end:
-          offset: 11791
+          offset: 11793
           line: 83
           column: 842
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_lifetime"
       identity_kind: "explicit"
-      unit_id: "normative_8475"
+      unit_id: "normative_8477"
       source_span:
         start:
-          offset: 11792
+          offset: 11794
           line: 84
           column: 1
         end:
-          offset: 12254
+          offset: 12256
           line: 84
           column: 463
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_destinations"
       identity_kind: "explicit"
-      unit_id: "normative_8475"
+      unit_id: "normative_8477"
       source_span:
         start:
-          offset: 12255
+          offset: 12257
           line: 85
           column: 1
         end:
-          offset: 12699
+          offset: 12701
           line: 85
           column: 445
     - pointer: "/system_boundary/rules/6"
       rule_id: "boundary_failure"
       identity_kind: "explicit"
-      unit_id: "normative_8475"
+      unit_id: "normative_8477"
       source_span:
         start:
-          offset: 12700
+          offset: 12702
           line: 86
           column: 1
         end:
-          offset: 13092
+          offset: 13094
           line: 86
           column: 393
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_33679"
+      unit_id: "normative_33781"
       source_span:
         start:
-          offset: 33773
+          offset: 33875
           line: 514
           column: 1
         end:
-          offset: 34097
+          offset: 34199
           line: 514
           column: 325
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_causal"
       identity_kind: "explicit"
-      unit_id: "normative_33679"
+      unit_id: "normative_33781"
       source_span:
         start:
-          offset: 34098
+          offset: 34200
           line: 515
           column: 1
         end:
-          offset: 34480
+          offset: 34582
           line: 515
           column: 383
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_closure"
       identity_kind: "explicit"
-      unit_id: "normative_33679"
+      unit_id: "normative_33781"
       source_span:
         start:
-          offset: 34481
+          offset: 34583
           line: 516
           column: 1
         end:
-          offset: 34808
+          offset: 34910
           line: 516
           column: 328
     - pointer: "/allocation_rules/3"
       rule_id: "allocate_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_33679"
+      unit_id: "normative_33781"
       source_span:
         start:
-          offset: 34809
+          offset: 34911
           line: 517
           column: 1
         end:
-          offset: 35169
+          offset: 35271
           line: 517
           column: 361
     - pointer: "/validation_rules/0"
       rule_id: "validate_category"
       identity_kind: "explicit"
-      unit_id: "normative_54556"
+      unit_id: "normative_55931"
       source_span:
         start:
-          offset: 54632
+          offset: 56007
           line: 564
           column: 1
         end:
-          offset: 54937
+          offset: 56312
           line: 564
           column: 306
     - pointer: "/validation_rules/1"
       rule_id: "validate_output"
       identity_kind: "explicit"
-      unit_id: "normative_54556"
+      unit_id: "normative_55931"
       source_span:
         start:
-          offset: 54938
+          offset: 56313
           line: 565
           column: 1
         end:
-          offset: 55224
+          offset: 56599
           line: 565
           column: 287
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic"
       identity_kind: "explicit"
-      unit_id: "normative_54556"
+      unit_id: "normative_55931"
       source_span:
         start:
-          offset: 55225
+          offset: 56600
           line: 566
           column: 1
         end:
-          offset: 55509
+          offset: 56884
           line: 566
           column: 285
     - pointer: "/validation_rules/3"
       rule_id: "validate_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_54556"
+      unit_id: "normative_55931"
       source_span:
         start:
-          offset: 55510
+          offset: 56885
           line: 567
           column: 1
         end:
-          offset: 55845
+          offset: 57220
           line: 567
           column: 336
     - pointer: "/validation_rules/4"
       rule_id: "validate_claims"
       identity_kind: "explicit"
-      unit_id: "normative_54556"
+      unit_id: "normative_55931"
       source_span:
         start:
-          offset: 55846
+          offset: 57221
           line: 568
           column: 1
         end:
-          offset: 56169
+          offset: 57544
           line: 568
           column: 324
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8475"
+      unit_id: "normative_8477"
       source_span:
         start:
-          offset: 8475
+          offset: 8477
           line: 65
           column: 1
         end:
-          offset: 8496
+          offset: 8498
           line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8475"
+      unit_id: "normative_8477"
       source_span:
         start:
-          offset: 8524
+          offset: 8526
           line: 69
           column: 1
         end:
-          offset: 9688
+          offset: 9690
           line: 76
           column: 225
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33679"
+      unit_id: "normative_33781"
       source_span:
         start:
-          offset: 33679
+          offset: 33781
           line: 510
           column: 1
         end:
-          offset: 33719
+          offset: 33821
           line: 510
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54556"
+      unit_id: "normative_55931"
       source_span:
         start:
-          offset: 54556
+          offset: 55931
           line: 560
           column: 1
         end:
-          offset: 54578
+          offset: 55953
           line: 560
           column: 23
 projection_metadata:
@@ -1338,5 +1339,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7913088b96fda8758c74a71212e1cb2d702924621f15ebafc4eaf5945221026c"
-  generated_content_sha256: "sha256:72050d8ebcef00ab7fef627203e041d7283162b1c2472ab86e2b6505087c8ecd"
+    sha256: "sha256:924fb391a905849a2593927a6814102403d3a85e75dad7ec4d4409411df78033"
+  generated_content_sha256: "sha256:a09337e74d170295d8d7ab49405092a102fb75566fc7aa685539b4eab4688584"

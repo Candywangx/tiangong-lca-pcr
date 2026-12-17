@@ -352,7 +352,7 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
           description: "Conditional on direct marine abstraction; purchased treated seawater is a product input instead. Never count recirculated water as repeated abstraction. The native sea-water record is an elementary resource from water, referenced by Mass; it identifies external marine abstraction only and cannot be reversed into a seawater-discharge UUID."
           amount:
-            expression: "Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_seawater_in; keep burden allocation in the separate linked view"
+            expression: "Divide the whole wet mass of abstracted seawater in kg from cp_seawater_in by Q once. Account for the water component separately in the stage water balance. Keep burden allocation separate."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -471,7 +471,7 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
           description: "Record direct water return only; nutrients are separate species rows. Offsite wastewater treatment uses a waste exchange and its provider, not a simultaneous direct-release route."
           amount:
-            expression: "Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_seawater_out; keep burden allocation in the separate linked view"
+            expression: "Divide the whole wet mass of directly returned seawater in kg from cp_seawater_out by Q once. Account for the water component separately in the stage water balance. Keep burden allocation separate."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -668,7 +668,7 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
           description: "Conditional on offsite treatment; declare actual dissolved and suspended load and the treatment provider. Direct emissions use independently identified species/compartments instead."
           amount:
-            expression: "Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_wastewater; keep burden allocation in the separate linked view"
+            expression: "Divide the whole wet mass of mixed wastewater handed to the treatment provider in kg from cp_wastewater by Q once. Account for the water component separately in the stage water balance. Keep burden allocation separate."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -1097,8 +1097,8 @@ dataset_production:
       process_id: "grow"
       flow_role: "seawater_in"
       record_type: "foreground_record"
-      raw_fields: "abstraction location; meter total; salinity; temperature; density; discharge location"
-      collection_method: "Meter external intake only; use site-specific density for mass conversion and retain water-source compartment."
+      raw_fields: "abstraction location; meter total; salinity; temperature; density; discharge location; paired water mass fraction, dissolved and suspended solids, sample ID and uncertainty"
+      collection_method: "Meter external intake only; use site-specific density for mass conversion and retain water-source compartment. Separate whole-stream kg from water kg under calc_water_component."
       unit: "kg"
       frequency: "each event; meter interval; cohort close"
       temporal_coverage: "complete actual cohorts in reporting pool including startup, idle, losses and failures"
@@ -1109,8 +1109,8 @@ dataset_production:
       process_id: "grow"
       flow_role: "grown_transfer"
       record_type: "foreground_record"
-      raw_fields: "cohort; harvest lot; drained live whole wet mass; internal transfer ID"
-      collection_method: "Calibrated harvest weighing; preserve deaths, unharvested stock and pending-release burden vectors."
+      raw_fields: "cohort; harvest lot; drained live whole wet mass; internal transfer ID; stage water ledger with dated transfer IDs, stock changes, wet masses, measured moisture, evaporation, discharge and other water fates"
+      collection_method: "Calibrated harvest weighing; preserve deaths, unharvested stock and pending-release burden vectors. Close calc_water_component for the entire stage, including failed lots with no transfer or release."
       unit: "kg"
       frequency: "each event; meter interval; cohort close"
       temporal_coverage: "complete actual cohorts in reporting pool including startup, idle, losses and failures"
@@ -1169,8 +1169,8 @@ dataset_production:
       process_id: "grow"
       flow_role: "seawater_out"
       record_type: "foreground_record"
-      raw_fields: "outfall; discharged volume; temperature; salinity; density; receiving compartment"
-      collection_method: "Meter outfall water; reconcile intake, evaporation, product uptake, solids removal and stock changes."
+      raw_fields: "outfall; discharged volume; temperature; salinity; density; receiving compartment; paired water mass fraction, dissolved and suspended solids, sample ID and uncertainty"
+      collection_method: "Meter outfall water; reconcile intake, evaporation, product uptake, solids removal and stock changes. Separate whole-stream kg from water kg under calc_water_component."
       unit: "kg"
       frequency: "each event; meter interval; cohort close"
       temporal_coverage: "complete actual cohorts in reporting pool including startup, idle, losses and failures"
@@ -1217,8 +1217,8 @@ dataset_production:
       process_id: "dress"
       flow_role: "prepared_transfer"
       record_type: "foreground_record"
-      raw_fields: "lot; live/fresh/chilled state; head/shell form; prepared wet mass; time; temperature"
-      collection_method: "Weigh prepared product after declared drainage and match release_input; no whole-to-peeled default yield."
+      raw_fields: "lot; live/fresh/chilled state; head/shell form; prepared wet mass; time; temperature; stage water ledger with dated transfer IDs, stock changes, wet masses, measured moisture, evaporation, discharge and other water fates"
+      collection_method: "Weigh prepared product after declared drainage and match release_input; no whole-to-peeled default yield. Close calc_water_component for the entire stage, including failed lots with no transfer or release."
       unit: "kg"
       frequency: "each event; meter interval; cohort close"
       temporal_coverage: "complete actual cohorts in reporting pool including startup, idle, losses and failures"
@@ -1265,8 +1265,8 @@ dataset_production:
       process_id: "dress"
       flow_role: "wastewater"
       record_type: "foreground_record"
-      raw_fields: "wastewater volume; density; suspended solids; N; P; sulfite if used; treatment receipt"
-      collection_method: "Meter or weigh discharge and sample composition; allocate treatment by receiver-specific inventory, with missing species explicit."
+      raw_fields: "wastewater volume; density; suspended solids; N; P; sulfite if used; treatment receipt; paired water mass fraction, dissolved and suspended solids, sample ID and uncertainty"
+      collection_method: "Meter or weigh discharge and sample composition; allocate treatment by receiver-specific inventory, with missing species explicit. Separate whole-stream kg from water kg under calc_water_component."
       unit: "kg"
       frequency: "each event; meter interval; cohort close"
       temporal_coverage: "complete actual cohorts in reporting pool including startup, idle, losses and failures"
@@ -1349,8 +1349,8 @@ dataset_production:
       process_id: "release"
       flow_role: "released_shrimp"
       record_type: "foreground_record"
-      raw_fields: "species; aquaculture proof; cohort; raw form; release timestamp; calibrated gross/tare; drainage; net Q; quality release; WIP; FG; first-release ID; parent lot; prior credited kg; returns, regrading, repacking, re-release and final losses; prior burden record; reversal ID, displaced credited mass, parent and child state/form pools, transferred burden vector, replacement acceptance ID"
-      collection_method: "Weigh accepted raw shrimp with calibrated scales after repeatable declared drainage; for live whole lots subtract measured container and carrying water without harming animals. Keep species/state/form separate."
+      raw_fields: "species; aquaculture proof; cohort; raw form; release timestamp; calibrated gross/tare; drainage; net Q; quality release; WIP; FG; first-release ID; parent lot; prior credited kg; returns, regrading, repacking, re-release and final losses; prior burden record; reversal ID, displaced credited mass, parent and child state/form pools, transferred burden vector, replacement acceptance ID; stage water ledger with dated transfer IDs, stock changes, wet masses, measured moisture, evaporation, discharge and other water fates"
+      collection_method: "Weigh accepted raw shrimp with calibrated scales after repeatable declared drainage; for live whole lots subtract measured container and carrying water without harming animals. Keep species/state/form separate. Close calc_water_component for the entire stage, including failed lots with no transfer or release."
       unit: "kg"
       frequency: "each event; meter interval; cohort close"
       temporal_coverage: "complete actual cohorts in reporting pool including startup, idle, losses and failures"
@@ -1425,6 +1425,22 @@ dataset_production:
         - cp_grow_water
         - cp_dress_water
       output: "Separate attributed plant and physical site quantities before normalization"
+      source_ids: []
+    - id: calc_water_component
+      applies_to: "seawater_in; seawater_out; grow_water; dress_water; wastewater; ice; sludge; grown_transfer; prepared_transfer; released_shrimp"
+      rule: "For each stage, cohort and period before allocation, weigh each stream or calculate wet kg = volume (m3) × density (kg/m3) at matched temperature and composition. Water kg = wet kg × measured water mass fraction (0 to 1) on the same wet basis. Exclude dissolved and suspended matter from water kg. Retain whole-stream kg for seawater and treatment exchanges. Use the actual receiver volume, load and treatment scope when linking a provider. Report constituent loads separately without adding their mass to the mixture again. Balance water kg only. Opening stock + external inputs + internal receipts + water formed = closing stock + non-evaporative external outputs + internal issues + evaporation + water consumed in reactions. Include water in shrimp, feed, additives, ice, product, co-products, mortalities, sludge and other residues. Include material reaction terms only with evidence. Trace meltwater and drainage to their destinations. Cancel paired transfers and reuse only on consolidation. Count offsite handover or actual onsite treatment exits once per portion. Keep utility network losses outside site receipts and free water and ice outside Q. Report uncertainty and leave missing terms or unexplained differences unresolved."
+      inputs:
+        - cp_seawater_in
+        - cp_seawater_out
+        - cp_grow_water
+        - cp_dress_water
+        - cp_wastewater
+        - cp_ice
+        - cp_sludge
+        - cp_grown_transfer
+        - cp_prepared_transfer
+        - cp_released_shrimp
+      output: "unallocated water kg by stage and stream"
       source_ids: []
     - id: calc_yield
       applies_to: "dress_input; prepared_transfer; heads; shells; rejects; returned_whole"
@@ -1546,6 +1562,10 @@ validation_rules:
     applies_to: "grow_water; dress_water"
     rule: "Check source and user balances, non-overlapping coverage and a single normalization. Reject unsupported unit yields or duplicate delivery burdens."
     source_ids: []
+  - rule_id: v_water_component
+    applies_to: "seawater_in; seawater_out; grow_water; dress_water; wastewater; ice; sludge; grown_transfer; prepared_transfer; released_shrimp"
+    rule: "Reconcile calc_water_component before normalization. Reject mixture kg substituted for water kg without composition evidence, repeated solute or transfer masses, overlapping treatment and direct discharge, and unexplained residuals assigned to evaporation."
+    source_ids: []
   - rule_id: v_handling_supply
     applies_to: "r134a_synthetic_handling; r134a_reclaimed_handling"
     rule: "Reconcile loss lots with charged, unused, returned and exported stock. Reject omitted upstream loss burdens, duplicate supply or release, and inferred emissions from unexplained stock differences."
@@ -1585,7 +1605,7 @@ data_sources:
     used_for: "Authoritative GHG inventory boundary/disclosure, allocation and valueless-waste treatment principles only. Capital/non-attributable inclusion is permitted with disclosure; this PCR chooses capital inclusion, first-release partial boundary, two-ledger implementation, asset-service formula and failed-pool design. No full-standard conformity, all-impact completeness or shrimp-production evidence is established."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a6a42287e4fe564d2907954d02b8ea6611087104308e045e6116f32078d645e1"
+  source_sha256: "sha256:9860fb7b0b28f5b42667c138d50262a22aa83b20ab05b17656ebe240ac8d4097"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6588"
@@ -1636,15 +1656,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54748"
+    - unit_id: "normative_54806"
       family: "allocation"
       span:
         start:
-          offset: 54748
+          offset: 54806
           line: 747
           column: 1
         end:
-          offset: 56954
+          offset: 57012
           line: 755
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_separate | all_processes | Keep an unallocated physical ledger of every purchase, transfer, stock, product, co-product, waste and emission; never multiply physical heads/shells, transfers or waste masses by economic/service shares to force a balance. Assign upstream and common-process burden vectors separately by direct metering/subdivision first, then justified causal drivers; if allocation is unavoidable use documented physical relationships, or economic/other justified relationships when these cannot be established. Record factors and ensure applicable shares sum to one. Physical-inventory and attributed-LCI views are alternative linked views, never additive totals. GHG chapter 9 supports this burden-allocation hierarchy; the separate-ledger implementation and asset service driver are PCR choices. | ghg-product-standard-2011 |\n| a_dress | dressing_coproducts | Retain actual unallocated masses and waste/product status of heads, shells and rejects. For valuable co-products, preserve their burden vector and the chosen physical or justified economic allocation basis; if causal evidence is insufficient, disclose that gap and report mass/economic sensitivities without claiming universal causality. Use same-period net prices and measured sale quantities. Allocation changes attributed burdens only, not the raw dressing mass balance or measured yield. The Asian study supplies a sensitivity precedent, not a cold-water shrimp factor. | ghg-product-standard-2011; asian-aquaculture-2015 |\n| a_loss | all_losses | Retain the physical mortality/waste masses and their incurred production/treatment burdens; no production burden is allocated to valueless waste as though it were a saleable co-product. GHG chapter 9 supports retaining waste treatment in the product system. This attributional PCR additionally selects no assumed avoided-feed, sequestration, nutrient-removal or substitution credit; those restrictions are PCR choices, not a claim that the source prescribes every possible LCA scenario. Disclose separate consequential scenarios. | ghg-product-standard-2011 |\n\n"
@@ -1664,11 +1684,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54748
+              offset: 54806
               line: 747
               column: 1
             end:
-              offset: 54788
+              offset: 54846
               line: 747
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1684,18 +1704,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_99906"
+    - unit_id: "normative_102736"
       family: "validation"
       span:
         start:
-          offset: 99906
-          line: 826
+          offset: 102736
+          line: 827
           column: 1
         end:
-          offset: 102455
-          line: 837
+          offset: 105699
+          line: 839
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_applicable | category | Reject unsupported farmed origin, other taxa, wild harvest, mere wild holding, frozen/thawed or processed states. Require an evidenced live whole or raw fresh/chilled terminal lot and disclose the commercial-route evidence gap. Without traceable species-specific grow-out and saleable release, block a positive-output dataset. Industry-average use additionally requires representative commercial evidence. | cpc30-04352; eumofa-coldwater; awi-crango |\n| v_mass | released_shrimp | Check Q > 0, net kg, separate species/state/form, reference output 1 kg, same denominator in all cards/protocols and single normalization. Check raw dressing mass balance, recorded yield, excluded ice/water/packaging and retained loss burden. |  |\n| v_boundary | all inventory rows | Check each activated actual exchange, upstream evidence, stock vectors and waste/emission fate. Internal transfer totals match; no duplicated hatchery, ice energy, transport, treatment or first-release count. Conditional absence requires recorded justification, not a zero substituted for unknown. Require closed E/R/U accounts and unique loss events. Match returns to original lots. Correct original Q for permanent rejection, never credit the same kg twice. For same-form rework assign additional ice, power, water, boxes, liners, losses and treatment to the original cohort even across periods. Reconcile each consumable by stock change and receipts. Keep zero-output adjustments unnormalized. For a form change require matched reversals, separate denominators and burden transfer under calc_form_change. Reject duplicate return and harvest quantities, unsupported nutrient deductions and reuse of one intake portion at multiple outlets. |  |\n| v_coverage | model | Report checked and skipped scope, unresolved UUIDs, missing supplier inventory, measurement uncertainty and representativeness. Engineering checks do not establish scientific approval or publication readiness. |  |\n| v_utility_supply | grow_water; dress_water | Check source and user balances, non-overlapping coverage and a single normalization. Reject unsupported unit yields or duplicate delivery burdens. |  |\n| v_handling_supply | r134a_synthetic_handling; r134a_reclaimed_handling | Reconcile loss lots with charged, unused, returned and exported stock. Reject omitted upstream loss burdens, duplicate supply or release, and inferred emissions from unexplained stock differences. |  |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_applicable | category | Reject unsupported farmed origin, other taxa, wild harvest, mere wild holding, frozen/thawed or processed states. Require an evidenced live whole or raw fresh/chilled terminal lot and disclose the commercial-route evidence gap. Without traceable species-specific grow-out and saleable release, block a positive-output dataset. Industry-average use additionally requires representative commercial evidence. | cpc30-04352; eumofa-coldwater; awi-crango |\n| v_mass | released_shrimp | Check Q > 0, net kg, separate species/state/form, reference output 1 kg, same denominator in all cards/protocols and single normalization. Check raw dressing mass balance, recorded yield, excluded ice/water/packaging and retained loss burden. |  |\n| v_boundary | all inventory rows | Check each activated actual exchange, upstream evidence, stock vectors and waste/emission fate. Internal transfer totals match; no duplicated hatchery, ice energy, transport, treatment or first-release count. Conditional absence requires recorded justification, not a zero substituted for unknown. Require closed E/R/U accounts and unique loss events. Match returns to original lots. Correct original Q for permanent rejection, never credit the same kg twice. For same-form rework assign additional ice, power, water, boxes, liners, losses and treatment to the original cohort even across periods. Reconcile each consumable by stock change and receipts. Keep zero-output adjustments unnormalized. For a form change require matched reversals, separate denominators and burden transfer under calc_form_change. Reject duplicate return and harvest quantities, unsupported nutrient deductions and reuse of one intake portion at multiple outlets. |  |\n| v_coverage | model | Report checked and skipped scope, unresolved UUIDs, missing supplier inventory, measurement uncertainty and representativeness. Engineering checks do not establish scientific approval or publication readiness. |  |\n| v_utility_supply | grow_water; dress_water | Check source and user balances, non-overlapping coverage and a single normalization. Reject unsupported unit yields or duplicate delivery burdens. |  |\n| v_water_component | seawater_in; seawater_out; grow_water; dress_water; wastewater; ice; sludge; grown_transfer; prepared_transfer; released_shrimp | Reconcile calc_water_component before normalization. Reject mixture kg substituted for water kg without composition evidence, repeated solute or transfer masses, overlapping treatment and direct discharge, and unexplained residuals assigned to evaporation. |  |\n| v_handling_supply | r134a_synthetic_handling; r134a_reclaimed_handling | Reconcile loss lots with charged, unused, returned and exported stock. Reject omitted upstream loss burdens, duplicate supply or release, and inferred emissions from unexplained stock differences. |  |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1712,12 +1732,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 99906
-              line: 826
+              offset: 102736
+              line: 827
               column: 1
             end:
-              offset: 99928
-              line: 826
+              offset: 102758
+              line: 827
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1788,119 +1808,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_separate"
       identity_kind: "explicit"
-      unit_id: "normative_54748"
+      unit_id: "normative_54806"
       source_span:
         start:
-          offset: 54861
+          offset: 54919
           line: 751
           column: 1
         end:
-          offset: 55706
+          offset: 55764
           line: 751
           column: 846
     - pointer: "/allocation_rules/1"
       rule_id: "a_dress"
       identity_kind: "explicit"
-      unit_id: "normative_54748"
+      unit_id: "normative_54806"
       source_span:
         start:
-          offset: 55707
+          offset: 55765
           line: 752
           column: 1
         end:
-          offset: 56368
+          offset: 56426
           line: 752
           column: 662
     - pointer: "/allocation_rules/2"
       rule_id: "a_loss"
       identity_kind: "explicit"
-      unit_id: "normative_54748"
+      unit_id: "normative_54806"
       source_span:
         start:
-          offset: 56369
+          offset: 56427
           line: 753
           column: 1
         end:
-          offset: 56952
+          offset: 57010
           line: 753
           column: 584
     - pointer: "/validation_rules/0"
       rule_id: "v_applicable"
       identity_kind: "explicit"
-      unit_id: "normative_99906"
+      unit_id: "normative_102736"
       source_span:
         start:
-          offset: 100001
-          line: 830
+          offset: 102831
+          line: 831
           column: 1
         end:
-          offset: 100480
-          line: 830
+          offset: 103310
+          line: 831
           column: 480
     - pointer: "/validation_rules/1"
       rule_id: "v_mass"
       identity_kind: "explicit"
-      unit_id: "normative_99906"
+      unit_id: "normative_102736"
       source_span:
         start:
-          offset: 100481
-          line: 831
+          offset: 103311
+          line: 832
           column: 1
         end:
-          offset: 100757
-          line: 831
+          offset: 103587
+          line: 832
           column: 277
     - pointer: "/validation_rules/2"
       rule_id: "v_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_99906"
+      unit_id: "normative_102736"
       source_span:
         start:
-          offset: 100758
-          line: 832
+          offset: 103588
+          line: 833
           column: 1
         end:
-          offset: 101739
-          line: 832
+          offset: 104569
+          line: 833
           column: 982
     - pointer: "/validation_rules/3"
       rule_id: "v_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_99906"
+      unit_id: "normative_102736"
       source_span:
         start:
-          offset: 101740
-          line: 833
+          offset: 104570
+          line: 834
           column: 1
         end:
-          offset: 101977
-          line: 833
+          offset: 104807
+          line: 834
           column: 238
     - pointer: "/validation_rules/4"
       rule_id: "v_utility_supply"
       identity_kind: "explicit"
-      unit_id: "normative_99906"
+      unit_id: "normative_102736"
       source_span:
         start:
-          offset: 101978
-          line: 834
+          offset: 104808
+          line: 835
           column: 1
         end:
-          offset: 102176
-          line: 834
+          offset: 105006
+          line: 835
           column: 199
     - pointer: "/validation_rules/5"
-      rule_id: "v_handling_supply"
+      rule_id: "v_water_component"
       identity_kind: "explicit"
-      unit_id: "normative_99906"
+      unit_id: "normative_102736"
       source_span:
         start:
-          offset: 102177
-          line: 835
+          offset: 105007
+          line: 836
           column: 1
         end:
-          offset: 102453
-          line: 835
+          offset: 105420
+          line: 836
+          column: 414
+    - pointer: "/validation_rules/6"
+      rule_id: "v_handling_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_102736"
+      source_span:
+        start:
+          offset: 105421
+          line: 837
+          column: 1
+        end:
+          offset: 105697
+          line: 837
           column: 277
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1929,27 +1962,27 @@ normative_context:
           column: 186
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54748"
+      unit_id: "normative_54806"
       source_span:
         start:
-          offset: 54748
+          offset: 54806
           line: 747
           column: 1
         end:
-          offset: 54788
+          offset: 54846
           line: 747
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_99906"
+      unit_id: "normative_102736"
       source_span:
         start:
-          offset: 99906
-          line: 826
+          offset: 102736
+          line: 827
           column: 1
         end:
-          offset: 99928
-          line: 826
+          offset: 102758
+          line: 827
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1958,5 +1991,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a6a42287e4fe564d2907954d02b8ea6611087104308e045e6116f32078d645e1"
-  generated_content_sha256: "sha256:417032255811674b552a8fee3c413a1155de325fb71d9ad71c3814cb398f7075"
+    sha256: "sha256:9860fb7b0b28f5b42667c138d50262a22aa83b20ab05b17656ebe240ac8d4097"
+  generated_content_sha256: "sha256:793da7bb0c2059b92ebc645ac001bbc9f6734be6c299e20f8597e099ef9e8311"
