@@ -42,7 +42,7 @@ test('all retained packed documents preserve current logical chapter owners and 
  }
  assert.equal(documents,packedAnchors.documents.length);assert(retained>=31);
  const historical=packedAnchors.documents.flatMap(document=>document.entries);
- assert.equal(historical.length,231);
+ assert.equal(historical.length,235);
  for(const {from,to,anchor,anchors} of historical){
   assert.deepEqual(published.entries.find(row=>row.from===from),{from,to,anchor});
   const evidence=anchorLedger.requirements.find(row=>row.from===from);
@@ -51,7 +51,7 @@ test('all retained packed documents preserve current logical chapter owners and 
 });
 
 test('published chapter routes restore exact query and fragment in both languages', () => {
-  assert.equal(PUBLISHED_CHAPTER_ALIASES.length,1113);assert.equal(CHAPTER_ALIASES.length,1113);
+  assert.equal(PUBLISHED_CHAPTER_ALIASES.length,1117);assert.equal(CHAPTER_ALIASES.length,1117);
   for (const language of ['en','zh']) {
     const entry=CHAPTER_ALIASES.find(row=>row.from.startsWith('/'+language+'/'))!;
     const query='?q=%E7%AB%A0%E8%8A%82&q=a+b&raw=%2f&empty=';
@@ -72,7 +72,7 @@ test('only exact old document paths can rewrite, without source mutation or open
   for(const pathname of ['/','/en/','/unknown/','/generated/raw/a','/_next/static/a.js',entry.from+'index.txt',entry.from+'__next._full.txt',entry.from.replace('/chapters/','/%2fchapters/'),entry.to])
     assert.equal(rewriteChapterRequest(new Request('https://example.org'+pathname)),undefined);
   assert.equal(compatibilityDestination('https://example.org'+entry.from,[]),undefined);
-  assert.equal(new Set(CHAPTER_ALIASES.map(row=>row.from)).size,1113);
+  assert.equal(new Set(CHAPTER_ALIASES.map(row=>row.from)).size,1117);
   assert.equal(published.identityMoves.length,488);
  // Retain the original 306 identities exactly; the 182 new roots are checked independently.
  const restoredRoots=new Set(migration.pairs.flatMap(pair=>['en','zh'].map(language=>'/'+language+'/docs/pcr/'+pair.sourcePath.slice('library/pcrs/'.length)+'/')));
