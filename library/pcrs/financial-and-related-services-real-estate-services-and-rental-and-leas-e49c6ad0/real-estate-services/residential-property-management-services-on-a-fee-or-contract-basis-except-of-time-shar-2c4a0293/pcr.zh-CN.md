@@ -107,16 +107,24 @@ sync_with: pcr.en-US.md
 
 不重叠归属后的办公和设备计量用电；排除供应商已包含电力。由native_posting取得原生B，再通过normalize_service仅作一次B/Q。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66`；能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导交换数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_management
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_management_power)
+  - 上限：max(H_management_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 management_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 办公场所容量（`office_capacity`）
 
@@ -133,10 +141,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_management
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_office_capacity)
+  - 上限：max(H_office_capacity)
+  - 单位：m2 h
+  - 基准：每参考流，按 qa_matched_records 独立核对 office_capacity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 笔记本电脑容量（`laptop_capacity`）
 
@@ -153,7 +169,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_management
 - 来源：ghg-product-2011
@@ -173,10 +189,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_management
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cloud_compute)
+  - 上限：max(H_cloud_compute)
+  - 单位：vCPU h
+  - 基准：每参考流，按 qa_matched_records 独立核对 cloud_compute
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 云存储（`cloud_storage`）
 
@@ -193,7 +217,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_management
 - 来源：ghg-product-2011
@@ -213,7 +237,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_management
 - 来源：ghg-product-2011
@@ -233,10 +257,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_management
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_office_paper)
+  - 上限：max(H_office_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 office_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -261,10 +293,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_service
 - 来源：un-cpc3-2025
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -283,10 +323,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_management
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_paper)
+  - 上限：max(H_waste_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -305,16 +353,24 @@ sync_with: pcr.en-US.md
 
 计量服务商实际运行的公共照明或水泵电力；分开租户计量和已纳入采购清洁服务的供应商电力。由native_posting取得原生B，再通过normalize_service仅作一次B/Q。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66`；能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导交换数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_physical
 - 来源：rics-wlc-2024
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_common_power)
+  - 上限：max(H_common_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 common_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 公共用水（`common_water`）
 
@@ -331,10 +387,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_physical
 - 来源：rics-wlc-2024
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_common_water)
+  - 上限：max(H_common_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 common_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 清洁服务（`cleaning_service`）
 
@@ -351,10 +415,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_physical
 - 来源：rics-wlc-2024
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cleaning_service)
+  - 上限：max(H_cleaning_service)
+  - 单位：m2-pass
+  - 基准：每参考流，按 qa_matched_records 独立核对 cleaning_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 公共门厅容量（`common_hall_capacity`）
 
@@ -371,7 +443,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_physical
 - 来源：rics-wlc-2024
@@ -391,7 +463,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_physical
 - 来源：rics-wlc-2024
@@ -411,10 +483,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_physical
 - 来源：rics-wlc-2024
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pump_capacity)
+  - 上限：max(H_pump_capacity)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 pump_capacity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -441,10 +521,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_physical
 - 来源：rics-wlc-2024
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_common_wastewater)
+  - 上限：max(H_common_wastewater)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 common_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -469,10 +557,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_treatment
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_recovery)
+  - 上限：max(H_paper_recovery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_recovery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废水处理（`wastewater_treatment`）
 
@@ -489,10 +585,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_treatment
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastewater_treatment)
+  - 上限：max(H_wastewater_treatment)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastewater_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -538,6 +642,7 @@ sync_with: pcr.en-US.md
 | normalize_service | 所有清单行 | 非参考原生行仅作一次x=B/Q；供应商完整购入产品集合P与下游处理集合T互不重叠。I=sum_P x_k*V_k/R_k + sum_T x_t*V_t/R_t + E/Q + H_inherited/Q。R>0且原生单位兼容；V为供应商展开清单，E为直接采集基本流量，H_inherited为尚未除Q的已展开继承向量。已归一化继承向量另加标签，不再除Q。参考产出和废物外运不展开供应商向量；仅在T中展开实际处理。 归一化前执行residual_assignment；已归属失败闲置份额仅纳入一次。即使Q为正，非零未分配剩余也阻断完整结果。 | B; Q; 供应商V/R; 直接E; 继承H; cp_treatment | 每服务包展开清单向量I及未解决处理或影响缺口 | ghg-product-2011 |
 | future_replacement | 所有清单行 | 待处理或未来资产义务用单独标签情景，直至实际记录替换同一情景标识。禁止同义务的实际与情景相加，或将完整寿命资产负担加到期间份额。 | 待处理台账; 情景和实际标识; 记账历史 | 分开的实际与前瞻清单 | ghg-product-2011,rics-wlc-2024 |
 | residual_assignment | 失败、闲置及退役剩余账户 | 首次全受益者拆分后，失败、闲置及退役剩余账户与最终交付服务分子分开保留。逐项剩余原生量或继承向量A，按有证据的保留能力或因果工作量w_s识别受益的相容服务池。A非零时要求完整、有限、非负w_s及正sum(w_all)；只一次将A*w_s/sum(w_all)转入各池，同时从剩余账户移除相同量，原总量守恒。不得漏其他产品或混合不相容层，不得将全设施负担摊给一项管理输出，也不得仅按成功产出数量分配。零剩余跳过除法；无合理归属时保留未分配A并阻断完整归一化结果。Q=0池保留绝对负担，按有据后续队列结转或保持未解决，不产生零强度。已归属B或H跳过本转移；剩余重新归属不重复计资产原始份额。 | 剩余A；完整因果w；服务池入账标识；Q | 守恒最终B/H及明确未分配余量 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 
 ### 数据质量要求

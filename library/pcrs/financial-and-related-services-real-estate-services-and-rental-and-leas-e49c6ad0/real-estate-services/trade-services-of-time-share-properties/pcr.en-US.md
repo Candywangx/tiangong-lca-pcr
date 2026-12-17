@@ -109,7 +109,7 @@ The physical accommodation carrier enables the transferred right. Collect origin
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_property
 - Sources: ghg-product-2011, rics-wlc-2024
@@ -129,10 +129,18 @@ A distinct repainting event prepares or maintains the property when documented. 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_works
 - Sources: ghg-product-2011, rics-wlc-2024
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ts_repaint)
+  - Upper: max(H_ts_repaint)
+  - Unit: m2
+  - Basis: Per reference flow, independently screened by qa_matched_records for ts_repaint
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Property electricity (`ts_electricity`)
 
@@ -143,16 +151,24 @@ Original collection and normalization context: per reference flow; raw collectio
 
 The property meter supplies holding or explicitly modeled fulfilment operations. cp_operation separates the actual intervals and all beneficiaries.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_operation
 - Sources: ghg-product-2011, rics-wlc-2024
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ts_electricity)
+  - Upper: max(H_ts_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for ts_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Property water (`ts_water`)
 
@@ -169,10 +185,18 @@ Potable water crosses the property supply boundary when actually consumed. cp_op
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_operation
 - Sources: ghg-product-2011, rics-wlc-2024
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ts_water)
+  - Upper: max(H_ts_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for ts_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional purchased district heat (`ts_heat`)
 
@@ -189,10 +213,18 @@ Delivered district heat is an optional specific heating input. cp_operation reta
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_operation
 - Sources: ghg-product-2011, rics-wlc-2024
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ts_heat)
+  - Upper: max(H_ts_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for ts_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -219,10 +251,18 @@ Domestic wastewater leaves the identified property for its actual downstream rou
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_operation
 - Sources: ghg-product-2011, rics-wlc-2024
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ts_wastewater)
+  - Upper: max(H_ts_wastewater)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for ts_wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -247,10 +287,18 @@ A desktop computer supports the seller’s preparation and completion work. cp_c
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_capital
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tr_computer)
+  - Upper: max(H_tr_computer)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for tr_computer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Trade office electricity (`tr_electricity`)
 
@@ -261,16 +309,24 @@ Original collection and normalization context: per reference flow; raw collectio
 
 The seller’s trade office consumes electricity separately from the accommodation property meter. cp_trade reconciles the actual office supply and cohort attribution.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_trade
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tr_electricity)
+  - Upper: max(H_tr_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for tr_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Office copy paper (`tr_paper`)
 
@@ -287,7 +343,7 @@ Paper is consumed for actual documents or sales material on a paper-using route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_paper
 - Sources: ghg-product-2011
@@ -307,7 +363,7 @@ A separately procured virtual CPU reservation hosts identified trade processing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_trade
 - Sources: ghg-product-2011
@@ -327,7 +383,7 @@ Separately purchased block storage holds trade data when not bundled in CPU supp
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_trade
 - Sources: ghg-product-2011
@@ -347,7 +403,7 @@ Necessary car journeys support actual inspection, sales or closing, including un
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_trade
 - Sources: ghg-product-2011
@@ -375,10 +431,18 @@ This is the unique accepted completed own-account transfer output. cp_transfer v
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_transfer
 - Sources: ghg-product-2011
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -397,10 +461,18 @@ Discarded copy paper leaves office storage for a recorded waste route. cp_waste 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_waste
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tr_wastepaper)
+  - Upper: max(H_tr_wastepaper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tr_wastepaper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -443,6 +515,7 @@ Collection-output contract: Amount rule states the final exchange quantity at th
 | c_direct | Direct elementary rows added under b_occurrence | Each new specific elementary card must name a protocol collecting raw quantity/unit, substance, environmental compartment, timestamp, site, direct/already-attributed flag and all-beneficiary driver if shared. Convert native e=raw*factor once; e_attr=e if direct/already-attributed, else e*d_target/D_all with finite nonnegative drivers and D_all>0. c_final divides e_attr by Q once with no supplier R or supplier expansion. Exclude any component already in supplier/inherited vectors by owner key. | raw; factor; stage; d_target; D_all; Q; owner_registry | Attributed native elementary e_attr with unit and compartment | ghg-product-2011 |
 | c_final | all inventory rows | For Q>0 final actual inventory per reference I_actual=sum_P[(B_p/Q)/R_p*V_p]+sum_W[(W_treat_w/Q)/R_w*V_w]+sum_E[e_attr/Q]+sum_H[J_cohort/Q]+sum_Href[J_ref]. P is uncovered native product input, W is evidenced actual owned treatment, E is a directly collected elementary quantity in its declared compartment/unit, H is an already-expanded cohort vector, Href is already on the exact output reference. Component/stage/event keys are disjoint across these sets, with one posting owner. Inherited source-reference scaling into J_cohort is documented once before this sum; never call it native B or re-expand its components. Reference output, physical waste dispatch and pending treatment are not elementary emissions. Future pending-treatment I_scenario is separately tagged by event and replaces, never adds to, later actual. Q unknown/zero blocks all normalized branches. | B_p; R_p; V_p; W_treat_w; R_w; V_w; e_attr; J_cohort; J_ref; Q; owner_registry | Typed final actual inventory I_actual and separately disclosed I_scenario/pending scope | ghg-product-2011, rics-wlc-2024 |
 | c_remaining | ts_building; tr_computer | Exclusive residual-phase path: at opening freeze L_p=1-sum(pre-phase fractions) and evidenced finite D_p>0. For disjoint actual d_pj=integral(capacity*dt_seconds)/3600, gamma_pj=L_p*d_pj/D_p; B_j=N0*gamma_pj. Keep L_p,D_p unchanged for every posting in that phase. Require finite nonnegative d and cumulative sum(d)<=D_p. At close L_next=L_p-sum(all actual phase gamma), including idle; only then freeze a revised D_next with L_next. Retirement after phase closure posts final residual. Absolute unposted f is an exclusive bypass, never multiplied by gamma. Missing horizon blocks residual path and preserves stock. | N0; phase_id; L_p; D_p; capacity; dt_seconds; d_pj; prior_postings; current_postings; revised_horizon_evidence; cp_property; cp_capital | Native phase B and conserved opening/posted/residual stock | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 These equations are authored accounting controls implementing stated principles; the sources do not prescribe these timeshare-specific equations or empirical defaults. Nonunit synthetic examples test units and conservation only: Q=4; raw shared electricity=125 kWh, target driver=6 h/all=15 h gives N=450 MJ, B=180 MJ and q_ref=45 MJ/package. An original 1200 m2 carrier has whole-building vector V0 with R=1 Item(s); an assigned whole-carrier share0.03 gives native B=0.03 Item(s)-equivalent and I=(0.03/4)/1*V0=0.0075*V0/package. If the supplier instead reports vector V_m2 per R_m2=2 m2, first V0=(1200/2)*V_m2=600*V_m2; use original1200, never attributed36 m2, in that conversion. An original asset with prior fraction0.30 and current-phase0.12 has residual0.58; retirement posts0.58, not0.70. Reserved2 vCPU for5400 seconds gives3 vCPU-h even when traffic is zero; two disjoint 3-night lockoff children must reconcile to their parent's physical occupancy capacity, not produce an additional parent output.
 

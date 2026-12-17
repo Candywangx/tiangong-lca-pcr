@@ -105,6 +105,14 @@ Actual provider-controlled activity; no duplicate cloud-provider electricity.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cart_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cart_power)
+  - Upper: max(H_cart_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for cart_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop workstation manufacture draw (`workstation`)
 
@@ -173,6 +181,14 @@ Only actual cloud computation with declared CPU, memory, storage, job and bounda
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_inputs`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud_compute)
+  - Upper: max(H_cloud_compute)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud_compute
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Checked handover and actual waste (`delivery`)
 
@@ -198,6 +214,14 @@ Actual chemical-pulp-based uncoated paper; other grades require separate cards. 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_delivery_paper)
+  - Upper: max(H_delivery_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for delivery_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Black laser-printing supply (`delivery_toner`)
 
@@ -233,6 +257,14 @@ Actual provider-controlled delivery resources.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_delivery_power)
+  - Upper: max(H_delivery_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for delivery_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Completed dry mechanical paper shredding (`paper_treatment`)
 
@@ -250,6 +282,14 @@ Actual segregation, sorting and dry mechanical shredding boundary; separately re
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_treatment)
+  - Upper: max(H_paper_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Completed toner cartridge dismantling (`toner_treatment`)
 
@@ -286,6 +326,14 @@ Preparation or revision of any map kind; the declared commission may contain mul
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference`
 - Sources: `un-cpc3-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -305,6 +353,14 @@ Measured contaminated or clean grade and gross mass; prior opening waste is not 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Newly discarded toner cartridge (`toner_waste`)
 
@@ -322,6 +378,14 @@ Actual newly discarded cartridge; returned reusable/refillable cartridges remain
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_toner_waste)
+  - Upper: max(H_toner_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for toner_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Finite follow-up performance (`followup`)
 
@@ -345,6 +409,14 @@ Only actual internal performance; do not substitute purchased support sessions f
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_power)
+  - Upper: max(H_support_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -383,6 +455,7 @@ Raw collection records retain unnormalized totals for each original cohort. The 
 | cohort_once | all inventory rows | First assign native quantities and carried/direct vectors to responsible cohort using subdivision, then justified finite nonnegative drivers over every beneficiary including failed/rework/idle responsibility. A positive pool requires finite positive driver sum; known zero pool bypasses division; unknown is not zero. Expand eligible allocated native inputs with supplier_once, add allocated carried and direct vectors, then divide the total once by original finite positive accepted Q. q_per_reference=q_cohort/Q for physical reporting is the equivalent display, not another normalization. Reference output remains 1 Item(s). A zero-output intermediate account must transfer to evidenced responsible output cohorts or remain unresolved, never disappear. | cohort_native; cohort_carried; cohort_direct; drivers; Q | per_reference_inventory | ghg-product-2011 |
 | waste_custody | paper_waste; toner_waste; paper_treatment; toner_treatment | For each original generating cohort and gross stream: onsite_close=onsite_open+new_generation-dispatch; transit_close=transit_open+dispatch-receipt; operator_pending_close=operator_open+receipt-completion. Record returns, transfers and losses separately with paired counterentries. Every compartment is finite nonnegative and independently reconciled. Opening waste is not regenerated. Storage, dispatch and receipt alone do not establish treatment. Actual completed historical waste uses original generating Q; actual replaces matched scenario or posts a versioned delta once. Never redispatch material already received. Separate actual output masses and unresolved downstream treatment; no automatic avoided burden. | onsite_open; new_generation; dispatch; transit_open; receipt; operator_open; completion; original_Q | onsite_close; transit_close; operator_pending_close | ghg-product-2011 |
 | duty_settlement | support_power | A finite contractual correction/support obligation is a nonexchange register: duty ID, original cohort/Q, scope, performer, deadline, pending/actual state and resource-row links. Actual resources follow their own native/carried/supplier rules; unpaid and already-posted are unrelated. Keep pending scope and scenario separate; replace each matched scenario with actual once or post one versioned delta. This is an event obligation, never a durable-asset lifetime fraction. Close only on actual performance/cancellation evidence and residual responsibility. | duty_ID; original_Q; actual_resource_rows; pending_version; actual_version | settled_event_vector; pending_scope | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

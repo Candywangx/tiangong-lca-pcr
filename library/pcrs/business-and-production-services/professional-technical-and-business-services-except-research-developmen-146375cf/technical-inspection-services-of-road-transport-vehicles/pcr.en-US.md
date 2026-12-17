@@ -107,6 +107,14 @@ Allocated registration, report and facility-support electricity from cp_admin_en
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_admin_energy`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_admin_electricity)
+  - Upper: max(H_admin_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for admin_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated A4 chemical-pulp-based printing paper (`report_paper`)
 
@@ -147,6 +155,14 @@ Metered test-lane motors, lifts, analyzers and evidenced vehicle charging attrib
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lane_energy`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_inspection_electricity)
+  - Upper: max(H_inspection_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for inspection_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### EN 590 automotive diesel fuel (`diesel_supply`)
 
@@ -164,6 +180,14 @@ Conditional actual EN 590 diesel used by the inspected vehicle during warm-up, r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_diesel`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel_supply)
+  - Upper: max(H_diesel_supply)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel_supply
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dry nitrogen gas, purity 99.999 percent (`zero_nitrogen`)
 
@@ -221,6 +245,14 @@ Actual test combustion only and fossil-origin attribution requires evidence: mul
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_exhaust`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_inspection_co2)
+  - Upper: max(H_inspection_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for inspection_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Carbon monoxide, to air (`inspection_co`)
 
@@ -238,6 +270,14 @@ Integrate species-specific measured concentration with exhaust flow, pressure, t
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_exhaust`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_inspection_co)
+  - Upper: max(H_inspection_co)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for inspection_co
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrogen oxides as nitrogen dioxide, to air (`inspection_nox`)
 
@@ -335,6 +375,14 @@ Actual electricity performing original finite report correction or included rete
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_followup_energy`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Waste custody and actual treatment (`p_residual`)
 
@@ -358,6 +406,14 @@ Conditional actual operator route only: sorted compatible waste enters, hydropul
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_pulping)
+  - Upper: max(H_paper_pulping)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_pulping
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -379,6 +435,14 @@ Newly discarded paper only, including evidenced unused loss that actually become
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_custody`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_discarded_paper)
+  - Upper: max(H_discarded_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for discarded_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -422,6 +486,7 @@ Newly discarded paper only, including evidenced unused loss that actually become
 | calc_custody | discarded_paper; paper_pulping | Onsite_close=onsite_open+new_generation-dispatch; transit_close=transit_open+dispatch-receipt; operator_close=operator_open+receipt-completion. Record any other actual returns/transfers/losses in the respective compartment. Receipt does not equal completion; preserve original Q for each waste lot. | onsite opening; new generation; dispatch; transit opening; receipt; operator opening; completion; other movements; original Q | three independent custody closings; completed treatment | ghg-product-2011 |
 | calc_event | followup_electricity; paper_pulping | By unique event key and original Q, replace exactly matched forecast with actual, or post delta=actual-matched_forecast once; retain unmatched pending scope explicitly. Internal work is computed from performing resource rows; no purchased support surrogate. | event ID; original Q; performing resources; forecast ID; version; settlement key; actual; pending scope | once-settled original cohort vector and disclosed pending scope | ghg-product-2011 |
 | calc_total | all inventory rows | Allocate native input to cohort, expand eligible q_native/S using finite positive compatible S, add direct and carried cohort vectors, divide original Q once. Direct and waste outputs generate no supplier calls. | allocated q_native; supplier S; supplier vector; direct vector; carried vector; original Q | inventory per 1 Item(s) reference flow | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

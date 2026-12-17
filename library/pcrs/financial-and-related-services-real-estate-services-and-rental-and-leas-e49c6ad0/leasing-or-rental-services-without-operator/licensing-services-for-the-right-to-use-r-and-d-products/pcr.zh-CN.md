@@ -104,16 +104,24 @@ sync_with: pcr.en-US.md
 
 仅计量属于指定研发原件版本的研究、设计、合成、样机、测试或培养用电；原件创建与当期约定开发分开。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：cp_original_electricity保留实测原生采购x及相容供应商R，先路由x_kr=x beta_kr再仅作一次B_kr=(x_kr/R)V展开；原件路线只入J_v并按a_original从剩余提现，当期义务只入自身账；互斥最终责任贡献仅按自身Q归一一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_original_electricity`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_original_electricity)
+  - 上限：max(H_original_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 original_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 无水乙醇（`ethanol`）
 
@@ -125,7 +133,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ethanol`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
@@ -140,7 +148,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steel`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
@@ -155,7 +163,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_silicon`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
@@ -170,7 +178,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_glucose`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
@@ -185,7 +193,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_agar`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
@@ -200,10 +208,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water)
+  - 上限：max(H_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 液氮（`nitrogen`）
 
@@ -215,7 +231,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_nitrogen`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
@@ -234,10 +250,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ethanol_waste`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ethanol_waste)
+  - 上限：max(H_ethanol_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ethanol_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃琼脂植物组织培养物（`culture_waste`）
 
@@ -249,10 +273,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_culture_waste`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_culture_waste)
+  - 上限：max(H_culture_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 culture_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：授权及验收交付（`grant`）
 
@@ -264,16 +296,24 @@ sync_with: pcr.en-US.md
 
 仅实际授权、文档移交及验收作业用电；失败移交耗电留在分子，失败许可不增加Q。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：cp_grant_electricity保留实测原生采购x及相容供应商R，先路由x_kr=x beta_kr再仅作一次B_kr=(x_kr/R)V展开；原件路线只入J_v并按a_original从剩余提现，当期义务只入自身账；互斥最终责任贡献仅按自身Q归一一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grant_electricity`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_grant_electricity)
+  - 上限：max(H_grant_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 grant_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 非涂布印刷纸（`paper`）
 
@@ -285,7 +325,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
@@ -304,10 +344,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_right_output`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：合同支持及保存（`support`）
 
@@ -319,16 +367,24 @@ sync_with: pcr.en-US.md
 
 仅合同责任内的培训、试验协助、文档更新、新版本交付或保存监控用电；未来所含义务至duty_end仍分别记情景或待完成。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：cp_support_electricity保留实测原生采购x及相容供应商R，先路由x_kr=x beta_kr再仅作一次B_kr=(x_kr/R)V展开；原件路线只入J_v并按a_original从剩余提现，当期义务只入自身账；互斥最终责任贡献仅按自身Q归一一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_support_electricity`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_electricity)
+  - 上限：max(H_support_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 城际电力铁路旅客运输服务（`rail`）
 
@@ -340,7 +396,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rail`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
@@ -355,16 +411,24 @@ sync_with: pcr.en-US.md
 
 仅实测共享实验室、办公室、保存室或IT用电；分配前扣除分表范围重叠，不能把部门全部用电归许可。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：cp_infra_electricity保留实测原生采购x及相容供应商R，先路由x_kr=x beta_kr再仅作一次B_kr=(x_kr/R)V展开；原件路线只入J_v并按a_original从剩余提现，当期义务只入自身账；互斥最终责任贡献仅按自身Q归一一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_infra_electricity`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_infra_electricity)
+  - 上限：max(H_infra_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 infra_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 指定配置工程工作站（`workstation`）
 
@@ -376,7 +440,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_workstation`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
@@ -391,7 +455,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_centrifuge`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
@@ -406,7 +470,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rotor`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
@@ -425,10 +489,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_r134a`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a)
+  - 上限：max(H_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：已表征废物处理及义务（`treatment`）
 
@@ -446,7 +518,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ethanol_recovery`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
@@ -461,7 +533,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_culture_deactivation`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
@@ -476,7 +548,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dedicated_capacity`
 - 来源：`un-cpc3-2025`; `wipo-stl-2015`
@@ -540,6 +612,7 @@ sync_with: pcr.en-US.md
 | `c_stock` | 每材料批次 | 每已识别且无入库均匀子批次，q_open=q_use+q_loss+q_close；M_rem_open=M0-P_M；C_open=B0-P_B。m_use/loss=M_rem_open×q_use/loss/q_open，C_use/loss=C_open×q_use/loss/q_open。新增制造原生量及向量只入一次，m_close/C_close仍未记；另报物理kg，直接用C释放，不再展开物理q或m；非单位R_s仅留原采购及等价审计；新入库分为新原始台账子批次。 | 物理q_open/use/loss/close；M0；P_M；M_rem_open；B0；P_B；C_open；原R_s；均匀性；Q | 库存闭合及一次释放向量 |  |
 | `c_waste` | 每废物批次和义务 | 期初库存+产生=发运+期末库存；运营商期初+接收=指定阶段完成+待完成+记录移交；阶段完成不等于最终去向；保留旧Q，匹配情景替换或差额仅记一次，保留每项未来义务事件。 | 批次、组成、保管阶段凭证、事件版本、情景实际、Q | 完成待完成未来保管及负担 |  |
 | `c_nonco2` | R134a及其他物种 | 对核实含R134a的保存设备，在同一相容区间记录期初／期末充注、实际补充、带气设备气量转入／转出、回收、其他有证据非空气退出／转化及独立物种空气释放证据。候选差额=期初充注+补充+带气设备转入-期末充注-回收-带气设备转出-其他有证据非空气退出／转化。该差额不自动等于空气排放。仅在完整边界和所有其他去向有证据、物种泄漏记录支持且不确定性已核对时，才允许差额法估算空气释放。否则保留差额为manual_review，不进入r134a，也不假设为零。库存／充注／回收内部转移须配对，库存及回收环节的空气释放与设备内释放须互斥。其他物种须有自身实测／模型依据、物种、介质和不确定性；不得以CO2质量或GWP代原生质量。 | 物种充注泄漏回收 | 具体排放kg |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

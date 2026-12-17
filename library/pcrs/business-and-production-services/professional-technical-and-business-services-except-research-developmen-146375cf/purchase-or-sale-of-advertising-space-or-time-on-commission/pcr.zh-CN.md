@@ -103,6 +103,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_agency_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_agency_electricity)
+  - 上限：max(H_agency_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 agency_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式计算机完整主机，不含显示器 (`desktop_asset`)
 
@@ -139,6 +147,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_stock)
+  - 上限：max(H_paper_stock)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_stock
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 受托媒介购买代理委托服务 (`subcontract_agency`)
 
@@ -191,6 +207,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_closeout_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_closeout_electricity)
+  - 上限：max(H_closeout_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 closeout_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含墨办公废纸干式机械碎纸处理服务，已完成投入基准 (`printed_shred_treatment`)
 
@@ -208,6 +232,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_shredding`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_printed_shred_treatment)
+  - 上限：max(H_printed_shred_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 printed_shred_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -225,7 +257,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：已完成的广告版面/时段收佣交易委托
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345`; 物品数量单位组 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
-- 数量规则：1 件
+- 数量规则：1 Item(s)
 - 数值来源模式：foreground_record
 - 适用范围：site_specific
 - 归一化基准：每参考流
@@ -252,6 +284,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection
 - 采集协议：`cp_printed_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_printed_paper_waste)
+  - 上限：max(H_printed_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 printed_paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -273,7 +313,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_agency_electricity | agency | 执行用电 | 电表/时间模型 | 批次ID和Q; 电表ID; 期初/期末kWh; 时间戳; 设备功率W和占用小时; 执行/其他/失败/闲置驱动; 剩余量分配; 供应方属性/单位和S和纳入范围 | 读取经校准分表，或积分有证据的功率时间状态；核对电表平衡，排除结案过程电表/时间区间。 强制汇总计算说明：先c_energy再c_pool；保留批次原生数量；c_total每参考流 | MJ | 每区间 | 委托执行期间 | 实际代理办公场所 | 每个声明的参考流 | 校准、功率轨迹、全部受益方用电量池和供应方边界 |
 | cp_desktop | agency | 台式机制造账户 | 资产台账 | 资产序列号; CPU型号; 内存容量; 存储类型/容量; 主板/机箱/电源纳入范围; 排除的显示器; 原始阶段ID; N0和单位; 已结算入账; 原生R或带分量单位的有符号V; C和d和容量单位; 全部受益方; 修订版本; 退役剩余量; 供应方属性/单位和S和纳入范围 | 验证同序列号配置及原购置/制造历史；采集实际占用容量小时和有限剩余容量证据，不使用默认寿命。 强制汇总计算说明：每参考流按c_asset和c_total处理；已结算/结转时实物使用不可展开 | Item(s) | 每次使用/修订/退役 | 原制造至退役 | 实际代理台式机 | 每个声明的参考流 | 序列号台账、守恒份额、实测容量、供应方参考 |
-| cp_paper | agency | 纸张存货制造及实物移动 | 存货台账 | 批号和等级; 原始阶段/批次ID和Q; 扣除历史实物消耗后的期初kg; 新接收量; 消耗kg; 不可逆未用损失kg; 期末kg; 配对退回; 原始N0; C剩余实物存货kg和d消耗加损失kg; 已结算份额; 可展开原生R或有符号V及分量单位; 实测批次份额; 实际损失去向或缺口; 供应方属性/单位和S和纳入范围 | 用经校准秤称量接收、领用、未用损失和剩余存货；按原批号和制造状态核对。不得从基材推断印刷废物毛质量。 强制汇总计算说明：c_stock；通过c_total计每参考流上游消耗加未用损失 | kg | 每次存货移动 | 含原历史的期初至期末 | 代理行政打印存货 | 每个声明的参考流 | 批次称量和等级证据；已结算/原生/结转核对 |
+| cp_paper | agency | 纸张存货制造及实物移动 | 存货台账 | 批号和等级; 原始阶段/批次ID和Q; 扣除历史实物消耗后的期初kg; 新接收量; 消耗kg; 不可逆未用损失kg; 期末kg; 配对退回; 原始N0; C剩余实物存货kg和d消耗加损失kg; 已结算份额; 可展开原生R或有符号V及分量单位; 实测批次份额; 实际损失去向或缺口; 供应方属性/单位和S和纳入范围 库存控制边界、批号、未用调入与调出数量、时间、对方、配对单号、退回分类和制造负担记账状态。 | 用经校准秤称量接收、领用、未用损失和剩余存货；按原批号和制造状态核对。不得从基材推断印刷废物毛质量。 强制汇总计算说明：c_stock；通过c_total计每参考流上游消耗加未用损失 | kg | 每次存货移动 | 含原历史的期初至期末 | 代理行政打印存货 | 每个声明的参考流 | 批次称量和等级证据；已结算/原生/结转核对 |
 | cp_subcontract | agency | 上游代理服务 | 交付记录 | 委托人; 原委托ID; 提供方; 媒介范围; 已完成分包ID/数量; 验收证据; 本方/分包拆分; 供应方属性/单位和S和纳入范围; 取消记录 | 将签署委托匹配至实际已完成中介交付物，检查供应方边界；不只凭媒介发票或支持预约计数。 强制汇总计算说明：已完成投入数量，不重复；c_total每参考流 | Item(s) | 每项分包 | 同一原委托批次 | 实际分包提供方 | 每个声明的参考流 | 合同、验收、供应方参考及纳入范围 |
 | cp_closeout_electricity | closeout | 核对及事件用电 | 电表/时间模型 | 原始批次ID和Q; 结案电表ID; 期初/期末kWh; 占用小时; 功率W; 实际核对区间; 事件ID/版本; 增量实际事件区间; 情景匹配键; 供应方属性/单位和S和纳入范围 | 读取经校准结案分表，或积分实测功率状态；标识本方检查/报告及实际补投检查，排除执行过程自有区间和外购服务所含区间。 强制汇总计算说明：按c_energy、c_event再c_total计每参考流；待履行分列 | MJ | 每实际区间 | 结案及有限事件期限 | 实际结案执行办公场所 | 每个声明的参考流 | 独立电表/时间轨迹及事件结算键 |
 | cp_events | closeout | 有限内部后续履行登记，非交换 | 非交换事件登记 | 事件ID; 原始批次ID和Q; 有限合同义务和期限; 责任执行方; cp_closeout_electricity链接; 各其他实际资源协议; 预测版本和匹配剩余范围; 增量实际版本; 唯一一次性结算键; 待履行义务和不确定性; 最终验收 | 内部追踪合同补投验证及核对；链接实际执行资源，不得用外购支持会话代替。保留先前实际，仅用增量完成量替换匹配的剩余预测。 | 事件登记，无交换单位 | 每版本/完成 | 有限合同窗口 | 实际负责结案执行方 | c_event沿用原始批次和Q；登记不调用供应方 | 合同期限、版本、验收和唯一键 |
@@ -288,10 +328,11 @@ sync_with: pcr.en-US.md
 | c_energy | agency_electricity; closeout_electricity | 边界核对后E_MJ=3.6*(kWh_end-kWh_start)；实测功率时间替代法为E_MJ=3.6*sum(W*h/1000)；同一负荷不得同时使用两法。 | 电表读数; 功率W; 小时h; 无重叠区间; cp_agency_electricity; cp_closeout_electricity | 批次用电MJ | ghg-product-2011 |
 | c_pool | agency_electricity | 上游展开前按a_pool分配原生实测用电量池；守恒完整池和最终负责输出，包括失败/闲置工作。 | P; a_i; 全部a_j; 负责批次ID和Q; cp_agency_electricity | 已分配批次原生MJ | ghg-product-2011 |
 | c_asset | desktop_asset | 应用a_ledgers全部验证及零/正分摊分支，再互斥采用D=R*d/C或D_V=V*d/C，容量C_next=C-d。仅原生D可调用匹配制造供应方。 | N0; R或有符号V; C; d; 已结算历史; 供应方S; cp_desktop | 原生制造数量或结转向量、剩余负荷及容量 | ghg-product-2011 |
-| c_stock | paper_stock | 实物期末=期初+新接收-消耗-不可逆未用损失+退回流入-退回流出；保留先前实物消耗历史。消耗加损失制造量从原可展开原生或结转份额分配一次；保留剩余存货。 | 原批号/批次和Q; 期初; 接收; 消耗; 未用损失; 退回; 已结算/原生/结转状态; cp_paper | 可展开原生kg或结转向量及实物期末kg | ghg-product-2011 |
+| c_stock | paper_stock | 实物期末=期初+新接收-消耗-不可逆未用损失+退回流入-退回流出+未用调入-未用调出；保留先前实物消耗历史。消耗加损失制造量从原可展开原生或结转份额分配一次；保留剩余存货。 在同一批次、计量状态和期间内，收货、退回与未用调拨互斥。完整调拨不计耗用或损失，接收方承接原数量、已记账历史及未记制造负担。控制边界内的调拨相抵。 | 原批号/批次和Q; 期初; 接收; 消耗; 未用损失; 退回; 已结算/原生/结转状态; cp_paper | 可展开原生kg或结转向量及实物期末kg | ghg-product-2011 |
 | c_event | closeout_electricity | 对各原事件，仅以实际增量资源版本替换匹配的剩余预测一次；保留先前实际、待履行范围、原始批次ID和Q；事件不构成交换。 | 事件ID; 原始批次ID和Q; 合同期限; 实际资源链接; 预测及实际版本; 结算键; cp_events; cp_closeout_electricity | 实际批次资源及独立待履行/情景登记 | ghg-product-2011 |
 | c_waste | printed_paper_waste; printed_shred_treatment | 对各原始批次：现场期末=现场期初+新产生-发送+A_on；在途期末=在途期初+发送-接收+A_trans；运营方待处理期末=运营方期初+接收-完成+A_op。A_on、A_trans、A_op分别为各区室实际退回/转移/损失的带符号调整合计，仅计未纳入基础发送/接收/完成的独立移动。按原始批次ID/Q、父移动ID及唯一分段配对ID，采集有限非负实测kg、日期、实际方向、来源/目的区室或外部边界、去向及证据；由方向导出流出为负、流入为正，不以未实际发生的后续分段提前冲销在途。每个内部转移分段须同量一借一贷且调整和为零；外部流入/流出及已确认数量的损失记录外部来源/目的、边界及真实去向，未知去向保留未解决缺口，不推断入空气。全区室总量期末=总量期初+新产生-完成+A_on+A_trans+A_op；调整和仅等于有记录的净外部移动，无法解释的残差仍是缺口。退回/转移/损失不新增废物产生或处理完成，不得与基础移动重复；非零实际完成处理仍须匹配已完成投入供应方S。历史期初保留原ID/Q且不再次产生。 | 原始批次ID和Q; 各期初区室; 新产生; 发送; 接收; 完成; 分区室A_on/A_trans/A_op; 父移动ID及配对分段ID; 实测kg及实际方向; 来源/目的和边界; 去向证据或缺口; 基础移动去重关联; cp_printed_waste; cp_shredding | 分立保管区室、已完成处理和待处理范围 | ghg-product-2011 |
 | c_total | 所有清单行 | 按a_expand分配后B_ref=(sum((q_native/S)*B_supplier)+B_direct+B_carried)/Q；仅可展开上游输入调用供应方。各向量分量为有明确单位/区室的有限有符号数量，独立守恒。Q为原始有限正值已完成数量，参考输出=1。 | 已分配q_native; 匹配正值S; 供应方向量B_supplier; B_direct; B_carried; 原始已完成Q; 链接行协议 | 每参考流向量 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 
@@ -323,6 +364,7 @@ K分包投入为4项已完成代理委托，匹配S=2项委托、供应方B=6 u�
 | v_identity | 参考及流 | 要求全部限定信息、实际角色/控制权和完成证据、原始批次ID及有限正值Q。计数支持不能验证服务身份。UUID或供应方边界未解决时禁止匹配复用；不得从检查声称格式/科学审批。 | un-cpc-2025 |
 | v_conserve | 全部台账 | 分别核对原制造、实物存货、资产容量、共享资源和有符号环境分量。原生消耗加不可逆未用损失均须保留上游制造责任；先前实物消耗不同于制造已结算。损失去向未知不等于入空气。核查每个区间和中间保管区室，不只核对总量。 | ghg-product-2011 |
 | v_events | 后续履行与处理 | 明确保留待履行义务和情景版本；实际仅替换匹配的预测份额一次，或按唯一键入账版本差额。后续完成仍属于原始批次ID和Q。处理接收不等于处理完成，使用匹配实际已完成投入基准的供应方S。不得采用全寿命废物义务捷径或自动转移抵扣。缺少实际化学身份、技术、下游去向或责任时，保留精确缺口。 | ghg-product-2011 |
+| verify_stock_transfers | c_stock | 逐批核对调出与接收记录，查明差额后再结账，不得把未解释差额当成损耗。 | ghg-product-2011 |
 
 ## 10. 发布数据集画像
 

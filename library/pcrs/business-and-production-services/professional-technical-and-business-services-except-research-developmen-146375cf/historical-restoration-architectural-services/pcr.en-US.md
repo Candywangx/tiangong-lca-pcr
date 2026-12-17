@@ -95,7 +95,7 @@ Use only when the named exchange actually crosses this process boundary; absence
 
 Verified support unit group: Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; reference MJ; kWh factor3.6.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 times allocated metered kWh; include survey charging, design, site records and actual finite follow-up under cp_heritage_electricity.
 - Value mode: `calculated_value`
@@ -105,6 +105,14 @@ Verified support unit group: Units of energy `93a60a57-a3c8-11da-a746-0800200c9a
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_heritage_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_heritage_electricity)
+  - Upper: max(H_heritage_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for heritage_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased hot-water district heat (`district_heat`)
 
@@ -120,6 +128,14 @@ Use only when the named exchange actually crosses this process boundary; absence
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_district_heat`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_district_heat)
+  - Upper: max(H_district_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for district_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Supplied potable tap water (`tap_water`)
 
@@ -135,6 +151,14 @@ Use only when the named exchange actually crosses this process boundary; absence
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_tap_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tap_water)
+  - Upper: max(H_tap_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for tap_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased terrestrial laser-scan survey of an historic building (`survey_purchase`)
 
@@ -150,6 +174,14 @@ Use only when the named exchange actually crosses this process boundary; absence
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_survey_purchase`
 - Sources: `venice-1964`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_survey_purchase)
+  - Upper: max(H_survey_purchase)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for survey_purchase
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passenger transport by electric intercity train (`rail_travel`)
 
@@ -237,6 +269,14 @@ Reference-output qualifications: 1 Item(s); one accepted service package with th
 - Evidence kind: `method_formula`
 - Collection protocol: `cp_service_output`
 - Sources: `un-cpc3-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -254,6 +294,14 @@ Use only when the named exchange actually crosses this process boundary; absence
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -277,6 +325,14 @@ Use only when the named exchange actually crosses this process boundary; absence
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_paper_recycling`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_recycling)
+  - Upper: max(H_paper_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -323,6 +379,7 @@ Use only when the named exchange actually crosses this process boundary; absence
 | normalize_service | all inventory rows | q_ref=q_cohort/Q for each attributed native exchange; V_ref=V_cohort/Q for already expanded vectors; one final division only; service_output=1. Q finite positive and homogeneous. | q_cohort; V_cohort; Q; cp_service_output | q_ref; V_ref | ghg-product-2011 |
 | expand_native | all inventory rows | For eligible upstream INPUTS only: V=(q_native_allocated/S)*Vsup with compatible finite S>0. Keep S distinct from carried B. No supplier calls for output, direct elementary emission, generated waste or posted/carry physical movements. | q_native_allocated; S; Vsup | V | ghg-product-2011 |
 | power_conversion | heritage_electricity | E_kWh=sum(W*h)/1000; E_MJ=3.6*E_kWh; apply attribution before normalize_service. | W; h; cp_heritage_electricity | E_MJ | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

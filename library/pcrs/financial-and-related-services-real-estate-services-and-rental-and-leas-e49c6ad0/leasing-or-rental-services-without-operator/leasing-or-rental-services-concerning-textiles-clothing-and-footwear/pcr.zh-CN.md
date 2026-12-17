@@ -251,7 +251,7 @@ sync_with: pcr.en-US.md
 
 门店、预订、试穿与责任库存储用电；与清洁分表互斥，避免重叠。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式：计算值 (`calculated_value`)
@@ -260,6 +260,14 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_operation`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_operation_electricity)
+  - 上限：max(H_operation_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 operation_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -300,7 +308,7 @@ sync_with: pcr.en-US.md
 
 实际水洗、干燥、熨烫、溶剂回收或配件/鞋类设备；纳入失败与重复批次。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式：计算值 (`calculated_value`)
@@ -310,6 +318,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_clean`
 - 来源：`jrc-textiles-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_clean_electricity)
+  - 上限：max(H_clean_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 clean_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水（`clean_water`）
 
@@ -330,6 +346,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_clean`
 - 来源：`jrc-textiles-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_clean_water)
+  - 上限：max(H_clean_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 clean_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购饱和蒸汽（`clean_steam`）
 
@@ -350,6 +374,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_clean`
 - 来源：`jrc-textiles-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_clean_steam)
+  - 上限：max(H_clean_steam)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 clean_steam
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 碳酸钠（`clean_sodium_carbonate`）
 
@@ -451,6 +483,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_clean`
 - 来源：`jrc-textiles-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wet_effluent)
+  - 上限：max(H_wet_effluent)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 wet_effluent
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含四氯乙烯蒸馏残渣（`pce_residue`）
 
@@ -471,6 +511,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_clean`
 - 来源：`epa-ap42-dryclean`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pce_residue)
+  - 上限：max(H_pce_residue)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pce_residue
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废四氯乙烯溶剂滤芯（`pce_filter`）
 
@@ -491,6 +539,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_clean`
 - 来源：`epa-ap42-dryclean`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pce_filter)
+  - 上限：max(H_pce_filter)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pce_filter
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -513,6 +569,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_clean`
 - 来源：`epa-ap42-dryclean`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pce_air)
+  - 上限：max(H_pce_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pce_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：实际修补与恢复（`p_repair`）
 
@@ -579,6 +643,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_repair`
 - 来源：`jrc-footwear-2015`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_adhesive)
+  - 上限：max(H_repair_adhesive)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_adhesive
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -709,6 +781,14 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_aqueous_treatment)
+  - 上限：max(H_aqueous_treatment)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 aqueous_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含四氯乙烯蒸馏残渣危险废物焚烧服务（`pce_incineration`）
 
@@ -728,6 +808,14 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pce_incineration)
+  - 上限：max(H_pce_incineration)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pce_incineration
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -752,6 +840,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
 - 来源：`jrc-textiles-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_cotton_dress)
+  - 上限：max(H_retired_cotton_dress)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_cotton_dress
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废聚酯针织戏服（`retired_polyester_costume`）
 
@@ -772,6 +868,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
 - 来源：`jrc-textiles-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_polyester_costume)
+  - 上限：max(H_retired_polyester_costume)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_polyester_costume
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废皮革鞋面橡胶外底鞋（一双）（`retired_leather_shoes`）
 
@@ -792,6 +896,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
 - 来源：`jrc-footwear-2015`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_leather_shoes)
+  - 上限：max(H_retired_leather_shoes)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_leather_shoes
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废黄铜装饰项链（`retired_brass_necklace`）
 
@@ -811,6 +923,14 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_brass_necklace)
+  - 上限：max(H_retired_brass_necklace)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_brass_necklace
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废聚丙烯腈纤维假发（`retired_acrylic_wig`）
 
@@ -830,6 +950,14 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_acrylic_wig)
+  - 上限：max(H_retired_acrylic_wig)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_acrylic_wig
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废羊毛毡帽（`retired_wool_hat`）
 
@@ -849,6 +977,14 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_end`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_wool_hat)
+  - 上限：max(H_retired_wool_hat)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_wool_hat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -858,7 +994,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | a_subdivide | 共享原生池 | 优先直接按资产/工单/仪表细分。对不可避免的正原生池 T，以 B=T*d_target/sum(d_all) 分配；责任须完整、有限、非负、兼容，分母为正，含其他顾客、失败作业及闲置责任。已归属 B 不再分配。零池绕过除法；正池容量未知即未解决。租金或服装价格不能自动作分配因子。 | ghg-product-2011 |
 | a_asset | 每个可重复资产及材料批次 | 保留原生原始购入 N0 及供应方参考 R>0。阶段开始固定剩余比例 f∈[0,1] 及有依据的剩余责任容量 C>0；阶段责任在全部受益功能层及闲置/失败责任间划分 C。先按 B=N0*f*d/C 分配再展开。阶段记账后剩余原生义务为 N0*f-sum(B_phase)；下一阶段仅固定该余量和新论证的 C。历史记账不回收；改变寿命不能重新产生 N0。报废时以历史、当期及剩余责任核对全部原始 N0；剩余量经有依据的责任受益者分配，否则保留明确未决责任，不能除以当期零产出或删除。 |  |
-| a_consumables | 消耗或损失的既有库存 | 新鲜消耗采用期初+收货-期末-退回，含实测过程损失，与可重复资产份额互斥。对已记账继承库存，将原生物理领用与尚未记账的结转向量区分，不再购入/制造一次。分别记录历史已记账部分、结转原生/向量基准及不可逆未用损失；损失的未用结转负荷归责任受益者或保留未决，不能丢弃。内部溶剂回收属循环，不是新鲜购入或避免生产抵扣。 |  |
+| a_consumables | 消耗或损失的既有库存 | 新鲜消耗采用期初+新鲜收货+未用调入-期末-退回-未用调出，含实测过程损失，与可重复资产份额互斥。对已记账继承库存，将原生物理领用与尚未记账的结转向量区分，不再购入/制造一次。分别记录历史已记账部分、结转原生/向量基准及不可逆未用损失；损失的未用结转负荷归责任受益者或保留未决，不能丢弃。内部溶剂回收属循环，不是新鲜购入或避免生产抵扣。 按 consumable_stock 逐批核对。未用调拨与收货、退回、耗用和损失互斥，内部调拨相抵，原记账历史和剩余制造负担随批次转给接收方一次。 |  |
 | a_treatment | 经营废物及独立耐用义务 | 产生、储存、外运、接收及完成为不同状态。经营废物处理属于原产生队列 Q_g，包括早期储存废物；不能仅因存在处理服务就按资产寿命分配。只有独立证实的寿命义务才有原生原始 L0/参考 R_o 及 obligation_phase 下独立剩余比例/容量/历史，含全部寿命受益者；不能把报废总量除末期 Q。实际完成仅替换匹配情景一次，或记入可审计且保留受益者的版本化差额。 |  |
 | a_vector | 原生量与展开量 | 份额作用于各自单位的原生量。对兼容供应方参考 R，仅按 B/R*V 展开。V 是每 R 的展开环境交换向量，不是原生质量/资产数，也不是影响得分；不能再对 V 作资产分摊或重复加供应方内含基本交换。汇总互斥已归属向量后仅除匹配 Q 一次。共产品/再生方法须明确范围及敏感性；归还、修补、转售或外运废物不自动获得避免生产收益。 | ghg-product-2011 |
 
@@ -872,9 +1008,9 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_assets | p_assets | 原生资产贡献 | 资产清单及负荷账本 | asset_id；配置/材料/部件；供应方原始参考 R 及原生单位；N0；原始容量；阶段期初剩余比例 f 和容量 C；所有受益者阶段责任 d；历史及本阶段记账；剩余义务；设备尺寸；参考向量 V 阶段覆盖 | 计数验收资产或以经校准记录称量材料批次；将发票/BOM关联供应方数据集；按跟踪状况、修补及服务历史独立论证剩余合格事件容量。建筑、洗衣/干衣/干洗设备及门店设施须独立原生清单和容量，不得使用名义机器质量。 交付前必须执行的推导及核对：asset_phase 分配原生 B；执行 expand_native 后执行 normalize_once；不重复制造 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | Item(s); kg; 事件等效责任量 | 购入、每次阶段变更及报废 | 完整资产历史及剩余范围 | 所有持有人、场址及受益功能层 | 每参考流 | 资产清单、历史分配凭证、容量、阶段签字、供应方 R/V 边界 |
 | cp_operation | p_operation | 参考产出及经营用电 | 已完成合同、验收及电表账本 | 功能层；单件/一双身份；尺码/合身程度；材料；状态和清洁验收；D 事件起止；Q；取消/失败/替换/闲置记录；电表千瓦时；全部场址服务责任 | 将签字交接/归还和验收与预订及库存核对，仅计完成的功能事件；经营与清洁分表；保留试穿失败及闲置责任。 交付前必须执行的推导及核对：同一功能层和 D 内的 Q；对完整原生电量池执行 pool_share；3.6 MJ/kWh；执行 normalize_once 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | Item(s); 声明 D 的 h; kWh | 每个事件及计量区间 | 一个声明的代表性观测期间及关联历史 | 出租场址及责任顾客 | 每参考流 | 合同、状态/合身验收、仪表校准及 Q 核对 |
-| cp_clean | p_clean | 各已命名公用工程、化学品、废物及四氯乙烯排放 | 批次、SDS、溶剂及排放账本 | batch_id；过程技术；article_ids 及原始事件 Q_g；干纺织品千克及称量状态；千瓦时；水立方米；蒸汽兆焦/状态/冷凝水；chemical_id/SDS/浓度；期初/流入/流出/期末库存千克；内部溶剂回收千克；排气、废水、滤芯、残渣及物品残留中的四氯乙烯；排放介质；废物产生/储存/外运；重复及失败批次 | 使用批次/过程线分表、校准秤及实际经营者/SDS路径记录；化学品衡算含库存残留与损失。用采样或含不确定性的闭合核实物种特定空气质量。鞋/首饰/假发方法须有材料兼容经营证据；不假定处理效力。 交付前必须执行的推导及核对：consumable_stock、cleaning_bridge、solvent_balance 和 waste_link；仅分配后执行 normalize_once 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | kg; m3; MJ; kWh; 事件对应关系 | 每批及每个库存期间 | 服务观测事件的全部批次，含后续完成及历史结转 | 自营及受托清洁线 | 每参考流 | SDS/批次票据、分表、称量不确定性、实验室检测、供应方边界及原 Q_g |
-| cp_repair | p_repair | 缝纫线、外底及胶黏剂；其他实际材料 | 修补工单及部件库存 | asset_id；work_order；部件/材料/SDS；前后状态；新鲜、回收、施用、损失及留存千克；公用工程；受影响受益者；供应方覆盖 | 称量实际施用及损失材料，核对领用/退回；独立检查修补结果与新增未来容量；未在电表包含的实际能源另立卡。 交付前必须执行的推导及核对：直接工单或 pool_share；consumable_stock；normalize_once；前瞻修订资产容量守恒剩余负荷 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | kg; 实测修补责任量 | 每次修补 | 服务目标及其他受益者的全部修补 | 自营/受托作坊 | 每参考流 | 修补票据、SDS、称量及前后检查 |
-| cp_transport | p_transport | 货运、乘客出行、罩及箱 | 行程、货运及包装库存 | 货运单及 leg_id；资产/事件关联及匹配 Q；载货包装货物吨及载货段千米；独立实测空驶段 e_ev（vehicle-km）；实际车型/动力系统；供应方 R_tkm/V_tkm 及确切空驶/装载率覆盖；R_ev/V_ev 原生参考及覆盖；因果关联工单、失败/闲置责任及份额；备选已展开实际空驶段清单及其单位/阶段覆盖；方式；乘员；出行目的；全部货物；包装材料千克；期初库存及历史记账；重复使用剩余容量 | 称量每个载货货运单并记录每个载货/空驶段。选择互斥空驶范围前，检查供应方吨千米参考及其实际空返/装载率边界。单独建模空驶段时，计量车辆千米并证明其调度/回程与全部因果工单的联系，含失败/取消及有责任闲置工单；用路线/调度证据论证同单位责任权重。调查顾客方式/距离并归属目的；称量包装领用/归还/损失。无默认距离、乘员数或空驶份额。 交付前必须执行的推导及核对：transport_bridge；对互斥可重复批次使用 consumable_stock 或 asset_phase；normalize_once 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | tkm; vehicle-km; passenger-km; kg | 每行程及领用/退回 | 观测交付/归还期间及继承库存历史 | 全部承运者、顾客及共享货运 | 每参考流 | 称重、承运路线/因子范围、调查及库存核对 |
+| cp_clean | p_clean | 各已命名公用工程、化学品、废物及四氯乙烯排放 | 批次、SDS、溶剂及排放账本 | batch_id；过程技术；article_ids 及原始事件 Q_g；干纺织品千克及称量状态；千瓦时；水立方米；蒸汽兆焦/状态/冷凝水；chemical_id/SDS/浓度；期初/流入/流出/期末库存千克；内部溶剂回收千克；排气、废水、滤芯、残渣及物品残留中的四氯乙烯；排放介质；废物产生/储存/外运；重复及失败批次 库存控制边界、批号、未用调入与调出数量、时间、对方、配对单号、退回分类和制造负担记账状态。 | 使用批次/过程线分表、校准秤及实际经营者/SDS路径记录；化学品衡算含库存残留与损失。用采样或含不确定性的闭合核实物种特定空气质量。鞋/首饰/假发方法须有材料兼容经营证据；不假定处理效力。 交付前必须执行的推导及核对：consumable_stock、cleaning_bridge、solvent_balance 和 waste_link；仅分配后执行 normalize_once 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | kg; m3; MJ; kWh; 事件对应关系 | 每批及每个库存期间 | 服务观测事件的全部批次，含后续完成及历史结转 | 自营及受托清洁线 | 每参考流 | SDS/批次票据、分表、称量不确定性、实验室检测、供应方边界及原 Q_g |
+| cp_repair | p_repair | 缝纫线、外底及胶黏剂；其他实际材料 | 修补工单及部件库存 | asset_id；work_order；部件/材料/SDS；前后状态；新鲜、回收、施用、损失及留存千克；公用工程；受影响受益者；供应方覆盖 库存控制边界、批号、未用调入与调出数量、时间、对方、配对单号、退回分类和制造负担记账状态。 | 称量实际施用及损失材料，核对领用/退回；独立检查修补结果与新增未来容量；未在电表包含的实际能源另立卡。 交付前必须执行的推导及核对：直接工单或 pool_share；consumable_stock；normalize_once；前瞻修订资产容量守恒剩余负荷 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | kg; 实测修补责任量 | 每次修补 | 服务目标及其他受益者的全部修补 | 自营/受托作坊 | 每参考流 | 修补票据、SDS、称量及前后检查 |
+| cp_transport | p_transport | 货运、乘客出行、罩及箱 | 行程、货运及包装库存 | 货运单及 leg_id；资产/事件关联及匹配 Q；载货包装货物吨及载货段千米；独立实测空驶段 e_ev（vehicle-km）；实际车型/动力系统；供应方 R_tkm/V_tkm 及确切空驶/装载率覆盖；R_ev/V_ev 原生参考及覆盖；因果关联工单、失败/闲置责任及份额；备选已展开实际空驶段清单及其单位/阶段覆盖；方式；乘员；出行目的；全部货物；包装材料千克；期初库存及历史记账；重复使用剩余容量 库存控制边界、批号、未用调入与调出数量、时间、对方、配对单号、退回分类和制造负担记账状态。 | 称量每个载货货运单并记录每个载货/空驶段。选择互斥空驶范围前，检查供应方吨千米参考及其实际空返/装载率边界。单独建模空驶段时，计量车辆千米并证明其调度/回程与全部因果工单的联系，含失败/取消及有责任闲置工单；用路线/调度证据论证同单位责任权重。调查顾客方式/距离并归属目的；称量包装领用/归还/损失。无默认距离、乘员数或空驶份额。 交付前必须执行的推导及核对：transport_bridge；对互斥可重复批次使用 consumable_stock 或 asset_phase；normalize_once 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | tkm; vehicle-km; passenger-km; kg | 每行程及领用/退回 | 观测交付/归还期间及继承库存历史 | 全部承运者、顾客及共享货运 | 每参考流 | 称重、承运路线/因子范围、调查及库存核对 |
 | cp_end | p_end | 每项报废物及实际处理服务 | 产生至完成废物账本及原始义务凭证 | waste_id；原子化学/材料；asset/batch/原产生队列 Q_g；产生、期初/期末储存、外运、接收及完成千克或立方米；经营者/技术/日期；供应方参考 R_t 及向量 V_t；scenario_id；历史记账；任何独立原始寿命义务 L0 及阶段历史/容量 | 称量报废材料并保管流转凭证及经营者实际完成记录；按污染/混合材料核对路径兼容性。缺完成证据保留待处理或明确模型情景。延后处置仍追踪原队列。 交付前必须执行的推导及核对：waste_link 及 treatment_completion；原 Q_g；独立耐用义务采用 obligation_phase；实际仅替换情景一次 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | kg; m3; 原生处理单位 | 每次产生、转移、完成及核对 | 原产生期间直至最终完成 | 全部储存者、收集者及最终经营者 | 每参考流 | 检测、重量、外运/接收/完成日期、经营者技术证据及原受益者账本 |
 
 ### 计算规则
@@ -883,7 +1019,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | pool_share | 共享原生行 | B=T*d_target/sum(d_all)；仅细分后采用；完整兼容责任含闲置/失败责任；直接归属行绕过分配。 | T; d_target; d_all; 归属协议 | B | ghg-product-2011 |
 | asset_phase | 资产行及互斥重复使用千克批次 | B_asset=N0*f*d/C；N0 与 R 保持原始原生单位；C 为阶段期初剩余容量，d 为匹配受益责任；remaining=N0*f-sum(B_phase)。阶段修订守恒此余量，不重置购入，也不再减阶段前记账。 | N0; f; C; d; R; cp_assets | native B_asset |  |
-| consumable_stock | 化学品、修补及包装行 | 新库存原生耗用=期初+新鲜收货-期末-退回；分配实际施用及不可逆损失，不按溶剂总循环量。继承库存分别结转已记账和未记账向量部分：仅一次确认未记账已用/损失份额，不再新制造。按同一浓度/状态核对期初+流入=期末+施用+不可逆损失+退回。 | 库存及浓度记录; cp_clean; cp_repair; cp_transport | 分别记录原生耗用量及结转的归属向量 |  |
+| consumable_stock | 化学品、修补及包装行 | 新库存原生耗用=期初+新鲜收货+未用调入-期末-退回-未用调出；分配实际施用及不可逆损失，不按溶剂总循环量。继承库存分别结转已记账和未记账向量部分：仅一次确认未记账已用/损失份额，不再新制造。按同一浓度/状态核对期初+新鲜收货+未用调入=期末+未用调出+施用+不可逆损失+退回。 在同一批次、计量状态和期间内，收货、退回与未用调拨互斥。完整调拨不计耗用或损失，接收方承接原数量、已记账历史及未记制造负担。控制边界内的调拨相抵。 | 库存及浓度记录; cp_clean; cp_repair; cp_transport | 分别记录原生耗用量及结转的归属向量 |  |
 | cleaning_bridge | 全部 p_clean 输入输出 | 展开前按实测且响应过程的责任，将原生批次总量归实际服装/鞋/配件事件。干纺织品千克、鞋双数、时间及事件数是不同度量；任何转换须有含状态/质量的实际批次-物品-事件记录，并含全部重复/失败作业。同质功能层实测质量可支持批内分配，不能作通用千克至事件换算。 | 批次总量; 实际物品／事件义务; cp_clean; Q_g | 已归属的批次原生数量 | jrc-textiles-2017 |
 | solvent_balance | clean_pce、pce_residue、pce_filter、pce_air | 四氯乙烯期初+新鲜投入=期末+物品残留/转移四氯乙烯+废水四氯乙烯+残渣四氯乙烯+滤芯四氯乙烯+空气四氯乙烯+其他已确认出口。内部回收在边界内相消。保留不确定性及未闭合缺口；空气质量须由物种/介质测量或独立核实模型建立。历史排放因子及全部投入蒸发假设不是默认值。 | 物种分析; 库存质量kg; cp_clean | 按互斥环境介质分别记录的PCE质量（kg） | epa-ap42-dryclean |
 | transport_bridge | road_freight; empty_vehicle_operation; customer_travel | 载货货运 B_tkm=sum(载货包装货物吨*载货段千米)；匹配供应方 R_tkm 及已核实 V_tkm 装载率/空返覆盖。供应方内含空驶不能再加。互斥且有证据的空驶段另用实测 e_ev（vehicle-km）及 s_j=d_j/sum(d_all)，其中有限非负同单位责任须按调度/路线因果论证，含每项关联工单及失败/闲置责任；对有限正值 e_ev，要求 sum(d_all)>0 且 sum(s_j)=1；实测 e_ev=0 时绕过除法，未知正责任仍为缺项。B_ev,j=e_ev*s_j 保持车辆千米，仅按匹配空驶车辆参考 B_ev,j/R_ev*V_ev 展开。也可按相同份额分配完整已展开实际空驶段清单，不再供应方展开；两种备选互斥，且每种实测燃料/物种须具体卡片。载货吨千米、空驶车辆千米及人千米互斥，逐个已归属向量关联受益事件队列，并仅除其匹配 Q 一次。不得把责任或车辆千米加进吨千米；缺因果关联或供应方范围是缺项，不是零或默认份额。 | loaded_tonnes; loaded_km; e_ev; d_all; R_tkm; V_tkm; R_ev; V_ev; V_actual_empty; Q; cp_transport | 互斥原生 tkm、vehicle-km、人千米及已归属向量 |  |
@@ -892,6 +1028,7 @@ sync_with: pcr.en-US.md
 | obligation_phase | 仅独立证实的耐用处理义务 | B_o=L0*f_o*d_o/C_o；保留原始原生 L0 及供应方 R_o、原受益者、历史/阶段记账及剩余容量；remainder=L0*f_o-sum(B_o_phase)。不能从当期处理发票推断寿命比例；结清遵循 treatment_completion 及原已分配受益者。 | L0; f_o; d_o; C_o; R_o; cp_end | 原生耐久义务量B_o |  |
 | expand_native | 全部关联供应方原生清单 | V_attributed=B/R*V，R>0 且有限，原生单位与范围完全兼容；若已为展开结转向量，直接使用其已归属量，不再作第二次原生展开。 | B; 供应方R; 供应方向量V; 边界凭证 | 已归属的环境交换向量 |  |
 | normalize_once | 所有清单行 | v=V_attributed/Q，其中 Q>0、有限，为同一功能层和 D 下完成合格事件。交换审计需要时保留每参考流原生 B/Q；已按事件的向量不再除。延后废物采用原 Q_g，不用当期 Q。 | V_attributed; native B; Q or Q_g; 归属协议 | 每参考流分别记录原生交换量及向量 |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 合成守恒示例（不是经验值）
 
@@ -923,6 +1060,7 @@ sync_with: pcr.en-US.md
 | v_chemistry | 清洁、修补与排放 | 按不确定性与材料兼容实际路径核对每种化学配方及溶剂介质；不能由 JRC 或 EPA 主张鞋/配件清洁/消毒效力。确认供应方/过程覆盖互斥、能源单位及批次至事件转换。每种排放物种须独立测量/模型依据；缺失制冷剂/燃烧路径保留缺项。 | epa-ap42-dryclean |
 | v_treatment | 废物及处理范围 | 分别核对产生/储存/外运/接收/完成并保留原 Q_g。核实实际经营者化学/技术/完成证据；待处理/情景可见。独立寿命义务须 L0/R 及阶段历史；实际/情景替换须闭合原受益者总额且不重复记账。无通用再生/填埋默认或自动抵扣。 |  |
 | v_limits | 证据与发布准备 | 披露未决服务身份、非电力流/支持身份、实际清洁/处理/设施证据及未来寿命不确定性。历史 JRC 采购/提案文字及 EPA 过程章节仅为有限过程分解证据，不是现行法律、通用寿命、排放因子或环境优越性。投影/检查机械成功不批准方法或翻译。 | jrc-textiles-2017, jrc-footwear-2015, epa-ap42-dryclean |
+| verify_stock_transfers | consumable_stock | 逐批核对调出与接收记录，查明差额后再结账，不得把未解释差额当成损耗。 | jrc-textiles-2017, jrc-footwear-2015, epa-ap42-dryclean |
 
 ## 10. 发布数据集画像
 

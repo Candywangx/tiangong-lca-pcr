@@ -109,6 +109,14 @@ q_native=3.6*E_alloc_kWh，覆盖设计、现场/电话/面板监督、分析及
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_research_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_research_electricity)
+  - 上限：max(H_research_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 research_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 便携式笔记本电脑 (`research_notebook`)
 
@@ -139,6 +147,14 @@ q_native=实际分配的指定配置实例小时；CPU核心数、内存、存�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_research_hosting`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_research_hosting)
+  - 上限：max(H_research_hosting)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 research_hosting
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定宽带互联网数据传输服务 (`research_network`)
 
@@ -184,6 +200,14 @@ q_native=按声明字节约定及线路分配的实际GB；仅在存在相容的
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_online_panel`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_online_panel)
+  - 上限：max(H_online_panel)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 online_panel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电力牵引铁路旅客运输服务 (`rail_travel`)
 
@@ -240,6 +264,14 @@ q_native=sum(实际乘客数*实际可归属分段km)，包含有证据的失败
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reference`
 - 来源：`un-cpc-3-2025`; `ghg-product-2011`; `icc-esomar-2025`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -265,6 +297,14 @@ q_native=3.6*E_alloc_kWh，覆盖仅实际内部义务时段；采用 cp_followu
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_followup_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_electricity)
+  - 上限：max(H_followup_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 便携式笔记本电脑 (`followup_notebook`)
 
@@ -295,6 +335,14 @@ q_native=实际分配的指定配置实例小时；CPU核心数、内存、存�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_followup_hosting`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_hosting)
+  - 上限：max(H_followup_hosting)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_hosting
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定宽带互联网数据传输服务 (`followup_network`)
 
@@ -343,6 +391,14 @@ q_native=按声明字节约定及线路分配的实际GB；仅在存在相容的
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_manual_disassembly`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_manual_disassembly)
+  - 上限：max(H_manual_disassembly)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 manual_disassembly
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -368,6 +424,14 @@ q_native=按声明字节约定及线路分配的实际GB；仅在存在相容的
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_spent_notebook`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_notebook)
+  - 上限：max(H_spent_notebook)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_notebook
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -411,6 +475,7 @@ q_native=按声明字节约定及线路分配的实际GB；仅在存在相容的
 | calc_custody | spent_notebook; manual_disassembly | On_next=O+G-D+J_on；Transit_next=T+D-H+J_transit；Operator_next=P+H-K+J_operator；各仓有限非负，成对调整相抵；仅唯一实际新增完成K是处理q_native。 | O; G; D; T; H; P; K; J_on; J_transit; J_operator; 成对父及分段ID; 原产生ID及Q; 完成及结算键 | 三仓期末及实际已完成投入kg | ghg-product-2011 |
 | calc_event | followup_electricity; followup_notebook; followup_hosting; followup_network | 事件登记为非交换；累计状态=既往实际+新增实际+匹配剩余预测；最终完成仅替换匹配剩余预测，或使用delta=新增实际-匹配预测一次。关联每项实际资源并保留原始Q。 | 原群组ID及Q; 事件ID; 匹配预测版本及剩余范围; 既往实际键; 新增实际资源记录; 唯一结算键; 执行资源纳入矩阵 | 版本化实际及明确待履行资源 | ghg-product-2011 |
 | calc_result | all inventory rows | 先分配原生群组q_native_j；仅对合格上游产品/服务输入计算E_new=sum((q_native_j/S_j)*E_supplier_j)+E_direct+E_carried。将原报告群组既往向量E_prior加入一次，再仅一次计算E_ref=(E_new+E_prior)/Q。S_j有限正且相容；Q有限正；此操作前不归一化q_native_j。参考产出保持1。 | q_native_j; S_j; E_supplier_j; E_direct; E_carried; E_prior; Q; 相容供应方及历史入账证据 | 每参考流环境向量及明确覆盖 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

@@ -208,6 +208,14 @@ Actual identified accepted bibliographic record/set and scope/provenance, with u
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_collection`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_catalogue_records)
+  - Upper: max(H_catalogue_records)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for catalogue_records
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Library material parcel delivery service (`material_delivery`)
 
@@ -223,6 +231,14 @@ Actual provider-native parcel/route/mass/configuration, procurement/interlibrary
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transport`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_material_delivery)
+  - Upper: max(H_material_delivery)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for material_delivery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -256,6 +272,14 @@ Actual AC end-use in the true collection, service or support window; non-overlap
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `ifla-green-libraries-2026`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_processing_electricity)
+  - Upper: max(H_processing_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for processing_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Library processing workstation (`staff_workstation`)
 
@@ -301,6 +325,14 @@ Actual durable conservation box, not duplicated as publisher packaging; observed
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_storage_box)
+  - Upper: max(H_storage_box)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for storage_box
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Library book digitisation service (`outsourced_digitisation`)
 
@@ -316,6 +348,14 @@ Actual provider-native accepted pages with page/frame convention, resolution/OCR
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_suppliers`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_outsourced_digitisation)
+  - Upper: max(H_outsourced_digitisation)
+  - Unit: page
+  - Basis: Per reference flow, independently screened by qa_matched_records for outsourced_digitisation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Acid-free paper for library conservation (`repair_paper`)
 
@@ -346,6 +386,14 @@ Actual ready-prepared paste composition/use; if mixed onsite, separate actual po
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_materials`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_starch_paste)
+  - Upper: max(H_starch_paste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for starch_paste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cotton bookbinding thread (`binding_thread`)
 
@@ -416,6 +464,14 @@ Actual measured paper-only residue to evidenced treatment, not all conservation 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_materials`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_offcut)
+  - Upper: max(H_paper_offcut)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_offcut
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste polypropylene book-protection film (`film_offcut`)
 
@@ -431,6 +487,14 @@ Actual separate film residue/removed film; avoid duplicate contained film inside
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_materials`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_film_offcut)
+  - Upper: max(H_film_offcut)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for film_offcut
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -454,6 +518,14 @@ Actual AC end-use in the true collection, service or support window; non-overlap
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `ifla-green-libraries-2026`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_service_electricity)
+  - Upper: max(H_service_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for service_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Library circulation service terminal (`service_terminal`)
 
@@ -622,6 +694,14 @@ Actual AC end-use in the true collection, service or support window; non-overlap
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `ifla-green-libraries-2026`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_digital_electricity)
+  - Upper: max(H_digital_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for digital_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Library catalogue and preservation server (`library_server`)
 
@@ -697,6 +777,14 @@ Actual public client, separating catalogue/use/other workloads and power states.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_public_computer)
+  - Upper: max(H_public_computer)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for public_computer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Refreshable braille library terminal (`accessible_terminal`)
 
@@ -895,6 +983,14 @@ Actual AC end-use in the true collection, service or support window; non-overlap
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `ifla-green-libraries-2026`; `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_facility_electricity)
+  - Upper: max(H_facility_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for facility_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Library building construction service (`library_building`)
 
@@ -925,6 +1021,14 @@ Actual separate capital refurbishment project/native area and evidenced project 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_building_refurbishment)
+  - Upper: max(H_building_refurbishment)
+  - Unit: m2
+  - Basis: Per reference flow, independently screened by qa_matched_records for building_refurbishment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Library air-handling unit (`air_handler`)
 
@@ -985,6 +1089,14 @@ Actual lighting fixture and count not already embedded in chosen building constr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_led_luminaire)
+  - Upper: max(H_led_luminaire)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for led_luminaire
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Stationary lead-acid backup battery (`backup_battery`)
 
@@ -1015,6 +1127,14 @@ Actual metered purchased heat/temperature/supply boundary with compatible provid
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_purchased_heat)
+  - Upper: max(H_purchased_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for purchased_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Natural gas fuel for library heating (`natural_gas`)
 
@@ -1030,6 +1150,14 @@ Actual own-boiler gas, measured mass or one evidenced pressure/temperature/compo
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_natural_gas)
+  - Upper: max(H_natural_gas)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for natural_gas
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Library facility cleaning service (`building_cleaning`)
 
@@ -1045,6 +1173,14 @@ Only actual provider-native cleaned area and actual service events/quality, incl
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_suppliers`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_building_cleaning)
+  - Upper: max(H_building_cleaning)
+  - Unit: m2
+  - Basis: Per reference flow, independently screened by qa_matched_records for building_cleaning
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water for non-cooling library use (`sanitary_water`)
 
@@ -1060,6 +1196,14 @@ Actual non-cooling sanitation/cleaning/conservation supply with whole-meter/subm
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sanitary_water)
+  - Upper: max(H_sanitary_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sanitary_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Library building deconstruction and treatment service (`building_eol`)
 
@@ -1075,6 +1219,14 @@ Conditional compatible project-native floor-area EOL resource model with actual 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_building_eol)
+  - Upper: max(H_building_eol)
+  - Unit: m2
+  - Basis: Per reference flow, independently screened by qa_matched_records for building_eol
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Light commercial vehicle transport service (`maintenance_transport`)
 
@@ -1105,6 +1257,14 @@ Actual backup generator diesel from fuel balance, disjoint from purchased genera
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_backup_diesel)
+  - Upper: max(H_backup_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for backup_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water for library cooling (`cooling_water`)
 
@@ -1120,6 +1280,14 @@ Actual external makeup water, preserve whole solution mass and evidenced water-c
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_water)
+  - Upper: max(H_cooling_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane refrigerant (R134a) (`r134a_input`)
 
@@ -1158,6 +1326,14 @@ Actual usable transfer/donation/sale with measured identity/condition and downst
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_reusable_book)
+  - Upper: max(H_reusable_book)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for reusable_book
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered usable R134a refrigerant (`r134a_product`)
 
@@ -1173,6 +1349,14 @@ Only externally transferred product with evidenced usable specification and reci
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `epa-refrigerant-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_product)
+  - Upper: max(H_r134a_product)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_product
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -1190,6 +1374,14 @@ Actual characterized wastewater solution to external treatment only; not direct 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sanitary_wastewater)
+  - Upper: max(H_sanitary_wastewater)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sanitary_wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling blowdown wastewater to external treatment (`cooling_blowdown`)
 
@@ -1205,6 +1397,14 @@ Waste solution transferred to identified external wastewater treatment only; dir
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_blowdown)
+  - Upper: max(H_cooling_blowdown)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_blowdown
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste R134a refrigerant for recovery (`r134a_waste`)
 
@@ -1220,6 +1420,14 @@ Actual external waste batch for recovery, not the same batch as usable returned 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `epa-refrigerant-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_waste)
+  - Upper: max(H_r134a_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1237,6 +1445,14 @@ Only actual measured/balanced water evaporation to air from the specified non-co
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_noncooling_vapour)
+  - Upper: max(H_noncooling_vapour)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for noncooling_vapour
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Carbon dioxide, fossil, to air (`combustion_co2`)
 
@@ -1252,6 +1468,14 @@ Actual fossil combustion to air measured or evidenced fuel-carbon balance; 44/12
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_combustion_co2)
+  - Upper: max(H_combustion_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for combustion_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Water vapour to air from cooling (`water_vapour`)
 
@@ -1267,6 +1491,14 @@ Actual water-component evaporation to air, distinct from entrained liquid drift;
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_vapour)
+  - Upper: max(H_water_vapour)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_vapour
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Liquid water to air from cooling drift (`water_drift`)
 
@@ -1282,6 +1514,14 @@ Actual drift water-component kg to air; solutes need separate actual elementary 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_drift)
+  - Upper: max(H_water_drift)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_drift
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Liquid water to surface freshwater from cooling (`water_discharge`)
 
@@ -1297,6 +1537,14 @@ Actual evidenced direct release to surface freshwater in water-component kg, irr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_discharge)
+  - Upper: max(H_water_discharge)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_discharge
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane (R134a) to air (`r134a_air`)
 
@@ -1343,6 +1591,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_printed_book)
+  - Upper: max(H_retired_printed_book)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_printed_book
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste vinyl phonograph record for library collection (`retired_vinyl_record`)
 
@@ -1358,6 +1614,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_vinyl_record)
+  - Upper: max(H_retired_vinyl_record)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_vinyl_record
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste audio compact disc for library collection (`retired_audio_disc`)
 
@@ -1373,6 +1637,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_audio_disc)
+  - Upper: max(H_retired_audio_disc)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_audio_disc
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste library processing workstation (`retired_staff_workstation`)
 
@@ -1388,6 +1660,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_staff_workstation)
+  - Upper: max(H_retired_staff_workstation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_staff_workstation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste library book digitisation scanner (`retired_book_scanner`)
 
@@ -1403,6 +1683,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_book_scanner)
+  - Upper: max(H_retired_book_scanner)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_book_scanner
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste acid-free cardboard library storage box (`retired_storage_box`)
 
@@ -1418,6 +1706,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_storage_box)
+  - Upper: max(H_retired_storage_box)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_storage_box
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste library circulation service terminal (`retired_service_terminal`)
 
@@ -1433,6 +1729,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_service_terminal)
+  - Upper: max(H_retired_service_terminal)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_service_terminal
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste library circulation RFID reader (`retired_rfid_reader`)
 
@@ -1448,6 +1752,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_rfid_reader)
+  - Upper: max(H_retired_rfid_reader)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_rfid_reader
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste steel library shelving unit (`retired_bookshelf`)
 
@@ -1463,6 +1775,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_bookshelf)
+  - Upper: max(H_retired_bookshelf)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_bookshelf
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste wooden library reading table (`retired_reading_table`)
 
@@ -1478,6 +1798,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_reading_table)
+  - Upper: max(H_retired_reading_table)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_reading_table
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste wooden library reading chair (`retired_reading_chair`)
 
@@ -1493,6 +1821,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_reading_chair)
+  - Upper: max(H_retired_reading_chair)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_reading_chair
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste library catalogue and preservation server (`retired_library_server`)
 
@@ -1508,6 +1844,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_library_server)
+  - Upper: max(H_retired_library_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_library_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste library digital preservation storage appliance (`retired_digital_storage`)
 
@@ -1523,6 +1867,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_digital_storage)
+  - Upper: max(H_retired_digital_storage)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_digital_storage
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste library network router (`retired_network_router`)
 
@@ -1538,6 +1890,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_network_router)
+  - Upper: max(H_retired_network_router)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_network_router
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste library Ethernet cable (`retired_network_cable`)
 
@@ -1553,6 +1913,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_network_cable)
+  - Upper: max(H_retired_network_cable)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_network_cable
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste library public-access computer (`retired_public_computer`)
 
@@ -1568,6 +1936,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_public_computer)
+  - Upper: max(H_retired_public_computer)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_public_computer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste refreshable braille library terminal (`retired_accessible_terminal`)
 
@@ -1583,6 +1959,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_accessible_terminal)
+  - Upper: max(H_retired_accessible_terminal)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_accessible_terminal
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste library loan electronic reading device (`retired_loan_reader`)
 
@@ -1598,6 +1982,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_loan_reader)
+  - Upper: max(H_retired_loan_reader)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_loan_reader
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste remote library user laptop (`retired_remote_laptop`)
 
@@ -1613,6 +2005,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_remote_laptop)
+  - Upper: max(H_retired_remote_laptop)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_remote_laptop
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste remote library user smartphone (`retired_remote_phone`)
 
@@ -1628,6 +2028,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_remote_phone)
+  - Upper: max(H_retired_remote_phone)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_remote_phone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste library air-handling unit (`retired_air_handler`)
 
@@ -1643,6 +2051,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_air_handler)
+  - Upper: max(H_retired_air_handler)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_air_handler
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste library compression chiller (`retired_chiller`)
 
@@ -1658,6 +2074,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_chiller)
+  - Upper: max(H_retired_chiller)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_chiller
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste library heating boiler (`retired_heating_boiler`)
 
@@ -1673,6 +2097,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_heating_boiler)
+  - Upper: max(H_retired_heating_boiler)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_heating_boiler
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste library LED ceiling luminaire (`retired_led_luminaire`)
 
@@ -1688,6 +2120,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_led_luminaire)
+  - Upper: max(H_retired_led_luminaire)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_led_luminaire
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste stationary lead-acid backup battery (`retired_backup_battery`)
 
@@ -1703,6 +2143,14 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `ifla-green-libraries-2026`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_backup_battery)
+  - Upper: max(H_retired_backup_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_backup_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1729,7 +2177,7 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 | `cp_energy` | processing; services; digital; facilities | lighting/HVAC/collection/ICT and client electricity | calibrated meters, mode samples and environmental/location records | site/device/meter/AC supply; actual period/source windows; interval kWh/mode-hours/population; heating/cooling/lights/IT/scanner/charging; measured material-specific climate/light/condition and duty; on-site versus loaned books; closed-day/idle pools, all material-volume/area-time/user/workload shares; grid/generator/provider scope | Reconcile whole facility/device meter hierarchy and representative actual modes, no IT/lighting/HVAC/charging or grid/generator double count. Keep observed protection/available-space/ICT baseline at zero loans/visits; material climate criteria are site-specific, not copied setpoints. Historic processing source windows before reuse, actual user-reading scenario separate from licence duration | kWh; h | interval/season/open/closed/mode samples across actual P/windows | True work/copy/source and selected observation/service windows; all-period complete events or labelled partial same-W ratio; samples/gaps explicit | All selected collection/material/profile and actual premises/owned/provider/user resources | per reference flow | Original census/contract/duty logs, calibration, material/BOM and complete pool/provider/cohort reconciliation |
 | `cp_suppliers` | collections; processing; digital; facilities | rights/digitisation/hosting/access/cleaning native services | actual contracts/grants/acceptance, provider LCI and counters | provider/product/version/stage; native title-month/calendar/concurrency/loan cap/right, digitised page/frame/resolution/OCR, instance-h/configuration, GB-month/replica/retention, platform/access h/capacity, GB/layer and cleaned m2/service events; actual fulfilled/support records; complete source/work/copy/building/ICT/client/water/energy/chemical/EOL coverage; actual pools/share and window | Verify native units and actual product/acceptance/support independently from LCI model. Whole supplier resource lifecycle OR disjoint stages/baseline/variable components, not embedded own stock/utilities again. Retain zero-use licensed/retention/reserved capacity and complete calendar pools. Other units such as perpetual grant or page count need actual matching cards, no invented term/page/traffic conversion | title-month; page; instance-h; GB-month; h; GB; m2 | each actual grant/acceptance/reservation/use/month/cleaning and full pool | True work/copy/source and selected observation/service windows; all-period complete events or labelled partial same-W ratio; samples/gaps explicit | All selected collection/material/profile and actual premises/owned/provider/user resources | per reference flow | Original census/contract/duty logs, calibration, material/BOM and complete pool/provider/cohort reconciliation |
 | `cp_transport` | collections; services; facilities | actual parcel, procurement/return and staff/patron journeys | carrier/work orders, route surveys and occupancy/purpose records | route/stage/date/work/asset/cohort; actual parcel count/mass/dimensions/provider-native reference, vehicle/passenger-km/mode/occupancy/class; procurement/interlibrary/outreach/return; staff/patron access and multipurpose library share; lifetime capital deployment/recovery versus actual period repair; T/L/ownership; packaging/fuel/provider coverage | Actual service/loan/collection/visitor legs and repairs direct in their true windows; no one visit/trip/parcel per loan, return/multipurpose allocation documented. Initial capital and annual-equivalent recovery follow matching asset T/L; actual event recovery needs consistent manufacture/EOL mode. Native parcel/vehicle/passenger units separate; no load or occupancy conversion without actual basis, no embedded packaging/fuel duplicates | Item(s); vehicle-km; passenger-km | each actual shipment/trip/project and declared sampling period | True work/copy/source and selected observation/service windows; all-period complete events or labelled partial same-W ratio; samples/gaps explicit | All selected collection/material/profile and actual premises/owned/provider/user resources | per reference flow | Original census/contract/duty logs, calibration, material/BOM and complete pool/provider/cohort reconciliation |
-| `cp_utilities` | facilities | purchased heat, actual fuels and combustion | heat/gas/fuel meters, stock and carbon/stack records | district heat MJ and supply/return boundary; gas/diesel original mass/volume and actual pressure/temperature/composition/density; fuel opening/receipts/closing/transfers; own boiler/generator versus purchased supply; fossil carbon/oxidation or measured stack kg; all pollutant and share records | Reconcile real metered heat and gas/fuel mass balance, one evidenced volume-to-mass conversion if needed. Own fuel combustion versus bought heat/electricity disjoint; no default density/carbon/oxidation/emission factor. Carbon dioxide measured or specific carbon balance, other actual pollutants separate cards | MJ; kg; m3 | each meter/fuel event and actual-period reconciliation | True work/copy/source and selected observation/service windows; all-period complete events or labelled partial same-W ratio; samples/gaps explicit | All selected collection/material/profile and actual premises/owned/provider/user resources | per reference flow | Original census/contract/duty logs, calibration, material/BOM and complete pool/provider/cohort reconciliation |
+| `cp_utilities` | facilities | purchased heat, actual fuels and combustion | heat/gas/fuel meters, stock and carbon/stack records | district heat MJ and supply/return boundary; gas/diesel original mass/volume and actual pressure/temperature/composition/density; fuel opening/receipts/closing/transfers; own boiler/generator versus purchased supply; fossil carbon/oxidation or measured stack kg; all pollutant and share records Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence. Opening and closing stock by fuel lot, external movements, metered burner feed, measured pre-combustion leakage and discard by destination, prior supply postings. | Reconcile real metered heat and gas/fuel mass balance, one evidenced volume-to-mass conversion if needed. Own fuel combustion versus bought heat/electricity disjoint; no default density/carbon/oxidation/emission factor. Carbon dioxide measured or specific carbon balance, other actual pollutants separate cards Reconcile source-specific releases with the net total on the same boundary. | MJ; kg; m3 | each meter/fuel event and actual-period reconciliation | True work/copy/source and selected observation/service windows; all-period complete events or labelled partial same-W ratio; samples/gaps explicit | All selected collection/material/profile and actual premises/owned/provider/user resources | per reference flow | Original census/contract/duty logs, calibration, material/BOM and complete pool/provider/cohort reconciliation |
 | `cp_water` | facilities | non-cooling water, wastewater and evaporation | whole/submeters, solution/composition and treatment/stock records | disjoint non-cooling subsystem inlets/outlets/stocks; original m3/kg solution, temperature/composition/density and water fraction; mains versus material-bound/reused inputs, cooling and supplier coverage; sanitary external-treatment kg, vapour, contained/retained/transferred water, actual direct release/pollutants/medium, unknown gaps; share | Define non-overlapping whole/subsystem boundary. Convert m3 to solution kg once with actual finite positive density then water-component kg by evidenced fraction[0,1]; retain whole wastewater solution kg as a waste output/transfer to external treatment. Keep material-contained water as separate stock/transfer, not vapour unless actual evaporation is evidenced. All water components reconcile with stock/evaporation/other transfers; do not assume all tap water drains or reuse creates new external water. Actual direct releases regardless permission require specific medium/pollutant cards, unknown remains gap not zero/freshwater | kg; m3 | each actual transfer/use and monthly/observed-period balance | True work/copy/source and selected observation/service windows; all-period complete events or labelled partial same-W ratio; samples/gaps explicit | All selected collection/material/profile and actual premises/owned/provider/user resources | per reference flow | Original census/contract/duty logs, calibration, material/BOM and complete pool/provider/cohort reconciliation |
 | `cp_cooling` | facilities | water-component and chemical stocks | meters, composition/density and whole-system charge/transfer records | all inlets/outlets/stocks; solution kg or original m3; actual temperature/composition/density kg/m3; water fraction; water-component kg; vapour/drift/blowdown/direct freshwater and pollutants; equipment+cylinder R134a opening/closing, separately purchased bulk versus equipment-contained precharge, equipment LCI charge coverage/gaps, charge-inside-equipment imports/exports versus recovered bulk usable/waste batches and recipient, internal recovery; share | One complete equipment-plus-store boundary. Convert m3 to solution kg once by evidenced finite positive density, then water kg by evidenced finite water fraction[0,1]; balances use water-component kg, waste solution flow retains full mass. Equipment-contained charge included in equipment LCI enters stock reconciliation only, not a second bulk purchase. Trace each exported batch as charge still inside equipment OR separately recovered usable/waste bulk, never both. Internal chemical recovery/recharge cancels, never subtract twice | kg | each transfer/service; monthly/W balance | True work/copy/source and selected observation/service windows; all-period complete events or labelled partial same-W ratio; samples/gaps explicit | All selected collection/material/profile and actual premises/owned/provider/user resources | per reference flow | Original census/contract/duty logs, calibration, material/BOM and complete pool/provider/cohort reconciliation |
 | `cp_retirement` | collections; facilities; retirement | copy/equipment/building fate and native bridge | net weighing, cohort/BOM and actual transfer/treatment records | specific copy/asset/assembly/cohort/stage; native count/kg/physical cable m and matched measured kg/item or kg/m versus direct net kg; building actual floor-area/BOM compatible complete deconstruction resource scope and EOL inclusion; chosen annual-equivalent T/L or actual dated event/manufacture reconciliation; reusable/donated/unrecovered/unknown/waste fractions and destinations; original responsibility/history/provider overlap; shares | Choose one measured net mass bridge for each physical waste, no fixed copy/device weight or route-to-cable conversion. Whole retired assembly versus removed paper/film/tag parts mutually exclusive. Actual reusable books are product transfers, not waste/automatic credits. Same asset/stage model EOL versus actual-period disposal never add. Building native-area complete treatment model requires actual matched BOM/stages; if unsupported, obtain disjoint specific material streams/LCI or retain gap, never assume mixed demolition kg or future treatment fulfilled | kg; Item(s); physical m; m2; calendar time | each actual/modelled fate record and matched source/service window | True work/copy/source and selected observation/service windows; all-period complete events or labelled partial same-W ratio; samples/gaps explicit | All selected collection/material/profile and actual premises/owned/provider/user resources | per reference flow | Original census/contract/duty logs, calibration, material/BOM and complete pool/provider/cohort reconciliation |
@@ -1745,10 +2193,11 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 | `calc_energy` | processing_electricity; service_electricity; digital_electricity; facility_electricity | Each electricity row=sum(non-overlapping actual interval kWh×one final resource/function share)/D, after actual measured mode power×mode/population time if sampled. Use historic processing/creation windows before reuse, actual care P including closed/no-loan periods, full matched event/support windows or partial same-W scope. Complete preservation/lighting/HVAC/space/ICT/client idle pools reconcile to all beneficiaries/residuals; assigned baseline enters once, not only checkout/request CPU. Actual material/condition environmental criteria and sensors, no fixed IFLA temperature/RH factor. No B_c/site-device/provider/grid-generator duplication or assumed reading hours from licence duration. | cp_energy; cp_assets; cp_collection; cp_function | kWh per reference flow | `ifla-green-libraries-2026`; `itu-l1410-2024` |
 | `calc_suppliers` | native rights/digitisation/hosting/access/cleaning | Each actual title-month/page/instance-h/GB-month/platform-or-access h/GB/cleaned m2 input=matching-window actual native quantity×one share/D. Preserve real term/calendar/concurrency/loan cap/accepted page/frame/quality/class/replication/cleaning-event conditions, no assumed page or loan count. Reconcile zero-use licensed/retention/idle/rights/storage pools; whole compatible supply OR disjoint stages, no embedded own scanner/collection/device/energy/water/EOL twice. Actual grants/accepted digitisation/cleaning/support evidenced separately; resource LCI and forecast future duties not fulfilment proof. Missing native/provider scope remains gap, not arbitrary conversion. | cp_suppliers; cp_function | native supplied input per reference flow | `ifla-green-libraries-2026`; `itu-l1410-2024` |
 | `calc_transport` | actual materials and staff/patron transport | Actual parcel counts or native passenger/vehicle distance in true acquisition/loan/return/service/source windows×one attributable share/D; no assumed trip/parcel/visit per loan, passenger/vehicle occupancy and multipurpose attribution actual. Initial capital deployment=lifetime matched route×linked asset/cohort T/L×share/D; replacement deployment follows replacement asset. Actual-period repair not re-amortized. Recovery uses matching lifetime route×annual-equivalent T/L OR actual dated route with coherent manufacturing/event EOL, never both. Actual return/mobilisation once, no embedded fuel/packaging/full-supplier duplicates. | cp_transport; cp_assets; cp_retirement; cp_function | native transport input per reference flow | `ifla-green-libraries-2026` |
-| `calc_utilities` | purchased_heat; natural_gas; backup_diesel; combustion_co2 | Purchased heat input=actual metered MJ×one share/D, disjoint from own fuel heat. Each gas/diesel use=opening+receipts-closing-external transfers, measured kg or original volume×evidenced actual-state density once; input×one share/D. CO2 to air=sum chosen measured stack kg OR each fuel kg×evidenced fossil-carbon fraction×oxidation fraction×44/12, then one share/D; select non-overlapping sources/methods.44/12 is CO2/C stoichiometric mass derivation, not an IFLA/ITU emission factor. No purchased generated electricity plus its same fuel, actual other pollutants separate cards. | cp_utilities; cp_function | specific MJ/kg exchange per reference flow | `ifla-green-libraries-2026` |
+| `calc_utilities` | purchased_heat; natural_gas; backup_diesel; combustion_co2 | Purchased heat input=actual metered MJ×one share/D, disjoint from own fuel heat. Each gas/diesel use=opening+receipts-closing-external transfers - pre-combustion leakage and discard, measured kg or original volume×evidenced actual-state density once; input×one share/D. CO2 to air=sum chosen measured stack kg OR each fuel kg×evidenced fossil-carbon fraction×oxidation fraction×44/12, then one share/D; select non-overlapping sources/methods.44/12 is CO2/C stoichiometric mass derivation, not an IFLA/ITU emission factor. No purchased generated electricity plus its same fuel, actual other pollutants separate cards. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission. | cp_utilities; cp_function | specific MJ/kg exchange per reference flow | `ifla-green-libraries-2026` |
 | `calc_water` | sanitary_water; sanitary_wastewater; noncooling_vapour | For disjoint non-cooling water subsystem, convert original m3 once to solution kg by actual temperature/composition density>0, then water-component kg=solution kg×evidenced fraction[0,1]. Opening+all external water-component inputs=closing+water in external-treatment wastewater+vapour+actual contained/exported/other evidenced outlets, all kg; internal reuse cancels. Material-contained water is a separate stock/transfer and enters vapour only to the extent of evidenced actual evaporation. Keep complete solution kg for sanitary waste transfer, not only water, no assumption all inlet becomes drain. Whole/submeter cooling and supplier-covered water not duplicated. Actual direct release/pollutants need specific medium/cards regardless permission, unknown quantity/medium remains gap not zero/freshwater. Each actual exchange×one share/D. | cp_water; cp_function | specific kg exchange per reference flow | `ifla-green-libraries-2026` |
 | `calc_cooling` | all cooling cards | For every water inlet/outlet/stock convert measured m3 once to solution kg by actual evidenced temperature/composition density>0, then component-water kg=solution kg×evidenced water fraction[0,1]. Water balance: component opening+all component inputs=component closing+vapour+liquid drift+water in treatment blowdown+direct-water discharge+other evidenced water outlets; all terms kg. Waste solution product/waste amount retains whole solution kg, not only water. Record every actual water/pollutant release irrespective of permit/compliance status, including unauthorized or accidental releases; compliance is separate metadata and cannot remove physical balance terms. Unknown amount/medium remains an explicit unresolved release/balance gap, never zero or an assumed freshwater destination. Pollutant/solute outputs and actual other receiving bodies need separate elementary cards; external-treatment wastewater is a waste transfer, not direct freshwater discharge. R134a release=opening equipment+cylinder stock+all external receipts/precharged imports-closing stock-external precharged exports-waste exports-usable-product exports-other evidenced external transfers. Factory precharge already represented in equipment manufacture LCI appears only as contained-charge stock movement, never a second R134a purchase; independently modelled missing charge must have evidence of equipment-stage non-overlap. External precharged equipment exports include only charge still inside equipment; separately recovered gas goes to usable-product OR waste bulk export once, not also that equipment export. Internal recovery/recharge cancels; classify every physical batch once. Each actual exchange×one share/D; negative/unclosed/unknown residual remains review, no default loss fractions/credits. | cp_cooling; cp_function | specific kg exchange per reference flow | `itu-l1410-2024`; `epa-refrigerant-2020` |
 | `calc_retirement` | physical collection/equipment and building fate | For each waste card choose one net bridge: calibrated net batch kg OR matched count×measured kg/item, actual physical cable m×measured kg/m, or native battery/material kg. No fixed book/device mass, packaging/removed parts counted twice or route/strand length as cable. Annual-equivalent physical waste=sum(native stock mass×same asset/calendar T/L×evidenced waste-fate fraction×one share)/D, coherent with manufacture. Actual dated disposal uses measured event mass×fate×share/D only with explicit manufacture/cohort/time reconciliation, no T/L again; same asset/stage modes never add. Reusable actual book output=count of evidenced usable transfers×share/D with condition/ownership/history, no waste or automatic credit; other usable formats need their own cards. Separate unrecovered/unknown/in-situ fates, no zero assumption. Building_eol uses compatible actual floor-area/BOM complete treatment resource quantity×matching T/L×share/D for model, OR actual completed project quantity×share/D under reconciled event mode; only outside included building EOL, no generic mass/area or unspecified mixed-waste substitute. Inventory model EOL does not prove future treatment/support actually completed. | cp_retirement; cp_assets; cp_function | specific waste/product/native treatment per reference flow | `ifla-green-libraries-2026` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 
@@ -1768,6 +2217,8 @@ Matched actual asset/copy only, external waste fate fraction and measured net ma
 | `validate_history` | original, copy, observed period and support | Verify B_w/copy-manufacture/library-B_c stage coverage once and true historic resource windows before reuse, no current-P clipping or new copy/original per loan. Actual care P and due duties finite/evidenced, persistent holdings/premises preservation remain at zero loans. Complete events require every real terminal/mandatory return/support fulfilled, not forecast/cutoff/provider LCI; missing/open/censored duties partial/scenario only. All-period event numerator/D versus partial same-W ratio with carry-over/in-progress bridge. Whole calendar pools to all actual functions/residuals, no invented future loans/lifetime to erase stock or baseline. | `ifla-green-libraries-2026`; `itu-l1410-2024` |
 | `validate_finite` | all physical and functional calculations | All raw quantities finite nonnegative; resource/reuse/composition/carbon/oxidation/fate shares finite[0,1] with complete weights/fates reconciled. D, actual P/window/term/month/year durations, all calendar lives, actual floor/reference area when used as denominator, measured gas/water density and kg/item/kg/m bridges, allocation totals and every divisor finite strictly positive. Missing/nonfinite/zero-negative denominators or unsupported unit/time/mass/function conversions fail or remain explicit review, never default/pass. No zero-visit/loan intensity; keep actual care/facility resource inventory. | `ifla-green-libraries-2026`; `itu-l1410-2024` |
 | `validate_lifecycle` | suppliers, physical preservation and fate | Verify actual material collection, building/BOM and whole-versus-component manufacture/operation/transport/EOL coverage; actual heat/gas/lighting/HVAC/water/ICT boundaries disjoint. Same asset/stage model EOL and actual-period disposal never summed, reusable donations/product transfers not automatically waste/credit, no unspecific mixed building waste or generic mass/area. Actual releases included irrespective permission including accidental, compliance separate, unknown amount/medium gap not zero/freshwater. Water component versus solution, external treatment versus direct release, full equipment-plus-store chemical stocks/contained precharge versus duplicate bulk purchase or equipment-export/recovered-gas duplication remain distinct; internal recovery cancels. Negative/unclosed/unknown balances do not pass; no fixed climate/life/loan count, offset/digital-greener/reading/productivity/scientific-approval claim. | `ifla-green-libraries-2026`; `epa-refrigerant-2020` |
+| verify_fossil_origin | combustion_co2 | PCR-defined check. Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. |  |
+| verify_fuel_draw | natural_gas; backup_diesel | PCR-defined check. For natural gas and diesel separately, reconcile stock movements, supply, burner feed and pre-combustion losses on a common mass basis. Reject cross-fuel offsets and leave unexplained differences unresolved. |  |
 
 
 ## 10. Published Dataset Profile

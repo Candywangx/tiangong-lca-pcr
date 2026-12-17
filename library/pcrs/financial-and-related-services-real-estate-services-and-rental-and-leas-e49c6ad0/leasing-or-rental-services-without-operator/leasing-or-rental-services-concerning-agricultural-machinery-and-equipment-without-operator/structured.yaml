@@ -347,7 +347,15 @@ process_inventory:
               collection_protocol_id: cp_logistics
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_road_freight)"
+                upper: "max(H_road_freight)"
+                unit: "t*km"
+                basis: "Per reference flow, independently screened by qa_matched_records for road_freight"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -381,10 +389,18 @@ process_inventory:
               collection_protocol_id: cp_operation
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel)"
+                upper: "max(H_diesel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: operation_electricity
           role: "Alternating current"
-          name: "Alternating current"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
@@ -402,7 +418,15 @@ process_inventory:
               collection_protocol_id: cp_operation
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_operation_electricity)"
+                upper: "max(H_operation_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for operation_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: urea_solution
           role: "Aqueous urea solution, 32.5% by mass"
           name: "Aqueous urea solution, 32.5% by mass"
@@ -421,7 +445,15 @@ process_inventory:
               collection_protocol_id: cp_operation
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_urea_solution)"
+                upper: "max(H_urea_solution)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for urea_solution"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -450,7 +482,15 @@ process_inventory:
               collection_protocol_id: cp_operation
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_fossil_co2)"
+                upper: "max(H_fossil_co2)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for fossil_co2"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: methane
           role: "Methane, fossil, to air"
           name: "Methane, fossil, to air"
@@ -469,7 +509,15 @@ process_inventory:
               collection_protocol_id: cp_operation
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_methane)"
+                upper: "max(H_methane)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for methane"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: nitrous_oxide
           role: "Dinitrogen monoxide to air"
           name: "Dinitrogen monoxide to air"
@@ -488,7 +536,15 @@ process_inventory:
               collection_protocol_id: cp_operation
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_nitrous_oxide)"
+                upper: "max(H_nitrous_oxide)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for nitrous_oxide"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: carbon_monoxide
           role: "Carbon monoxide, fossil, to air"
           name: "Carbon monoxide, fossil, to air"
@@ -507,13 +563,21 @@ process_inventory:
               collection_protocol_id: cp_operation
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_carbon_monoxide)"
+                upper: "max(H_carbon_monoxide)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for carbon_monoxide"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: nitrogen_oxides
           role: "Nitrogen oxides to air"
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Mandatory quantity derivation: Collect attributable measured exhaust/non-exhaust amounts with actual configuration, operating load, hours, air compartment and method. Where modelled, obtain an applicable original species-specific factor; no factor is supplied here. For fossil CO2 apply cr_carbon. Keep size fractions disjoint; field dust and other observed pollutants need specific additional cards or explicit gaps. Direct elementary q=B/Q once; never supplier-expand. Original collection and normalization context: Per one defined one-hour availability service quantum; matching Q from cp_rental Record only this actual exchange in the named process and boundary."
+          description: "Mandatory quantity derivation: Collect attributable measured exhaust/non-exhaust amounts with actual configuration, operating load, hours, air compartment and method. Where modelled, obtain an applicable original species-specific factor; no factor is supplied here. For fossil CO2 apply cr_carbon. Keep size fractions disjoint; field dust and other observed pollutants need specific additional cards or explicit gaps. Direct elementary q=B/Q once; never supplier-expand. Use one reporting path in kg NO2 equivalent for this row. Original collection and normalization context: Per one defined one-hour availability service quantum; matching Q from cp_rental Record only this actual exchange in the named process and boundary."
           amount:
             expression: "Derived native exchange quantity per reference flow"
             value_mode: "calculated_value"
@@ -526,7 +590,15 @@ process_inventory:
               collection_protocol_id: cp_operation
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_nitrogen_oxides)"
+                upper: "max(H_nitrogen_oxides)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for nitrogen_oxides"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: pm25
           role: "Particulate matter below 2.5 micrometres to air"
           name: "Particulate matter below 2.5 micrometres to air"
@@ -545,7 +617,15 @@ process_inventory:
               collection_protocol_id: cp_operation
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_pm25)"
+                upper: "max(H_pm25)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for pm25"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: pm_coarse
           role: "Particulate matter from 2.5 to 10 micrometres to air"
           name: "Particulate matter from 2.5 to 10 micrometres to air"
@@ -564,14 +644,22 @@ process_inventory:
               collection_protocol_id: cp_operation
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_pm_coarse)"
+                upper: "max(H_pm_coarse)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for pm_coarse"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
   - id: maintenance
     label: "Cleaning, maintenance and replacement"
     inputs:
       product:
         - row_id: workshop_electricity
           role: "Alternating current"
-          name: "Alternating current"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
@@ -589,7 +677,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_workshop_electricity)"
+                upper: "max(H_workshop_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for workshop_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: water
           role: "Process water"
           name: "Process water"
@@ -608,7 +704,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water)"
+                upper: "max(H_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: engine_oil
           role: "Lubricating oil for diesel engine"
           name: "Lubricating oil for diesel engine"
@@ -627,7 +731,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_engine_oil)"
+                upper: "max(H_engine_oil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for engine_oil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: hydraulic_oil
           role: "Mineral hydraulic oil"
           name: "Mineral hydraulic oil"
@@ -665,7 +777,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_engine_filter)"
+                upper: "max(H_engine_filter)"
+                unit: "Item(s)"
+                basis: "Per reference flow, independently screened by qa_matched_records for engine_filter"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: tyre
           role: "Radial agricultural tyre"
           name: "Radial agricultural tyre"
@@ -768,7 +888,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_spent_engine_oil)"
+                upper: "max(H_spent_engine_oil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for spent_engine_oil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: spent_hydraulic_oil
           role: "Spent mineral hydraulic oil"
           name: "Spent mineral hydraulic oil"
@@ -787,7 +915,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_spent_hydraulic_oil)"
+                upper: "max(H_spent_hydraulic_oil)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for spent_hydraulic_oil"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: spent_filter
           role: "Spent diesel engine oil filter"
           name: "Spent diesel engine oil filter"
@@ -806,7 +942,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_spent_filter)"
+                upper: "max(H_spent_filter)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for spent_filter"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: spent_tyre
           role: "Spent radial agricultural tyre"
           name: "Spent radial agricultural tyre"
@@ -825,7 +969,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_spent_tyre)"
+                upper: "max(H_spent_tyre)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for spent_tyre"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: spent_lead_battery
           role: "Spent lead-acid starter battery"
           name: "Spent lead-acid starter battery"
@@ -844,7 +996,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_spent_lead_battery)"
+                upper: "max(H_spent_lead_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for spent_lead_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: spent_lfp_battery
           role: "Spent lithium iron phosphate traction battery pack"
           name: "Spent lithium iron phosphate traction battery pack"
@@ -863,7 +1023,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_spent_lfp_battery)"
+                upper: "max(H_spent_lfp_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for spent_lfp_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: wash_water
           role: "Machinery washing wastewater"
           name: "Machinery washing wastewater"
@@ -882,7 +1050,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_wash_water)"
+                upper: "max(H_wash_water)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for wash_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         - row_id: hydraulic_spill
           role: "Mineral oil to soil"
@@ -902,7 +1078,15 @@ process_inventory:
               collection_protocol_id: cp_maintenance
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_hydraulic_spill)"
+                upper: "max(H_hydraulic_spill)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for hydraulic_spill"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
   - id: refrigerant
     label: "Conditional cabin refrigerant management"
     inputs:
@@ -925,7 +1109,15 @@ process_inventory:
               collection_protocol_id: cp_refrigerant
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a)"
+                upper: "max(H_r134a)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -952,7 +1144,15 @@ process_inventory:
               collection_protocol_id: cp_refrigerant
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_waste)"
+                upper: "max(H_r134a_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         - row_id: r134a_air
           role: "1,1,1,2-Tetrafluoroethane to air"
@@ -995,7 +1195,15 @@ process_inventory:
               collection_protocol_id: cp_endoflife
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_steel_recycling)"
+                upper: "max(H_steel_recycling)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for steel_recycling"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: oil_rerefining
           role: "Vacuum-distillation and hydrotreating re-refining of spent mineral lubricating oil"
           name: "Vacuum-distillation and hydrotreating re-refining of spent mineral lubricating oil"
@@ -1014,7 +1222,15 @@ process_inventory:
               collection_protocol_id: cp_endoflife
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_oil_rerefining)"
+                upper: "max(H_oil_rerefining)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for oil_rerefining"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: filter_incineration
           role: "Hazardous-waste incineration of spent oil filters"
           name: "Hazardous-waste incineration of spent oil filters"
@@ -1033,7 +1249,15 @@ process_inventory:
               collection_protocol_id: cp_endoflife
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_filter_incineration)"
+                upper: "max(H_filter_incineration)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for filter_incineration"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: tyre_recycling
           role: "Ambient mechanical granulation of spent agricultural tyres"
           name: "Ambient mechanical granulation of spent agricultural tyres"
@@ -1052,7 +1276,15 @@ process_inventory:
               collection_protocol_id: cp_endoflife
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_tyre_recycling)"
+                upper: "max(H_tyre_recycling)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for tyre_recycling"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: lead_recovery
           role: "Battery breaking and secondary-lead smelting of spent lead-acid starter batteries"
           name: "Battery breaking and secondary-lead smelting of spent lead-acid starter batteries"
@@ -1071,7 +1303,15 @@ process_inventory:
               collection_protocol_id: cp_endoflife
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_lead_recovery)"
+                upper: "max(H_lead_recovery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for lead_recovery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: lfp_recovery
           role: "Hydrometallurgical recycling of spent lithium iron phosphate battery packs"
           name: "Hydrometallurgical recycling of spent lithium iron phosphate battery packs"
@@ -1090,7 +1330,15 @@ process_inventory:
               collection_protocol_id: cp_endoflife
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_lfp_recovery)"
+                upper: "max(H_lfp_recovery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for lfp_recovery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: wash_treatment
           role: "Oil-water separation and coagulation-flotation treatment of machinery washing wastewater"
           name: "Oil-water separation and coagulation-flotation treatment of machinery washing wastewater"
@@ -1109,7 +1357,15 @@ process_inventory:
               collection_protocol_id: cp_endoflife
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_wash_treatment)"
+                upper: "max(H_wash_treatment)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for wash_treatment"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: r134a_destruction
           role: "High-temperature hazardous-waste incineration and acid-gas scrubbing of waste R134a"
           name: "High-temperature hazardous-waste incineration and acid-gas scrubbing of waste R134a"
@@ -1128,7 +1384,15 @@ process_inventory:
               collection_protocol_id: cp_endoflife
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_r134a_destruction)"
+                upper: "max(H_r134a_destruction)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for r134a_destruction"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -1155,7 +1419,15 @@ process_inventory:
               collection_protocol_id: cp_endoflife
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_steel_scrap)"
+                upper: "max(H_steel_scrap)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for steel_scrap"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         []
   - id: admin
@@ -1164,7 +1436,7 @@ process_inventory:
       product:
         - row_id: support_electricity
           role: "Alternating current"
-          name: "Alternating current"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
@@ -1182,7 +1454,15 @@ process_inventory:
               collection_protocol_id: cp_admin
               source_ids:
                 - inrae-tractor-lci-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_support_electricity)"
+                upper: "max(H_support_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for support_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: rental_depot
           role: "Agricultural machinery rental depot building"
           name: "Agricultural machinery rental depot building"
@@ -1271,8 +1551,8 @@ dataset_production:
       process_id: "operation"
       flow_role: "Attributed machinery energy and operation"
       record_type: "Fuel lots, meters, towing and species-specific operation records"
-      raw_fields: "event/asset/duty ID; operating/idle/self-travel/towing hours; tractor-implement link; load; fuel lot O/receipts/closing/burn/spill/returns/prior posting; actual carbon composition; urea lot; electricity readings kWh; all shared drivers; direct emissions by species/compartment; model/factor original and coverage"
-      collection_method: "Read meters and matched load/time records; separate supply from burn, and own-drive from purchased freight. Reconcile carbon and all direct pollutants, customer use and towing once. Obtain actual applicable factors when direct measurements are absent; missing exhaust/non-exhaust coverage stays a gap. Mandatory derivation and reconciliation before delivery: cr_stock; kWh*3.6; cr_shared; cr_carbon; direct species B remain elementary and never supplier-expand Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion."
+      raw_fields: "event/asset/duty ID; operating/idle/self-travel/towing hours; tractor-implement link; load; fuel lot O/receipts/closing/burn/spill/returns/prior posting; actual carbon composition; urea lot; electricity readings kWh; all shared drivers; direct emissions by species/compartment; model/factor original and coverage Separate NO and NO2 masses or aggregate NOx, original reporting basis, units, covered interval and conversion evidence."
+      collection_method: "Read meters and matched load/time records; separate supply from burn, and own-drive from purchased freight. Reconcile carbon and all direct pollutants, customer use and towing once. Obtain actual applicable factors when direct measurements are absent; missing exhaust/non-exhaust coverage stays a gap. Mandatory derivation and reconciliation before delivery: cr_stock; kWh*3.6; cr_shared; cr_carbon; direct species B remain elementary and never supplier-expand Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. Report NOx as kg NO2 equivalent. For separate NO and NO2 on the same boundary use kg NO × 46/30 + kg NO2. Alternatively multiply NOx reported as kg N by 46/14. Ratios use nominal molar masses. Use amounts already expressed as NO2 equivalents directly. Exclude N2O."
       unit: "kg; kWh; MJ; h"
       frequency: "Per event and reconciled reporting period"
       temporal_coverage: "[T0,T1) plus linked original asset/obligation life and prior postings"
@@ -1422,6 +1702,13 @@ dataset_production:
       output: "I per one defined availability service unit"
       source_ids:
         - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
   data_quality_requirements:
     - id: dq_scope
       applies_to: "all strata"
@@ -1456,6 +1743,12 @@ validation_rules:
     source_ids:
       - ghg-product-2011
       - inrae-tractor-lci-2024
+  - rule_id: verify_nox_basis
+    applies_to: "nitrogen_oxides"
+    rule: "Reject combining NOx totals with their components. Keep unresolved any amount whose species or mass basis prevents conversion."
+    source_ids:
+      - ghg-product-2011
+      - inrae-tractor-lci-2024
 published_dataset_profile:
   dataset_role: "secondary_dataset; background_dataset"
   downstream_use: "Declared rental-service input to an agricultural study; separate machinery-use module only when matched and not already contained downstream"
@@ -1479,7 +1772,7 @@ data_sources:
     used_for: "Independently read original metadata and five complete tabular files including headers/footnotes: configuration, component/maintenance and native reference/coverage distinctions. No sample masses, life scenarios, replacement counts/intervals, component percentages, energy conversions or recycling factors adopted. One tractor configuration, with proxy processes and model assumptions; does not cover all machinery, operational emissions or complete actual rental/EOL evidence."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9c3d374f046637f4d636880ef932543d7b4055105985eb12ff94761509174e87"
+  source_sha256: "sha256:9d66bf26410390726454a09ef8aea7b9060fed1370982f0c846c33feba7bb1ee"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5907"
@@ -1530,16 +1823,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_83417"
+    - unit_id: "normative_97063"
       family: "allocation"
       span:
         start:
-          offset: 83417
-          line: 1157
+          offset: 97063
+          line: 1437
           column: 1
         end:
-          offset: 85112
-          line: 1165
+          offset: 98758
+          line: 1445
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| al_disjoint | all shared pools | Subdivide first; every quantity has one owner from raw measurement to native conversion, disjoint attribution, native B, q=B/Q, and supplier expansion. Direct/already-attributed B bypasses another share. A zero shared pool bypasses division; a positive shared pool needs complete finite nonnegative drivers and a positive total including other services, failed work and idle capacity. No rent, price, machine value or crop sales proxy without separately justified causal allocation. | ghg-product-2011 |\n| al_capacity | machinery and depot capital | Use cr_capital with original native quantity and conserved phase residual. Calendar-availability capacity or evidenced wear drivers are explicitly selected per pool, never mixed implicitly. Track every beneficiary and idle/failed slice in capacity. If idle burden is reassigned to the rental portfolio, use one documented causal reassignment before Q and remove it from the idle ledger; unassigned residual remains disclosed and prevents a fully allocated claim. A period with no output carries burden/gap, not a zero result. | ghg-product-2011 |\n| al_eol | future and completed obligations | Allocate lifetime maintenance/retirement obligations to all responsible service beneficiaries before matching each Q. Actual treatment replaces a prior same-obligation scenario or posts a versioned reconciled delta; it is never simply added again nor dumped entirely into the retirement reporting period. No automatic avoided virgin material, recycling or avoided ownership credit. | ghg-product-2011 |\n\n"
       headings:
@@ -1558,12 +1851,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 83417
-              line: 1157
+              offset: 97063
+              line: 1437
               column: 1
             end:
-              offset: 83457
-              line: 1157
+              offset: 97103
+              line: 1437
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1578,18 +1871,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_110497"
+    - unit_id: "normative_125416"
       family: "validation"
       span:
         start:
-          offset: 110497
-          line: 1206
+          offset: 125416
+          line: 1487
           column: 1
         end:
-          offset: 111648
-          line: 1214
+          offset: 126778
+          line: 1496
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| vr_Q | reference output and intervals | Require finite positive Q, complete qualifiers and cp_rental reconciliation. Reject duplicate promised duties, incompatible overlapping use of one asset, missing boundaries or assumed day/month/year conversion. | un-cpc3-2025 |\n| vr_native | native stages and capital | Verify raw/native/share/B/Q/expansion units and one owner per stage, positive compatible R, jointly frozen f,C, finite bounded complete drivers, whole-history and current-phase conservation. Unknown symbolic relationships require human review, not fabricated numeric defaults. | ghg-product-2011 |\n| vr_inventory | flow and lifecycle completeness | Check every process-owned protocol/card, actual flow identity and coverage matrix, occurrence/absence proof, fuel and refrigerant postings, carbon species and particle fractions, dispatch versus treatment, downstream residues and prior-scenario replacement. Incomplete use/lifetime or identity remains explicit and blocks a complete/approved claim. | ghg-product-2011; inrae-tractor-lci-2024 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| vr_Q | reference output and intervals | Require finite positive Q, complete qualifiers and cp_rental reconciliation. Reject duplicate promised duties, incompatible overlapping use of one asset, missing boundaries or assumed day/month/year conversion. | un-cpc3-2025 |\n| vr_native | native stages and capital | Verify raw/native/share/B/Q/expansion units and one owner per stage, positive compatible R, jointly frozen f,C, finite bounded complete drivers, whole-history and current-phase conservation. Unknown symbolic relationships require human review, not fabricated numeric defaults. | ghg-product-2011 |\n| vr_inventory | flow and lifecycle completeness | Check every process-owned protocol/card, actual flow identity and coverage matrix, occurrence/absence proof, fuel and refrigerant postings, carbon species and particle fractions, dispatch versus treatment, downstream residues and prior-scenario replacement. Incomplete use/lifetime or identity remains explicit and blocks a complete/approved claim. | ghg-product-2011; inrae-tractor-lci-2024 |\n| verify_nox_basis | nitrogen_oxides | Reject combining NOx totals with their components. Keep unresolved any amount whose species or mass basis prevents conversion. | ghg-product-2011; inrae-tractor-lci-2024 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1606,12 +1899,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 110497
-              line: 1206
+              offset: 125416
+              line: 1487
               column: 1
             end:
-              offset: 110519
-              line: 1206
+              offset: 125438
+              line: 1487
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1682,81 +1975,94 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "al_disjoint"
       identity_kind: "explicit"
-      unit_id: "normative_83417"
+      unit_id: "normative_97063"
       source_span:
         start:
-          offset: 83530
-          line: 1161
+          offset: 97176
+          line: 1441
           column: 1
         end:
-          offset: 84068
-          line: 1161
+          offset: 97714
+          line: 1441
           column: 539
     - pointer: "/allocation_rules/1"
       rule_id: "al_capacity"
       identity_kind: "explicit"
-      unit_id: "normative_83417"
+      unit_id: "normative_97063"
       source_span:
         start:
-          offset: 84069
-          line: 1162
+          offset: 97715
+          line: 1442
           column: 1
         end:
-          offset: 84661
-          line: 1162
+          offset: 98307
+          line: 1442
           column: 593
     - pointer: "/allocation_rules/2"
       rule_id: "al_eol"
       identity_kind: "explicit"
-      unit_id: "normative_83417"
+      unit_id: "normative_97063"
       source_span:
         start:
-          offset: 84662
-          line: 1163
+          offset: 98308
+          line: 1443
           column: 1
         end:
-          offset: 85110
-          line: 1163
+          offset: 98756
+          line: 1443
           column: 449
     - pointer: "/validation_rules/0"
       rule_id: "vr_q"
       identity_kind: "explicit"
-      unit_id: "normative_110497"
+      unit_id: "normative_125416"
       source_span:
         start:
-          offset: 110592
-          line: 1210
+          offset: 125511
+          line: 1491
           column: 1
         end:
-          offset: 110861
-          line: 1210
+          offset: 125780
+          line: 1491
           column: 270
     - pointer: "/validation_rules/1"
       rule_id: "vr_native"
       identity_kind: "explicit"
-      unit_id: "normative_110497"
+      unit_id: "normative_125416"
       source_span:
         start:
-          offset: 110862
-          line: 1211
+          offset: 125781
+          line: 1492
           column: 1
         end:
-          offset: 111201
-          line: 1211
+          offset: 126120
+          line: 1492
           column: 340
     - pointer: "/validation_rules/2"
       rule_id: "vr_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_110497"
+      unit_id: "normative_125416"
       source_span:
         start:
-          offset: 111202
-          line: 1212
+          offset: 126121
+          line: 1493
           column: 1
         end:
-          offset: 111646
-          line: 1212
+          offset: 126565
+          line: 1493
           column: 445
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_nox_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_125416"
+      source_span:
+        start:
+          offset: 126566
+          line: 1494
+          column: 1
+        end:
+          offset: 126776
+          line: 1494
+          column: 211
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1784,27 +2090,27 @@ normative_context:
           column: 207
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_83417"
+      unit_id: "normative_97063"
       source_span:
         start:
-          offset: 83417
-          line: 1157
+          offset: 97063
+          line: 1437
           column: 1
         end:
-          offset: 83457
-          line: 1157
+          offset: 97103
+          line: 1437
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_110497"
+      unit_id: "normative_125416"
       source_span:
         start:
-          offset: 110497
-          line: 1206
+          offset: 125416
+          line: 1487
           column: 1
         end:
-          offset: 110519
-          line: 1206
+          offset: 125438
+          line: 1487
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1813,5 +2119,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9c3d374f046637f4d636880ef932543d7b4055105985eb12ff94761509174e87"
-  generated_content_sha256: "sha256:117912ad0669ed48fb2e1c4d48ab91cef46d5e344e47f1cf564091ff7bc7a5da"
+    sha256: "sha256:9d66bf26410390726454a09ef8aea7b9060fed1370982f0c846c33feba7bb1ee"
+  generated_content_sha256: "sha256:b821e20eb89743b5a553441065d01c6dadb9608b35688c53195ae2c136c17bd3"

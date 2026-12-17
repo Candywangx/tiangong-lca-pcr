@@ -112,6 +112,14 @@ Mandatory quantity derivation and state restrictions: Collect attributable nativ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p01`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p01_migration)
+  - Upper: max(H_p01_migration)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for p01_migration
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated office paper (`p01_paper`)
 
@@ -150,6 +158,14 @@ Mandatory quantity derivation and state restrictions: Collect attributable nativ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p01`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p01_paper_waste)
+  - Upper: max(H_p01_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p01_paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Managed process operation and acceptance (`p02`)
 
@@ -163,7 +179,7 @@ Meter attributable IT, workstations and premises electricity; convert kWh to MJ 
 
 Mandatory quantity derivation and state restrictions: Collect attributable native MJ using cp_p02; c_normalize gives native quantity/Q; preserve original source-event ledgers where relevant.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: `foreground_record`
@@ -173,6 +189,14 @@ Mandatory quantity derivation and state restrictions: Collect attributable nativ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p02`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p02_electricity)
+  - Upper: max(H_p02_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for p02_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Virtual machine hosting service (`p02_cloud`)
 
@@ -207,6 +231,14 @@ Mandatory quantity derivation and state restrictions: Collect attributable nativ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p02`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p02_network)
+  - Upper: max(H_p02_network)
+  - Unit: GB
+  - Basis: Per reference flow, independently screened by qa_matched_records for p02_network
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Subcontracted business process management service (`p02_sub_bpm`)
 
@@ -224,6 +256,14 @@ Mandatory quantity derivation and state restrictions: Collect attributable nativ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p02`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p02_sub_bpm)
+  - Upper: max(H_p02_sub_bpm)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for p02_sub_bpm
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Potable tap water (`p02_water`)
 
@@ -241,6 +281,14 @@ Mandatory quantity derivation and state restrictions: Collect attributable nativ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p02`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p02_water)
+  - Upper: max(H_p02_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p02_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -262,6 +310,14 @@ Reference-output qualifications: 1 Item(s) per reference flow; Q accepted homoge
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p02`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Infrastructure, machinery and facilities support (`p03`)
 
@@ -332,6 +388,14 @@ Mandatory quantity derivation and state restrictions: Collect attributable nativ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p03`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p03_diesel)
+  - Upper: max(H_p03_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p03_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Demineralized cooling makeup water (`p03_cooling_water`)
 
@@ -349,6 +413,14 @@ Mandatory quantity derivation and state restrictions: Collect attributable nativ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p03`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p03_cooling_water)
+  - Upper: max(H_p03_cooling_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p03_cooling_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -370,6 +442,14 @@ Mandatory quantity derivation and state restrictions: Collect attributable nativ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p03`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p03_e_waste)
+  - Upper: max(H_p03_e_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p03_e_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent lead-acid UPS battery (`p03_battery_waste`)
 
@@ -387,6 +467,14 @@ Mandatory quantity derivation and state restrictions: Collect attributable nativ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p03`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p03_battery_waste)
+  - Upper: max(H_p03_battery_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p03_battery_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R134a refrigerant waste (`p03_recovered_r134a`)
 
@@ -404,6 +492,14 @@ Mandatory quantity derivation and state restrictions: Collect attributable nativ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p03`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p03_recovered_r134a)
+  - Upper: max(H_p03_recovered_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p03_recovered_r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling tower blowdown wastewater (`p03_cooling_effluent`)
 
@@ -421,6 +517,14 @@ Mandatory quantity derivation and state restrictions: Collect attributable nativ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p03`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p03_cooling_effluent)
+  - Upper: max(H_p03_cooling_effluent)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p03_cooling_effluent
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -442,6 +546,14 @@ Mandatory quantity derivation and state restrictions: Collect attributable nativ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p03`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p03_r134a_air)
+  - Upper: max(H_p03_r134a_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p03_r134a_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Carbon dioxide, fossil, to air (`p03_co2_air`)
 
@@ -459,6 +571,14 @@ Mandatory quantity derivation and state restrictions: Collect attributable nativ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p03`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p03_co2_air)
+  - Upper: max(H_p03_co2_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p03_co2_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Field and vertical-industry operating support (`p04`)
 
@@ -522,6 +642,14 @@ Mandatory quantity derivation and state restrictions: Collect attributable nativ
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p05`
 - Sources: `unsd-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p05_paper_treatment)
+  - Upper: max(H_p05_paper_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p05_paper_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Finite archive export service (`p05_closure_service`)
 
@@ -539,6 +667,14 @@ Mandatory quantity derivation and state restrictions: Purchased archive-export s
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p05`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p05_closure_service)
+  - Upper: max(H_p05_closure_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for p05_closure_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -560,7 +696,7 @@ These detailed conservation/stock/event protocols are candidate author designs i
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_p01` | `p01` | All listed p01 rows; source/event membership retained | Primary operational and source-event ledger | source/event/lot ID; row_id; owner; contract/cohort and original Q; original/prior/opening/current/closing quantities; native unit/conversion; supplier R_s/V_s/coverage; interval/site; allocation driver/share; previous posting and evidence; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual | Migration acceptance and paper stock/induction records; materials lots separate posted and unposted manufacture; retain transition failures Mandatory aggregation derivation: Attribute native quantity by source/interval first; preserve all other beneficiaries; divide by matched accepted Q once using c_normalize; historical/event corrections use original Q For applicable consumable lots apply the complete stock transfer equation; unused outbound material is not current consumption/loss and retains its original burden state with counterparty receipt. | Item(s); kg | Per event and matched period close | Contract period plus relevant prior source and finite later event intervals | All responsible sites, hosts, tenants and suppliers | per reference flow | Meter calibration; invoices/logs and operator completion; contracts and signed acceptance; balanced opening/closing/source ledgers; independent reconciliation |
 | `cp_p02` | `p02` | All listed p02 rows; source/event membership retained | Primary operational and source-event ledger | source/event/lot ID; row_id; owner; contract/cohort and original Q; original/prior/opening/current/closing quantities; native unit/conversion; supplier R_s/V_s/coverage; interval/site; allocation driver/share; previous posting and evidence | Package acceptance/Q; completed workload/SLA/coverage by function; payroll/card transaction IDs or order/contact logs, exceptions and operator task time; meter opening/end kWh, cloud resource-time/GB invoices and subcontract references; reconcile all tenants/reservations Mandatory aggregation derivation: Attribute native quantity by source/interval first; preserve all other beneficiaries; divide by matched accepted Q once using c_normalize; historical/event corrections use original Q | GB; Item(s); MJ; kg; vCPU-hour | Per event and matched period close | Contract period plus relevant prior source and finite later event intervals | All responsible sites, hosts, tenants and suppliers | per reference flow | Meter calibration; invoices/logs and operator completion; contracts and signed acceptance; balanced opening/closing/source ledgers; independent reconciliation |
-| `cp_p03` | `p03` | All listed p03 rows; source/event membership retained | Primary operational and source-event ledger | source/event/lot ID; row_id; owner; contract/cohort and original Q; original/prior/opening/current/closing quantities; native unit/conversion; supplier R_s/V_s/coverage; interval/site; allocation driver/share; previous posting and evidence; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual | Original N0/R_s/V_s/B0/C0; source F0/F_post/F_rem and U_rem/B_rem; phase C_rem/x_b/f_b/u_b; exact final posting ID/original recipient/original Q versus unassigned carry; physical installed/deployed/replaced/retired counts separate from expandable equivalents; independent component source and all beneficiary histories; prior use/postings and remaining capacity/burden at phase start/end; prospective revision and retirement owner/original Q; charge/fuel/water tanks, additions, recoveries, losses, exports and closing stock; species-specific exhaust evidence Mandatory aggregation derivation: Attribute native quantity by source/interval first; preserve all other beneficiaries; divide by matched accepted Q once using c_normalize; historical/event corrections use original Q For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances. | Item(s); kg | Per event and matched period close | Contract period plus relevant prior source and finite later event intervals | All responsible sites, hosts, tenants and suppliers | per reference flow | Meter calibration; invoices/logs and operator completion; contracts and signed acceptance; balanced opening/closing/source ledgers; independent reconciliation |
+| `cp_p03` | `p03` | All listed p03 rows; source/event membership retained | Primary operational and source-event ledger | source/event/lot ID; row_id; owner; contract/cohort and original Q; original/prior/opening/current/closing quantities; native unit/conversion; supplier R_s/V_s/coverage; interval/site; allocation driver/share; previous posting and evidence; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence. | Original N0/R_s/V_s/B0/C0; source F0/F_post/F_rem and U_rem/B_rem; phase C_rem/x_b/f_b/u_b; exact final posting ID/original recipient/original Q versus unassigned carry; physical installed/deployed/replaced/retired counts separate from expandable equivalents; independent component source and all beneficiary histories; prior use/postings and remaining capacity/burden at phase start/end; prospective revision and retirement owner/original Q; charge/fuel/water tanks, additions, recoveries, losses, exports and closing stock; species-specific exhaust evidence Mandatory aggregation derivation: Attribute native quantity by source/interval first; preserve all other beneficiaries; divide by matched accepted Q once using c_normalize; historical/event corrections use original Q For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation. Reconcile source-specific releases with the net total on the same boundary. | Item(s); kg | Per event and matched period close | Contract period plus relevant prior source and finite later event intervals | All responsible sites, hosts, tenants and suppliers | per reference flow | Meter calibration; invoices/logs and operator completion; contracts and signed acceptance; balanced opening/closing/source ledgers; independent reconciliation |
 | `cp_p04` | `p04` | All listed p04 rows; source/event membership retained | Primary operational and source-event ledger | source/event/lot ID; row_id; owner; contract/cohort and original Q; original/prior/opening/current/closing quantities; native unit/conversion; supplier R_s/V_s/coverage; interval/site; allocation driver/share; previous posting and evidence | Actual site duties, client/provider causal boundary, operation/maintenance/control event logs; passenger itinerary/distance and supplier references; nitrogen cylinder composition and measured opening/closing mass; residual/vent route and extra actual industrial atomic rows Mandatory aggregation derivation: Attribute native quantity by source/interval first; preserve all other beneficiaries; divide by matched accepted Q once using c_normalize; historical/event corrections use original Q | kg; passenger-km | Per event and matched period close | Contract period plus relevant prior source and finite later event intervals | All responsible sites, hosts, tenants and suppliers | per reference flow | Meter calibration; invoices/logs and operator completion; contracts and signed acceptance; balanced opening/closing/source ledgers; independent reconciliation |
 | `cp_p05` | `p05` | All listed p05 rows; source/event membership retained | Primary operational and source-event ledger | source/event/lot ID; row_id; owner; contract/cohort and original Q; original/prior/opening/current/closing quantities; native unit/conversion; supplier R_s/V_s/coverage; interval/site; allocation driver/share; previous posting and evidence; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual | Matched interval/cohort producer opening/generation/dispatch/closing; transit opening/dispatch/receipt/closing; operator untreated opening/receipt/completed/closing; route/composition, actual auxiliaries and transformation outputs/losses/internal inventory; original generator Q; finite duty ID/owner/original Q/interval/status; purchased-versus-internal flag; scenario and actual source/dataset version, R_s/V_s and nonoverlapping resource boundary/derivation; performing row IDs/source event IDs; current-cohort exclusion or attribution-transfer record; prior posting/unique actual replacement-or-delta/remaining duty Mandatory aggregation derivation: Attribute native quantity by source/interval first; preserve all other beneficiaries; divide by matched accepted Q once using c_normalize; historical/event corrections use original Q For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances. | Item(s); kg | Per event and matched period close | Contract period plus relevant prior source and finite later event intervals | All responsible sites, hosts, tenants and suppliers | per reference flow | Meter calibration; invoices/logs and operator completion; contracts and signed acceptance; balanced opening/closing/source ledgers; independent reconciliation |
 
@@ -572,6 +708,7 @@ These detailed conservation/stock/event protocols are candidate author designs i
 | `c_energy` | p02_electricity | MJ = 3.6 * kWh | kWh; cp_p02 | MJ | ghg-product-2011 |
 | `c_supplier` | product inputs | Ordinary expanded burden per package=(n_i/R_s)*V_s/Q after causal allocation; for asset/stock source events use unposted manufacture-equivalent u_i instead of physical n_i, or allocate the carried source vector without re-expansion. R_s positive and compatible. Do not apply to elementary flows, waste custody or output. | n_i; u_i; R_s; V_s; Q | Separate environmental vector | ghg-product-2011 |
 | `c_conservation` | p01; p03; p05 |  Asset: B0=prior postings+current postings+remaining; use revised remaining capacity prospectively.  For each original waste lot keep its generating cohort and original finite positive Q, one common interval [t0,t1) and a declared compatible material/moisture/input basis. G_store, T_transit and O_pending are mutually exclusive generator, transit and operator-pending states. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Every direct transfer, rejection, return and pre-completion loss has dated event IDs and an explicit direction: an operator return via transit is O other_out/T other_in, then T return_received_G/G return_received_G. A direct operator-to-generator return uses O other_out/G other_in instead; direct generator-to-operator delivery uses G other_out/O other_in. A dedicated dispatch, receipt or return_received_G event is never repeated in other_in/other_out. Split other_out into paired internal transfers, actual boundary exits and independently evidenced pre-completion losses with specific fate and continuing responsibility. Cancel paired internal legs only once before summing: total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. Gross repeated dispatch/receipt is not new generation or completion. Stocks and actual flows are finite nonnegative; retain signed unexplained residuals as blocking gaps, not inferred air, completed input or balancing quantities. completed_input is actual original input whose specifically named operation completed, not receipt, pretreatment loss or recovered-product yield. If partial processing changes physical composition, keep O_pending in evidenced original-input status equivalents including unfinished process portions, separately from measured physical stocks; an unresolved conversion blocks reconciliation. Separately reconcile the actual treatment process: physical opening stock+actual feed+auxiliary water+each other material input=physical closing stock+products+residues+species-specific releases/losses, on matched mass/constituent/moisture bases; energy retains its own units. Process feed can differ from completed input during the interval. Treatment products, residues and releases are not additional pre-completion losses or second deductions from pending status, and supplier-covered releases are not posted twice. Omitting openings requires an evidenced zero-opening lot origin over the whole cumulative interval; simple forward-only equations additionally require no reverse/other flows. Retain original Q through custody, scenario replacement and any transferred follow-on duties; successive downstream stages cannot multiply completion of the same named operation. Declare the stock control volume, covered stores/users/transit, lot and common interval, with one compatible physical unit. Usable material still held within that boundary is closing stock, not consumed. Use mutually exclusive gross categories: opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing. unused_transfer_in includes unused returns from outside; unused_transfer_out includes unused supplier returns and outward reallocations. Neither is consumption, irreversible loss, waste generation or a new manufacture call. Do not also include those same events in purchase_receipts or in netted issues. For work-area issue/return records derive actual consumption from traced use and all ending stock; internal movements cancel once, and gross withdrawals minus returns alone cannot count external unused transfers as consumption. Retain dated paired counterparty/event IDs and each portion's original manufacturing status, history, units and responsible cohort/Q. Transfer unposted native equivalents and carried-vector coordinates with the unused portion rather than releasing them to current service. For each unposted native or vector coordinate separately: opening+receipts+transfer_in=posted_for_consumption_or_loss+transfer_out+closing; posted history stays immutable. Original remaining balances include traced transferred balances as well as locally held balances. This does not authorize new supplier expansion, an automatic credit/refund, or silent loss of responsibility. Unknown transfer status or signed reconciliation residual is an explicit blocking gap, never an inferred consumption or loss. | source events; opening/closing; cp_p01; cp_p03; cp_p05; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual | Closed source, stock and custody ledgers | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 
@@ -608,6 +745,7 @@ This is a synthetic case, not an empirical default. A paper lot with already-fin
 | `v_inventory` | all inventory rows | Reject mixed exchange labels, unsupported UUIDs, unowned rows, incompatible R_s units or duplicated supplier coverage. Missing species/field duties are unresolved, not zero. | unsd-cpc3-2025; ghg-product-2011 |
 | `v_ledger` | all inventory rows | Require all source/stock/custody/transformation balances, all beneficiaries and prior postings. Keep original Q, event version and unique settlement for historical corrections, finite duties and retirement; dispatch/receipt cannot close treatment. | unsd-cpc3-2025; ghg-product-2011 |
 | `v_review` | all inventory rows | Disclose unavailable identity/supplier/foreground evidence and methodological uncertainty; unsupported selected-check relationships remain manual_review. Authored candidate and aligned translation imply no scientific approval or publication. | unsd-cpc3-2025; ghg-product-2011 |
+| verify_fossil_origin | p03_co2_air | PCR-defined check. Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. |  |
 
 ## 10. Published Dataset Profile
 

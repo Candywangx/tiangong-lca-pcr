@@ -116,6 +116,14 @@ Source role: UN establishes the household rental class, including mattresses/sup
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `un-cpc3-2025`; `jrc-furniture-2017`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_chair)
+  - Upper: max(H_asset_chair)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_chair
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polyurethane-foam mattress (`asset_mattress`)
 
@@ -138,6 +146,14 @@ Source role: UN establishes the household rental class, including mattresses/sup
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `un-cpc3-2025`; `jrc-furniture-2017`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_mattress)
+  - Upper: max(H_asset_mattress)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_mattress
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Steel mattress support frame (`asset_support_frame`)
 
@@ -160,6 +176,14 @@ Source role: UN establishes the household rental class, including mattresses/sup
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `un-cpc3-2025`; `jrc-furniture-2017`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_support_frame)
+  - Upper: max(H_asset_support_frame)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_support_frame
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R134a domestic refrigerator (`asset_fridge`)
 
@@ -182,6 +206,14 @@ Source role: UN establishes the rental class. JRC appliances PDF19-25 supports g
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `un-cpc3-2025`; `jrc-appliances-2019`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_fridge)
+  - Upper: max(H_asset_fridge)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_fridge
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R32 room air conditioner (`asset_aircon`)
 
@@ -204,6 +236,14 @@ Source role: UN establishes the rental class. JRC appliances PDF19-25 supports g
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `un-cpc3-2025`; `jrc-appliances-2019`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_aircon)
+  - Upper: max(H_asset_aircon)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_aircon
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electric household washing machine (`asset_washer`)
 
@@ -226,6 +266,14 @@ Source role: UN establishes the rental class. JRC appliances PDF19-25 supports g
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `un-cpc3-2025`; `jrc-appliances-2019`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_washer)
+  - Upper: max(H_asset_washer)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_washer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electric household fan (`asset_fan`)
 
@@ -248,6 +296,14 @@ Source role: UN supports only the household product/rental classification scope.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_fan)
+  - Upper: max(H_asset_fan)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_fan
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electric bread toaster (`asset_toaster`)
 
@@ -270,6 +326,14 @@ Source role: UN supports only the household product/rental classification scope.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_toaster)
+  - Upper: max(H_asset_toaster)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_toaster
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electric food mixer (`asset_mixer`)
 
@@ -292,6 +356,14 @@ Source role: UN supports only the household product/rental classification scope.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_mixer)
+  - Upper: max(H_asset_mixer)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_mixer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Propane household cooktop (`asset_gas_cooker`)
 
@@ -314,6 +386,14 @@ Source role: UN supports only the household product/rental classification scope.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_gas_cooker)
+  - Upper: max(H_asset_gas_cooker)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_gas_cooker
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Stainless-steel saucepan (`asset_saucepan`)
 
@@ -336,6 +416,14 @@ Source role: UN supports only the household product/rental classification scope.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_saucepan)
+  - Upper: max(H_asset_saucepan)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_saucepan
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Porcelain dinner plate (`asset_plate`)
 
@@ -358,6 +446,14 @@ Source role: UN supports only the household product/rental classification scope.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_plate)
+  - Upper: max(H_asset_plate)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_plate
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Stainless-steel table knife (`asset_knife`)
 
@@ -380,6 +476,14 @@ Source role: UN supports only the household product/rental classification scope.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_knife)
+  - Upper: max(H_asset_knife)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_knife
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Soda-lime-glass ornament (`asset_ornament`)
 
@@ -402,6 +506,14 @@ Source role: UN supports only the household product/rental classification scope.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_ornament)
+  - Upper: max(H_asset_ornament)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_ornament
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R134a refrigerator rental service (`subrental_fridge`)
 
@@ -424,6 +536,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_subrent`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_subrental_fridge)
+  - Upper: max(H_subrental_fridge)
+  - Unit: item h
+  - Basis: Per reference flow, independently screened by qa_matched_records for subrental_fridge
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Reusable polypropylene transport crate (`reusable_crate`)
 
@@ -446,6 +566,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assets`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_reusable_crate)
+  - Upper: max(H_reusable_crate)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for reusable_crate
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Delivery and collection (`logistics`)
 
@@ -474,6 +602,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_logistics`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_loaded_road)
+  - Upper: max(H_loaded_road)
+  - Unit: t km
+  - Basis: Per reference flow, independently screened by qa_matched_records for loaded_road
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Empty diesel van travel service (`empty_van`)
 
@@ -496,6 +632,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_logistics`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_empty_van)
+  - Upper: max(H_empty_van)
+  - Unit: vehicle km
+  - Basis: Per reference flow, independently screened by qa_matched_records for empty_van
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Cleaning repair and refrigerant handling (`preparation`)
 
@@ -514,7 +658,7 @@ Electric preparation actually occurs.
 
 Source role: GHG is cited only for general functional/reference-unit, lifecycle and allocation principles. The specific configuration, material/chemical, recipe, emission, supplier cut and collection/stock method in this card are authored conditional requirements, not source-verified empirical data or technologies. Actual occurrence, compatibility and quantities require the stated foreground and supplier evidence.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: `foreground_record`
@@ -524,6 +668,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_preparation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_prep_power)
+  - Upper: max(H_prep_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for prep_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water (`wash_water`)
 
@@ -546,6 +698,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_preparation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wash_water)
+  - Upper: max(H_wash_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wash_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sodium carbonate (`sodium_carbonate`)
 
@@ -568,6 +728,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_preparation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sodium_carbonate)
+  - Upper: max(H_sodium_carbonate)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sodium_carbonate
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polyurethane mattress foam (`foam_repair`)
 
@@ -590,6 +758,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_preparation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_foam_repair)
+  - Upper: max(H_foam_repair)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for foam_repair
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Stainless-steel screw (`steel_repair`)
 
@@ -612,6 +788,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_preparation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steel_repair)
+  - Upper: max(H_steel_repair)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for steel_repair
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Corrugated-cardboard box (`carton`)
 
@@ -634,6 +818,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_preparation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_carton)
+  - Upper: max(H_carton)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for carton
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Virgin refrigerant R134a (`r134a_supply`)
 
@@ -656,6 +848,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_refrigerant`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_supply)
+  - Upper: max(H_r134a_supply)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_supply
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Virgin refrigerant R32 (`r32_supply`)
 
@@ -678,6 +878,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_refrigerant`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r32_supply)
+  - Upper: max(H_r32_supply)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r32_supply
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -704,6 +912,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_refrigerant`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_air)
+  - Upper: max(H_r134a_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R32, to air (`r32_air`)
 
@@ -726,6 +942,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_refrigerant`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r32_air)
+  - Upper: max(H_r32_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r32_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Supplied functional use (`use`)
 
@@ -744,7 +968,7 @@ Electricity-using appliance/furniture configuration.
 
 Source role: JRC appliances PDF19,24-25 supports function-related energy/water use for the appliances actually covered by its sample only, with no reuse of numerical profiles or inference for every other household product. GHG supports lifecycle attribution principles. This card applies to other evidenced configurations by the authored collection requirement, not by claiming JRC coverage; actual quantities and supplier cuts require foreground evidence.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: `foreground_record`
@@ -754,6 +978,14 @@ Source role: JRC appliances PDF19,24-25 supports function-related energy/water u
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_use`
 - Sources: `jrc-appliances-2019`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_use_power)
+  - Upper: max(H_use_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for use_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water (`use_water`)
 
@@ -776,6 +1008,14 @@ Source role: JRC appliances PDF19,24-25 supports function-related energy/water u
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_use`
 - Sources: `jrc-appliances-2019`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_use_water)
+  - Upper: max(H_use_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for use_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Propane (`propane`)
 
@@ -798,6 +1038,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_use`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_propane)
+  - Upper: max(H_propane)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for propane
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -824,6 +1072,14 @@ Source role: UN supports only the household product/rental classification scope.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_service`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -849,6 +1105,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_use`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co2_air)
+  - Upper: max(H_co2_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co2_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Waste custody and actual treatment (`retirement`)
 
@@ -877,6 +1141,14 @@ Source role: GHG is cited only for general lifecycle/allocation/accounting princ
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_wood)
+  - Upper: max(H_treat_wood)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_wood
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Controlled incineration service for polyurethane mattress foam waste (`treat_foam`)
 
@@ -899,6 +1171,14 @@ Source role: GHG is cited only for general lifecycle/allocation/accounting princ
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_foam)
+  - Upper: max(H_treat_foam)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_foam
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Stainless-steel remelting service (`treat_steel`)
 
@@ -921,6 +1201,14 @@ Source role: GHG is cited only for general lifecycle/allocation/accounting princ
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_steel)
+  - Upper: max(H_treat_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mechanical dismantling service for refrigerant-depleted household appliances (`treat_eee`)
 
@@ -943,6 +1231,14 @@ Source role: GHG is cited only for general lifecycle/allocation/accounting princ
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_eee)
+  - Upper: max(H_treat_eee)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_eee
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Inert-waste landfill service for porcelain crockery (`treat_porcelain`)
 
@@ -965,6 +1261,14 @@ Source role: GHG is cited only for general lifecycle/allocation/accounting princ
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_porcelain)
+  - Upper: max(H_treat_porcelain)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_porcelain
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cullet preparation service for soda-lime glass (`treat_glass`)
 
@@ -987,6 +1291,14 @@ Source role: GHG is cited only for general lifecycle/allocation/accounting princ
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_glass)
+  - Upper: max(H_treat_glass)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_glass
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Repulping service for corrugated-cardboard waste (`treat_cardboard`)
 
@@ -1009,6 +1321,14 @@ Source role: GHG is cited only for general lifecycle/allocation/accounting princ
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_cardboard)
+  - Upper: max(H_treat_cardboard)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_cardboard
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mechanical recycling service for polypropylene crate waste (`treat_pp`)
 
@@ -1031,6 +1351,14 @@ Source role: GHG is cited only for general lifecycle/allocation/accounting princ
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_pp)
+  - Upper: max(H_treat_pp)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_pp
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### High-temperature destruction service for R134a waste (`treat_r134a`)
 
@@ -1053,6 +1381,14 @@ Source role: GHG is cited only for general lifecycle/allocation/accounting princ
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_r134a)
+  - Upper: max(H_treat_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### High-temperature destruction service for R32 waste (`treat_r32`)
 
@@ -1075,6 +1411,14 @@ Source role: GHG is cited only for general lifecycle/allocation/accounting princ
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_r32)
+  - Upper: max(H_treat_r32)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_r32
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Neutralization and biological treatment service for sodium-carbonate cleaning wastewater (`treat_ww`)
 
@@ -1097,6 +1441,14 @@ Source role: GHG is cited only for general lifecycle/allocation/accounting princ
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_ww)
+  - Upper: max(H_treat_ww)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_ww
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -1123,6 +1475,14 @@ Source role: GHG is cited only for general lifecycle/accounting principles. The 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_wood)
+  - Upper: max(H_waste_wood)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_wood
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polyurethane mattress foam waste (`waste_foam`)
 
@@ -1145,6 +1505,14 @@ Source role: GHG is cited only for general lifecycle/accounting principles. The 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_foam)
+  - Upper: max(H_waste_foam)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_foam
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Separated stainless-steel waste (`waste_steel`)
 
@@ -1167,6 +1535,14 @@ Source role: GHG is cited only for general lifecycle/accounting principles. The 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_steel)
+  - Upper: max(H_waste_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Refrigerant-depleted household electrical-appliance waste (`waste_eee`)
 
@@ -1189,6 +1565,14 @@ Source role: GHG is cited only for general lifecycle/accounting principles. The 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_eee)
+  - Upper: max(H_waste_eee)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_eee
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Porcelain crockery waste (`waste_porcelain`)
 
@@ -1211,6 +1595,14 @@ Source role: GHG is cited only for general lifecycle/accounting principles. The 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_porcelain)
+  - Upper: max(H_waste_porcelain)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_porcelain
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Separated soda-lime-glass waste (`waste_glass`)
 
@@ -1233,6 +1625,14 @@ Source role: GHG is cited only for general lifecycle/accounting principles. The 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_glass)
+  - Upper: max(H_waste_glass)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_glass
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Corrugated-cardboard waste (`waste_cardboard`)
 
@@ -1255,6 +1655,14 @@ Source role: GHG is cited only for general lifecycle/accounting principles. The 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_cardboard)
+  - Upper: max(H_waste_cardboard)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_cardboard
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polypropylene transport-crate waste (`waste_pp`)
 
@@ -1277,6 +1685,14 @@ Source role: GHG is cited only for general lifecycle/accounting principles. The 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_pp)
+  - Upper: max(H_waste_pp)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_pp
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R134a waste (`waste_r134a`)
 
@@ -1299,6 +1715,14 @@ Source role: GHG is cited only for general lifecycle/accounting principles. The 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_r134a)
+  - Upper: max(H_waste_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R32 waste (`waste_r32`)
 
@@ -1321,6 +1745,14 @@ Source role: GHG is cited only for general lifecycle/accounting principles. The 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_r32)
+  - Upper: max(H_waste_r32)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_r32
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sodium-carbonate cleaning wastewater (`waste_ww`)
 
@@ -1343,6 +1775,14 @@ Source role: GHG is cited only for general lifecycle/accounting principles. The 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_ww)
+  - Upper: max(H_waste_ww)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_ww
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Rental support and premises (`support`)
 
@@ -1361,7 +1801,7 @@ Actual support electricity.
 
 Source role: GHG is cited only for general functional/reference-unit, lifecycle and allocation principles. The specific configuration, material/chemical, recipe, emission, supplier cut and collection/stock method in this card are authored conditional requirements, not source-verified empirical data or technologies. Actual occurrence, compatibility and quantities require the stated foreground and supplier evidence.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: `foreground_record`
@@ -1371,6 +1811,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_support`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_power)
+  - Upper: max(H_support_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Rental-depot building construction (`depot_building`)
 
@@ -1393,6 +1841,14 @@ Source role: GHG is cited only for general functional/reference-unit, lifecycle 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_support`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_depot_building)
+  - Upper: max(H_depot_building)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for depot_building
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -1416,7 +1872,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | cp_logistics | logistics | loaded and empty travel | Consignment, weighbridge and routing record | trip_id; leg_id; object/dispatch_id; cargo gross kg; km; vehicle/mode; loaded/empty; all cargo shares; supplier empty-return and treatment coverage; receiving event | Use measured shipped mass and route distance; identify loading state for every leg and all beneficiaries, including failed deliveries. Confirm supplier reference units and excluded empty legs. Mandatory derivation and reconciliation before delivery: cr_freight; attribution once then cr_supplier separately by unit Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | kg; t; km; t km; vehicle km | each leg | actual delivery and return events | all routes and cargo beneficiaries | per reference flow | weights; itinerary; invoice; empty-leg boundary |
 | cp_preparation | preparation | cleaning, repair and disposable inputs | Meter, chemical lot and repair-job register | job_id; asset/promise_id; meter opening/closing kWh; water kg or volume/density; exact chemical/part; lot opening/new/return/transfer/use/loss/closing kg; posted state; packaging; all beneficiaries; supplier cut; wastewater sample/custody | Read separate meters, weigh actual lots and replaced parts, retain formulation and hygiene records. Distinguish internal return/recovery from new supply and pair old part/waste IDs. Missing actual chemicals/components require new atomic cards. Mandatory derivation and reconciliation before delivery: cr_lots; cr_shared; cr_supplier; future jobs use cr_obligations; no water/solute double counting Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | kWh; MJ; kg; m3 with evidenced density | each job, lot and meter period | observed work plus separately evidenced future service obligations | all cleaning/repair sites and beneficiaries | per reference flow | calibration; lot custody and prior postings; supplier cut; hygiene test; waste linkage |
 | cp_refrigerant | preparation | chemical-specific refrigerant mass and releases | Four-boundary cylinder, staging, installed and recovery event ledger | chemical/purity; lot_id; event_id; owner; unused opening/purchase/issue/unused-return/external-return/closing; staging opening/gross-issue/return/actual-charge/closing; installed opening/external-charge/stock-charge/recovered-reuse/commissioned-equipment-in/equipment-out/recovery/closing; recovered opening/recovery/reuse/product-export/waste-dispatch/closing; each boundary measured air and non-air losses; posted/unposted child masses; actual waste responsibility | Weigh each chemical event with paired transfer IDs; link equipment serials, invoices and recovery/treatment manifests. Independently evidence air releases and non-emitted loss; installed use leaks cross-reference the one release owner. Do not equate gross issue with installed charge. Mandatory derivation and reconciliation before delivery: cr_refrigerant; residuals unresolved; cr_lots for virgin supply; cr_shared attribution once; elementary air B/Q only Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | kg for each chemical and boundary | every charge, handling, recovery, transfer and release | full lot history plus observation events | provider, user-site installed equipment, cylinders and recovery handlers | per reference flow | calibrated scales; event pairing; charge serials; prior postings; independent release and non-air dispatch evidence |
-| cp_use | use | functional use and direct combustion | Use meters, duty logs and fuel/carbon ledger | promise_id; stratum/configuration; duty; kWh; water kg or volume/density; propane lot mass and postings; burned mass; fuel carbon; CH4/CO/other carbon/residual/captured carbon; measured gross/net exhaust; included supplier cut; all users | Meter actual function-specific energy/water, distinguish standby and other household uses. Reconcile fuel supply, stock, burn and carbon speciation; missing non-CO2 emissions are evidence gaps requiring separate atomic cards, not zero. Mandatory derivation and reconciliation before delivery: cr_lots; cr_shared; cr_carbon; supplier products cr_supplier, direct emissions B/Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | kWh; MJ; kg; kgC; kgCO2 | each duty and meter/fuel event | observed use; future use separately scenario-tagged | all supplied functions and responsible user sites | per reference flow | meters; tested performance; carbon/combustion analysis; gross/net/capture distinction |
+| cp_use | use | functional use and direct combustion | Use meters, duty logs and fuel/carbon ledger | promise_id; stratum/configuration; duty; kWh; water kg or volume/density; propane lot mass and postings; burned mass; fuel carbon; CH4/CO/other carbon/residual/captured carbon; measured gross/net exhaust; included supplier cut; all users Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence. | Meter actual function-specific energy/water, distinguish standby and other household uses. Reconcile fuel supply, stock, burn and carbon speciation; missing non-CO2 emissions are evidence gaps requiring separate atomic cards, not zero. Mandatory derivation and reconciliation before delivery: cr_lots; cr_shared; cr_carbon; supplier products cr_supplier, direct emissions B/Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. Reconcile source-specific releases with the net total on the same boundary. | kWh; MJ; kg; kgC; kgCO2 | each duty and meter/fuel event | observed use; future use separately scenario-tagged | all supplied functions and responsible user sites | per reference flow | meters; tested performance; carbon/combustion analysis; gross/net/capture distinction |
 | cp_waste | retirement | waste generation custody and dispatch | Waste custody and dispatch manifest | waste_id; chemical/material and configuration; origin job/asset; responsibility; opening stock; generation; receipts; direct non-waste transfers; measured dispatch; closing stock; route/custodian; moisture; sample composition | Weigh actual dispatch at the custody cut; reconcile generation and stored mass independently; distinguish wastewater wet kg and constituent kg, installed residual charge and recovered waste. Treatment completion is not required to prove dispatch. Mandatory derivation and reconciliation before delivery: cr_waste; no expansion of ledger output; no stock correction to measured dispatch Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | kg; wet/dry and constituent basis explicit | each generation/storage/dispatch event | observed and inherited opening waste separately | all waste custodians and owners | per reference flow | scale/manifest; stock check; composition; paired transfer IDs and responsibility |
 | cp_treatment | retirement | actual owned treatment and future obligations | Treatment acceptance and completion record | dispatch_id; treatment_event_id; generating_job_id and generating_period; dispatch/receipt/actual-treatment dates; historical responsible beneficiary and Q; current-operation versus durable-obligation classification; owner; actual route/technology; accepted and actually treated kg; feed composition/moisture/removal cut; supplier R/unit/vector; included residues/effluents/air; uncovered fates; prior actual/scenario posting and covered quantity; opening stored waste and treatment-pending state; beneficiary capacity | Obtain completed treatment evidence independently of dispatch; trace opening stored waste to its generating job/period, responsible beneficiary/Q and prior actual/scenario coverage. Classify current operational job treatment separately from durable-lifetime obligations before attribution. Check actual technology/chemistry compatibility and all residues. Unknown downstream fate is a gap, not landfill; candidate rows establish no route. Separately evidence future obligations and replace earlier scenarios when actual treatment is available. Mandatory derivation and reconciliation before delivery: cr_treatment_responsibility: direct current-job B unchanged, shared current-job pool cr_shared once; stored history settles its generating responsibility and prior postings; only durable-lifetime obligations use cr_obligations; then cr_supplier once, no second lifetime share; actual replaces corresponding prior scenario Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | kg treated matching supplier feed; dimensionless phase shares | each treatment and scenario revision | actual period, completed life or prospective life distinguished | all responsible beneficiaries and treatment operators | per reference flow | treatment certificate; supplier feed/reference and residue cut; responsibility; versioned scenario replacement |
 | cp_support | support | support electricity and premises capital | Depot meter, duty-driver and construction ledger | period; meter kWh; original building mass N0 and supplier R/cut; f; phase C; floor-area and elapsed h; complete beneficiaries/idle; direct attribution; inherited vector basis | Meter support separately; collect actual floor plans, construction reference and all occupied/idle area-time. Direct attribution bypasses second share. Purchased office/ICT/heat/transport services require new specific atomic cards with compatible supplier cuts when present. Mandatory derivation and reconciliation before delivery: cr_shared for period electricity; cr_capital for building; cr_supplier; inherited vectors cr_inventory Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | kWh; MJ; kg; m2 h | meter interval and phase event | whole phase/history and observed support period | all premises and supported business/idle beneficiaries | per reference flow | calibration; complete driver reconciliation; original construction reference and history |
@@ -1432,11 +1888,12 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | cr_lots | new consumables fuel and virgin refrigerant | For each chemical/material and posted/unposted lot: opening+new receipts+paired internal receipts=use+irreversible loss/discard+external unused returns+paired internal issue+closing. Preserve each child mass and prior upstream posting on splitting/transfers. New upstream supply posts previously unposted consumed/charged mass plus unposted irreversible loss/discard; prior-posted consumption/recovery is no new manufacture. Net supply deducting unused external returns cannot also credit them as output. Stock mass balance alone does not establish prior burden. | chemical lot masses; paired IDs; posted flags; used/lost/returned quantities | new upstream native B and separately reconciled stock/loss | ghg-product-2011 |
 | cr_refrigerant | each R134a and R32 boundary | For each exact chemical use four distinct kg balances. Unused: U0+purchase+unused_return=U1+gross_issue+external_return+air_U+nonair_U. Staging: S0+gross_issue=S1+unused_return+actual_stock_charge+air_S+nonair_S. Installed: E0+actual_stock_charge+direct_external_charge+recovered_reuse+charged_equipment_in=E1+charged_equipment_out+to_recovery+air_E+nonair_E. Recovered: H0+to_recovery+recovered_receipts=H1+recovered_reuse+recovered_product_out+recovered_waste_dispatch+air_H+nonair_H. Each air term independently evidenced; nonair includes independently measured non-emitted spills/disposal to a waste custodian. Paired event IDs make internal transfers equal across ledgers; gross issue differs from installed charge. No term occurs twice; unexplained residual remains gap. Recovered product export and recovered waste dispatch have separate custody records: product export carries its existing burden, needs its own exact product-output card if present and receives no automatic credit. All air events post once to the chemical-specific preparation release card; waste dispatch to chemical-specific waste card with one responsible treatment owner. Apply cr_lots to all direct external and stock charges and unposted losses; initial charged equipment contained in manufacture and prior-posted recovery do not repeat upstream supply. | U0; U1; S0; S1; E0; E1; H0; H1; paired charge/transfer events; independent air and nonair; lot prior postings | closed chemical-specific ledgers, upstream B, direct-air B and waste B separately | ghg-product-2011 |
 | cr_freight | road travel quantities | Loaded native B=sum(allocated cargo kg/1000 kg per t * actual loaded km). Empty native B=sum(actual uncovered vehicle km * causal leg share). Preserve t km and vehicle km separately, each share once and complete route beneficiaries; no own fuel if supplier covers it. | cargo kg; loaded km; uncovered empty vehicle km; shares and coverage | separate native freight and empty-travel B | ghg-product-2011 |
-| cr_carbon | direct propane CO2 | Define C_air as carbon actually emitted as CO2 and C_cap as independently captured carbon; kgC_in=C_air+kgC_in_CH4+kgC_in_CO+kgC_other_exhaust+kgC_residual+C_cap with disjoint destinations. Direct fossil CO2=C_air*44/12. If instead using separately measured pre-capture gross CO2, subtract C_cap*44/12 once; never subtract captured kgC directly from kgCO2. Measured net exhaust is posted directly without a second capture subtraction. Additional actual CH4/CO/other emissions need separate cards and identity evidence. | fuel carbon kgC; disjoint carbon destinations; gross/net and capture evidence | native direct fossil CO2 B in kg; unlisted emission gaps explicit | ghg-product-2011 |
+| cr_carbon | direct propane CO2 | Define C_air as carbon actually emitted as CO2 and C_cap as independently captured carbon; kgC_in=C_air+kgC_in_CH4+kgC_in_CO+kgC_other_exhaust+kgC_residual+C_cap with disjoint destinations. Direct fossil CO2=C_air*44/12. If instead using separately measured pre-capture gross CO2, subtract C_cap*44/12 once; never subtract captured kgC directly from kgCO2. Measured net exhaust is posted directly without a second capture subtraction. Additional actual CH4/CO/other emissions need separate cards and identity evidence. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation. | fuel carbon kgC; disjoint carbon destinations; gross/net and capture evidence | native direct fossil CO2 B in kg; unlisted emission gaps explicit | ghg-product-2011 |
 | cr_waste | waste custody and actual treatment | Waste opening+generation+receipts=closing+measured dispatch+other documented custody exits; measure dispatch first, balance only reconciles. Treatment opening pending+accepted feed=actual treated+closing pending+documented rejects/transfers; link different event dates and masses, moisture and recovered-product separation. Do not equate generated, dispatched, accepted and treated. Wet wastewater and contained solute kg are disjoint representations, not additive treated masses. Actual dispatch stays unchanged when stock reconciliation changes. | generation; stocks; actual dispatch; accepted and actual treated; custody IDs | ledger dispatch B and disjoint owned actual-treatment B | ghg-product-2011 |
 | cr_treatment_responsibility | actual treatment and stored waste | Separate three branches before expansion. (1) Current operational waste belongs to its generating job/period: direct already-attributed treated B bypasses lifetime allocation; a shared operational pool uses complete causal beneficiaries under cr_shared once. (2) Opening stored waste or treatment-pending feed retains original generating job/period, responsibility and matching Q, custody quantities and prior actual/scenario postings. Later actual treatment replaces/settles that prior scenario or posts a versioned difference on the same historical responsibility; prior actual coverage is never reposted and historical B is never divided by unrelated current Q. Dispatch date does not change generating ownership. (3) Only an independently evidenced durable-asset lifetime obligation uses its own L0, conserved remainder and complete matched capacity under cr_obligations before expansion. For every branch, actual treated quantity is disjoint from dispatch, pending and scenarios; then cr_supplier once. | actual treated kg; generating job and period; responsible historical Q; opening storage and pending; prior actual/scenario postings; operational causal drivers; independent durable L0 and capacity | attributable native treatment B and matching current/historical Q, with scenario settlement | ghg-product-2011 |
 | cr_supplier | purchased products and owned actual-treatment inputs | Choose pre-Q expansion: I_j=(B_j/R_j)*V_j, where B_j is attributable native exchange, R_j is positive finite supplier reference in compatible unit and same feed/configuration, V_j is an environmental vector per R_j. Convert B and R once into same unit, expand once, then I_j/Q. Already-attributed B bypasses any new share. Never feed I back as native B or divide by Q before and after expansion. | attributable native B; compatible positive R; included-stage V; Q | expanded vector I then contribution I/Q | ghg-product-2011 |
 | cr_inventory | typed final inventory | Construct one result for one matched responsible beneficiary/period Q; historical treatment belonging to another Q is settled in that historical result/version and never mixed into the current sum. I_perQ=[sum disjoint purchased-product expansions I_p + sum disjoint owned-treatment expansions I_t + attributable unnormalized inherited expanded vector I_h]/Q + sum directly collected attributable elementary B_e/Q. An already-normalized compatible inherited vector J_h is added as J_h without another division or expansion. I_p/I_t retain actual versus prospective-obligation tags: prospective supply/maintenance/treatment may enter only as explicitly evidenced native obligations assigned before expansion, mutually exclusive with actual coverage of the same slice and replaced/reconciled when actual arrives. Reference output and waste-dispatch ledgers are excluded. Unknown inherited reference/allocation/normalization basis blocks use. Actual treatment evidence replaces/settles the corresponding earlier pending scenario, or posts a versioned difference on the same responsibility basis; a forecast never replaces actual evidence and is never added to it; disclose unmodelled routes/chemicals and incomplete full-life obligations. | I_p; I_t; I_h or J_h with explicit basis; B_e; Q; boundary ledger | typed environmental vector per qualified rental-hour package, with gaps | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 
@@ -1471,6 +1928,7 @@ For a combustion example, input 6 kgC splits into 5 kgC actually to emitted CO2,
 | va_inventory | every card and protocol | Require specific atomic exchanges, correct process-owned cp references, chemical/functional occurrence evidence and exact identity gaps. Verify no duplicated supplier stages, owned/subrental slice overlap, double share, double Q division, waste-output supplier expansion or inherited-vector expansion. | ghg-product-2011 |
 | va_conservation | stocks capital refrigerant and treatment | Reject negative/nonfinite phase residuals, incomplete beneficiary capacity or unmatched frozen remainder/capacity; check original and current-phase postings independently. Require all four chemical ledgers with paired events, independent air/nonair destinations and one release owner. Measured dispatch is unchanged by reconciliation; pending/actual treatment and future obligations reconcile without duplication. | ghg-product-2011 |
 | va_completeness | study claim and output | Report performed, skipped, errors, warnings and unresolved identities/routes/future burden. Missing alternate strata data, actual non-CO2 combustion emissions, battery/chemical chains or downstream residues makes relevant full-life scope incomplete. Manual algebra review is not scientific approval, semantic validation or publication. | ghg-product-2011 |
+| verify_fossil_origin | co2_air | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | ghg-product-2011 |
 
 ## 10. Published Dataset Profile
 

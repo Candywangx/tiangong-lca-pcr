@@ -114,6 +114,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_plan_electricity`
 - 来源：`ghg-product-2011`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_plan_electricity)
+  - 上限：max(H_plan_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 plan_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式个人计算机，完整配置单元 (`plan_desktop`)
 
@@ -163,6 +171,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_desktop_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_desktop_waste)
+  - 上限：max(H_desktop_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 desktop_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：直邮执行 (`mail`)
 
@@ -184,6 +200,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_mail_electricity`
 - 来源：`ghg-product-2011`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_mail_electricity)
+  - 上限：max(H_mail_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 mail_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂布木浆印刷纸，80 g/m2（化学浆基） (`letter_paper`)
 
@@ -201,6 +225,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_letter_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_letter_paper)
+  - 上限：max(H_letter_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 letter_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未漂白牛皮纸无窗信封 (`kraft_envelope`)
 
@@ -276,6 +308,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_letter_post`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_letter_post)
+  - 上限：max(H_letter_post)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 letter_post
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -295,6 +335,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_paper_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃未漂白牛皮纸信封 (`envelope_waste`)
 
@@ -310,6 +358,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_envelope_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_envelope_waste)
+  - 上限：max(H_envelope_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 envelope_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含残余装填料的废黑色干式碳粉盒 (`cartridge_waste`)
 
@@ -325,6 +381,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cartridge_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cartridge_waste)
+  - 上限：max(H_cartridge_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cartridge_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃黑白电子照相激光打印机 (`printer_waste`)
 
@@ -340,6 +404,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_printer_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_printer_waste)
+  - 上限：max(H_printer_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 printer_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：电话营销执行 (`call`)
 
@@ -361,6 +433,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_call_electricity`
 - 来源：`ghg-product-2011`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_call_electricity)
+  - 上限：max(H_call_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 call_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 有线 USB 电话耳麦，完整单元 (`call_headset`)
 
@@ -410,6 +490,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_headset_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_headset_waste)
+  - 上限：max(H_headset_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 headset_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：共享工作环境 (`facility`)
 
@@ -431,6 +519,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_facility_electricity`
 - 来源：`ghg-product-2011`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_facility_electricity)
+  - 上限：max(H_facility_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 facility_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 用户换热器处的集中热水供热 (`district_heat`)
 
@@ -446,6 +542,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_district_heat`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_district_heat)
+  - 上限：max(H_district_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 district_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 市政供应饮用水 (`potable_water`)
 
@@ -461,6 +565,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_potable_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_potable_water)
+  - 上限：max(H_potable_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 potable_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -480,6 +592,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_sanitary_wastewater`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sanitary_wastewater)
+  - 上限：max(H_sanitary_wastewater)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 sanitary_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：有限内部纠正与核对 (`followup`)
 
@@ -501,6 +621,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_followup_electricity`
 - 来源：`ghg-product-2011`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_electricity)
+  - 上限：max(H_followup_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式个人计算机，完整配置单元 (`followup_desktop`)
 
@@ -537,6 +665,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_paper_shredding`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_shredding)
+  - 上限：max(H_paper_shredding)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_shredding
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 生活卫生污水的好氧活性污泥处理 (`sanitary_treatment`)
 
@@ -552,6 +688,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_sanitary_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sanitary_treatment)
+  - 上限：max(H_sanitary_treatment)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 sanitary_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：活动交付 (`delivery`)
 
@@ -571,6 +715,14 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 - 证据类型：`collected_record`
 - 采集协议：`cp_campaign_output`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 不填充默认直接基本流排放。实际排放须有确切物种或隔室卡及计量或模型证据。本记录不设资产废物与碳粉盒残余的通用处理路线；除两个具体条件阶段卡外的任何实际处理均须有自己的精确投入与已完成投入参考。未披露的实际缺失路线使完整性无效。
 
@@ -636,6 +788,7 @@ GHG 产品标准支持服务规模、时长、质量、可归属边界披露及�
 | waste_custody | 每种废物流 | 场内期末=场内期初+G-D；在途期末=在途期初+D-Rc；运营方期末=运营方期初+Rc-T。实际其他退回、转移或损失须有独立配对项。T 是确切阶段已完成投入，不是接收质量。 | 场内期初; 新产生 G; 外运 D; 在途期初; 接收 Rc; 运营方期初; 阶段完成 T; 原产生批次 Q; 其他配对移动 | 三个分别核对的期末隔室；实际 T/S 处理展开 | ghg-product-2011 |
 | event_settlement | 有限后续事件 | 当前=既往实际+增量实际+剩余情景；仅将匹配情景部分替换一次，保留实际历史与原 Q。事件条目不是交换；原生量或向量来自底层资源。 | 事件编号; 原 Q; 截止日; 执行过程; 自有资源协议编号; 实际时段; 增量实际; 匹配预测版本或份额; 剩余范围; 唯一结算键 | 实际及待履行事件状态；守恒且仅一次资源入账 | ghg-product-2011 |
 | delivery_status | 邮寄与电话证据 | 按实际状态核对收寄邮件；仅在供应方基准匹配时，接通分钟=实测接通秒/60。寄出数、尝试数、计费分钟、收入或订单均不证明消费者实际接触。 | 收寄邮件数; 投递证据; 退回数; 待决数; 呼叫尝试数; 实测接通秒; 供应方分钟定义; 独立核实的接触 | 独立邮寄或呼叫状态与相容原生承载量 | un-cpc-2025; itu-l1410-2024 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

@@ -97,7 +97,7 @@ Declare all qualifiers in the foreground package. Count support establishes only
 
 Include only the actual attributable exchange on the specified route. Read calibrated submeters; reconcile CPU, memory, storage and I/O attribution against power and reservation records
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × attributed IT kWh / Q
 - Value mode: `calculated_value`
@@ -107,12 +107,20 @@ Include only the actual attributable exchange on the specified route. Read calib
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_it_electricity`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_it_electricity)
+  - Upper: max(H_it_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for it_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Alternating current (`facility_electricity`)
 
 Include only the actual attributable exchange on the specified route. Reconcile whole-site purchased electricity to IT and non-IT with disjoint meters; never multiply whole-site by PUE
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × attributed non-IT facility kWh / Q
 - Value mode: `calculated_value`
@@ -122,6 +130,14 @@ Include only the actual attributable exchange on the specified route. Reconcile 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_facility_electricity`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_facility_electricity)
+  - Upper: max(H_facility_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for facility_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Rack server, declared configuration (`server_manufacture`)
 
@@ -227,6 +243,14 @@ Include only the actual attributable exchange on the specified route. Balance ta
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_diesel`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water, cooling makeup (`cooling_water`)
 
@@ -242,6 +266,14 @@ Include only the actual attributable exchange on the specified route. Meter make
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_cooling_water`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_water)
+  - Upper: max(H_cooling_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane (R134a), virgin supply (`r134a_new`)
 
@@ -276,6 +308,14 @@ Include only the actual attributable exchange on the specified route. Join contr
 - Evidence kind: `source_rule`
 - Collection protocol: `cp_website_hosting_output`
 - Sources: `un-cpc3-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -293,6 +333,14 @@ Include only the actual attributable exchange on the specified route. Weigh reco
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_r134a_waste`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_waste)
+  - Upper: max(H_r134a_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent lead-acid backup battery (`battery_waste`)
 
@@ -308,6 +356,14 @@ Include only the actual attributable exchange on the specified route. Inspect ba
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_battery_waste`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_battery_waste)
+  - Upper: max(H_battery_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for battery_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste printed circuit board (`pcb_waste`)
 
@@ -323,6 +379,14 @@ Include only the actual attributable exchange on the specified route. Weigh sepa
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_pcb_waste`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pcb_waste)
+  - Upper: max(H_pcb_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pcb_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling tower blowdown wastewater (`cooling_blowdown`)
 
@@ -338,6 +402,14 @@ Include only the actual attributable exchange on the specified route. Measure bl
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_cooling_blowdown`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_blowdown)
+  - Upper: max(H_cooling_blowdown)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_blowdown
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -355,6 +427,14 @@ Include only the actual attributable exchange on the specified route. Use specie
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_diesel_co2`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel_co2)
+  - Upper: max(H_diesel_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane (R134a), to air (`r134a_air`)
 
@@ -381,7 +461,7 @@ Include only the actual attributable exchange on the specified route. Reconcile 
 
 Include only the actual attributable exchange on the specified route. Meter build/test environment and developer workspace; include e-commerce integration and all failed work responsibility
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × deployment/development/test electricity attributed / original Q
 - Value mode: `calculated_value`
@@ -391,6 +471,14 @@ Include only the actual attributable exchange on the specified route. Meter buil
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bundle_electricity`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_bundle_electricity)
+  - Upper: max(H_bundle_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for bundle_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Contracted website customization and integration package (`customization_service`)
 
@@ -406,6 +494,14 @@ Include only the actual attributable exchange on the specified route. Read subco
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_customization_service`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_customization_service)
+  - Upper: max(H_customization_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for customization_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Management, finite follow-up and provider support (`support_work`)
 
@@ -417,7 +513,7 @@ Include only the actual attributable exchange on the specified route. Read subco
 
 Include only the actual attributable exchange on the specified route. Link internal monitoring, restore/security fixes and finite contractual follow-up to actual performing devices and meters; measure internal resource work directly
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × actual support/office electricity attributed / original Q
 - Value mode: `calculated_value`
@@ -427,6 +523,14 @@ Include only the actual attributable exchange on the specified route. Link inter
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_support_electricity`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_electricity)
+  - Upper: max(H_support_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Laptop computer, declared configuration (`laptop_manufacture`)
 
@@ -442,6 +546,14 @@ Include only the actual attributable exchange on the specified route. Inspect su
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_laptop_manufacture`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_laptop_manufacture)
+  - Upper: max(H_laptop_manufacture)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for laptop_manufacture
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Website security software subscription, declared annual package (`software_service`)
 
@@ -457,6 +569,14 @@ Include only the actual attributable exchange on the specified route. Inspect ac
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_software_service`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_software_service)
+  - Upper: max(H_software_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for software_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passenger rail transport, declared route and class (`rail_travel`)
 
@@ -493,6 +613,14 @@ Use only where the operator confirms this actual route for segregated recovered 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_r134a_reclamation`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_reclamation)
+  - Upper: max(H_r134a_reclamation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_reclamation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mechanical breaking and physical separation of spent lead-acid backup batteries (`leadacid_recycling`)
 
@@ -508,6 +636,14 @@ Use only for the actual enclosed mechanical-breaking and physical-separation rou
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_leadacid_recycling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_leadacid_recycling)
+  - Upper: max(H_leadacid_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for leadacid_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dry shredding, magnetic and electrostatic separation of depolluted printed circuit boards (`pcb_treatment`)
 
@@ -523,6 +659,14 @@ Use only where the actual operator receives depolluted printed circuit boards wi
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_pcb_treatment`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pcb_treatment)
+  - Upper: max(H_pcb_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pcb_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling blowdown hydroxide precipitation, ferric-chloride coagulation, settling and filter-press service (`wastewater_treatment`)
 
@@ -538,6 +682,14 @@ Use only where the actual plant applies sodium-hydroxide pH adjustment/precipita
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_wastewater_treatment`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastewater_treatment)
+  - Upper: max(H_wastewater_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastewater_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -567,7 +719,7 @@ Use only where the actual plant applies sodium-hydroxide pH adjustment/precipita
 | cp_network_transfer | hosting_ops | network_transfer | resource and event ledger | segment/endpoints; bytes; decimal conversion; time; access/core coverage; supplier S; fixed/reserved capacity | Reconcile traffic counters and carrier scope; 10^9 bytes = 1 GB; no generic kgCO2/GB default | GB | Each meter interval, asset draw or event as applicable | Original annual cohort plus finite follow-up; historical stock/asset and pending treatment versions retained | Actual performing site/provider and named pool; disjoint upstream coverage | per declared reference flow | Original records; calibration/acceptance; supplier scope; reconciliation; missing-field register |
 | cp_purchased_hosting | hosting_ops | purchased_hosting | resource and event ledger | supplier; annual specification; quantity; acceptance; S; hardware/energy/cooling/network/software/waste phase matrix; uncovered rows | Read full supplier methodology and reference before replacing own resource rows; missing coverage stays a gap | Item(s) | Each meter interval, asset draw or event as applicable | Original annual cohort plus finite follow-up; historical stock/asset and pending treatment versions retained | Actual performing site/provider and named pool; disjoint upstream coverage | per declared reference flow | Original records; calibration/acceptance; supplier scope; reconciliation; missing-field register |
 | cp_diesel | hosting_ops | diesel | resource and event ledger | tank opening; receipts; closing; transfers; density/temperature if volume; test/outage hours; generator output | Balance tank weights or calibrated volume conversion; assign test/standby and outage fuel without duplicating grid power | kg | Each meter interval, asset draw or event as applicable | Original annual cohort plus finite follow-up; historical stock/asset and pending treatment versions retained | Actual performing site/provider and named pool; disjoint upstream coverage | per declared reference flow | Original records; calibration/acceptance; supplier scope; reconciliation; missing-field register |
-| cp_diesel_co2 | hosting_ops | diesel_co2 | resource and event ledger | diesel carbon assay; consumed fuel; retained/unoxidized carbon; stack CO2; interval; origin | Use species-specific carbon measurement/balance; no supplier expansion; NOx/N2O require their own measured or validated engine model cards | kg | Each meter interval, asset draw or event as applicable | Original annual cohort plus finite follow-up; historical stock/asset and pending treatment versions retained | Actual performing site/provider and named pool; disjoint upstream coverage | per declared reference flow | Original records; calibration/acceptance; supplier scope; reconciliation; missing-field register |
+| cp_diesel_co2 | hosting_ops | diesel_co2 | resource and event ledger | diesel carbon assay; consumed fuel; retained/unoxidized carbon; stack CO2; interval; origin Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence. | Use species-specific carbon measurement/balance; no supplier expansion; NOx/N2O require their own measured or validated engine model cards For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation. Reconcile source-specific releases with the net total on the same boundary. | kg | Each meter interval, asset draw or event as applicable | Original annual cohort plus finite follow-up; historical stock/asset and pending treatment versions retained | Actual performing site/provider and named pool; disjoint upstream coverage | per declared reference flow | Original records; calibration/acceptance; supplier scope; reconciliation; missing-field register |
 | cp_cooling_water | hosting_ops | cooling_water | resource and event ledger | makeup meter; density if m3; recirculation; evaporation; blowdown; leak; storage change | Meter makeup rather than internal recirculation; reconcile actual evaporation and blowdown; unresolved fates disclosed | kg | Each meter interval, asset draw or event as applicable | Original annual cohort plus finite follow-up; historical stock/asset and pending treatment versions retained | Actual performing site/provider and named pool; disjoint upstream coverage | per declared reference flow | Original records; calibration/acceptance; supplier scope; reconciliation; missing-field register |
 | cp_r134a_new | hosting_ops | r134a_new | resource and event ledger | chemical identity; cylinder stock; purchase; new charge; losses; already-posted fractions; carried vectors; species and air/non-air fate evidence for each unused-loss event; missing evidence is unknown | Weigh new cylinders and charge; distinguish recovered recharge with paired transfer and no new manufacture; only if actual chemistry matches | kg | Each meter interval, asset draw or event as applicable | Original annual cohort plus finite follow-up; historical stock/asset and pending treatment versions retained | Actual performing site/provider and named pool; disjoint upstream coverage | per declared reference flow | Original records; calibration/acceptance; supplier scope; reconciliation; missing-field register |
 | cp_r134a_air | hosting_ops | r134a_air | resource and event ledger | unused/circuit/recovered opening and closing; virgin additions; paired recovered transfers; air and non-air fates; uncertainty; separate unused event U and circuit event C species/air-fate records; cylinder/circuit weights; release observations; transfer exclusions; signed event mass and no-duplicate key | Reconcile separate compartments; circuit residual is not automatically air; unknown fate remains explicit; stock deficit alone is not air-fate evidence: verify U and C independently before summing, while any unknown circuit residual remains a gap | kg | Each meter interval, asset draw or event as applicable | Original annual cohort plus finite follow-up; historical stock/asset and pending treatment versions retained | Actual performing site/provider and named pool; disjoint upstream coverage | per declared reference flow | Original records; calibration/acceptance; supplier scope; reconciliation; missing-field register |
@@ -595,6 +747,7 @@ Use only where the actual plant applies sodium-hydroxide pH adjustment/precipita
 | capacity_draw | assets | Known finite nonnegative C0/N0/N_initial/C/N; unknown, negative or nonfinite physical operands block calculation. Known d=0 returns zero draw without division; exhausted C=0,N=0,V=0 never computes0/0. Every positive draw requires finite C>0 and finite0<d<=C; f=d/C; native_draw=N_remaining*f; vector_draw=V_remaining*f; C_new=C-d; N_new=N_remaining*(1-f); V_new=V_remaining*(1-f). V components must be finite and may be signed; zero capacity with remaining burden requires evidenced revision or retirement first. Native manufacturing-equivalent conservation uses original N_initial under asset_history, never physical N0 as its substitute; each operand retains its own phase unit. | d; C; N_remaining; V_remaining; Q; N_initial; physical N0; stage units | separate native count or vector component draw | itu-l1410-2024 |
 | material_balance | R134a compartments | Opening+new+paired transfers in=closing+paired transfers out+known air+known non-air+unknown; native manufacture only unposted virgin consumed/lost; never recovered transfer. | compartment stocks; paired transfers; fates; posting histories; Q | kg by compartment and posting state | itu-l1410-2024 |
 | version_settlement | support and treatment | Version n total = unmatched actual + unmatched pending scenario; actual replaces matching scenario portion once. Final close requires zero remaining unperformed scope or explicit open gap. | event/portion; original Q; actual resources; forecast; completion; version key | actual and pending disclosed separately | itu-l1410-2024 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 
@@ -632,6 +785,7 @@ Synthetic case, not a default coefficient: physical asset N0=1 item; an independ
 | qualifier_gate | Reject functional comparison until annual interval, software ownership, bundle functions, security/reliability/traffic acceptance and finite positive Q are known. | un-cpc3-2025; ghg-product-2011 |
 | balance_gate | Require pool conservation, no zero-output final sink, C/d/remaining bounds, manufacture history conservation, compartment mass/fate balances, once-only supplier expansion and original-Q settlement. Unknown identities, fates, suppliers or support scope prevent complete validation. Validate original capacity C0, physical N0, manufacture-portion N_initial and versioned remaining C/N as known finite nonnegative quantities in their own units; unknown, negative and nonfinite C0/N0/N_initial/C/N/d operands block capacity calculation. Check finite C>0 and finite 0<=d<=C before division, zero-draw/no-division and exhausted C=0,N=0,V=0 handling; block zero-capacity positive-residual draws pending evidenced revision/retirement. Check signed finite vector components by f in [0,1] and component conservation, not a nonnegative-emission assumption. Check N_initial=historical native-equivalent draws+current native remainder; physical N0 is reconciled only in the separate configuration/physical ledger. | itu-l1410-2024 |
 | completion_gate | Separate actual versus pending/scenario by event and portion; recheck supplier S and full coverage before each expansion. Receipt does not establish completed treatment. No scientific or translation approval follows from parser or arithmetic checks. | itu-l1410-2024 |
+| verify_fossil_origin | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | itu-l1410-2024 |
 
 ## 10. Published Dataset Profile
 

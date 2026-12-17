@@ -106,7 +106,7 @@ The data package must declare every required qualifier. Count property and unit-
 
 Record only when this specific exchange actually occurs with a compatible boundary; quantity comes from the row-owned protocol and unknowns remain gaps.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Allocated measured AC energy E divided by Q. Meter local computing, lighting, HVAC and internal follow-up; exclude purchased cloud electricity already inside its supplier.
 - Value mode: `calculated_value`
@@ -116,6 +116,14 @@ Record only when this specific exchange actually occurs with a compatible bounda
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity)
+  - Upper: max(H_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### District heating, delivered hot-water heat (`district_heat`)
 
@@ -131,6 +139,14 @@ Record only when this specific exchange actually occurs with a compatible bounda
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_district_heat`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_district_heat)
+  - Upper: max(H_district_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for district_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Potable tap water (`potable_water`)
 
@@ -146,6 +162,14 @@ Record only when this specific exchange actually occurs with a compatible bounda
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_potable_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_potable_water)
+  - Upper: max(H_potable_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for potable_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### CPU cloud rendering service (`cloud_render`)
 
@@ -268,6 +292,14 @@ Record only when this specific exchange actually occurs with a compatible bounda
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_subdesign`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_subdesign)
+  - Upper: max(H_subdesign)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for subdesign
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -291,6 +323,14 @@ Record only when this specific exchange actually occurs with a compatible bounda
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_completed`
 - Sources: `un-cpc3-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -316,6 +356,14 @@ Record only when this specific exchange actually occurs with a compatible bounda
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_paper_recycle`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_recycle)
+  - Upper: max(H_paper_recycle)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_recycle
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste PLA controlled incineration service (`pla_incinerate`)
 
@@ -331,6 +379,14 @@ Record only when this specific exchange actually occurs with a compatible bounda
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_pla_incinerate`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pla_incinerate)
+  - Upper: max(H_pla_incinerate)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pla_incinerate
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -356,6 +412,14 @@ Record only when this specific exchange actually occurs with a compatible bounda
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste polylactic acid (`pla_waste`)
 
@@ -371,6 +435,14 @@ Record only when this specific exchange actually occurs with a compatible bounda
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_pla_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pla_waste)
+  - Upper: max(H_pla_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pla_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -419,6 +491,7 @@ Keep a separate nonexchange internal-event register: event ID, original cohort Q
 | asset_draw | workstation, scanner | For each distinct eligible manufacturing portion use n=R*d/C; for separate carried vector use b=B*d/C. Update R/B and C by draw; N0 and finalized history fixed. Apply a_assets/a_asset_change; physical movement makes zero supplier calls. | N0; R; B; C; d; stage histories | native n and separate carried b | `ghg-product-2011` |
 | stock | paper, pla | Apply the complete stock transfer equation below; reconcile finalized/native/carried portions separately and attribute every consumed/lost portion once with documented physical fate. Declare the stock control volume, covered stores/users/transit, lot and common interval, with one compatible physical unit. Usable material still held within that boundary is closing stock, not consumed. Use mutually exclusive gross categories: opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing. unused_transfer_in includes unused returns from outside; unused_transfer_out includes unused supplier returns and outward reallocations. Neither is consumption, irreversible loss, waste generation or a new manufacture call. Do not also include those same events in purchase_receipts or in netted issues. For work-area issue/return records derive actual consumption from traced use and all ending stock; internal movements cancel once, and gross withdrawals minus returns alone cannot count external unused transfers as consumption. Retain dated paired counterparty/event IDs and each portion's original manufacturing status, history, units and responsible cohort/Q. Transfer unposted native equivalents and carried-vector coordinates with the unused portion rather than releasing them to current service. For each unposted native or vector coordinate separately: opening+receipts+transfer_in=posted_for_consumption_or_loss+transfer_out+closing; posted history stays immutable. Original remaining balances include traced transferred balances as well as locally held balances. This does not authorize new supplier expansion, an automatic credit/refund, or silent loss of responsibility. Unknown transfer status or signed reconciliation residual is an explicit blocking gap, never an inferred consumption or loss. | lot quantities; posting history; fate evidence; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual | stock and manufacture balances | `ghg-product-2011` |
 | events | electricity, cloud_render, paper, pla, rail, hotel | Finite event register references performing resource row/protocol and original cohort Q. A matched actual replaces forecast once, or posts actual-minus-prior version delta; retained pending record is separate scope. Treatment events use original waste cohort Q, no durable lifetime fractions. | event_id; version; original Q; resource rows; forecast; actual | actual and pending scopes | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

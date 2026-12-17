@@ -94,9 +94,9 @@ sync_with: pcr.en-US.md
 
 ###### 低压交流电 (`network_electricity`)
 
-含接入待机、交换、整流损耗及站点制冷的实测分配电量；采用 calc_energy。
+含接入待机、交换、整流损耗及站点制冷的实测分配电量；采用 calc_energy。 此 UUID 仅适用于中国（CN）低于 1 kV 的电网平均终端供电，发电、输配电及已含损耗只计一次。其他地区或供电组合保留本行实测用电量，另配相符的供应流，未核实时身份留空。
 
-- 选定流：电力，交流电（低压，<1千伏终端供电） `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：按关联采集协议及第8节适用于本行的计算规则，得到每参考流的年度归属数量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -106,6 +106,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_network_electricity)
+  - 上限：max(H_network_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 network_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铜通信电缆 (`copper_cable`)
 
@@ -256,6 +264,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_battery)
+  - 上限：max(H_backup_battery)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -277,9 +293,9 @@ sync_with: pcr.en-US.md
 
 ###### 低压交流电 (`endpoint_electricity`)
 
-含待机并分配至本业务的实测终端及终接设备电量；采用 calc_energy；线路供电的无源电话不另加市电。
+含待机并分配至本业务的实测终端及终接设备电量；采用 calc_energy；线路供电的无源电话不另加市电。 此 UUID 仅适用于中国（CN）低于 1 kV 的电网平均终端供电，发电、输配电及已含损耗只计一次。其他地区或供电组合保留本行实测用电量，另配相符的供应流，未核实时身份留空。
 
-- 选定流：电力，交流电（低压，<1千伏终端供电） `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：按关联采集协议及第8节适用于本行的计算规则，得到每参考流的年度归属数量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -289,6 +305,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_endpoint_electricity)
+  - 上限：max(H_endpoint_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 endpoint_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定电话终端 (`telephone`)
 
@@ -370,9 +394,9 @@ sync_with: pcr.en-US.md
 
 ###### 低压交流电 (`platform_electricity`)
 
-实测业务平台及可归属支撑用电，制冷附加用电仅计一次；采用 calc_energy。
+实测业务平台及可归属支撑用电，制冷附加用电仅计一次；采用 calc_energy。 此 UUID 仅适用于中国（CN）低于 1 kV 的电网平均终端供电，发电、输配电及已含损耗只计一次。其他地区或供电组合保留本行实测用电量，另配相符的供应流，未核实时身份留空。
 
-- 选定流：电力，交流电（低压，<1千伏终端供电） `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：按关联采集协议及第8节适用于本行的计算规则，得到每参考流的年度归属数量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -382,6 +406,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_platform_electricity)
+  - 上限：max(H_platform_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 platform_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电信应用服务器 (`voice_server`)
 
@@ -463,7 +495,7 @@ sync_with: pcr.en-US.md
 
 ###### 柴油 (`backup_diesel`)
 
-实测备用发电机燃料消耗量，不以采购量替代；采用 calc_maintenance；仅柴油发电站点适用。
+仅适用于柴油备用发电站点。按 calc_maintenance 核对库存变动和已记负担，供应行计入实际发电机进料与燃前损失。燃烧核算只采用实测或经核对的实际进料。
 
 - 选定流：柴油
 - 流属性/单位：质量 / kg
@@ -475,6 +507,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -500,6 +540,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_discarded_phone)
+  - 上限：max(H_discarded_phone)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 discarded_phone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废铅酸蓄电池 (`discarded_battery`)
 
@@ -515,12 +563,20 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_discarded_battery)
+  - 上限：max(H_discarded_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 discarded_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
 ###### 化石二氧化碳，排入空气 (`diesel_co2`)
 
-由实测发电机柴油消耗量及有凭据的燃料含碳量和氧化率计算，或采用烟气实测质量；采用 calc_combustion。
+由发电机实际进料及有据的化石碳含量和氧化率计算，或采用实测净化石 CO2 排放量；采用 calc_combustion。
 
 - 选定流：化石二氧化碳，排入空气
 - 流属性/单位：质量 / kg
@@ -532,6 +588,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_co2)
+  - 上限：max(H_diesel_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -551,7 +615,7 @@ sync_with: pcr.en-US.md
 | `cp_energy` | fixed_network; customer_equipment; service_delivery | 电力 | 电表及设备测量 | 电表标识；电量；时段；电压；设备模式；站点附加能耗；业务份额 | 读取校准总表/分表；代表性终端功率记录覆盖活跃及待机模式；核对电表层级 | kWh | 分时读数、月总量 | 完整观测年度及所披露代表性抽样 | 所声明业务群体全部自有/租赁网络站点及端点 | 每参考流 | 原始日志、校准、核对、供应商范围及缺口台账 |
 | `cp_assets` | fixed_network; customer_equipment; service_delivery | 设备及外线设施 | 资产台账及供应商记录 | 资产标识/型号；安装数量/长度；供应商边界；使用寿命；使用日期；翻新；业务份额 | 核对工程清单和在役资产台账；核实实测尺寸、具体配置、实际退役及制造商资料 | item; m; year | 年度存量及事件更新 | 完整观测年度及所披露代表性抽样 | 所声明业务群体全部自有/租赁网络站点及端点 | 每参考流 | 原始日志、校准、核对、供应商范围及缺口台账 |
 | `cp_supplier` | fixed_network; service_delivery | 租赁接入及终接 | 供应商活动及边界记录 | 供应商；网段；电路日；分钟；目的地；所含生命周期阶段；业务份额 | 核对合同、流量结算及供应商原始清单；每个网段映射一次 | circuit-year; min | 每月 | 完整观测年度及所披露代表性抽样 | 所声明业务群体全部自有/租赁网络站点及端点 | 每参考流 | 原始日志、校准、核对、供应商范围及缺口台账 |
-| `cp_maintenance` | maintenance_end_of_life | 支撑运输、柴油及废物 | 工单、库存平衡及废物联单 | 工单号；路线车辆里程；柴油期初/购入/期末库存；废物质量/化学体系；处理；燃料含碳量；氧化率；份额 | 核对工单、里程表、发电机计量及签字废物转移记录；核实燃料证明或实测排放 | vehicle-km; kg | 逐事件、年度核对 | 完整观测年度及所披露代表性抽样 | 所声明业务群体全部自有/租赁网络站点及端点 | 每参考流 | 原始日志、校准、核对、供应商范围及缺口台账 |
+| `cp_maintenance` | maintenance_end_of_life | 支撑运输、柴油及废物 | 工单、库存平衡及废物联单 | 工单号；路线车辆里程；柴油期初/购入/期末库存；废物质量/化学体系；处理；燃料含碳量；氧化率；份额 分批燃料碳源与碳含量、各来源氧化及捕集量、净排放测量边界、净排放中化石份额及依据。 各燃料批次期初期末、外部收发、燃烧设备进料表、燃前泄漏和报废的实测质量及去向、已记供应负担。 | 核对工单、里程表、发电机计量及签字废物转移记录；核实燃料证明或实测排放 按来源核对各股净排放与同边界总量。  逐批核对进料和燃前损失，分别归属责任服务后再归一化。 | vehicle-km; kg | 逐事件、年度核对 | 完整观测年度及所披露代表性抽样 | 所声明业务群体全部自有/租赁网络站点及端点 | 每参考流 | 原始日志、校准、核对、供应商范围及缺口台账 |
 
 ### 计算规则
 
@@ -561,8 +625,9 @@ sync_with: pcr.en-US.md
 | `calc_energy` | network_electricity; endpoint_electricity; platform_electricity | 每参考流电量 = Σ(分时实测电量 × 可归属业务份额) / D。抽样设备按观测模式小时积分实测功率，并按有证据的端点群体外推，记录抽样不确定性。 | cp_energy; cp_service | 每参考流千瓦时 | `itu-l1410-2024` |
 | `calc_assets` | copper_cable; fibre_cable; access_switch; ip_router; telephone; ont; voice_server; coax_cable; cable_headend; optical_line_terminal; fixed_radio_node; backup_battery; cable_modem; fixed_wireless_terminal | 每参考流资产投入 = Σ(在役物理数量 × 观测服务时长 / 有证据的物理寿命 × 可归属份额) / D。采用相同时长单位；不将资产费用换算为物理数量。寿命及供应商制造/寿命终结边界为必需记录，不采用PCR默认值。 | cp_assets; cp_service | 每参考流个或米 | `itu-l1410-2024` |
 | `calc_supplier` | local_loop; termination | 每参考流供应商投入 = 可归属电路年或特定目的地终接分钟 / D；确保供应商和本地清单的网段与阶段互不重叠。 | cp_supplier; cp_service | 每参考流供应商单位 | `itu-l1410-2024` |
-| `calc_maintenance` | maintenance_transport; backup_diesel; discarded_phone; discarded_battery | 对每个独立交换，每参考流数量 = Σ(实际年度交换 × 可归属份额) / D。柴油消耗 = 期初库存 + 收入 - 期末库存 - 有凭据转出；按所选群组/寿命方法核对资本退役。 | cp_maintenance; cp_service | 每参考流物理量 | `itu-l1410-2024` |
-| `calc_combustion` | diesel_co2 | 每参考流化石二氧化碳 = 可归属柴油千克 × 有凭据化石碳质量分数 × 有凭据氧化率 × 44/12 / D，或实测可归属烟气二氧化碳 / D。44/12比例是本PCR依据二氧化碳(44)与碳(12)名义摩尔质量作出的碳质量平衡推导，不是ITU排放因子。保留碳来源、生物碳份额及缺失污染物缺口；不提供默认燃料数值因子。 | cp_maintenance; cp_service | 每参考流千克化石二氧化碳 |  |
+| `calc_maintenance` | maintenance_transport; backup_diesel; discarded_phone; discarded_battery | 对每个独立交换，每参考流数量 = Σ(实际年度交换 × 可归属份额) / D。柴油消耗 = 期初库存 + 收入 - 期末库存 - 有凭据转出减燃前泄漏和报废量；按所选群组/寿命方法核对资本退役。 各项按同一批次和质量基准互斥记录。燃烧因子仅适用于实际进入燃烧设备的燃料，按仪表核对。供应量含进料及燃前损失，已记供应负担不再计入。按实际去向另记泄漏或废物。实测排放与因子法择一。  对 backup_diesel，将归属后的进料与归属后的燃前损失相加，再除以 D 一次。燃烧基数排除燃前损失。 | cp_maintenance; cp_service | 每参考流物理量 | `itu-l1410-2024` |
+| `calc_combustion` | diesel_co2 | 每参考流化石二氧化碳 = 可归属柴油进料千克 × 有凭据化石碳质量分数 × 有凭据氧化率 × 44/12 / D，或实测可归属净化石二氧化碳 / D。44/12比例是本PCR依据二氧化碳(44)与碳(12)名义摩尔质量作出的碳质量平衡推导，不是ITU排放因子。保留碳来源、生物碳份额及缺失污染物缺口；不提供默认燃料数值因子。 化石 CO2 行仅接收化石源净排放。按来源核算实际氧化为 CO2 的化石碳，折算后仅扣一次同源捕集量。实测量或因子已限定化石净排放时直接采用。对混合净烟气，以净 CO2 总质量乘有证据的净排放化石份额（0 至 1），生物源另列。不得直接套用燃料混配比、再次扣除捕集或重复分配。 | cp_maintenance; cp_service | 每参考流千克化石二氧化碳 |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 
@@ -579,6 +644,8 @@ sync_with: pcr.en-US.md
 | `validate_function` | fixed_service | 要求全部参考限定信息及一个参考输出。D及所声明观测年度的实际天数必须有限且严格为正。拒绝固定电话、独立互联网、移动业务或专线的范围混合；仅功能及公用电话画像须分别声明。 | `unsd-cpc3-2025`; `itu-l1410-2024` |
 | `validate_accounts` | 清单及分配 | 要求一致的每参考流分母、有限非负的物理量、可追溯转换单位，以及每个共享资源在[0,1]范围且总和为一的有限份额。所有除数，包括D、物理寿命、观测年度天数及各项分配权重总和，必须有限且严格为正。数量缺失或非有限、分配证据缺失、寿命或除数为零/非正时，必须校验失败或明确保留待审；不得代入默认值或报告通过。核对网段及资本/废物核算；缺数据不得编码为实测零。 | `itu-l1410-2024` |
 | `validate_completion` | 数据包 | 要求原始活动证据、供应商边界及已披露生命周期/身份缺口。机械PCR检查不代表科学审批、数值合理性、完整TIDAS模式验证或不同业务画像之间可比较。 | `itu-l1410-2024` |
+| verify_fossil_origin | diesel_co2 | 缺少化石来源证据时将化石 CO2 数量标为未解决，不得把未分源总量全部记为化石排放。 | `itu-l1410-2024` |
+| verify_fuel_draw | backup_diesel | 不得将库存差额直接当作燃烧量。核对燃料供应、设备进料和燃前损失，差额未解释时保留缺口。 | `itu-l1410-2024` |
 
 ## 10. 发布数据集画像
 

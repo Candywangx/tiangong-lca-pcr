@@ -110,6 +110,14 @@ This row processing_electricity shall execute calc_electricity and calc_total th
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_processing_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_processing_electricity)
+  - Upper: max(H_processing_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for processing_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer, complete system (`processing_desktop`)
 
@@ -267,6 +275,14 @@ Conditional actual supplied deionized water for bath mixing or washing; tap wate
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_deionized_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_deionized_water)
+  - Upper: max(H_deionized_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for deionized_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Silver-halide photographic paper, unexposed (`photo_paper`)
 
@@ -335,6 +351,14 @@ Mandatory stock calculation linkage: this row sleeve shall execute calc_stock an
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sleeve`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sleeve)
+  - Upper: max(H_sleeve)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sleeve
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -354,6 +378,14 @@ Completed reference service, not one kilogram of photographs.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_completed_order`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -371,6 +403,14 @@ Gross newly waste-designated fixer; silver component mass is not gross solution 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spent_fixer`
 - Sources: `epa-photo-1999`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_fixer)
+  - Upper: max(H_spent_fixer)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_fixer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent hydroquinone developer solution (`spent_developer`)
 
@@ -386,6 +426,14 @@ Gross actual developer waste, kept separate from fixer; chemistry-specific downs
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spent_developer`
 - Sources: `epa-photo-1999`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_developer)
+  - Upper: max(H_spent_developer)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_developer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Silver-bearing photographic wash wastewater (`wash_effluent`)
 
@@ -401,6 +449,14 @@ Gross waterwash wastewater; neither retained custody nor automatic direct receiv
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wash_effluent`
 - Sources: `epa-photo-1999`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wash_effluent)
+  - Upper: max(H_wash_effluent)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wash_effluent
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded processed silver-halide photographic paper (`printed_waste`)
 
@@ -416,6 +472,14 @@ Measured gross discarded photographic paper, separate from unprinted substrate a
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_printed_waste`
 - Sources: `epa-photo-1999`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_printed_waste)
+  - Upper: max(H_printed_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for printed_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -433,6 +497,14 @@ Conditional measured direct release at an actual freshwater boundary; sewer tran
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_silver_discharge`
 - Sources: `epa-photo-1999`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_silver_discharge)
+  - Upper: max(H_silver_discharge)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for silver_discharge
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Finite internal corrective processing and reporting (`followup`)
 
@@ -459,6 +531,14 @@ This row followup_electricity shall execute calc_electricity and calc_total thro
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_followup_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer, complete system (`followup_desktop`)
 
@@ -500,6 +580,14 @@ Conditional operator batch electrowinning: measured fixer input through pumping 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrolytic_treatment`
 - Sources: `epa-photo-1999`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electrolytic_treatment)
+  - Upper: max(H_electrolytic_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for electrolytic_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Iron displacement silver recovery from spent thiosulfate fixer (`iron_treatment`)
 
@@ -567,6 +655,7 @@ Conditional actual steel-wool cartridge displacement: fixer inlet through iron-c
 | calc_electricity | processing_electricity; followup_electricity | kWh=W*h/1000 if integrated; MJ=kWh*3.6; q_native=MJ*driver_A/driver_total; retain native cohort MJ then calc_total once. | W; h; measured kWh; driver_A; all beneficiary drivers and units; driver_total; failed/idle/rework responsibility; current cohort ID; original Q; supplier S and inclusions; supplier geography and time | native cohort MJ | `ghg-product-2011` |
 | calc_events | finite internal event register | Every finite internal correction/report event is a nonexchange register owned by its performing process, with contract deadline, original cohort ID/Q, forecast and actual versions, matched pending scope, resource protocol intervals and unique incremental settlement key. Actual completion replaces the matching remaining forecast once; cumulative completion never replaces remaining forecast while prior actuals remain. Electricity, actual hardware, hosting and network each need included/absent/finalized/gap evidence; no new purchase is not absence. Pending obligations remain visible, never discounted by equipment lifetime. | event ID; original cohort ID; original Q; deadline; forecast version; actual version; segment; matching pending scope; completed incremental quantity; pending quantity; performing resource protocols; unique key | actual increments and remaining duty | `ghg-product-2011` |
 | calc_silver | silver_discharge | q_direct=concentration*matched discharge volume with explicit conversion and cohort share; measured species/compartment only; supplier calls=0. | concentration and unit; discharge volume and unit; species mapping; sampling and discharge time; freshwater boundary; cohort share; original cohort ID; original Q | direct silver mass | `epa-photo-1999` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -138,6 +138,14 @@ Conditional outsourced investigation with a defined specimen count, preparation,
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_external_test`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_external_test)
+  - Upper: max(H_external_test)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for external_test
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -173,6 +181,14 @@ Independent engineering policy/regulatory analysis, audits, computational reason
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_office_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_power)
+  - Upper: max(H_office_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Internal investigation electricity (`lab_power`)
 
@@ -190,6 +206,14 @@ Actual laboratory preparation, loading, microscopy and site instrument charging;
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lab_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lab_power)
+  - Upper: max(H_lab_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for lab_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Printed engineering evidence (`paper`)
 
@@ -209,6 +233,14 @@ Conditional printing; woodfree identifies chemical-pulp-based paper, not an assu
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper)
+  - Upper: max(H_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Analytical desktop computer manufacture share (`desktop`)
 
@@ -226,6 +258,14 @@ Conditional reusable asset of the actual configuration: CPU, memory, local stora
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_desktop`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_desktop)
+  - Upper: max(H_desktop)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for desktop
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Internal loading apparatus manufacture share (`test_machine`)
 
@@ -304,6 +344,14 @@ Actual paper waste generation, storage, dispatch, receipt and completion are sep
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Generation: Waste carbon-steel test specimen (`steel_waste`)
 
@@ -321,6 +369,14 @@ Actual discarded specimens and offcuts; retained failure evidence and returned c
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steel_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steel_waste)
+  - Upper: max(H_steel_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for steel_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Generation: Waste propan-2-ol cleaning liquid (`ipa_waste`)
 
@@ -338,6 +394,14 @@ Actual segregated spent solvent, with composition and hazard evidence. Waste out
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ipa_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ipa_waste)
+  - Upper: max(H_ipa_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ipa_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -388,6 +452,14 @@ One documented functionally specified accepted commission, including its finite 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_advice_output`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -415,6 +487,14 @@ Actual internal clarification, correction or evidence retention work required by
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_follow_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_follow_power)
+  - Upper: max(H_follow_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for follow_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -450,6 +530,14 @@ Conditional actual distillation from accepted compatible feed through recovered 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ipa_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ipa_treatment)
+  - Upper: max(H_ipa_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ipa_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Completed steel_treatment (`steel_treatment`)
 
@@ -467,6 +555,14 @@ Conditional evidenced electric-arc route from compatible scrap preparation throu
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steel_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steel_treatment)
+  - Upper: max(H_steel_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for steel_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Completed paper_treatment (`paper_treatment`)
 
@@ -484,6 +580,14 @@ Conditional actual hydrapulping with screening from compatible feed through reco
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_treatment)
+  - Upper: max(H_paper_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -549,6 +653,7 @@ Raw collection records retain unnormalized totals for each original cohort. The 
 | calc_stock | all inventory rows | Reconcile opening physical + new + recovered = consumed + irreversible loss + return out + closing; paired internal transfers cancel. Preserve manufacture stage states and carried vector separately using alloc_stock_waste. Unknown physical fate is an explicit gap. | Weighed stock and chemical/custody compartments; manufacture histories | Consumed/lost eligible portions, retained portions and fate gaps | ghg-product-2011 |
 | calc_waste | all inventory rows | Opening waste + generated = closing stored + actual completed + physically transferred onward not yet completed, with compatible custody stages and no duplicate intermediate transfers. Retain original generating Q for each lot, including old waste. Match scenarios/actuals once; declare recovered outputs, residues, emissions and unverified downstream routes. | Lot masses; dates; operator completion; original Q; matched versions | Actual completed compatible treatment input and pending status | ghg-product-2011 |
 | calc_expand | all inventory rows | For eligible upstream product/service inputs only: attributed q_native/S × full supplier vector, with finite compatible S>0; then divide cohort total environmental vector and native exchanges by original Q exactly once. Carried vector posts directly once/Q. Do not treat native, S and environmental vector as interchangeable; output exactly 1. Direct elementary/waste outputs make no supplier calls. | Attributed native quantities; supplier scope and S; carried vector; Q | Expanded environmental vector and separately preserved native inventory per reference flow | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 
 

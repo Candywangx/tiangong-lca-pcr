@@ -111,6 +111,14 @@ GHG《产品生命周期核算与报告标准》2011支持服务规模、持续�
 - 证据类型：`collected_record`
 - 采集协议：`cp_delivery_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_delivery_power)
+  - 上限：max(H_delivery_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 delivery_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -122,7 +130,7 @@ GHG《产品生命周期核算与报告标准》2011支持服务规模、持续�
 
 - 选定流：已完成其他广告服务
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345`; 物品数量单位组 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
-- 数量规则：1 件
+- 数量规则：1 Item(s)
 - 数值来源模式：`fixed_value`
 - 适用范围：`site_specific`
 - 归一化基准：每参考流
@@ -130,6 +138,14 @@ GHG《产品生命周期核算与报告标准》2011支持服务规模、持续�
 - 证据类型：`collected_record`
 - 采集协议：`cp_output`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：样品及广告材料准备 (`materials`)
 
@@ -151,6 +167,14 @@ GHG《产品生命周期核算与报告标准》2011支持服务规模、持续�
 - 证据类型：`collected_record`
 - 采集协议：`cp_coffee`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_coffee_sample)
+  - 上限：max(H_coffee_sample)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 coffee_sample
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未印刷单层低密度聚乙烯袋 (`ldpe_pouch`)
 
@@ -166,6 +190,14 @@ GHG《产品生命周期核算与报告标准》2011支持服务规模、持续�
 - 证据类型：`collected_record`
 - 采集协议：`cp_pouch`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ldpe_pouch)
+  - 上限：max(H_ldpe_pouch)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ldpe_pouch
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 化学浆基未涂布woodfree纸印刷传单 (`printed_leaflet`)
 
@@ -181,6 +213,14 @@ cp_leaflet采集成品传单净质量、等级及供应方印刷纳入范围。w
 - 证据类型：`collected_record`
 - 采集协议：`cp_leaflet`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_printed_leaflet)
+  - 上限：max(H_printed_leaflet)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 printed_leaflet
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：可复用设备责任 (`assets`)
 
@@ -217,6 +257,14 @@ cp_leaflet采集成品传单净质量、等级及供应方印刷纳入范围。w
 - 证据类型：`collected_record`
 - 采集协议：`cp_desktop`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_desktop_computer)
+  - 上限：max(H_desktop_computer)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 desktop_computer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：航空广告路线 (`aerial`)
 
@@ -242,6 +290,14 @@ cp_leaflet采集成品传单净质量、等级及供应方印刷纳入范围。w
 - 证据类型：`collected_record`
 - 采集协议：`cp_freight`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electric_van_freight)
+  - 上限：max(H_electric_van_freight)
+  - 单位：t*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 electric_van_freight
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：有限内部完成及报告 (`followup`)
 
@@ -263,6 +319,14 @@ cp_leaflet采集成品传单净质量、等级及供应方印刷纳入范围。w
 - 证据类型：`collected_record`
 - 采集协议：`cp_followup_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_power)
+  - 上限：max(H_followup_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：废物产生、保管及实际处理 (`waste`)
 
@@ -284,6 +348,14 @@ cp_leaflet采集成品传单净质量、等级及供应方印刷纳入范围。w
 - 证据类型：`collected_record`
 - 采集协议：`cp_paper_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_shredding)
+  - 上限：max(H_paper_shredding)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_shredding
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -303,6 +375,14 @@ cp_leaflet采集成品传单净质量、等级及供应方印刷纳入范围。w
 - 证据类型：`collected_record`
 - 采集协议：`cp_coffee_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_coffee_waste)
+  - 上限：max(H_coffee_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 coffee_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃未印刷单层LDPE袋 (`ldpe_waste`)
 
@@ -318,6 +398,14 @@ cp_ldpe_waste记录新指定为废物的空LDPE质量；识别污染，不以咖
 - 证据类型：`collected_record`
 - 采集协议：`cp_ldpe_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ldpe_waste)
+  - 上限：max(H_ldpe_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ldpe_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃化学浆基未涂布woodfree纸印刷传单 (`paper_waste`)
 
@@ -333,6 +421,14 @@ cp_paper_waste记录新丢弃传单质量。期初储存纸保留原产生Q，�
 - 证据类型：`collected_record`
 - 采集协议：`cp_paper_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -379,6 +475,7 @@ cp_paper_waste记录新丢弃传单质量。期初储存纸保留原产生Q，�
 | stock_account | coffee_sample, ldpe_pouch, printed_leaflet | 物理期末=期初+接收-递送-使用-退回-损失，各去向互斥；已使用或递送及不可逆未使用损失分别归属阶段原生制造或结转向量；已结算移动不新增制造。 | 物理期初; 接收; 递送; 使用; 退回; 损失; 制造模式历史; 原始Q | 物理库存及互斥制造责任 | ghg-product-2011 |
 | waste_custody | coffee_waste, ldpe_waste, paper_waste, paper_shredding | 现场期末=现场期初+产生-发运；在途期末=在途期初+发运-接收；处理方期末=处理方期初+接收-完成；其他转移另核；处理量为兼容实际已完成投入，不是产生或接收。 | 原始Q; 隔室期初; 新产生; 发运; 接收; 增量完成; 其他转移; 匹配情景版本 | 分别守恒保管账及仅一次实际处理投入 | ghg-product-2011 |
 | finite_event | followup_power | 保留先前实际量；按唯一键仅用增量完成替换匹配剩余预测；采用cp_followup_power及资产账实际d；未履行职责保留待履行。 | cp_event原ID; 原始Q; 截止期; 先前实际; 剩余预测; 增量实际; 资源协议; 唯一结算键 | 有版本的实际及待履行原始批次向量 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

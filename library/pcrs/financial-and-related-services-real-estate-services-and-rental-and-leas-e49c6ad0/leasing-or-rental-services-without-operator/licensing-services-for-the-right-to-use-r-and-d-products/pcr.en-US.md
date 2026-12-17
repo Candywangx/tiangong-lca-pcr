@@ -104,16 +104,24 @@ Acceptance counts delivery of the rights grant, not completion of every continui
 
 Only metered research, design, synthesis, prototyping, testing or cultivation causally belonging to the named original vintage. Distinguish original creation from current contracted development.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: cp_original_electricity retains measured native purchase x and compatible supplier R; route x_kr=x beta_kr before exactly one B_kr=(x_kr/R)V expansion. Original routes enter J_v only and use a_original remaining withdrawals; current-duty routes enter only their own ledgers. Normalize each disjoint final owned contribution by its own Q once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_original_electricity`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_original_electricity)
+  - Upper: max(H_original_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for original_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Ethanol, anhydrous (`ethanol`)
 
@@ -125,7 +133,7 @@ Only actual identified ethanol synthesis, extraction or cleaning reagent in a ma
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ethanol`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -140,7 +148,7 @@ Only weighed 304 sheet actually consumed or irreversibly lost in mechanical prot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -155,7 +163,7 @@ Only actual circuit/device research using an unprocessed wafer; retain measured 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_silicon`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -170,7 +178,7 @@ Only measured glucose in the recorded cultivation or biological pharmaceutical r
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glucose`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -185,7 +193,7 @@ Only weighed agar actually used in recorded artificial-variety culture; other sa
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_agar`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -200,10 +208,18 @@ Only measured laboratory make-up water; distinguish recirculation, discharge, re
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water)
+  - Upper: max(H_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrogen, liquid (`nitrogen`)
 
@@ -215,7 +231,7 @@ Only weighed liquid nitrogen for actual preservation of artificially developed v
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_nitrogen`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -234,10 +250,18 @@ Only weighed research solvent waste; retain ethanol/water/contaminant compositio
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ethanol_waste`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ethanol_waste)
+  - Upper: max(H_ethanol_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ethanol_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded agar plant-tissue culture (`culture_waste`)
 
@@ -249,10 +273,18 @@ Only actual cultivar research waste, retaining moisture, biomass, agar and biolo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_culture_waste`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_culture_waste)
+  - Upper: max(H_culture_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for culture_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Grant and accepted delivery (`grant`)
 
@@ -264,16 +296,24 @@ Only actual cultivar research waste, retaining moisture, biomass, agar and biolo
 
 Only actual entitlement, documentation transfer and acceptance jobs; count unsuccessful transfer energy in the numerator while failed grants do not enlarge Q.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: cp_grant_electricity retains measured native purchase x and compatible supplier R; route x_kr=x beta_kr before exactly one B_kr=(x_kr/R)V expansion. Original routes enter J_v only and use a_original remaining withdrawals; current-duty routes enter only their own ledgers. Normalize each disjoint final owned contribution by its own Q once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grant_electricity`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_grant_electricity)
+  - Upper: max(H_grant_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for grant_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated printing paper (`paper`)
 
@@ -285,7 +325,7 @@ Only measured printed technical documentation furnished under the grant; electro
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -304,10 +344,18 @@ Output Q counts accepted comparable licensing packages for the declared inventio
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_right_output`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Contractual support and preservation (`support`)
 
@@ -319,16 +367,24 @@ Output Q counts accepted comparable licensing packages for the declared inventio
 
 Only actual contract-owned training, test assistance, documentation updates, new release delivery or preservation monitoring. Future included duties remain separately scenario/pending through duty_end.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: cp_support_electricity retains measured native purchase x and compatible supplier R; route x_kr=x beta_kr before exactly one B_kr=(x_kr/R)V expansion. Original routes enter J_v only and use a_original remaining withdrawals; current-duty routes enter only their own ledgers. Normalize each disjoint final owned contribution by its own Q once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_electricity`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_electricity)
+  - Upper: max(H_support_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passenger transport by electric intercity rail (`rail`)
 
@@ -340,7 +396,7 @@ Only actual staff journeys for included technology training/support, using passe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rail`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -355,16 +411,24 @@ Only actual staff journeys for included technology training/support, using passe
 
 Only measured shared laboratory, office, preservation-room or IT electricity; subtract submeter scope overlap before allocation, not all departmental energy to licensing.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: cp_infra_electricity retains measured native purchase x and compatible supplier R; route x_kr=x beta_kr before exactly one B_kr=(x_kr/R)V expansion. Original routes enter J_v only and use a_original remaining withdrawals; current-duty routes enter only their own ledgers. Normalize each disjoint final owned contribution by its own Q once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_infra_electricity`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_infra_electricity)
+  - Upper: max(H_infra_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for infra_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Engineering workstation, specified configuration (`workstation`)
 
@@ -376,7 +440,7 @@ Only actual reusable configured workstation supporting design, documentation or 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_workstation`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -391,7 +455,7 @@ Only actual reusable centrifuge supporting formulation/cultivation research or a
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_centrifuge`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -406,7 +470,7 @@ Only an actual independently acquired reusable replacement rotor, with separate 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rotor`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -425,10 +489,18 @@ Only a verified R134a-containing preservation unit with evidenced species-specif
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_r134a`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a)
+  - Upper: max(H_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Characterized waste treatment and obligations (`treatment`)
 
@@ -446,7 +518,7 @@ Conditional named operator rectification stage for characterized compatible solv
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ethanol_recovery`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -461,7 +533,7 @@ Conditional validated operator steam deactivation stage for a characterized comp
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_culture_deactivation`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -476,7 +548,7 @@ Only a separately acquired durable fixed capacity obligation with its own native
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dedicated_capacity`
 - Sources: `un-cpc3-2025`; `wipo-stl-2015`
@@ -540,6 +612,7 @@ The source links on the cards establish category/function screening only. Their 
 | `c_stock` | Each material lot | For each identified uniform no-receipt sublot, q_open=q_use+q_loss+q_close; M_rem_open=M0-P_M; C_open=B0-P_B. m_use/loss=M_rem_open×q_use/loss/q_open and C_use/loss=C_open×q_use/loss/q_open. Add these new native-manufacture/vector posts once; m_close/C_close remain unposted. Record physical kg separately; use direct C releases without re-expanding physical q or m. A non-unit R_s is retained only for original acquisition/equivalence audit. Separate new receipts as new original-ledger sublots. | physical q_open/use/loss/close; M0; P_M; M_rem_open; B0; P_B; C_open; original R_s; uniformity; Q | stock closure and one-time released vector |  |
 | `c_waste` | Each waste lot and duty | Opening stored+generated=dispatched+closing stored; operator opening+received=completed named stage+pending+documented transfer. Stage completion is not terminal fate. Preserve old Q, replace matched scenario or post delta once; retain every future duty event. | lot; composition; custody/stage receipts; event/version; scenario/actual; Q | completed/pending/future custody and burden |  |
 | `c_nonco2` | R134a and any other species | For a verified R134a-containing preservation unit, record opening/closing charge, actual additions, charged-equipment gas in/out, recovery, other evidenced non-air exits/transformation and independent species-specific air-release evidence in one matched interval. Candidate difference = opening charge + additions + charged-equipment in - closing charge - recovery - charged-equipment out - other evidenced non-air exits/transformation. It is not automatically an air emission. Use a residual air estimate only if the complete boundary and all competing fates are evidenced, species-specific leak records support it and uncertainty is reconciled. Otherwise retain the discrepancy as manual_review; do not put it in r134a or assume zero. Pair internal stock/charge/recovery transfers and keep stock/recovery air releases disjoint from installed-equipment releases. Other species need their own measured/model basis, species, compartment and uncertainty; no substitution of CO2 mass or GWP for native mass. | species-specific charge/leak/recovery | kg specific emission |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

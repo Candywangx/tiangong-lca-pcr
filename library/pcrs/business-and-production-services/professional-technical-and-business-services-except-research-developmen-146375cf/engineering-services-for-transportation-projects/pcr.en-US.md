@@ -107,6 +107,14 @@ Actual engineering office or simulation electricity
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_design_electricity`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_design_electricity)
+  - Upper: max(H_design_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for design_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### District hot-water heat delivered at customer heat exchanger (`hot_water_heat`)
 
@@ -121,6 +129,14 @@ Actual purchased district hot-water supply
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_hot_water_heat`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hot_water_heat)
+  - Upper: max(H_hot_water_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for hot_water_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated woodfree chemical-pulp-based drawing paper (`drawing_paper`)
 
@@ -137,6 +153,14 @@ Actual printed or plotted delivery; woodfree does not establish a composition fr
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_drawing_paper`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_drawing_paper)
+  - Upper: max(H_drawing_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for drawing_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop workstation, configured tower including internal components (`desktop_manufacture`)
 
@@ -165,6 +189,14 @@ Actual railway alignment subcontract; other specialties need distinct specific c
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_subcontract_engineering`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_subcontract_engineering)
+  - Upper: max(H_subcontract_engineering)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for subcontract_engineering
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -185,6 +217,14 @@ Fixed reference output = 1; Q is the finite positive count of compatible accepte
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_accepted_service`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -201,6 +241,14 @@ Actual clean paper offcuts; other paper coatings or contaminants need exact card
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_paper_waste`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Actual site visits and measurement (`p_visit`)
 
@@ -269,6 +317,14 @@ Actual engineering test/commissioning electricity
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_test_electricity`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_test_electricity)
+  - Upper: max(H_test_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for test_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Deionized water supplied for laboratory specimen conditioning (`test_water`)
 
@@ -285,6 +341,14 @@ Actual deionized-water test conditioning; no assumed grade for all projects
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_test_water`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_test_water)
+  - Upper: max(H_test_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for test_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Unreinforced hardened concrete compression-test specimen (`concrete_specimen`)
 
@@ -313,6 +377,14 @@ Actual EN590-fuelled engineering test generator; no client lifetime fuel
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_diesel`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Road freight transport by diesel heavy goods vehicle (`waste_haul`)
 
@@ -327,6 +399,14 @@ Actual concrete waste dispatch outside site
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste_haul`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_haul)
+  - Upper: max(H_waste_haul)
+  - Unit: t*km
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_haul
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Jaw-crushing and screening treatment of clean nonhazardous concrete waste (`concrete_treatment`)
 
@@ -341,6 +421,14 @@ Only clean nonhazardous concrete; contaminated material and downstream residues 
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_concrete_treatment`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_concrete_treatment)
+  - Upper: max(H_concrete_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for concrete_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -359,6 +447,14 @@ Actual concrete specimen waste
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_concrete_waste`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_concrete_waste)
+  - Upper: max(H_concrete_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for concrete_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -377,6 +473,14 @@ Actual generator fossil CO2
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_generator_co2`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_generator_co2)
+  - Upper: max(H_generator_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for generator_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrogen oxides, expressed as NO2, to air (`generator_nox`)
 
@@ -391,6 +495,14 @@ Actual generator NOx; other measured species need separate cards
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_generator_nox`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_generator_nox)
+  - Upper: max(H_generator_nox)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for generator_nox
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Finite original-cohort follow-up duties (`p_followup`)
 
@@ -411,6 +523,14 @@ Actual finite contractual correction or handover duty
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_followup_electricity`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -459,6 +579,7 @@ Actual finite contractual correction or handover duty
 | c_stock | Paper and specimen stock | Revise only evidenced remaining capacity and future use while conserving remaining native/vector burden; never rewrite original N0/C0 or finalized allocations. A valid d=0 state has zero draw without division and leaves R, V, C and finalized history unchanged, including C=0 with remaining burden; no revision or retirement is required solely because no use occurs. Only positive use requires C>0, with an evidenced prospective capacity revision before positive use if current capacity is zero; actual retirement settles the residual independently. Retired residual and unused irreversible stock loss go to evidenced responsible output cohorts or remain gaps. Opening physical stock is N0 less historical physical consumption/loss, not less merely finalized manufacture. Carried manufacture is posted directly once on its actual draw/loss; already-finalized manufacture has zero new calls while physical/waste movements still reconcile. | Opening physical and posting ledgers; purchases; physical use/loss; closing; final responsibility | Reconciled stock and environmental postings |  |
 | c_treatment | Waste treatment and follow-up | Distinguish generation, opening storage, dispatch, receipt and actual completed treatment by original generating lot/cohort/Q. Treat historical stored waste using its original Q. Current-period treatment never inherits a durable asset lifetime fraction. Pending work and forecast routes remain separate versioned scenarios; matched actual replaces forecast once or posts a reconciled delta. Finite follow-up duties use an event register linked to actual performing resources; they are not lifetime waste obligations or exchange rows. | Original Q; generation; custody; completion; scenario/actual versions; actual resources | Actual, pending and scenario results separately |  |
 | c_emissions | Generator CO2 and NOx | CO2_kg=fuel_kg*fossil_C_fraction*measured_CO2_oxidation_fraction*44/12, with carbon fates reconciled. NOx_kg=sum(dry_NO2_equivalent_mg_per_Nm3*compatible_dry_Nm3_per_h*hours)/1000000. Use measured species and matching conditions; no universal factors. Each direct output has zero supplier calls. | Measured fuel carbon and fates; species-specific concentration/flow/time | Separate species kg/Q with compartments |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Synthetic balance checks (illustration, not default data)
 

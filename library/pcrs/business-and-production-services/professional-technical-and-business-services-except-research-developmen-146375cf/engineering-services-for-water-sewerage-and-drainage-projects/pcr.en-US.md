@@ -105,6 +105,14 @@ Meter design/model runs, office lighting and actual internal follow-up separatel
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_office_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_electricity)
+  - Upper: max(H_office_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Reusable workstation manufacture (`workstation`)
 
@@ -141,6 +149,14 @@ Weigh actual paper consumed and irreversible loss using stock_ledger; chemical-p
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper)
+  - Upper: max(H_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased specialist assignment (`specialist`)
 
@@ -156,6 +172,14 @@ Record one actually purchased bounded review unit with supplier S and scope; no 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_specialist`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_specialist)
+  - Upper: max(H_specialist)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for specialist
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -191,6 +215,14 @@ Include actual survey, hydraulic rig, pump test or commissioning electricity onl
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_field_electricity)
+  - Upper: max(H_field_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for field_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Reusable pressure logger manufacture (`logger`)
 
@@ -208,6 +240,14 @@ Apply asset_ledger to the original logger assembly stage. Distinguish rental-inc
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_logger`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_logger)
+  - Upper: max(H_logger)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for logger
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Actual field journey (`rail`)
 
@@ -223,6 +263,14 @@ Actual contracted survey/test/review journeys only; use measured travelled passe
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rail`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_rail)
+  - Upper: max(H_rail)
+  - Unit: passenger-km
+  - Basis: Per reference flow, independently screened by qa_matched_records for rail
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Supplied test water (`pilot_water`)
 
@@ -238,6 +286,14 @@ Only when this supplied grade actually enters a contracted hydraulic/tracer/pilo
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pilot_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pilot_water)
+  - Upper: max(H_pilot_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for pilot_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional tracer salt (`sodium_chloride`)
 
@@ -270,6 +326,14 @@ Only actual destructively tested coupon mass; use stock_ledger and supplier incl
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pe_coupon`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pe_coupon)
+  - Upper: max(H_pe_coupon)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pe_coupon
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Conditional completed brine treatment (`brine_treatment`)
 
@@ -287,6 +351,14 @@ Only operator-evidenced compatible brine: entry accepted aqueous NaCl brine; the
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_brine_treatment)
+  - Upper: max(H_brine_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for brine_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -312,6 +384,14 @@ Measured gross mixture generated, retaining original generating Q through storag
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_brine)
+  - Upper: max(H_brine)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for brine
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -337,6 +417,14 @@ Actual delivery review or finite contractual correction energy linked to origina
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_followup_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -360,6 +448,14 @@ Actual delivery review or finite contractual correction energy linked to origina
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_engineering_output`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -405,6 +501,7 @@ Actual delivery review or finite contractual correction energy linked to origina
 | stock_ledger | paper; sodium_chloride; pe_coupon | Apply allocation_stock using measured physical portions and original manufacture histories; do not expand finalized/carried movements. | opening; receipts; use; loss; closing; stage histories | Eligible native manufacture and separately posted carried vector | ghg-product-2011 |
 | treatment_register | brine; brine_treatment | Generated waste retains original generating cohort and Q. Reconcile generated/stored/dispatched/received/completed quantities and chemistry. Receipt is not completion. Current treatment uses actual completed-input scope; historical stored waste may be treated with historical Q. Pending/scenario records are separate; actual versions replace matched scenario portions or post one versioned delta, never both. Operational treatment does not acquire an asset lifetime share or generic durable obligation. | original Q; batch; chemistry; custody; completion; S; versions | Once-only actual treatment and explicit pending scope | ghg-product-2011 |
 | event_register | followup_electricity | A nonexchange event register binds finite actual contractual review/test/correction duty to original cohort/Q and actual performing resource rows/protocols. Record pending scope and actual/scenario versions; settle by replacement or one delta. No manufactured purchased support sessions. | event; original Q; duty; performing rows; versions | Bound actual resources and unresolved pending duties | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

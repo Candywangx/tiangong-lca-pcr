@@ -109,6 +109,14 @@ This row must execute original calculation rules `calc_power`, `calc_total` unde
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_power`
 - Sources: ghg-product-2011; gsf-sci-1-1-0
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity)
+  - Upper: max(H_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer manufacture draw (`desktop`)
 
@@ -187,6 +195,14 @@ Consumed carried-paper linkage for this row: execute the complete calc_stock car
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper)
+  - Upper: max(H_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -256,6 +272,14 @@ This row must execute original calculation rules `calc_custody`, `calc_total` un
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_shredding`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_shredding)
+  - Upper: max(H_paper_shredding)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_shredding
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -279,6 +303,14 @@ This row must execute original calculation rules `calc_custody` under owned prot
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_unprinted_paper_waste)
+  - Upper: max(H_unprinted_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for unprinted_paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -316,6 +348,7 @@ This row must execute original calculation rules `calc_custody` under owned prot
 | calc_custody | waste compartments | onsite_close=onsite_open+generation-dispatch+adj_onsite; transit_close=transit_open+dispatch-receipt+adj_transit; operator_close=operator_open+receipt-completion+adj_operator. Record measured signed adjustments separately; paired internal transfers cancel, external unknown fates remain gaps. | onsite_open; transit_open; operator_open; generation; dispatch; receipt; completion; adj_onsite; adj_transit; adj_operator; original_cohort_ID; original_Q | Separate nonnegative custody kg and actual completed kg | ghg-product-2011 |
 | calc_total | cohort environmental result | B=sum(q_native_j/S_j × E_supplier_j)+B_direct+B_carried+B_prior; result=B/Q. S_j finite positive and compatible; Q finite positive. q_native_j excludes outputs, carried vectors, finalized manufacture and scenario duties. | q_native_j; S_j; E_supplier_j; B_direct; B_carried; B_prior; Q; cohort_ID; settlement_keys | Environmental vector per 1 reference flow | ghg-product-2011 |
 | calc_followup | finite internal events | Keep actual resources and pending resource forecast separate. Incremental actual completion replaces only matching pending scope; no cumulative actual total is inserted again after partial completion. Preserve original event/cohort/Q and unique key. | event_ID; original_cohort_ID; original_Q; deadline; resource_rows; actual_intervals; version; matched_forecast; pending_scope; completion; settlement_key | Actual-only contribution and separate pending scope | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

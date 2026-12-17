@@ -111,7 +111,7 @@ dry enclosed configuration.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ghg-product-2011`
@@ -126,7 +126,7 @@ powered refrigeration configuration; complete original unit includes box and ini
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ec-reefer-2020`
@@ -141,7 +141,7 @@ matching tank material, capacity, pressure, cargo compatibility and lining; othe
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ghg-product-2011`
@@ -156,7 +156,7 @@ open-top configuration.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ghg-product-2011`
@@ -171,7 +171,7 @@ flat-rack configuration.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ghg-product-2011`
@@ -186,7 +186,7 @@ dry-bulk configuration.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ghg-product-2011`
@@ -201,7 +201,7 @@ unpowered insulation; heated-only equipment is a separate explicit configuration
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ghg-product-2011`
@@ -216,7 +216,7 @@ actual multi-mode interchangeable container; eligibility and original configurat
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_asset`
 - Sources: `ghg-product-2011`
@@ -239,7 +239,7 @@ actual road repositioning, delivery or return leg; match supplier reference mass
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_logistics`
 - Sources: `ghg-product-2011`
@@ -254,7 +254,7 @@ actual rail leg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_logistics`
 - Sources: `ghg-product-2011`
@@ -269,7 +269,7 @@ actual sea leg; supplier mass/TEU-distance bases must be evidenced separately.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_logistics`
 - Sources: `ghg-product-2011`
@@ -284,7 +284,7 @@ actual lifting; do not add if contained in freight dataset.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_logistics`
 - Sources: `ghg-product-2011`
@@ -307,10 +307,18 @@ actual cleaning or test water, including tank changeover.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wash_water)
+  - Upper: max(H_wash_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wash_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sodium hydroxide (`detergent`)
 
@@ -322,7 +330,7 @@ only actual sodium hydroxide cleaning; strength and solution conversion measured
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
@@ -337,7 +345,7 @@ actual dry-box steel patch; exclude supplier-contained replacement components.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
@@ -352,7 +360,7 @@ actual EPDM gasket chemistry only; other elastomers need own cards.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ec-reefer-2020`
@@ -367,7 +375,7 @@ actual configuration-compatible new or remanufactured compressor, state and scop
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ec-reefer-2020`
@@ -382,7 +390,7 @@ actual whole replacement assembly; mutually exclusive with its contained compres
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ec-reefer-2020`
@@ -402,7 +410,7 @@ actual R134a chemistry only; other pure refrigerants and blends remain within ca
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
@@ -417,10 +425,18 @@ Conditional candidate only when the actual documented plant uses sulfuric-acid n
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wash_treat)
+  - Upper: max(H_wash_treat)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wash_treat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hazardous mineral-oil residue incineration service (`oil_treat`)
 
@@ -432,10 +448,18 @@ actual incineration of matching oil_residue with downstream ash coverage; other 
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_oil_treat)
+  - Upper: max(H_oil_treat)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for oil_treat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -451,10 +475,18 @@ Actual measured dispatched aqueous sodium-hydroxide washing wastewater; record w
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wash_waste)
+  - Upper: max(H_wash_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wash_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mineral-oil tank-cleaning residue (`oil_residue`)
 
@@ -466,10 +498,18 @@ only evidenced mineral-oil previous cargo; customer cargo product is outside, ac
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_oil_residue)
+  - Upper: max(H_oil_residue)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for oil_residue
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Attributable operation (`p_use`)
 
@@ -481,16 +521,24 @@ only evidenced mineral-oil previous cargo; customer cargo product is outside, ac
 
 actual refrigeration, heating, tests or auxiliary electric consumption; customer-supplied electricity remains included when attributable.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Collect actual native quantity; convert, then assign directly or allocate one disjoint shared pool to native B. Expand matching supplier vector once as(B/R)*V, then divide Q once.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ec-reefer-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity)
+  - Upper: max(H_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel fuel (`diesel`)
 
@@ -502,10 +550,18 @@ actual self-powered refrigeration genset use only; purchased operated transport 
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -521,10 +577,18 @@ measured net fossil CO2 exhaust or reconciled oxidized carbon calculation.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co2)
+  - Upper: max(H_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Methane, fossil (`methane`)
 
@@ -536,10 +600,18 @@ actual combustion methane.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_methane)
+  - Upper: max(H_methane)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for methane
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Carbon monoxide, fossil (`co`)
 
@@ -551,7 +623,7 @@ actual combustion carbon monoxide.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
@@ -566,7 +638,7 @@ actual combustion nitrogen oxides with species convention.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
@@ -581,10 +653,18 @@ actual PM2.5; do not substitute total particulate matter.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pm)
+  - Upper: max(H_pm)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pm
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane, air (`ref_air`)
 
@@ -596,7 +676,7 @@ Independently evidenced R134a air releases from all unused-cylinder/issued-unins
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_use`
 - Sources: `ghg-product-2011`
@@ -617,10 +697,18 @@ Conditional candidate only for documented electric-arc-furnace remelting of the 
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_scrap_treat)
+  - Upper: max(H_scrap_treat)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for scrap_treat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polyurethane foam hazardous-waste incineration service (`foam_treat`)
 
@@ -632,10 +720,18 @@ only actual appropriate incineration with blowing-agent destruction/residual cov
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_foam_treat)
+  - Upper: max(H_foam_treat)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for foam_treat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste electronic controller dismantling service (`controller_treat`)
 
@@ -647,10 +743,18 @@ actual matching electronic waste dismantling with downstream recovery/residue co
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_controller_treat)
+  - Upper: max(H_controller_treat)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for controller_treat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R134a refrigerant reclamation service (`ref_treat`)
 
@@ -662,7 +766,7 @@ actual reclamation only; actual destruction requires another specific card and r
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
@@ -681,10 +785,18 @@ actual measured dispatch; stainless tank scrap needs a separate steel-grade card
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_scrap)
+  - Upper: max(H_scrap)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for scrap
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polyurethane insulation foam waste (`foam`)
 
@@ -696,10 +808,18 @@ actual separated polyurethane insulation; blowing agent fate separately identifi
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_foam)
+  - Upper: max(H_foam)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for foam
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded refrigeration electronic controller (`controller_waste`)
 
@@ -711,10 +831,18 @@ actual electronic controller dispatch.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_controller_waste)
+  - Upper: max(H_controller_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for controller_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R134a for external treatment (`ref_waste`)
 
@@ -726,10 +854,18 @@ actual non-emitted R134a sent to licensed matching route; internal recovered reu
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ref_waste)
+  - Upper: max(H_ref_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ref_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Depot and administration (`p_admin`)
 
@@ -747,7 +883,7 @@ actual owned depot building original complete size and matching supplier scope; 
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_admin`
 - Sources: `ghg-product-2011`
@@ -756,16 +892,24 @@ actual owned depot building original complete size and matching supplier scope; 
 
 actual depot/administration electricity excluding p_use meters.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Collect actual native quantity; convert, then assign directly or allocate one disjoint shared pool to native B. Expand matching supplier vector once as(B/R)*V, then divide Q once.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_admin`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_power)
+  - Upper: max(H_office_power)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cloud computing service, virtual machine hour (`cloud`)
 
@@ -777,10 +921,18 @@ actual rental-administration cloud service with positive compatible supplier ref
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_admin`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud)
+  - Upper: max(H_cloud)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Road passenger transport service by bus (`travel`)
 
@@ -792,7 +944,7 @@ actual necessary incremental service inspection trip only; other actual modes ne
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_admin`
 - Sources: `ghg-product-2011`
@@ -811,10 +963,18 @@ reference output of one qualified container duty for24h, not a physical box sale
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per declared reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_p_admin`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -836,7 +996,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | cp_p_asset | p_asset | Container capital provision | Serial-linked actual activity and responsibility ledger | Original serial/configuration register, supplier reference/coverage, new/used provenance, N0, phase f/C, all phase driver dates and capacity, prior postings and life revisions | Read original contracts, serial-linked work orders, meters, scales, supplier invoices and treatment certificates; cross-check completeness and responsibility with operator/customer; retain unmeasured fields as gaps, no zero imputation. Mandatory derivation and reconciliation before delivery: Native conversion first; disjoint direct/shared assignment to B; apply stock/capital rules where relevant; expand products/actual treatment once, elementary B/Q only, dispatch ledger only. All protocols inherit calc rules. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | Item(s); s; kg; kWh; t km; lift; h; passenger km | Every event plus opening/closing reconciliation | Declared exact observation window and lifecycle phases; future estimates version-tagged | All assigned sites, customer operations and suppliers crossing this process boundary | per reference flow | Original timestamped records, calibration, supplier scope/reference and complete beneficiary/absence evidence; dispatch requires tickets, actual-treatment claims separately require completion proof |
 | cp_p_logistics | p_logistics | Delivery, return and repositioning | Serial-linked actual activity and responsibility ledger | Trip/event IDs, empty/loaded actual mass, measured distance, mode, lifts, operator scope, all beneficiaries and failed legs | Read original contracts, serial-linked work orders, meters, scales, supplier invoices and treatment certificates; cross-check completeness and responsibility with operator/customer; retain unmeasured fields as gaps, no zero imputation. Mandatory derivation and reconciliation before delivery: Native conversion first; disjoint direct/shared assignment to B; apply stock/capital rules where relevant; expand products/actual treatment once, elementary B/Q only, dispatch ledger only. All protocols inherit calc rules. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | Item(s); s; kg; kWh; t km; lift; h; passenger km | Every event plus opening/closing reconciliation | Declared exact observation window and lifecycle phases; future estimates version-tagged | All assigned sites, customer operations and suppliers crossing this process boundary | per reference flow | Original timestamped records, calibration, supplier scope/reference and complete beneficiary/absence evidence; dispatch requires tickets, actual-treatment claims separately require completion proof |
 | cp_p_service | p_service | Inspection, cleaning and repair | Serial-linked actual activity and responsibility ledger | Work order/lot IDs, previous cargo chemistry, wash water/chemical concentration, components/new-remanufactured state, unused/install/recovered R134a stocks and transfers, dispatch tickets, actual treated quantities R134a ledger-origin U/E/G, air-event/transfer IDs, paired mass/chemistry, gross issue/unused return/staged opening/closing, actual charge, U/E/G air and non-emitted dispatch/loss destination, prior-posted child mass, actual-treated vs pending mass; process-origin records retained even where cp_p_use owns air posting. For wash_treat record sulfuric-acid neutralization/separation route ID, wet influent kg, alkalinity/NaOH/contaminant assay, actual treated kg and sludge/effluent scope. | Read original contracts, serial-linked work orders, meters, scales, supplier invoices and treatment certificates; cross-check completeness and responsibility with operator/customer; retain unmeasured fields as gaps, no zero imputation. Mandatory derivation and reconciliation before delivery: Native conversion first; disjoint direct/shared assignment to B; apply stock/capital rules where relevant; expand products/actual treatment once, elementary B/Q only, dispatch ledger only. All protocols inherit calc rules. Apply stock_refrigerant paired balances; cp_p_use alone aggregates all responsible U/E/G air into ref_air, other protocols provide origin records without duplicate emission posting. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | Item(s); s; kg; kWh; t km; lift; h; passenger km | Every event plus opening/closing reconciliation | Declared exact observation window and lifecycle phases; future estimates version-tagged | All assigned sites, customer operations and suppliers crossing this process boundary | per reference flow | Original timestamped records, calibration, supplier scope/reference and complete beneficiary/absence evidence; dispatch requires tickets, actual-treatment claims separately require completion proof R134a paired origin/air evidence; wastewater actual route/assays and sludge/effluent completion coverage; pending routes explicitly unresolved. |
-| cp_p_use | p_use | Attributable operation | Serial-linked actual activity and responsibility ledger | Meter/asset IDs and timestamps, temperatures/tolerances/ambient/loading/door openings, kWh, fuel lot opening/receipts/returns/closing and prior posting, burned mass, actual exhaust carbon species, installed R134a charges/recovery/air R134a ledger-origin U/E/G, air-event/transfer IDs, paired mass/chemistry, gross issue/unused return/staged opening/closing, actual charge, U/E/G air and non-emitted dispatch/loss destination, prior-posted child mass, actual-treated vs pending mass; process-origin records retained even where cp_p_use owns air posting. | Read original contracts, serial-linked work orders, meters, scales, supplier invoices and treatment certificates; cross-check completeness and responsibility with operator/customer; retain unmeasured fields as gaps, no zero imputation. Mandatory derivation and reconciliation before delivery: Native conversion first; disjoint direct/shared assignment to B; apply stock/capital rules where relevant; expand products/actual treatment once, elementary B/Q only, dispatch ledger only. All protocols inherit calc rules. Apply stock_refrigerant paired balances; cp_p_use alone aggregates all responsible U/E/G air into ref_air, other protocols provide origin records without duplicate emission posting. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | Item(s); s; kg; kWh; t km; lift; h; passenger km | Every event plus opening/closing reconciliation | Declared exact observation window and lifecycle phases; future estimates version-tagged | All assigned sites, customer operations and suppliers crossing this process boundary | per reference flow | Original timestamped records, calibration, supplier scope/reference and complete beneficiary/absence evidence; dispatch requires tickets, actual-treatment claims separately require completion proof |
+| cp_p_use | p_use | Attributable operation | Serial-linked actual activity and responsibility ledger | Meter/asset IDs and timestamps, temperatures/tolerances/ambient/loading/door openings, kWh, fuel lot opening/receipts/returns/closing and prior posting, burned mass, actual exhaust carbon species, installed R134a charges/recovery/air R134a ledger-origin U/E/G, air-event/transfer IDs, paired mass/chemistry, gross issue/unused return/staged opening/closing, actual charge, U/E/G air and non-emitted dispatch/loss destination, prior-posted child mass, actual-treated vs pending mass; process-origin records retained even where cp_p_use owns air posting. Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence. | Read original contracts, serial-linked work orders, meters, scales, supplier invoices and treatment certificates; cross-check completeness and responsibility with operator/customer; retain unmeasured fields as gaps, no zero imputation. Mandatory derivation and reconciliation before delivery: Native conversion first; disjoint direct/shared assignment to B; apply stock/capital rules where relevant; expand products/actual treatment once, elementary B/Q only, dispatch ledger only. All protocols inherit calc rules. Apply stock_refrigerant paired balances; cp_p_use alone aggregates all responsible U/E/G air into ref_air, other protocols provide origin records without duplicate emission posting. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. Reconcile source-specific releases with the net total on the same boundary. | Item(s); s; kg; kWh; t km; lift; h; passenger km | Every event plus opening/closing reconciliation | Declared exact observation window and lifecycle phases; future estimates version-tagged | All assigned sites, customer operations and suppliers crossing this process boundary | per reference flow | Original timestamped records, calibration, supplier scope/reference and complete beneficiary/absence evidence; dispatch requires tickets, actual-treatment claims separately require completion proof |
 | cp_p_end | p_end | Retirement and waste management | Serial-linked actual activity and responsibility ledger | Retirement/dispatch/treatment IDs, stream grade/chemistry/mass, generation/storage/opening/closing, responsible service cohorts, future scenario/version and actual replacement records, supplier residue coverage R134a ledger-origin U/E/G, air-event/transfer IDs, paired mass/chemistry, gross issue/unused return/staged opening/closing, actual charge, U/E/G air and non-emitted dispatch/loss destination, prior-posted child mass, actual-treated vs pending mass; process-origin records retained even where cp_p_use owns air posting. For scrap_treat record EAF route ID, accepted dry scrap grade/kg, moisture/contamination, supplier R basis, any actual yield conversion and slag/dust/effluent endpoints. | Read original contracts, serial-linked work orders, meters, scales, supplier invoices and treatment certificates; cross-check completeness and responsibility with operator/customer; retain unmeasured fields as gaps, no zero imputation. Mandatory derivation and reconciliation before delivery: Native conversion first; disjoint direct/shared assignment to B; apply stock/capital rules where relevant; expand products/actual treatment once, elementary B/Q only, dispatch ledger only. All protocols inherit calc rules. Apply stock_refrigerant paired balances; cp_p_use alone aggregates all responsible U/E/G air into ref_air, other protocols provide origin records without duplicate emission posting. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | Item(s); s; kg; kWh; t km; lift; h; passenger km | Every event plus opening/closing reconciliation | Declared exact observation window and lifecycle phases; future estimates version-tagged | All assigned sites, customer operations and suppliers crossing this process boundary | per reference flow | Original timestamped records, calibration, supplier scope/reference and complete beneficiary/absence evidence; dispatch requires tickets, actual-treatment claims separately require completion proof R134a origin/air and dispatch-vs-treated proof; EAF accepted-scrap reference and slag/dust/effluent downstream coverage, or exact gaps. |
 | cp_p_admin | p_admin | Depot and administration | Serial-linked actual activity and responsibility ledger | Promised duty IDs, asset assignments/substitutions, actual qualification/failure timestamps, UTC window, meters, original depot N0/f/C, all shared beneficiaries/idle, cloud native h and trip passenger km | Read original contracts, serial-linked work orders, meters, scales, supplier invoices and treatment certificates; cross-check completeness and responsibility with operator/customer; retain unmeasured fields as gaps, no zero imputation. Mandatory derivation and reconciliation before delivery: Native conversion first; disjoint direct/shared assignment to B; apply stock/capital rules where relevant; expand products/actual treatment once, elementary B/Q only, dispatch ledger only. All protocols inherit calc rules. Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | Item(s); s; kg; kWh; t km; lift; h; passenger km | Every event plus opening/closing reconciliation | Declared exact observation window and lifecycle phases; future estimates version-tagged | All assigned sites, customer operations and suppliers crossing this process boundary | per reference flow | Original timestamped records, calibration, supplier scope/reference and complete beneficiary/absence evidence; dispatch requires tickets, actual-treatment claims separately require completion proof |
 
@@ -846,10 +1006,11 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | --- | --- | --- | --- | --- | --- |
 | service_q | reference_output; cp_p_admin | Within each promised duty union the qualified linked-asset intervals, clip to observation window and sum elapsed seconds/86400=Q. Check physical-asset assignment conflicts across duties. A replacement A available0–14h and B available12–30h for one duty yields30/24=1.25 packages, not32/24; two independent duties require independent actual capacity. Q<=0 or missing blocks normalization; failed/idle burdens persist. | Duty, asset, qualifier and timestamps | Q in qualified24h packages | ghg-product-2011 |
 | stock_refrigerant | ref_supply; ref_air; cp_p_service; cp_p_use; cp_p_end | Per chemistry, U includes unused cylinder and issued-but-uninstalled substock; E is installed equipment charge; G is recovered gas. Keep physical mass and prior-posting state separately. Gross_issue and unused_return are internal U substock events, not E charge. Actual C_U_E=gross_issue-unused_return-(staged_close-staged_open)-staged_air-staged_nonemitted_dispatch; staged air/dispatch are included once in U_air/U_dispatch below. Other unused external transfers use separate paired IDs and are not C_U_E. U_close=U_open+new_receipts+unused_external_in-C_U_E-unused_external_out-U_air-U_dispatch. E_close=E_open+C_U_E+direct_external_charge+G_reuse+charged_equipment_in-E_to_G-E_air-charged_equipment_out-E_dispatch. G_close=G_open+E_to_G+recovered_external_in-G_reuse-recovered_external_out-G_air-G_dispatch. Every U->E, E->G and G->E transfer has one shared event ID, identical mass/chemistry and paired postings; charged-equipment transfers preserve actual charge and prior-burden state. U_air/E_air/G_air are independently evidenced actual air releases; U_dispatch/E_dispatch/G_dispatch are disjoint measured non-emitted irreversible dispatch/discard to the exact external waste route. Other non-emitted stock loss needs its actual identified destination ledger/card; unknown fate remains unresolved, never air. Subtract evidenced air and non-emitted dispatch separately before reporting unexplained residuals. ref_air in p_use, owned by cp_p_use, posts all responsible U_air+E_air+G_air exactly once after any direct/shared attribution; source U/E/G records collected by cp_p_service/cp_p_end are cross-references, not second emission postings. Supplier-contained releases remain excluded from this direct-air owner. ref_supply in p_service posts only previously unposted actual C_U_E child mass, previously unposted direct_external_charge and previously unposted U_air/U_dispatch or other identified irreversible U loss/discard, once. Any prior-posted portion bypasses new upstream supply; remaining unposted unused mass follows transfers. Previously posted installed/recovered gas, recovery/reuse and charged-equipment transfers are not new manufacture. | Three stock ledgers, charge/transfer events and posting state | Native supply B, independent air B and unresolved residual separately |  |
-| fuel_carbon | diesel; co2; methane; co; cp_p_use | Lot balance opening+receipts=closing+burned+unused returned/transferred+irreversible loss/discard. Track posted/unposted state separately from mass; manufacture only newly posted supply, not repeated on burn. Net unused returns deducted once, no additional output credit. CO2=carbon actually oxidized to CO2*44/12 minus captured kgCO2 where not already net measured; kgC capture converts44/12 first. Reconcile fuel carbon with CO2, CH4, CO, other carbon exhaust/residuals and capture. Complete oxidation requires evidence and cannot coexist silently with additional carbon exhaust. Measured net exhaust receives no second capture subtraction. | Fuel lots, oxidized carbon, measured exhaust and capture | Separate supply, burn and atomic direct emissions |  |
+| fuel_carbon | diesel; co2; methane; co; cp_p_use | Lot balance opening+receipts=closing+burned+unused returned/transferred+irreversible loss/discard. Track posted/unposted state separately from mass; manufacture only newly posted supply, not repeated on burn. Net unused returns deducted once, no additional output credit. CO2=carbon actually oxidized to CO2*44/12 minus captured kgCO2 where not already net measured; kgC capture converts44/12 first. Reconcile fuel carbon with CO2, CH4, CO, other carbon exhaust/residuals and capture. Complete oxidation requires evidence and cannot coexist silently with additional carbon exhaust. Measured net exhaust receives no second capture subtraction. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation. | Fuel lots, oxidized carbon, measured exhaust and capture | Separate supply, burn and atomic direct emissions |  |
 | phase_example | p_asset; p_admin | Synthetic only: original N0=2items, historic posting0.8item leaves fraction f=0.6. Revised phase capacity from2assets*300remaining days=600asset-days; beneficiary d=2assets*45days=90asset-days gives B=2*0.6*90/600=0.18item. Other beneficiaries360 and idle/failure150asset-days sum600; total phase postings1.2item, residual0. No subtraction of historical0.8 from this1.2 again. With supplier original R=2items use0.18/2*V; then for this beneficiary Q=90 qualified packages divide90 once. For original depot-area supplier use full original area reference, never target attributed area. | N0, historic postings, measured remaining asset count and days | Conserved native B; separately expanded I |  |
 | stock_example | Refrigerant child lots | Synthetic R134a only, not empirical defaults: U_open=0, unposted receipt12kg; gross_issue5kg, unused_return1kg, staged_open=staged_close=0 and no staged loss give paired U->E charge4kg, not5kg. Independently evidenced U_air0.2kg and irreversible non-emitted U_dispatch0.3kg give U_close=12-4-0.2-0.3=7.5kg unposted. E_open2kg prior-posted, direct_external_charge1kg unposted, paired G->E reuse1.5kg prior-posted and charged_equipment_in0.8kg prior-posted give E inputs9.3kg; paired E->G recovery2kg, E_air0.4kg, charged_equipment_out0.6kg and E_dispatch0.3kg leave E_close6kg. G_open1kg prior-posted+paired recovery2kg+recovered_external_in0.5kg prior-posted, minus paired reuse1.5kg, G_air0.1kg, recovered_external_out0.3kg and G_dispatch0.4kg leave G_close1.2kg. Combined physical opening+external inputs17.3kg=closing14.7kg+external non-emitted transfers/dispatch1.9kg+air0.7kg; all internal paired transfers cancel. Newly posted upstream supply=4+0.2+0.3+1=5.5kg once; ref_air=0.2+0.4+0.1=0.7kg once. For Q=7 packages direct air=0.1kg/package; supplier supply vector=(5.5/R)*V, then divide7 once. Waste dispatch U0.3+E0.3+G0.4=1kg is a ledger, not all actual treatment: completion evidence for U0.3+E0.3 gives actual R134a reclamation0.6kg; remaining G0.4 is pending, scenario-tagged only and replaced by actual when known. Recovered_external_out0.3 and charged_equipment_out0.6 are reusable transfers, not treatment dispatch or new supply. No unexplained residual is converted to air. | Mass and prior posting events | Supply/installed/recovered conservation |  |
 | typed_sum | All process cards | Use pre-Q supplier expansion: I_total=sum_purchased(Bj/Rj)*Vj + sum_actual_treatment(Bt/Rt)*Vt + sum_direct(Bk*ek) + inherited_total. Purchased and treatment scopes disjoint; finite R>0 and unit-compatible native B required. Direct elementary flows ek retain compartment and are not supplier-expanded; waste dispatch ledger and reference output excluded. I_per_package=I_total/Q. Inherited_total is an unnormalized attributable expanded vector divided by Q here; inherited already-normalized compatible vectors are added after this division on their same package basis, without a second division. Unknown basis is unresolved. Pending treatment scenario is separately tagged and replaces/gets replaced by actual; no duplicate dispatch expansion. No I is fed back as native B. | Disjoint native products/treatment, direct elementary quantities, inherited vector basis, Q | Typed environmental inventory per qualified package | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 
@@ -867,6 +1028,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | v_reference | Service definition | Require all qualifiers, coherent functional stratum, Q>0 finite and duty/asset assignment audit with no double availability. Reference output normalizes to1 package; TEU/mass/distance/time conversions need actual dimensional bases. |  |
 | v_conservation | Inventory | Check native stock, phase remaining fraction/capacity, all beneficiaries and idle, supplier R>0, carbon and refrigerant three-ledger conservation, direct/share ownership once, expansion once, Q once. Distinguish performed/skipped/manual-review checks and errors; unsupported algebra is not a pass. |  |
 | v_complete | Claims and sources | Reject full-service/full-lifecycle completeness while customer operation, UUID identities, alternative configurations, cargo contaminants, actual treatment or future obligation evidence remains unavailable. All-impact LCA characterization requires independent method/coverage, not the GHG source alone. Verify EN/ZH parsed fields and actual meaning; publication and methodology approval remain separate. | ghg-product-2011 |
+| verify_fossil_origin | co2 | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | ghg-product-2011 |
 
 ## 10. Published Dataset Profile
 

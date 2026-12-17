@@ -129,6 +129,14 @@ JRC2020仅为历史智能手机材料效率证据。其样机质量、寿命、�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_radio)
+  - 上限：max(H_asset_radio)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_radio
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### asset_television 商用电视广播发射机 (`asset_television`)
 
@@ -149,6 +157,14 @@ JRC2020仅为历史智能手机材料效率证据。其样机质量、寿命、�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_television)
+  - 上限：max(H_asset_television)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_television
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### asset_router 电信网络路由器 (`asset_router`)
 
@@ -169,6 +185,14 @@ JRC2020仅为历史智能手机材料效率证据。其样机质量、寿命、�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_router)
+  - 上限：max(H_asset_router)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_router
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### asset_telephone 有线电话终端 (`asset_telephone`)
 
@@ -189,6 +213,14 @@ JRC2020仅为历史智能手机材料效率证据。其样机质量、寿命、�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_telephone)
+  - 上限：max(H_asset_telephone)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_telephone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### asset_fax 传真机 (`asset_fax`)
 
@@ -209,6 +241,14 @@ JRC2020仅为历史智能手机材料效率证据。其样机质量、寿命、�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_fax)
+  - 上限：max(H_asset_fax)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_fax
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### asset_pager 无线寻呼机 (`asset_pager`)
 
@@ -229,6 +269,14 @@ JRC2020仅为历史智能手机材料效率证据。其样机质量、寿命、�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_pager)
+  - 上限：max(H_asset_pager)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_pager
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### asset_feature 蜂窝功能手机 (`asset_feature`)
 
@@ -249,6 +297,14 @@ JRC2020仅为历史智能手机材料效率证据。其样机质量、寿命、�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_feature)
+  - 上限：max(H_asset_feature)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_feature
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### asset_smartphone 智能手机 (`asset_smartphone`)
 
@@ -269,6 +325,14 @@ JRC2020仅为历史智能手机材料效率证据。其样机质量、寿命、�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_smartphone)
+  - 上限：max(H_asset_smartphone)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_smartphone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -477,7 +541,7 @@ JRC2020仅为历史智能手机材料效率证据。其样机质量、寿命、�
 
 JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界区分；不验证实际NMC化学体系、当前数量、其他设备层级或实际处理接受条件。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66`；能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：按实际开机/待机/关机模式计量kWh，乘3.6 MJ/kWh；隔离供应方已含及用户独立自有活动。不重叠归属得原生B MJ，再B/Q并展开电力供应一次；无默认充电或流量系数。
 - 数值来源模式：`calculated_value`
@@ -487,6 +551,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_operation`
 - 来源：jrc-smartphone-2020; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_use_electricity)
+  - 上限：max(H_use_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 use_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### network_data 托管IP数据传输服务 (`network_data`)
 
@@ -509,6 +581,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_operation`
 - 来源：jrc-smartphone-2020; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_network_data)
+  - 上限：max(H_network_data)
+  - 单位：GB
+  - 基准：每参考流，按 qa_matched_records 独立核对 network_data
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -567,6 +647,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_logistics`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_loaded_freight)
+  - 上限：max(H_loaded_freight)
+  - 单位：t km
+  - 基准：每参考流，按 qa_matched_records 独立核对 loaded_freight
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### empty_van 柴油配送厢式货车空驶 (`empty_van`)
 
@@ -587,6 +675,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_logistics`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_empty_van)
+  - 上限：max(H_empty_van)
+  - 单位：vehicle km
+  - 基准：每参考流，按 qa_matched_records 独立核对 empty_van
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### participant_travel 城市电气化轨道旅客运输 (`participant_travel`)
 
@@ -647,6 +743,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair`
 - 来源：jrc-smartphone-2020; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_nmc_pack)
+  - 上限：max(H_repair_nmc_pack)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_nmc_pack
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### repair_lead_battery 电信备用阀控铅酸蓄电池 (`repair_lead_battery`)
 
@@ -669,6 +773,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_lead_battery)
+  - 上限：max(H_repair_lead_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_lead_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### repair_display 智能手机LCD显示模组 (`repair_display`)
 
@@ -691,6 +803,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair`
 - 来源：jrc-smartphone-2020; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_display)
+  - 上限：max(H_repair_display)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_display
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### repair_power_supply 电信交流转直流电源装置 (`repair_power_supply`)
 
@@ -713,6 +833,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_power_supply)
+  - 上限：max(H_repair_power_supply)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_power_supply
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### repair_toner 黑色电子照相碳粉 (`repair_toner`)
 
@@ -735,6 +863,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_toner)
+  - 上限：max(H_repair_toner)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_toner
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### repair_thermal_paper 热敏传真纸 (`repair_thermal_paper`)
 
@@ -757,6 +893,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_thermal_paper)
+  - 上限：max(H_repair_thermal_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_thermal_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### repair_cotton_wipe 单次使用棉质清洁擦拭布 (`repair_cotton_wipe`)
 
@@ -777,6 +921,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_cotton_wipe)
+  - 上限：max(H_repair_cotton_wipe)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_cotton_wipe
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### repair_ethanol 乙醇清洁溶液 (`repair_ethanol`)
 
@@ -799,6 +951,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_ethanol)
+  - 上限：max(H_repair_ethanol)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_ethanol
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### repair_cardboard 瓦楞纸箱 (`repair_cardboard`)
 
@@ -821,6 +981,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_reusable_packaging`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_cardboard)
+  - 上限：max(H_repair_cardboard)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_cardboard
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ##### 废物流
@@ -854,6 +1022,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ethanol_air)
+  - 上限：max(H_ethanol_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ethanol_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：出租支持与共用设施（`support`）
 
@@ -870,7 +1046,7 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 
 其他供应方边界外实际出租管理、仓储及测试支持用电。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66`；能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：计量kWh乘3.6换MJ，排除运行/供应方已含电力；完整共用驱动总体包括失败订单、非出租功能及闲置容量。仅归属一次得B，再B/Q并展开电力一次。
 - 数值来源模式：`calculated_value`
@@ -880,6 +1056,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_support`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_electricity)
+  - 上限：max(H_support_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### warehouse 出租仓库建筑 (`warehouse`)
 
@@ -920,6 +1104,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_support`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cloud)
+  - 上限：max(H_cloud)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 cloud
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -948,7 +1140,7 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 
 实际由废物产生方在设备/部件交接切口之前移除电池所耗电力，独立于运行测试及下游机械分选供应方。手工作业未用电需记录；实际拆卸工具/耗材/其他处理负荷须新增具体卡或明确缺口，不假定为零。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66`；能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：cp_endoflife在移除前/后仪表与作业ID采集kWh，乘3.6换MJ；仅未归属共用量归属一次得B。B/Q后按匹配能量参考供应展开一次；不计已包含于任何供应方的移除或分选用电。
 - 数值来源模式：`calculated_value`
@@ -958,6 +1150,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_endoflife`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_depollution_electricity)
+  - 上限：max(H_depollution_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 depollution_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### treatment_device 已移除电池电信电子废物机械分选服务 (`treatment_device`)
 
@@ -980,6 +1180,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_endoflife`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_device)
+  - 上限：max(H_treatment_device)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_device
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### treatment_nmc NMC电池组湿法冶金处理服务 (`treatment_nmc`)
 
@@ -1002,6 +1210,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_endoflife`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_nmc)
+  - 上限：max(H_treatment_nmc)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_nmc
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### treatment_lead 铅酸蓄电池再生铅冶炼服务 (`treatment_lead`)
 
@@ -1024,6 +1240,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_endoflife`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_lead)
+  - 上限：max(H_treatment_lead)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_lead
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### treatment_paper 热敏纸水力碎浆回收服务 (`treatment_paper`)
 
@@ -1046,6 +1270,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_endoflife`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_paper)
+  - 上限：max(H_treatment_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### treatment_wipe 乙醇污染棉质擦拭物危险废物焚烧服务 (`treatment_wipe`)
 
@@ -1068,6 +1300,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_endoflife`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_wipe)
+  - 上限：max(H_treatment_wipe)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_wipe
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### treatment_plastic 含溴ABS残渣危险废物焚烧服务 (`treatment_plastic`)
 
@@ -1090,6 +1330,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_endoflife`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_plastic)
+  - 上限：max(H_treatment_plastic)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_plastic
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -1122,6 +1370,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_endoflife`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_device)
+  - 上限：max(H_waste_device)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_device
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### waste_nmc 废智能手机NMC电池组 (`waste_nmc`)
 
@@ -1144,6 +1400,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_endoflife`
 - 来源：jrc-smartphone-2020; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_nmc)
+  - 上限：max(H_waste_nmc)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_nmc
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### waste_lead 废电信铅酸蓄电池 (`waste_lead`)
 
@@ -1166,6 +1430,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_endoflife`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_lead)
+  - 上限：max(H_waste_lead)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_lead
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### waste_paper 废热敏传真纸 (`waste_paper`)
 
@@ -1188,6 +1460,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_endoflife`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_paper)
+  - 上限：max(H_waste_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### waste_wipe 乙醇污染棉质清洁擦拭物 (`waste_wipe`)
 
@@ -1210,6 +1490,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_endoflife`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_wipe)
+  - 上限：max(H_waste_wipe)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_wipe
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### waste_plastic 含溴阻燃ABS残渣 (`waste_plastic`)
 
@@ -1232,6 +1520,14 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_endoflife`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_plastic)
+  - 上限：max(H_waste_plastic)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_plastic
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1268,6 +1564,7 @@ JRC来源只支持本卡涉及智能手机时的历史部件/使用/系统边界
 | c_native | 原生归属 | 先将原始x换为兼容原生N。目标直接N得B=N。正共用池N使用B=N*d_target/sum_all d，包含失败/闲置/其他受益者；驱动有限非负且0<=d_target<=sum_all d。零N跳过驱动除法；未知正分母保留未解决。 | 原始x; 换算; 归属状态; 所有驱动 | 按单位的原生应归属B | ghg-product-2011 |
 | c_capital | 自有资本与义务 | 阶段B_i=N0*r*d_i/C。共同冻结r及C，C>0、N0有限正值、0<=r<=1、d_i>=0且sum d_i<=C。本阶段退役余量=N0*r-sum所有本阶段B_i。寿命修订使用守恒剩余原生比例，所有先前及本期入账恰核对一次，或版本重述。全寿命原生义务O0使用另有依据的责任容量账，涵盖过去、未来、失败及闲置容量的所有寿命受益者。保留先前义务入账，或依据版本证据重述。新阶段将剩余原生义务O_remaining=O0减先前义务入账与剩余责任容量C_O共同冻结；d_O_i表示受益者i的责任驱动；先按O_remaining*d_O_i/C_O分配再各自Q，其中所有剩余驱动完整、有限、非负且有容量上限。无证据不能以资本容量C直接替代C_O。保留观察与情景账。 | N0; r; C; 所有d_i; 先前入账; O0; 先前义务入账; C_O; d_O_i; 义务版本 | 原生B及守恒余量; 原生义务份额 | ghg-product-2011 |
 | c_expand | 分类型总清单 | 对不重叠购入产品集合P及实际/情景独占处理集合T，I=sum_j∈P并T [(B_j/Q)/R_j]*I_supplier,j + sum直接e [B_e/Q] + 继承的应归属未归一化已展开I_total/Q + 继承的已归一化兼容I_norm。R_j>0、有限且与B_j/Q单位兼容。两类继承集合不重叠且标记基准；未知基准阻止使用。不能再展开继承向量、再除已归一化向量、纳入参考输出或展开废物发运D。直接e保留组分/环境区室。实际处理到达时替换情景/核对差额。 | B_j; Q; R_j; I_supplier; 直接B_e; 继承基准; 处理版本 | 每参考服务件I及完整性/缺口 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 以上阶段式为作者将所引功能/边界/分配原则具体化的记账规则；来源未规定其数值系数。非单位合成检查（非观测）：同一职责资产A区间[0,7200)s、替换B区间[5400,10800)s，并集H=3 h且Q=3 Item(s)，不是3.5；兼容且独立第二职责1.5 h保持独立承诺（不兼容层级保持独立分母）。资本N0=2台，先前入账0.5台，余r=0.75；修订剩余容量由实测两台各独立可用60 h得C=120台h，目标两台各15 h得d=30台h。B=2*0.75*30/120=0.375台。另一笔本阶段入账0.525台，退役余量1.5-0.375-0.525=0.6台；原始核对0.5+0.375+0.525+0.6=2。匹配目标职责Q=30时B/Q=0.0125台/Item(s)。若另有证据的剩余责任容量C_O=120台h、目标d_O=30台h，在扣除先前义务入账后的剩余原生未来处理义务O_remaining=18 kg先分配4.5 kg再Q。其不是全寿命原始义务，也不能全归退役期用户；过去用户保留先前份额或采用版本重述。
 

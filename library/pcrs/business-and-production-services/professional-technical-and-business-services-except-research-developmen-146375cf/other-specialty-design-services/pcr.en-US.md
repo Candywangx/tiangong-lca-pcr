@@ -118,6 +118,14 @@ q_native=3.6*allocated design kWh; base and finite correction intervals are disj
 - Collection protocol: `cp_design_electricity`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_design_electricity)
+  - Upper: max(H_design_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for design_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer workstation with display (`workstation`)
 
@@ -214,6 +222,14 @@ q_native is the accepted compatible graphic-design subcontract package count; bo
 - Collection protocol: `cp_subcontract_design`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_subcontract_design)
+  - Upper: max(H_subcontract_design)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for subcontract_design
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -242,6 +258,14 @@ Fixed reference output=1 Item(s). Q is the original finite positive compatible a
 - Collection protocol: `cp_reference_design`
 
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Conditional physical model production (`model`)
 
@@ -272,6 +296,14 @@ q_native=3.6*allocated model-production kWh including warm-up, failed models, fi
 - Collection protocol: `cp_model_electricity`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_model_electricity)
+  - Upper: max(H_model_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for model_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fused filament fabrication desktop 3D printer (`fff_printer`)
 
@@ -350,6 +382,14 @@ G is newly waste-designated clean PLA scrap from failed models/supports and actu
 - Collection protocol: `cp_pla_waste`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pla_waste)
+  - Upper: max(H_pla_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pla_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Actual separately completed PLA treatment (`treatment`)
 
@@ -380,6 +420,14 @@ Use only actual separately purchased batch completion K of clean uncoated unfill
 - Collection protocol: `cp_pla_treatment`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pla_treatment)
+  - Upper: max(H_pla_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pla_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -428,6 +476,7 @@ All protocols retain raw cohort quantities; allocate before supplier expansion, 
 | digital_amount | hosting network subcontract_design | Hosting is allocated vCPU count*hours; network allocated bytes/1000000000; subcontract compatible accepted packages; remove overlap separately. | vCPU count; occupied hours; measured bytes; byte conversion; compatible accepted package count; original cohort ID and Q; all-beneficiary drivers and units and total; supplier S and property and unit and geography and time and inclusions; overlap map | Raw cohort vCPU*h or GB or Item(s) respectively | ghg-product-2011 |
 | custody_amount | pla_waste pla_treatment | Apply waste_custody and check each compartment; G makes no calls; q_native=incremental actual K, replaces matched pending scope once. | onsite_open; transit_open; operator_open; G; D; T; K; A_on; A_transit; A_operator; adjustment source and destination and direction and time and paired parent and segment IDs; exclusive base or adjustment classification; original generating cohort ID and Q; completed-input supplier S and property and unit and geography and time and inclusions; matched pending version and scope; unique incremental settlement key | Each nonnegative closing and actual completed input kg | ghg-product-2011 |
 | cohort_result | Final reference flow result | B_new=sum((q_native_j/S_j)*E_supplier_j)+sum(direct_vectors)+sum(carried_draws); B_total=B_new+sum(unique prior vectors of original reporting cohort); result=B_total/Q once. S_j finite positive and compatible, V is not S. Unknown prior basis limits reporting to incremental subtotal. | allocated raw cohort q_native_j; compatible S_j and property and unit; E_supplier_j and ordered component identities and units; direct vectors; carried draws; reporting-cohort prior vectors and original IDs and Q and posting keys and bases; original Q; matched actual/forecast versions | Result per 1 Item(s) reference service and subtotal limits | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 
 ### Synthetic arithmetic demonstration

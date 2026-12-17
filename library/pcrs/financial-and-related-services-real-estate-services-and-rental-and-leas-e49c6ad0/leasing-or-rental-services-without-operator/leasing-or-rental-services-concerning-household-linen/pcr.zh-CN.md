@@ -166,6 +166,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_capital`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_washer)
+  - 上限：max(H_washer)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 washer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：实际清洗、烘干与整理（`laundry`）
 
@@ -177,7 +185,7 @@ sync_with: pcr.en-US.md
 
 使用洗涤、烘干、熨烫各线/批次独立表差; 扣除有凭证的外送，不能扣待机。实测kWh乘3.6转MJ; 另核供应商、地域、电压及损耗。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：如上; 已分配原生量/Q一次
 - 数值来源模式：计算值（`calculated_value`）
@@ -187,6 +195,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wash_electricity)
+  - 上限：max(H_wash_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 wash_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水（`water`）
 
@@ -202,6 +218,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water)
+  - 上限：max(H_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购饱和蒸汽（`steam`）
 
@@ -217,6 +241,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_steam`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_steam)
+  - 上限：max(H_steam)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 steam
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 天然气（`gas`）
 
@@ -232,6 +264,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_gas)
+  - 上限：max(H_gas)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 gas
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 无水碳酸钠（`carbonate`）
 
@@ -262,6 +302,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_chemical`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_peroxide)
+  - 上限：max(H_peroxide)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 peroxide
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 直链烷基苯磺酸钠（`surfactant`）
 
@@ -296,6 +344,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_effluent`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_effluent)
+  - 上限：max(H_effluent)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 effluent
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 棉绒废物（`lint`）
 
@@ -311,6 +367,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_lint`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lint)
+  - 上限：max(H_lint)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 lint
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -328,6 +392,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_emission`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_co2)
+  - 上限：max(H_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 化石甲烷，排入空气（`ch4`）
 
@@ -343,6 +415,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_emission`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ch4)
+  - 上限：max(H_ch4)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ch4
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 水蒸气，排入空气（`water_vapour`）
 
@@ -358,6 +438,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_evaporation`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_vapour)
+  - 上限：max(H_water_vapour)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_vapour
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：发放、回收与服务验收（`delivery`）
 
@@ -379,6 +467,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_route`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_truck)
+  - 上限：max(H_truck)
+  - 单位：t.km
+  - 基准：每参考流，按 qa_matched_records 独立核对 truck
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 公路货车空车调位服务（`empty_truck`）
 
@@ -394,6 +490,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_route`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_empty_truck)
+  - 上限：max(H_empty_truck)
+  - 单位：vehicle.km
+  - 基准：每参考流，按 qa_matched_records 独立核对 empty_truck
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 低密度聚乙烯薄膜（`film`）
 
@@ -428,6 +532,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_service`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：报废与处理义务（`retirement`）
 
@@ -449,6 +561,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_treatment`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cotton_recycle)
+  - 上限：max(H_cotton_recycle)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cotton_recycle
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -468,6 +588,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`jrc-textile-services-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_cotton)
+  - 上限：max(H_retired_cotton)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_cotton
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -494,7 +622,7 @@ sync_with: pcr.en-US.md
 | `cp_chemical` | `laundry` | 每种化学品分别记录 | 原始日志及关联计算 | 化学品ID; 配方批次; SDS; 成分分数; 领用; 退回; 期初末; 溶剂; 批次 | 校准投加/称量与批次特定成分核验; 全成分与配方闭合 | kg | 每次投加/批次 | 完整研究区间及匹配历史与完成区间 | 具名场址、供应商与全部因果受益者 | 每参考流 | 校准、发票/规格、签字日志、衡算及版本化责任账 |
 | `cp_effluent` | `laundry` | 洗衣废水 | 原始日志及关联计算 | 批次; 质量/体积; 密度; 组成; 留水; 产生Q; 废物ID; 阶段日期 | 排放表/采样; 称量储存量; 分别追溯联单及完成证明 | kg | 每批次及废物移动 | 完整研究区间及匹配历史与完成区间 | 具名场址、供应商与全部因果受益者 | 每参考流 | 校准、发票/规格、签字日志、衡算及版本化责任账 |
 | `cp_lint` | `laundry` | 捕获棉绒 | 原始日志及关联计算 | 过滤器; 干质量; 水分; 原批次; 成分; 废物ID; 去向 | 校准滤物称量与纤维/成分检测; 不推定未捕获排放 | kg | 每次滤物清除 | 完整研究区间及匹配历史与完成区间 | 具名场址、供应商与全部因果受益者 | 每参考流 | 校准、发票/规格、签字日志、衡算及版本化责任账 |
-| `cp_emission` | `laundry` | 每种气体分别记录 | 原始日志及关联计算 | 物种; 烟囱; 浓度; 气体流量; 时长; 温度; 燃料碳; 模型因子; 不确定性 | 物种特定监测积分或有依据技术模型; 仅CO2采用碳闭合 | kg | 每个代表燃烧/泄漏区间 | 完整研究区间及匹配历史与完成区间 | 具名场址、供应商与全部因果受益者 | 每参考流 | 校准、发票/规格、签字日志、衡算及版本化责任账 |
+| `cp_emission` | `laundry` | 每种气体分别记录 | 原始日志及关联计算 | 物种; 烟囱; 浓度; 气体流量; 时长; 温度; 燃料碳; 模型因子; 不确定性 分批燃料碳源与碳含量、各来源氧化及捕集量、净排放测量边界、净排放中化石份额及依据。 | 物种特定监测积分或有依据技术模型; 仅CO2采用碳闭合 化石 CO2 行仅接收化石源净排放。按来源核算实际氧化为 CO2 的化石碳，折算后仅扣一次同源捕集量。实测量或因子已限定化石净排放时直接采用。对混合净烟气，以净 CO2 总质量乘有证据的净排放化石份额（0 至 1），生物源另列。不得直接套用燃料混配比、再次扣除捕集或重复分配。 按来源核对各股净排放与同边界总量。 | kg | 每个代表燃烧/泄漏区间 | 完整研究区间及匹配历史与完成区间 | 具名场址、供应商与全部因果受益者 | 每参考流 | 校准、发票/规格、签字日志、衡算及版本化责任账 |
 | `cp_route` | `delivery` | 载货运输及另有覆盖的货车空驶 | 原始路段日志及关联计算 | 路段ID; 载货/空驶状态; km; 载荷kg; 布草kg; 车辆ID; 路线日期; 供应数据集/原生单位; 边界模式S/V/展开; 已含空驶腿ID及假设; 未含空驶腿ID; 供应边界证据; 全部导致任务ID; 因果权重及分母; 原任务义务ID和Q; 原生vehicle.km或展开向量; 表示; 分配版本; 回单 | 每条载货/空驶腿GPS/路单及磅单。独立核供应商t.km空返/载荷覆盖。仅未含时(模式V)记录实际空驶vehicle.km，或一个不相交实际燃料/资产/排放展开清单; 模式S不加重叠空驶交换。全部路段距离与总和为1的全任务权重闭合; 将已分配原生量关联原义务后按Q除一次。覆盖/权重未知是缺口; 不以零载荷t.km替代 | kg; km; t.km; vehicle.km; 展开原生分量单位 | 每条路段、供应边界变更及分配版本 | 完整研究区间及原导致任务区间，包含空返/调位 | 具名车辆、供应商、全部导致任务及受益者 | 每参考流 | GPS/路线/称重记录、供应边界及空载假设证据、完整因果权重/Q桥、不相交表示审计 |
 | `cp_film` | `delivery` | LDPE包装膜 | 原始日志及关联计算 | 批次; 聚合物; 毛皮重; 领用; 未用退回; 失败; 废物 | 逐批称量并与含损坏膜的库存闭合; 保留废物去向 | kg | 每包装批次 | 完整研究区间及匹配历史与完成区间 | 具名场址、供应商与全部因果受益者 | 每参考流 | 校准、发票/规格、签字日志、衡算及版本化责任账 |
 | `cp_service` | `delivery` | 合格布草可用义务 | 原始日志及关联计算 | 义务ID; 功能; 实物ID; 尺寸; 成分; 质量; 清洁职责; 起止; 中断; 验收; Q | 签字订单、发放/退回/可用性及验收日志; 替代品沿用同义务ID | Item(s); h | 每义务及中断 | 完整研究区间及匹配历史与完成区间 | 具名场址、供应商与全部因果受益者 | 每参考流 | 校准、发票/规格、签字日志、衡算及版本化责任账 |
@@ -512,6 +640,7 @@ sync_with: pcr.en-US.md
 | `c_batch` | 实际洗衣作业 | 批次b的x_job=x_b乘w_job/全部受益者w之和; 份额之和=1。任务关联义务，保留全部重复过机、失败和待机。已分配x包含所有相关批次; 不能先除批次kg，再不恢复任务kg就把强度除Q。 | 批次总量; 干质量或有据路线驱动; 任务ID | 已分配原生批次清单 | `jrc-textile-services-2017` |
 | `c_units` | 电、水、化学品及互斥运输模式 | MJ=kWh乘3.6; 水kg=m3乘实测kg/m3; 活性kg=配方耗用kg乘已核质量分数。载货吨公里=布草kg/1000乘载货路段km。模式S仅在供应边界已核包含所表征空返/调位腿时采用供应商t.km，不再叠加vehicle.km或展开。模式V采用不含该空驶腿的载货t.km，另计empty_job_vehicle.km=实际空驶路段km乘因果任务权重; 全部导致任务权重之和=1。将各已分配原生服务/向量关联原任务义务，再仅除其相容Q一次。完整自营展开替换重叠服务交换，不叠加。零载荷不生成虚构t.km，也不删去实际vehicle.km。包含情况/驱动未知仍未解决。其他焓/热值换算核实际状态记录 | 实际表计/规格; 全路段距离/状态; 供应S/V/展开边界证据; 完整因果权重及原Q桥 | 仅一次Q归一化前不相交相容原生量 | `jrc-textile-services-2017` |
 | `c_waste` | 废物批次与既有库存 | 期初+产生+接收转移=期末储存+发出+场内处理+实测不可逆损失，并以发运/接收/完成分账防止阶段重复求和。每笔下游完成回溯generating_Q。既有库存耗用/损失仅入账结转R/向量及新作业，不能重计N0; 不可逆未用R须闭合。 | 废物/实物ID; 水分; 质量; 阶段日期; 原Q; 已入账情景 | 闭合物料与责任账 | `jrc-textile-services-2017` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 上述守恒与分配公式是通过协议执行的作者核算要求，不是从JRC复制的实证公式或阈值。JRC仅支持数据源中注明的服务拆分、实物追踪和生产线/批次记录角色。
 
@@ -545,6 +674,7 @@ sync_with: pcr.en-US.md
 | `v_conservation` | 清单与分配 | 要求原生/展开/供应商边界不重叠、Q仅归一化一次、N0=H+R、含失败/闲置的全受益份额、前瞻变更守恒R、报废余额及旧库存不可逆损失闭合。历史不全或驱动未知为人工复核，不能按零宣称通过。 | `jrc-textile-services-2017` |
 | `v_routes` | 化学品、废物与排放 | 要求成分质量闭合、实际路线/经营方证据和非CO2物种特定依据。拒绝仅凭发运/接收宣称完成处理、旧废物改归本期Q、制造寿命份额用于运营处理、情景/实际重复入账、自动回收收益，以及未解决类别拓展却声称完整。 | `jrc-textile-services-2017` |
 | `v_identity` | 数据集就绪 | 数据集声称完整校验前须核参考服务UUID、全部实际原子流、属性/单位链及供应商边界相容。计数支持不等于服务身份。未知ID、未读标准、未测数量须明确披露，阻止完整声明。 | `jrc-textile-services-2017` |
+| verify_fossil_origin | co2 | 缺少化石来源证据时将化石 CO2 数量标为未解决，不得把未分源总量全部记为化石排放。 | `jrc-textile-services-2017` |
 
 ## 10. 发布数据集画像
 

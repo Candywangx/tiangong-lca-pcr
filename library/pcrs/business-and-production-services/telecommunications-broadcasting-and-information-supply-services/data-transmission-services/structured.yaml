@@ -156,12 +156,12 @@ process_inventory:
       product:
         - row_id: network_electricity_lv
           role: "Low-voltage network power"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66) / MJ"
-          description: "Calculation rules: normalize_delivery. Only end-use supply below1kV with actual geographic/year/consumption mix matching. Included MV-LV and terminal distribution losses are not added again. Keep transmission, access/control, cooling/UPS and idle meter pools disjoint."
+          description: "Calculation rules: normalize_delivery. Only end-use supply below1kV with actual geographic/year/consumption mix matching. Included MV-LV and terminal distribution losses are not added again. Keep transmission, access/control, cooling/UPS and idle meter pools disjoint. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
           amount:
             expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
             value_mode: "calculated_value"
@@ -174,7 +174,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_network_electricity_lv)"
+                upper: "max(H_network_electricity_lv)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for network_electricity_lv"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: network_electricity_mv
           role: "Medium-voltage network power"
           name: "Electricity, alternating current, medium voltage"
@@ -193,7 +201,15 @@ process_inventory:
               collection_protocol_id: cp_energy
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_network_electricity_mv)"
+                upper: "max(H_network_electricity_mv)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for network_electricity_mv"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: backup_diesel
           role: "Backup diesel"
           name: "Diesel fuel"
@@ -212,7 +228,15 @@ process_inventory:
               collection_protocol_id: cp_fuel
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_backup_diesel)"
+                upper: "max(H_backup_diesel)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for backup_diesel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: cooling_water
           role: "Cooling make-up water"
           name: "Tap water"
@@ -231,7 +255,15 @@ process_inventory:
               collection_protocol_id: cp_cooling
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_water)"
+                upper: "max(H_cooling_water)"
+                unit: "m3"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_water"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: r410a_input
           role: "R410A make-up"
           name: "Refrigerant R410A"
@@ -354,7 +386,15 @@ process_inventory:
               source_ids:
                 - itu-l1410-2024
                 - nist-binary-prefixes
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "item"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: recovered_r410a
           role: "Recovered R410A for external reuse"
           name: "Recovered refrigerant R410A"
@@ -373,7 +413,15 @@ process_inventory:
               collection_protocol_id: cp_cooling
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_recovered_r410a)"
+                upper: "max(H_recovered_r410a)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for recovered_r410a"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         - row_id: waste_r410a
           role: "Recovered R410A waste export"
@@ -393,7 +441,15 @@ process_inventory:
               collection_protocol_id: cp_cooling
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_r410a)"
+                upper: "max(H_waste_r410a)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_r410a"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: cooling_blowdown
           role: "Cooling blowdown"
           name: "Cooling tower blowdown wastewater"
@@ -412,7 +468,15 @@ process_inventory:
               collection_protocol_id: cp_cooling
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cooling_blowdown)"
+                upper: "max(H_cooling_blowdown)"
+                unit: "m3"
+                basis: "Per reference flow, independently screened by qa_matched_records for cooling_blowdown"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         - row_id: water_vapour
           role: "Cooling evaporation"
@@ -432,7 +496,15 @@ process_inventory:
               collection_protocol_id: cp_cooling
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water_vapour)"
+                upper: "max(H_water_vapour)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water_vapour"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: water_drift
           role: "Cooling liquid drift"
           name: "Water droplets, to air"
@@ -451,7 +523,15 @@ process_inventory:
               collection_protocol_id: cp_cooling
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_water_drift)"
+                upper: "max(H_water_drift)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for water_drift"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: diesel_co2
           role: "Diesel CO2"
           name: "Carbon dioxide, fossil, to air"
@@ -470,7 +550,15 @@ process_inventory:
               collection_protocol_id: cp_fuel
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel_co2)"
+                upper: "max(H_diesel_co2)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel_co2"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: diesel_nox
           role: "Diesel NOx"
           name: "Nitrogen oxides, as NO2, to air"
@@ -489,7 +577,15 @@ process_inventory:
               collection_protocol_id: cp_fuel
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel_nox)"
+                upper: "max(H_diesel_nox)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel_nox"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: diesel_pm25
           role: "Diesel PM2.5"
           name: "Particulate matter, below 2.5 micrometres, to air"
@@ -508,7 +604,15 @@ process_inventory:
               collection_protocol_id: cp_fuel
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_diesel_pm25)"
+                upper: "max(H_diesel_pm25)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for diesel_pm25"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: hfc32_air
           role: "HFC-32 release"
           name: "Difluoromethane (HFC-32), to air"
@@ -527,7 +631,15 @@ process_inventory:
               collection_protocol_id: cp_cooling
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_hfc32_air)"
+                upper: "max(H_hfc32_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for hfc32_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: hfc125_air
           role: "HFC-125 release"
           name: "Pentafluoroethane (HFC-125), to air"
@@ -546,7 +658,15 @@ process_inventory:
               collection_protocol_id: cp_cooling
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_hfc125_air)"
+                upper: "max(H_hfc125_air)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for hfc125_air"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
   - id: assets
     label: "Network infrastructure provision and retirement"
     inputs:
@@ -626,7 +746,15 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_nonip_switch_asset)"
+                upper: "max(H_nonip_switch_asset)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for nonip_switch_asset"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: fibre_cable_asset
           role: "Optical fibre cable annual manufacture equivalent"
           name: "Optical fibre cable"
@@ -664,7 +792,15 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_microwave_radio_asset)"
+                upper: "max(H_microwave_radio_asset)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for microwave_radio_asset"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: fixed_radio_node_asset
           role: "Fixed-wireless data access base station annual manufacture equivalent"
           name: "Fixed-wireless data access base station"
@@ -721,7 +857,15 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_steel_tower_asset)"
+                upper: "max(H_steel_tower_asset)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for steel_tower_asset"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: concrete_foundation_asset
           role: "Reinforced concrete radio-tower foundation annual manufacture equivalent"
           name: "Reinforced concrete radio-tower foundation"
@@ -767,7 +911,15 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_packet_router)"
+                upper: "max(H_waste_packet_router)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_packet_router"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: waste_copper_pair_cable
           role: "Retired twisted-pair copper telecommunications cable"
           name: "Waste twisted-pair copper telecommunications cable"
@@ -786,7 +938,15 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_copper_pair_cable)"
+                upper: "max(H_waste_copper_pair_cable)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_copper_pair_cable"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: waste_coaxial_cable
           role: "Retired coaxial data transmission cable"
           name: "Waste coaxial data transmission cable"
@@ -805,7 +965,15 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_coaxial_cable)"
+                upper: "max(H_waste_coaxial_cable)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_coaxial_cable"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: waste_nonip_switch
           role: "Retired non-IP data-network switch"
           name: "Waste non-IP data-network switch"
@@ -824,7 +992,15 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_nonip_switch)"
+                upper: "max(H_waste_nonip_switch)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_nonip_switch"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: waste_fibre_cable
           role: "Retired optical fibre cable"
           name: "Waste optical fibre cable"
@@ -843,7 +1019,15 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_fibre_cable)"
+                upper: "max(H_waste_fibre_cable)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_fibre_cable"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: waste_microwave_radio
           role: "Retired point-to-point microwave radio transceiver"
           name: "Waste point-to-point microwave radio transceiver"
@@ -862,7 +1046,15 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_microwave_radio)"
+                upper: "max(H_waste_microwave_radio)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_microwave_radio"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: waste_fixed_radio_node
           role: "Retired fixed-wireless data access base station"
           name: "Waste fixed-wireless data access base station"
@@ -881,7 +1073,15 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_fixed_radio_node)"
+                upper: "max(H_waste_fixed_radio_node)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_fixed_radio_node"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: waste_lead_battery
           role: "Retired stationary lead-acid battery"
           name: "Waste stationary lead-acid battery"
@@ -900,7 +1100,15 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_lead_battery)"
+                upper: "max(H_waste_lead_battery)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_lead_battery"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: waste_steel_tower
           role: "Retired steel telecommunications tower"
           name: "Waste steel telecommunications tower"
@@ -919,7 +1127,15 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_steel_tower)"
+                upper: "max(H_waste_steel_tower)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_steel_tower"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: waste_concrete_foundation
           role: "Retired reinforced concrete radio-tower foundation"
           name: "Waste reinforced concrete radio-tower foundation"
@@ -938,7 +1154,15 @@ process_inventory:
               collection_protocol_id: cp_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_concrete_foundation)"
+                upper: "max(H_waste_concrete_foundation)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_concrete_foundation"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         []
   - id: cpe
@@ -963,7 +1187,15 @@ process_inventory:
               collection_protocol_id: cp_cpe_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cpe_router_asset)"
+                upper: "max(H_cpe_router_asset)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for cpe_router_asset"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: copper_modem_asset
           role: "Copper-pair termination manufacture equivalent"
           name: "Copper-pair data termination modem"
@@ -1039,7 +1271,15 @@ process_inventory:
               collection_protocol_id: cp_cpe_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_fixed_radio_modem_asset)"
+                upper: "max(H_fixed_radio_modem_asset)"
+                unit: "item"
+                basis: "Per reference flow, independently screened by qa_matched_records for fixed_radio_modem_asset"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: satellite_terminal_asset
           role: "Fixed satellite earth terminal annual manufacture equivalent"
           name: "Fixed satellite earth terminal"
@@ -1062,12 +1302,12 @@ process_inventory:
             ranges: []
         - row_id: cpe_electricity
           role: "Fixed CPE electricity"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66) / MJ"
-          description: "Calculation rules: normalize_delivery. Use complete socket/input-power measurements at both handovers, including modem/terminal idle and power-supply losses once; disjoint from provider-included ground/CPE power."
+          description: "Calculation rules: normalize_delivery. Use complete socket/input-power measurements at both handovers, including modem/terminal idle and power-supply losses once; disjoint from provider-included ground/CPE power. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
           amount:
             expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
             value_mode: "calculated_value"
@@ -1080,7 +1320,15 @@ process_inventory:
               collection_protocol_id: cp_cpe_power
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cpe_electricity)"
+                upper: "max(H_cpe_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for cpe_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -1107,7 +1355,15 @@ process_inventory:
               collection_protocol_id: cp_cpe_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_cpe_router)"
+                upper: "max(H_waste_cpe_router)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_cpe_router"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: waste_copper_modem
           role: "Retired copper-pair data termination modem"
           name: "Waste copper-pair data termination modem"
@@ -1126,7 +1382,15 @@ process_inventory:
               collection_protocol_id: cp_cpe_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_copper_modem)"
+                upper: "max(H_waste_copper_modem)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_copper_modem"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: waste_coaxial_modem
           role: "Retired coaxial data termination modem"
           name: "Waste coaxial data termination modem"
@@ -1145,7 +1409,15 @@ process_inventory:
               collection_protocol_id: cp_cpe_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_coaxial_modem)"
+                upper: "max(H_waste_coaxial_modem)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_coaxial_modem"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: waste_optical_terminal
           role: "Retired optical network terminal"
           name: "Waste optical network terminal"
@@ -1164,7 +1436,15 @@ process_inventory:
               collection_protocol_id: cp_cpe_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_optical_terminal)"
+                upper: "max(H_waste_optical_terminal)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_optical_terminal"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: waste_fixed_radio_modem
           role: "Retired fixed-wireless data modem"
           name: "Waste fixed-wireless data modem"
@@ -1183,7 +1463,15 @@ process_inventory:
               collection_protocol_id: cp_cpe_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_fixed_radio_modem)"
+                upper: "max(H_waste_fixed_radio_modem)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_fixed_radio_modem"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: waste_satellite_terminal
           role: "Retired fixed satellite earth terminal"
           name: "Waste fixed satellite earth terminal"
@@ -1202,7 +1490,15 @@ process_inventory:
               collection_protocol_id: cp_cpe_assets
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_waste_satellite_terminal)"
+                upper: "max(H_waste_satellite_terminal)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for waste_satellite_terminal"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         []
   - id: support
@@ -1211,12 +1507,12 @@ process_inventory:
       product:
         - row_id: support_electricity
           role: "Support electricity"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66) / MJ"
-          description: "Calculation rules: normalize_delivery. Only separate low-voltage office/software/provisioning/billing power outside network/CPE and purchased compute pools."
+          description: "Calculation rules: normalize_delivery. Only separate low-voltage office/software/provisioning/billing power outside network/CPE and purchased compute pools. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified."
           amount:
             expression: "Calculated attributable quantity per reference flow from the linked collection protocol."
             value_mode: "calculated_value"
@@ -1229,7 +1525,15 @@ process_inventory:
               collection_protocol_id: cp_support
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_support_electricity)"
+                upper: "max(H_support_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for support_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: field_travel
           role: "Field maintenance travel"
           name: "Passenger transport by diesel passenger car"
@@ -1248,7 +1552,15 @@ process_inventory:
               collection_protocol_id: cp_support
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_field_travel)"
+                upper: "max(H_field_travel)"
+                unit: "person-km"
+                basis: "Per reference flow, independently screened by qa_matched_records for field_travel"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: cloud_management
           role: "Purchased management compute"
           name: "Virtual machine compute service"
@@ -1267,7 +1579,15 @@ process_inventory:
               collection_protocol_id: cp_support
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cloud_management)"
+                upper: "max(H_cloud_management)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for cloud_management"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -1340,8 +1660,8 @@ dataset_production:
       process_id: "network"
       flow_role: "backup diesel and each air species"
       record_type: "fuel stock and generator records"
-      raw_fields: "opening/closing stock; external receipts/exports; density; mass; engine/load/control/hours; each species measurement or factor/unit"
-      collection_method: "Reconcile mass consumption with run logs; obtain actual engine/load/control-specific measurements or factors; calculate combustion_species before the sole allocation and normalization"
+      raw_fields: "opening/closing stock; external receipts/exports; density; mass; engine/load/control/hours; each species measurement or factor/unit Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence. Opening and closing stock by fuel lot, external movements, metered burner feed, measured pre-combustion leakage and discard by destination, prior supply postings."
+      collection_method: "Reconcile mass consumption with run logs; obtain actual engine/load/control-specific measurements or factors; calculate combustion_species before the sole allocation and normalization Reconcile source-specific releases with the net total on the same boundary."
       unit: "kg; h; kg pollutant/kg fuel"
       frequency: "Each receipt/run and annual balance"
       temporal_coverage: "Same complete twelve months"
@@ -1483,7 +1803,7 @@ dataset_production:
         - itu-l1410-2024
     - id: combustion_species
       applies_to: "diesel_co2, diesel_nox, diesel_pm25"
-      rule: "Fuel mass consumed=opening stock+external receipts-closing stock-external non-generator exports. Use actual density for volume records. Calculate each pollutant from measured total or matched engine/load/control-specific factor and raw fuel mass; no default factor is supplied. Then annual_allocation and normalize_delivery each occur once."
+      rule: "Fuel mass consumed=opening stock+external receipts-closing stock-external non-generator exports - pre-combustion leakage and discard. Use actual density for volume records. Calculate each pollutant from measured total or matched engine/load/control-specific factor and raw fuel mass; no default factor is supplied. Then annual_allocation and normalize_delivery each occur once. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission."
       inputs:
         - cp_fuel
         - "fuel mass/density"
@@ -1515,6 +1835,13 @@ dataset_production:
       output: "Separate annual and per-package water, wastewater, vapour and drift"
       source_ids:
         - itu-l1410-2024
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
   data_quality_requirements:
     - id: annual_function
       applies_to: "annual service-function report"
@@ -1591,6 +1918,16 @@ validation_rules:
     rule: "Verify exact flow/property/group identity, units and official bilingual displays before identity-complete delivery. Candidate mechanical pass does not establish scientific approval, complete inventory identity or publication authority."
     source_ids:
       - itu-l1410-2024
+  - rule_id: verify_fossil_origin
+    applies_to: "foreground_dataset_conformance"
+    rule: "Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: verify_fuel_draw
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved."
+    source_ids:
+      - itu-l1410-2024
 published_dataset_profile:
   dataset_role: "Attributional annual metered data-transmission service result plus compatible supplementary delivered1GB package factor, with its full capacity/SLA/interface/usage profile"
   downstream_use: "secondary_dataset; background_dataset"
@@ -1618,7 +1955,7 @@ data_sources:
     used_for: "Conditional satellite lifecycle space/launch/ground boundary and method/impact coverage gaps"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:25460798974466db542d3984d7565a9ac7f9253498018aafa96e0015caf59c76"
+  source_sha256: "sha256:3b25e344d649a03ca750b5d056b71655c2f69b9296625e229de4a348ff3eb668"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_10483"
@@ -1669,16 +2006,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_63197"
+    - unit_id: "normative_79818"
       family: "allocation"
       span:
         start:
-          offset: 63197
-          line: 980
+          offset: 79818
+          line: 1300
           column: 1
         end:
-          offset: 65937
-          line: 991
+          offset: 82558
+          line: 1311
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_direct | Directly assign dedicated measured resources first, then create disjoint annual pools with every sharing service/user in the denominator, including non-target traffic. Separate access/control, transport, CPE, cooling and support when their drivers differ. Do not allocate using price or nominal advertised throughput alone. | itu-l1410-2024 |\n| allocation_load_idle | For traffic-sensitive shared transmission use measured carried traffic or a validated resource-load model. Separate load-independent availability/idle pools and allocate using evidenced access/capacity-time or another justified physical driver across all sharing services. Include congestion, failed work, retries, protection and active reserve. Validate the driver against power/resource measurements; do not assume a linear universal kWh/GB relationship. | itu-l1410-2024 |\n| allocation_cpe | Attribute required CPE by its physical service use and the complete functions/users it supports; single-service dedicated CPE can have share1 even when no data is delivered. Shared standby/manufacture is not charged in full separately to every service. Supplier-included CPE and power are excluded from the duplicate foreground pool. | itu-l1410-2024 |\n| allocation_supplier | Reconcile every supplier segment's native unit, layer, receiving criterion, header policy, period and lifecycle boundary. Use one bundled supplier inventory, or disjoint reservation baseline and variable-only transport inputs. A per-delivered-unit factor alone cannot establish zero-use reservation burden. Do not add failed/retry quantities again if already contained in the supplier unit inventory. Missing conversion/baseline evidence requires review, not zero. | itu-l1410-2024 |\n| allocation_once | Calculate unallocated annual physical, asset and pollutant quantities first. Apply the target service share once to obtain annual Q_year and only then divide by the same stratum's positive D_GB. Directly target-attributed supplier records use share1. The fixed data_delivery output is1item and is never allocated/divided again. Annual and delivered-GB results use one consistent pool model. | itu-l1410-2024 |\n| allocation_support_recovery | Assign support by actual work/time/transactions or another validated compatible physical driver; a justified economic fallback requires complete same-year pools and sensitivity. Record supplier recycling/treatment conventions and physical recovered refrigerant exports, without automatic avoided-production credits or duplicated EOL. Independent recycling/allocation review remains required for material alternatives. | itu-l1410-2024 |\n\n"
       headings:
@@ -1697,12 +2034,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 63197
-              line: 980
+              offset: 79818
+              line: 1300
               column: 1
             end:
-              offset: 63237
-              line: 980
+              offset: 79858
+              line: 1300
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1717,18 +2054,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_84677"
+    - unit_id: "normative_103360"
       family: "validation"
       span:
         start:
-          offset: 84677
-          line: 1035
+          offset: 103360
+          line: 1356
           column: 1
         end:
-          offset: 87294
-          line: 1046
+          offset: 106321
+          line: 1369
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validation_scope | Require complete applicability and reference qualifiers. Reject client-exclusive specified-point links, mobile access, ordinary Internet/hosting reference products and unlike-SLA/layer pooling. Verify fixed-site satellite scope and actual CPE/space/launch/ground boundaries when applicable. | unsd-cpc30-data-transmission; itu-l1410-2024; arcep-ict-gap-2023 |\n| validation_delivery | Reconcile sending/receiving and supplier counters by declared SDU/layer/header/direction/recipient, preserving retries, failures, control, queue boundaries and billing distinctions. Reject duplicate ingress-plus-egress counts, unsupported application-goodput claims and silent GB/GiB or bit/byte conversion. | nist-binary-prefixes; itu-l1410-2024 |\n| validation_supply | Require the basic annual service-function report and Q_year including availability, idle and zero-use burdens. Per-package delivery normalization requires actual same-profile D_GB>0; zero/unknown delivery cannot pass as a usable1GB inventory. Fixed output is1item and is not itself allocated/divided. | itu-l1410-2024 |\n| validation_numeric | All amounts, counter deltas, drivers, factors, densities, lives, fractions and metrics must be finite. Quantities and weights are nonnegative. Calendar period, useful lives, densities for volume/mass conversion and applicable complete driver totals are strictly positive. In-service/allocation/retrieval/treatment/water fractions lie in[0,1] and reconcile. Released-mixture species fractions are finite and nonnegative and sum to1 within documented measurement/rounding uncertainty; missing constituents remain review gaps, never silently renormalized. Require D_GB>0 only to calculate the per-GB result; preserve a zero-delivery annual report. Negative fuel/refrigerant/water residuals, missing denominators or incompatible units require error/manual review, never invented zero. | itu-l1410-2024; nist-binary-prefixes |\n| validation_overlap | Reconcile annual pools, supplier bundled/split modes, calendar asset conversions, CPE inclusion, water/refrigerant balances and one allocation plus one normalization. No duplicate provider energy, included equipment/components, treatment or automatic avoided-production credit. | itu-l1410-2024 |\n| validation_identity | Verify exact flow/property/group identity, units and official bilingual displays before identity-complete delivery. Candidate mechanical pass does not establish scientific approval, complete inventory identity or publication authority. | itu-l1410-2024 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validation_scope | Require complete applicability and reference qualifiers. Reject client-exclusive specified-point links, mobile access, ordinary Internet/hosting reference products and unlike-SLA/layer pooling. Verify fixed-site satellite scope and actual CPE/space/launch/ground boundaries when applicable. | unsd-cpc30-data-transmission; itu-l1410-2024; arcep-ict-gap-2023 |\n| validation_delivery | Reconcile sending/receiving and supplier counters by declared SDU/layer/header/direction/recipient, preserving retries, failures, control, queue boundaries and billing distinctions. Reject duplicate ingress-plus-egress counts, unsupported application-goodput claims and silent GB/GiB or bit/byte conversion. | nist-binary-prefixes; itu-l1410-2024 |\n| validation_supply | Require the basic annual service-function report and Q_year including availability, idle and zero-use burdens. Per-package delivery normalization requires actual same-profile D_GB>0; zero/unknown delivery cannot pass as a usable1GB inventory. Fixed output is1item and is not itself allocated/divided. | itu-l1410-2024 |\n| validation_numeric | All amounts, counter deltas, drivers, factors, densities, lives, fractions and metrics must be finite. Quantities and weights are nonnegative. Calendar period, useful lives, densities for volume/mass conversion and applicable complete driver totals are strictly positive. In-service/allocation/retrieval/treatment/water fractions lie in[0,1] and reconcile. Released-mixture species fractions are finite and nonnegative and sum to1 within documented measurement/rounding uncertainty; missing constituents remain review gaps, never silently renormalized. Require D_GB>0 only to calculate the per-GB result; preserve a zero-delivery annual report. Negative fuel/refrigerant/water residuals, missing denominators or incompatible units require error/manual review, never invented zero. | itu-l1410-2024; nist-binary-prefixes |\n| validation_overlap | Reconcile annual pools, supplier bundled/split modes, calendar asset conversions, CPE inclusion, water/refrigerant balances and one allocation plus one normalization. No duplicate provider energy, included equipment/components, treatment or automatic avoided-production credit. | itu-l1410-2024 |\n| validation_identity | Verify exact flow/property/group identity, units and official bilingual displays before identity-complete delivery. Candidate mechanical pass does not establish scientific approval, complete inventory identity or publication authority. | itu-l1410-2024 |\n| verify_fossil_origin | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | itu-l1410-2024 |\n| verify_fuel_draw | Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved. | itu-l1410-2024 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1745,12 +2082,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 84677
-              line: 1035
+              offset: 103360
+              line: 1356
               column: 1
             end:
-              offset: 84699
-              line: 1035
+              offset: 103382
+              line: 1356
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1821,159 +2158,185 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_direct"
       identity_kind: "explicit"
-      unit_id: "normative_63197"
+      unit_id: "normative_79818"
       source_span:
         start:
-          offset: 63291
-          line: 984
+          offset: 79912
+          line: 1304
           column: 1
         end:
-          offset: 63655
-          line: 984
+          offset: 80276
+          line: 1304
           column: 365
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_load_idle"
       identity_kind: "explicit"
-      unit_id: "normative_63197"
+      unit_id: "normative_79818"
       source_span:
         start:
-          offset: 63656
-          line: 985
+          offset: 80277
+          line: 1305
           column: 1
         end:
-          offset: 64156
-          line: 985
+          offset: 80777
+          line: 1305
           column: 501
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_cpe"
       identity_kind: "explicit"
-      unit_id: "normative_63197"
+      unit_id: "normative_79818"
       source_span:
         start:
-          offset: 64157
-          line: 986
+          offset: 80778
+          line: 1306
           column: 1
         end:
-          offset: 64528
-          line: 986
+          offset: 81149
+          line: 1306
           column: 372
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_supplier"
       identity_kind: "explicit"
-      unit_id: "normative_63197"
+      unit_id: "normative_79818"
       source_span:
         start:
-          offset: 64529
-          line: 987
+          offset: 81150
+          line: 1307
           column: 1
         end:
-          offset: 65036
-          line: 987
+          offset: 81657
+          line: 1307
           column: 508
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_once"
       identity_kind: "explicit"
-      unit_id: "normative_63197"
+      unit_id: "normative_79818"
       source_span:
         start:
-          offset: 65037
-          line: 988
+          offset: 81658
+          line: 1308
           column: 1
         end:
-          offset: 65466
-          line: 988
+          offset: 82087
+          line: 1308
           column: 430
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_support_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_63197"
+      unit_id: "normative_79818"
       source_span:
         start:
-          offset: 65467
-          line: 989
+          offset: 82088
+          line: 1309
           column: 1
         end:
-          offset: 65935
-          line: 989
+          offset: 82556
+          line: 1309
           column: 469
     - pointer: "/validation_rules/0"
       rule_id: "validation_scope"
       identity_kind: "explicit"
-      unit_id: "normative_84677"
+      unit_id: "normative_103360"
       source_span:
         start:
-          offset: 84753
-          line: 1039
+          offset: 103436
+          line: 1360
           column: 1
         end:
-          offset: 85133
-          line: 1039
+          offset: 103816
+          line: 1360
           column: 381
     - pointer: "/validation_rules/1"
       rule_id: "validation_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_84677"
+      unit_id: "normative_103360"
       source_span:
         start:
-          offset: 85134
-          line: 1040
+          offset: 103817
+          line: 1361
           column: 1
         end:
-          offset: 85506
-          line: 1040
+          offset: 104189
+          line: 1361
           column: 373
     - pointer: "/validation_rules/2"
       rule_id: "validation_supply"
       identity_kind: "explicit"
-      unit_id: "normative_84677"
+      unit_id: "normative_103360"
       source_span:
         start:
-          offset: 85507
-          line: 1041
+          offset: 104190
+          line: 1362
           column: 1
         end:
-          offset: 85848
-          line: 1041
+          offset: 104531
+          line: 1362
           column: 342
     - pointer: "/validation_rules/3"
       rule_id: "validation_numeric"
       identity_kind: "explicit"
-      unit_id: "normative_84677"
+      unit_id: "normative_103360"
       source_span:
         start:
-          offset: 85849
-          line: 1042
+          offset: 104532
+          line: 1363
           column: 1
         end:
-          offset: 86693
-          line: 1042
+          offset: 105376
+          line: 1363
           column: 845
     - pointer: "/validation_rules/4"
       rule_id: "validation_overlap"
       identity_kind: "explicit"
-      unit_id: "normative_84677"
+      unit_id: "normative_103360"
       source_span:
         start:
-          offset: 86694
-          line: 1043
+          offset: 105377
+          line: 1364
           column: 1
         end:
-          offset: 87013
-          line: 1043
+          offset: 105696
+          line: 1364
           column: 320
     - pointer: "/validation_rules/5"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_84677"
+      unit_id: "normative_103360"
       source_span:
         start:
-          offset: 87014
-          line: 1044
+          offset: 105697
+          line: 1365
           column: 1
         end:
-          offset: 87292
-          line: 1044
+          offset: 105975
+          line: 1365
           column: 279
+    - pointer: "/validation_rules/6"
+      rule_id: "verify_fossil_origin"
+      identity_kind: "explicit"
+      unit_id: "normative_103360"
+      source_span:
+        start:
+          offset: 105976
+          line: 1366
+          column: 1
+        end:
+          offset: 106131
+          line: 1366
+          column: 156
+    - pointer: "/validation_rules/7"
+      rule_id: "verify_fuel_draw"
+      identity_kind: "explicit"
+      unit_id: "normative_103360"
+      source_span:
+        start:
+          offset: 106132
+          line: 1367
+          column: 1
+        end:
+          offset: 106319
+          line: 1367
+          column: 188
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -2001,27 +2364,27 @@ normative_context:
           column: 281
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_63197"
+      unit_id: "normative_79818"
       source_span:
         start:
-          offset: 63197
-          line: 980
+          offset: 79818
+          line: 1300
           column: 1
         end:
-          offset: 63237
-          line: 980
+          offset: 79858
+          line: 1300
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_84677"
+      unit_id: "normative_103360"
       source_span:
         start:
-          offset: 84677
-          line: 1035
+          offset: 103360
+          line: 1356
           column: 1
         end:
-          offset: 84699
-          line: 1035
+          offset: 103382
+          line: 1356
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2030,5 +2393,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:25460798974466db542d3984d7565a9ac7f9253498018aafa96e0015caf59c76"
-  generated_content_sha256: "sha256:19223e1f013cb264f4e4472e034fbb093d6e3c5ad881c0401b3d4c80950c884f"
+    sha256: "sha256:3b25e344d649a03ca750b5d056b71655c2f69b9296625e229de4a348ff3eb668"
+  generated_content_sha256: "sha256:244507348acf9fd9a7bcbfebb35d3b63c9a075f1d50d6d0eac04197553127c9b"

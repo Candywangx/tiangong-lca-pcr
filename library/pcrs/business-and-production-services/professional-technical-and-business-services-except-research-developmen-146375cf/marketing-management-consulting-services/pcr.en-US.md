@@ -133,6 +133,14 @@ Mandatory quantity derivation and state restrictions: Accepted commissioned stud
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p02_research`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p02_market_study)
+  - Upper: max(H_p02_market_study)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for p02_market_study
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -169,6 +177,14 @@ Mandatory quantity derivation and state restrictions: Compatible accepted subcon
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p03_strategy`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p03_subconsulting)
+  - Upper: max(H_p03_subconsulting)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for p03_subconsulting
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -205,6 +221,14 @@ Mandatory quantity derivation and state restrictions: Actual native board consum
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p04_prototype`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p04_paperboard)
+  - Upper: max(H_p04_paperboard)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p04_paperboard
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -232,6 +256,14 @@ Mandatory quantity derivation and state restrictions: Actual dispatch mass from 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p04_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p04_board_waste)
+  - Upper: max(H_p04_board_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p04_board_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -302,6 +334,14 @@ Mandatory quantity derivation and state restrictions: Measured dispatched paper 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p05_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p05_paper_waste)
+  - Upper: max(H_p05_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p05_paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -318,7 +358,7 @@ Covers the verified allocation of desk analysis, research computing, prototype w
 
 Mandatory quantity derivation and state restrictions: Allocated meter kWh multiplied by 3.6 MJ/kWh; apply c_energy and c_normalize. Later-duty quantities additionally link their cp_p06_events IDs and unique c_events settlement.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Foreground record (`foreground_record`)
@@ -328,6 +368,14 @@ Mandatory quantity derivation and state restrictions: Allocated meter kWh multip
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p06_energy`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p06_electricity)
+  - Upper: max(H_p06_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for p06_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hosted research workspace (`p06_cloud`)
 
@@ -362,6 +410,14 @@ Mandatory quantity derivation and state restrictions: Native production share fr
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p06_asset`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p06_laptop)
+  - Upper: max(H_p06_laptop)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for p06_laptop
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Attributable office water (`p06_water`)
 
@@ -379,6 +435,14 @@ Mandatory quantity derivation and state restrictions: Allocated measured supplie
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p06_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p06_water)
+  - Upper: max(H_p06_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for p06_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Completed board recycling (`p06_board_recycling`)
 
@@ -396,6 +460,14 @@ Mandatory quantity derivation and state restrictions: Operator-confirmed complet
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p06_board_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p06_board_recycling)
+  - Upper: max(H_p06_board_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p06_board_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Completed handout recycling (`p06_paper_recycling`)
 
@@ -413,6 +485,14 @@ Mandatory quantity derivation and state restrictions: Operator-confirmed complet
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p06_paper_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_p06_paper_recycling)
+  - Upper: max(H_p06_paper_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for p06_paper_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -436,6 +516,14 @@ Output is the accepted contracted function with its specified extent, quality an
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p06_acceptance`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -448,7 +536,7 @@ Output is the accepted contracted function with its specified extent, quality an
 | --- | --- | --- |
 | `a_direct` | Subdivide dedicated project activities first. Shared electricity uses measured equipment/site activity, facility use uses occupied area-time or a demonstrated causal driver, and shared studies use documented attributable research scope/use. Preserve all beneficiaries, nonmarketing work, failed work and idle periods in the reconciliation; justify disposition of residual overhead. Fees and consultant hours are not physical exchanges; hours may be a demonstrated allocation driver. [ghg-product-2011] | `ghg-product-2011` |
 | `a_asset` | Only actual reusable hardware/research resources invoke a ledger; ordinary consulting advice has no automatic IP-original amortization. For each original source event distinguish native N0 (Item(s)), compatible supplier reference R_s (Item(s)), and supplier vector V_s per R_s: complete event B0 = (N0 / R_s) × V_s. Capacity C0/C_rem in evidenced hours is a separate allocation driver, never a supplier reference. Preserve previously posted native/vector H and each original beneficiary/cohort/Q, source/event IDs, phase history and remaining native/vector. For a revised phase use s = attributed actual hours / C_rem and allocate s × native remainder and s × vector remainder separately; conserve H and never expand B0 again. New batteries/repairs are separate source events. At retirement allocate the entire unused residual exactly once to evidenced original beneficiaries using a documented causal residual rule, including other clients and owned failed/idle activity; retain each original Q for settlement. Zero-output failed/idle pools retain an explicit responsible owner and unresolved/overhead burden without division by zero or reassignment to new successful projects. Record the retirement settlement ID/prior posts, recipient weights and original-Q native/vector results. Physical device custody remains one actual device until transfer/disposal; fractional production shares are not physical waste quantities. [ghg-product-2011] | `ghg-product-2011` |
-| `a_stock` | For board and paper, retain source-event opening stock, receipts, consumption, irreversible loss, returns and closing stock. Native stock opening + receipts = consumption + loss + returns + closing; keep the previously posted portion and carried manufacturing vector separately. Consumption/loss draws only unposted carried burdens, and unavoidable unused losses require one disposition. Recovered sales and advice do not automatically create avoided-production credits. [ghg-product-2011] | `ghg-product-2011` |
+| `a_stock` | For board and paper, retain source-event opening stock, receipts, intact transfers in and out, consumption, irreversible loss, returns and closing stock. Native stock opening + receipts +unused transfers in=unused transfers out+ consumption + loss + returns + closing; keep the previously posted portion and carried manufacturing vector separately. Consumption/loss draws only unposted carried burdens, and unavoidable unused losses require one disposition. Recovered sales and advice do not automatically create avoided-production credits. [ghg-product-2011] Apply c_stock by lot. Keep intact transfers separate from receipts, returns, use and loss. Cancel internal movements and pass posting history and remaining manufacturing burden to the recipient once. | `ghg-product-2011` |
 | `a_waste` | Operational waste treatment is recorded as a finite duty/event, without durable lifetime amortization. Stored waste retains its original generating assignment/Q. Match chemistry, route, interval and cohort before actual completion replaces a scenario or posts one versioned actual-minus-previous delta; never add a second full entry. Include real pending contractual and waste duties in cp_p06_events with their own native quantities and suppliers, not laptop capacity denominators. [ghg-product-2011] | `ghg-product-2011` |
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
@@ -462,10 +550,10 @@ The following protocols specify collection for the first actual data package; th
 | cp_p01_scope | p01 | Contract function and duties | primary record and reconciliation | assignment ID; functions; client groups/products; channels; brands; geography; start/end; acceptance; research/prototype/training/site/retention duties; owner | Contract-to-workplan review with client acceptance and responsibility register; classify each actual work package | Item(s); dates; declared extent | per event and interval-end reconciliation | preparation through acceptance and specified later duties; original cohort across intervals | actual consultant/client/supplier sites and process boundary | No resource quantity; define compatible Q cohorts before collecting | Signed scope, exclusions and amendments |
 | cp_p02_research | p02 | Customer research service | primary record and reconciliation | supplier; study acceptance; interview sample/medium; field location; respondent/resource responsibility; native study count; R; coverage; shared beneficiaries | Match purchase, actual field logs and supplier primary study inventory; distinguish payments from actual travel/materials Mandatory aggregation derivation: Allocate accepted study native quantity to functional cohort; apply c_supplier then c_normalize once | Item(s) per accepted study; supplier native units | per event and interval-end reconciliation | preparation through acceptance and specified later duties; original cohort across intervals | actual consultant/client/supplier sites and process boundary | per reference flow | Research brief, sample frame, invoices, supplier reference/vector and coverage |
 | cp_p03_strategy | p03 | Strategy programmes and subconsulting | primary record and reconciliation | function strata; diagnosis versions; programme acceptance; subcontract supplier; native assignments; supplier R; boundary; allocation driver | Review actual pricing/customer-service/advertising/channel/sales/packaging strategy deliverables and compatible subcontract acceptance Mandatory aggregation derivation: Retain parent-child responsibility, assign native quantity without recursive duplication; c_supplier and c_normalize | Item(s) per accepted subcontract function | per event and interval-end reconciliation | preparation through acceptance and specified later duties; original cohort across intervals | actual consultant/client/supplier sites and process boundary | per reference flow | Versioned analysis, scope and acceptance, supplier coverage |
-| cp_p04_prototype | p04 | Actual packaging prototype board | primary record and reconciliation | prototype/test ID; board specification; calibrated weighed mass; stock event; opening/receipts/use/loss/returns/closing; prior posted share; carried vector; supplier coverage | Weigh board feed and unused/trim stock by source event; reconcile accepted and failed prototype iterations; screen all actual additives separately Mandatory aggregation derivation: c_stock gives assignment consumed/lost native mass and unposted vector; c_normalize once | kg dry/wet state explicitly declared | per event and interval-end reconciliation | preparation through acceptance and specified later duties; original cohort across intervals | actual consultant/client/supplier sites and process boundary | per reference flow | Scale calibration, issue/return tickets, BOM and supplier inventory |
+| cp_p04_prototype | p04 | Actual packaging prototype board | primary record and reconciliation | prototype/test ID; board specification; calibrated weighed mass; stock event; opening/receipts/use/loss/returns/closing; prior posted share; carried vector; supplier coverage Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history. | Weigh board feed and unused/trim stock by source event; reconcile accepted and failed prototype iterations; screen all actual additives separately Mandatory aggregation derivation: c_stock gives assignment consumed/lost native mass and unposted vector; c_normalize once | kg dry/wet state explicitly declared | per event and interval-end reconciliation | preparation through acceptance and specified later duties; original cohort across intervals | actual consultant/client/supplier sites and process boundary | per reference flow | Scale calibration, issue/return tickets, BOM and supplier inventory |
 | cp_p04_waste | p04 | Prototype board waste custody | primary record and reconciliation | source task/Q; chemistry; interval; producer opening/generated/dispatched/closing; transit opening/dispatch/receipt/closing; operator opening/receipt/completed/loss/closing; route ; distinguish untreated operator stock and feed transfer; completion evidence independent of feed; treatment internal stock/auxiliary inputs separately reconciled under c_waste; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual | Weigh generation and each custody transfer independently; obtain operator records matching the same interval/cohort Mandatory aggregation derivation: c_waste: card output is dispatch only; retain generated/stored/pending/completed states separately; original Q For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances. | kg by cohort and interval | per event and interval-end reconciliation | preparation through acceptance and specified later duties; original cohort across intervals | actual consultant/client/supplier sites and process boundary | per reference flow | Custody tickets, weighbridge and operator completion/stock evidence |
 | cp_p05_travel | p05 | Field/training rail travel | primary record and reconciliation | visit purpose; assignment/beneficiaries; traveller; route/legs; distance; class; cancellation; supplier R and boundary | Match tickets to actual attendance and rail route distance; allocate multi-purpose legs using justified causal scope Mandatory aggregation derivation: Sum actual assigned passenger-distance; retain cancelled-work attributable resources; c_supplier and c_normalize | passenger-km | per event and interval-end reconciliation | preparation through acceptance and specified later duties; original cohort across intervals | actual consultant/client/supplier sites and process boundary | per reference flow | Tickets, route evidence, attendance and supplier inventory |
-| cp_p05_training | p05 | Training delivery and paper | primary record and reconciliation | session ID; client audience; mode/duration; acceptance; handout paper grade/grammage; weighed mass; opening/receipts/use/loss/return/closing; prior posted and carried vector | Match actual delivered sessions to handout weighing and inventory tickets; investigate venues, equipment, inks and supplies as separate actual cards Mandatory aggregation derivation: Apply c_stock to paper; allocate only actual responsibility; c_normalize | kg paper; session evidence not output denominator | per event and interval-end reconciliation | preparation through acceptance and specified later duties; original cohort across intervals | actual consultant/client/supplier sites and process boundary | per reference flow | Attendance/acceptance, scale/stock records, printer coverage |
+| cp_p05_training | p05 | Training delivery and paper | primary record and reconciliation | session ID; client audience; mode/duration; acceptance; handout paper grade/grammage; weighed mass; opening/receipts/use/loss/return/closing; prior posted and carried vector Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history. | Match actual delivered sessions to handout weighing and inventory tickets; investigate venues, equipment, inks and supplies as separate actual cards Mandatory aggregation derivation: Apply c_stock to paper; allocate only actual responsibility; c_normalize | kg paper; session evidence not output denominator | per event and interval-end reconciliation | preparation through acceptance and specified later duties; original cohort across intervals | actual consultant/client/supplier sites and process boundary | per reference flow | Attendance/acceptance, scale/stock records, printer coverage |
 | cp_p05_waste | p05 | Training paper waste custody | primary record and reconciliation | source session/task/Q; paper chemistry; interval; producer/transit/operator opening and closing; generated; dispatch; receipt; completed input; distinct losses ; distinguish untreated operator stock and feed transfer; completion evidence independent of feed; treatment internal stock/auxiliary inputs separately reconciled under c_waste; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual | Reconcile weighed paper waste and secured destruction custody through actual completed route Mandatory aggregation derivation: c_waste and original-Q c_normalize; never infer completion from destruction request For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances. | kg by cohort and interval | per event and interval-end reconciliation | preparation through acceptance and specified later duties; original cohort across intervals | actual consultant/client/supplier sites and process boundary | per reference flow | Confidential disposal transfers, operator records and stock counts |
 | cp_p06_energy | p06 | Attributable electricity | primary record and reconciliation | meter ID; start/end kWh; site/equipment; actual p01–p06 use; all beneficiaries/idle; allocation driver; supplier geography/voltage/coverage ; duty/event and child-interval IDs; responsible party; original cohort/Q; finite start/end/completion; supplier R_s/V_s/coverage; scenario/version/prior post; posted native/vector; actual receipt; unique replacement/delta settlement ID; remaining pending | Read calibrated/submetered supply, remove cloud/provider-covered load and allocate measured remaining total once Mandatory aggregation derivation: Attributed kWh per cohort; c_energy then c_normalize ; link cp_p06_events and settle same-scope events with c_events, without duplicating resource rows | kWh collected; MJ exchange | per event and interval-end reconciliation | preparation through acceptance and specified later duties; original cohort across intervals | actual consultant/client/supplier sites and process boundary | per reference flow | Meter calibration, bills, load logs and residual reconciliation |
 | cp_p06_cloud | p06 | Cloud retention service | primary record and reconciliation | provider; region; project; GB definition; billing month length; actual GB-time; retention end; supplier R/vector; coverage; compute/network exclusions ; duty/event and child-interval IDs; responsible party; original cohort/Q; finite start/end/completion; supplier R_s/V_s/coverage; scenario/version/prior post; posted native/vector; actual receipt; unique replacement/delta settlement ID; remaining pending | Reconcile provider usage exports and project retention schedule, including post-acceptance obligations Mandatory aggregation derivation: Allocate capacity-time by actual project use, c_supplier and c_normalize; future retention separate scenario ; link cp_p06_events and settle same-scope events with c_events, without duplicating resource rows | GB-month under provider definition | per event and interval-end reconciliation | preparation through acceptance and specified later duties; original cohort across intervals | actual consultant/client/supplier sites and process boundary | per reference flow | Usage exports, contract retention, supplier method and units |
@@ -484,10 +572,11 @@ The following protocols specify collection for the first actual data package; th
 | `c_normalize` | all inventory rows | For each homogeneous completed cohort with Q > 0, x_per_reference = x_attributed / Q; retain native numerator unit. For later settlement use original generating Q, not current new assignments. Expanded vectors are normalized separately once. | x_attributed; Q; original cohort ID; cp_p06_acceptance | traceable attributed native quantity/separate vector | `ghg-product-2011` |
 | `c_supplier` | p02_market_study; p03_subconsulting; p05_rail; p06_cloud; p06_water; p06_board_recycling; p06_paper_recycling | For compatible supplier function/reference only, multiplier = attributed native quantity / supplier reference quantity R after evidenced unit conversion; environmental vector = multiplier × matched supplier vector. Keep native exchange and vector separate; never expand already covered processes twice. | native quantity; R; unit conversion; supplier vector and coverage; process-owned protocol | traceable attributed native quantity/separate vector | `ghg-product-2011` |
 | `c_energy` | p06_electricity | E_MJ = allocated E_kWh × 3.6; retain supplier geography, voltage and supply boundary without inventing supply factor. | E_kWh; cp_p06_energy | traceable attributed native quantity/separate vector | `ghg-product-2011` |
-| `c_stock` | p04_paperboard; p05_training_paper | By original source event: opening + receipts = consumption + irreversible loss + returns + closing. Attribute native consumed/lost quantities and withdraw only their unposted carried vector; preserve previously posted amounts and remaining stock vector. | source-event stock/posted/vector ledger; cp_p04_prototype; cp_p05_training | traceable attributed native quantity/separate vector | `ghg-product-2011` |
+| `c_stock` | p04_paperboard; p05_training_paper | By original source event: opening + receipts + unused transfers in = unused transfers out + consumption + irreversible loss + returns + closing. Attribute native consumed/lost quantities and withdraw only their unposted carried vector; preserve previously posted amounts and remaining stock vector.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary. | source-event stock/posted/vector ledger; cp_p04_prototype; cp_p05_training | traceable attributed native quantity/separate vector | `ghg-product-2011` |
 | `c_asset` | p06_laptop | B0 = (N0 / R_s) × V_s once for compatible supplier native reference, independent of capacity C0/C_rem (hours). For each phase s = attributed actual hours / C_rem; assign s × native remainder and s × vector remainder separately, preserving all historical posts H. At retirement residual_j = evidenced recipient weight_j × remaining native/vector; weights across all original beneficiaries sum to 1. Settle each recipient against its original Q_j once by settlement ID; preserve zero-output failed/idle responsibility without division. Old posts + current all-beneficiary posts + remaining + unique retirement settlement = original native/vector totals. Physical custody is independent. | N0; R_s; V_s; B0; C0/C_rem; H; original beneficiaries/Q; weights; settlement ID; cp_p06_asset | traceable attributed native quantity/separate vector | `ghg-product-2011` |
 | `c_waste` | p04_board_waste; p05_paper_waste; p06_board_recycling; p06_paper_recycling | For each original waste lot keep its generating cohort and original finite positive Q, one common interval [t0,t1) and a declared compatible material/moisture/input basis. G_store, T_transit and O_pending are mutually exclusive generator, transit and operator-pending states. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Every direct transfer, rejection, return and pre-completion loss has dated event IDs and an explicit direction: an operator return via transit is O other_out/T other_in, then T return_received_G/G return_received_G. A direct operator-to-generator return uses O other_out/G other_in instead; direct generator-to-operator delivery uses G other_out/O other_in. A dedicated dispatch, receipt or return_received_G event is never repeated in other_in/other_out. Split other_out into paired internal transfers, actual boundary exits and independently evidenced pre-completion losses with specific fate and continuing responsibility. Cancel paired internal legs only once before summing: total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. Gross repeated dispatch/receipt is not new generation or completion. Stocks and actual flows are finite nonnegative; retain signed unexplained residuals as blocking gaps, not inferred air, completed input or balancing quantities. completed_input is actual original input whose specifically named operation completed, not receipt, pretreatment loss or recovered-product yield. If partial processing changes physical composition, keep O_pending in evidenced original-input status equivalents including unfinished process portions, separately from measured physical stocks; an unresolved conversion blocks reconciliation. Separately reconcile the actual treatment process: physical opening stock+actual feed+auxiliary water+each other material input=physical closing stock+products+residues+species-specific releases/losses, on matched mass/constituent/moisture bases; energy retains its own units. Process feed can differ from completed input during the interval. Treatment products, residues and releases are not additional pre-completion losses or second deductions from pending status, and supplier-covered releases are not posted twice. Omitting openings requires an evidenced zero-opening lot origin over the whole cumulative interval; simple forward-only equations additionally require no reverse/other flows. Retain original Q through custody, scenario replacement and any transferred follow-on duties; successive downstream stages cannot multiply completion of the same named operation. Keep actual and pending/scenario states separate; actual evidence replaces its matched forecast or posts one delta, never adds both. Only evidenced completion calls a compatible treatment supplier using its own positive compatible reference quantity, then normalizes once by original Q. | three custody ledgers; treatment opening/closing and unfinished/treated stock; feed/auxiliary inputs; constituent/species/moisture; completion evidence; original Q; event/version; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual | traceable attributed native quantity/separate vector | `ghg-product-2011` |
 | `c_events` | p06_electricity; p06_cloud; p06_board_recycling; p06_paper_recycling | For one event/finite interval and each native unit separately, retain scenario version quantity n_prev and its already posted vector B_prev. Expand actual n_act against compatible supplier R_s/V_s once, B_act = (n_act/R_s) × V_s. Either replace the same-scope n_prev/B_prev with n_act/B_act, or post unique delta (n_act-n_prev, B_act-B_prev) with settlement ID referencing the superseded post, never both. Previously unposted actual uses zero previous post. Split completed and remaining intervals into child event IDs before settlement; actual-only confirmed portions and pending scenario portions remain distinct, normalized separately to original Q. Subsequent reads of the same completion add zero. A changed supplier/route requires explicit scope/reference reconciliation before vector subtraction; never subtract unlike native units. | event/interval/original Q; native/unit; R_s/V_s; prior posts; actual; settlement ID; cp_p06_events | separate actual, pending and unique delta register | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 
 ### Data Quality Requirements
@@ -526,6 +615,7 @@ A separate zero-opening waste lot generates10 kg, is dispatched/received10, retu
 | `v_measure` | Check Q > 0, homogeneous reference assignments, output link p06_output, compatible supplier R, units/conversions, all actual process cards and one normalization. A zero accepted-output cohort retains failed-work burden for explicit reconciliation, never division by zero. | `ghg-product-2011` |
 | `v_balance` | Reconcile supplier R_s/V_s and original-event B0 separately from capacity C0/C_rem; preserve native/vector histories, residual recipient weights, original beneficiary Q and unique retirement settlement, with physical custody separate. Check finite future duty/event IDs, scenario/prior-posted/actual/pending intervals and unique replacement/delta receipts. Reconcile material stocks and producer/transit/untreated-operator custody. For treatment separately reconcile process opening stock + feed + all auxiliary inputs = dispatched recovered outputs + dispatched residues + species/compartment releases + process closing stock on matched composition/moisture/species bases. Confirm certified completion separately from receipt, feed transfer and unfinished work; retain downstream residue duties and avoid duplicate supplier-covered releases or double subtraction of internal outputs. | `ghg-product-2011` |
 | `v_quality` | Report performed/skipped checks, unresolved identities, missing quantities, actual/scenario coverage, responsibility gaps, exclusions and sensitivity. Blank UUIDs, missing relevant rows and unsupported quantitative factors prevent a claim of a complete verified study; no source/translation or scientific approval is inferred. | `ghg-product-2011` |
+| verify_stock_transfers | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. | `ghg-product-2011` |
 
 ## 10. Published Dataset Profile
 

@@ -182,6 +182,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_assets`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_server)
+  - 上限：max(H_asset_server)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 中央处理器模块 (`asset_cpu`)
 
@@ -330,7 +338,7 @@ sync_with: pcr.en-US.md
 
 各层实际用电时，包括用户侧运行、待机、测试及可归属仓储用电. 电表kWh乘3.6转为原生MJ。优先分表直计；共享设施供电仅按完整因果驱动分摊一次。设备、周转和冷却电表边界互斥；供应服务已含电力不得再记。
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则: 电表kWh乘3.6转为原生MJ。优先分表直计；共享设施供电仅按完整因果驱动分摊一次。设备、周转和冷却电表边界互斥；供应服务已含电力不得再记。
 - 数值来源模式: 计算值（`calculated_value`）
@@ -340,6 +348,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_operation`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_op_electricity)
+  - 上限：max(H_op_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 op_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购冷冻水冷却服务 (`op_cooling`)
 
@@ -360,6 +376,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_operation`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_op_cooling)
+  - 上限：max(H_op_cooling)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 op_cooling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -458,6 +482,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_turnaround`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_part_psu)
+  - 上限：max(H_part_psu)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 part_psu
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### LED背光液晶替换面板 (`part_display`)
 
@@ -578,6 +610,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_turnaround`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sanitize_service)
+  - 上限：max(H_sanitize_service)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 sanitize_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -610,6 +650,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_turnaround`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ipa_air)
+  - 上限：max(H_ipa_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ipa_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：交付及回收运输 (`logistics`)
 
@@ -636,6 +684,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_logistics`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_freight)
+  - 上限：max(H_freight)
+  - 单位：t km
+  - 基准：每参考流，按 qa_matched_records 独立核对 freight
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 柴油轻型厢式货车空返运输服务 (`freight_empty_diesel_van`)
@@ -657,6 +713,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_logistics`
 - 来源: ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_freight_empty_diesel_van)
+  - 上限：max(H_freight_empty_diesel_van)
+  - 单位：vehicle km
+  - 基准：每参考流，按 qa_matched_records 独立核对 freight_empty_diesel_van
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 瓦楞纸板运输箱 (`box`)
 
@@ -677,6 +741,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_logistics`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_box)
+  - 上限：max(H_box)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 box
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 低密度聚乙烯保护膜 (`film`)
 
@@ -697,6 +769,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_logistics`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_film)
+  - 上限：max(H_film)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 film
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -735,6 +815,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_desktop)
+  - 上限：max(H_treat_desktop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_desktop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废笔记本计算机除污与机械回收 (`treat_notebook`)
 
@@ -755,6 +843,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_notebook)
+  - 上限：max(H_treat_notebook)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_notebook
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废机架式服务器除污与机械回收 (`treat_server`)
 
@@ -775,6 +871,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_server)
+  - 上限：max(H_treat_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### LED背光液晶计算机显示器人工拆解与机械分选 (`treat_monitor`)
 
@@ -797,6 +901,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_monitor)
+  - 上限：max(H_treat_monitor)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_monitor
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 计算机印制电路板火法铜冶炼及电解精炼 (`treat_pcb`)
 
@@ -819,6 +931,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_pcb)
+  - 上限：max(H_treat_pcb)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_pcb
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 磁性硬盘驱动器物理销毁及金属回收 (`treat_drive`)
 
@@ -839,6 +959,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_drive)
+  - 上限：max(H_treat_drive)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_drive
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废光盘阅读器拆解回收 (`treat_reader`)
 
@@ -859,6 +987,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_reader)
+  - 上限：max(H_treat_reader)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_reader
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 钴酸锂电池包湿法冶金回收 (`treat_lco`)
 
@@ -879,6 +1015,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_lco)
+  - 上限：max(H_treat_lco)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_lco
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 镍锰钴酸锂电池包湿法冶金回收 (`treat_nmc`)
 
@@ -899,6 +1043,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_nmc)
+  - 上限：max(H_treat_nmc)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_nmc
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 阀控铅酸电池包机械破碎、酸中和及再生铅冶炼 (`treat_vrla`)
 
@@ -921,6 +1073,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_vrla)
+  - 上限：max(H_treat_vrla)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_vrla
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废异丙醇液危险废物焚烧 (`treat_ipa`)
 
@@ -941,6 +1101,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_ipa)
+  - 上限：max(H_treat_ipa)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_ipa
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废瓦楞纸板水力碎浆及筛选 (`treat_cardboard`)
 
@@ -963,6 +1131,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_cardboard)
+  - 上限：max(H_treat_cardboard)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_cardboard
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含溴阻燃ABS计算机壳受控焚烧 (`treat_plastic`)
 
@@ -983,6 +1159,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_plastic)
+  - 上限：max(H_treat_plastic)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_plastic
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -1013,6 +1197,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_desktop)
+  - 上限：max(H_waste_desktop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_desktop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 移除电池后的废笔记本计算机 (`waste_notebook`)
 
@@ -1033,6 +1225,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_notebook)
+  - 上限：max(H_waste_notebook)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_notebook
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 移除电池后的废机架式服务器 (`waste_server`)
 
@@ -1053,6 +1253,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_server)
+  - 上限：max(H_waste_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废LED背光液晶计算机显示器 (`waste_monitor`)
 
@@ -1073,6 +1281,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_monitor)
+  - 上限：max(H_waste_monitor)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_monitor
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废计算机印制电路板 (`waste_pcb`)
 
@@ -1093,6 +1309,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_pcb)
+  - 上限：max(H_waste_pcb)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_pcb
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废磁性硬盘驱动器 (`waste_drive`)
 
@@ -1113,6 +1337,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_drive)
+  - 上限：max(H_waste_drive)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_drive
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废光盘阅读器 (`waste_reader`)
 
@@ -1133,6 +1365,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_reader)
+  - 上限：max(H_waste_reader)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_reader
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废钴酸锂计算机电池包 (`waste_lco`)
 
@@ -1153,6 +1393,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_lco)
+  - 上限：max(H_waste_lco)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_lco
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废镍锰钴酸锂计算机电池包 (`waste_nmc`)
 
@@ -1173,6 +1421,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_nmc)
+  - 上限：max(H_waste_nmc)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_nmc
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废阀控铅酸UPS电池包 (`waste_vrla`)
 
@@ -1193,6 +1449,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_vrla)
+  - 上限：max(H_waste_vrla)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_vrla
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已收集废异丙醇清洁液 (`waste_ipa`)
 
@@ -1213,6 +1477,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_ipa)
+  - 上限：max(H_waste_ipa)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_ipa
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废瓦楞纸板箱 (`waste_cardboard`)
 
@@ -1233,6 +1505,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_cardboard)
+  - 上限：max(H_waste_cardboard)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_cardboard
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已分离含溴阻燃ABS计算机壳废物 (`waste_plastic`)
 
@@ -1253,6 +1533,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_retirement`
 - 来源: ghg-product-2011; jrc-computers-2018
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_plastic)
+  - 上限：max(H_waste_plastic)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_plastic
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1289,6 +1577,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_delivery`
 - 来源: un-cpc3-2025; ghg-product-2011
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -1327,6 +1623,7 @@ sync_with: pcr.en-US.md
 | native_B | 全部清单卡 | 原始记录→原生库存单位换算→互斥归属→原生总量B_j→b_j=B_j/Q。直归或已归属量跳过另一次分摊。资产执行原生capital_phase；无默认质量寿命。B不是展开环境清单。 | 原始数量; 单位换算; 完整驱动; 既往入账状态; Q | 原生B_j及归一b_j | ghg-product-2011 |
 | supplier_expansion | 外购产品及实际处理 | 仅在Q后展开：I_j=(B_j/Q)/R_j*V_j，供应参考R_j>0且单位匹配。整机原生B采用原始N0，供应V参考原始完整配置，不能改用出租部分尺寸。不得把I反馈为B、再分摊或再除Q。 | 原生B_j; Q; 供应R_j; 供应向量V_j; 边界覆盖 | 每参考服务项的展开向量I_j | ghg-product-2011 |
 | typed_final_sum | 研究清单 | I_total为互斥外购产品I_p之和+互斥实际处理I_t之和+E_direct/Q+H_total/Q+H_normalized。E_direct为可归属基本流总量，不作供应展开。H_total为匹配Q的继承已展开可归属总量；H_normalized已按兼容参考项归一，不能再除。未知继承基准仍未解决。废物外运台账及参考产出排除。待处理情景另标并替代实际处理项，不能相加。 | I_p; I_t; E_direct; H_total; H_normalized; Q; 交接及待处理标记 | 每服务项的类型化清单向量及明确缺口 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

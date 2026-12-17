@@ -95,16 +95,24 @@ sync_with: pcr.en-US.md
 
 分表记录任务及内部纠错、恢复和删除核验活动，包括失败尝试与备用；归原批次后除以 Q。不得以外购支持场次代替。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值 / MJ
 - 数量规则：分表记录任务及内部纠错、恢复和删除核验活动，包括失败尝试与备用；归原批次后除以 Q。不得以外购支持场次代替。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_planning_power`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_planning_electricity)
+  - 上限：max(H_planning_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 planning_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -119,16 +127,24 @@ sync_with: pcr.en-US.md
 
 按所选实际功能与副本，使用分时 IT 和网络电表，纳入闲置、预留与失败负荷；先分配原生 MJ，再展开并除以 Q。本行排除单独计量的冷却。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值 / MJ
 - 数量规则：按所选实际功能与副本，使用分时 IT 和网络电表，纳入闲置、预留与失败负荷；先分配原生 MJ，再展开并除以 Q。本行排除单独计量的冷却。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_host_power`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_host_electricity)
+  - 上限：max(H_host_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 host_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 分包 IaaS（`upstream_iaas`）
 
@@ -140,10 +156,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_iaas`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_upstream_iaas)
+  - 上限：max(H_upstream_iaas)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 upstream_iaas
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外部网络传输（`network_transmission`）
 
@@ -155,7 +179,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_network`
 - 来源：`itu-l1410-2024`
@@ -170,11 +194,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：指定托管与信息技术基础设施服务单元
 - 流属性/单位：物品数量 / Item(s)
-- 数量规则：1 件
+- 数量规则：1 Item(s)
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_service`
 - 来源：`itu-l1410-2024`
@@ -196,7 +220,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_server`
 - 来源：`itu-l1410-2024`
@@ -211,7 +235,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_disk`
 - 来源：`itu-l1410-2024`
@@ -226,7 +250,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_switch`
 - 来源：`itu-l1410-2024`
@@ -241,7 +265,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_battery`
 - 来源：`itu-l1410-2024`
@@ -260,10 +284,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_disk_waste`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_disk)
+  - 上限：max(H_waste_disk)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_disk
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废电池产生（`waste_vrla`）
 
@@ -275,10 +307,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_battery_waste`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_vrla)
+  - 上限：max(H_waste_vrla)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_vrla
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ### 过程：冷却、化学品与释放（`cooling`）
@@ -291,16 +331,24 @@ sync_with: pcr.en-US.md
 
 按独立边界时段计量冷机、水泵、冷却塔及 UPS 损耗；核对设施总量减 IT 小计，防止重算。按热量、负载、容量与预留证据分配；除以 Q。不提供通用 PUE 因子。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值 / MJ
 - 数量规则：按独立边界时段计量冷机、水泵、冷却塔及 UPS 损耗；核对设施总量减 IT 小计，防止重算。按热量、负载、容量与预留证据分配；除以 Q。不提供通用 PUE 因子。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cool_power`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_electricity)
+  - 上限：max(H_cooling_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却塔补充水（`potable_water`）
 
@@ -312,10 +360,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_potable_water)
+  - 上限：max(H_potable_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 potable_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性冷却塔杀生剂（`hypochlorite`）
 
@@ -327,7 +383,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_biocide`
 - 来源：`itu-l1410-2024`
@@ -342,7 +398,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant`
 - 来源：`itu-l1410-2024`
@@ -357,7 +413,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant`
 - 来源：`itu-l1410-2024`
@@ -376,10 +432,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blowdown`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tower_blowdown)
+  - 上限：max(H_tower_blowdown)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 tower_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### R134a 废物产生（`spent_r134a`）
 
@@ -391,10 +455,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_r134a)
+  - 上限：max(H_spent_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -408,10 +480,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_air)
+  - 上限：max(H_r134a_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却塔蒸发（`water_vapour_air`）
 
@@ -423,10 +503,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_vapour_air)
+  - 上限：max(H_water_vapour_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_vapour_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ### 过程：废物交接及完成处理（`treatment`）
@@ -445,10 +533,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_disk_treatment`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_disk_treatment)
+  - 上限：max(H_disk_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 disk_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性电池预处理（`battery_treatment`）
 
@@ -460,7 +556,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_battery_treatment`
 - 来源：`itu-l1410-2024`
@@ -475,10 +571,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blowdown_treatment`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_blowdown_treatment)
+  - 上限：max(H_blowdown_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 blowdown_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性已完成 R134a 再生（`r134a_reclamation`）
 
@@ -490,10 +594,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_r134a_treatment`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_reclamation)
+  - 上限：max(H_r134a_reclamation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_reclamation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -543,6 +655,7 @@ sync_with: pcr.en-US.md
 | `stock_fate` | hypochlorite; virgin_r134a; recovered_r134a; spent_r134a; r134a_air | 每分区：期初+外供+成对转入=消耗+成对转出+有证据空气释放+有证据非空气损失+期末+未解决去向。独立拆分制造历史；未知去向阻断实物闭合。已结算、结转或回收份额不得重算制造。 | 期初；供应；转移；空气；非空气；期末；历史；Q | 物种与制造台账 | `itu-l1410-2024` |
 | `water_balance` | potable_water; hypochlorite; tower_blowdown; water_vapour_air | 归一化前固定同一冷却系统边界及时段。各水溶液输入/输出j保留实测整股质量M_j=volume_m3*density_kg_per_m3（或直接称量）、实测H2O质量分数w_j、组分检测、不确定性，以及分别计量的期初/期末总质量与H2O存量。纳入饮用补水M_P/w_P、投加制剂M_D/w_D、全部其他实际液体/固体/气体输入、飘水M_F/w_F、湿排污M_B/w_B、独立实测或模型水蒸气E、其他实际输出及存量。总物料账：M_open+M_P+M_D+sum(其他输入)=M_close+M_F+M_B+E+sum(其他输出)+unresolved_mass；须含全部实际气体、药剂及溶质边界转移，不只核水。H2O组分账：H_open+w_P*M_P+w_D*M_D+sum(其他输入H2O)+有据反应产水=H_close+w_F*M_F+w_B*M_B+E+sum(其他输出H2O)+有据反应耗水+unresolved_H2O。w_D及w_B须有实测或相容合格证据；12.5%有效NaOCl不证明其余87.5%都是水，实际可能有其他检测组分。溶解或夹带组分及守恒元素另建物种/元素账，记录有据反应生成消耗及各输出去向；未知余量不得当水。未知水分、反应或去向保留显式缺口，不得差额推为水蒸气或空气。tower_blowdown输出及处理投入仍按实际整股湿废水M_B计量，不用w_B*M_B替代；物种特定释放另记且不得重复调用供应方。各实物流或向量归至原Q且仅除一次。 | M_open/M_close；H_open/H_close；M_P/w_P；M_D/w_D；M_F/w_F；M_B/w_B；E；其他实际输入输出；实测组分元素；有据反应项；不确定性未知；原Q | 每参考流 kg | `itu-l1410-2024` |
 | `event_reconcile` | 有限支持与实际处理 | 事件台账=实际完成范围+最新未匹配待完成范围；每项实际仅替换精确匹配预测一次，或仅入账一次带版本的核对增量。事件资源负荷及处理完成投入量使用原批次 Q；保留历史入账和最终实际结算。 | 事件/批次；原Q；实际/待完成版本；完成；S | 核对的实际及待完成原生或向量清单 | `itu-l1410-2024` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

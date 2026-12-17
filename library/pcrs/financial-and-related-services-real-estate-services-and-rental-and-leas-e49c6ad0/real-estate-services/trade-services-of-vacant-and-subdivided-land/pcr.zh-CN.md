@@ -136,7 +136,7 @@ sync_with: pcr.en-US.md
 
 读取电表及实际账期，核对场内用电和供应方已含用电。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66`; 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导交换数量
 - 数值来源模式：计算值 (`calculated_value`)
@@ -146,6 +146,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_energy`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electricity)
+  - 上限：max(H_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油 (`diesel`)
 
@@ -166,6 +174,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_fuel`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel)
+  - 上限：max(H_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 管道供水 (`water`)
 
@@ -186,6 +202,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water)
+  - 上限：max(H_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### C30预拌混凝土 (`concrete`)
 
@@ -270,6 +294,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_fuel`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_exhaust)
+  - 上限：max(H_exhaust)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 exhaust
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：测量、销售及移交支持 (`p_support`)
 
@@ -296,6 +328,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_excavator`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_excavator)
+  - 上限：max(H_excavator)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 excavator
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 地籍土地测量服务 (`survey`)
 
@@ -316,6 +356,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_survey`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_survey)
+  - 上限：max(H_survey)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 survey
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 土地过户法律服务 (`legal`)
 
@@ -356,6 +404,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_broker`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_broker)
+  - 上限：max(H_broker)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 broker
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 城际列车旅客运输 (`rail`)
 
@@ -532,6 +588,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_carbon`
 - 来源：`unep-land-lcia-2016`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_soil_co2)
+  - 上限：max(H_soil_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 soil_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：残余物收集处理 (`p_waste`)
 
@@ -558,6 +622,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_soil_waste)
+  - 上限：max(H_soil_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 soil_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外运处理的混凝土碎块 (`concrete_waste`)
 
@@ -578,6 +650,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_concrete_waste)
+  - 上限：max(H_concrete_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 concrete_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：验收转让交付 (`p_close`)
 
@@ -657,6 +737,7 @@ sync_with: pcr.en-US.md
 | calc_digital | cloud | N_reserved = 预留虚拟处理器与 dt秒积分 /3600 [vCPU*h]; 忙闲分区之和等于预留量，不得再相加。流量独立，bytes/10^9=GB、GiB=bytes/2^30，仅与匹配供应方向量结合。采用含闰日的实际日历及账期端点; 价格折扣不证明容量预留。供应方已含数据中心电力资产不得再作为前景采购。 | cp_cloud; 预留虚拟处理器; 实际秒数; 范围; 采用时的流量 | Q 前 N_reserved vCPU*h; 单独展开时的独立流量 |  |
 | calc_waste | soil_waste; concrete_waste | 逐具体流以 kg 核对：期初暂存+产生+转入=外运+期末暂存+转出。实测外运为主，不再因核对而扣减。另按处理责任及路线子编号核对：期初待处理+外运+待处理转入=实际已处理+期末待处理+待处理转出，均以验收处理投入 kg 表达。区分实际已处理和各路线待处理量，包括转移及期初待处理存货; 处理回执证明实际处理，仅有外运不能证明。仅一下游责任者以兼容 R_t 展开 q_actual=归属实际已处理量/Q。未处理待处理负担和携带向量留在台账。有依据的路线具体待处理情景可附方法、证据、时间及不完整观测覆盖另列; 缺少路线证据仍未知。实际到来时替换同一子数量预测，不得两者叠加。处理投入不新增废物产生。 | cp_waste; 分流质量账; 外运证据; 处理责任者 | 原生外运 kg 及期末未处理存货 kg |  |
 | calc_final | 所有清单行 | F_actual,k,s = sum_product(q_new,i/R_i*V_k,i) + E_k,s/Q_s + q_direct,k,s + sum_owned_treatment(q_actual,t/R_t*V_k,t)，按相同基本流身份、方向、环境隔室和单位 k 索引，不得相加不同单位。E 仅含归属本队列、且未被其他项代表的继承重新归属存货、资本及服务分量向量; q_direct 仅含已归一化基本流。产品参考产出及废物外运仍作为明确交换记录，不再展开环境向量。处理仅由指定下游责任者纳入。保留存货及待处理负担在各自台账中保留至结转。可选 F_scenario=F_actual+sum_pending(q_pending,t/R_t*V_scenario,k,t) 须单列; 无依据的待处理量仍未知且不完整。同一路线子编号的实际证据须替换先前情景，不得在预测之上另加实际量。 | cp_q; cp_waste; 存货过账台账; 分型 q_new/q_direct/q_actual; 携带 E; 兼容供应方向量 | F_actual,k,s [k单位/Item(s)]; 单列 F_scenario 及未知覆盖 |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 阶段方程是要求实测输入的作者记账规则，不是来源规定的经验数量。非单位示例仅核对量纲：(i) 原始容量资本示例：办公楼原始 X=2400 m2，期初有据10000 h，C_0=24000000 m2*h。期初实测目标300 m2*2000 h=600000、其他使用者3600000、闲置600000，总量4800000; 目标 f_0=600000/24000000=0.025，全部期初过账=0.20。修订时保留上述过账，r_1=0.80，有据剩余5000 h，C_1=12000000。本期实测目标300*1000=300000、其他1500000、闲置600000，总量2400000; 目标 f_1=0.80*300000/12000000=0.020，全部本期过账=0.16。报废剩余=0.80-0.16=0.64。实际寿命目标、其他、闲置因子为900000、5100000、1200000，总量7200000; 目标终端 f=0.64*900000/7200000=0.080。目标总 f=0.125，B=300 m2，Q=3 时100 m2/地块; 原始 R=2400 m2，系数1/24。全部功能期初、本期和终端比例之和0.20+0.16+0.64=1。(ii) 7500 m2 控制确切91天，得 N=7500*91/365.25=1868.583162 m2*a; Q=3 时为622.861054 m2*a/地块; 实测500 m2 转化应有成对500 m2 转出转入，不能变成1868.58 m2。(iii) 燃料期初40+收到180-期末55-未用退回15=净供应150 kg; 燃烧146+泄漏4=150 kg，燃烧量不是150 kg。(iv) 共享保护示例：直接18 MJ、共享0 MJ、D=0 时绕过比值得 B=18 MJ，不求0/0; 直接18、共享12 MJ、D=0 时保留未分配12 MJ，并阻断完整归一化。(v) 废物期初12+产生53=外运47+期末18 kg; 外运仍为47 kg。(vi) 2个预留虚拟处理器持续5400秒=3 vCPU*h，即使零流量仍保留。
 

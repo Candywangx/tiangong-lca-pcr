@@ -114,6 +114,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_energy`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_development_electricity)
+  - 上限：max(H_development_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 development_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视脚本创作工作站 (`writer_workstation`)
 
@@ -237,6 +245,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_energy`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_production_electricity)
+  - 上限：max(H_production_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 production_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视制作摄像机机身 (`production_camera`)
 
@@ -387,6 +403,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ob_vehicle)
+  - 上限：max(H_ob_vehicle)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 ob_vehicle
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视制作锂离子蓄电池 (`production_battery`)
 
@@ -462,6 +486,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_acrylic_paint)
+  - 上限：max(H_acrylic_paint)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 acrylic_paint
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视拍摄场地预留业务 (`location_reservation`)
 
@@ -477,6 +509,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_suppliers`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_location_reservation)
+  - 上限：max(H_location_reservation)
+  - 单位：m2 h
+  - 基准：每参考流，按 qa_matched_records 独立核对 location_reservation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视制作餐饮餐份服务 (`catering_meal`)
 
@@ -492,6 +532,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_suppliers`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_catering_meal)
+  - 上限：max(H_catering_meal)
+  - 单位：meal
+  - 基准：每参考流，按 qa_matched_records 独立核对 catering_meal
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 制作团队酒店客房夜服务 (`hotel_room`)
 
@@ -552,6 +600,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_transport`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_crew_car)
+  - 上限：max(H_crew_car)
+  - 单位：vehicle-km
+  - 基准：每参考流，按 qa_matched_records 独立核对 crew_car
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -585,6 +641,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_energy`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_post_electricity)
+  - 上限：max(H_post_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 post_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视剪辑工作站 (`edit_workstation`)
 
@@ -675,6 +739,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_suppliers`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_audio_mix)
+  - 上限：max(H_audio_mix)
+  - 单位：min
+  - 基准：每参考流，按 qa_matched_records 独立核对 audio_mix
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视渲染计算预留业务 (`cloud_render`)
 
@@ -690,6 +762,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_suppliers`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cloud_render)
+  - 上限：max(H_cloud_render)
+  - 单位：vCPU h
+  - 基准：每参考流，按 qa_matched_records 独立核对 cloud_render
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -738,6 +818,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_energy`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_holding_electricity)
+  - 上限：max(H_holding_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 holding_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视原作仓库服务器 (`repository_server`)
 
@@ -936,6 +1024,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_production_chiller)
+  - 上限：max(H_production_chiller)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 production_chiller
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视制作用区域热水供热 (`purchased_heat`)
 
@@ -951,6 +1047,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_purchased_heat)
+  - 上限：max(H_purchased_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 purchased_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视制作用天然气燃料 (`natural_gas`)
 
@@ -966,6 +1070,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_natural_gas)
+  - 上限：max(H_natural_gas)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 natural_gas
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视设备部署及维护厢式货车运输业务 (`maintenance_transport`)
 
@@ -996,6 +1108,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_production_diesel)
+  - 上限：max(H_production_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 production_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视制作非冷却用自来水 (`sanitary_water`)
 
@@ -1011,6 +1131,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_water`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sanitary_water)
+  - 上限：max(H_sanitary_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sanitary_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视制作冷却用自来水 (`cooling_water`)
 
@@ -1026,6 +1154,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cooling`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 散装供应的R134a制冷剂 (`r134a_input`)
 
@@ -1064,6 +1200,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cooling`
 - 来源：`epa-refrigerant-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_product)
+  - 上限：max(H_r134a_product)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_product
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -1081,6 +1225,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_water`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sanitary_wastewater)
+  - 上限：max(H_sanitary_wastewater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sanitary_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送外部处理的电视制作冷却排污水 (`cooling_blowdown`)
 
@@ -1096,6 +1248,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cooling`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送外部回收处理的废R134a制冷剂 (`r134a_waste`)
 
@@ -1111,6 +1271,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cooling`
 - 来源：`epa-refrigerant-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_waste)
+  - 上限：max(H_r134a_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1128,6 +1296,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_water`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_noncooling_vapour)
+  - 上限：max(H_noncooling_vapour)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 noncooling_vapour
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 向空气排放的化石二氧化碳 (`combustion_co2`)
 
@@ -1143,6 +1319,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_utilities`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_combustion_co2)
+  - 上限：max(H_combustion_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 combustion_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电视制作冷却向空气排放的水蒸气 (`water_vapour`)
 
@@ -1158,6 +1342,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cooling`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_vapour)
+  - 上限：max(H_water_vapour)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_vapour
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 向空气排放的液态冷却飘水 (`water_drift`)
 
@@ -1173,6 +1365,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cooling`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_drift)
+  - 上限：max(H_water_drift)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_drift
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 直接排向淡水的冷却水 (`water_discharge`)
 
@@ -1188,6 +1388,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cooling`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_discharge)
+  - 上限：max(H_water_discharge)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_discharge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 向空气释放的R134a制冷剂 (`r134a_air`)
 
@@ -1234,6 +1442,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_writer_workstation)
+  - 上限：max(H_retired_writer_workstation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_writer_workstation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视节目研究便携式电脑 (`retired_research_laptop`)
 
@@ -1249,6 +1465,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_research_laptop)
+  - 上限：max(H_retired_research_laptop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_research_laptop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视制作摄像机机身 (`retired_production_camera`)
 
@@ -1264,6 +1488,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_production_camera)
+  - 上限：max(H_retired_production_camera)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_production_camera
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视摄像机可更换镜头 (`retired_camera_lens`)
 
@@ -1279,6 +1511,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_camera_lens)
+  - 上限：max(H_retired_camera_lens)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_camera_lens
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视摄像机三脚架 (`retired_camera_tripod`)
 
@@ -1294,6 +1534,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_camera_tripod)
+  - 上限：max(H_retired_camera_tripod)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_camera_tripod
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视制作视频切换台 (`retired_video_switcher`)
 
@@ -1309,6 +1557,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_video_switcher)
+  - 上限：max(H_retired_video_switcher)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_video_switcher
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视制作LED灯具 (`retired_led_light`)
 
@@ -1324,6 +1580,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_led_light)
+  - 上限：max(H_retired_led_light)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_led_light
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视制作金属卤化物灯具 (`retired_hmi_light`)
 
@@ -1339,6 +1603,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_hmi_light)
+  - 上限：max(H_retired_hmi_light)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_hmi_light
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视制作传声器 (`retired_microphone`)
 
@@ -1354,6 +1626,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_microphone)
+  - 上限：max(H_retired_microphone)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_microphone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视外景录音机 (`retired_sound_recorder`)
 
@@ -1369,6 +1649,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_sound_recorder)
+  - 上限：max(H_retired_sound_recorder)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_sound_recorder
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视无线传声器接收器 (`retired_wireless_receiver`)
 
@@ -1384,6 +1672,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_wireless_receiver)
+  - 上限：max(H_retired_wireless_receiver)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_wireless_receiver
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视转播制作车辆 (`retired_ob_vehicle`)
 
@@ -1399,6 +1695,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_ob_vehicle)
+  - 上限：max(H_retired_ob_vehicle)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_ob_vehicle
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视制作锂离子蓄电池 (`retired_production_battery`)
 
@@ -1414,6 +1718,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_production_battery)
+  - 上限：max(H_retired_production_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_production_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视剪辑工作站 (`retired_edit_workstation`)
 
@@ -1429,6 +1741,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_edit_workstation)
+  - 上限：max(H_retired_edit_workstation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_edit_workstation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视调色监视器 (`retired_grading_monitor`)
 
@@ -1444,6 +1764,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_grading_monitor)
+  - 上限：max(H_retired_grading_monitor)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_grading_monitor
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视声音监听扬声器 (`retired_audio_monitor`)
 
@@ -1459,6 +1787,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_audio_monitor)
+  - 上限：max(H_retired_audio_monitor)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_audio_monitor
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视渲染服务器 (`retired_render_server`)
 
@@ -1474,6 +1810,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_render_server)
+  - 上限：max(H_retired_render_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_render_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视原作仓库服务器 (`retired_repository_server`)
 
@@ -1489,6 +1833,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_repository_server)
+  - 上限：max(H_retired_repository_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_repository_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视原作固态存储盘 (`retired_storage_drive`)
 
@@ -1504,6 +1856,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_storage_drive)
+  - 上限：max(H_retired_storage_drive)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_storage_drive
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视原作LTO磁带盒 (`retired_archive_tape`)
 
@@ -1519,6 +1879,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_archive_tape)
+  - 上限：max(H_retired_archive_tape)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_archive_tape
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视原作交付路由器 (`retired_repository_router`)
 
@@ -1534,6 +1902,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_repository_router)
+  - 上限：max(H_retired_repository_router)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_repository_router
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视原作制作用铜以太网电缆 (`retired_repository_cable`)
 
@@ -1549,6 +1925,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_repository_cable)
+  - 上限：max(H_retired_repository_cable)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_repository_cable
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视制作设施结构钢 (`retired_site_steel`)
 
@@ -1564,6 +1948,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_site_steel)
+  - 上限：max(H_retired_site_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_site_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视制作基础混凝土 (`retired_site_concrete`)
 
@@ -1579,6 +1971,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_site_concrete)
+  - 上限：max(H_retired_site_concrete)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_site_concrete
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役制作场所固定式铅酸备用蓄电池 (`retired_backup_battery`)
 
@@ -1594,6 +1994,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_backup_battery)
+  - 上限：max(H_retired_backup_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_backup_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的退役电视制作用冷水机 (`retired_production_chiller`)
 
@@ -1609,6 +2017,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_retirement`
 - 来源：`ebu-tech3367-2014`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_production_chiller)
+  - 上限：max(H_retired_production_chiller)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_production_chiller
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废未涂布制作文件纸 (`waste_paper`)
 
@@ -1624,6 +2040,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_paper)
+  - 上限：max(H_waste_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废电视布景胶合板 (`waste_plywood`)
 
@@ -1639,6 +2063,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_plywood)
+  - 上限：max(H_waste_plywood)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_plywood
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废电视布景型钢 (`waste_set_steel`)
 
@@ -1654,6 +2086,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_set_steel)
+  - 上限：max(H_waste_set_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_set_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废电视服装棉织物 (`waste_cotton`)
 
@@ -1669,6 +2109,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_cotton)
+  - 上限：max(H_waste_cotton)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_cotton
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废水性丙烯酸布景涂料 (`waste_paint`)
 
@@ -1684,6 +2132,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
 - 来源：`ebu-tech3367-2014`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_paint)
+  - 上限：max(H_waste_paint)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_paint
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1708,7 +2164,7 @@ sync_with: pcr.en-US.md
 | `cp_energy` | development; production; postproduction; holding; facilities | 实际电力及完整日历池 | 经校准计量/分计量/模式及供应商记录 | 计量边界/窗口/电压/地域/组合，区间/千瓦时或实测瓦乘小时，闲置/待机/照明/制冷/损耗，电网/发电机/供应商覆盖，全部制作/其他/未解决份额 | 核对总/分计量互斥区间及全部制作/持有日历池，复用前历史创作与当期运行分开。铭牌/峰值瓦不是平均耗电。归属闲置/预留基线进入分子，不因零拍摄/流量消除，发电机燃料与发电电力供应互斥。 | kWh; W; h | 连续/分时采集及完整期间核对 | 真实历史来源及所选完整群组/观测/支持窗口，全部跨期及抽样/缺口明确 | 全部实际所选原作/版本及自有/供应商制作/设施/技术端点，不推断观众 | 每参考流 | 原始合同/制作/质检/履约台账、经校准实体记录、完整池/供应商/存量/原生单位核对 |
 | `cp_suppliers` | production; postproduction; holding | 原生供应业务及预留基线 | 合同/原生使用/预留及供应商生命周期记录 | 场地面积/小时，餐份/配方/废物，客房夜/入住人数，视觉效果帧/任务/质量，混音分钟，指定虚拟处理器容量/小时，存储GB/实际月/副本，数据接口/上下行/重试，链路端点/带宽/小时，已履约范围/闲置/固定变量及生命周期覆盖 | 采集原生实际合同数量及已履约功能，预留容量/时长在零使用仍保留。选完整兼容包或有据互斥固定基线/变量组件，不以零GB代表全部网络资源。替代自有卡前匹配原生供应商功能单位及完整能耗/资本/寿命终结/公用工程覆盖一次，不假定等效或支出转换。 | native meal; room-night; frame; min; m2 h; vCPU h; GB month; GB; h | 逐任务/合同/预留/使用及期间核对 | 真实历史来源及所选完整群组/观测/支持窗口，全部跨期及抽样/缺口明确 | 全部实际所选原作/版本及自有/供应商制作/设施/技术端点，不推断观众 | 每参考流 | 原始合同/制作/质检/履约台账、经校准实体记录、完整池/供应商/存量/原生单位核对 |
 | `cp_transport` | production; facilities | 实际团队、制作及资产物流 | 行程/乘员/货物及生命周期阶段记录 | 旅客/车辆模式/等级/路线/公里/乘员/目的，资本初始运输/群组，运行出行/维修日期，实际回收/寿命终结模式，内含车辆/燃料/包装/供应商范围 | 映射实际路线及原生旅客公里/车辆公里，不自动按每原作/分钟一行程。资本初始交付/部署随关联存量/群组/窗口/寿命，年度真实演职人员/外景/维修运行事件直接进入，不二次摊销，回收随所选资产寿命终结模式。完整出行/车辆供应商生命周期排除内含自有燃料/资本一次。 | passenger-km; vehicle-km; kg km if specified | 逐实际行程及阶段/群组核对 | 真实历史来源及所选完整群组/观测/支持窗口，全部跨期及抽样/缺口明确 | 全部实际所选原作/版本及自有/供应商制作/设施/技术端点，不推断观众 | 每参考流 | 原始合同/制作/质检/履约台账、经校准实体记录、完整池/供应商/存量/原生单位核对 |
-| `cp_utilities` | facilities; production | 燃料、供热及燃烧 | 供应商供热、燃料存量及排放记录 | 载能体/场址/接口，期初/采购/期末燃料，自有车辆/发电机/锅炉使用，原体积/温度/压力/组成/密度，热MJ，碳/氧化/保留，实测污染物/介质及全部份额 | 保留实际燃料/供热及互斥路线，不设每制作分钟柴油或发电机效率。实际体积按有据有限正密度转质量一次。直接排放按测量或物种特定有据碳/氧化平衡，不将全部采购作燃烧，其他污染物须独立实际卡及介质。 | kg; m3; MJ | 逐存量/使用及期间平衡 | 真实历史来源及所选完整群组/观测/支持窗口，全部跨期及抽样/缺口明确 | 全部实际所选原作/版本及自有/供应商制作/设施/技术端点，不推断观众 | 每参考流 | 原始合同/制作/质检/履约台账、经校准实体记录、完整池/供应商/存量/原生单位核对 |
+| `cp_utilities` | facilities; production | 燃料、供热及燃烧 | 供应商供热、燃料存量及排放记录 | 载能体/场址/接口，期初/采购/期末燃料，自有车辆/发电机/锅炉使用，原体积/温度/压力/组成/密度，热MJ，碳/氧化/保留，实测污染物/介质及全部份额 各燃料批次期初期末、外部收发、燃烧设备进料表、燃前泄漏和报废的实测质量及去向、已记供应负担。  逐批记录燃料碳源、各来源捕集量、同一时段的净烟气 CO2 及其化石来源份额和依据。 | 保留实际燃料/供热及互斥路线，不设每制作分钟柴油或发电机效率。实际体积按有据有限正密度转质量一次。直接排放按测量或物种特定有据碳/氧化平衡，不将全部采购作燃烧，其他污染物须独立实际卡及介质。 | kg; m3; MJ | 逐存量/使用及期间平衡 | 真实历史来源及所选完整群组/观测/支持窗口，全部跨期及抽样/缺口明确 | 全部实际所选原作/版本及自有/供应商制作/设施/技术端点，不推断观众 | 每参考流 | 原始合同/制作/质检/履约台账、经校准实体记录、完整池/供应商/存量/原生单位核对 |
 | `cp_water` | facilities; production | 非冷却水及外送废物转移 | 总/分计量、溶液/组成及存量记录 | 无重叠子系统入口/出口/存量，原立方米/溶液千克、实际温度/密度/水分数，市政/材料内含/复用投入，完整外送废水溶液千克，实际蒸气/材料转移/直接释放/污染物/介质 | 原立方米用有据有限正密度转溶液千克一次，再按有据[0,1]水分数转组分千克。生活废水保留完整溶液千克作外送处理废物输出/转移。材料内含水单列存量/转移，非真实蒸发不归蒸气。核对整体/子系统冷却/供应商覆盖，不论许可纳入全部实际释放，未知量/介质仍缺口不作零/淡水。 | kg; m3 | 逐实际转移及期间平衡 | 真实历史来源及所选完整群组/观测/支持窗口，全部跨期及抽样/缺口明确 | 全部实际所选原作/版本及自有/供应商制作/设施/技术端点，不推断观众 | 每参考流 | 原始合同/制作/质检/履约台账、经校准实体记录、完整池/供应商/存量/原生单位核对 |
 | `cp_cooling` | facilities | 冷却水及R134a整体库存 | 计量/化学充注/回收及设备记录 | 水原立方米/溶液千克/实际温度密度/水分数，外部补水、存量、蒸气/飘水/内含/直接/外送处理，R134a设备加储存期初/期末、散装/内含流入、内含带出、单独可用/废物回收、内部转移及空气损失，供应商/预充覆盖 | 全部水平衡项为组分千克，体积按实际有限正密度及有据[0,1]分数转换一次，外送废物处理转移用完整溶液千克。蒸气/液态飘水/直接受纳介质/污染物分开，实际许可不影响清单。整体制冷剂库存含设备内及储存，设备LCI已含工厂预充仅库存，不作第二次散装采购，内含带出及单独回收产品/废物互斥，内部回收相抵。未知泄漏/去向不得设零通过。 | kg; m3 | 逐充注/存量/回收/释放及期间平衡 | 真实历史来源及所选完整群组/观测/支持窗口，全部跨期及抽样/缺口明确 | 全部实际所选原作/版本及自有/供应商制作/设施/技术端点，不推断观众 | 每参考流 | 原始合同/制作/质检/履约台账、经校准实体记录、完整池/供应商/存量/原生单位核对 |
 | `cp_retirement` | retirement; facilities | 实体去向及原生质量桥 | 有日期存量/物料表及称重处理/复用记录 | 匹配资产/群组/阶段/件数/实体米/净千克，实际千克每件或千克每米及实测皮重/总成范围，日历T/L，去向分数/复用/保留/未知，处理技术/地点，模型或实测期模式及运输覆盖 | 件数乘实测千克每件、实体电缆米乘实测千克每米、原生钢/混凝土/蓄电池千克直接，或净外送称重，互斥。不编造设备质量。模型寿命终结用匹配存量质量乘观测日历T/L及具体外送处理分数，或真实有日期处置事件及一致制造/使用分配，同一资产/阶段绝不两者相加。拆下组件及完整总成互斥，复用及未知不假定废物/收益。 | kg; Item(s); m; calendar time | 逐实际存量/去向事件及期间核对 | 真实历史来源及所选完整群组/观测/支持窗口，全部跨期及抽样/缺口明确 | 全部实际所选原作/版本及自有/供应商制作/设施/技术端点，不推断观众 | 每参考流 | 原始合同/制作/质检/履约台账、经校准实体记录、完整池/供应商/存量/原生单位核对 |
@@ -1724,10 +2180,11 @@ sync_with: pcr.en-US.md
 | `calc_energy` | 实际交流电行及全部日历池 | E_window为互斥实测千瓦时之和或实测平均瓦乘实际小时/1000之和，含所分照明/信息设备/制冷/闲置/供电损耗。分开B分配前历史源能量、完整群组资源，或有桥的同W吞吐当期能量，不用仅当期计量除多期D。各完整日历池p，a_p=所选有据权重/全部受益者加其他加未完成/剩余权重之和，全部a之和=1，固定基线在D前入。q=各E_p乘a_p之和/D，不重复源/内容或设施/PUE/发电机/供应商因子，不用铭牌或EBU节能作实测功率。 | cp_energy; cp_content; cp_function | 每参考流千瓦时 | `ebu-tech3367-2014`; `itu-l1410-2024` |
 | `calc_suppliers` | 原生合同业务行 | 用实际兼容原生q：指定平方米乘预留小时、实际餐份、实际客房夜、验收/失败视觉效果帧工作及混音分钟、指定虚拟处理器容量乘预留小时、GB乘真实供应商月比例、实际协议层GB、链路预留小时/质量。q_attributed=q乘一次匹配份额/D，变量使用为零仍保留实际固定预留。完整链路/包或有据互斥固定容量及变量流量资源组件，不两者完整生命周期。不得仅单位标签转换异质原生功能。完整供应商生命周期仅替代一次已含自有资本/能量/公用工程/运输/寿命终结，实际履约/质量独立具证。 | cp_suppliers; cp_function | 每参考流原生供应商数量 | `ebu-tech3367-2014`; `itu-l1410-2024` |
 | `calc_transport` | 团队及阶段匹配资产物流 | 实际原生旅客公里=人数乘路线公里及舱等/目的份额之和，车辆公里=真实路线公里乘车辆/目的份额之和，不将完整车辆业务再乘旅客。初始资本部署Q_initial乘关联存量/群组T/L乘一次资源份额，匹配模型回收随该资产寿命终结基准，或实际去向模式下真实有日期回收事件。相关窗口实际制作/团队/外景/维修行程直接入，不再摊销。完整运输生命周期与自有车辆/燃料排除重叠，历史源行程在内容复用前入B。所分互斥阶段之和仅除D一次。 | cp_transport; cp_assets; cp_retirement; cp_function | 每参考流原生出行/物流 | `ebu-tech3367-2014`; `itu-l1410-2024` |
-| `calc_utilities` | 供热；天然气；柴油；燃烧二氧化碳 | 消耗燃料=期初加实际外部收入减期末减其他有据转移，匹配发电机/车辆/锅炉实际范围，q_fuel=千克乘份额/D，q_heat=实际MJ乘份额/D。原燃料体积按有据实际密度>0转千克一次。化石CO2用实际测量释放或燃料千克乘有据化石碳分数乘实际氧化分数乘44/12，核对保留碳/其他物种，44/12为化学质量计量不是EBU/ITU因子。其他实际气体/颗粒须独立排放/介质卡，未知不为零。排除完整供应商内含燃料/热量，不作通用发电效率。 | cp_utilities; cp_function | 每参考流具体千克/MJ交换 | `ebu-tech3367-2014` |
+| `calc_utilities` | 供热；天然气；柴油；燃烧二氧化碳 | 消耗燃料=期初加实际外部收入减期末减其他有据转移减燃前泄漏和报废量，匹配发电机/车辆/锅炉实际范围，q_fuel=(归属进料千克+归属燃前损失千克)/D，q_heat=实际MJ乘份额/D。原燃料体积按有据实际密度>0转千克一次。combustion_co2 采用直接实测的净化石 CO2，或用混合净烟气 CO2 质量乘有据的净排放化石份额（0 至 1），不得以燃料混配比代替。也可对燃烧进料扣除保留碳及其他碳物种后，将实际氧化为 CO2 的化石碳千克数乘 44/12，再扣一次对应的化石 CO2 捕集量。净实测量不得再扣捕集量。生物源 CO2 单列。各股净排放只归属一次，归属量之和只除以 D 一次。44/12为化学质量计量不是EBU/ITU因子。其他实际气体/颗粒须独立排放/介质卡，未知不为零。排除完整供应商内含燃料/热量，不作通用发电效率。 各项按同一批次和质量基准互斥记录。燃烧因子仅适用于实际进入燃烧设备的燃料，按仪表核对。供应量含进料及燃前损失，已记供应负担不再计入。按实际去向另记泄漏或废物。实测排放与因子法择一。 | cp_utilities; cp_function | 每参考流具体千克/MJ交换 | `ebu-tech3367-2014` |
 | `calc_water` | 非冷却自来水；生活废水；非冷却水蒸气 | 各互斥非冷却子系统全部按水组分千克：实际立方米乘有据温度/组成密度千克每立方米一次转溶液千克，再乘有据[0,1]水分数转水千克。期初加全部外部水组分投入=期末加外送处理废水含水加实际蒸气加材料内含/输出/其他有据出口，内部复用相抵。材料带水存量/转移除有据实际蒸发外不作蒸气。外送处理废物输出保留完整溶液千克，不仅水且不假定全部入口成排水。排除总/分计量/冷却/供应商重叠。实际直接释放/污染物不论许可须具体介质/卡，未知量/介质仍缺口。各实际交换乘一次份额/D。 | cp_water; cp_function | 每参考流具体水/溶液千克 | `ebu-tech3367-2014` |
 | `calc_cooling` | 冷却水及R134a行 | 冷却水组分千克：期初加外部补水/其他实际投入=期末加外送处理排污所含水加蒸气加液态飘水加指定介质直接释放加其他实际输出，内部复用相抵。原立方米按有据有限正实际密度转溶液千克一次，再按有据[0,1]分数转水组分千克，废物转移为完整溶液千克，污染物另列。整体R134a设备加储存库存：期初加外部散装加内含流入=期末加内含带出加单独回收可用产品加废物加实际空气损失加其他有据出口。设备LCI工厂预充仅内含库存，不再散装采购，仍随设备带出气体不可另作单独回收产品/废物。内部回收相抵，含未获准/意外释放。缺量/介质/未闭合负损失为未解决，不默认零。各不同实际交换乘一次份额/D。 | cp_cooling; cp_function | 每参考流具体水/化学品千克交换 | `ebu-tech3367-2014`; `epa-refrigerant-2020` |
 | `calc_retirement` | 全部退役资产行 | 原生存量质量：实际件数乘实测配置特定千克每件、实体电缆米乘实测千克每米、原生钢/混凝土/蓄电池千克直接，或实测净外送称重，不相加这些备选桥。含实际总成/皮重/体系。模型生命周期寿命终结Q_waste=各存量质量乘观测在役日历T_j/L_j乘具体外送处理去向分数乘资源份额之和，或实际期间模式真实有日期净处置事件千克乘一致所分份额且匹配制造/使用历史。同一资产/阶段模型及实际处置绝不叠加，失败/复用/保留/未知去向核对，完整总成及拆下部件互斥。回收运输随同模式。历史源寿命终结在内容份额前入B，q=所分千克/D一次。 | cp_retirement; cp_assets; cp_function | 每参考流具体废物千克 | `ebu-tech3367-2014`; `itu-l1410-2024` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 
@@ -1746,6 +2203,8 @@ sync_with: pcr.en-US.md
 | `validate_history` | 群组、来源及日历完整性 | 匹配完整全部成员制作/必需支持生命周期分子及自身D，或标明同W吞吐与W完成分母及历史/未完成/后续支持桥。未知/开放/预测不可因截止/披露而完整，供应商LCI为资源不是实际履约证明，设备寿命/寿命终结另列。历史B_w/B_v先真实源窗口/能量/资产再内容复用，不裁当期或按每重播重创原创。完整制作前/制作间/持有/闲置/预留池在D前分配全部受益者/剩余一次，不虚构未来产出。 | `ebu-tech3367-2014`; `itu-l1410-2024` |
 | `validate_finite` | 各原值、份额及除数 | 全部原始实体量有限非负，全部资源/内容/去向/水/碳/氧化分数有限[0,1]且完整分配权重/去向总量核对。各D/D_min、完整/观测/源窗口时长、用到的真实日历月/年/期限时长、有效寿命L、密度及实测千克每件或千克每米桥、全部分配总量及其他分母有限严格正。缺失、非有限、零/负除数或无支撑单位/时间/质量/功能桥须失败或明确待审，绝不默认通过。零产出资源保留披露清单，不作零强度。 | `ebu-tech3367-2014`; `itu-l1410-2024` |
 | `validate_physical` | 原生供应商、资产及全部释放 | 核验实际原生供应商范围/完整生命周期替代一次及独立履约功能，资本观测/源日历交集、实测原生质量桥及同一资产/阶段模型寿命终结与实际处置备选，初始部署及直接实际维修/回收分开。平衡材料及溶液/组分水、蒸气与液态飘水/材料转移、完整外送废物处理及具体介质直接释放。不论合规纳入实际未获准/意外释放，未知量/介质未解决。整体R134a储存加设备预充已在设备LCI仅入库存不第二次散装采购，内含带出及单独抽出产品/废物互斥，内部回收相抵。负数/未闭合平衡不通过，不作无支撑默认因子或科学审批。 | `ebu-tech3367-2014`; `itu-l1410-2024`; `epa-refrigerant-2020` |
+| verify_fuel_draw | natural_gas; production_diesel | 本 PCR 自定校验规则。分别按统一质量口径核对天然气和柴油的库存变动、供应、燃烧进料及燃前损失。不得跨燃料抵销差额，未解释的差额保留为未解决。 |  |
+| verify_fossil_origin | combustion_co2 | 按本 PCR 的 calc_utilities 校验。不得将未分源的混合 CO2 全部计为化石排放，缺少来源依据时化石排放量保留为未解决。 |  |
 
 ## 10. 发布数据集画像
 

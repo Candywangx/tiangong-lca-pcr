@@ -134,7 +134,7 @@ Original collection and normalization context: per reference flow; B from origin
 
 Read meters and billed intervals, reconcile onsite and supplier-contained electricity.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
@@ -144,6 +144,14 @@ Read meters and billed intervals, reconcile onsite and supplier-contained electr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity)
+  - Upper: max(H_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel fuel (`diesel`)
 
@@ -164,6 +172,14 @@ Reconcile tank and work logs; transport or excavator service that includes fuel 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Piped water (`water`)
 
@@ -184,6 +200,14 @@ Measure site/support consumption with disjoint supplier scope.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water)
+  - Upper: max(H_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Ready-mixed concrete C30 (`concrete`)
 
@@ -268,6 +292,14 @@ Separate physical exhaust from upstream fuel production; other actual pollutants
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_exhaust)
+  - Upper: max(H_exhaust)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for exhaust
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Survey, sale and handover support (`p_support`)
 
@@ -294,6 +326,14 @@ Use logged seconds /3600; supplier reference must match machine/service state an
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_excavator`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_excavator)
+  - Upper: max(H_excavator)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for excavator
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cadastral land survey service (`survey`)
 
@@ -314,6 +354,14 @@ Record one specified accepted job; split partly delivered jobs and reject assume
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_survey`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_survey)
+  - Upper: max(H_survey)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for survey
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Land conveyancing legal service (`legal`)
 
@@ -354,6 +402,14 @@ Include only when purchased by trader; it is an input, not the own-account refer
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_broker`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_broker)
+  - Upper: max(H_broker)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for broker
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passenger transport by intercity train (`rail`)
 
@@ -530,6 +586,14 @@ Require a qualified site-specific carbon method, evidence of actual atmosphere t
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carbon`
 - Sources: `unep-land-lcia-2016`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_soil_co2)
+  - Upper: max(H_soil_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for soil_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Residual collection and treatment (`p_waste`)
 
@@ -556,6 +620,14 @@ Use weighbridge and licensed-recipient evidence where applicable; different cont
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_soil_waste)
+  - Upper: max(H_soil_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for soil_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Concrete rubble for offsite treatment (`concrete_waste`)
 
@@ -576,6 +648,14 @@ Use weighbridge and licensed-recipient evidence where applicable; different cont
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_concrete_waste)
+  - Upper: max(H_concrete_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for concrete_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Accepted transfer completion (`p_close`)
 
@@ -655,6 +735,7 @@ Collection-output contract: Amount rule states the final exchange quantity at th
 | calc_digital | cloud | N_reserved = integral(reserved vCPU * dt_seconds)/3600 [vCPU*h]; busy and idle partitions sum to reservation and may not be added to it again. Traffic is separate, bytes/10^9=GB and GiB=bytes/2^30, only with a matching supplier vector. Use actual calendar/billing endpoints including leap days; a price discount does not prove reservation. Supplier-contained datacentre electricity/assets are not additional foreground purchases. | cp_cloud; reserved vCPU; actual seconds; scope; traffic if used | N_reserved vCPU*h before Q; distinct traffic if separately expanded |  |
 | calc_waste | soil_waste; concrete_waste | By specific stream, opening_storage+generation+transfer_in=dispatch+closing_storage+transfer_out [kg]. Measured dispatch is primary and never reduced again by the reconciliation. Track treatment ownership and route/child IDs separately: pending_open+dispatch+pending_transfer_in=actual_treated+pending_close+pending_transfer_out, by kg of accepted treatment input. Split actual-treated and pending route quantities, including transferred/opening pending stock; disposal receipts prove actual_treated, not dispatch alone. One downstream owner expands q_actual=attributed actual_treated/Q with compatible R_t. Keep untreated/pending burden and carried vectors in the ledger. A justified route-specific pending scenario may be shown separately with method/evidence/time and incomplete observed coverage; missing route evidence remains unknown. Replace forecast for the same child when actuals arrive, never append both. No new waste generation from treatment input. | cp_waste; stream mass ledger; dispatch evidence; treatment owner | native dispatched kg and closing untreated stock kg |  |
 | calc_final | all inventory rows | F_actual,k,s = sum_product(q_new,i/R_i*V_k,i) + E_k,s/Q_s + q_direct,k,s + sum_owned_treatment(q_actual,t/R_t*V_k,t), indexed by the same elementary-flow identity, direction, compartment and unit k; never add unlike units. E contains only inherited/reassigned stock/capital/service component vectors owned by this cohort and not represented by another term; q_direct contains normalized direct elementary rows only. Product/reference output and waste dispatch remain explicit exchange records, not another environmental-vector expansion. Only the designated downstream owner adds treatment. Retained stock/pending-treatment burdens stay in their own ledgers until released. Report optional F_scenario=F_actual+sum_pending(q_pending,t/R_t*V_scenario,k,t) separately; unsupported pending remains unknown/incomplete. For the same route/child IDs replace a prior scenario by actual evidence, do not add actual over forecast. | cp_q; cp_waste; stock posting ledger; typed q_new/q_direct/q_actual; carried E; compatible supplier vectors | F_actual,k,s [k unit/Item(s)]; separately labelled F_scenario and unresolved coverage |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 The stage equations are authored accounting rules requiring measured inputs, not empirical quantities mandated by the cited methods. Illustrative nonunit probes are dimensional checks only: (i) Raw-capacity capital probe: original office X=2400 m2, initial evidenced 10000 h gives C_0=24000000 m2*h. Initial measured target 300 m2*2000 h=600000, other users 3600000 and idle 600000 sum 4800000; target f_0=600000/24000000=0.025 and all initial postings=0.20. On revision retain those postings, r_1=0.80 and evidenced remaining 5000 h gives C_1=12000000. Current measured target 300*1000=300000, others 1500000 and idle 600000 sum 2400000; target f_1=0.80*300000/12000000=0.020 and all current postings=0.16. Retirement residual=0.80-0.16=0.64. Actual lifetime target/other/idle drivers are 900000/5100000/1200000, total 7200000; terminal target f=0.64*900000/7200000=0.080. Target total f=0.125, B=300 m2, Q=3 gives 100 m2/lot; original R=2400 m2 gives coefficient 1/24. All-function initial/current/terminal fractions sum 0.20+0.16+0.64=1. (ii) 7500 m2 controlled for 91 exact days gives N=7500*91/365.25=1868.583162 m2*a; Q=3 gives622.861054 m2*a/lot; a measured500 m2 transformation has paired500 m2 from/to and is not1868.58 m2. (iii) fuel opening40+receipt180-closing55-unused return15=150 kg net supply; burned146+spill4=150 kg, never150 kg burned. (iv) Shared guard probes: direct 18 MJ/shared 0 MJ with D=0 gives B=18 MJ by bypass without 0/0; direct 18/shared12 MJ with D=0 retains 12 MJ unallocated and blocks complete normalization.  (v) waste opening12+generation53=dispatch47+closing18 kg; dispatch remains47 kg. (vi) 2 reserved vCPU for5400 seconds=3 vCPU*h, even with zero traffic.
 

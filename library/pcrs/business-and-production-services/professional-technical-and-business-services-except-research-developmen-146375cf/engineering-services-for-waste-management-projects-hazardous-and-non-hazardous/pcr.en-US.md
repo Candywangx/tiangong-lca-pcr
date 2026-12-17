@@ -105,6 +105,14 @@ Meter design/compute and attributable office electricity; apply energy conversio
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_design_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_design_electricity)
+  - Upper: max(H_design_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for design_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop engineering workstation, specified configuration (`desktop_draw`)
 
@@ -143,6 +151,14 @@ Eligible unexpanded manufacture draw D only; carried/finalized physical use make
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assignment_output`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -168,6 +184,14 @@ Only actual contracted analysis within engineering; count completed sample analy
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lab_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lab_service)
+  - Upper: max(H_lab_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for lab_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel fuel for field-investigation van (`field_diesel`)
 
@@ -183,6 +207,14 @@ Measured fuel consumed for project field transport; use actual density to conver
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_diesel`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_field_diesel)
+  - Upper: max(H_field_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for field_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Portable electric groundwater sampling pump (`pump_draw`)
 
@@ -198,6 +230,14 @@ Apply asset rule only to sampling pump manufacture portion not already finalized
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pump_draw`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pump_draw)
+  - Upper: max(H_pump_draw)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for pump_draw
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Alternating current (`field_electricity`)
 
@@ -213,6 +253,14 @@ Measured pump and field-instrument electricity, excluding energy already inside 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_field_electricity)
+  - Upper: max(H_field_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for field_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -242,6 +290,14 @@ Use actually combusted diesel mass m_combusted, measured/documented fossil-carbo
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_diesel_co2`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel_co2)
+  - Upper: max(H_diesel_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Contracted bench/pilot and internal follow-up (`pilot`)
 
@@ -263,6 +319,14 @@ Actual engineering bench/pilot electricity only, including failed tests and fini
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pilot_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pilot_electricity)
+  - Upper: max(H_pilot_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for pilot_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Deionized water supplied for engineering bench tests (`deionized_water`)
 
@@ -280,6 +344,14 @@ Only actual deionized grade water; measure delivered/used quantity, purity, sour
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_deionized_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_deionized_water)
+  - Upper: max(H_deionized_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for deionized_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sodium hydroxide aqueous solution, 30% by mass (`naoh_solution`)
 
@@ -320,6 +392,14 @@ Measure gross spent solution and composition; generation is not treatment. Recon
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_alkaline_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_alkaline_waste)
+  - Upper: max(H_alkaline_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for alkaline_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -343,6 +423,14 @@ Conditional on documented operator acceptance of this exact waste chemistry and 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_neutralization_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_neutralization_service)
+  - Upper: max(H_neutralization_service)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for neutralization_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -393,6 +481,7 @@ Conditional on documented operator acceptance of this exact waste chemistry and 
 | calc_asset | desktop_draw; pump_draw | Apply a_asset in declared phase and native OR carried branch; preserve N0/history and allocate retirement residual without rewriting prior outputs. | cp_desktop_draw; cp_pump_draw | D or D_V and conserved remaining capacity/burden |  |
 | calc_stock | naoh_solution; alkaline_waste | Apply a_stock on gross solution kg and separately NaOH component; unknown fate is explicit. Treatment completion is independently measured gross input, not component mass. | cp_naoh_solution; cp_deionized_water; cp_alkaline_waste | Conserved physical and stage ledgers |  |
 | calc_duties | pilot_electricity; neutralization_service | Maintain nonexchange event id, original Q, performing-process row ids, pending estimate, actual interval and matched replacement/delta version. Receipt is not completion; actual replaces matching scenario once. | cp_pilot_electricity; cp_neutralization_service; cp_assignment_output | Actual and pending separately; no double count |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

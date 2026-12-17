@@ -92,7 +92,7 @@ Count support does not establish service flow identity. The service UUID remains
 
 Meter all attributable intake, scanning, editing, proofing, internal correction and retained-delivery task intervals; convert kWh to MJ. Shared facility loads require evidenced subdivision or allocation.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Meter all attributable intake, scanning, editing, proofing, internal correction and retained-delivery task intervals; convert kWh to MJ. Shared facility loads require evidenced subdivision or allocation.
 - Value mode: Calculated value (`calculated_value`)
@@ -102,6 +102,14 @@ Meter all attributable intake, scanning, editing, proofing, internal correction 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_work_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_work_electricity)
+  - Upper: max(H_work_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for work_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer with monitor (`workstation`)
 
@@ -119,6 +127,14 @@ Mandatory original manufacturing-allocation operation (neither item-to-mass nor 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_workstation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_workstation)
+  - Upper: max(H_workstation)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for workstation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Flatbed photographic scanner (`scanner`)
 
@@ -151,6 +167,14 @@ Conditional external processing; actual task duration with hardware, hosting, ne
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_external_compute`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_external_compute)
+  - Upper: max(H_external_compute)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for external_compute
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Restoration and retouching services of photography (`restoration_service`)
 
@@ -166,6 +190,14 @@ Conditional same-category subcontract with named task, actual accepted reference
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_subcontract`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_restoration_service)
+  - Upper: max(H_restoration_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for restoration_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -189,6 +221,14 @@ Conditional same-category subcontract with named task, actual accepted reference
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -214,6 +254,14 @@ Only an actual documented compatible treatment or cleaning route; weigh withdraw
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_deionized_water)
+  - Upper: max(H_deionized_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for deionized_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Ethanol (`ethanol`)
 
@@ -284,6 +332,14 @@ Actual newly discarded gross printed paper including retained ink and coating; n
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_print_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_printed_waste)
+  - Upper: max(H_printed_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for printed_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Ethanol-containing liquid solvent waste (`solvent_waste`)
 
@@ -299,6 +355,14 @@ Gross liquid waste of the documented ethanol route, water fraction and contamina
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_solvent_waste)
+  - Upper: max(H_solvent_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for solvent_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -337,6 +401,14 @@ Only actual qualified operator batch distillation from received feed through dis
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_solvent_distillation)
+  - Upper: max(H_solvent_distillation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for solvent_distillation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -391,6 +463,7 @@ For the 13 actual resource and waste protocols below, aggregation_rule "per refe
 | expand_once | all inventory rows | First allocate cohort-native quantities. Only eligible unexpanded upstream product/service INPUTS call compatible supplier once: E_new_j=(q_native_j/S_j)*E_supplier_j with finite positive S_j and same property/unit AND actual inclusions. Require q_native_j finite nonnegative and supplier/direct/prior vectors finite signed with unchanged component units. Direct elementary and waste-generation OUTPUTS make zero supplier calls. Carried D_V and already-posted reporting-cohort vector E_prior are added directly once; preserve finalized history of other beneficiaries without copying it into reporting cohort. E_cohort=sum(E_new_j)+E_direct+sum(D_V)+E_prior; result=E_cohort/Q_original. Require finite positive original Q; no prior division of amount rows by Q followed by this division. Supplier S is not carried V. Missing compatible supplier or history makes full result unavailable. Reference output remains one. | q_native_j; S_j; E_supplier_j; E_direct; D_V; E_prior; Q_original | cohort vector and once-normalized result | ghg-product-2011 |
 | finite_event | all inventory rows | Link each finite internal event to original cohort ID/Q, deadline, actual performing process and its resource protocols. Pending scope is versioned, not asserted completed. Match actual incremental completion against remaining forecast with unique settlement key; replace matching scope once or post a versioned delta, never retain forecast plus actual for the same scope. Internal task electricity, existing hardware, network and hosting need actual presence/inclusion/history evidence; missing resource attribution stays gap. Treatment and finite support duties are event obligations, not durable lifetime-share exceptions. | event ID; original cohort ID and Q; deadline; actual task resources; pending scope; forecast version; matched actual increment; settlement key | once-settled actual and explicit pending scope | ghg-product-2011 |
 | power_conversion | work_electricity | MJ = 3.6*kWh; when measured power-time is used, kWh=sum(W*h)/1000. Allocate raw cohort MJ before supplier expansion; no electrical energy default intensity. | kWh; W; h; measured interval; original cohort ID and Q | cohort-native MJ | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

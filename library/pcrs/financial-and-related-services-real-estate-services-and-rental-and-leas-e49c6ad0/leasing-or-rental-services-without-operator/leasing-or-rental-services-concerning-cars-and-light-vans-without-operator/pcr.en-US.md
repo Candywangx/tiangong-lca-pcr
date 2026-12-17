@@ -107,7 +107,7 @@ Car stratum; whole original vehicle manufacture only; includes original battery 
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_asset`
 - Sources: `ec-vehicle-lca-2020`
@@ -127,7 +127,7 @@ Light-van stratum; classification/design evidence required; original manufacture
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_asset`
 - Sources: `ec-vehicle-lca-2020`
@@ -147,7 +147,7 @@ Owned or separately modelled depot; original whole-building vector and original 
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_asset`
 - Sources: `ec-vehicle-lca-2020`
@@ -167,7 +167,7 @@ Separately owned/modelled charging equipment not in a supplier service.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_asset`
 - Sources: `ec-vehicle-lca-2020`
@@ -187,7 +187,7 @@ Rental administration equipment not contained in another supplier vector.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_asset`
 - Sources: `ec-vehicle-lca-2020`
@@ -209,16 +209,24 @@ Original collection and normalization context: per reference flow
 
 Metered depot, vehicle charging, maintenance or administration electricity; tag disjoint use and meter boundaries.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity)
+  - Upper: max(H_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Motor gasoline (`gasoline`)
 
@@ -235,10 +243,18 @@ Gasoline vehicle route and actual supply; fuel purchase is not burned quantity.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_gasoline)
+  - Upper: max(H_gasoline)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for gasoline
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel fuel (`diesel`)
 
@@ -255,10 +271,18 @@ Diesel vehicle route and actual supply.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Compressed natural gas (`cng`)
 
@@ -275,10 +299,18 @@ CNG vehicle route and actual supply.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cng)
+  - Upper: max(H_cng)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cng
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Liquefied petroleum gas (`lpg`)
 
@@ -295,7 +327,7 @@ LPG vehicle route and actual supply.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -315,10 +347,18 @@ Fuel-cell vehicle route and actual supply.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hydrogen)
+  - Upper: max(H_hydrogen)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for hydrogen
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passenger rail transport service (`customer_rail`)
 
@@ -335,7 +375,7 @@ Only evidenced incremental customer pickup/return travel caused by this rental a
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -354,7 +394,7 @@ Reference output; exactly one usable vehicle made available for one elapsed hour
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
@@ -371,10 +411,18 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co2)
+  - Upper: max(H_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Methane (`ch4`)
 
@@ -386,10 +434,18 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ch4)
+  - Upper: max(H_ch4)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ch4
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dinitrogen monoxide (`n2o`)
 
@@ -401,10 +457,18 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_n2o)
+  - Upper: max(H_n2o)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for n2o
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Carbon monoxide (`co`)
 
@@ -416,14 +480,22 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co)
+  - Upper: max(H_co)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrogen oxides (`nox`)
 
-Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe mass, never a second subset of a total PM estimate. Actual measured or evidence-modelled emissions with specified compartment and route; absent only with evidence; never add supplier-contained exhaust.
+Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe mass, never a second subset of a total PM estimate. Actual measured or evidence-modelled emissions with specified compartment and route; absent only with evidence; never add supplier-contained exhaust. Use one reporting path in kg NO2 equivalent for this row.
 
 - Selected flow: Nitrogen oxides
 - Flow property / unit: Mass / kg
@@ -431,10 +503,18 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_nox)
+  - Upper: max(H_nox)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for nox
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tailpipe particulate matter, < 2.5 um to air (`pm25`)
 
@@ -446,10 +526,18 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pm25)
+  - Upper: max(H_pm25)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pm25
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tyre wear particulate matter to air (`tyre_air`)
 
@@ -461,10 +549,18 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tyre_air)
+  - Upper: max(H_tyre_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tyre_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Brake wear particulate matter to air (`brake_air`)
 
@@ -476,10 +572,18 @@ Tailpipe-only for the tailpipe rows; tyre/brake rows are disjoint non-tailpipe m
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_brake_air)
+  - Upper: max(H_brake_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for brake_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Maintenance, cleaning and refrigerant handling (`maintenance`)
 
@@ -502,10 +606,18 @@ Actual vehicle/depot cleaning water.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water)
+  - Upper: max(H_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sodium alkylbenzene sulfonate detergent (`detergent`)
 
@@ -522,7 +634,7 @@ Only when actual formulation matches; other chemicals need new specific cards.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -542,7 +654,7 @@ Actual replacement tyre matched to vehicle; do not reuse for incompatible van ty
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -562,7 +674,7 @@ Actual compatible replacement van tyre.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -582,7 +694,7 @@ Actual replacement oil for applicable engine.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -602,7 +714,7 @@ Replacement only, identified chemistry/capacity; no repeat of original vehicle b
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -622,7 +734,7 @@ Actual external R134a gas supply; stock and installed equipment separate.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -642,7 +754,7 @@ Actual external R1234yf gas supply.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
@@ -661,10 +773,18 @@ Actual dispatch of identified waste stream; generation/storage/dispatch/treatmen
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_tyre)
+  - Upper: max(H_waste_tyre)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_tyre
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste engine lubricating oil (`waste_oil`)
 
@@ -676,10 +796,18 @@ Actual dispatch of identified waste stream; generation/storage/dispatch/treatmen
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_oil)
+  - Upper: max(H_waste_oil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_oil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste lithium-ion traction battery (`waste_battery`)
 
@@ -691,10 +819,18 @@ Actual dispatch of identified waste stream; generation/storage/dispatch/treatmen
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_battery)
+  - Upper: max(H_waste_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Vehicle-washing wastewater (`wastewater`)
 
@@ -706,10 +842,18 @@ Actual dispatch of identified waste stream; generation/storage/dispatch/treatmen
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastewater)
+  - Upper: max(H_wastewater)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R134a for external treatment (`waste_r134a`)
 
@@ -721,10 +865,18 @@ Actual dispatch of identified waste stream; generation/storage/dispatch/treatmen
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_r134a)
+  - Upper: max(H_waste_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R1234yf for external treatment (`waste_r1234yf`)
 
@@ -736,10 +888,18 @@ Actual dispatch of identified waste stream; generation/storage/dispatch/treatmen
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_r1234yf)
+  - Upper: max(H_waste_r1234yf)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_r1234yf
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -753,10 +913,18 @@ Actual evidenced species-specific air release across the installed-equipment, un
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_leak134a)
+  - Upper: max(H_leak134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for leak134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 2,3,3,3-Tetrafluoropropene to air (`leak1234yf`)
 
@@ -768,10 +936,18 @@ Actual evidenced species-specific air release across the installed-equipment, un
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_maintenance`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_leak1234yf)
+  - Upper: max(H_leak1234yf)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for leak1234yf
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Actual waste treatment and vehicle retirement (`treatment`)
 
@@ -791,10 +967,18 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_tyre)
+  - Upper: max(H_treat_tyre)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_tyre
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste lubricating oil re-refining service (`treat_oil`)
 
@@ -808,10 +992,18 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_oil)
+  - Upper: max(H_treat_oil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_oil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste lithium-ion traction battery hydrometallurgical recycling service (`treat_battery`)
 
@@ -825,10 +1017,18 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_battery)
+  - Upper: max(H_treat_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Vehicle-washing wastewater aerobic biological treatment service (`treat_water`)
 
@@ -842,10 +1042,18 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_water)
+  - Upper: max(H_treat_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R134a destruction service (`treat_r134a`)
 
@@ -859,10 +1067,18 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_r134a)
+  - Upper: max(H_treat_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R1234yf destruction service (`treat_r1234yf`)
 
@@ -876,10 +1092,18 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_r1234yf)
+  - Upper: max(H_treat_r1234yf)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_r1234yf
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### End-of-life passenger car dismantling service (`treat_car`)
 
@@ -893,10 +1117,18 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_car)
+  - Upper: max(H_treat_car)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_car
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### End-of-life light-van dismantling service (`treat_van`)
 
@@ -910,10 +1142,18 @@ This is a conditional candidate for this concrete technology only. Actual treatm
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_van)
+  - Upper: max(H_treat_van)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_van
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -931,10 +1171,18 @@ Record actual vehicle waste dispatch using the identified vehicle, retirement de
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_car)
+  - Upper: max(H_retired_car)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_car
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### End-of-life light van (`retired_van`)
 
@@ -948,10 +1196,18 @@ Record actual vehicle waste dispatch using the identified vehicle, retirement de
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
-- Basis kind: `process_output`
+- Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_treatment`
 - Sources: `ec-vehicle-lca-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_van)
+  - Upper: max(H_retired_van)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_van
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -971,7 +1227,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_asset | asset | asset provision | Original asset-equivalent and phase ledger | asset ID/original complete configuration; N_a; supplier R_a/L_a scope; historical posted native equivalents; phase f_k/C_k; raw beneficiary/idle seconds and capacity | Verify procurement/manufacture and historical posting state; derive d_j from raw time/capacity; freeze residual/capacity together and reconcile phase separately from whole history Mandatory derivation and reconciliation before delivery: Yield only already-attributed native B_aj=N_a*f_k*d_j/C_k items, never H; f_close=f_k-sum(B_aj)/N_a without subtracting history again; supplier_expansion occurs once Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | Item(s); s; h | Each change and close | Identify whole history, current phase and window separately | All fleet/supporting assets | per reference flow | Original supplier size, positive finite N/R/C, residual [0,1], raw drivers and history reconciliation |
-| cp_operation | operation | availability, energy and emissions | Vehicle contract intervals and metered activity ledger | vehicle/contract ID; UTC endpoints; usable/suspended state; replacement links; mileage; trip purpose; fuel opening/closing and posting states; purchases/transfers/loss; charging energy; emissions/carbon species | Reconcile contract, handover and failure records by vehicle; meter energy/tanks; separate customer/provider activities; invoice is not combustion Mandatory derivation and reconciliation before delivery: Union overlapping same-vehicle/same-right intervals, do not double-count rights for replacements; A_s sums disjoint qualifying seconds, Q=A_s/3600; convert then attribute native B; trip-attributed distance receives no second occupancy share Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | s; km; kg; kWh; MJ; passenger-km | Each event, meter interval and close | Window clipped with cross-window stocks | Rental fleet, depots and associated customer activities | per reference flow | Contract fulfilment; mileage/energy balance; customer responsibility and missing-record evidence |
+| cp_operation | operation | availability, energy and emissions | Vehicle contract intervals and metered activity ledger | vehicle/contract ID; UTC endpoints; usable/suspended state; replacement links; mileage; trip purpose; fuel opening/closing and posting states; purchases/transfers/loss; charging energy; emissions/carbon species Separate NO and NO2 masses or aggregate NOx, original reporting basis, units, covered interval and conversion evidence. | Reconcile contract, handover and failure records by vehicle; meter energy/tanks; separate customer/provider activities; invoice is not combustion Mandatory derivation and reconciliation before delivery: Union overlapping same-vehicle/same-right intervals, do not double-count rights for replacements; A_s sums disjoint qualifying seconds, Q=A_s/3600; convert then attribute native B; trip-attributed distance receives no second occupancy share Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. Report NOx as kg NO2 equivalent. For separate NO and NO2 on the same boundary use kg NO × 46/30 + kg NO2. Alternatively multiply NOx reported as kg N by 46/14. Ratios use nominal molar masses. Use amounts already expressed as NO2 equivalents directly. Exclude N2O. | s; km; kg; kWh; MJ; passenger-km | Each event, meter interval and close | Window clipped with cross-window stocks | Rental fleet, depots and associated customer activities | per reference flow | Contract fulfilment; mileage/energy balance; customer responsibility and missing-record evidence |
 | cp_maintenance | maintenance | materials, waste and leakage | Maintenance/cleaning and refrigerant mass ledger | vehicle ID; part/chemical identity; measured mass; lot prior-posting state; stock/installed opening/closing; purchase, transfer, recovery, dispatch, leakage; waste generation/storage/dispatch species-specific non-air exits/transformation; charged-equipment gas in/out; independent air-release evidence for each boundary; unexplained residual and uncertainty | Reconcile specific work orders, invoices, weighing, charging and recovery records; balance stock, installed and recovered gas separately Apply refrigerant_balance; investigate discrepancies rather than post them as air release. Retain paired-transfer IDs and independently supported disjoint fates. Mandatory derivation and reconciliation before delivery: Post new supply for consumption and irreversible unused loss; already-posted recovered/internal transfers are not new manufacture; unused returns deducted from net supply receive no extra credit; measured dispatch primary, stock balance reconciles only Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | kg; Item(s) | Each work order and close | Window and cross-window stocks | Actual vehicles and maintenance contractors | per reference flow | Work orders; lot posting states; three mass boundaries and waste manifests |
 | cp_treatment | treatment | actual downstream treatment | Concrete-route completion and residue ledger | waste/vehicle ID; dispatch D and actual T quantities/dates; concrete technology; supplier R_t/L_t and contained stages; each residue identity/mass/destination/completed quantity; pending/scenario ID; resale residual responsibility | Reconcile completion certificate, technology and supplier scope per lot; measure actual T in native kg or whole-vehicle items, never substitute dispatch D; trace downstream treatment for each residue Mandatory derivation and reconciliation before delivery: Attribute T to exclusive concrete stages; expand only matched technology/supplier R, never contained stages again; uncovered residues need specific cards, unknowns are gaps; actual replaces pending scenario, no automatic credits Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | kg; Item(s) | Each lot and close | Identify treatment dates, window and lifecycle scenarios separately | Treatment suppliers, downstream residue recipients and retiring fleet | per reference flow | Completion/route proof, native quantity, positive compatible R, residue mass/destination closure and double-count checks |
 
@@ -984,6 +1240,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | supplier_expansion | all inventory rows | Expand only after normalization: n_p=B_p/Q and n_t=T_t/Q. I=Σ_P(n_p/R_p)L_p+Σ_T(n_t/R_t)L_t+E/Q+H/Q; P and T are exclusive product/actual-treatment stages and supplier R is positive finite compatible. All five assets enter P only as native equivalent B_aj; H cannot duplicate those assets. E is direct elementary quantity, not supplied product. D is dispatch ledger only, excluded from vector sum and never expanded. H is inherited expanded vector, divided by Q only. Exclude reference output; never return I to B or divide again. L_a contains original manufacture only with complete original size matched to R_a. | B; T; Q; R; L; E; H | I |  |
 | fuel_carbon | co2 | For each fuel separately, opening+purchases+external transfers in = closing+burned+unused returns+transfers out+irreversible loss. Native upstream B is attributable previously-unposted consumed fuel plus previously-unposted irreversible loss, not all purchases; already-posted opening/transfer lots are not manufactured again. Separate net supply, combustion, loss and residual; retain opening lot prior-posting state. If carbon balance used, CO2=(C_oxidized_to_CO2-C_captured_from_that_CO2)*44/12; reconcile CH4, CO and residual carbon separately, never assume complete oxidation. Measured net exhaust gets no capture subtraction; biogenic carbon requires distinct cards/evidence. | cp_operation | kg CO2 |  |
 | refrigerant_balance | leak134a; leak1234yf | For each species and fixed observation interval, reconcile unused stock, installed equipment and recovered stock separately. For each boundary: opening + external/paired inputs = closing + external/paired outputs + evidenced air release + other evidenced non-air exits or transformation + unexplained residual. Pair charging, recovery and reuse transfers once; charged-equipment entries/exits carry their measured gas and are not air emissions. For the installed boundary, the candidate difference is opening charge + actual charge + charged-equipment in - closing charge - recovery - charged-equipment out - other evidenced non-air exits/transformation. It is not automatically leakage: use it as an air estimate only with a complete matched boundary, independently supported species-specific leak evidence, all competing fates accounted for or evidenced absent, and reconciled measurement uncertainty. Otherwise retain the unexplained residual as manual_review, not air or zero. Sum only disjoint evidenced air releases from the three boundaries once into leak134a/leak1234yf. Post new supply only for previously unposted consumed/lost child-lot quantities; unused remainder retains burden state. Purchase and paired internal transfer are neither leakage nor new manufacture of already-posted gas. | cp_maintenance | leakage_kg |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 Synthetic nonunit examples test dimensions/conservation only, not empirical defaults: A_s=5400s gives Q=1.5. Already-attributed 7.2MJ product becomes 4.8MJ/reference; R=2MJ and L per that 2MJ give 2.4L. Original asset N_a=2 items, supplier R_a=2 items and L_a=100 vector units; historical native postings 0.4 items correspond to20 vector units, opening f_k=0.8. Raw remaining capacity is2 assets times5h, C_k=10 asset-hours. Current target3, others2 and idle1 asset-hours yield B=0.48,0.32,0.16 items and24,16,8 vector units. Closing f_close=0.8-(0.48+0.32+0.16)/2=0.32 leaves0.64 items,32 vector units and4 asset-hours. Whole-history reconciliation2-0.4-0.96=0.64 items does not subtract0.4 again from f_k. Target normalized expansion is(0.48/1.5)/2*100=16 vector units/reference. A revised phase freezes residual0.32 with its revised remaining capacity. Direct emission E=0.6kg gives E/Q=0.4kg only. Waste tyre dispatch D=12kg posts8kg/reference to dispatch ledger only; actual mechanical granulation T=9kg with R_t=3kg gives(9/1.5)/3=2L_t in the vector. Pending3kg is not expanded again; actual evidence replaces its scenario. Shared p=0 with unknown D yields B=0 without division; p=6 with all drivers0 and thus D=0 blocks rather than yields zero. Installed refrigerant opening2kg, charge0.4kg, closing1.9kg and recovery0.3kg with no equipment transfers leave a0.2kg candidate difference. Only independently evidenced air release of0.2kg with other fates evidenced absent closes this as leakage; recovery is not emission. If instead0.2kg has a documented non-air fate, air release is0kg. If that fate is unknown, retain0.2kg unexplained; do not infer air release.
 
@@ -1002,6 +1259,7 @@ Synthetic nonunit examples test dimensions/conservation only, not empirical defa
 | v_q | rental_output | Block unknown, nonpositive or nonfinite Q; 1 Item(s) must correspond to the declared one-vehicle 3600s object. Missing fault records alone do not prove availability. |  |
 | v_inventory | all inventory rows | Check each flow type: P purchased-product B/Q expands once; T actual-treatment T/Q expands once with exclusive stages; E direct elementary E/Q never expands; D waste-dispatch D/Q is a handover ledger and never expands; H inherited already-expanded vector H/Q never expands again; reference output is excluded from the sum. Check protocol, unit, occurrence evidence, raw quantity and one attribution. Conserve asset equivalents, fuel carbon, refrigerants, supplier containment and residue treatment without double count. |  |
 | v_scope | all processes | Report unresolved identity, classification, actual customer driving, unassessed assets/infrastructure, treatment-route and residue-coverage gaps. Shared pool must be known finite nonnegative; a positive pool requires complete finite nonnegative drivers and finite D>0 with d_j<=D; otherwise block, while zero pool bypasses D. Assets require finite N_a>0, R_a>0, C_k>0, f_k in [0,1] and sum of all drivers<=C_k; unknown/invalid values block. Unsupported automated algebra requires manual review rather than a complete pass. | ec-vehicle-lca-2020 |
+| verify_nox_basis | nox | Reject combining NOx totals with their components. Keep unresolved any amount whose species or mass basis prevents conversion. | ec-vehicle-lca-2020 |
 
 ## 10. Published Dataset Profile
 

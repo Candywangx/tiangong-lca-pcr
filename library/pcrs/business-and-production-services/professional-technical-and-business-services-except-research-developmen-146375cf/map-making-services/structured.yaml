@@ -136,7 +136,15 @@ process_inventory:
               collection_protocol_id: cp_cart_power
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cart_power)"
+                upper: "max(H_cart_power)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for cart_power"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: workstation
           role: "Desktop workstation manufacture draw"
           name: "Desktop workstation tower unit"
@@ -214,7 +222,15 @@ process_inventory:
               collection_protocol_id: cp_inputs
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_cloud_compute)"
+                upper: "max(H_cloud_compute)"
+                unit: "h"
+                basis: "Per reference flow, independently screened by qa_matched_records for cloud_compute"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -250,7 +266,15 @@ process_inventory:
               collection_protocol_id: cp_paper
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_delivery_paper)"
+                upper: "max(H_delivery_paper)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for delivery_paper"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: delivery_toner
           role: "Black laser-printing supply"
           name: "Black laser-printer toner cartridge"
@@ -290,7 +314,15 @@ process_inventory:
               collection_protocol_id: cp_delivery_power
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_delivery_power)"
+                upper: "max(H_delivery_power)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for delivery_power"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: paper_treatment
           role: "Completed dry mechanical paper shredding"
           name: "Dry mechanical shredding of segregated waste graphic paper, completed-input service"
@@ -309,7 +341,15 @@ process_inventory:
               collection_protocol_id: cp_waste
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paper_treatment)"
+                upper: "max(H_paper_treatment)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paper_treatment"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: toner_treatment
           role: "Completed toner cartridge dismantling"
           name: "Manual dismantling of spent black toner cartridge, completed-input service"
@@ -353,7 +393,15 @@ process_inventory:
               collection_protocol_id: cp_reference
               source_ids:
                 - un-cpc3-2025
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         - row_id: paper_waste
           role: "Newly discarded graphic paper"
@@ -373,7 +421,15 @@ process_inventory:
               collection_protocol_id: cp_waste
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_paper_waste)"
+                upper: "max(H_paper_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for paper_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: toner_waste
           role: "Newly discarded toner cartridge"
           name: "Spent black toner cartridge"
@@ -392,7 +448,15 @@ process_inventory:
               collection_protocol_id: cp_waste
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_toner_waste)"
+                upper: "max(H_toner_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for toner_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         []
   - id: followup
@@ -419,7 +483,15 @@ process_inventory:
               collection_protocol_id: cp_support_power
               source_ids:
                 - ghg-product-2011
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_support_power)"
+                upper: "max(H_support_power)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for support_power"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -644,6 +716,13 @@ dataset_production:
       output: "settled_event_vector; pending_scope"
       source_ids:
         - ghg-product-2011
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
   data_quality_requirements:
     - id: source_quality
       applies_to: "all inventory rows"
@@ -692,7 +771,7 @@ data_sources:
     used_for: "General service function, boundary/exclusion disclosure, subdivision and physical-relationship allocation principles. Detailed asset/stock/custody/duty rules are declared candidate author policy, not empirical source parameters. Carbon framework only, no whole-standard compliance or all-impact authority. Checked2026-12-07."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:055ef0cf6439e10861c80ac8c0a3683269457c3fad22ea2e21135bbae41e4ae7"
+  source_sha256: "sha256:8d23555c76fb3a41905b59895201ba3cd7c2ffb95f77839ad850806a616af2bf"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4364"
@@ -743,16 +822,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25682"
+    - unit_id: "normative_29088"
       family: "allocation"
       span:
         start:
-          offset: 25682
-          line: 349
+          offset: 29088
+          line: 421
           column: 1
         end:
-          offset: 26985
-          line: 357
+          offset: 30391
+          line: 429
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_hierarchy | Prefer task subdivision and direct measurement. Where shared resources remain, justify physical causal drivers; where unavailable justify another relationship with sensitivity. Distinct new/revised maps and differing extent/quality/currency are not automatically interchangeable. Fees, pages, downloads or file bytes alone do not establish resource causality. | ghg-product-2011 |\n| conserved_responsibility | Apply asset_draw, stock_draw, supplier_once and cohort_once. Preserve every original-stage finalized history, remaining native R, carried signed vector V, current capacity and future/retirement responsibility. Actual physical use cannot exceed capacity or stock. Failed checks, idle and cancelled jobs require transfer to responsible output cohorts; no zero-output sink, automatic revenue cut-off or double manufacture. | ghg-product-2011 |\n| no_automatic_credit | Reused information is not a physical co-product credit. Waste transfer, recycling intent, map accuracy or digital delivery establishes no avoided burden. Any additional co-product or system-expansion method needs matched functional use, actual fate and separately justified study scope. | ghg-product-2011 |\n\n"
       headings:
@@ -771,12 +850,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25682
-              line: 349
+              offset: 29088
+              line: 421
               column: 1
             end:
-              offset: 25722
-              line: 349
+              offset: 29128
+              line: 421
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -791,16 +870,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51336"
+    - unit_id: "normative_55630"
       family: "validation"
       span:
         start:
-          offset: 51336
-          line: 409
+          offset: 55630
+          line: 482
           column: 1
         end:
-          offset: 52493
-          line: 417
+          offset: 56787
+          line: 490
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| reference_complete | Require original finite positive Q, accepted reference_service=1 Item(s), all functional qualifiers and non-overlapping map versions. Count support is not service identity; missing service UUID remains explicit. | ghg-product-2011 |\n| inventory_complete | Every actual exchange needs a specific card, process-owned protocol, measured compatible unit, finite basis and supplier support or disclosed UUID gap. Elementary species and compartment need measured/modelled species-specific evidence; neither cartridge mass balance nor electricity CO2 arithmetic proves toner/dust/refrigerant air emission. Unknown is not zero. | ghg-product-2011 |\n| ledger_complete | Reject overlap among finalized/native/carried stages, repeated Q normalization, unbounded or invalid asset draws, missing stock losses, unmatched custody compartments, receipt-as-completion and unresolved final failure responsibility. Preserve historical waste Q and actual/pending duty versions. Unsupported relationships require manual review, never invented passing data. | ghg-product-2011 |\n\n"
       headings:
@@ -819,12 +898,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51336
-              line: 409
+              offset: 55630
+              line: 482
               column: 1
             end:
-              offset: 51358
-              line: 409
+              offset: 55652
+              line: 482
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -895,80 +974,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_25682"
+      unit_id: "normative_29088"
       source_span:
         start:
-          offset: 25776
-          line: 353
+          offset: 29182
+          line: 425
           column: 1
         end:
-          offset: 26181
-          line: 353
+          offset: 29587
+          line: 425
           column: 406
     - pointer: "/allocation_rules/1"
       rule_id: "conserved_responsibility"
       identity_kind: "explicit"
-      unit_id: "normative_25682"
+      unit_id: "normative_29088"
       source_span:
         start:
-          offset: 26182
-          line: 354
+          offset: 29588
+          line: 426
           column: 1
         end:
-          offset: 26651
-          line: 354
+          offset: 30057
+          line: 426
           column: 470
     - pointer: "/allocation_rules/2"
       rule_id: "no_automatic_credit"
       identity_kind: "explicit"
-      unit_id: "normative_25682"
+      unit_id: "normative_29088"
       source_span:
         start:
-          offset: 26652
-          line: 355
+          offset: 30058
+          line: 427
           column: 1
         end:
-          offset: 26983
-          line: 355
+          offset: 30389
+          line: 427
           column: 332
     - pointer: "/validation_rules/0"
       rule_id: "reference_complete"
       identity_kind: "explicit"
-      unit_id: "normative_51336"
+      unit_id: "normative_55630"
       source_span:
         start:
-          offset: 51412
-          line: 413
+          offset: 55706
+          line: 486
           column: 1
         end:
-          offset: 51667
-          line: 413
+          offset: 55961
+          line: 486
           column: 256
     - pointer: "/validation_rules/1"
       rule_id: "inventory_complete"
       identity_kind: "explicit"
-      unit_id: "normative_51336"
+      unit_id: "normative_55630"
       source_span:
         start:
-          offset: 51668
-          line: 414
+          offset: 55962
+          line: 487
           column: 1
         end:
-          offset: 52075
-          line: 414
+          offset: 56369
+          line: 487
           column: 408
     - pointer: "/validation_rules/2"
       rule_id: "ledger_complete"
       identity_kind: "explicit"
-      unit_id: "normative_51336"
+      unit_id: "normative_55630"
       source_span:
         start:
-          offset: 52076
-          line: 415
+          offset: 56370
+          line: 488
           column: 1
         end:
-          offset: 52491
-          line: 415
+          offset: 56785
+          line: 488
           column: 416
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -997,27 +1076,27 @@ normative_context:
           column: 156
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25682"
+      unit_id: "normative_29088"
       source_span:
         start:
-          offset: 25682
-          line: 349
+          offset: 29088
+          line: 421
           column: 1
         end:
-          offset: 25722
-          line: 349
+          offset: 29128
+          line: 421
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51336"
+      unit_id: "normative_55630"
       source_span:
         start:
-          offset: 51336
-          line: 409
+          offset: 55630
+          line: 482
           column: 1
         end:
-          offset: 51358
-          line: 409
+          offset: 55652
+          line: 482
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1026,5 +1105,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:055ef0cf6439e10861c80ac8c0a3683269457c3fad22ea2e21135bbae41e4ae7"
-  generated_content_sha256: "sha256:def472a579c83cc3bb1f73f1357f038f62acb821e1a3207097369b4d60d0318c"
+    sha256: "sha256:8d23555c76fb3a41905b59895201ba3cd7c2ffb95f77839ad850806a616af2bf"
+  generated_content_sha256: "sha256:a31ec2a860ab5099e1a856c833957d58e7f48ac68edaebf605006927a39a7d0a"

@@ -257,7 +257,7 @@ sync_with: pcr.en-US.md
 
 计量及归属电量依次经energy_convert、native_attribution及normalize_once，分离承租人生产负载和供应商内含用电。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导交换数量
 - 数值来源模式：计算值（`calculated_value`）
@@ -267,6 +267,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_operations`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electricity)
+  - 上限：max(H_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 使用点供应的天然气（`natural_gas`）
 
@@ -287,6 +295,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_operations`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_natural_gas)
+  - 上限：max(H_natural_gas)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 natural_gas
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 区域热水供热（`district_heat`）
 
@@ -307,6 +323,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_operations`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_district_heat)
+  - 上限：max(H_district_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 district_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来饮用水（`tap_water`）
 
@@ -327,6 +351,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_operations`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tap_water)
+  - 上限：max(H_tap_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 tap_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 非住宅建筑清洁服务（`cleaning`）
 
@@ -347,6 +379,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_suppliers`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cleaning)
+  - 上限：max(H_cleaning)
+  - 单位：m2
+  - 基准：每参考流，按 qa_matched_records 独立核对 cleaning
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 非住宅物业管理服务（`management`）
 
@@ -367,6 +407,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_suppliers`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_management)
+  - 上限：max(H_management)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 management
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 水性丙烯酸墙面涂料（`paint`）
 
@@ -387,6 +435,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paint)
+  - 上限：max(H_paint)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paint
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷，制冷剂R134a（`r134a`）
 
@@ -453,6 +509,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_operations`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fossil_co2)
+  - 上限：max(H_fossil_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 fossil_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷，排入空气（`r134a_air`）
 
@@ -499,6 +563,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastewater)
+  - 上限：max(H_wastewater)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 物业维修废混凝土（`concrete_waste`）
 
@@ -519,6 +591,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_concrete_waste)
+  - 上限：max(H_concrete_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 concrete_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废水性丙烯酸涂料（`paint_waste`）
 
@@ -539,6 +619,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paint_waste)
+  - 上限：max(H_paint_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paint_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外送处理的回收R134a（`recovered_r134a`）
 
@@ -559,6 +647,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_recovery_closure`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recovered_r134a)
+  - 上限：max(H_recovered_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recovered_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未排入空气的废弃R134a (`r134a_discard`)
 
@@ -579,6 +675,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_discard)
+  - 上限：max(H_r134a_discard)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_discard
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ## 7. 分配与共产品处理
@@ -623,6 +727,7 @@ sync_with: pcr.en-US.md
 | refrigerant_balance | r134a, r134a_air, recovered_r134a, r134a_discard | 以配对转移标识及逐批入账状态维护三个互斥质量边界。已装I：期初I + 新气充注 + 回收气充注 + 带气设备转入 = 期末I + 回收到S + 带气设备转出 + 空气I + 非排放废弃I。未用气瓶U：期初U + 外部接收 + 转入 = 期末U + 充入I + 未用退回 + 转出 + 空气U + 非排放废弃U。回收库存S：期初S + 从I回收 + 转入 = 期末S + 回收充入I + 外送回收 + 转出 + 空气S + 非排放废弃S。外部直接充注只进入I一次并跳过U；内部转移相互抵消，不新增制造。空气及废弃量均须有证据；不明平衡残差保持未解决，不推定泄漏。空气E = 空气I + 空气U + 空气S，仅归属一次。新增上游U_new = 此前未入账子量的首次充注使用 + 此前未入账库存有证据的归属不可逆空气损失及非排放废弃。子量去向互斥；已入账充注或回收气体结转既有向量H，不新增制造。未用退回、期末及转移保留质量、原始向量与已入账/未入账状态；历史不明阻断完整性。可再用外送回收和不可逆非排放废弃是不同废物路线量，不是空气。原生量归属、归一化各一次；有路线和实际处理证据后仅一次展开本边界负责处理，待处理量保留为单独可替换情景或缺口。 | cp_refrigerant; I/U/S质量; 配对转移; 入账状态向量; 实际待处理 | 新增U_new、守恒H、有证据总空气E、互斥回收废弃及未解残差 | rics-wlca-2024 |
 | refrigerant_disposal | r134a_discard | 按原交运队列核对：期初待处理+交运+转入=实际处理+期末待处理+转出。原生交运与实际处理T分开。正且兼容kg参考R_t及有据销毁路线阶段下，本边界处理只贡献一次(T/Q)/R_t*V_t；不再展开交运或供应方已含处理。该向量只加入最终清单一次。待处理保持缺口或单列情景，由相应实际记录替换。新旧上游负担独立按refrigerant_balance处理。 | cp_refrigerant; cp_waste; T; Q; R_t; V_t | 互斥实际处理向量及待处理账 | rics-wlca-2024 |
 | waste_dispatch | wastewater, concrete_waste, paint_waste, recovered_r134a | 实测外运质量体积为本征C_dispatch；产生+期初存储-期末存储仅用于核对，不再次入账。经native_attribution取得该服务层B_dispatch；normalize_once仅一次产生b_dispatch=B_dispatch/Q。将b_dispatch拆成互斥去向及状态量b_t，完整下游覆盖时sum b_t=b_dispatch。真实已处理量须匹配其外运批次；区分产生、外运、接收库存及已完成处理。尚未处理或待定部分采用另行标记且有据的下游情景，或保留明确不完整。各归属处理路线须有相同废物本征单位的有限R_t>0及相容处理清单V_t；仅一次I_t=(b_t/R_t)*V_t，不再除Q。I_t经normalize_once纳入I_final。已验证供应商或已有处理向量已负责相同路线阶段时，链接该向量而不再次展开。废物链接不是额外基本排放。同一部分实测与模型处理为替代关系；真实结束替代或核对先前情景，不叠加。 | cp_waste; cp_refrigerant; C_dispatch; Q; 去向状态拆分; R_t; V_t; 已有向量所有者 | B_dispatch; b_dispatch; b_t; I_t; I_final接口 |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

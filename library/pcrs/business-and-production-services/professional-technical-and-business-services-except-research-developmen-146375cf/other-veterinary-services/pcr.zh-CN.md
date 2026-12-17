@@ -116,6 +116,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_care_power`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_care_power)
+  - 上限：max(H_care_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 care_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含探头与主机的完整兽用超声扫描仪（`scanner_draw`）
 
@@ -150,6 +158,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gauze`
 - 来源：phac-veterinary-diagnostics-2017; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_gauze)
+  - 上限：max(H_gauze)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 gauze
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 带聚丙烯针座的无菌不锈钢皮下注射针（`needle`）
 
@@ -167,6 +183,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_needle`
 - 来源：phac-veterinary-diagnostics-2017; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_needle)
+  - 上限：max(H_needle)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 needle
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 药用级液态异氟烷（`isoflurane`）
 
@@ -205,6 +229,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_needle_waste`
 - 来源：phac-veterinary-diagnostics-2017; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_needle_waste)
+  - 上限：max(H_needle_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 needle_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 血液污染棉纱布废物（`gauze_waste`）
 
@@ -222,6 +254,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gauze_waste`
 - 来源：phac-veterinary-diagnostics-2017; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_gauze_waste)
+  - 上限：max(H_gauze_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 gauze_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 弃置液态异氟烷（`isoflurane_waste`）
 
@@ -239,6 +279,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_isoflurane_waste`
 - 来源：phac-veterinary-diagnostics-2017; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_isoflurane_waste)
+  - 上限：max(H_isoflurane_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 isoflurane_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -258,6 +306,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_isoflurane_air`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_isoflurane_air)
+  - 上限：max(H_isoflurane_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 isoflurane_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：实验室与技术工作（`diagnostics`）
 
@@ -281,6 +337,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lab_power`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lab_power)
+  - 上限：max(H_lab_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 lab_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 带聚丙烯螺口盖的聚丙烯样本管（`tube`）
 
@@ -298,6 +362,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tube`
 - 来源：phac-veterinary-diagnostics-2017; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tube)
+  - 上限：max(H_tube)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 tube
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 无粉丁腈检查手套（`glove`）
 
@@ -315,6 +387,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_glove`
 - 来源：phac-veterinary-diagnostics-2017; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_glove)
+  - 上限：max(H_glove)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 glove
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 表面消毒用乙醇水溶液（`ethanol_solution`）
 
@@ -349,6 +429,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_purified_water`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_purified_water)
+  - 上限：max(H_purified_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 purified_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购动物血清生化检测及报告服务（`purchased_test`）
 
@@ -366,6 +454,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_purchased_test`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_purchased_test)
+  - 上限：max(H_purchased_test)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 purchased_test
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -387,6 +483,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tube_waste`
 - 来源：phac-veterinary-diagnostics-2017; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tube_waste)
+  - 上限：max(H_tube_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 tube_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 污染丁腈检查手套废物（`glove_waste`）
 
@@ -404,6 +508,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_glove_waste`
 - 来源：phac-veterinary-diagnostics-2017; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_glove_waste)
+  - 上限：max(H_glove_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 glove_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废乙醇水基清洗液（`ethanol_waste`）
 
@@ -421,6 +533,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ethanol_waste`
 - 来源：phac-veterinary-diagnostics-2017; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ethanol_waste)
+  - 上限：max(H_ethanol_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ethanol_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -442,6 +562,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ethanol_air`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ethanol_air)
+  - 上限：max(H_ethanol_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ethanol_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：膳食建议、报告及有限期结算（`advice`）
 
@@ -465,6 +593,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_advice_power`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_advice_power)
+  - 上限：max(H_advice_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 advice_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -478,7 +614,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：已验收的其他动物兽医服务事件
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345`; 物品数量单位组 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
-- 数量规则：1 件
+- 数量规则：1 Item(s)
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
@@ -486,6 +622,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reference_service`
 - 来源：un-cpc-2025; ghg-product-2011
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：具体已完成废物处理（`treatment`）
 
@@ -509,6 +653,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tube_steam_treatment`
 - 来源：phac-veterinary-diagnostics-2017; ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tube_steam_treatment)
+  - 上限：max(H_tube_steam_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 tube_steam_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -559,6 +711,7 @@ sync_with: pcr.en-US.md
 | calc_chemical | isoflurane; ethanol_solution; isoflurane_waste; ethanol_waste; isoflurane_air; ethanol_air | 在同一化学组分基准上：期初+新供+回收充入=期末+回收转出+废物中组分+有证据空气去向+有证据其他去向+未知。成对记录未用库存、回路及回收转移；回收充入不新增制造。废物中组分=废物总质量*实测组分分数，不能代替处理总投入。其他每种组分与混合物总质量分别对账；物种专属空气去向需独立实测或模型，而非平衡残差。 | 组分质量; 总质量; 实测分数; 成对转移; 去向证据 | 分已知及未知隔室的 kg |  |
 | calc_custody | tube_waste; needle_waste; gauze_waste; glove_waste; isoflurane_waste; ethanol_waste; tube_steam_treatment | 场内期末=场内期初+新产生-发运；在途期末=在途期初+发运-收货；运营方期末=运营方期初+收货-完成处理。任何有证据的退回、转移或损失在其实际隔室分别加减，不推定发生。每个中间隔室均须对账。仅已完成投入进入实际处理 q_native；旧废物保留原始产生 Q。后续最终完成时不重新发运已经收货的废物。实际事件仅替代其匹配的剩余预测或增量一次，不在保留旧实际量时再替代为累计完成量。 | 期初存量; 产生; 发运; 收货; 完成处理; 实际其他流转; 原始 Q; 匹配版本 | 独立实际或待处理保管与处理量 |  |
 | calc_duty | care_power; lab_power; advice_power | 按事件、原始批群及不重叠区间，将 cp_finite_duties 关联实际执行行及协议。待履行范围与实际资源份额分开。实际工作仅替代匹配情景一次或记录一次差额；取消仅移除剩余预测，保留实际已耗资源。 | 后续工作标识; 资源区间标识; 实际数量; 匹配待履行版本; 原始 Q; 结算键 | 原始批群实际及待履行清单 |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

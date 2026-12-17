@@ -103,7 +103,7 @@ sync_with: pcr.en-US.md
 
 计量诊断、补丁、测试及审计工作，包括失败尝试.
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：计量诊断、补丁、测试及审计工作，包括失败尝试；以本单位记录分配原生量/Q；供应方展开或向量直接记账遵循 b_supplier 和 a_history
 - 数值来源模式：`calculated_value`
@@ -113,6 +113,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_support_electricity`
 - 来源：`itu-ict-lca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_electricity)
+  - 上限：max(H_support_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 诊断用笔记本电脑（`support_laptop`）
 
@@ -154,7 +162,7 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 
 - 选定流：信息技术支持服务合同期
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s)
-- 数量规则：1 件
+- 数量规则：1 Item(s)
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
 - 归一化基准：每参考流
@@ -162,6 +170,14 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_support_output`
 - 来源：`un-cpc-2025`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ### 过程：物理维修、清洁及搬迁（`repair`）
@@ -174,7 +190,7 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 
 维修台和清洁设备能耗，扣除单独计量的恢复及设施负荷.
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：维修台和清洁设备能耗，扣除单独计量的恢复及设施负荷；以本单位记录分配原生量/Q；供应方展开或向量直接记账遵循 b_supplier 和 a_history
 - 数值来源模式：`calculated_value`
@@ -184,6 +200,14 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair_electricity`
 - 来源：`itu-ict-lca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_electricity)
+  - 上限：max(H_repair_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固态硬盘（`repair_ssd`）
 
@@ -214,6 +238,14 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair_ipa`
 - 来源：`itu-ict-lca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_ipa)
+  - 上限：max(H_repair_ipa)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_ipa
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水（`repair_water`）
 
@@ -229,6 +261,14 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair_water`
 - 来源：`itu-ict-lca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_water)
+  - 上限：max(H_repair_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚丙烯清洁擦拭布（`repair_wipe`）
 
@@ -259,6 +299,14 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair_board`
 - 来源：`itu-ict-lca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_board)
+  - 上限：max(H_repair_board)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_board
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 道路货运服务（`repair_freight`）
 
@@ -308,6 +356,14 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair_ssd_waste`
 - 来源：`itu-ict-lca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_ssd_waste)
+  - 上限：max(H_repair_ssd_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_ssd_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 ###### 异丙醇污染聚丙烯擦拭布（`repair_wipe_waste`）
 
 称量实际污染擦拭布；测定残留溶剂并依实际安全及处置方证据分类.
@@ -322,6 +378,14 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair_wipe_waste`
 - 来源：`itu-ict-lca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_wipe_waste)
+  - 上限：max(H_repair_wipe_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_wipe_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 ###### 排入空气的异丙醇（`repair_ipa_air`）
@@ -338,6 +402,14 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_repair_ipa_air`
 - 来源：`itu-ict-lca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_ipa_air)
+  - 上限：max(H_repair_ipa_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_ipa_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：数据恢复及灾难待命连续性（`recovery`）
 
@@ -349,7 +421,7 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 
 实际恢复、待命、测试及切换服务器和存储用电，包含零启用预留期.
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：实际恢复、待命、测试及切换服务器和存储用电，包含零启用预留期；以本单位记录分配原生量/Q；供应方展开或向量直接记账遵循 b_supplier 和 a_history
 - 数值来源模式：`calculated_value`
@@ -359,6 +431,14 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_recovery_electricity`
 - 来源：`itu-ict-lca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recovery_electricity)
+  - 上限：max(H_recovery_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 recovery_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 机架式服务器（`recovery_server`）
 
@@ -418,7 +498,7 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 
 计量支持办公室及异地冷却和供电辅助电力；仅补充供应方边界外负荷.
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：计量支持办公室及异地冷却和供电辅助电力；仅补充供应方边界外负荷；以本单位记录分配原生量/Q；供应方展开或向量直接记账遵循 b_supplier 和 a_history
 - 数值来源模式：`calculated_value`
@@ -428,6 +508,14 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_facility_electricity`
 - 来源：`itu-ict-lca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_facility_electricity)
+  - 上限：max(H_facility_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 facility_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 区域供热（`facility_heat`）
 
@@ -443,6 +531,14 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_facility_heat`
 - 来源：`itu-ict-lca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_facility_heat)
+  - 上限：max(H_facility_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 facility_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -457,7 +553,7 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 
 实际内部合同后续测试或支持用电，关联原始义务事件和 Q.
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：实际内部合同后续测试或支持用电，关联原始义务事件和 Q；以本单位记录分配原生量/Q；供应方展开或向量直接记账遵循 b_supplier 和 a_history
 - 数值来源模式：`calculated_value`
@@ -467,6 +563,14 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_followup_electricity`
 - 来源：`itu-ict-lca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_electricity)
+  - 上限：max(H_followup_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 诊断用笔记本电脑（`followup_laptop`）
 
@@ -521,6 +625,14 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment_wipe`
 - 来源：`itu-ict-lca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treatment_wipe)
+  - 上限：max(H_treatment_wipe)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treatment_wipe
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -575,6 +687,7 @@ Q 个同质且已验收合同期，不是工单或保证修复次数；合同允
 | c_normalize | 有类型输入及输出 | 只有合格上游产品/服务输入可使用相容供应方展开 x_alloc/R，之后除 Q一次。制造历史仅用于相关资产/存货输入负担份额；结转输入向量按原物种/单位直接记一次。基本流输出直接记物种/介质质量/Q，供应方调用为零。废物流输出只记产生实体质量/Q及保管一次；只有另行关联的实际处理服务输入可展开其相容 R。参考产品输出固定1 Item(s)。 | Q; x; d; D; R | 归一化原生交换或独立环境向量 | `itu-ict-lca-2024` |
 | c_chemical | 异丙醇平衡 | 领用+期初=残留+回收+排放+期末+其他有证据去向；转移配对并量化实际物种。未知保持缺口。 | 化学品质量；实测/物种模型 | 特定质量去向 | `itu-ict-lca-2024` |
 | c_waste | 废物与义务 | 按原废物/义务 ID及原始 Q，以独立 actual_key及 pending_scenario_key附版本和证据 ID。每个新版本原子替换两本账；重复同版本不操作。实际和预测分开标示，不得相加成两项实际。完成时先移除已替换的待定负担再纳入实际。待定情景量和调用须标为预测，不消耗实际存货/资产容量，也不计为实际供应方调用。本规则不允许标量差额替代。保管状态不能加到产生质量。 | 原Q；保管状态；完成；情景版本 | 实际与待定分开 | `itu-ict-lca-2024` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

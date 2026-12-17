@@ -118,6 +118,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_production_electricity)
+  - 上限：max(H_production_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 production_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 音频制作工作站 (`production_workstation`)
 
@@ -328,6 +336,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transport`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_production_road)
+  - 上限：max(H_production_road)
+  - 单位：vehicle-km
+  - 基准：每参考流，按 qa_matched_records 独立核对 production_road
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -361,6 +377,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_capture_electricity)
+  - 上限：max(H_capture_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 capture_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 直播音频贡献编码器 (`capture_encoder`)
 
@@ -406,6 +430,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_suppliers`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_capture_link)
+  - 上限：max(H_capture_link)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 capture_link
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -439,6 +471,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_delivery_electricity)
+  - 上限：max(H_delivery_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 delivery_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 音频流源站服务器 (`origin_server`)
 
@@ -454,6 +494,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_origin_server)
+  - 上限：max(H_origin_server)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 origin_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 音频流缓存服务器 (`cache_server`)
 
@@ -499,6 +547,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_delivery_router)
+  - 上限：max(H_delivery_router)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 delivery_router
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 音频流站点以太网电缆 (`site_cable`)
 
@@ -529,6 +585,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_suppliers`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hosted_compute)
+  - 上限：max(H_hosted_compute)
+  - 单位：instance-h
+  - 基准：每参考流，按 qa_matched_records 独立核对 hosted_compute
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 托管音频对象存储业务 (`hosted_storage`)
 
@@ -667,6 +731,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_receiving_electricity)
+  - 上限：max(H_receiving_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 receiving_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 音频流智能手机 (`reader_phone`)
 
@@ -772,6 +844,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_car_receiver)
+  - 上限：max(H_car_receiver)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 car_receiver
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 音频收听耳机 (`headphones`)
 
@@ -970,6 +1050,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 音频业务冷却自来水 (`cooling_water`)
 
@@ -985,6 +1073,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷制冷剂（R134a） (`r134a_input`)
 
@@ -1023,6 +1119,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`epa-refrigerant-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_product)
+  - 上限：max(H_r134a_product)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_product
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -1040,6 +1144,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送回收的废R134a制冷剂 (`r134a_waste`)
 
@@ -1055,6 +1167,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`epa-refrigerant-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_waste)
+  - 上限：max(H_r134a_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1072,6 +1192,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_combustion_co2)
+  - 上限：max(H_combustion_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 combustion_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却向空气排放的水蒸气 (`water_vapour`)
 
@@ -1087,6 +1215,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_vapour)
+  - 上限：max(H_water_vapour)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_vapour
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却飘水向空气排放的液态水 (`water_drift`)
 
@@ -1102,6 +1238,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_drift)
+  - 上限：max(H_water_drift)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_drift
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却向地表淡水排放的液态水 (`water_discharge`)
 
@@ -1117,6 +1261,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_discharge)
+  - 上限：max(H_water_discharge)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_discharge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 向空气排放的1,1,1,2-四氟乙烷（R134a） (`r134a_air`)
 
@@ -1163,6 +1315,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_production_workstation)
+  - 上限：max(H_retired_production_workstation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_production_workstation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频录音话筒 (`retired_production_microphone`)
 
@@ -1178,6 +1338,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_production_microphone)
+  - 上限：max(H_retired_production_microphone)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_production_microphone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频录音接口设备 (`retired_production_interface`)
 
@@ -1193,6 +1361,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_production_interface)
+  - 上限：max(H_retired_production_interface)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_production_interface
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役便携式音频现场录音机 (`retired_production_recorder`)
 
@@ -1208,6 +1384,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_production_recorder)
+  - 上限：max(H_retired_production_recorder)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_production_recorder
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频调音台 (`retired_production_mixer`)
 
@@ -1223,6 +1407,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_production_mixer)
+  - 上限：max(H_retired_production_mixer)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_production_mixer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役录音室监听扬声器 (`retired_production_monitor`)
 
@@ -1238,6 +1430,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_production_monitor)
+  - 上限：max(H_retired_production_monitor)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_production_monitor
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役录音室监听耳机 (`retired_production_headphone`)
 
@@ -1253,6 +1453,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_production_headphone)
+  - 上限：max(H_retired_production_headphone)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_production_headphone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频制作用原声钢琴 (`retired_production_piano`)
 
@@ -1268,6 +1476,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_production_piano)
+  - 上限：max(H_retired_production_piano)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_production_piano
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役电子音乐键盘 (`retired_production_keyboard`)
 
@@ -1283,6 +1499,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_production_keyboard)
+  - 上限：max(H_retired_production_keyboard)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_production_keyboard
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役直播音频贡献编码器 (`retired_capture_encoder`)
 
@@ -1298,6 +1522,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_capture_encoder)
+  - 上限：max(H_retired_capture_encoder)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_capture_encoder
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役直播音频贡献通信终端 (`retired_capture_terminal`)
 
@@ -1313,6 +1545,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_capture_terminal)
+  - 上限：max(H_retired_capture_terminal)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_capture_terminal
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频流源站服务器 (`retired_origin_server`)
 
@@ -1328,6 +1568,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_origin_server)
+  - 上限：max(H_retired_origin_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_origin_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频流缓存服务器 (`retired_cache_server`)
 
@@ -1343,6 +1591,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_cache_server)
+  - 上限：max(H_retired_cache_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_cache_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频母带及流送存储设备 (`retired_audio_storage`)
 
@@ -1358,6 +1614,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_audio_storage)
+  - 上限：max(H_retired_audio_storage)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_audio_storage
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频流站点路由器 (`retired_delivery_router`)
 
@@ -1373,6 +1637,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_delivery_router)
+  - 上限：max(H_retired_delivery_router)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_delivery_router
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频流站点以太网电缆 (`retired_site_cable`)
 
@@ -1388,6 +1660,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_site_cable)
+  - 上限：max(H_retired_site_cable)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_site_cable
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频流智能手机 (`retired_reader_phone`)
 
@@ -1403,6 +1683,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_reader_phone)
+  - 上限：max(H_retired_reader_phone)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_reader_phone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频流平板电脑 (`retired_reader_tablet`)
 
@@ -1418,6 +1706,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_reader_tablet)
+  - 上限：max(H_retired_reader_tablet)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_reader_tablet
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频流便携式电脑 (`retired_reader_laptop`)
 
@@ -1433,6 +1729,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_reader_laptop)
+  - 上限：max(H_retired_reader_laptop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_reader_laptop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频流台式电脑 (`retired_reader_desktop`)
 
@@ -1448,6 +1752,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_reader_desktop)
+  - 上限：max(H_retired_reader_desktop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_reader_desktop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役联网智能扬声器 (`retired_smart_speaker`)
 
@@ -1463,6 +1775,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_smart_speaker)
+  - 上限：max(H_retired_smart_speaker)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_smart_speaker
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役网络音频播放器 (`retired_network_player`)
 
@@ -1478,6 +1798,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_network_player)
+  - 上限：max(H_retired_network_player)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_network_player
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役车载网络音频接收机 (`retired_car_receiver`)
 
@@ -1493,6 +1821,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_car_receiver)
+  - 上限：max(H_retired_car_receiver)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_car_receiver
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频收听耳机 (`retired_headphones`)
 
@@ -1508,6 +1844,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_headphones)
+  - 上限：max(H_retired_headphones)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_headphones
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役独立音频播放扬声器 (`retired_external_speaker`)
 
@@ -1523,6 +1867,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_external_speaker)
+  - 上限：max(H_retired_external_speaker)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_external_speaker
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役网络音频录制端点 (`retired_machine_recorder`)
 
@@ -1538,6 +1890,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_machine_recorder)
+  - 上限：max(H_retired_machine_recorder)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_machine_recorder
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频接收场所路由器 (`retired_reader_router`)
 
@@ -1553,6 +1913,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_reader_router)
+  - 上限：max(H_retired_reader_router)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_reader_router
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频业务设施结构钢 (`retired_site_steel`)
 
@@ -1568,6 +1936,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_site_steel)
+  - 上限：max(H_retired_site_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_site_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役音频业务基础混凝土 (`retired_site_concrete`)
 
@@ -1583,6 +1959,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_site_concrete)
+  - 上限：max(H_retired_site_concrete)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_site_concrete
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役固定式铅酸备用蓄电池 (`retired_backup_battery`)
 
@@ -1598,6 +1982,14 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_retired_backup_battery)
+  - 上限：max(H_retired_backup_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 retired_backup_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1624,7 +2016,7 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 | `cp_assets` | production; live_capture; delivery; receiving; facilities | 物理存量及日历寿命 | 工程/资产/群组及供应商记录 | 资产/型号/序列/配置；净Item(s)/千克/实体米；集成组成；安装/退役/持有日期；互斥存量变化片；实际制作或业务资源窗口；在役日历交集T；有据日历寿命L；份额及全部受益者 | 核对实体存量、总成范围及变化、复用/租赁设备及实际自有/供应商重叠。在役时间含关机/睡眠/闲置；活跃渲染/收听时间仅作另一个分配键。历史制作设备属于其制作窗口，不属当前流送W | Item(s); kg; m; calendar time | 逐存量变化及实际匹配窗口 | 完整画像特定实际窗口：W权益区间、完整请求群组或明确部分同W吞吐；明确抽样/缺口 | 全部所选内容/画像资源及实际端点/收听者范围 | 每参考流 | 原始日志、定义、校准、供应商范围、池/群组平衡及不确定性 |
 | `cp_suppliers` | live_capture; delivery; receiving | 原生生命周期供应及闲置池 | 供应商原始清单、预留及计数 | 供应商/地域/阶段；实际实例小时/GB月/GB/小时/执行；平台/编码/链路/存储等级/容量/声道/副本；日历月/部分约定；原生接口/协议层及尝试；完整/部分资本/使用/供电/制冷/内容/网络/终端/寿命终结；资源窗口；零使用/请求前/事件间池及全部受益者/份额 | 核验供应商原生单位/等级及生命周期，再采用完整包或互斥基线/变量/阶段。核对完整日历持有/闲置池，不只可计费输出流量。不将字节/任务/额度/成本转换成人收听或有效端点媒体时间。其他原生单位须独立原子卡及证据 | instance-h; GB-month; GB; h; execution | 逐预留/使用/月及完整资源池 | 完整画像特定实际窗口：W权益区间、完整请求群组或明确部分同W吞吐；明确抽样/缺口 | 全部所选内容/画像资源及实际端点/收听者范围 | 每参考流 | 原始日志、定义、校准、供应商范围、池/群组平衡及不确定性 |
 | `cp_transport` | production; live_capture; facilities | 制作出行、资本部署、维修及回收 | 有日期行程、工单及关联资产/群组路线 | 阶段/日期/工作/资产/群组；实际资源窗口；原生旅客/车辆公里、等级/乘员/动力；初始全寿命部署及回收路线；关联日历T/L；实际维修及更换部署；供应商覆盖及份额 | 实际制作/支撑及维修直接用观测行程，不二次摊销。初始资本及年度等效回收遵循匹配资产/群组T/L；实际有日期回收要求一致事件/制造模式。旅客及车辆距离分开，不重复完整运输加内含燃料 | passenger-km; vehicle-km | 逐有日期行程/阶段及匹配全寿命路线 | 完整画像特定实际窗口：W权益区间、完整请求群组或明确部分同W吞吐；明确抽样/缺口 | 全部所选内容/画像资源及实际端点/收听者范围 | 每参考流 | 原始日志、定义、校准、供应商范围、池/群组平衡及不确定性 |
-| `cp_utilities` | facilities | 备用燃料及排放 | 燃料库存、发电机计量及烟气/碳证据 | 期初/收入/期末/外部转移；柴油千克；发电边界；化石碳分数/氧化率或实测烟气千克；份额 | 核对全部库存转移及实测使用，不假定排放/含碳分数。发电电力不再作为采购供应加入 | kg; kWh | 逐燃料/使用事件及匹配资源窗口平衡 | 完整画像特定实际窗口：W权益区间、完整请求群组或明确部分同W吞吐；明确抽样/缺口 | 全部所选内容/画像资源及实际端点/收听者范围 | 每参考流 | 原始日志、定义、校准、供应商范围、池/群组平衡及不确定性 |
+| `cp_utilities` | facilities | 备用燃料及排放 | 燃料库存、发电机计量及烟气/碳证据 | 期初/收入/期末/外部转移；柴油千克；发电边界；化石碳分数/氧化率或实测烟气千克；份额 分批燃料碳源与碳含量、各来源氧化及捕集量、净排放测量边界、净排放中化石份额及依据。 各燃料批次期初期末、外部收发、燃烧设备进料表、燃前泄漏和报废的实测质量及去向、已记供应负担。 | 核对全部库存转移及实测使用，不假定排放/含碳分数。发电电力不再作为采购供应加入 按来源核对各股净排放与同边界总量。 | kg; kWh | 逐燃料/使用事件及匹配资源窗口平衡 | 完整画像特定实际窗口：W权益区间、完整请求群组或明确部分同W吞吐；明确抽样/缺口 | 全部所选内容/画像资源及实际端点/收听者范围 | 每参考流 | 原始日志、定义、校准、供应商范围、池/群组平衡及不确定性 |
 | `cp_cooling` | facilities | 水组分及化学库存 | 计量、组成/密度及整系统充注/转移记录 | 全部入口/出口/库存；溶液千克或原始立方米；实际温度/组成/密度千克每立方米；水分数；水组分千克；蒸气/飘水/排污/直接淡水及污染物；设备加钢瓶R134a期初末、单购散装及设备内含预充、设备LCI充注覆盖/缺口、设备内充注带入带出及回收散装可用/废物批次/接收者、内部回收；份额 | 一个完整设备加储存边界。立方米按有据有限正密度转溶液千克一次，再按有据有限水分数[0,1]转水千克；平衡用水组分千克，废溶液流保留全质量。设备LCI已含设备内充注仅进入库存核对，不作为第二次散装采购。各转出批次按仍含于设备的充注或单独回收散装可用/废物择一追溯，绝不两者并计。内部化学品回收/再充注相抵，不扣两次 | kg | 逐转移/维护；月度/W平衡 | 完整画像特定实际窗口：W权益区间、完整请求群组或明确部分同W吞吐；明确抽样/缺口 | 全部所选内容/画像资源及实际端点/收听者范围 | 每参考流 | 原始日志、定义、校准、供应商范围、池/群组平衡及不确定性 |
 | `cp_retirement` | retirement | 资产/群组质量及去向 | 校准净称重、群组及处理台账 | 资产/群组/型号/配置；数量或实际实体电缆米；匹配实测千克每件或千克每米；原生结构/电池千克；批量净称重；包装/内含部件；年度等效T/L或实际有日期事件；外部废物/可用/原位/未知去向分数；接收方/处理及供应商覆盖；份额 | 各废物卡匹配资产，选一个实测原生质量桥。分离建模生命周期寿命终结及实际资源窗口事件台账，并与制造/群组时间一致。未知/未回收去向不默认为收集废物或零 | kg; Item(s); physical m; calendar time | 逐实测批次/事件及匹配群组 | 完整画像特定实际窗口：W权益区间、完整请求群组或明确部分同W吞吐；明确抽样/缺口 | 全部所选内容/画像资源及实际端点/收听者范围 | 每参考流 | 原始日志、定义、校准、供应商范围、池/群组平衡及不确定性 |
 
@@ -1638,9 +2030,10 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 | `calc_assets` | production_workstation; production_microphone; production_interface; production_recorder; production_mixer; production_monitor; production_headphone; production_piano; production_keyboard; capture_encoder; capture_terminal; origin_server; cache_server; audio_storage; delivery_router; site_cable; reader_phone; reader_tablet; reader_laptop; reader_desktop; smart_speaker; network_player; car_receiver; headphones; external_speaker; machine_recorder; reader_router; site_steel; site_concrete; backup_battery | 各实体投入=Σ_s(互斥变化片s内净在役存量Item(s)/千克/实体米×T_s/L_s×一次最终可归属份额)/D。T_s为在役日历时长与真实画像特定资源窗口的交集，不是历史年龄或开机小时：合格W权益区间、实际历史B_c制作窗口、完整请求群组关联期间，或期间吞吐W。L_s为相同单位有据日历有效寿命；纳入关机/睡眠/闲置、实际存量变化，不重复完整套件/组成。内容复用为不同划分，不是设备寿命。已建B_c资产数量不再次摊销。 | cp_assets; cp_content; cp_media | 每参考流原生实体资产投入 | `itu-l1410-2024` |
 | `calc_suppliers` | capture_link; delivery; fixed_access; mobile_access; mobile_reservation | 各具体供应商投入=匹配资源窗口内实际原生实例小时/GB月/GB/小时/执行×一次可归属份额/D。仅相加兼容资源，具有真实容量、地域、质量、副本及日历月约定。保留零使用预留及完整请求前/事件间持有池和全部受益者，不按仅流量消除基线。采用完整包或互斥基线/变量/阶段，不再计内含本地能耗/资本/制冷/网络/寿命终结。编码任务/字节及源站/内容分发输出，没有独立画像证据绝不转实际客户端渲染/收听者小时。未知供应商生命周期或池剩余阻断无支撑完整性。 | cp_suppliers; cp_media | 每参考流原生供应商投入 | `itu-l1410-2024` |
 | `calc_transport` | production_rail; production_air; production_road; maintenance_transport | 适用真实资源窗口内实际有日期制作/支撑及维护/维修行程：Σ观测旅客公里或车辆公里×一次可归属份额/D，不二次乘T/L。初始资本部署：匹配全寿命部署路线×关联资产/群组日历T/L×一次份额/D；更换部署遵循更换资产，不是普通维修。回收采用匹配全寿命路线×年度等效T/L，或具有一致实际事件制造/寿命终结核对的实际有日期回收路线，绝不两者并计。实际返程/动员仅计一次，旅客及车辆单位和供应商覆盖分别保留。不假定出行由收听引起。 | cp_transport; cp_assets; cp_retirement; cp_media | 每参考流原生距离 | `itu-l1410-2024` |
-| `calc_utilities` | backup_diesel; combustion_co2 | 燃料使用=期初+外部收入-期末-外部转出，核对实际发电机使用。柴油投入=燃料使用×一次份额/D。化石二氧化碳=(实测烟气千克或燃料千克×有据化石碳质量分数×有据氧化分数×44/12)×一次份额/D；择一方法。44/12由CO2/C分子质量平衡推导，不是有来源ITU默认排放因子。其他实际燃烧污染物须独立卡片/证据。不重复燃料加采购发电电力。 | cp_utilities; cp_media | 每参考流千克 | `itu-l1410-2024` |
+| `calc_utilities` | backup_diesel; combustion_co2 | 燃料使用=期初+外部收入-期末-外部转出减燃前泄漏和报废量，核对实际发电机使用。柴油投入=(燃料使用+燃前损失)×一次份额/D。化石二氧化碳=(实测烟气千克或燃料千克×有据化石碳质量分数×有据氧化分数×44/12)×一次份额/D；择一方法。44/12由CO2/C分子质量平衡推导，不是有来源ITU默认排放因子。其他实际燃烧污染物须独立卡片/证据。不重复燃料加采购发电电力。 化石 CO2 行仅接收化石源净排放。按来源核算实际氧化为 CO2 的化石碳，折算后仅扣一次同源捕集量。实测量或因子已限定化石净排放时直接采用。对混合净烟气，以净 CO2 总质量乘有证据的净排放化石份额（0 至 1），生物源另列。不得直接套用燃料混配比、再次扣除捕集或重复分配。 各项按同一批次和质量基准互斥记录。燃烧因子仅适用于实际进入燃烧设备的燃料，按仪表核对。供应量含进料及燃前损失，已记供应负担不再计入。按实际去向另记泄漏或废物。实测排放与因子法择一。 | cp_utilities; cp_media | 每参考流千克 | `itu-l1410-2024` |
 | `calc_cooling` | all cooling cards | 对全部水入口/出口/库存，实测立方米按实际有据温度/组成密度>0转溶液千克一次，再按水组分千克=溶液千克×有据水分数[0,1]转换。水平衡：组分期初+全部组分投入=组分期末+蒸气+液态飘水+送处理排污所含水+直接水排放+其他有据水出口；全部项为千克。废溶液产品/废物数量保留全溶液千克而非仅水。污染物/溶质输出及实际其他受纳水体须独立基本流卡。R134a释放=设备加钢瓶期初库存+全部外部收入/预充带入-期末库存-外部预充带出-废物转出-可用产品转出-其他有据外部转移。设备制造LCI已含工厂预充仅作为内含充注库存变动，绝不作第二次R134a采购；独立建模缺失充注须设备阶段无重叠证据。外部预充设备带出仅含仍在设备内充注；单独回收气体仅按可用产品或废物散装转出一次，不再计该设备带出。内部回收/再充注相抵，各物理批次仅分类一次。各实际交换×一次份额/D；负数/未闭合/未知残差保持待审，不默认损失分数/收益。 | cp_cooling; cp_media | 每参考流具体千克交换 | `itu-l1410-2024`; `epa-refrigerant-2020` |
 | `calc_retirement` | retirement | 先匹配资产/群组，再选一个互斥净质量桥：直接校准批量净千克；设备Item(s)×匹配实测千克每件；实体站点电缆米×匹配实测千克每米；原生钢/混凝土/铅酸存量千克直接用。不采用固定设备重量、路线/纤芯长度替代或重复内含部件。年度等效生命周期寿命终结：Σ(净存量质量×实际资源窗口日历T/L×有据外部废物去向分数×一次份额)/D，变化片/寿命与制造相同；其建模最终去向，不是实际资源窗口处置。分离可用回收、原位/未回收及未知去向，分数核对至完整存量去向。实际有日期资源窗口退役台账仅在明确一致制造/群组/时间核对后进入，采用实测事件质量×去向×一次份额/D，不再乘T/L。绝不相加两模式或供应商已含寿命终结；实际无退役不消除建模全寿命寿命终结。处理接收方及可用/废物状态须有证据。 | cp_retirement; cp_assets; cp_media | 每参考流各匹配废物千克 | `itu-l1410-2024` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 
@@ -1660,6 +2053,8 @@ UN CPC3.0 84322包括通过互联网发送的流式音频数据。实际音乐�
 | `validate_temporal` | 全部清单及池 | 要求一致权益W分子/部分D、完整全部期间请求群组，或明确部分同W吞吐。保留失败/开放/删失请求及期初转入/期末转出/在制桥；完整结果要求各成员具证真实终局及全部必需支持闭合。任意截止既不是失败也不是完成；披露未解决终局/支持仅允许部分/期间/情景报告，绝不允许完整结果。不以年度分子除多期D。核验历史B_c在受益者分配前的制作窗口/计量/资产日历/寿命终结，不裁当前交付W。将全部请求前/事件间持有/闲置/日历池核对至全部群组/其他/未解决份额；剩余缺口阻断完整声明，不消除或归至虚构未来流送。 | `itu-l1410-2024` |
 | `validate_finite` | 全部实体计算 | 原物理量有限非负；资源/内容份额、水/碳/氧化/去向分数有限[0,1]，完整权重/去向核对。D、各实际期限/月/年/窗口时长、采样/时间戳时钟率、有效日历寿命、密度、实测千克每件或千克每米桥、分配权重总量及各除数必须有限严格正。缺失/非有限/零负分母或无支撑单位/质量/时间转换须失败或明确待审，不默认零/一/通过。 | `itu-l1410-2024` |
 | `validate_lifecycle` | 供应商、资本、物料及声明范围 | 核验完整供应商及组成阶段仅一次、资本日历交集及原生实测质量/寿命终结模式、初始部署及真实维护/回收。区分溶液质量及水组分千克、蒸气及液态飘水、外部废水处理及直接受纳介质和实际污染物。R134a设备加储存平衡在设备LCI已表示预充时仅按实际内含充注追踪库存，不另作散装采购；设备内带出充注及单独回收产品/废物为互斥物理批次，内部回收相抵。负数/未闭合/未知账不通过。比较须匹配内容/画像/质量/速度/端点/收听及生命周期；不采用通用千瓦时每GB、码率能耗或人收听者因子，不自动计避免产品/回收收益，不由机械检查声称科学审批。 | `itu-l1410-2024`; `epa-refrigerant-2020` |
+| verify_fossil_origin | combustion_co2 | 本 PCR 自定校验规则。缺少化石来源证据时将化石 CO2 数量标为未解决，不得把未分源总量全部记为化石排放。 |  |
+| verify_fuel_draw | backup_diesel | 本 PCR 自定校验规则。不得将库存差额直接当作燃烧量。核对燃料供应、设备进料和燃前损失，差额未解释时保留缺口。 |  |
 
 
 ## 10. 发布数据集画像

@@ -115,6 +115,14 @@ Use distinct meter/time boundaries; a purchased supplier dataset already includi
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plan_power`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_plan_power)
+  - Upper: max(H_plan_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for plan_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer, configured complete system (`desktop_manufacture`)
 
@@ -174,6 +182,14 @@ Use distinct meter/time boundaries; a purchased supplier dataset already includi
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_execute_power`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_execute_power)
+  - Upper: max(H_execute_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for execute_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Finished CMYK A2 uncoated chemical-pulp-based paper advertising poster (`printed_poster`)
 
@@ -191,6 +207,14 @@ Conditional exact delivered poster exemplar; record actual grammage, dimensions,
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_poster`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_printed_poster)
+  - Upper: max(H_printed_poster)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for printed_poster
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Printed newspaper advertising insertion service (`newspaper_insertion`)
 
@@ -225,6 +249,14 @@ Separate production from transmission and do not infer electricity from seconds.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tv`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tv_spot)
+  - Upper: max(H_tv_spot)
+  - Unit: s
+  - Basis: Per reference flow, independently screened by qa_matched_records for tv_spot
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Internet display advertisement delivery service (`digital_display`)
 
@@ -259,6 +291,14 @@ Only bundled photography; record studio/location, deliverables, equipment/lighti
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_photo`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_product_photo)
+  - Upper: max(H_product_photo)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for product_photo
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -284,6 +324,14 @@ Use distinct meter/time boundaries; a purchased supplier dataset already includi
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_followup_power`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_power)
+  - Upper: max(H_followup_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer, configured complete system (`followup_desktop`)
 
@@ -322,6 +370,14 @@ Acceptance does not silently settle pending finite duties; disclose unfinished d
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_campaign`
 - Sources: un-cpc-2025, ghg-product-2011
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Stock, waste custody and treatment settlement (`settle`)
 
@@ -345,6 +401,14 @@ Scope: receiving inspection, dry mechanical size reduction and output segregatio
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_shredding)
+  - Upper: max(H_paper_shredding)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_shredding
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -366,6 +430,14 @@ Record physical destination for lost/unused sheets; unknown fate is a gap, not a
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_waste`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded CMYK printed uncoated chemical-pulp paper poster (`poster_waste`)
 
@@ -383,6 +455,14 @@ Reuse/return/archive are nonwaste custody; inked-poster treatment is not the cle
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_poster_waste`
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_poster_waste)
+  - Upper: max(H_poster_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for poster_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -391,7 +471,7 @@ Reuse/return/archive are nonwaste custody; inked-poster treatment is not the cle
 | a_pool | shared resources | First subdivide and directly attribute actual resources. For a positive shared pool use finite nonnegative evidenced drivers for every beneficiary including rework, failed and idle activity, with a finite positive denominator. Known-zero pool bypasses division; unknown is not zero. Failure/idle responsibility must reach actual responsible campaign output cohorts or remain an explicit unresolved gap; a zero-output holding account is not a final sink. Physical causation is preferred; justify and test any economic proxy. | ghg-product-2011 |
 | a_expand | cohort inventory | Allocate cohort-native quantities first. Only eligible unexpanded upstream product/service INPUTS call a compatible supplier vector as (q_native/S)*B_supplier, S finite positive in the same native unit and scope. Add direct elementary and already-expanded carried vectors directly, then divide total cohort vector by original Q once. Reference output, waste generation and nonexchange events make zero supplier calls. Carried V and supplier S are different symbols. | ghg-product-2011 |
 | a_asset | reusable capital | Each manufacture stage is mutually exclusively finalized, eligible unexpanded native R, or already-expanded carried V. Before every branch validate finite nonnegative N0,R,C,d, 0<=R<=N0, 0<=d<=C, reconciled stage histories and finite signed vector V. d=0 preserves state without division even if C=0 with remaining burden. Positive d requires C>0: native D=R*d/C, R_next=R-D; carried D_V=V*d/C, V_next=V-D_V; both C_next=C-d. Known-zero burden skips division after validation but actual use still reduces C. Never create native R for an expanded stage. C-only prospective revision preserves N0, all posted history, R and every V component; settle remaining burden on evidenced retirement to responsible cohorts, with no reuse of a retired account. | ghg-product-2011 |
-| a_stock | consumable stock | Reconcile physical opening+receipts=use+irreversible unused loss+returns+closing, each original manufacture stage separately. Manufacture already posted is unrelated to payment status; physical opening is actual remaining stock, not the initial purchase. Unexpanded consumed AND irreversibly lost unused quantities need eligible manufacture once; finalized/carried quantities use zero new manufacture calls and carry their applicable vector once. Unknown physical loss fate is not automatically an elementary emission. | ghg-product-2011 |
+| a_stock | consumable stock | Reconcile physical opening+receipts+unused transfers in=unused transfers out+use+irreversible unused loss+returns+closing, each original manufacture stage separately. Manufacture already posted is unrelated to payment status; physical opening is actual remaining stock, not the initial purchase. Unexpanded consumed AND irreversibly lost unused quantities need eligible manufacture once; finalized/carried quantities use zero new manufacture calls and carry their applicable vector once. Unknown physical loss fate is not automatically an elementary emission. Apply calc_stock by lot. Keep intact transfers separate from receipts, returns, use and loss. Cancel internal movements and pass posting history and remaining manufacturing burden to the recipient once. | ghg-product-2011 |
 | a_event | finite obligations | Internal correction/reporting is a nonexchange event register, not purchased support sessions or an asset-lifetime share. Link each event to original Q, actual performing electricity/resource protocols, scope/deadline, versions, pending forecast and unique settlement key. Match incremental actual completion to its remaining forecast once; show partial and final states without cumulative double counting. Purchased treatment is a separate compatible actual input. | ghg-product-2011 |
 
 No automatic credits for sales, recycling, impressions or substitution. Detailed ledgers above are authored candidate policy, informed by general GHG allocation guidance; counterfactual claims need separate evidence and compatible study goals.
@@ -409,8 +489,8 @@ Raw collection records retain unnormalized totals for each original cohort. The 
 | cp_followup_power | followup | followup_power | foreground_record | meter ID; opening/closing; timestamp; measured W; hours; event ID; direct load; pool total; beneficiaries; drivers; Q; supplier S; included stages | Read calibrated submeter or measured power-time integration for this performing process; reconcile facility meter and remove supplier-overlap. Mandatory aggregation calculation: Attributable process MJ per reference flow using calc_energy and calc_cohort | kWh; MJ | each event and period close | original cohort and all subsequent linked duties | actual site and identified supplier | per declared reference flow | Traceable records, calibration/version and independent reconciliation |
 | cp_asset | plan | desktop_manufacture | foreground_record | asset serial; CPU; RAM; storage; display/peripherals; N0; original finalized stage; physical custody; R or V; V component units; C; d; phase/beneficiaries; all historical draws; retirement; Q; supplier S | Join procurement/configuration and usage logs, original-stage manufacture postings and signed-vector ledger; validate history and measured available capacity without default life. Mandatory aggregation calculation: Eligible D or carried D_V per original cohort; calc_asset then calc_cohort | Item(s); h | each event and period close | original cohort and all subsequent linked duties | actual site and identified supplier | per declared reference flow | Traceable records, calibration/version and independent reconciliation |
 | cp_followup_asset | followup | followup_desktop | foreground_record | event ID; asset serial; CPU; RAM; storage; display/peripherals; N0; original finalized stage; physical custody; R or V; V component units; C; d; phase/beneficiaries; all historical draws; retirement; Q; supplier S | Reconcile distinct follow-up event usage with cp_internal_event and the same original capital account; join procurement/configuration and usage logs, original-stage manufacture postings and signed-vector ledger; validate history and measured available capacity without default life. Mandatory aggregation calculation: Eligible D or carried D_V per original cohort; calc_asset then calc_cohort | Item(s); h | each event and period close | original cohort and all subsequent linked duties | actual site and identified supplier | per declared reference flow | Traceable records, calibration/version and independent reconciliation |
-| cp_paper | plan | paper_stock | foreground_record | batch/grade; measured sheet mass; actual physical opening; receipts; use; irreversible unused loss; returns; closing; original N0; consumed history; finalized manufacture; remaining R or V; each fate; Q; supplier S | Calibrated weighing and stock movement records by original lot; separate paid status, physical consumption and manufacture posting. Mandatory aggregation calculation: calc_stock eligible consumed plus loss or carried vector per reference flow | kg | each event and period close | original cohort and all subsequent linked duties | actual site and identified supplier | per declared reference flow | Traceable records, calibration/version and independent reconciliation |
-| cp_poster | execute | printed_poster | foreground_record | supplier; dimensions; measured grammage; paper/ink/finish identity; physical opening; delivered/accepted/rejected counts; use; irreversible unused loss; returned/closing counts; measured per-copy mass; manufacture stage and prior native/carried/posted history; supplier S; embedded reject inclusions; cohort Q | Reconcile purchase specification, supplier production and delivery acceptance; retain finished-product boundary and original reject responsibility. Mandatory aggregation calculation: Eligible finished input count per reference flow; calc_cohort | Item(s) | each event and period close | original cohort and all subsequent linked duties | actual site and identified supplier | per declared reference flow | Traceable records, calibration/version and independent reconciliation |
+| cp_paper | plan | paper_stock | foreground_record | batch/grade; measured sheet mass; actual physical opening; receipts; use; irreversible unused loss; returns; closing; original N0; consumed history; finalized manufacture; remaining R or V; each fate; Q; supplier S Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history. | Calibrated weighing and stock movement records by original lot; separate paid status, physical consumption and manufacture posting. Mandatory aggregation calculation: calc_stock eligible consumed plus loss or carried vector per reference flow | kg | each event and period close | original cohort and all subsequent linked duties | actual site and identified supplier | per declared reference flow | Traceable records, calibration/version and independent reconciliation |
+| cp_poster | execute | printed_poster | foreground_record | supplier; dimensions; measured grammage; paper/ink/finish identity; physical opening; delivered/accepted/rejected counts; use; irreversible unused loss; returned/closing counts; measured per-copy mass; manufacture stage and prior native/carried/posted history; supplier S; embedded reject inclusions; cohort Q Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history. | Reconcile purchase specification, supplier production and delivery acceptance; retain finished-product boundary and original reject responsibility. Mandatory aggregation calculation: Eligible finished input count per reference flow; calc_cohort | Item(s) | each event and period close | original cohort and all subsequent linked duties | actual site and identified supplier | per declared reference flow | Traceable records, calibration/version and independent reconciliation |
 | cp_newspaper | execute | newspaper_insertion | foreground_record | issue; edition; publication date; insertion dimensions/colour; completed count; supplier S; paper/printing/distribution inclusions; Q | Publisher tear sheets and completion certificates, not purchase order alone Mandatory aggregation calculation: Actual completed compatible native input per reference flow; calc_cohort | Item(s) | each event and period close | original cohort and all subsequent linked duties | actual site and identified supplier | per declared reference flow | Traceable records, calibration/version and independent reconciliation |
 | cp_tv | execute | tv_spot | foreground_record | channel; region; actual schedule; confirmed seconds; spot duration; supplier S; transmission/production stages; Q | Reconcile broadcaster as-run logs with contract and supplier boundary Mandatory aggregation calculation: Actual completed compatible native input per reference flow; calc_cohort | s | each event and period close | original cohort and all subsequent linked duties | actual site and identified supplier | per declared reference flow | Traceable records, calibration/version and independent reconciliation |
 | cp_digital | execute | digital_display | foreground_record | ad-server definition; served and invalid counts; completion flags; device class; geography; time; supplier S; network/server/user-device scope; Q | Export deduplicated attributable server logs and independently reconcile supplier reported activity and included energy Mandatory aggregation calculation: Actual completed compatible native input per reference flow; calc_cohort | Item(s) | each event and period close | original cohort and all subsequent linked duties | actual site and identified supplier | per declared reference flow | Traceable records, calibration/version and independent reconciliation |
@@ -428,9 +508,10 @@ Raw collection records retain unnormalized totals for each original cohort. The 
 | calc_energy | plan_power, execute_power, followup_power | E_kWh = meter_close-meter_open or sum(W_measured*h)/1000; E_MJ=3.6*E_kWh; allocate only disjoint loads and evidenced shared pools. | meter readings; measured W; hours; drivers; Q | cohort MJ | ghg-product-2011 |
 | calc_cohort | all inventory rows | Allocate native q to responsible original cohort; eligible upstream input vector=(q_native/S)*B_supplier; add direct and carried vectors; result=B_cohort/Q once. Waste/reference outputs are physical accounts, zero supplier calls. | q_native; S; B_supplier; direct vector; carried V; original Q | per reference flow vector | ghg-product-2011 |
 | calc_asset | desktop_manufacture, followup_desktop | Apply a_asset validation before d=0/native/carried/zero-burden branches; D=R*d/C or D_V=V*d/C only for valid positive d,C; preserve stage histories and C_next=C-d; revision changes C only, retirement settles conserved residual. | N0; R; C; d; V; original histories; Q | eligible D or carried D_V | ghg-product-2011 |
-| calc_stock | paper_stock, paper_waste, printed_poster, poster_waste | Opening+receipts=use+irreversible_unused_loss+returns+closing; each stage native eligible amount=unexpanded use+unexpanded irreversible unused loss; carried manufacture vector follows applicable consumed/lost fraction once. Do not infer air fate. | physical opening; receipts; use; unused loss; returns; closing; stage history; R or V | stage-conserved stock and manufacture | ghg-product-2011 |
+| calc_stock | paper_stock, paper_waste, printed_poster, poster_waste | Opening+receipts+unused transfers in=unused transfers out+use+irreversible_unused_loss+returns+closing; each stage native eligible amount=unexpanded use+unexpanded irreversible unused loss; carried manufacture vector follows applicable consumed/lost fraction once. Do not infer air fate.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary. | physical opening; receipts; use; unused loss; returns; closing; stage history; R or V | stage-conserved stock and manufacture | ghg-product-2011 |
 | calc_waste | paper_waste, poster_waste, paper_shredding | Onsite_close=onsite_open+new_generation-dispatch; transit_close=transit_open+dispatch-receipt; operator_close=operator_open+receipt-completion; record other returns/transfers/losses separately. Treatment calls use only compatible actual completed input; pending forecast is separately versioned and matched actual replaces forecast once, with original generating Q. Never redispatch material already received. | opening compartments; new generation; dispatch; receipt; completion; other transfers; original cohort ID; original Q; versions | separate custody, actual treatment and pending | ghg-product-2011 |
 | calc_event | cp_internal_event | For each original event key, retain prior actuals and replace only matched remaining forecast by incremental actual performing resource vectors; pending scope remains explicit until final completion. No event exchange or asset-lifetime fraction. | event key; original Q; prior actual; incremental actual; remaining forecast; resource protocol IDs | versioned actual and pending settlement | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 
@@ -461,6 +542,7 @@ Selected final actual resource subtotal for original cohort ad-cohort-A=(17.2 el
 | v_ledgers | all ledgers | Reject nonfinite/negative physical states, excess draws, nonclosing histories, duplicated stages, unsupported supplier S and forecasts counted as actual. Signed vector components may be negative but finite and conserved. | ghg-product-2011 |
 | v_coverage | all processes | Record accepted inputs, performed/skipped checks, findings, manual-review conditions and gaps. Blank UUIDs, unknown fate or missing actual resource routes prevent claiming complete inventory; no automated check establishes scientific or translation approval. | ghg-product-2011 |
 | v_custody | waste and finite duties | Check each onsite/transit/operator compartment, original Q, completion evidence, pending versions and unique settlement keys; actual incremental records replace matched forecasts only once. | ghg-product-2011 |
+| verify_stock_transfers | calc_stock | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. | ghg-product-2011 |
 
 ## 10. Published Dataset Profile
 

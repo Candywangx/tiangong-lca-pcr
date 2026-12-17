@@ -158,7 +158,7 @@ Mandatory quantity method and protocol linkage for this row (original Amount rul
 
 Execute that method as a requirement and retain its raw fields and original cohort ID and Q through `cp_capture_electricity`; mandatory calculation-rule links: `pool_share`, `cohort_result`. Original rule scopes, complete formulas, guards and preconditions remain mandatory; apply `pool_share` first when an actual shared pool exists. The amount field below only reports the derived per-reference display of the native quantity obtained by this complete method and never replaces it.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: a_cohort is the original responsible cohort's attributable native electrical energy, recorded in MJ; a_display=a_cohort/Q is stored separately as the per-reference display. Only eligible raw cohort inputs enter supplier expansion; never expand that display or divide it by Q again in the final cohort vector.
 - Value mode: `calculated_value`
@@ -168,6 +168,14 @@ Execute that method as a requirement and retain its raw fields and original coho
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_capture_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_capture_electricity)
+  - Upper: max(H_capture_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for capture_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Editing, delivery and finite follow-up (`post`)
 
@@ -221,7 +229,7 @@ Mandatory quantity method and protocol linkage for this row (original Amount rul
 
 Execute that method as a requirement and retain its raw fields and original cohort ID and Q through `cp_post_electricity`; mandatory calculation-rule links: `pool_share`, `cohort_result`. Original rule scopes, complete formulas, guards and preconditions remain mandatory; apply `pool_share` first when an actual shared pool exists. The amount field below only reports the derived per-reference display of the native quantity obtained by this complete method and never replaces it.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: a_cohort is the original responsible cohort's attributable native electrical energy, recorded in MJ; a_display=a_cohort/Q is stored separately as the per-reference display. Only eligible raw cohort inputs enter supplier expansion; never expand that display or divide it by Q again in the final cohort vector.
 - Value mode: `calculated_value`
@@ -231,6 +239,14 @@ Execute that method as a requirement and retain its raw fields and original coho
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_post_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_post_electricity)
+  - Upper: max(H_post_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for post_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fixed-network data transmission service (`network`)
 
@@ -269,6 +285,14 @@ Execute that method as a requirement and retain its raw fields and original coho
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_hosting`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hosting)
+  - Upper: max(H_hosting)
+  - Unit: GB*h
+  - Basis: Per reference flow, independently screened by qa_matched_records for hosting
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -309,6 +333,14 @@ Execute that method as a requirement and retain its raw fields and original coho
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_ssd_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ssd_waste)
+  - Upper: max(H_ssd_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ssd_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Purchased photographic printing (`print`)
 
@@ -334,6 +366,14 @@ Execute that method as a requirement and retain its raw fields and original coho
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_print_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_print_service)
+  - Upper: max(H_print_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for print_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Attributable travel (`travel`)
 
@@ -384,6 +424,14 @@ Execute that method as a requirement and retain its raw fields and original coho
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_ssd_dismantling`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ssd_dismantling)
+  - Upper: max(H_ssd_dismantling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ssd_dismantling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -423,6 +471,7 @@ Execute that method as a requirement and retain its raw fields and original coho
 | asset_draw | still_camera; video_camera; led_light; workstation; ssd | Apply conserve_original_stages guards and mutually exclusive branches. Native D=R*d/C or carried D_V=V*d/C only for positive valid d; d=0 preserves state. R_next=R-D or V_next=V-D_V; C_next=C-d. | N0 original stage; R unexpanded native residual; V signed carried vector; C remaining capacity; d actual draw; original histories; beneficiary ID and Q | Eligible native D or direct carried D_V and conserved residual | ghg-product-2011 |
 | custody_balance | ssd_waste; ssd_dismantling | Onsite close=opening+new generation-dispatch+signed onsite adjustments; transit close=opening+dispatch-receipt+signed transit adjustments; operator pending close=opening+receipt-completion+signed operator adjustments. Each compartment nonnegative. Paired internal source debits/destination credits cancel; preserve parent/segment ID, direction, time and original cohort ID/Q. Opening/return/transfer never generates waste or manufacture. Completed actual treatment replaces matched forecast once; no redispatch of already received waste. | opening onsite/transit/operator; new generation; dispatch; receipt; completion; signed paired adjustments; original cohort ID and Q | Three measured compartments and completion amount with gaps | ghg-product-2011 |
 | cohort_result | all inventory rows | H_cohort=H_prior+sum((q_native/S)*E_supplier)+H_direct+H_carried; H_ref=H_cohort/Q. Only eligible product/service inputs expand; compatible S>0; same cohort prior postings included exactly once. | q_native allocated eligible amount; S supplier reference; E_supplier environmental vector; H_prior original cohort postings; H_direct direct vector; H_carried carried vector; Q original accepted contract count | One vector per reference flow with disclosed pending/gap scope | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

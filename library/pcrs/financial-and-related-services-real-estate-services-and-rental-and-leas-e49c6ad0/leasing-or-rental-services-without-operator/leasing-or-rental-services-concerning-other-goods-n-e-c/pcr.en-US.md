@@ -283,7 +283,7 @@ Original collection and normalization context: per reference flow
 
 Meter actual inspection/repair/hygiene electricity; convert kWh × 3.6 to MJ; apply period_allocation and normalize_once.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: `calculated_value`
@@ -293,6 +293,14 @@ Meter actual inspection/repair/hygiene electricity; convert kWh × 3.6 to MJ; ap
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_care`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_care_electricity)
+  - Upper: max(H_care_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for care_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sodium dodecyl sulfate (`detergent`)
 
@@ -333,6 +341,14 @@ Only for an actually validated compatible cleaning/disinfection product; concent
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_care`
 - Sources: `cdc-equipment-2008`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ethanol)
+  - Upper: max(H_ethanol)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ethanol
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water (`care_water`)
 
@@ -353,6 +369,14 @@ Measure fresh external tap-water receipts, inherited clean-water stock and its p
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_care`
 - Sources: `cdc-equipment-2008`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_care_water)
+  - Upper: max(H_care_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for care_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polyester microfiber cleaning cloth (`cloth`)
 
@@ -465,6 +489,14 @@ Only actual solvent route; determine species-specific exhaust measurement or eth
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_care`
 - Sources: `cdc-equipment-2008`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ethanol_air)
+  - Upper: max(H_ethanol_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ethanol_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Living-plant care (`plants`)
 
@@ -491,6 +523,14 @@ Meter actual plant irrigation and measured drainage separately; species, substra
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_plants`
 - Sources: `rhs-houseplants`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_irrigation_water)
+  - Upper: max(H_irrigation_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for irrigation_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Coconut coir growing medium (`coir`)
 
@@ -531,6 +571,14 @@ Only if actual labelled fertiliser contains KNO3; quantify product fraction with
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_plants`
 - Sources: `rhs-houseplants`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_potassium_nitrate)
+  - Upper: max(H_potassium_nitrate)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for potassium_nitrate
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Alternating current (`plant_electricity`)
 
@@ -541,7 +589,7 @@ Original collection and normalization context: per reference flow
 
 Only actual cultivation/storage lighting, pumping or attributable conditioning; submeter by plant cohort/space-time and test included supplier greenhouse scope. kWh ×3.6. Apply plant_balance and normalize_once.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: `calculated_value`
@@ -551,6 +599,14 @@ Only actual cultivation/storage lighting, pumping or attributable conditioning; 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_plants`
 - Sources: `rhs-houseplants`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_plant_electricity)
+  - Upper: max(H_plant_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for plant_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -579,7 +635,7 @@ Original collection and normalization context: per reference flow
 
 Only actual object charging/operation and allocated rental infrastructure; include customer-paid use with ownership tags. Submeter or log validated power × actual modes/time; no nameplate/default duty. Apply period_allocation and normalize_once.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: `calculated_value`
@@ -589,6 +645,14 @@ Only actual object charging/operation and allocated rental infrastructure; inclu
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_use_electricity)
+  - Upper: max(H_use_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for use_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -612,6 +676,14 @@ Only actual object charging/operation and allocated rental infrastructure; inclu
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_operation`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -643,6 +715,14 @@ Choose exactly one documented supplier-boundary mode under transport_modes: mode
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_logistics`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_loaded_transport)
+  - Upper: max(H_loaded_transport)
+  - Unit: t·km
+  - Basis: Per reference flow, independently screened by qa_matched_records for loaded_transport
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Empty road goods-vehicle travel (`empty_transport`)
 
@@ -683,6 +763,14 @@ Only actual single-use carton; weigh dry material and reconcile returned reusabl
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_logistics`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_carton)
+  - Upper: max(H_carton)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for carton
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Low-density polyethylene wrapping film (`film`)
 
@@ -741,6 +829,14 @@ Conditional service: extended-aeration activated-sludge biological treatment fol
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`; `epa-package-2000`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastewater_treatment)
+  - Upper: max(H_wastewater_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastewater_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Waste flows
 
@@ -771,6 +867,14 @@ Only actual discarded paper book generated. Record generation, origin beneficiar
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_paper)
+  - Upper: max(H_waste_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded digital camera (`waste_electronic`)
 
@@ -791,6 +895,14 @@ Only actual discarded digital camera generated. Record generation, origin benefi
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_electronic)
+  - Upper: max(H_waste_electronic)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_electronic
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded plant tissue (`waste_plant_tissue`)
 
@@ -811,6 +923,14 @@ Only actual discarded plant tissue generated. Record generation, origin benefici
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_plant_tissue)
+  - Upper: max(H_waste_plant_tissue)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_plant_tissue
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nutrient-bearing plant drainage wastewater (`waste_plant_drainage`)
 
@@ -831,6 +951,14 @@ Only actual nutrient-bearing plant drainage wastewater generated. Record generat
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `rhs-houseplants`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_plant_drainage)
+  - Upper: max(H_waste_plant_drainage)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_plant_drainage
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded EPDM crutch ferrule (`waste_rubber`)
 
@@ -851,6 +979,14 @@ Only actual discarded epdm crutch ferrule generated. Record generation, origin b
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_rubber)
+  - Upper: max(H_waste_rubber)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_rubber
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded steel violin string (`waste_steel`)
 
@@ -871,6 +1007,14 @@ Only actual discarded steel violin string generated. Record generation, origin b
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_steel)
+  - Upper: max(H_waste_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Detergent-bearing cleaning wastewater (`waste_wastewater`)
 
@@ -891,6 +1035,14 @@ Only actual detergent-bearing cleaning wastewater generated. Record generation, 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_wastewater)
+  - Upper: max(H_waste_wastewater)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded corrugated cardboard (`waste_cardboard`)
 
@@ -911,6 +1063,14 @@ Only actual discarded corrugated cardboard generated. Record generation, origin 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_cardboard)
+  - Upper: max(H_waste_cardboard)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_cardboard
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded LDPE wrapping film (`waste_ldpe`)
 
@@ -931,6 +1091,14 @@ Only actual discarded ldpe wrapping film generated. Record generation, origin be
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_ldpe)
+  - Upper: max(H_waste_ldpe)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_ldpe
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -942,7 +1110,7 @@ The following conservation ledger and24-hour convention are authored candidate m
 | --- | --- | --- |
 | allocation_order | Subdivide metered events first. Otherwise use demonstrated causal capacity/space-time/event driver with all beneficiaries, including non-rental use and failed/idle reservations; shares sum1. Document alternatives and sensitivity. Revenue alone is not evidence of physical causality. | `ghg-product-2011` |
 | allocation_history | Preserve native N0 (original acquisition quantity) and supplier R. At cutover record already-posted n_hist, remaining n_rem=N0−n_hist, past beneficiary/time and capacity histories. For each prospective phase use n_j=n_rem×w_j/K with K=sum remaining compatible committed/expected weights; w includes causally assigned failure/idle shares, never output from failed time. Reforecast only unposted n_rem against new K; retain prior posts. Final retirement residual n_res=N0−n_hist−sum new posts must be charged once to evidenced original beneficiaries or disclosed residual responsibility, never erased or assigned to nonexistent service. | `ghg-product-2011` |
-| allocation_stock | For consumables retain lot native quantity, prior posts and unposted carried vector. Opening+receipts=consumption+irreversible loss+closing+returns; post only unposted portions consumed/lost now. Already-posted portions transfer with zero additional manufacture but keep provenance; unposted losses are charged once even if no useful output. Reusable repairs/accessories require their own matched life ledger; current repair events cannot automatically use asset lifetime shares. | `ghg-product-2011` |
+| allocation_stock | For consumables retain lot native quantity, prior posts and unposted carried vector. Opening+receipts+unused transfers in=unused transfers out+consumption+irreversible loss+closing+returns; post only unposted portions consumed/lost now. Already-posted portions transfer with zero additional manufacture but keep provenance; unposted losses are charged once even if no useful output. Reusable repairs/accessories require their own matched life ledger; current repair events cannot automatically use asset lifetime shares. Apply stock_ledger by lot. Keep intact transfers separate from receipts, returns, use and loss. Cancel internal movements and pass posting history and remaining manufacturing burden to the recipient once. | `ghg-product-2011` |
 | allocation_waste | Waste generation and treatment are distinct events. Retain original generator/beneficiary Q for stored historical waste; actual completed current treatment is attributed to original responsibility, not current rental output or generic asset lifetime shares. Durable independently justified lifetime treatment obligations require native L0/R, own history, remaining capacity and residual ledger. Scenario is replaced by actual or one versioned actual-minus-prior delta; never additive duplicate. | `ghg-product-2011` |
 | allocation_recovery | Track reusable returns, repaired stock and recovered outputs physically. Require proven route, quality and displacement before substitution; no automatic avoided new purchase or biogenic credit for rented plants. Supply-side recycling conventions and separately reported benefits must not duplicate upstream recycled-content credits. | `ghg-product-2011` |
 
@@ -955,11 +1123,11 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_fleet | fleet | asset acquisition and remaining manufacture burden | measured and documentary records | original invoices; each article ID/model/configuration; N0; supplier R/unit/vector stages; n_hist; native n_rem; historical/current/future phase dates; K; beneficiary weights; retirement residual | Read asset register, original supplier dataset and archived posts; inspect count/configuration and actual condition, reconcile all beneficiaries and signed capacity forecasts Mandatory derivation and reconciliation before delivery: Allocate native unposted burden by asset_ledger; no acquired item counted twice; divide once by Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | Item(s); actual supplier-native R unit; capacity·h | Each event and period close | Whole actual T plus opening history and remaining-life/retirement | All served sites, customer use, suppliers and waste custodians within attributed scope | per reference flow | Calibrations, timestamped primary records, verified source scope, closure and exceptions retained |
-| cp_care | care | turnover utilities, chemicals, parts, emissions and losses | measured and documentary records | event/object IDs; risk category; validated device instructions; chemical/SDS lot and active fractions; opening/receipt/consumed/lost/closing stocks and prior posts; water volume/density; kWh; replacement mass/count; species emissions/recovery; actual beneficiaries; fresh external water; inherited water lot/prior-posted and unposted supply vector; unused clean-return quantity and transferred responsibility; dirty-discharge water component; internal reuse; evaporation; closing clean stock | Weigh ingredients/parts and losses, read calibrated meters; reconcile actual recipe, manufacturer compatibility and cleaning acceptance; exhaust sampling or validated species mass balance; no assumed disinfectant route; distinguish water-meter external crossings from internal reuse and dirty outflow; trace unused-return responsibility without wastewater supply credit Mandatory derivation and reconciliation before delivery: Assign event beneficiaries before normalization; stock_ledger; already-posted lots separated; emissions species balance; native amount/Q; water_supply_ledger separates physical water and upstream posting ledgers Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | kg by ingredient; Item(s) by article; m3 with density kg/m3; kWh→MJ; kg ethanol | Each event and period close | Whole actual T plus opening history and remaining-life/retirement | All served sites, customer use, suppliers and waste custodians within attributed scope | per reference flow | Calibrations, timestamped primary records, verified source scope, closure and exceptions retained |
-| cp_care_components | care | Reusable/long-lived care component and event-consumable distinction | component-native lifetime and event records | component ID/material/configuration; reuse justification or event-consumable flag; original N0_c; supplier R_c/unit/U_Rc/included scope; prior native n_hist_c and expanded vector; remaining n_rem_c/vector; phase dates; compatible remaining K_c/unit and validated driver; every beneficiary/event/Q_c; failed/idle responsibility; revisions; retirement residual; stock lot already-posted/unposted portions | Read original component supplier and historical posting evidence; inspect count or weigh net component; validate repeated-use capacity and native units; reconcile phases/all beneficiaries and retirement. If life evidence absent retain current event/stock treatment; never borrow cp_fleet history Mandatory derivation and reconciliation before delivery: care_component_ledger conserves N0_c and its vector across prior/current/remaining; use event stock path for consumables; allocated native amount divided once by original Q_c Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | Item(s) or kg of that component; same native R_c unit; validated compatible capacity unit; Q_c Item(s) | Each issue/repair/return, phase revision and retirement | Original acquisition through prior cutover,current phase and remaining life | Care-owned component across all responsible sites/customers/events | per reference flow | Original invoices,official identity if verified,material evidence,calibration,prior ledger versions,capacity driver and residual closure |
+| cp_care | care | turnover utilities, chemicals, parts, emissions and losses | measured and documentary records | event/object IDs; risk category; validated device instructions; chemical/SDS lot and active fractions; opening/receipt/consumed/lost/closing stocks and prior posts; water volume/density; kWh; replacement mass/count; species emissions/recovery; actual beneficiaries; fresh external water; inherited water lot/prior-posted and unposted supply vector; unused clean-return quantity and transferred responsibility; dirty-discharge water component; internal reuse; evaporation; closing clean stock Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history. | Weigh ingredients/parts and losses, read calibrated meters; reconcile actual recipe, manufacturer compatibility and cleaning acceptance; exhaust sampling or validated species mass balance; no assumed disinfectant route; distinguish water-meter external crossings from internal reuse and dirty outflow; trace unused-return responsibility without wastewater supply credit Mandatory derivation and reconciliation before delivery: Assign event beneficiaries before normalization; stock_ledger; already-posted lots separated; emissions species balance; native amount/Q; water_supply_ledger separates physical water and upstream posting ledgers Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | kg by ingredient; Item(s) by article; m3 with density kg/m3; kWh→MJ; kg ethanol | Each event and period close | Whole actual T plus opening history and remaining-life/retirement | All served sites, customer use, suppliers and waste custodians within attributed scope | per reference flow | Calibrations, timestamped primary records, verified source scope, closure and exceptions retained |
+| cp_care_components | care | Reusable/long-lived care component and event-consumable distinction | component-native lifetime and event records | component ID/material/configuration; reuse justification or event-consumable flag; original N0_c; supplier R_c/unit/U_Rc/included scope; prior native n_hist_c and expanded vector; remaining n_rem_c/vector; phase dates; compatible remaining K_c/unit and validated driver; every beneficiary/event/Q_c; failed/idle responsibility; revisions; retirement residual; stock lot already-posted/unposted portions Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history. | Read original component supplier and historical posting evidence; inspect count or weigh net component; validate repeated-use capacity and native units; reconcile phases/all beneficiaries and retirement. If life evidence absent retain current event/stock treatment; never borrow cp_fleet history Mandatory derivation and reconciliation before delivery: care_component_ledger conserves N0_c and its vector across prior/current/remaining; use event stock path for consumables; allocated native amount divided once by original Q_c Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | Item(s) or kg of that component; same native R_c unit; validated compatible capacity unit; Q_c Item(s) | Each issue/repair/return, phase revision and retirement | Original acquisition through prior cutover,current phase and remaining life | Care-owned component across all responsible sites/customers/events | per reference flow | Original invoices,official identity if verified,material evidence,calibration,prior ledger versions,capacity driver and residual closure |
 | cp_plants | plants | living plant condition, cultivation additions and fate | measured and documentary records | species/plant cohort and count; viable size/condition; nursery included scope; input water and drainage; coir dry/wet basis; KNO3 fraction/nutrients; other ingredients; meters; pruning/mortality; dry matter/carbon evidence; stock history; beneficiaries | Inspect viable condition at handover/return; meter irrigation/drainage; weigh substrate/salts, pruning and dead plants; collect labels and nursery records; measure gases only under applicable species-specific method Mandatory derivation and reconciliation before delivery: Retain living-stock history; reconcile water/nutrient/biomass with disclosed growth/evapotranspiration/uncertainty; no automatic uptake or disposal credit; amounts/Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | plant count; kg water/substrate/ingredient/biomass; kWh→MJ; capacity·h | Each event and period close | Whole actual T plus opening history and remaining-life/retirement | All served sites, customer use, suppliers and waste custodians within attributed scope | per reference flow | Calibrations, timestamped primary records, verified source scope, closure and exceptions retained |
 | cp_operation | operation | accepted service and operation/infrastructure | measured and documentary records | function/configuration/component count; contract; start/end timestamps; acceptance; qualified H; active/idle/failed intervals; Q; electric meters/modes; customer-use inventory; floor/space-time beneficiaries | Reconcile contract with handover/return and performance/hygiene acceptance; deduct nonqualified/overlapping intervals; submeter operation/charging and shared premises or validate measured operating modes Mandatory derivation and reconciliation before delivery: H compatible accepted hours; Q=H/24; allocate shared electricity among all beneficiaries; native amounts/Q, output exactly1 Item(s) Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | timestamps; configured-capacity·h; Item(s); kWh→MJ | Each event and period close | Whole actual T plus opening history and remaining-life/retirement | All served sites, customer use, suppliers and waste custodians within attributed scope | per reference flow | Calibrations, timestamped primary records, verified source scope, closure and exceptions retained |
-| cp_logistics | logistics | loaded/empty legs and actual packaging | measured and documentary records | leg/vehicle ID; loaded and empty odometers; cargo net mass; failed visits; co-load beneficiary shares; supplier R and included-empty/fuel scope; carton and LDPE masses; reusable packaging history; mode_complete or mode_split; complete supplier actual empty-leg inclusion; loaded-only exclusion; each native R and stage inventory; no duplicate fuel/travel boundary | Reconcile dispatch, route GPS/odometer, weighbridge and return receipt; weigh packaging by polymer/material; independently check empty-leg native reference and exclusions; verify source-stage coverage against every loaded/empty leg before selecting one mode Mandatory derivation and reconciliation before delivery: transport_modes: mode_complete posts complete loaded service once and no separate empty burden; mode_split posts loaded-only m×d plus empty d/R_empty once; co-load shares sum1; packaging stock reconciliation; native attributed amounts/Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | t; km; t·km; vehicle·km; kg; supplier R unit | Each event and period close | Whole actual T plus opening history and remaining-life/retirement | All served sites, customer use, suppliers and waste custodians within attributed scope | per reference flow | Calibrations, timestamped primary records, verified source scope, closure and exceptions retained |
+| cp_logistics | logistics | loaded/empty legs and actual packaging | measured and documentary records | leg/vehicle ID; loaded and empty odometers; cargo net mass; failed visits; co-load beneficiary shares; supplier R and included-empty/fuel scope; carton and LDPE masses; reusable packaging history; mode_complete or mode_split; complete supplier actual empty-leg inclusion; loaded-only exclusion; each native R and stage inventory; no duplicate fuel/travel boundary Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history. | Reconcile dispatch, route GPS/odometer, weighbridge and return receipt; weigh packaging by polymer/material; independently check empty-leg native reference and exclusions; verify source-stage coverage against every loaded/empty leg before selecting one mode Mandatory derivation and reconciliation before delivery: transport_modes: mode_complete posts complete loaded service once and no separate empty burden; mode_split posts loaded-only m×d plus empty d/R_empty once; co-load shares sum1; packaging stock reconciliation; native attributed amounts/Q Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | t; km; t·km; vehicle·km; kg; supplier R unit | Each event and period close | Whole actual T plus opening history and remaining-life/retirement | All served sites, customer use, suppliers and waste custodians within attributed scope | per reference flow | Calibrations, timestamped primary records, verified source scope, closure and exceptions retained |
 | cp_treatment | treatment | individual waste and completed treatment | measured and documentary records | waste ID/composition; generator/service/Q at origin; opening stored; generation; dispatch; receipt; actual completion; onsite/in-transit/received pending; operator/technology; supplier R; scenario/actual version; independent L0/R obligation/history/capacity if justified; recovered outputs/emissions; extended-aeration/secondary-clarifier completion; noninfectious biodegradable washwater acceptance; surfactants,COD/BOD,pH,salinity,disinfectant inhibition; kg wet influent and supplier R kg with compatible load; wet volume/density; all included/excluded screening,equalization,aeration,clarification,sludge,disinfection and final fate | Weigh each stream and reconcile dated custody manifests and operator completion certificates; inspect actual route and composition compatibility. Receipt alone is not completion; add each actual treatment supplier input and residual output separately; verify named technology/composition/load and operator biological acceptance; do not substitute a generic treatment or dispatch receipt for technology completion Mandatory derivation and reconciliation before delivery: Opening+generation=onsite+in-transit+received-pending+completed, adjusted documented transfers; charge actual completed to origin Q and substitute scenario once; L0 ledger only when independent durable obligation proven Deliver the final row-specific native exchange quantity per declared reference flow only after this derivation and the mandatory row derivation, including all scope, original/historical Q and supplier-boundary conditions. Raw batch totals, attributed native exchanges and expanded supplier/carried vectors are distinct. Normalize each result once by its matching compatible Q; do not divide an already-normalized result again. Unknown quantities or Q<=0 retain burden and unresolved coverage; this output basis neither makes an unknown value zero nor creates another supplier expansion. | kg by stream; native supplier R units; original Q service Item(s) | Each event and period close | Whole actual T plus opening history and remaining-life/retirement | All served sites, customer use, suppliers and waste custodians within attributed scope | per reference flow | Calibrations, timestamped primary records, verified source scope, closure and exceptions retained |
 
 ### Calculation Rules
@@ -968,7 +1136,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | --- | --- | --- | --- | --- | --- |
 | normalize_once | all inventory rows | Q is the original beneficiary service denominator; use Q_old for historical rows and exclude those posts from current service totals. For each row calculate native attributed n first; n_service=n/Q; then expanded vector=(n_service/R)×U_R for one matching upstream reference U_R. If supplier inventory already expanded/allocated, retain its basis and do not apply allocation or Q twice. Service output=Q/Q=1. | n; Q; R; U_R | native and expanded quantities per reference flow | `ghg-product-2011` |
 | asset_ledger | asset_book; asset_camera; asset_binocular; asset_plant; asset_clock; asset_violin; asset_crutch; asset_party_canopy | n_rem=N0−n_hist; n_j=n_rem×w_j/K; K=sum remaining beneficiary weights; keep original N0/R, supplier vector and all phase histories. A revised K redistributes only remaining n_rem; retirement posts n_res once. n_hist+sum new posts+n_remaining=N0 at each cutover. | N0; n_hist; n_rem; w_j; K; cp_fleet | native asset quantity attributed before Q | `ghg-product-2011` |
-| stock_ledger | detergent; ethanol; cloth; ferrule; string; battery; carton; film | Opening+receipts=consumption+irreversible loss+closing+returns by lot/unit. Separate already-posted and unposted portions and carried vectors; only current consumption/loss of unposted manufacture is new burden. Reusable battery/cloth uses its own original quantity/history/capacity ledger; no repeated manufacture. | opening; receipts; consumption; loss; closing; returns; posting_history | native posted and carried quantities/vectors | `ghg-product-2011` |
+| stock_ledger | detergent; ethanol; cloth; ferrule; string; battery; carton; film | Opening+receipts+unused transfers in=unused transfers out+consumption+irreversible loss+closing+returns by lot/unit. Separate already-posted and unposted portions and carried vectors; only current consumption/loss of unposted manufacture is new burden. Reusable battery/cloth uses its own original quantity/history/capacity ledger; no repeated manufacture.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary. | opening; receipts; consumption; loss; closing; returns; posting_history | native posted and carried quantities/vectors | `ghg-product-2011` |
 | period_allocation | care_electricity; use_electricity | Submeter first; otherwise attributed e_j=e_total×driver_j/sum all beneficiary drivers, including idle/failed capacity when attributable. Convert kWh×3.6=MJ. Keep meter closure and evidence for actual driver; divide by Q once. | meter_total; driver_j; all_drivers; cp_care; cp_operation | attributed native energy | `ghg-product-2011` |
 | event_ownership | all inventory rows | Assign current actual repair, cleaning, failed visits, packaging loss and utility/treatment events to causally responsible services first. An event is not automatically a lifetime burden. For genuine long-lived replacement or treatment obligation use a separate original native quantity/reference/history/capacity ledger and retain residuals. | event_ID; beneficiary; native_quantity; original_Q; supplier_R | native event burden at original denominator | `ghg-product-2011` |
 | plant_balance | irrigation_water; coir; potassium_nitrate; plant_electricity; waste_plant_tissue | Track species/cohort survival, nursery boundary and separate replacement from growth. Water input=drainage+evapotranspiration+stock change within uncertainty; biomass requires wet/dry and carbon basis before uptake/release modelling. Nutrient input losses and emissions need species-specific measured/model evidence; no copied CO2 factor or generic N2O default. | species; nursery_scope; water; drainage; stock_change; biomass; nutrient_records; cp_plants | closed plant maintenance inventory with explicit gaps | `rhs-houseplants` |
@@ -977,6 +1145,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | water_supply_ledger | care_water | Maintain separate physical-water and upstream supply-posting ledgers. Opening clean water+fresh external receipts=unused clean return+dirty-discharge water+evaporation+closing stock; internal circulation appears only as an internal transfer, with zero new supply. By lot retain prior-posted and unposted carried vectors; newly attribute only unposted supply consumed/lost or an evidenced responsibility transfer. No wastewater subtraction or automatic return credit. Supply R must match actual fresh water and any inherited vector. | opening_water; fresh_receipts; unused_return; transferred_vector; dirty_water; evaporation; closing_water; reuse; prior_posts; cp_care | Closed water-component and supply-burden balances before Q | `ghg-product-2011` |
 | transport_modes | loaded_transport; empty_transport | Exactly one mode per fully identified route/source boundary. mode_complete: one verified complete loaded-service native n/R_complete×U_complete including actual empty legs, no separate empty post. mode_split: n_loaded/R_loaded×U_loaded_only+d_empty/R_empty×U_empty with excluded empty stages in loaded source. Allocate all co-load and failed journeys once before Q; source scope disjointness is required as well as physical-leg disjointness. | mode; source_scope; route_legs; cargo_tonnes; distance; R_complete; R_loaded; R_empty; beneficiary_shares; cp_logistics | One nonduplicated native transport expansion per mode | `ghg-product-2011` |
 | care_component_ledger | cloth; ferrule; string; battery | Only a proven reusable/long-lived care component uses independent native N0_c/R_c and U_Rc. n_rem_c=N0_c−n_hist_c; retain already-posted native/vector history; n_j_c=n_rem_c×w_j_c/K_c, K_c=sum compatible remaining beneficiary weights including assigned failed/idle burdens. Expand native n_j_c/R_c×U_Rc and divide once by its own Q_j. Revisions conserve prior posts and only redistribute unposted remainder; retirement posts residual once to original responsibility. N0_c=n_hist_c+sum new posts+n_remaining_c and the same vector identity must close. Single-event expendables use stock_ledger/event_ownership instead; already-posted stock is never manufactured again. | N0_c; R_c; U_Rc; n_hist_c; n_rem_c; K_c; w_j_c; Q_j; residual_c; cp_care_components | Care-owned native component allocation and remaining vector | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 
@@ -1014,6 +1183,7 @@ Care component, synthetic Q_current=3: a reusable camera battery configuration c
 | validate_history | Check N0/R, prior posts, phase/capacity/beneficiary histories, conserved revisions and retirement residual, including idle/failed burden. Consumed/lost stock distinguishes already-posted versus carried vectors; no repeated manufacture or uncharged irreversible loss. | `ghg-product-2011` |
 | validate_custody | Check waste generation/storage/dispatch/receipt/completion and original Q; completion evidence governs actual treatment. Separate pending scenarios and version actual replacement/delta once; lifetime obligation only with independent native L0/R and matched history/capacity. | `ghg-product-2011` |
 | validate_routes | Check actual plant/medical chemistry and maker/operator route evidence, species-specific emission models and native empty-vehicle travel. Blank UUIDs and missing ranges/source scopes remain unresolved and prevent claiming complete conformance. | `rhs-houseplants`; `cdc-equipment-2008` |
+| verify_stock_transfers | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. | `rhs-houseplants`; `cdc-equipment-2008` |
 
 ## 10. Published Dataset Profile
 

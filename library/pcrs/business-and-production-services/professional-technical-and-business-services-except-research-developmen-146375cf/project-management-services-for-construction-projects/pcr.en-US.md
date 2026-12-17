@@ -119,6 +119,14 @@ Office management, finance/design coordination and tender-control electricity; s
 - Collection protocol: `cp_office_electricity`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_electricity)
+  - Upper: max(H_office_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 
@@ -147,6 +155,14 @@ Actual scheduling/document-control computation; storage and network must have di
 - Collection protocol: `cp_cloud_compute`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud_compute)
+  - Upper: max(H_cloud_compute)
+  - Unit: vCPU*h
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud_compute
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 
@@ -175,6 +191,14 @@ Only actual purchased compatible management scope; internal closeout work is nev
 - Collection protocol: `cp_subcontract_management`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_subcontract_management)
+  - Upper: max(H_subcontract_management)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for subcontract_management
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 
@@ -209,6 +233,14 @@ Actual management cabin/inspection-device use; exclude contractor construction p
 - Collection protocol: `cp_site_electricity`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_site_electricity)
+  - Upper: max(H_site_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for site_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 
@@ -329,6 +361,14 @@ Actual management printing; woodfree is chemical-pulp-based, not an assumed comp
 - Collection protocol: `cp_paper_supply`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_supply)
+  - Upper: max(H_paper_supply)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_supply
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 
@@ -357,6 +397,14 @@ Conditional on separately collected office or management-cabin supplied potable 
 - Collection protocol: `cp_drinking_water`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_drinking_water)
+  - Upper: max(H_drinking_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for drinking_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 
@@ -385,6 +433,14 @@ Conditional on actual metered purchased hot-water heat; physical heat-network co
 - Collection protocol: `cp_district_heat`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_district_heat)
+  - Upper: max(H_district_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for district_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 
@@ -419,6 +475,14 @@ Only with actual operator evidence: entry sorted accepted paper, pulping and scr
 - Collection protocol: `cp_paper_pulping`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_pulping)
+  - Upper: max(H_paper_pulping)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_pulping
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 
@@ -451,6 +515,14 @@ Generation output only: no supplier expansion; separate onsite, dispatched, rece
 - Collection protocol: `cp_paper_waste`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 
@@ -485,6 +557,14 @@ Actual internal defect-log, handover and finite contractual follow-up work; even
 - Collection protocol: `cp_closeout_electricity`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_closeout_electricity)
+  - Upper: max(H_closeout_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for closeout_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 
@@ -559,6 +639,7 @@ Raw collection records retain unnormalized totals for each original cohort. The 
 | c_normalize | All inventory | Use a_expand: cohort-native allocation → eligible supplier expansion → add direct/carried vectors → divide original Q once; input units remain distinct. | Native records; h_i/H; compatible S/vector; Q | Per 1 Item(s) inventory/vector |  |
 | c_electricity | Electricity rows | kWh=(end-start) or sum(W*h/1000), then MJ=3.6*kWh. A non-unit supplier with S=36 MJ receives q/36 calls; never divide energy by staff-hours as reference output. | Disjoint meter/power-time and shares | Cohort electricity MJ |  |
 | c_events | Finite internal follow-up | Bind actual resources to original Q via duty ID; keep pending estimates by version. Replace matched estimate or post actual-minus-estimate once. No manufactured purchased support count. | Duty/resource links; actual/pending versions; end date | Settled duty and explicit pending scope |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -111,6 +111,14 @@ For an owned optical route, annualize installed cable length by documented usefu
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_optical_fibre_cable)
+  - Upper: max(H_optical_fibre_cable)
+  - Unit: m
+  - Basis: Per reference flow, independently screened by qa_matched_records for optical_fibre_cable
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Copper telecommunications cable manufacture share (`copper_cable`)
 
@@ -126,6 +134,14 @@ Only for an actual owned copper-link route: record cable construction, pair coun
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_copper_cable)
+  - Upper: max(H_copper_cable)
+  - Unit: m
+  - Basis: Per reference flow, independently screened by qa_matched_records for copper_cable
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Optical transceiver manufacture share (`optical_transceiver`)
 
@@ -141,6 +157,14 @@ Only the actual optical termination/transceiver route: retain module model, coun
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_optical_transceiver)
+  - Upper: max(H_optical_transceiver)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for optical_transceiver
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Provider-edge router manufacture share (`provider_router`)
 
@@ -156,6 +180,14 @@ Include the actual provider router model and capacity share supporting this priv
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_provider_router)
+  - Upper: max(H_provider_router)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for provider_router
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Microwave radio-terminal manufacture share (`microwave_terminal`)
 
@@ -171,6 +203,14 @@ Only for an actual terrestrial wireless link: count transmitting/receiving termi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_microwave_terminal)
+  - Upper: max(H_microwave_terminal)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for microwave_terminal
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Satellite earth-terminal manufacture share (`satellite_terminal`)
 
@@ -186,6 +226,14 @@ Only for a client-exclusive satellite route with owned ground equipment; declare
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_satellite_terminal)
+  - Upper: max(H_satellite_terminal)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for satellite_terminal
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Network cable-duct manufacture share (`concrete_duct`)
 
@@ -201,6 +249,14 @@ Only the actual concrete-duct route; use measured or certified installed mass an
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_concrete_duct)
+  - Upper: max(H_concrete_duct)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for concrete_duct
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel-lorry equipment delivery (`equipment_freight`)
 
@@ -216,6 +272,14 @@ Only transport absent from the selected equipment supply package. Retain vehicle
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transport`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_equipment_freight)
+  - Upper: max(H_equipment_freight)
+  - Unit: tkm
+  - Basis: Per reference flow, independently screened by qa_matched_records for equipment_freight
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -235,6 +299,14 @@ Only when router upstream data excludes retirement: derive annual-equivalent ret
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_router_retirement)
+  - Upper: max(H_router_retirement)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for router_retirement
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Copper cable end-of-life share (`copper_cable_retirement`)
 
@@ -250,6 +322,14 @@ When upstream cable data excludes retirement, derive annual-equivalent retired c
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_copper_cable_retirement)
+  - Upper: max(H_copper_cable_retirement)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for copper_cable_retirement
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Optical transceiver end-of-life share (`optical_transceiver_retirement`)
 
@@ -265,6 +345,14 @@ When module upstream data excludes retirement, use the same physical module stoc
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_optical_transceiver_retirement)
+  - Upper: max(H_optical_transceiver_retirement)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for optical_transceiver_retirement
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Optical-fibre cable end-of-life share (`fibre_cable_retirement`)
 
@@ -280,6 +368,14 @@ When the selected optical-cable package excludes retirement, convert the annual-
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fibre_cable_retirement)
+  - Upper: max(H_fibre_cable_retirement)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fibre_cable_retirement
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Dedicated connectivity operation (`network_operation`)
 
@@ -301,6 +397,14 @@ Meter nonoverlapping provider access, optical/microwave transport and routing lo
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_network_electricity)
+  - Upper: max(H_network_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for network_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased carrier circuit (`carrier_circuit`)
 
@@ -316,6 +420,14 @@ Purchased client-service inputs may be carrier-to-provider wholesale links even 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_supplier`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_carrier_circuit)
+  - Upper: max(H_carrier_circuit)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for carrier_circuit
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dedicated satellite circuit capacity (`satellite_capacity`)
 
@@ -331,6 +443,14 @@ For actual exclusive satellite links, record reserved capacity, beam/coverage, s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_supplier`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_satellite_capacity)
+  - Upper: max(H_satellite_capacity)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for satellite_capacity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Customer demarcation and edge (`customer_edge`)
 
@@ -352,6 +472,14 @@ Include when required to deliver the declared demarcation, irrespective of custo
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_customer_router)
+  - Upper: max(H_customer_router)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for customer_router
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Customer-edge switch manufacture share (`customer_switch`)
 
@@ -367,6 +495,14 @@ For the actual layer-2 edge-switch route, use model-specific lifetime and port/c
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_customer_switch)
+  - Upper: max(H_customer_switch)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for customer_switch
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Client-edge electricity (`edge_electricity`)
 
@@ -382,6 +518,14 @@ Meter connectivity-specific customer equipment, including actual tunnelling/encr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_edge_electricity)
+  - Upper: max(H_edge_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for edge_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Provisioning and network management (`network_management`)
 
@@ -403,6 +547,14 @@ Allocate provisioning, monitoring, authentication, routing control, fault manage
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_management_electricity)
+  - Upper: max(H_management_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for management_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Management-server manufacture share (`management_server`)
 
@@ -418,6 +570,14 @@ Annualize the physical server stock using measured workload/capacity shares and 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_management_server)
+  - Upper: max(H_management_server)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for management_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel-van maintenance travel (`maintenance_travel`)
 
@@ -433,6 +593,14 @@ Only actual personnel movement for installation, maintenance and repair that is 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transport`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_maintenance_travel)
+  - Upper: max(H_maintenance_travel)
+  - Unit: passenger-km
+  - Basis: Per reference flow, independently screened by qa_matched_records for maintenance_travel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Cooling and backup utilities (`site_utilities`)
 
@@ -454,6 +622,14 @@ Only actual diesel-generator use including testing and outage operations; measur
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_backup_diesel)
+  - Upper: max(H_backup_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for backup_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### External R134a product receipt (`r134a_charge`)
 
@@ -469,6 +645,14 @@ Only R134a actually used in the represented network: P_in is external R134a prod
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_charge)
+  - Upper: max(H_r134a_charge)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_charge
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling make-up water (`cooling_water`)
 
@@ -484,6 +668,14 @@ Only actual water-cooled/evaporative systems; retain the withdrawal source, make
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_water)
+  - Upper: max(H_cooling_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Backup battery manufacture share (`backup_battery`)
 
@@ -499,6 +691,14 @@ For an actual lead-acid backup route, annualize the documented battery model/cap
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_backup_battery)
+  - Upper: max(H_backup_battery)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for backup_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -518,6 +718,14 @@ Only actual usable product sent back to a supplier or another external system: r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_product_return)
+  - Upper: max(H_r134a_product_return)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_product_return
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -535,6 +743,14 @@ If manufacture-only battery data is used, allocate retirement mass and treatment
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_battery)
+  - Upper: max(H_spent_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling blowdown sent to treatment (`cooling_blowdown`)
 
@@ -550,6 +766,14 @@ Only blowdown actually sent for wastewater treatment; meter it and retain treatm
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_blowdown)
+  - Upper: max(H_cooling_blowdown)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_blowdown
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Recovered R134a sent for external recovery or treatment (`recovered_r134a_out`)
 
@@ -565,6 +789,14 @@ Record W_out only when recovered refrigerant leaves the equipment-plus-on-site-s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_recovered_r134a_out)
+  - Upper: max(H_recovered_r134a_out)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for recovered_r134a_out
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -582,6 +814,14 @@ Use calibrated CO2 mass-flow rate by generator load state and corresponding oper
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel_co2_air)
+  - Upper: max(H_diesel_co2_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel_co2_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R134a leakage to air (`r134a_air`)
 
@@ -597,6 +837,14 @@ For actual R134a systems, calc_utilities closes the complete represented-equipme
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_air)
+  - Upper: max(H_r134a_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling-water evaporation (`water_evaporation`)
 
@@ -612,6 +860,14 @@ Only actual evaporation; reconcile measured make-up, blowdown, storage changes a
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_evaporation)
+  - Upper: max(H_water_evaporation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_evaporation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Private-network service delivery (`service_delivery`)
 
@@ -633,6 +889,14 @@ The reference output is one accepted annual package with the specified endpoint 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_service`
 - Sources: `itu-l1410-2024`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -672,6 +936,7 @@ All quantities and fractions must be finite; investigate negative physical balan
 | calc_asset | optical_fibre_cable; copper_cable; optical_transceiver; copper_cable_retirement; optical_transceiver_retirement; fibre_cable_retirement; provider_router; microwave_terminal; satellite_terminal; concrete_duct; router_retirement; customer_router; customer_switch; management_server; backup_battery; spent_battery | For each homogeneous group g, raw annual-equivalent asset quantity =stock_g*T_g/L_g, with stock in the row unit and T_g represented in-service calendar years in this annual inventory, including idle, outages and protection/spare standby; never reduce manufacture by powered-on or traffic-active hours. L_g is documented calendar useful years. For count-based retirement mass use N_g*T_g/L_g*m_EOL,g with measured/certified per-asset mass; for cable use stock_length,g*T_g/L_g*kg_per_m,g supported for the exact complete cable construction. N_g is the physical asset count, m_EOL,g its measured/certified retirement kg per item, and kg_per_m,g the corresponding complete cable kg per metre. Keep the same calendar-life/stage basis. Apply its service share and divide by Q_c once. Full-life-cycle supplier asset data replaces separately covered manufacture/transport/retirement stages. | cp_assets; stock_g; stock_length,g; N_g; T_g; L_g; m_EOL,g; kg_per_m,g; Q_c | Row-unit quantity per declared reference flow | `itu-l1410-2024` |
 | calc_freight | equipment_freight; maintenance_travel | Freight tkm =sum(shipped kg/1000 * actual km * attributed trip share); personnel passenger-km =sum(represented passengers*actual km), with service-vehicle occupancy/empty-return treatment explicit. Initial/replacement delivery is annualized with its asset lifetime; actual annual repair travel is not amortized again. Apply the physical client share and Q_c normalization once; do not also add the transport service’s included fuel/emissions. | cp_transport; cp_assets; Q_c | tkm or passenger-km per declared reference flow | `itu-l1410-2024` |
 | calc_utilities | backup_diesel; r134a_charge; r134a_product_return; recovered_r134a_out; cooling_water; cooling_blowdown; diesel_co2_air; r134a_air; water_evaporation | Diesel use follows mass stock balance; CO2 annual kg=sum(calibrated state-specific kg/h*matched h), including tests/startups and documented fossil provenance. For R134a the boundary includes all represented network-equipment charge plus its on-site fresh/recovered refrigerant storage. B0/B1 are the opening/closing sum of those stocks; P_in is external product receipts, P_out is usable product exported/returned, W_out is recovered waste sent outside for recovery/treatment, and I_asset/O_asset are charge entering/leaving inside equipment. Annual air loss E = B0+P_in+I_asset-B1-P_out-W_out-O_asset. Each exported kilogram belongs to exactly one outflow class. Refrigerant drained before equipment leaves is an internal transfer until it is exported and is not also counted in O_asset. Internal recovery/recharge is recorded but cancels, with no new-production input. Charge already covered by an acquired equipment package is tracked as I_asset without duplicate standalone refrigerant production. Preserve external receipt source classes and returned-material upstream coverage. Investigate negative residuals and incomplete boundaries rather than silently clipping or equating purchases with leaks. Water balance V_makeup=V_blowdown+V_evap+delta_storage+V_other; evaporated kg=V_evap*documented density. Keep water destinations and refrigerant purchases/emissions separate. Attribute each raw annual quantity to the client and divide by Q_c once; missing measurement intervals are not zero. | cp_utilities; cp_capacity; B0; B1; P_in; P_out; W_out; I_asset; O_asset; density; Q_c | kg or m3 per declared reference flow, per atomic row | `itu-l1410-2024` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

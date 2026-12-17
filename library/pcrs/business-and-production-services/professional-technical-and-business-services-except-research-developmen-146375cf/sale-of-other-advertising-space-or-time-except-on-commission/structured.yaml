@@ -137,7 +137,15 @@ process_inventory:
               collection_protocol_id: cp_contract_electricity
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_contract_electricity)"
+                upper: "max(H_contract_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for contract_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: desktop_manufacture
           role: "Desktop computer"
           name: "Desktop computer"
@@ -181,7 +189,15 @@ process_inventory:
               collection_protocol_id: cp_package
               source_ids:
                 - un-cpc-3-2025
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "Qualified reference output per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -210,7 +226,15 @@ process_inventory:
               collection_protocol_id: cp_display_electricity
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_display_electricity)"
+                upper: "max(H_display_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for display_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: lcd_manufacture
           role: "LED-backlit LCD monitor"
           name: "LED-backlit LCD monitor"
@@ -275,7 +299,15 @@ process_inventory:
               collection_protocol_id: cp_lightguide_waste
               source_ids:
                 - jrc-displays-2020
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_lightguide_waste)"
+                upper: "max(H_lightguide_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for lightguide_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
         - row_id: display_waste
           role: "Discarded LED-backlit LCD monitor"
           name: "Discarded LED-backlit LCD monitor"
@@ -294,7 +326,15 @@ process_inventory:
               collection_protocol_id: cp_display_waste
               source_ids:
                 - jrc-displays-2020
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_display_waste)"
+                upper: "max(H_display_waste)"
+                unit: "kg"
+                basis: "Per reference flow, independently screened by qa_matched_records for display_waste"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       elementary:
         []
   - id: followup
@@ -321,7 +361,15 @@ process_inventory:
               collection_protocol_id: cp_followup_electricity
               source_ids:
                 - itu-l1410-2024
-            ranges: []
+            ranges:
+              - role: qa_guardrail
+                lower: "min(H_followup_electricity)"
+                upper: "max(H_followup_electricity)"
+                unit: "MJ"
+                basis: "Per reference flow, independently screened by qa_matched_records for followup_electricity"
+                basis_kind: "reference_flow"
+                evidence_kind: "calculated_from_collection"
+                source_ids: []
       waste:
         []
       elementary:
@@ -602,6 +650,13 @@ dataset_production:
       source_ids:
         - ghg-product-2011
         - itu-l1410-2024
+    - id: qa_matched_records
+      applies_to: "Inventory rows with QA intervals"
+      rule: "Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen."
+      inputs:
+        - "Independent comparable records and qualified output"
+      output: "Row-specific bounds or undetermined status"
+      source_ids: []
   data_quality_requirements:
     - id: quality_identity
       applies_to: "all inventory rows"
@@ -659,7 +714,7 @@ data_sources:
     used_for: "Historical monitor component/PMMA guide/repair/manual dismantling distinctions; no current law, empirical lifetime, BOM share, recovery yield, default disposal or credit"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:def442a688e192e8193ef7e96022c0f10d2596e3607fc16c9c3b1d99105aefbe"
+  source_sha256: "sha256:145664da67fa3a0b53542ab6f029ac1646247e7d3bb45e46c4646a37563559af"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5726"
@@ -710,16 +765,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21762"
+    - unit_id: "normative_24086"
       family: "allocation"
       span:
         start:
-          offset: 21762
-          line: 294
+          offset: 24086
+          line: 342
           column: 1
         end:
-          offset: 24814
-          line: 304
+          offset: 27138
+          line: 352
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n- **`allocation_pool`**: Subdivide direct work first. For each positive shared pool P, use finite nonnegative causal drivers w for ALL beneficiary cohorts including failures, rework and reserved/idle capacity; denominator sum(w)>0. Assign P*w/sum(w). Known zero P bypasses division after validating records; unknown P/w is not zero. Trace final failed/idle responsibility to actual output cohorts or retain an unresolved gap; a zero-output holding account is not a final sink. Use physical relationships where established; otherwise justify another relationship and sensitivity. Rights price, audience and exposure alone are not universal physical drivers. `ghg-product-2011`; ICT-only context `itu-l1410-2024`.\n\n- **`allocation_assets`**: For each original manufacture stage record original physical N0, finalized beneficiary cohort IDs and original Q, native quantity and/or known vector basis, unique prior posting links, and residual R or carried signed vector V. Stage portions are mutually exclusive: finalized, eligible unexpanded native, or already-expanded carried. Validate finite nonnegative N0,R,C,d; 0<=R<=N0; 0<=d<=C; reconciled original histories; finite signed V components BEFORE every branch. d=0 preserves R,V,C/history without division even if C=0 with remaining burden. Positive d requires C>0. For native D=R*d/C and R_next=R-D; for carried D_V=V*d/C and V_next=V-D_V; both C_next=C-d. A carried stage with all manufacture expanded has no native R. Known zero remaining burden bypasses division but valid positive use reduces capacity. Environmental vectors can be signed; physical quantities cannot.\n\n- **`allocation_revision`**: A prospective evidenced capacity revision changes C only and preserves N0, finalized history, remaining R and every component of V. No retrospective denominator rewrite. If positive use would exceed C, revise prospectively with evidence or stop. At retirement assign conserved residual to evidenced responsible cohorts, not to a new phantom service. Finalized history is never deleted because no new supplier call occurs: report incremental newly represented contribution and cumulative cohort total separately, retaining the reporting cohort historical posting once. Unknown beneficiary/vector makes the full total unavailable.\n\n- **`allocation_stock`**: For every actual component/consumable lot on one compatible physical basis: opening+receipts=useful incorporation+process spoilage+irreversible unused loss+closing+outgoing transfers, with paired measured returns/adjustments. Manufacture of consumed, spoiled and irreversibly lost unused stock is assigned once. Separate finalized manufacture from still eligible native and carried vector portions; payment status is irrelevant. A physical use or loss carrying prior manufacture makes zero new supplier calls but retains that known vector/history. Actual loss fate needs evidence; loss is not automatically air. Gross waste containing attached material/ink cannot be replaced by substrate-only mass.\n\n"
       headings:
@@ -738,12 +793,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21762
-              line: 294
+              offset: 24086
+              line: 342
               column: 1
             end:
-              offset: 21802
-              line: 294
+              offset: 24126
+              line: 342
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -758,16 +813,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53661"
+    - unit_id: "normative_56873"
       family: "validation"
       span:
         start:
-          offset: 53661
-          line: 357
+          offset: 56873
+          line: 406
           column: 1
         end:
-          offset: 54485
-          line: 365
+          offset: 57697
+          line: 414
           column: 1
       markdown: "## 9. Validation Rules\n\n- **`validate_reference`**: Reject missing required qualifiers, nonpositive/unknown original Q or incomparable strata pooled as equivalent; output must be exactly one qualified package.\n\n- **`validate_accounts`**: Reject invalid physical domains or nonfinite vectors before all branches, duplicate historical/forecast/actual keys, supplier calls on waste/emissions, carry/native double expansion or lost failure/idle responsibility. Retain unknown totals as incomplete.\n\n- **`validate_routes`**: Require each row to have its own process protocol, actual collection and compatible units. Reject receipt-only treatment, double-counted whole/component mass and default waste/chemical routes. Unknown route/fate/UUID/range remains review-required; structural check cannot establish scientific approval.\n\n"
       headings:
@@ -786,12 +841,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53661
-              line: 357
+              offset: 56873
+              line: 406
               column: 1
             end:
-              offset: 53683
-              line: 357
+              offset: 56895
+              line: 406
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -875,93 +930,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_21762"
+      unit_id: "normative_24086"
       source_span:
         start:
-          offset: 21804
-          line: 296
+          offset: 24128
+          line: 344
           column: 1
         end:
-          offset: 22515
-          line: 296
+          offset: 24839
+          line: 344
           column: 712
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_21762"
+      unit_id: "normative_24086"
       source_span:
         start:
-          offset: 22517
-          line: 298
+          offset: 24841
+          line: 346
           column: 1
         end:
-          offset: 23426
-          line: 298
+          offset: 25750
+          line: 346
           column: 910
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_21762"
+      unit_id: "normative_24086"
       source_span:
         start:
-          offset: 23428
-          line: 300
+          offset: 25752
+          line: 348
           column: 1
         end:
-          offset: 24085
-          line: 300
+          offset: 26409
+          line: 348
           column: 658
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_21762"
+      unit_id: "normative_24086"
       source_span:
         start:
-          offset: 24087
-          line: 302
+          offset: 26411
+          line: 350
           column: 1
         end:
-          offset: 24812
-          line: 302
+          offset: 27136
+          line: 350
           column: 726
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_53661"
+      unit_id: "normative_56873"
       source_span:
         start:
-          offset: 53685
-          line: 359
+          offset: 56897
+          line: 408
           column: 1
         end:
-          offset: 53870
-          line: 359
+          offset: 57082
+          line: 408
           column: 186
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_53661"
+      unit_id: "normative_56873"
       source_span:
         start:
-          offset: 53872
-          line: 361
+          offset: 57084
+          line: 410
           column: 1
         end:
-          offset: 54154
-          line: 361
+          offset: 57366
+          line: 410
           column: 283
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_53661"
+      unit_id: "normative_56873"
       source_span:
         start:
-          offset: 54156
-          line: 363
+          offset: 57368
+          line: 412
           column: 1
         end:
-          offset: 54483
-          line: 363
+          offset: 57695
+          line: 412
           column: 328
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -990,27 +1045,27 @@ normative_context:
           column: 117
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21762"
+      unit_id: "normative_24086"
       source_span:
         start:
-          offset: 21762
-          line: 294
+          offset: 24086
+          line: 342
           column: 1
         end:
-          offset: 21802
-          line: 294
+          offset: 24126
+          line: 342
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53661"
+      unit_id: "normative_56873"
       source_span:
         start:
-          offset: 53661
-          line: 357
+          offset: 56873
+          line: 406
           column: 1
         end:
-          offset: 53683
-          line: 357
+          offset: 56895
+          line: 406
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1019,5 +1074,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:def442a688e192e8193ef7e96022c0f10d2596e3607fc16c9c3b1d99105aefbe"
-  generated_content_sha256: "sha256:cc877df39d9b810aea3b89d281e498e4d27744135825fb5bf5531a618d2cc9f1"
+    sha256: "sha256:145664da67fa3a0b53542ab6f029ac1646247e7d3bb45e46c4646a37563559af"
+  generated_content_sha256: "sha256:bc638de9a414461ca063411540b220e8e75d6a09c143450c4b018c9b6630b7ca"

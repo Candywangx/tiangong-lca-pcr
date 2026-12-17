@@ -270,7 +270,7 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 
 仅按该交换的实际过程边界及互斥记账所有者记录。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 / MJ
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式：前景记录 (`foreground_record`)
@@ -280,6 +280,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_rental`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_depot_electricity)
+  - 上限：max(H_depot_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 depot_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水 (`wash_water`)
 
@@ -300,6 +308,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_rental`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wash_water)
+  - 上限：max(H_wash_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wash_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 碳酸钠 (`wash_sodium_carbonate`)
 
@@ -340,6 +356,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_rental`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cleaning_service)
+  - 上限：max(H_cleaning_service)
+  - 单位：wash
+  - 基准：每参考流，按 qa_matched_records 独立核对 cleaning_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 公路车辆运输车交付服务 (`delivery_service`)
 
@@ -380,6 +404,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_rental`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_service)
+  - 上限：max(H_repair_service)
+  - 单位：repair
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 卡车轮胎 (`tyre`)
 
@@ -506,6 +538,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_rental`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_air)
+  - 上限：max(H_r134a_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：使用者实际运行及供应方移送 (`p_use`)
 
@@ -532,6 +572,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_use`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel)
+  - 上限：max(H_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 车用汽油 (`petrol`)
 
@@ -552,6 +600,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_use`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_petrol)
+  - 上限：max(H_petrol)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 petrol
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 压缩天然气 (`cng`)
 
@@ -572,6 +628,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_use`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cng)
+  - 上限：max(H_cng)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cng
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 液化天然气 (`lng`)
 
@@ -592,6 +656,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_use`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lng)
+  - 上限：max(H_lng)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 lng
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氢燃料 (`hydrogen`)
 
@@ -612,6 +684,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_use`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hydrogen)
+  - 上限：max(H_hydrogen)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 hydrogen
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 尾气处理用尿素水溶液 (`urea`)
 
@@ -642,7 +722,7 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 
 仅按该交换的实际过程边界及互斥记账所有者记录。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 / MJ
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式：前景记录 (`foreground_record`)
@@ -652,6 +732,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_use`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_vehicle_electricity)
+  - 上限：max(H_vehicle_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 vehicle_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -676,6 +764,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_use`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_co2)
+  - 上限：max(H_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 甲烷，排入空气 (`ch4`)
 
@@ -696,6 +792,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_use`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ch4)
+  - 上限：max(H_ch4)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ch4
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 一氧化二氮，排入空气 (`n2o`)
 
@@ -716,6 +820,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_use`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_n2o)
+  - 上限：max(H_n2o)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 n2o
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 一氧化碳，排入空气 (`co`)
 
@@ -736,10 +848,18 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_use`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_co)
+  - 上限：max(H_co)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 co
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氮氧化物，排入空气 (`nox`)
 
-必须执行的数量推导：条件性实测或建模运行的实际直接排放质量；应用 elementary_once，不做供应商展开。碳核算仅使用氧化成 CO2 的碳。
+必须执行的数量推导：条件性实测或建模运行的实际直接排放质量；应用 elementary_once，不做供应商展开。碳核算仅使用氧化成 CO2 的碳。 本行以 kg NO2 当量计，仅采用一种报告路径。
 
 原始采集及归一化条件：每参考流
 
@@ -756,6 +876,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_use`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_nox)
+  - 上限：max(H_nox)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 nox
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 尾气颗粒物，排入空气 (`pm`)
 
@@ -776,6 +904,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_use`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pm)
+  - 上限：max(H_pm)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pm
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 轮胎磨损颗粒，排入空气 (`tyre_wear`)
 
@@ -796,6 +932,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_use`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tyre_wear)
+  - 上限：max(H_tyre_wear)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 tyre_wear
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 制动磨损颗粒，排入空气 (`brake_wear`)
 
@@ -816,6 +960,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_use`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_brake_wear)
+  - 上限：max(H_brake_wear)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 brake_wear
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：废物外运及所拥有的处理 (`p_treatment`)
 
@@ -842,6 +994,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_wastewater)
+  - 上限：max(H_treat_wastewater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废发动机润滑油再精炼 (`treat_oil`)
 
@@ -862,6 +1022,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_oil)
+  - 上限：max(H_treat_oil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_oil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废旧卡车轮胎机械制粒 (`treat_tyre`)
 
@@ -882,6 +1050,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_tyre)
+  - 上限：max(H_treat_tyre)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_tyre
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 回收 R134a 高温热销毁 (`treat_refrigerant`)
 
@@ -902,6 +1078,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_refrigerant)
+  - 上限：max(H_treat_refrigerant)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_refrigerant
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废镍锰钴锂离子动力电池包机械预处理及湿法冶金回收 (`treat_battery`)
 
@@ -922,6 +1106,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_battery)
+  - 上限：max(H_treat_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废载货汽车去污染及机械拆解 (`treat_lorry`)
 
@@ -942,6 +1134,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_lorry)
+  - 上限：max(H_treat_lorry)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_lorry
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废道路货运牵引车去污染及机械拆解 (`treat_tractor`)
 
@@ -962,6 +1162,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_tractor)
+  - 上限：max(H_treat_tractor)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_tractor
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废半挂车去污染及机械拆解 (`treat_trailer`)
 
@@ -982,6 +1190,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_trailer)
+  - 上限：max(H_treat_trailer)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_trailer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废厢式货运车去污染及机械拆解 (`treat_van`)
 
@@ -1002,6 +1218,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_van)
+  - 上限：max(H_treat_van)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_van
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废货运多用途机动车去污染及机械拆解 (`treat_utility`)
 
@@ -1022,6 +1246,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_utility)
+  - 上限：max(H_treat_utility)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_utility
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃未用 R134a 高温热销毁 (`treat_unused_refrigerant`)
 
@@ -1042,6 +1274,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_unused_refrigerant)
+  - 上限：max(H_treat_unused_refrigerant)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_unused_refrigerant
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含油车辆清洗污泥高温危险废物焚烧 (`treat_wash_sludge`)
 
@@ -1062,6 +1302,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_wash_sludge)
+  - 上限：max(H_treat_wash_sludge)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_wash_sludge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -1086,6 +1334,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_wastewater)
+  - 上限：max(H_waste_wastewater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废发动机润滑油 (`waste_oil`)
 
@@ -1106,6 +1362,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_oil)
+  - 上限：max(H_waste_oil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_oil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废旧卡车轮胎 (`waste_tyre`)
 
@@ -1126,6 +1390,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_tyre)
+  - 上限：max(H_waste_tyre)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_tyre
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 待处理回收 R134a (`waste_refrigerant`)
 
@@ -1146,6 +1418,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_refrigerant)
+  - 上限：max(H_waste_refrigerant)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_refrigerant
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废镍锰钴锂离子动力电池包 (`waste_battery`)
 
@@ -1166,6 +1446,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_battery)
+  - 上限：max(H_waste_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废载货汽车 (`waste_lorry`)
 
@@ -1186,6 +1474,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_lorry)
+  - 上限：max(H_waste_lorry)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_lorry
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废道路货运牵引车 (`waste_tractor`)
 
@@ -1206,6 +1502,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_tractor)
+  - 上限：max(H_waste_tractor)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_tractor
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废半挂车 (`waste_trailer`)
 
@@ -1226,6 +1530,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_trailer)
+  - 上限：max(H_waste_trailer)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_trailer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废厢式货运车 (`waste_van`)
 
@@ -1246,6 +1558,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_van)
+  - 上限：max(H_waste_van)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_van
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废货运多用途机动车 (`waste_utility`)
 
@@ -1266,6 +1586,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_utility)
+  - 上限：max(H_waste_utility)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_utility
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃未用 R134a (`waste_unused_refrigerant`)
 
@@ -1286,6 +1614,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_unused_refrigerant)
+  - 上限：max(H_waste_unused_refrigerant)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_unused_refrigerant
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含油车辆清洗污泥 (`waste_wash_sludge`)
 
@@ -1306,6 +1642,14 @@ ec-vehicle-lca-2020 支持车辆阶段图及规模功能区分，不支持租期
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_treatment`
 - 来源：`ec-vehicle-lca-2020`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_wash_sludge)
+  - 上限：max(H_waste_wash_sludge)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_wash_sludge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 处理卡片为条件性具体路线，不是可互换的技术选择器。NMC 电池卡仅适用于有据的该化学体系及电池包边界；其他锂电化学体系、铅酸电池及实际替代的油、轮胎、废水、车辆路线需新增具体卡片或披露缺口，但不缩小租赁类别。整车拆解应记录电池包、流体及轮胎是否仍包含于供应商整车质量和范围；移除并另有处理归属时，应从原范围扣去相应组件并各展开一次。供应商须闭合质量平衡至回收产品、排放、处理残余及实际下游残余处理。未内含的污泥、油、电解液、烟气净化残余或其他实际残余需独立化学或实物具体卡片及处理收据，不能假定首道处理使残余消失。供应商内含残余处理不再记账。
 
@@ -1329,7 +1673,7 @@ capital_phase 使用原生数量，绝不对环境向量求逆。N0>0 为实测�
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_fleet | p_fleet | 资本品 | 原始资产及阶段能力台账 | 资产标识；原始原生 N0 及单位；供应商 R 及向量范围；寿命起点；阶段标识；全部既往原生 B 记账；剩余无量纲份额；冻结剩余能力；原始经过时间或实测磨损；闲置、停用及其他受益方；报废 | 核对采购、序列及配置记录与原始供应商数据集及有日期的能力修订审批；先采集原始驱动区间再求份额。 交付前必须执行的推导及核对：capital_phase；保留原始原生 N0 及供应商分母；按终身责任核对报废残余，不能仅归报废当期Q 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | item; h; km; kg | 逐事件及完整报告窗口 | 完整窗口、期初期末存量及相关资产寿命阶段 | 车队及资本品提供 | 每参考流 | 序列台账；供应商边界；阶段核对；有限能力证据 |
 | cp_rental | p_rental | 租赁及维护 | 合同可用性及维护记录 | 参考对象标识；部件标识；UTC 起止；时区；停用；验收就绪；窗口；取消；维持的保留；电表；化学品及水数量；清洗及维修事件；轮胎及润滑油批次；R134a 的U、E、R期初接收期末；配对转移标识；带液设备转入转出；子批质量及既往记账状态；分列空气和非排放损失及废弃；责任；共享原始驱动 | 合并同对象区间并核对交付、归还及维护日志；采集电表及存货批次；核查供应商清洗、维修范围；可归属时取得用户取还车出行证据。 交付前必须执行的推导及核对：reference_hours；stock_lots；refrigerant_ledger；仅对共享原生量应用 shared_pool 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | s; asset*h; Item(s); MJ; kg; item; wash; repair; vehicle*km | 逐事件及完整报告窗口 | 完整窗口、期初期末存量及相关资产寿命阶段 | 租赁可用性及维护 | 每参考流 | 合同；交接状态；停用证据；校准；存货记账历史；收据 |
-| cp_use | p_use | 运行 | 匹配车辆的实际能源及使用记录 | 车辆及部件标识；使用者或供应方责任；里程起止；旅程目的；距离；实载载荷；空载区间；冷藏小时；充电表；燃料期初、接收、退回、期末；损失；燃烧量；记账历史；排放方法；氧化碳；CH4、CO 及其他碳；捕集 | 将用户燃料、电表及车联网记录匹配同一车辆窗口；分列交付、归还、调位、客户驾驶及冷藏；不可得时采用单独标识且有据的情景并披露缺口。 交付前必须执行的推导及核对：usage_dimensions；stock_lots；carbon_balance；elementary_once；不重复供应方与使用者归属 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | km; t; t*km; h; kg; MJ | 逐事件及完整报告窗口 | 完整窗口、期初期末存量及相关资产寿命阶段 | 使用者实际运行及供应方移送 | 每参考流 | 里程核对；载荷记录；能源收据；因子推导及碳平衡 |
+| cp_use | p_use | 运行 | 匹配车辆的实际能源及使用记录 | 车辆及部件标识；使用者或供应方责任；里程起止；旅程目的；距离；实载载荷；空载区间；冷藏小时；充电表；燃料期初、接收、退回、期末；损失；燃烧量；记账历史；排放方法；氧化碳；CH4、CO 及其他碳；捕集 分批燃料碳源与碳含量、各来源氧化及捕集量、净排放测量边界、净排放中化石份额及依据。 NO、NO2 的分项质量或 NOx 汇总量、原始报告基准、单位、覆盖区间及换算证据。 | 将用户燃料、电表及车联网记录匹配同一车辆窗口；分列交付、归还、调位、客户驾驶及冷藏；不可得时采用单独标识且有据的情景并披露缺口。 交付前必须执行的推导及核对：usage_dimensions；stock_lots；carbon_balance；elementary_once；不重复供应方与使用者归属 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 按来源核对各股净排放与同边界总量。 NOx 按 NO2 当量质量报告。仅对相同边界的 NO 和 NO2，千克 NO2 当量 = 千克 NO × 46/30 + 千克 NO2；若原始 NOx 以氮质量给出，则乘 46/14。比值来自名义摩尔质量。已按 NO2 当量报告的量直接采用，排除 N2O。 | km; t; t*km; h; kg; MJ | 逐事件及完整报告窗口 | 完整窗口、期初期末存量及相关资产寿命阶段 | 使用者实际运行及供应方移送 | 每参考流 | 里程核对；载荷记录；能源收据；因子推导及碳平衡 |
 | cp_treatment | p_treatment | 废物及处理 | 分废物流外运及处理记录 | 废物流及资产标识；结果时间范围；终身义务标识及受益方驱动；既往预测及实际记账；化学体系；具体处理路线；供应商残余及后续处理边界；产生量；期初储存；实测外运；期末储存；实际处理量；处理日期及路线；供应商 R；接收及处理收据；情景替换标识；已内含处理 | 分别称量外运、产生及处理；核对转运、接收及处理单据，每批指定一个下游展开所有者。 交付前必须执行的推导及核对：waste_ledger；lifecycle_horizon；supplier_reference 仅用于所拥有的实际处理或独立替换情景 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | kg | 逐事件及完整报告窗口 | 完整窗口、期初期末存量及相关资产寿命阶段 | 废物外运及所拥有的处理 | 每参考流 | 称重单；联单；处理证明；归属及范围矩阵 |
 
 ### 计算规则
@@ -1341,12 +1685,13 @@ capital_phase 使用原生数量，绝不对环境向量求逆。N0>0 为实测�
 | capital_phase | asset_lorry; asset_tractor; asset_trailer; asset_van; asset_utility; asset_depot; asset_charger; asset_computer | N0>0 为原始原生数量；共同冻结 r_p=1−sum 既往 B/N0 及正且有限的 C_p，0<=r_p<=1。B_j=N0*r_p*d_j/C_p；全部原始 d_j 有限非负且 sum d_j<=C_p。新阶段 r_next=r_p−sum 当前阶段 B_j/N0，同时冻结 C_next。B_j 仅经 supplier_reference 展开一次；不对 V 求逆也不将 I 返作 B。 | cp_fleet; 原始原生 N0; 阶段份额; 原始驱动; 能力 | B 原始资产等价量 | ghg-product-2011; ec-vehicle-lca-2020 |
 | stock_lots | wash_water; wash_sodium_carbonate; tyre; lubricant; diesel; petrol; cng; lng; hydrogen; urea; replacement_nmc_pack | 期初+接收=使用+不可逆未使用损失+未使用退回+期末+转出−转入（同一边界配对）。供给 B 仅记此前未记账子批的消耗或不可逆损失质量；已记账期初批及内部转移保留历史而非新制造。净接收扣除未使用退回仅一次，不再抵扣。燃烧量不含泄漏、废物及期末存量。 | cp_rental; cp_use; 子批质量; 既往记账 | B 原生供给; 独立燃烧质量 | ghg-product-2011; ec-vehicle-lca-2020 |
 | refrigerant_ledger | r134a_supply; r134a_air; waste_refrigerant; treat_refrigerant; waste_unused_refrigerant; treat_unused_refrigerant | 使用三个质量边界：U 未用外部库存、E 在用设备、R 回收储存。U期初+外部接收+配对U转入=U期末+U向E充注+未用退回+配对U转出+U空气排放+U非排放不可逆损失或废弃。E期初+直接外部充注+U向E充注+R向E充注+带液设备转入=E期末+E向R回收+E空气排放+E非排放处置+带液设备转出。R期初+E向R回收+外部回收物接收+配对R转入=R期末+R向E充注+R实际外运+配对R转出+R空气排放+R非排放损失。内部配对携带子批身份及既往上游记账，不是新制造或空气排放。供给 B 仅记可归属且此前未记账子批的直接充注、消耗或不可逆损失及废弃，包括未用损失；部分未用存货保持未记账，未用退回只扣一次。此前已记账的回收物不是新原生供给。实际外购再生处理须有另行限定范围的具体卡片。空气排放仅按证据取 U、E、R 三者之和；非排放外运进入 waste_ledger，实际处理与待处理分列。无法解释的残余是缺口，不能推定排放。 | cp_rental; U E R 子批台账; 既往记账; 配对转移; 空气及处置证据 | B 外部供给; 直接排放 kg | ghg-product-2011; ec-vehicle-lca-2020 |
-| carbon_balance | diesel; petrol; cng; lng; urea; co2; ch4; co | 实际氧化成 CO2 的碳给出 CO2_before_capture=kgC_CO2*44/12；独立核对燃料碳至 CO2、CH4、CO、其他碳、残余及捕集。捕集若以 kgC 表达，先乘44/12再扣 kgCO2；实测净尾气不再次扣捕集。完全氧化需证据，不得默默同时添加其他含碳尾气。 | cp_use; 实际氧化碳; 实测尾气; 捕集 | 按物质区分直接排放 kg | ghg-product-2011; ec-vehicle-lca-2020 |
+| carbon_balance | diesel; petrol; cng; lng; urea; co2; ch4; co | 实际氧化成 CO2 的碳给出 CO2_before_capture=kgC_CO2*44/12；独立核对燃料碳至 CO2、CH4、CO、其他碳、残余及捕集。捕集若以 kgC 表达，先乘44/12再扣 kgCO2；实测净尾气不再次扣捕集。完全氧化需证据，不得默默同时添加其他含碳尾气。 化石 CO2 行仅接收化石源净排放。按来源核算实际氧化为 CO2 的化石碳，折算后仅扣一次同源捕集量。实测量或因子已限定化石净排放时直接采用。对混合净烟气，以净 CO2 总质量乘有证据的净排放化石份额（0 至 1），生物源另列。不得直接套用燃料混配比、再次扣除捕集或重复分配。 | cp_use; 实际氧化碳; 实测尾气; 捕集 | 按物质区分直接排放 kg | ghg-product-2011; ec-vehicle-lca-2020 |
 | waste_ledger | waste_wastewater; treat_wastewater; waste_oil; treat_oil; waste_tyre; treat_tyre; waste_refrigerant; treat_refrigerant; waste_battery; treat_battery; waste_lorry; treat_lorry; waste_tractor; treat_tractor; waste_trailer; treat_trailer; waste_van; treat_van; waste_utility; treat_utility; waste_unused_refrigerant; treat_unused_refrigerant; waste_wash_sludge; treat_wash_sludge | 同一废物边界：产生量=外运+期末储存−期初储存−转入+转出。实测外运为主，不再以该平衡再次调整。T_actual 来自处理证明而非外运。待处理质量保留明确缺口或情景；lifecycle_horizon 归属终身义务责任。实际替换对应情景，不与之叠加。 | cp_treatment; 外运; 储存; 处理 | 外运台账; 实际处理 B | ghg-product-2011; ec-vehicle-lca-2020 |
 | supplier_reference | asset_lorry; asset_tractor; asset_trailer; asset_van; asset_utility; asset_depot; asset_charger; asset_computer; depot_electricity; wash_water; wash_sodium_carbonate; cleaning_service; delivery_service; repair_service; tyre; lubricant; r134a_supply; diesel; petrol; cng; lng; hydrogen; urea; vehicle_electricity; treat_wastewater; treat_oil; treat_tyre; treat_refrigerant; treat_battery; treat_lorry; treat_tractor; treat_trailer; treat_van; treat_utility; treat_unused_refrigerant; treat_wash_sludge; replacement_nmc_pack | 换算及互斥归属后 I_i=(B_i/R_i)*V_i/Q；R_i>0、有限且与 B_i 单位相容，V_i 为原始 R_i 的供应向量。完整资产向量保留原始完整资产规模。不再归一化或重复份额。 | 原生 B; 供应商 R; 供应商 V; Q | 每份申明服务单元（1 asset*h）的最终向量 I_i | ghg-product-2011; ec-vehicle-lca-2020 |
 | elementary_once | co2; ch4; n2o; co; nox; pm; tyre_wear; brake_wear; r134a_air | I_e=E_e/Q，其中直接基本流质量 E_e 已归属一次；不得附加产品供应商展开。 | cp_rental; cp_use; 归属 E; Q | 归一化直接基本流 I_e | ghg-product-2011; ec-vehicle-lca-2020 |
 | inventory_sum | 所有清单行 | I_total = 互斥外购产品展开之和+所拥有实际处理展开之和+直接 E/Q 之和+继承的已展开归一化向量。每个继承向量保留参考及窗口映射，不再供应商展开；仅尚未归一化时归一化一次。排除参考产出；废物外运台账不是第二次处理展开；待处理情景保留标识且可被替换。仅汇总一个申明时间范围；已完成或前瞻全生命周期总量须满足 lifecycle_horizon 完整性，实际报废在各匹配 Q 之前归属终身受益方，不能仅归报废窗口。 | cp_fleet; cp_rental; cp_use; cp_treatment; I_i; I_e; 继承向量 | 每份申明服务单元（1 asset*h）的 I_total | ghg-product-2011; ec-vehicle-lca-2020 |
 | lifecycle_horizon | 所有清单行 | 观测期间、已完成全寿命和前瞻全寿命结果保持区分。终身报废或更换义务原生量 T，采用冻结终身责任 w_j=d_life,j/D_life，D_life 为全部互斥实际或有据预测受益方、闲置及失败驱动之和，D_life>0 且有限、0<=w_j<=1、sum w_j=1；B_j=T*w_j。终身驱动及处理台账保留全部既往阶段记账，不再应用制造份额。本规则仅产出原生 B_j 及匹配受益方 Q_j 映射；仅 supplier_reference 执行一次 B_j/R*V/Q_j 并产出向量。本规则不产出向量，也不重新应用制造份额。期间结果仅纳入目标窗口受益方份额；既往窗口受益方通过版本化核对，不能借用当前 Q。不自动仅归给报废当期 Q。当前无产出的责任保持未归一化义务台账，直至有据匹配受益方。预测与随后实际共用同一义务标识：用实际替换并重述既往预测记账，或以版本化实际减预测差额校正并核对终身受益方；不能两者叠加。完整生命周期要求全部重要义务有支持且最终残余责任关闭。 | cp_fleet; cp_rental; cp_treatment; 时间范围; 终身驱动; 义务标识; 既往实际及预测记账 | 各时间范围原生 B 及 Q 映射 | ghg-product-2011; ec-vehicle-lca-2020 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 以下为合成检查，并非观测值：重叠 [0,3 h)、[2,5 h) 扣停用[3,3.5 h)，H=4.5 asset*h、Q=4.5 Item(s)。90 MJ 共享池原始目标18、其他27、闲置15 h，B=27 MJ，即6 MJ/Item(s)。资本 N0=3 item，既往 B=0.9 item，r=0.7；冻结 C=18+12+30=60 h，目标 B=0.63、其他0.42 item。新 r=0.7−(0.63+0.42)/3=0.35，C_next=8+6+6=20 h，目标 B=0.42 item。供应商 R=2 item、V=100环境单位、Q=4.5 Item(s)，最终 I=(0.42/2)*100/4.5=4.6667单位/Item(s)，仅一次。不对向量求逆。制冷剂U未记账期初10+接收4=充注6+空气损失0.25+非排放溢失0.75+废弃0.5+未用退回1+期末5.5 kg；新供给 B=7.5 kg，而非14。E已记账期初8+U充注6+R充注2=期末12+回收3+空气1 kg。R已记账期初4+回收3=充注2+处理外运1+期末4 kg；回收充注2不是新制造。空气总1.25、非排放未用处置1.25及回收外运1分别保留。终身实际报废 T=24 kg，原始受益方驱动12、18、闲置6 h，权重1/3、1/2、1/6，B=8、12、4 kg。首受益方 Q=2 Item(s)、R=4 kg、V=20单位，I=20单位/Item(s)，不能把24 kg仅除报废当期Q。预测 T=21 时份额7、10.5、3.5 kg；实际应替换它，或同义务标识仅校正差额1、1.5、0.5 kg。实测废物外运7 kg，产生8及库存增加1，外运仍7；实际处理5，剩2待处理。
 
@@ -1364,6 +1709,10 @@ capital_phase 使用原生数量，绝不对环境向量求逆。N0>0 为实测�
 ## 9. 校验规则
 
 拒绝 Q 未知或非正、区间或组合重复、参考分层不兼容、实际流未识别、责任缺失、驱动负或无界、供应商阶段重复、碳、制冷剂或存货不平衡、无依据零值或截断的数据包。记录已执行、跳过及未决发现；有限检查器 manual_review 不是方法批准。核查双语解析章节及字段，不能仅比标识。每个 cp_* 引用必须解析至所属过程的协议。
+
+缺少化石来源证据时将化石 CO2 数量标为未解决，不得把未分源总量全部记为化石排放。
+
+拒绝将 NOx 总量与同一排放的分项相加。物种组成或质量口径不明且无法换算时保留缺口。
 
 ## 10. 发布数据集画像
 

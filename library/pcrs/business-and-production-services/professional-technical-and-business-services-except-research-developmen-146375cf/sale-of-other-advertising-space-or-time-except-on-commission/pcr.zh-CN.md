@@ -113,6 +113,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_contract_electricity`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_contract_electricity)
+  - 上限：max(H_contract_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 contract_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式计算机（`desktop_manufacture`）
 
@@ -141,7 +149,7 @@ sync_with: pcr.en-US.md
 
 - 选定流: 其他广告空间/时间直接销售服务包
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345`; 物品数量单位组 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
-- 数量规则: 1 件
+- 数量规则: 1 Item(s)
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准: 每参考流
@@ -149,6 +157,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_package`
 - 来源: `un-cpc-3-2025`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：实际展示及组件维护（`display`）
 
@@ -172,6 +188,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_display_electricity`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_display_electricity)
+  - 上限：max(H_display_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 display_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### LED背光液晶显示器（`lcd_manufacture`）
 
@@ -227,6 +251,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_lightguide_waste`
 - 来源: `jrc-displays-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lightguide_waste)
+  - 上限：max(H_lightguide_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 lightguide_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃LED背光液晶显示器（`display_waste`）
 
@@ -244,6 +276,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_display_waste`
 - 来源: `jrc-displays-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_display_waste)
+  - 上限：max(H_display_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 display_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：有限内部后续服务（`followup`）
 
@@ -267,6 +307,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_followup_electricity`
 - 来源: `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_electricity)
+  - 上限：max(H_followup_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：已完成显示器拆解（`treatment`）
 
@@ -330,6 +378,7 @@ sync_with: pcr.en-US.md
 | stock_balance | lightguide_input | 期初+接收=有效装入+过程损坏+不可逆未用损失+期末+对外转移，按同一基准纳入成对实际调整；区分已结算/原生/携带制造。 | 期初; 接收; 有效装入; 损坏; 未用损失; 期末; 转移; 阶段历史 | 库存闭合及可展开制造 | ghg-product-2011 |
 | waste_custody | lightguide_waste,display_waste,display_dismantling | 现场期末=现场期初+产生-发运+A_onsite；在途期末=在途期初+发运-接收+A_transit；运营方期末=运营方期初+接收-完成+A_operator。G=产生及F=实际完成处理，均须有独立事件证据。每次移动采用有限非负实测兼容质量m；按关联对来源保管隔室取I_c=-1、目的保管隔室取+1、其他保管隔室取0，该调整贡献为A_c=I_c*m。基础发运/接收与调整是分段的互斥表示：在唯一原始ID/父ID/分段ID键下成对关联分录入账一次，不得跨分类或实际版本重复或复用分段。实际事件按时间排序，每个事件后核验现场/在途/运营方中间余额非负，发出和到达分别记录；保留未匹配在途。实测外部边界穿越须单独记录目的地/去向证据或明确未知去向缺口；未知不能当作平衡调整。仅有移动不能产生制造、新G、空气排放或实际F。接收不得代替所选处理完成证据。保留原始产生ID及正Q与兼容的实际已完成投入供应方S。 | 原始产生ID; 原始Q; 期初; 产生; 发运; 接收; 完成; 有符号成对调整; 版本键; 实测m; 来源/目的关联; 互斥分段键/分类; 按时间排序的事件时刻; 外部边界证据 | 分开的保管量及已完成投入量 | ghg-product-2011; jrc-displays-2020 |
 | followup_settlement | followup_electricity | 保留实际增量、待履行余量及原始批次ID/Q；仅在实际新增作业完成时通过唯一结算键移除匹配的剩余预测；执行用电/资产仍保留自身资源记录。 | 事件ID; 原始批次ID; 原始Q; 实际增量; 待履行; 预测版本; 资源协议; 结算键 | 一次性实际资源贡献及待履行范围 | ghg-product-2011; itu-l1410-2024 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

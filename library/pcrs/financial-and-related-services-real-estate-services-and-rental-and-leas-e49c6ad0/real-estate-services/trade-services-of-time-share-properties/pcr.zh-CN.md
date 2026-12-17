@@ -111,7 +111,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_property
 - 来源: ghg-product-2011, rics-wlc-2024
@@ -131,10 +131,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_works
 - 来源: ghg-product-2011, rics-wlc-2024
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ts_repaint)
+  - 上限：max(H_ts_repaint)
+  - 单位：m2
+  - 基准：每参考流，按 qa_matched_records 独立核对 ts_repaint
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 物业电力 (`ts_electricity`)
 
@@ -145,16 +153,24 @@ sync_with: pcr.en-US.md
 
 物业电表供给持有期或明确建模履约期运营。cp_operation 区分实际区间及全部受益方。
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导交换数量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_operation
 - 来源: ghg-product-2011, rics-wlc-2024
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ts_electricity)
+  - 上限：max(H_ts_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 ts_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 物业用水 (`ts_water`)
 
@@ -171,10 +187,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_operation
 - 来源: ghg-product-2011, rics-wlc-2024
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ts_water)
+  - 上限：max(H_ts_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 ts_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性外购区域供热 (`ts_heat`)
 
@@ -191,10 +215,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_operation
 - 来源: ghg-product-2011, rics-wlc-2024
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ts_heat)
+  - 上限：max(H_ts_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 ts_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -221,10 +253,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_operation
 - 来源: ghg-product-2011, rics-wlc-2024
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ts_wastewater)
+  - 上限：max(H_ts_wastewater)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 ts_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -249,10 +289,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_capital
 - 来源: ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tr_computer)
+  - 上限：max(H_tr_computer)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 tr_computer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 交易办公电力 (`tr_electricity`)
 
@@ -263,16 +311,24 @@ sync_with: pcr.en-US.md
 
 卖方交易办公室用电与住宿物业电表分开。cp_trade 核对实际办公供电及群组归属。
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导交换数量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_trade
 - 来源: ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tr_electricity)
+  - 上限：max(H_tr_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 tr_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 办公复印纸 (`tr_paper`)
 
@@ -289,7 +345,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_paper
 - 来源: ghg-product-2011
@@ -309,7 +365,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_trade
 - 来源: ghg-product-2011
@@ -329,7 +385,7 @@ CPU 供应未捆绑存储时，单独购入的块存储保存交易数据。cp_t
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_trade
 - 来源: ghg-product-2011
@@ -349,7 +405,7 @@ CPU 供应未捆绑存储时，单独购入的块存储保存交易数据。cp_t
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_trade
 - 来源: ghg-product-2011
@@ -377,10 +433,18 @@ CPU 供应未捆绑存储时，单独购入的块存储保存交易数据。cp_t
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_transfer
 - 来源: ghg-product-2011
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -399,10 +463,18 @@ CPU 供应未捆绑存储时，单独购入的块存储保存交易数据。cp_t
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准：每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: cp_waste
 - 来源: ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tr_wastepaper)
+  - 上限：max(H_tr_wastepaper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 tr_wastepaper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -445,6 +517,7 @@ CPU 供应未捆绑存储时，单独购入的块存储保存交易数据。cp_t
 | c_direct | b_occurrence 新增的直接基本行 | 每个新增具体基本流卡须链接协议，采集原始量及单位、物质、环境区室、时间戳、场址、直接或已归属标记，以及共享时全部受益方驱动。原生 e=raw*factor 仅换算一次；直接或已归属时 e_attr=e，否则 e_attr=e*d_target/D_all，驱动有限非负且 D_all>0。c_final 仅将 e_attr 除 Q 一次，不用供应方 R 或供应展开。责任键须排除供应方或继承向量已含分量。 | raw; factor; stage; d_target; D_all; Q; owner_registry | 带单位及环境区室的已归属原生基本量 e_attr | ghg-product-2011 |
 | c_final | 所有清单行 | Q>0 时每参考实际最终清单 I_actual=sum_P[(B_p/Q)/R_p*V_p]+sum_W[(W_treat_w/Q)/R_w*V_w]+sum_E[e_attr/Q]+sum_H[J_cohort/Q]+sum_Href[J_ref]。P 为未覆盖原生产品投入，W 为有证据实际本边界负责处理，E 为有声明环境区室和单位的直接实测基本量，H 为已展开群组向量，Href 已在准确相同输出参考上。各集合组件阶段事件键互斥且唯一记账责任方。继承来源参考量到 J_cohort 的缩放须在求和前记录一次，不能改称原生 B 或再次展开组件。参考输出、实体外运废物及待处理不是基本排放。未来待处理 I_scenario 按事件单独标记，后续实际替换场景而不相加。Q 未知或零阻断所有归一化分支。 | B_p; R_p; V_p; W_treat_w; R_w; V_w; e_attr; J_cohort; J_ref; Q; owner_registry | 类型明确的实际最终清单 I_actual 及另列 I_scenario 和待处理范围 | ghg-product-2011, rics-wlc-2024 |
 | c_remaining | ts_building; tr_computer | 互斥剩余阶段路径：期初冻结 L_p=1-sum(阶段前份额) 及有证据有限 D_p>0。互斥实际 d_pj=integral(capacity*dt_seconds)/3600，gamma_pj=L_p*d_pj/D_p；B_j=N0*gamma_pj。阶段每笔记账保持 L_p、D_p 不变，要求 d 有限非负且累计 sum(d)<=D_p。关闭时 L_next=L_p-sum(全部实际阶段 gamma)，含闲置；随后才以 L_next 冻结修订 D_next。退役在阶段关闭后计最终剩余量。绝对未记账 f 为互斥旁路，不能再乘 gamma。时域缺失阻断剩余路径并保留存量。 | N0; phase_id; L_p; D_p; capacity; dt_seconds; d_pj; prior_postings; current_postings; revised_horizon_evidence; cp_property; cp_capital | 原生阶段 B 及守恒期初、已记账、剩余存量 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 以上方程是作者依所述原则建立的核算控制，来源未规定这些分时度假专用方程或经验默认值。非单位合成示例仅查验量纲及守恒：Q=4，共享原始电力125 kWh，目标驱动6 h、全部15 h，则 N=450 MJ、B=180 MJ、q_ref=45 MJ/权利包。某原始1200 m2 载体的整体建筑向量为 V0、R=1 Item(s)；整体份额0.03 得到原生 B=0.03 Item(s) 等价物，I=(0.03/4)/1*V0=0.0075*V0/权利包。若供应方提供每 R_m2=2 m2 的 V_m2，先 V0=(1200/2)*V_m2=600*V_m2；换算必须用原始1200，不得用已归属36 m2。某资产既往份额0.30，本阶段0.12，则剩余0.58；退役计0.58，不是0.70。预留2 vCPU 共5400秒，即使流量为零仍为3 vCPU-h；两个互斥的3夜可拆分子单元须与父单元实体入住容量核对，不能额外再产生父项输出。
 

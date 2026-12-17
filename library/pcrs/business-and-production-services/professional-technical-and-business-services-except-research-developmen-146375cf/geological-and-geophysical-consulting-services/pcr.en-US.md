@@ -109,6 +109,14 @@ Allocate metered interpretation/computing, lighting and ventilation electricity 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_analysis_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_analysis_power)
+  - Upper: max(H_analysis_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for analysis_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Portable laptop computer (`laptop_draw`)
 
@@ -139,6 +147,14 @@ Only an actual purchased 83412 seismic survey package with declared area, depth,
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_subsurface_service`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_subsurface_service)
+  - Upper: max(H_subsurface_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for subsurface_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -162,6 +178,14 @@ Actual field-instrument charging electricity, excluding generator electricity al
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_field_power)
+  - Upper: max(H_field_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for field_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Portable GNSS survey receiver (`receiver_draw`)
 
@@ -192,6 +216,14 @@ Actual consumed diesel in consultant-controlled field vehicle; include combustio
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_diesel`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -213,6 +245,14 @@ Measured CO2 or carbon-balanced CO2 with documented fossil carbon input, unburne
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fossil_co2`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fossil_co2)
+  - Upper: max(H_fossil_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fossil_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrogen dioxide, to air (`no2`)
 
@@ -268,6 +308,14 @@ Actual externally supplied deionized water used for dilution/rinsing; onsite pur
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_di_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_di_water)
+  - Upper: max(H_di_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for di_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### High-density polyethylene sample bottle (`hdpe_bottle`)
 
@@ -302,6 +350,14 @@ Gross generated waste solution including water and dissolved mineral constituent
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acid_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_acid_waste)
+  - Upper: max(H_acid_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for acid_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Untreated mineral sample residue (`mineral_residue`)
 
@@ -317,6 +373,14 @@ Only the actual mineral sample residue designated or discarded as waste is this 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mineral_residue`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_mineral_residue)
+  - Upper: max(H_mineral_residue)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for mineral_residue
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Waste and finite-obligation settlement (`settlement`)
 
@@ -338,6 +402,14 @@ Only completed-input kg of the evidenced operator batch: receipt preparation, co
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_neutralization`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_neutralization)
+  - Upper: max(H_neutralization)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for neutralization
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -406,6 +478,7 @@ The detailed conservation, route and settlement rules here are authored candidat
 | `calc_asset` | assets | Apply a_assets after validating every operand and original history. Native draws alone may call compatible manufacturing suppliers; carried draw is posted directly once and its physical asset movement is nonexpandable. | N0; R; C; d; V; history | draw and conserved remaining state | ghg-product-2011 |
 | `calc_waste` | laboratory waste | Use one compatible gross-mixture or component basis per balance. Gross solution input plus transferred mineral equals retained/returned product, stored/generated waste and evidenced emissions/loss, with unresolved fate shown separately. Do not infer all loss is air or assign a CO2 formula to non-CO2 species. | solution/sample ledgers; waste components; actual fate evidence | compartment reconciliation and explicit gaps | ghg-product-2011 |
 | `calc_events` | follow-up and treatment | Version each pending/actual scope, link original cohort/Q and actual resource rows, distinguish receipt from completion, replace matched scenario or post one delta; no addition of both full forecast and actual. | event versions; original Q; resource protocols; completion | once-only settled inventory with pending scope | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

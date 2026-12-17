@@ -108,15 +108,23 @@ sync_with: pcr.en-US.md
 
 仅在实际发生时纳入的一个精确交换；身份或发生证据缺失须明确保留。
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_access_energy`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_access_electricity)
+  - 上限：max(H_access_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 access_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含配套服务的零售场所占用服务 (`rented_premises`)
 
@@ -133,9 +141,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_access_assets`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_rented_premises)
+  - 上限：max(H_rented_premises)
+  - 单位：m2 h
+  - 基准：每参考流，按 qa_matched_records 独立核对 rented_premises
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 零售建筑施工 (`retail_building`)
 
@@ -152,7 +168,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_access_assets`
 
@@ -172,7 +188,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_access_assets`
 
@@ -196,7 +212,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_access`
 
@@ -222,7 +238,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_medium`
 
@@ -242,7 +258,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_medium`
 
@@ -262,7 +278,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_medium`
 
@@ -282,7 +298,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_medium`
 
@@ -302,7 +318,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_medium`
 
@@ -322,7 +338,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_medium`
 
@@ -342,7 +358,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_medium`
 
@@ -362,7 +378,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_medium`
 
@@ -381,9 +397,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_medium`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_purchased_subhire)
+  - 上限：max(H_purchased_subhire)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 purchased_subhire
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：周转与养护 (`p_circulation`)
 
@@ -407,7 +431,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_circulation`
 
@@ -426,9 +450,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_circulation`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_clean_water)
+  - 上限：max(H_clean_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 clean_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 异丙醇 (`clean_isopropanol`)
 
@@ -445,9 +477,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_circulation`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_clean_isopropanol)
+  - 上限：max(H_clean_isopropanol)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 clean_isopropanol
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### VHS录像带专业清洁服务 (`specialist_tape_care`)
 
@@ -465,10 +505,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_circulation`
 - 来源: `loc-av-care`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_specialist_tape_care)
+  - 上限：max(H_specialist_tape_care)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 specialist_tape_care
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 视频及游戏媒介公路货运服务 (`loaded_freight`)
 
@@ -485,7 +533,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_circulation`
 
@@ -504,7 +552,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_circulation`
 
@@ -527,7 +575,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_circulation`
 
@@ -546,15 +594,23 @@ sync_with: pcr.en-US.md
 
 仅在实际发生时纳入的一个精确交换；身份或发生证据缺失须明确保留。
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_digital_energy`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_digital_electricity)
+  - 上限：max(H_digital_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 digital_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 机架式服务器制造 (`server_asset`)
 
@@ -572,7 +628,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_digital_assets`
 
@@ -591,10 +647,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_digital`
 - 来源: `gsf-sci-110`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hosting_reserved)
+  - 上限：max(H_hosting_reserved)
+  - 单位：vCPU h
+  - 基准：每参考流，按 qa_matched_records 独立核对 hosting_reserved
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 预留数字存储托管服务 (`storage_reserved`)
 
@@ -611,7 +675,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_digital`
 - 来源: `gsf-sci-110`
@@ -631,7 +695,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_digital`
 - 来源: `gsf-sci-110`
@@ -651,15 +715,23 @@ sync_with: pcr.en-US.md
 
 仅在实际发生时纳入的一个精确交换；身份或发生证据缺失须明确保留。
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_use_energy`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_use_electricity)
+  - 上限：max(H_use_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 use_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 液晶电视制造 (`tv_asset`)
 
@@ -677,7 +749,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_use_assets`
 
@@ -697,7 +769,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_use_assets`
 
@@ -717,7 +789,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_use_assets`
 
@@ -737,7 +809,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_use_assets`
 
@@ -756,9 +828,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_use_travel`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_participant_travel)
+  - 上限：max(H_participant_travel)
+  - 单位：passenger km
+  - 基准：每参考流，按 qa_matched_records 独立核对 participant_travel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：退役与处理保管 (`p_retirement`)
 
@@ -781,9 +861,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_retirement`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_optical)
+  - 上限：max(H_treat_optical)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_optical
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### VHS录像带废物受控焚烧处理 (`treat_tape`)
 
@@ -800,9 +888,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_retirement`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_tape)
+  - 上限：max(H_treat_tape)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_tape
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### ROM游戏卡带拆解回收处理 (`treat_cartridge`)
 
@@ -819,9 +915,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_retirement`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_cartridge)
+  - 上限：max(H_treat_cartridge)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_cartridge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚丙烯光盘保护盒机械回收处理 (`treat_case`)
 
@@ -838,9 +942,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_retirement`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_case)
+  - 上限：max(H_treat_case)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_case
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 异丙醇清洁残液蒸馏回收处理 (`treat_solvent`)
 
@@ -857,9 +969,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_retirement`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_solvent)
+  - 上限：max(H_treat_solvent)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_solvent
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 光盘水性清洁废水生物处理 (`treat_water`)
 
@@ -876,9 +996,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_retirement`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_water)
+  - 上限：max(H_treat_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -899,9 +1027,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_retirement`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_optical)
+  - 上限：max(H_waste_optical)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_optical
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役VHS录像带 (`waste_tape`)
 
@@ -918,9 +1054,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_retirement`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_tape)
+  - 上限：max(H_waste_tape)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_tape
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役ROM游戏卡带 (`waste_cartridge`)
 
@@ -937,9 +1081,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_retirement`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_cartridge)
+  - 上限：max(H_waste_cartridge)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_cartridge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃聚丙烯光盘保护盒 (`waste_case`)
 
@@ -956,9 +1108,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_retirement`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_case)
+  - 上限：max(H_waste_case)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_case
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 收集的异丙醇清洁残液 (`waste_solvent`)
 
@@ -975,9 +1135,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_retirement`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_solvent)
+  - 上限：max(H_waste_solvent)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_solvent
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 收集的光盘水性清洁废水 (`wastewater`)
 
@@ -994,9 +1162,17 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型: 过程输出（`process_output`）
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_retirement`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastewater)
+  - 上限：max(H_wastewater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -1052,6 +1228,7 @@ capital_phase为本PCR制定的原生量会计规则，不是来源给出的经�
 | waste_custody | 全部废物输出卡 | 以称量的废物派运W_out为首要保管量；按W_gen+W_open=W_out+W_close+其他有证据转移核对，不得对W_out重复调整。实际处理T_done另有证据，可不同于派运量。下列卡片是条件性的作者候选技术，不是已核实可用路线：须匹配实际媒介组成、含水率、接收要求、回收切分及供应商残余物。仅一个责任方展开处理；供应商已包含电力、回收残渣及最终处置不得再次追加。未覆盖残余物须增加具体卡片及去向证据。待处理量为明确缺口或标记情景，获得实际证据后替换。不得自动计回收抵扣、假设焚烧或默认填埋。副本遗失不能证明其向空气排放或已知处置。 | W_gen; W_open; W_out; W_close; 其他转移; T_done; cp_retirement | W ledger |  |
 | obligation_basis | treat_optical, treat_tape, treat_cartridge, treat_case | 仅耐用资产退役：原始义务：B_T=T0*d_T/C_T，使用原始全寿命责任容量并保留全部过去过账。剩余义务：仅以匹配剩余基准采用B_T=T_remaining*d_remaining/C_T_remaining。须具备覆盖全部受益方/闲置的有限非负驱动、正容量及原始量>=过去+当前过账；阶段变更保留历史守恒。实际处理或维护替换同批次情景或过账有版本差额；不得将未来T全部倾入当前Q。当期清洁残液/废水及其周期性运行情景采用operational_treatment，绝不使用此容量分配。 | 原始或剩余T; 匹配原始或剩余责任容量; 过去过账; 目标驱动; 实际/情景批次ID; cp_retirement | B_T |  |
 | operational_treatment | treat_solvent, treat_water | 运行清洁处理采用operational_treatment，不采用capital_phase或耐用资产全寿命容量。对每个产生活动/批次g保留产生期及匹配参考Q_g、归属状态、已过账处理及情景版本。已归属当期运行量直接采用原生B_g=T_done,g；真实共享处理池仅依完整且兼容量纲的因果分母分配一次，此后跳过再次分摊。当期Q仅承担当期产生责任。以前期间储存废物仍关联原产生活动及Q_g：实际处理通过有版本原生量/向量差额在原产生期研究中替换既有情景，或作为单独披露的前期修正，不得作为新增负担除以当期Q。若此前未过账处理，应披露原义务缺失并修订原批次；当期派运不能转移责任。前瞻周期性清洁情景采用匹配的预计产生活动及Q_g，不能借用媒介/保护盒寿命C_T。物理上未处理余额保留待处理状态；处理证据缺失不能证明完成。 | 按产生批次T_done; 产生期; Q_g; 归属状态; 共享池驱动; 既往数量/向量过账; 情景片段; cp_retirement | B_g及有版本修正 |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

@@ -103,9 +103,9 @@ sync_with: pcr.en-US.md
 
 ###### 固定互联网业务开通电力 (`provisioning_electricity`)
 
-仅实际低压供电适用；采用无重叠电表/设备记录，含活跃、待机及可归属设施损耗；calc_energy。
+仅实际低压供电适用；采用无重叠电表/设备记录，含活跃、待机及可归属设施损耗；calc_energy。 此 UUID 仅适用于中国（CN）低于 1 kV 的电网平均终端供电，发电、输配电及已含损耗只计一次。其他地区或供电组合保留本行实测用电量，另配相符的供应流，未核实时身份留空。
 
-- 选定流：电力，交流电（低压，<1千伏终端供电） `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：按关联采集协议及第8节适用本行规则确定每参考流年度归属数量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -115,6 +115,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_provisioning_electricity)
+  - 上限：max(H_provisioning_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 provisioning_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 互联网接入供应商订户开通服务器 (`provisioning_server`)
 
@@ -166,9 +174,9 @@ sync_with: pcr.en-US.md
 
 ###### 固定接入网电力 (`access_electricity`)
 
-仅实际低压供电适用；采用无重叠电表/设备记录，含活跃、待机及可归属设施损耗；calc_energy。
+仅实际低压供电适用；采用无重叠电表/设备记录，含活跃、待机及可归属设施损耗；calc_energy。 此 UUID 仅适用于中国（CN）低于 1 kV 的电网平均终端供电，发电、输配电及已含损耗只计一次。其他地区或供电组合保留本行实测用电量，另配相符的供应流，未核实时身份留空。
 
-- 选定流：电力，交流电（低压，<1千伏终端供电） `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：按关联采集协议及第8节适用本行规则确定每参考流年度归属数量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -178,6 +186,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_access_electricity)
+  - 上限：max(H_access_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 access_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 双绞铜通信电缆 (`dsl_copper`)
 
@@ -379,9 +395,9 @@ sync_with: pcr.en-US.md
 
 ###### 固定互联网客户设备电力 (`cpe_electricity`)
 
-仅实际低压供电适用；采用无重叠电表/设备记录，含活跃、待机及可归属设施损耗；calc_energy。
+仅实际低压供电适用；采用无重叠电表/设备记录，含活跃、待机及可归属设施损耗；calc_energy。 此 UUID 仅适用于中国（CN）低于 1 kV 的电网平均终端供电，发电、输配电及已含损耗只计一次。其他地区或供电组合保留本行实测用电量，另配相符的供应流，未核实时身份留空。
 
-- 选定流：电力，交流电（低压，<1千伏终端供电） `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：按关联采集协议及第8节适用本行规则确定每参考流年度归属数量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -391,6 +407,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cpe_electricity)
+  - 上限：max(H_cpe_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 cpe_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### DSL客户调制解调器 (`dsl_modem`)
 
@@ -466,6 +490,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_satellite_cpe)
+  - 上限：max(H_satellite_cpe)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 satellite_cpe
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定宽带客户路由器 (`home_router`)
 
@@ -496,6 +528,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_customer_ethernet)
+  - 上限：max(H_customer_ethernet)
+  - 单位：m
+  - 基准：每参考流，按 qa_matched_records 独立核对 customer_ethernet
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 便携式电脑互联网接收终端 (`customer_laptop`)
 
@@ -589,6 +629,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_suppliers`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_purchased_satellite)
+  - 上限：max(H_purchased_satellite)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 purchased_satellite
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 互联网转接容量预留业务 (`transit_reservation`)
 
@@ -619,6 +667,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_suppliers`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_transit_traffic)
+  - 上限：max(H_transit_traffic)
+  - 单位：GB
+  - 基准：每参考流，按 qa_matched_records 独立核对 transit_traffic
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -640,9 +696,9 @@ sync_with: pcr.en-US.md
 
 ###### 固定互联网核心网电力 (`core_electricity`)
 
-仅实际低压供电适用；采用无重叠电表/设备记录，含活跃、待机及可归属设施损耗；calc_energy。
+仅实际低压供电适用；采用无重叠电表/设备记录，含活跃、待机及可归属设施损耗；calc_energy。 此 UUID 仅适用于中国（CN）低于 1 kV 的电网平均终端供电，发电、输配电及已含损耗只计一次。其他地区或供电组合保留本行实测用电量，另配相符的供应流，未核实时身份留空。
 
-- 选定流：电力，交流电（低压，<1千伏终端供电） `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：按关联采集协议及第8节适用本行规则确定每参考流年度归属数量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -652,6 +708,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_core_electricity)
+  - 上限：max(H_core_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 core_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 互联网边缘核心路由器 (`core_router`)
 
@@ -733,9 +797,9 @@ sync_with: pcr.en-US.md
 
 ###### 固定卫星互联网网关电力 (`gateway_electricity`)
 
-仅实际低压供电适用；采用无重叠电表/设备记录，含活跃、待机及可归属设施损耗；calc_energy。
+仅实际低压供电适用；采用无重叠电表/设备记录，含活跃、待机及可归属设施损耗；calc_energy。 此 UUID 仅适用于中国（CN）低于 1 kV 的电网平均终端供电，发电、输配电及已含损耗只计一次。其他地区或供电组合保留本行实测用电量，另配相符的供应流，未核实时身份留空。
 
-- 选定流：电力，交流电（低压，<1千伏终端供电） `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：按关联采集协议及第8节适用本行规则确定每参考流年度归属数量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -745,6 +809,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_gateway_electricity)
+  - 上限：max(H_gateway_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 gateway_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定卫星网关天线 (`gateway_antenna`)
 
@@ -775,6 +847,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_gateway_modem)
+  - 上限：max(H_gateway_modem)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 gateway_modem
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定宽带通信航天器 (`spacecraft`)
 
@@ -790,6 +870,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spacecraft)
+  - 上限：max(H_spacecraft)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 spacecraft
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 轨道载荷交付业务 (`orbital_launch`)
 
@@ -820,6 +908,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_space`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_space_retirement)
+  - 上限：max(H_space_retirement)
+  - 单位：event
+  - 基准：每参考流，按 qa_matched_records 独立核对 space_retirement
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -841,9 +937,9 @@ sync_with: pcr.en-US.md
 
 ###### 互联网供应商组合业务处理电力 (`bundle_electricity`)
 
-仅实际低压供电适用；采用无重叠电表/设备记录，含活跃、待机及可归属设施损耗；calc_energy。
+仅实际低压供电适用；采用无重叠电表/设备记录，含活跃、待机及可归属设施损耗；calc_energy。 此 UUID 仅适用于中国（CN）低于 1 kV 的电网平均终端供电，发电、输配电及已含损耗只计一次。其他地区或供电组合保留本行实测用电量，另配相符的供应流，未核实时身份留空。
 
-- 选定流：电力，交流电（低压，<1千伏终端供电） `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：按关联采集协议及第8节适用本行规则确定每参考流年度归属数量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -853,6 +949,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_bundle_electricity)
+  - 上限：max(H_bundle_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 bundle_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 互联网供应商电子邮箱服务器 (`mail_server`)
 
@@ -913,6 +1017,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_security_appliance)
+  - 上限：max(H_security_appliance)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 security_appliance
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 托管互联网供应商电子邮箱业务 (`hosted_email`)
 
@@ -928,6 +1040,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_bundle_supply`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hosted_email)
+  - 上限：max(H_hosted_email)
+  - 单位：mailbox-month
+  - 基准：每参考流，按 qa_matched_records 独立核对 hosted_email
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 托管客户网页存储业务 (`hosted_webspace`)
 
@@ -1039,7 +1159,7 @@ sync_with: pcr.en-US.md
 
 ###### 柴油 (`backup_diesel`)
 
-仅按库存平衡确定的实际柴油发电机消耗，不仅燃料采购；calc_maintenance。
+仅适用于柴油备用发电站点。按 calc_maintenance 核对库存变动和已记负担，供应行计入实际发电机进料与燃前损失。燃烧核算只采用实测或经核对的实际进料。
 
 - 选定流：柴油
 - 流属性/单位：质量 / kg
@@ -1051,6 +1171,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却系统补充水 (`cooling_water`)
 
@@ -1066,6 +1194,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷（R134a）制冷剂 (`r134a_input`)
 
@@ -1104,6 +1240,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`epa-refrigerant-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_product_return)
+  - 上限：max(H_r134a_product_return)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_product_return
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -1121,6 +1265,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送外部回收的废R134a制冷剂 (`r134a_waste`)
 
@@ -1136,6 +1288,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`epa-refrigerant-2020`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_waste)
+  - 上限：max(H_r134a_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃互联网接入供应商订户开通服务器 (`waste_provisioning_server`)
 
@@ -1151,6 +1311,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_provisioning_server)
+  - 上限：max(H_waste_provisioning_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_provisioning_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃双绞铜通信电缆 (`waste_dsl_copper`)
 
@@ -1166,6 +1334,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_dsl_copper)
+  - 上限：max(H_waste_dsl_copper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_dsl_copper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃数字用户线接入复用器 (`waste_dslam`)
 
@@ -1181,6 +1357,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_dslam)
+  - 上限：max(H_waste_dslam)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_dslam
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃同轴通信电缆 (`waste_coax_cable`)
 
@@ -1196,6 +1380,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_coax_cable)
+  - 上限：max(H_waste_coax_cable)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_coax_cable
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃电缆调制解调器终接系统 (`waste_cmts`)
 
@@ -1211,6 +1403,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_cmts)
+  - 上限：max(H_waste_cmts)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_cmts
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃HFC光接入节点 (`waste_hfc_node`)
 
@@ -1226,6 +1426,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_hfc_node)
+  - 上限：max(H_waste_hfc_node)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_hfc_node
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃同轴电缆网络射频放大器 (`waste_coax_amplifier`)
 
@@ -1241,6 +1449,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_coax_amplifier)
+  - 上限：max(H_waste_coax_amplifier)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_coax_amplifier
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃光纤接入电缆 (`waste_access_fibre`)
 
@@ -1256,6 +1472,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_access_fibre)
+  - 上限：max(H_waste_access_fibre)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_access_fibre
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃光线路终端 (`waste_olt`)
 
@@ -1271,6 +1495,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_olt)
+  - 上限：max(H_waste_olt)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_olt
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃无源光分路器 (`waste_optical_splitter`)
 
@@ -1286,6 +1518,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_optical_splitter)
+  - 上限：max(H_waste_optical_splitter)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_optical_splitter
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃固定无线接入基站 (`waste_fixed_radio_base`)
 
@@ -1301,6 +1541,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_fixed_radio_base)
+  - 上限：max(H_waste_fixed_radio_base)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_fixed_radio_base
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃固定无线接入扇区天线 (`waste_fixed_radio_antenna`)
 
@@ -1316,6 +1564,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_fixed_radio_antenna)
+  - 上限：max(H_waste_fixed_radio_antenna)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_fixed_radio_antenna
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃以太网接入交换机 (`waste_ethernet_access_switch`)
 
@@ -1331,6 +1587,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_ethernet_access_switch)
+  - 上限：max(H_waste_ethernet_access_switch)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_ethernet_access_switch
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃DSL客户调制解调器 (`waste_dsl_modem`)
 
@@ -1346,6 +1610,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_dsl_modem)
+  - 上限：max(H_waste_dsl_modem)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_dsl_modem
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃DOCSIS电缆调制解调器 (`waste_cable_modem`)
 
@@ -1361,6 +1633,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_cable_modem)
+  - 上限：max(H_waste_cable_modem)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_cable_modem
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃光网络终端 (`waste_ont`)
 
@@ -1376,6 +1656,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_ont)
+  - 上限：max(H_waste_ont)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_ont
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃固定无线订户终端 (`waste_fixed_radio_terminal`)
 
@@ -1391,6 +1679,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_fixed_radio_terminal)
+  - 上限：max(H_waste_fixed_radio_terminal)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_fixed_radio_terminal
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃固定卫星宽带客户终端 (`waste_satellite_cpe`)
 
@@ -1406,6 +1702,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_satellite_cpe)
+  - 上限：max(H_waste_satellite_cpe)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_satellite_cpe
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃固定宽带客户路由器 (`waste_home_router`)
 
@@ -1421,6 +1725,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_home_router)
+  - 上限：max(H_waste_home_router)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_home_router
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃客户以太网电缆 (`waste_customer_ethernet`)
 
@@ -1436,6 +1748,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_customer_ethernet)
+  - 上限：max(H_waste_customer_ethernet)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_customer_ethernet
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃便携式电脑互联网接收终端 (`waste_customer_laptop`)
 
@@ -1451,6 +1771,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_customer_laptop)
+  - 上限：max(H_waste_customer_laptop)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_customer_laptop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃智能手机固定互联网接收终端 (`waste_customer_smartphone`)
 
@@ -1466,6 +1794,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_customer_smartphone)
+  - 上限：max(H_waste_customer_smartphone)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_customer_smartphone
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃互联网边缘核心路由器 (`waste_core_router`)
 
@@ -1481,6 +1817,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_core_router)
+  - 上限：max(H_waste_core_router)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_core_router
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃宽带网络网关服务器 (`waste_bng_server`)
 
@@ -1496,6 +1840,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_bng_server)
+  - 上限：max(H_waste_bng_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_bng_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃互联网供应商DNS缓存服务器 (`waste_dns_server`)
 
@@ -1511,6 +1863,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_dns_server)
+  - 上限：max(H_waste_dns_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_dns_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃光纤回传电缆 (`waste_core_fibre`)
 
@@ -1526,6 +1886,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_core_fibre)
+  - 上限：max(H_waste_core_fibre)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_core_fibre
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃固定卫星网关天线 (`waste_gateway_antenna`)
 
@@ -1541,6 +1909,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_gateway_antenna)
+  - 上限：max(H_waste_gateway_antenna)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_gateway_antenna
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃固定卫星网关调制解调器 (`waste_gateway_modem`)
 
@@ -1556,6 +1932,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_gateway_modem)
+  - 上限：max(H_waste_gateway_modem)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_gateway_modem
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃互联网供应商电子邮箱服务器 (`waste_mail_server`)
 
@@ -1571,6 +1955,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_mail_server)
+  - 上限：max(H_waste_mail_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_mail_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃互联网供应商客户网页托管服务器 (`waste_webspace_server`)
 
@@ -1586,6 +1978,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_webspace_server)
+  - 上限：max(H_waste_webspace_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_webspace_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃互联网供应商组合聊天服务器 (`waste_chat_server`)
 
@@ -1601,6 +2001,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_chat_server)
+  - 上限：max(H_waste_chat_server)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_chat_server
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃互联网供应商网络安全设备 (`waste_security_appliance`)
 
@@ -1616,6 +2024,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_security_appliance)
+  - 上限：max(H_waste_security_appliance)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_security_appliance
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定网络结构废钢 (`waste_station_steel`)
 
@@ -1631,6 +2047,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_station_steel)
+  - 上限：max(H_waste_station_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_station_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定网络基础混凝土废料 (`waste_station_concrete`)
 
@@ -1646,6 +2070,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_station_concrete)
+  - 上限：max(H_waste_station_concrete)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_station_concrete
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废铅酸蓄电池 (`waste_backup_battery`)
 
@@ -1661,6 +2093,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_retirement`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_backup_battery)
+  - 上限：max(H_waste_backup_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_backup_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1678,6 +2118,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_vapour)
+  - 上限：max(H_water_vapour)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_vapour
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 液态水，排入空气 (`water_drift`)
 
@@ -1693,6 +2141,14 @@ sync_with: pcr.en-US.md
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_drift)
+  - 上限：max(H_water_drift)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_drift
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷（R134a），排入空气 (`r134a_leak`)
 
@@ -1722,6 +2178,14 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fossil_co2)
+  - 上限：max(H_fossil_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 fossil_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -1744,7 +2208,7 @@ sync_with: pcr.en-US.md
 | `cp_suppliers` | supplier_network | 接入/转接/空间预留及流量 | 合同、供应商原始清单及结算 | 供应商/网段/端点；原生小时/GB及容量等级；实际预留UTC区间；流量协议层/上/下行；完整/基线/变量范围；硬件/能耗/制冷/发射/退役覆盖；重叠/份额 | 核对实际合同单位、预留零使用期间及供应商原始生命周期。账单不是生命周期清单；原生带宽时长单位须另有原子卡及证据，不任意换算 | h; GB | 预留/流量事件、月度 | 完整声明观测年度、已披露代表性抽样 | 全部选定连接/路线及实际自有/供应商资源 | 每参考流 | 原始日志、单位定义、校准、供应商范围、核对及缺口台账 |
 | `cp_bundle_supply` | bundled_services | 托管邮箱/存储/计算 | 原生供应商合同及活动/生命周期记录 | 供应商/地域/资源；实际原生邮箱月/GB月/实例小时；账户/存储/虚拟处理器/内存等级；实际月份/部分月约定；预留/使用；所含服务器/存储/网络/运营商/能耗/制冷/制造/退役；份额 | 核实供应商原生单位及日历包条件，保留闲置/零使用基线。完整托管包替换内含本地/供应商计算/能耗/资本；混合阶段/资源须互斥。不虚构存储GB转流量或金额转容量 | mailbox-month; GB-month; instance-h | 逐预留/月/使用记录 | 完整声明观测年度、已披露代表性抽样 | 全部选定连接/路线及实际自有/供应商资源 | 每参考流 | 原始日志、单位定义、校准、供应商范围、核对及缺口台账 |
 | `cp_space` | owned_space_link | 自有发射及轨道退役 | 任务、发射及退役计划 | 航天器/载荷/任务；实际交付千克/轨道；共乘发射分配依据；寿命；日历观测交集；退役事件/推进/处置范围；实测/建模状态；份额 | 采用实际任务/供应商文件；排除完整供应商包已含空间阶段。追溯明确情景不确定性及实际寿命终结路径，不假定市政处理或零排放 | kg; event; calendar time | 逐任务/计划变化 | 完整声明观测年度、已披露代表性抽样 | 全部选定连接/路线及实际自有/供应商资源 | 每参考流 | 原始日志、单位定义、校准、供应商范围、核对及缺口台账 |
-| `cp_maintenance` | utilities_retirement | 观测年度备用燃料及燃烧 | 发电机计量、燃料/烟气记录 | 发电机/站点；观测日期；柴油期初/收入/期末/转出；碳/氧化证据；实测烟气质量；业务份额 | 核对真实观测年度发电机库存/计量及碳证据；年度使用阶段燃料不再次乘资产T/L | kg | 逐事件及年度平衡 | 完整声明观测年度 | 实际发电机站点 | 每参考流 | 燃料平衡、校准计量及碳/烟气证据 |
+| `cp_maintenance` | utilities_retirement | 观测年度备用燃料及燃烧 | 发电机计量、燃料/烟气记录 | 发电机/站点；观测日期；柴油期初/收入/期末/转出；碳/氧化证据；实测烟气质量；业务份额 分批燃料碳源与碳含量、各来源氧化及捕集量、净排放测量边界、净排放中化石份额及依据。 各燃料批次期初期末、外部收发、燃烧设备进料表、燃前泄漏和报废的实测质量及去向、已记供应负担。 | 核对真实观测年度发电机库存/计量及碳证据；年度使用阶段燃料不再次乘资产T/L 按来源核对各股净排放与同边界总量。  逐批核对进料和燃前损失，分别归属责任服务后再归一化。 | kg | 逐事件及年度平衡 | 完整声明观测年度 | 实际发电机站点 | 每参考流 | 燃料平衡、校准计量及碳/烟气证据 |
 | `cp_retirement` | utilities_retirement | 原生单位质量桥及声明寿命终结模式 | 存量/群组台账、称重、处理计划及真实废物记录 | 资产/群组/型号/配置；原生存量/事件单位；互斥质量桥；件数及净千克/件，或实体电缆米及净千克/米，或直接原生千克，或批量净称重千克；校准/线质量证据；日期；观测年在役T及日历L；寿命终结模式；去向/回收/处理/未回收/原位份额及来源/情景；真实事件日期/质量/接收方；完整供应商阶段覆盖；业务份额 | 逐存量/事件选择一种质量桥，匹配物理配置且包装/组成仅排除一次。年度等效生命周期寿命终结保留有证据存量、T/L及未来去向情景，含未回收/原位项，不标为本年事件。保留独立日期的真实本年退役账。将真实事件用于生命周期结果前核对制造/寿命终结/群组范围，排除供应商已覆盖阶段，不相加真实及年度等效输出。未知去向是缺口，不假定回收 | kg; item; m; kg/item; kg/m; calendar time | 逐存量/事件及年度情景/群组核对 | 声明观测年度用于T/事件，另行声明寿命/情景时间范围 | 每个具体自有/已排除供应商重复的资产/群组及实际去向 | 每参考流 | 原生单位桥/校准、存量/去向证据、日期事件账、供应商排除及制造/寿命终结核对 |
 | `cp_cooling` | utilities_retirement | 水组分及化学库存平衡 | 计量、组成、充注及盘存记录 | 系统/站点；全部水入口/排污/飘水/其他出口/储量；原始立方米或溶液千克；实际温度/组成/密度千克每立方米；各有证据水分数；水组分千克；空气/液态介质及溶质；设备加钢瓶化学品期初/末库存；外部收入/预充设备带入/带出；废物/可用产品批次规格及接收方；内部回收；份额 | 定义完整设备加储存边界。实测立方米按有证据温度特定且有限正密度换为溶液千克一次，再按水千克=溶液千克×有证据有限[0,1]分数换算一次。追溯全部外部化学品转移及实际内含库存；内部回收/再充注相抵，不扣两次。未知/未闭合平衡保持待审 | kg | 逐维护/转移、月度/年度平衡 | 完整声明观测年度、已披露代表性抽样 | 全部选定连接/路线及实际自有/供应商资源 | 每参考流 | 原始日志、单位定义、校准、供应商范围、核对及缺口台账 |
 | `cp_transport` | utilities_retirement | 部署、真实年度维修及寿命终结运输 | 工单、项目/群组路线及里程/派车记录 | 行程/事件标识及日期；阶段；初始部署或真实维护/维修或回收；项目/资产/群组关联；含适用回程/动员的实际车辆公里；路线/载荷；物理项目分配键；关联存量/日历T/L；年度等效或真实事件寿命终结模式；去向/路线假设；供应商已含范围；份额 | 每个行程仅追溯至一个阶段及关联资产/群组；项目行程按有证据物理键拆分。区分资本替换部署与例行维修。保留完整初始生命周期或寿命终结情景里程再用匹配T/L因子，真实观测年度维修/事件里程不再摊销。回收路线采用声明寿命终结模式。不重复完整供应商或回程/动员 | vehicle-km | 逐行程及年度项目/群组核对 | 实际观测年度加明确识别非使用生命周期情景事件 | 各实际项目、资产/群组及业务路线 | 每参考流 | 日期路线/工单、阶段/群组关联、原生单位、分配/因子及供应商范围证据 |
@@ -1759,12 +2223,13 @@ sync_with: pcr.en-US.md
 | `calc_suppliers` | purchased_fixed_access; purchased_fixed_radio; purchased_satellite; transit_reservation; transit_traffic | 各具体投入=实际供应商原生预留实例小时或实际原生GB×一次可归属份额/D。保留端点/容量/协议层/生命周期限定。采用完整业务，或明确互斥基线小时及变量流量，不重复供应商/自有阶段。零流量保留预留基线；其他原生单位须另有卡片及证据，不任意换算GB。 | cp_suppliers; cp_service | 每参考流各供应商原生数量 | `itu-l1410-2024` |
 | `calc_bundle_supply` | hosted_email; hosted_webspace; reserved_compute | 各组合投入=该具体卡片实测实际原生邮箱月、存储GB月或指定实例小时×一次可归属份额/D。保留实际月份/部分月及容量/运行时约定和闲置基线。完整托管包替换所含自有/供应商服务器能耗/资本/冷却/网络；仅互斥组成可相加。金额、邮箱数及接入流量不是可互换原生单位。 | cp_bundle_supply; cp_service | 每参考流各原生托管数量 | `itu-l1410-2024` |
 | `calc_space` | orbital_launch; space_retirement | 每参考流年化自有发射/退役投入=有证据物理发射千克或处置事件×观测年度内在役日历时长/航天器日历寿命×一次可归属份额/D。匹配单位、载荷/任务分配及实际轨道情景。不重复采购卫星业务已含阶段，不虚构市政航天器废物。 | cp_space; cp_service | 每参考流轨道交付千克或退役事件 | `itu-l1410-2024` |
-| `calc_maintenance` | backup_diesel | 真实观测年度柴油消耗=期初库存+收入-期末库存-有凭据转出。其每参考流数量=真实年度使用阶段燃料×一次份额/D；真实年度运行不再次乘资产T/L。运输另由calc_transport_stages规定。 | cp_maintenance; cp_service | 每参考流柴油千克 | `itu-l1410-2024` |
+| `calc_maintenance` | backup_diesel | 真实观测年度柴油消耗=期初库存+收入-期末库存-有凭据转出减燃前泄漏和报废量。每参考流供应量=(归属的年度燃料进料+归属的燃前损失)/D；真实年度运行不再次乘资产T/L。运输另由calc_transport_stages规定。 各项按同一批次和质量基准互斥记录。燃烧因子仅适用于实际进入燃烧设备的燃料，按仪表核对。供应量含进料及燃前损失，已记供应负担不再计入。按实际去向另记泄漏或废物。实测排放与因子法择一。  对 backup_diesel，将归属后的进料与归属后的燃前损失相加，再除以 D 一次。燃烧基数排除燃前损失。 | cp_maintenance; cp_service | 每参考流柴油千克 | `itu-l1410-2024` |
 | `calc_retirement` | waste_provisioning_server; waste_dsl_copper; waste_dslam; waste_coax_cable; waste_cmts; waste_hfc_node; waste_coax_amplifier; waste_access_fibre; waste_olt; waste_optical_splitter; waste_fixed_radio_base; waste_fixed_radio_antenna; waste_ethernet_access_switch; waste_dsl_modem; waste_cable_modem; waste_ont; waste_fixed_radio_terminal; waste_satellite_cpe; waste_home_router; waste_customer_ethernet; waste_customer_laptop; waste_customer_smartphone; waste_core_router; waste_bng_server; waste_dns_server; waste_core_fibre; waste_gateway_antenna; waste_gateway_modem; waste_mail_server; waste_webspace_server; waste_chat_server; waste_security_appliance; waste_station_steel; waste_station_concrete; waste_backup_battery | 先仅用一种原生桥确定存量/事件净千克：实测批量净千克，或设备件数×匹配实测千克/件，或实测实体电缆米×匹配实测千克/米，或直接实测原生材料千克(含钢/混凝土/电池存量)。不相加替代桥，不替代纤芯长度/路由距离，不含包装或重复组成。年度等效生命周期模式：逐群组c及去向k，等效寿命终结千克=Σ(存量净质量_c×观测年互斥在役日历T_c/日历寿命L_c×有证据去向份额_c,k)。与年化制造采用相同存量/T/L基准，将未来处理/回收情景标为建模而非本年事件。去向份额覆盖外送废物、可用回收、未回收/原位及其他已识别结果并核对总和；仅归属于本具体废物流外送去向的份额进入本卡，并标明为建模未来去向或实测本年事件。未知/原位项不假定为已收集或无负荷。真实本年事件模式：仅使用Y内有日期实际退役千克及匹配接收方/群组；保留该独立运行账，仅在明确一致的制造/寿命终结时间核对后进入生命周期结果，否则单独披露。不相加两模式，也不因事件账为零消除生命周期寿命终结。排除供应商内含寿命终结。最后仅用一次业务份额并除以D一次。 | cp_retirement; cp_assets; cp_service | 每参考流声明寿命终结模式下各具体废物千克 | `itu-l1410-2024` |
 | `calc_cooling` | cooling_water; cooling_blowdown; water_vapour; water_drift; r134a_input; r134a_waste; r134a_product_return; r134a_leak | 液态溶液千克=实测立方米×实际温度/组成下有证据密度千克/立方米，仅一次，或直接实测千克。各水组分千克=溶液千克×有证据有限[0,1]水分数，仅一次，不假定纯度。蒸发水千克=各入口水千克之和-排污水千克-液态飘水千克-其他流出水千克(含另行确定基本流类型的直接排放)-储存水组分净增加；溶质有独立材料/污染物卡。R134a损失=期初实际设备加储存库存+全部外部收入/预充带入-期末总库存-全部外部废物/产品/退货/其他带出(含充注设备)。内部回收/再充注相抵；每个外部批次只分类一次。各独立年度交换×一次份额/D。负数/未闭合平衡保持待审，不截零或采用默认泄漏/蒸发因子；水平衡为自拟守恒，EPA支撑化学库存原则。 | cp_cooling; cp_service | 每参考流各独立水/化学交换千克 | `epa-refrigerant-2020`; `itu-l1410-2024` |
-| `calc_carbon` | fossil_co2 | 化石二氧化碳=柴油消耗×有证据化石碳分数×有证据氧化率×44/12×一次份额/D，或实测可归属烟气二氧化碳/D。44/12是自拟二氧化碳/碳名义摩尔质量守恒，不是ITU默认燃料排放因子。 | cp_maintenance; cp_service | 每参考流化石二氧化碳千克 |  |
+| `calc_carbon` | fossil_co2 | 化石二氧化碳=柴油进料千克×有证据化石碳分数×有证据氧化率×44/12×一次份额/D，或实测可归属净化石二氧化碳/D。44/12是自拟二氧化碳/碳名义摩尔质量守恒，不是ITU默认燃料排放因子。 化石 CO2 行仅接收化石源净排放。按来源核算实际氧化为 CO2 的化石碳，折算后仅扣一次同源捕集量。实测量或因子已限定化石净排放时直接采用。对混合净烟气，以净 CO2 总质量乘有证据的净排放化石份额（0 至 1），生物源另列。不得直接套用燃料混配比、再次扣除捕集或重复分配。 | cp_maintenance; cp_service | 每参考流化石二氧化碳千克 |  |
 | `calc_optional_intensity` | 可选观测流量平均值 | 观测接入GB=(经验证同接口上行字节+下行字节)/10^9，并披露计数层、包头/重试、复位及排除流量。不增加核心/转接副本或本地局域网流量。仅当同年匹配群体流量可信、在声明范围完整且有限正时：每GB平均交换=同一可归属年度交换/年度观测接入GB。报告范围及不确定性；这是含闲置基线的平均值，不是边际或通用值。流量缺失/零/不可信时，保留年度业务清单并省略每GB声明。手册固定互联网统计为较窄开放互联网子集，不是从业务清单排除实际组合/受管理活动的规则。 | cp_service; cp_suppliers | 仅可选明确标注平均值 | `itu-admin-handbook-2020`; `itu-l1410-2024` |
 | `calc_transport_stages` | maintenance_transport | 逐关联项目/资产/群组区分：(1)初始资本部署运输，按有证据物理键分配完整实际项目车辆公里，再仅乘其匹配观测年T/L；(2)有日期真实观测年度维护/维修运输，直接使用Y内实际车辆公里，不第二次乘T/L；(3)退役/回收运输，年度等效寿命终结模式采用有证据寿命情景车辆公里×T/L，或真实事件模式采用有日期Y内实际回收车辆公里且不乘T/L。寿命回收情景的收集/处理去向及路线份额仅计一次，不计两次。区分资本替换部署与维修。适用载运/回程/动员路段计一次，保留原生车辆公里及各阶段/群组标注，排除供应商内含行程，最后仅用一次业务份额并除以D一次。同一群组不并计真实及等效回收。 | cp_transport; cp_assets; cp_retirement; cp_service | 每参考流分阶段车辆公里 | `itu-l1410-2024` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 
@@ -1785,6 +2250,8 @@ sync_with: pcr.en-US.md
 | validate_accounts | 供应商/资产/公用工程/寿命终结 | 核实一次业务份额/归一、观测年资本交集、无完整/组成/供应商重复、实际客户设备及接入节点退役和匹配净质量，以及可追溯空间退役。区分水组分与溶液、飘水与蒸气、直接排放与废水转移、可用制冷剂与废物，并完整平衡化学品。负数/未闭合平衡不能通过。 | `itu-l1410-2024`; `epa-refrigerant-2020` |
 | validate_intensity | 年度与每GB声明 | 年度业务为主。每GB结果要求有限正、可信同年流量及相同群体/接口/质量/组合/生命周期范围。没有观测流量表示不作每GB声明，不是虚构零能耗。报告身份及实质阶段缺口；PCR检查不是TIDAS验证、科学审批或不匹配研究可比性的证明。 | `itu-l1410-2024`; `itu-admin-handbook-2020` |
 | validate_eol_transport | 质量、时间及运输阶段检查 | 拒绝电缆按件换算、默认单重/线质量、净称重与代理质量重复，以及供应商或总成寿命终结重复。寿命终结去向份额有限且在[0,1]内，总和含未回收/原位结果并核对；不假定全部存量是外送废物。要求声明年度等效或真实事件模式之一并具有一致制造/群组/时间覆盖；未来情景不标本年事件，零事件账不删除生命周期寿命终结。要求运输关联阶段/日期/项目，初始/生命周期阶段正确仅用一次T/L，真实Y维修/事件运输不第二次摊销，且不重复回收/回程/动员。缺证失败或明确待审。 | `itu-l1410-2024` |
+| verify_fossil_origin | fossil_co2 | 缺少化石来源证据时将化石 CO2 数量标为未解决，不得把未分源总量全部记为化石排放。 | `itu-l1410-2024` |
+| verify_fuel_draw | backup_diesel | 不得将库存差额直接当作燃烧量。核对燃料供应、设备进料和燃前损失，差额未解释时保留缺口。 | `itu-l1410-2024` |
 
 ## 10. 发布数据集画像
 

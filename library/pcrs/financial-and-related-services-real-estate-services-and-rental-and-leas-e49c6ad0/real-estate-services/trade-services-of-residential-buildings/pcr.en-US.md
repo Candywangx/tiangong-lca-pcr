@@ -207,7 +207,7 @@ Original collection and normalization context: per reference flow
 
 This alternating current exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
@@ -217,6 +217,14 @@ This alternating current exchange crosses the declared process boundary. Retain 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_holding_utilities`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_holding_electricity)
+  - Upper: max(H_holding_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for holding_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water (`holding_water`)
 
@@ -237,6 +245,14 @@ This tap water exchange crosses the declared process boundary. Retain the specif
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_holding_utilities`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_holding_water)
+  - Upper: max(H_holding_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for holding_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Residential building refurbishment service (`refurbishment_service`)
 
@@ -257,6 +273,14 @@ This residential building refurbishment service exchange crosses the declared pr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_works`
 - Sources: `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_refurbishment_service)
+  - Upper: max(H_refurbishment_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for refurbishment_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Residential property security patrol service (`security_service`)
 
@@ -327,6 +351,14 @@ This wastewater from building cleaning exchange crosses the declared process bou
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastewater)
+  - Upper: max(H_wastewater)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Concrete demolition waste (`concrete_waste`)
 
@@ -347,6 +379,14 @@ This concrete demolition waste exchange crosses the declared process boundary. R
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_waste`
 - Sources: `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_concrete_waste)
+  - Upper: max(H_concrete_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for concrete_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -425,7 +465,7 @@ Original collection and normalization context: per reference flow
 
 This alternating current exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
@@ -435,6 +475,14 @@ This alternating current exchange crosses the declared process boundary. Retain 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transaction_utilities`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_transaction_electricity)
+  - Upper: max(H_transaction_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for transaction_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Property transaction server hosting service (`cloud_service`)
 
@@ -455,6 +503,14 @@ This property transaction server hosting service exchange crosses the declared p
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transaction`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud_service)
+  - Upper: max(H_cloud_service)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passenger car travel service (`passenger_travel`)
 
@@ -495,6 +551,14 @@ This uncoated office printing paper exchange crosses the declared process bounda
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transaction`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_paper)
+  - Upper: max(H_office_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -545,6 +609,14 @@ This waste office printing paper exchange crosses the declared process boundary.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transaction_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -685,6 +757,7 @@ Collection-output contract: Amount rule states the final exchange quantity at th
 | land_time | land_occupation | B=sum(disjoint occupied plot share_m2 * occupied days_in_calendar_year / days_in_that_calendar_year); apply [start,end) and 365/366 actual year. Then n=B/Q; no extra duration or area division. | measured_plot_share; holding_intervals; calendar_year; Q; cp_property | m2-year per reference flow | rics-wlca-2024 |
 | waste_reconcile | wastewater; concrete_waste; paper_waste | opening_store+generation-dispatch=closing_store after documented corrections. Use measured dispatch for B; balance differences are investigations, not a second subtraction from dispatch. One named owner expands treatment. | opening_store; generation; dispatch; closing_store; cp_preparation_waste; cp_transaction_waste | Reconciled dispatch B and treatment ownership | ghg-product-2011 |
 | paper_consumption | office_paper | Select one usage path per lot/window. Direct U=measured document use, with no subtraction of unused returns. Stock-derived U=opening+receipts+transfer_in-unused_returns-transfer_out-closing-L, where L is separately evidenced irreversible unused damage. Reconcile opening+receipts+transfer_in=U+L+unused_returns+transfer_out+closing, all nonnegative kg; unknown residual or inconsistent direct/derived usage blocks completeness, rather than being called use. Fresh attributable B contains only unposted U+L children; posted used/damaged children transfer their conserved original vector H from the prior stock account without new supplier expansion. Preserve posted/unposted status and original vectors for unused closing, returns and transfers; unknown history is a gap. normalize_once and supplier_expand apply once only to fresh B; add attributable cohort H/Q once to the final vector. Do not credit returns twice or substitute waste dispatch/treatment for upstream manufacture. | cp_transaction; U; L; opening; receipts; transfer_in; unused_returns; transfer_out; closing; child posting state; H; Q | Fresh used/damaged child B, inherited H and conserved stock ledger | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

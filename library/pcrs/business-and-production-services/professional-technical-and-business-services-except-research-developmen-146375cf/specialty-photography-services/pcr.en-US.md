@@ -92,7 +92,7 @@ Count support does not establish service-flow identity. Declare every required q
 
 Actual capture lighting, camera charging and microscopy electricity; disjoint meter intervals, excluding supplier-included operation.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Meter end-start in kWh times 3.6; or logged W*h/1000 times 3.6; allocate cohort MJ before expansion.
 - Value mode: `calculated_value`
@@ -102,6 +102,14 @@ Actual capture lighting, camera charging and microscopy electricity; disjoint me
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_capture_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_capture_electricity)
+  - Upper: max(H_capture_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for capture_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Digital camera manufacture draw (`camera_asset`)
 
@@ -162,6 +170,14 @@ Conditional actual purchased crewed helicopter operation, departure through land
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_helicopter_support`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_helicopter_support)
+  - Upper: max(H_helicopter_support)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for helicopter_support
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased boat mission operation (`boat_support`)
 
@@ -177,6 +193,14 @@ Conditional actual purchased diesel workboat support; compatible departure-to-re
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_boat_support`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_boat_support)
+  - Upper: max(H_boat_support)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for boat_support
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Actual rail travel (`rail_travel`)
 
@@ -207,6 +231,14 @@ Conditional declared silver-halide polyester film product; no inferred silver fr
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_film_stock`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_film_stock)
+  - Upper: max(H_film_stock)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for film_stock
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -230,7 +262,7 @@ Conditional declared silver-halide polyester film product; no inferred silver fr
 
 Actual local processing, delivery and finite follow-up intervals; hosting and network outside this meter require separate supplier evidence or named gaps.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Disjoint kWh times 3.6 including cp_followup actual intervals; retain each forecast/actual version separately.
 - Value mode: `calculated_value`
@@ -240,6 +272,14 @@ Actual local processing, delivery and finite follow-up intervals; hosting and ne
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_finish_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_finish_electricity)
+  - Upper: max(H_finish_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for finish_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Workstation manufacture draw (`workstation_asset`)
 
@@ -285,6 +325,14 @@ Conditional actual potable grade for preparation/rinsing; alternate grades requi
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_water_supply`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_supply)
+  - Upper: max(H_water_supply)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_supply
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -308,6 +356,14 @@ One qualified accepted commission; raw shot count and failed attempts are not ex
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_service_output`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -325,6 +381,14 @@ Conditional measured gross liquid of actual chemistry; retained nonwaste materia
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_spent_fixer`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_fixer)
+  - Upper: max(H_spent_fixer)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_fixer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -348,6 +412,14 @@ Conditional actual operator precipitation and filtration, intake through separat
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_fixer_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fixer_treatment)
+  - Upper: max(H_fixer_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fixer_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -406,6 +478,7 @@ Cohort amounts in these cards divide by Q only in the final expansion algorithm.
 | calc_custody | spent_fixer; fixer_treatment | For each actual waste chemistry and original generating cohort ID,Q, distinguish new designation as waste, opening waste, on-site custody, dispatch, operator receipt, completed treatment and pending obligation. Per period O_close=O_open+G-dispatch+A_o; T_close=T_open+dispatch-receipt+A_t; P_close=P_open+receipt-completed+A_p. Signed adjustments require source,destination,direction,time,parent AND segment IDs and exclusive base-versus-adjustment classification; paired internal debits/credits cancel. Verify each intermediate compartment is nonnegative; unknown fate is explicit. Returns/transfers/opening waste create no new generation/manufacture/treatment. Actual completion replaces only its matched scenario scope/version or posts an evidenced delta once; never retain the matched forecast as well. Final completion needs no redispatch of already received material. Match supplier S to completed gross input and the actual technology; no generic recovery credits. Actual old-waste treatment retains historical generating ID,Q, never current asset-lifetime fractions. | O_open; T_open; P_open; G; dispatch; receipt; completed; A_o; A_t; A_p; original generating ID and Q; settlement key and version | O_close; T_close; P_close; completed input kg | `ghg-product-2011` |
 | calc_expand | all eligible input rows | B=(sum(q_native_j/S_j*E_supplier_j)+B_direct+B_carried+B_prior)/Q; validate and allocate cohort amounts first; supplier calls only for eligible inputs; vectors added componentwise. | q_native_j; S_j; E_supplier_j; B_direct; B_carried; B_prior; Q | vector per one qualified commission | `ghg-product-2011` |
 | calc_event | cp_followup | A finite contractual correction, retrieval or support duty remains with its original commission cohort ID,Q and deadline. cp_followup is a nonexchange event register, not a purchased session. Record versions, completed and pending scopes, matched forecast, actual intervals, performing resource protocols and unique settlement key. Actual internal hardware, electricity, hosting and network must be present, genuinely absent with evidence, already included with an exclusive link, finalized/zero-remaining with conserved history, or a named gap. No new equipment purchase does not imply no hardware. Register actual resource draw in its performing process; replace only matching incremental completion once, preserving earlier actuals. Any remainder is an explicit bounded scenario with resources and uncertainty, not an asset lifetime waste fraction. | original cohort ID and Q; deadline; incremental completion; matched forecast and version; performing resource protocols; unique settlement key | completed and pending resource contributions without overlap | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Synthetic arithmetic and responsibility challenges
 
