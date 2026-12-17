@@ -392,7 +392,7 @@ sync_with: pcr.en-US.md
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | eligible_hours | member_service | H = 固定会员类别及权益组合内无重叠合格会员经过时段的小时合计；H > 0；归一化产出 = 1 h | cp_members | h | ghg-product-2011 |
-| class_normalization | 除归一化 member_service 外全部清单行 | 每项具体交换 i 的周期类别归属量除以 H；保留原生分子单位及每个参考流基准 | 实际数量；类别份额；H；对应协议 | 每个参考流的原生交换单位 | ghg-product-2011 |
+| class_normalization | 除归一化 member_service 外全部清单行 | 每项具体交换 i 的周期类别归属量除以 H；保留原生分子单位及每个参考流基准 | 实际数量; 类别份额; H; 对应协议 | 每个参考流的原生交换单位 | ghg-product-2011 |
 | water_delivery | tap_water | 同一兼容实测体积基准：sum_s G_s + S0 = sum_j D_j + L + S1，各实际外部来源 G_s 计一次，D_j 含全部用户及外送其他管网一次，S0/S1 为实际配送存量，L 为有证实际损失而非规定比例。内部移动抵消，追踪选定厂门来源及原库存负担至实际交付类别、损失责任及全部用户剩余跨期。期末库存保留后续责任，期初库存保留原始负担不重新生产。选定来源类别厂门等价归属量 g_class 不自动等于该场址 D 或总 G。仅本已核身份：归属 kg = g_class / (0.001 m3/kg)；匹配质量参考供应者以正 R_kg 用归属 kg/R_kg，或已核兼容体积参考供应者用 g_class/R_m3。除以 H 一次，投入已归一后不再除。实际未含配送阶段补一次，仅排证实已包阶段；缺来源库存损失用户阶段及参考兼容证据均为研究缺口，不假定 G=D 或默认损失 | cp_utilities; H | 每个参考流厂门等价 m3 及匹配供应倍率 | |
 | cloud_computing_time | cloud_compute | 每个实际不重叠实例配置分段 i，以 c_i 为实际分配 vCPU 数、t_i 为实测经过秒数：计算 Q = sum_i(c_i × t_i / 3600) vCPU-hour；并发实例各实际分段一次。遥测已给 vCPU-hour 则直接用，不再乘 c_i；给实例小时则各分段仅乘实际 c_i 一次。匹配指标可用利用率基准和配置，不设通用利用率性能转换。Q 归类后除以 H 一次；供应展开须同 vCPU-hour 配置阶段基准的正原生 R，或有证兼容桥接，未知留缺口，已归一投入不再归一 | cp_digital; H | 每个参考流的计算 vCPU-hour | |
 | electricity_conversion | office_electricity | MJ = 实测 kWh × 3.6，然后应用类别份额并除以 H；供应者连接不得再转换一次 | cp_utilities; H | 每个参考流的 MJ | ghg-product-2011 |

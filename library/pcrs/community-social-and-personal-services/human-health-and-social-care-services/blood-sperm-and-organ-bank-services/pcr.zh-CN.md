@@ -44,7 +44,7 @@ sync_with: pcr.en-US.md
 | 参考流属性 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | 参考单位 | Item(s) |
-| 必需限定信息 | 任务标识及功能、规模、结果和验收；匿名供体/样本/分池拆分谱系及供受体匹配标识；样本类型、原生数量单位/质量、容器、处理检验范围；真实开始截止交接、保存相态和温控责任；库存及样本单位时间；废弃/过期/拒收/无匹配/备用；所有提供方阶段和运输责任、原生供应商R；地点期间、数量状态和寿命分配历史。 |
+| 必需限定信息 | 任务标识及功能、规模、结果和验收; 匿名供体/样本/分池拆分谱系及供受体匹配标识; 样本类型、原生数量单位/质量; 容器、处理检验范围; 真实开始截止交接; 保存相态和温控责任; 库存及样本单位时间; 废弃/过期/拒收/无匹配/备用; 所有提供方阶段和运输责任、原生供应商R; 地点期间; 数量状态和寿命分配历史。 |
 
 构建前景数据包时，必需限定信息须在元数据、过程说明或参考流备注中声明。功能不同的任务即使同用Item(s)也不可直接比较或平均。
 
@@ -351,7 +351,7 @@ sync_with: pcr.en-US.md
 - 归一化基准: 每参考流
 - 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
-- 采集协议: `cp_bank`
+- 采集协议: `cp_bank_support`
 - 来源: `ghg-product-2011`; `who-blood-2002`; `who-semen-2021`
 
 ###### 编目管理计算机工作站（`workstation`）
@@ -366,12 +366,12 @@ sync_with: pcr.en-US.md
 - 归一化基准: 每参考流
 - 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
-- 采集协议: `cp_assets`
+- 采集协议: `cp_assets_support`
 - 来源: `ghg-product-2011`; `un-cpc-2025`
 
 ###### 托管样本记录数据存储服务（`digital_storage`）
 
-仅实际托管样本编目和追溯记录的保留服务；记录供应商字节惯例、存储期间、所含副本及阶段边界。实际计算、网络传输、语音和本地设备分别记录。
+仅实际托管样本编目和追溯记录的保留服务；记录供应商字节惯例、存储期间、所含副本及阶段边界。实际计算、网络传输、语音和本地设备分别记录。清单采用十进制GB，按 calc_digital 单列供应商原生量。
 
 - 选定流: 托管样本记录数据存储服务
 - 流属性/单位: 数据量时间 / GB h
@@ -411,7 +411,7 @@ sync_with: pcr.en-US.md
 - 归一化基准: 每参考流
 - 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
-- 采集协议: `cp_materials`
+- 采集协议: `cp_materials_support`
 - 来源: `ghg-product-2011`; `who-waste-2024`
 
 ###### 银行设施建筑面积时间服务（`building`）
@@ -516,40 +516,43 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_bank | p_bank; p_support | 实际任务、样本保管、检验配型及运输 | 任务/谱系/验收及交接账 | 功能规模与结果；任务/匿名供体/样本/父子拆分混池/受体搜索标识；同类样本原生单位质量和数量期初接收产出期末发放转出废弃转化；逐段开始截止、数量变化、容器容量占用预留及目标温控；历史阶段负荷；验收检验方法位点分辨率、实际检测复测；运输起终点方式载荷距离时长温控空返责任；供应商实际R单位及含阶段；Q和数量状态 | 逐对象核对原始采集检验、库存事件及交接，保留跨机构历史；同类单位及父子谱系核对，不按异类计数伪守恒；实际供应商功能与R匹配 | Item(s); native specimen unit; h; km | 每任务事件或运输段 | 完整历史及声明任务期间 | 所有对象及提供方、成功失败和保管功能 | 每参考流 | 真实任务验收、所有库存去向及正Q；不同功能不混算 |
-| cp_materials | p_bank; p_support | 每种实际材料及制剂 | 批次库存/领用及称重记录 | 具体产品/制剂浓度及原生单位；外供未用期初收货期末互斥未用退回外转；件数净单件质量、毛皮重、液体体积同产品相态温度密度、浓度基准；实际耗用损失和包装；数量状态及受益对象 | 按批次盘点和实际使用记录计算耗用；校准称量或有据净量密度；制剂、有效成分和包装分开 | kg; L; Item(s) | 每领用及匹配库存期 | 声明任务和匹配期间 | 实际处理及清洁阶段 | 每参考流 | 库存闭合、密度浓度有据、未用不提前计耗 |
+| cp_bank | p_bank | nat_test; hla_test; bank_output | 任务/谱系/验收及交接账 | 功能规模与结果；任务/匿名供体/样本/父子拆分混池/受体搜索标识；同类样本原生单位质量和数量期初接收产出期末发放转出废弃转化；逐段开始截止、数量变化、容器容量占用预留及目标温控；历史阶段负荷；验收检验方法位点分辨率、实际检测复测；运输起终点方式载荷距离时长温控空返责任；供应商实际R单位及含阶段；Q和数量状态 | 逐对象核对原始采集检验、库存事件及交接，保留跨机构历史；同类单位及父子谱系核对，不按异类计数伪守恒；实际供应商功能与R匹配。仅采集 p_bank 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | Item(s); native specimen unit; h; km | 每任务事件或运输段 | 完整历史及声明任务期间 | 所有对象及提供方、成功失败和保管功能 | 每参考流 | 真实任务验收、所有库存去向及正Q；不同功能不混算 |
+| cp_bank_support | p_support | cold_transport | 任务/谱系/验收及交接账 | 功能规模与结果；任务/匿名供体/样本/父子拆分混池/受体搜索标识；同类样本原生单位质量和数量期初接收产出期末发放转出废弃转化；逐段开始截止、数量变化、容器容量占用预留及目标温控；历史阶段负荷；验收检验方法位点分辨率、实际检测复测；运输起终点方式载荷距离时长温控空返责任；供应商实际R单位及含阶段；Q和数量状态 | 逐对象核对原始采集检验、库存事件及交接，保留跨机构历史；同类单位及父子谱系核对，不按异类计数伪守恒；实际供应商功能与R匹配。仅采集 p_support 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | Item(s); native specimen unit; h; km | 每任务事件或运输段 | 完整历史及声明任务期间 | 所有对象及提供方、成功失败和保管功能 | 每参考流 | 真实任务验收、所有库存去向及正Q；不同功能不混算 |
+| cp_materials | p_bank | blood_bag; cryovial; organ_bag; glycerol | 批次库存/领用及称重记录 | 具体产品/制剂浓度及原生单位；外供未用期初收货期末互斥未用退回外转；件数净单件质量、毛皮重、液体体积同产品相态温度密度、浓度基准；实际耗用损失和包装；数量状态及受益对象 | 按批次盘点和实际使用记录计算耗用；校准称量或有据净量密度；制剂、有效成分和包装分开。仅采集 p_bank 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | kg; L; Item(s) | 每领用及匹配库存期 | 声明任务和匹配期间 | 实际处理及清洁阶段 | 每参考流 | 库存闭合、密度浓度有据、未用不提前计耗 |
+| cp_materials_support | p_support | hypochlorite | 批次库存/领用及称重记录 | 具体产品/制剂浓度及原生单位；外供未用期初收货期末互斥未用退回外转；件数净单件质量、毛皮重、液体体积同产品相态温度密度、浓度基准；实际耗用损失和包装；数量状态及受益对象 | 按批次盘点和实际使用记录计算耗用；校准称量或有据净量密度；制剂、有效成分和包装分开。仅采集 p_support 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | kg; L; Item(s) | 每领用及匹配库存期 | 声明任务和匹配期间 | 实际处理及清洁阶段 | 每参考流 | 库存闭合、密度浓度有据、未用不提前计耗 |
 | cp_cold | p_cold | 电力、液氮、制冷剂及空气释放 | 表计/全部相态库存/维护记录 | 匹配交流kWh测量点期间；各容器液氮及氮气期初末质量、外部收货与外转回收、内部移罐相变、未用外供批次归属；液体L与该状态kg/L，气体实际m3、绝对压力温度组成及同条件kg/m3；实际排空及佐证；制冷剂S_open C_open P_new T_in S_close C_close O_return O_export O_other D_inside；外供未用B_ext_open B_ext_close U_return U_transfer_out；实际充注和设备出入维护初装重叠；全部受益对象时段及数量状态 | 核对大储罐工作容器运输罐及所有气液库存，不将移罐当采购；称量、校准液位密度或有据状态换算；实际制冷剂储存和安装账，负或未知残差待审 | kg; MJ; native volume/state | 每次收发及完整平衡期间 | 完整保存和备用期 | 全部容器冷机和受益对象 | 每参考流 | 全状态守恒、耗用与释放分开、未来库存保留 |
-| cp_assets | p_cold; p_support | 每项实际耐用资产 | 实体及全寿命分配账 | 资产标识配置容量、实际原生R单位功能及含阶段；实体采购期初在用报废与制造当量分开；同单位同定义队列及全寿命驱动、全部用户期间累计剩余份额、备用空闲更换提前报废；预测寿命情景及实际结账 | 按实际资产证据和全历史计算制造当量，核对原生R；完整生命周期与分阶段供应商路径互斥 | Item(s); native driver unit | 每资产事件及分配期 | 完整寿命或披露预测情景 | 所有用户期间 | 每参考流 | 寿命R有限正，累计不超1全寿命和为1 |
-| cp_support | p_support | 场所水电建筑和信息支持 | 表计区域及供应商记录 | 水表期初末读数和单位因子或直接实测m3；分区m2与开始截止秒、供应商年秒数、全寿命面积时间；记录数据字节量各段开始截止、bytes_per_GB、副本口径及供应商原生GB h R；实际功能容量阶段、公共池及全部受益驱动；本地电力和资产重叠 | 细分表计区域，追踪实际保留数据量时间和供应商原生R；基础设施只按有据全寿命分摊，不重复实测公用量 | m3; m2 year; GB h | 表计区间及保留期间 | 完整支持和追溯保留期间 | 全部银行及其他受益对象 | 每参考流 | 原生单位时间惯例、正R及全用户闭合 |
+| cp_assets | p_cold | refrigerator; dewar | 实体及全寿命分配账 | 资产标识配置容量、实际原生R单位功能及含阶段；实体采购期初在用报废与制造当量分开；同单位同定义队列及全寿命驱动、全部用户期间累计剩余份额、备用空闲更换提前报废；预测寿命情景及实际结账 | 按实际资产证据和全历史计算制造当量，核对原生R；完整生命周期与分阶段供应商路径互斥。仅采集 p_cold 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | Item(s); native driver unit | 每资产事件及分配期 | 完整寿命或披露预测情景 | 所有用户期间 | 每参考流 | 寿命R有限正，累计不超1全寿命和为1 |
+| cp_assets_support | p_support | workstation | 实体及全寿命分配账 | 资产标识配置容量、实际原生R单位功能及含阶段；实体采购期初在用报废与制造当量分开；同单位同定义队列及全寿命驱动、全部用户期间累计剩余份额、备用空闲更换提前报废；预测寿命情景及实际结账 | 按实际资产证据和全历史计算制造当量，核对原生R；完整生命周期与分阶段供应商路径互斥。仅采集 p_support 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | Item(s); native driver unit | 每资产事件及分配期 | 完整寿命或披露预测情景 | 所有用户期间 | 每参考流 | 寿命R有限正，累计不超1全寿命和为1 |
+| cp_support | p_support | 场所水电建筑和信息支持 | 表计区域及供应商记录 | 水表期初末读数和单位因子或直接实测m3；分区m2与开始截止秒、供应商年秒数、全寿命面积时间；记录数据字节量各段开始截止、bytes_per_native_unit、副本口径及供应商原生GB h R；实际功能容量阶段、公共池及全部受益驱动；本地电力和资产重叠。原始字节日志、清单十进制GB、单列的供应商原生单位、字节换算及时间基准。 | 细分表计区域，追踪实际保留数据量时间和供应商原生R；基础设施只按有据全寿命分摊，不重复实测公用量 | m3; m2 year; GB h | 表计区间及保留期间 | 完整支持和追溯保留期间 | 全部银行及其他受益对象 | 每参考流 | 原生单位时间惯例、正R及全用户闭合 |
 | cp_waste | p_waste | 每种废物和废水 | 分流称重及联单 | 样本批次及过期拒收废弃原因、废物种类净毛皮重kg、已分离内容物与容器、废水m3水质、去向处理方法、现场与外部范围、供应商实际R、实际直接排放及数量状态 | 校准秤称量并核对样本去向和联单；整袋与分拆内容物不重复，废水不按进水量默认相等 | kg; m3 | 每批废弃或排放 | 任务完整生命周期和后续处理 | 全部实际废弃责任 | 每参考流 | 所有失败过期批次保留；处理及排放不重复 |
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| calc_state | 所有清单行 | 逐数量标记原始未分配队列B、已归属队列A或已每参考流I。仅B按有据w/W求A；A仅除以同范围有限正Q一次；I不再分配或除Q。仅实际验收功能构成Q，零任务期保留责任待审。 | cp_bank; 所有协议 | 每参考流原生数量 | ghg-product-2011 |
-| calc_stock | blood_bag; cryovial; organ_bag; glycerol; hypochlorite | 逐具体外供产品，consumed_native = unused_open + external_receipts - unused_close - disjoint_unused_returns - disjoint_unused_transfers。所有项同原生单位且有限非负，内部领发不是新采购，残差缺失负或不明待审。件数转kg = count × evidenced_net_unit_kg；液体kg = volume_L × same_product_density_kg_per_L，密度有限正且注明温度相态；净量=毛重-皮重。有效成分仅在有据质量分数时为制剂kg×fraction，不代替整个制剂，不推定体积百分数为质量分数。损耗包装废物分别核对，所得队列数量再按数量状态规则。 | cp_materials; stock; count; net unit mass; volume; phase; density; concentration basis | 每参考流产品kg | ghg-product-2011 |
-| calc_bank_stock | bank_output | 逐同类样本原生单位，opening + received + produced = closing + released + transferred_out + discarded + consumed_or_converted。计数有限非负且不得跨血袋细管胚胎组织器官强设1:1；拆分/混池以父子谱系及实际量、体积或质量转换核对，不同时把父子都计最终任务。交接、发放、在库及废弃对齐任务功能；合格发放Q仅计实际合格交付，保管Q仅计约定无重叠期间的实际履约，编目匹配Q仅计实际完成规定规模的任务并区分结果。无匹配和废弃不是虚构合格发放。 | cp_bank; native specimen stock; lineage; acceptance; task function | 分开的任务和样本原生数量 | un-cpc-2025; ghg-product-2011 |
-| calc_storage_time | bank_output; electricity; liquid_nitrogen; refrigerator; dewar | 样本单位小时H = sum(n_k × (end_k_seconds-start_k_seconds)/3600)，按实际数量变化切无重叠区间。同类n有限非负，期间非负；容器大小和条件不同不作同一H。设施分配驱动K = sum(actual_occupied_or_reserved_capacity_k × elapsed_hours_k)，需相同定义单位且物理关系经验证；全部用户含隔离过期未匹配备用及未占容量责任构成完整池，W有限正。H或K不是银行最终Q；合格发放历史要追踪既往保管资源且不重复已含阶段。 | cp_bank; cp_cold; quantity/time; capacity; physical driver; history | 样本单位h及容量h；同池归属份额 | ghg-product-2011 |
+| calc_state | 所有清单行 | 逐数量标记原始未分配队列B、已归属队列A或已每参考流I。仅B按有据w/W求A；A仅除以同范围有限正Q一次；I不再分配或除Q。仅实际验收功能构成Q，零任务期保留责任待审。 | cp_bank; cp_bank_support; 所有协议 | 每参考流原生数量 | ghg-product-2011 |
+| calc_stock | blood_bag; cryovial; organ_bag; glycerol; hypochlorite | 逐具体外供产品，consumed_native = unused_open + external_receipts - unused_close - disjoint_unused_returns - disjoint_unused_transfers。所有项同原生单位且有限非负，内部领发不是新采购，残差缺失负或不明待审。件数转kg = count × evidenced_net_unit_kg；液体kg = volume_L × same_product_density_kg_per_L，密度有限正且注明温度相态；净量=毛重-皮重。有效成分仅在有据质量分数时为制剂kg×fraction，不代替整个制剂，不推定体积百分数为质量分数。损耗包装废物分别核对，所得队列数量再按数量状态规则。 | cp_materials; cp_materials_support; stock; count; net unit mass; volume; phase; density; concentration basis | 每参考流产品kg | ghg-product-2011 |
+| calc_bank_stock | bank_output | 逐同类样本原生单位，opening + received + produced = closing + released + transferred_out + discarded + consumed_or_converted。计数有限非负且不得跨血袋细管胚胎组织器官强设1:1；拆分/混池以父子谱系及实际量、体积或质量转换核对，不同时把父子都计最终任务。交接、发放、在库及废弃对齐任务功能；合格发放Q仅计实际合格交付，保管Q仅计约定无重叠期间的实际履约，编目匹配Q仅计实际完成规定规模的任务并区分结果。无匹配和废弃不是虚构合格发放。 | cp_bank; cp_bank_support; native specimen stock; lineage; acceptance; task function | 分开的任务和样本原生数量 | un-cpc-2025; ghg-product-2011 |
+| calc_storage_time | bank_output; electricity; liquid_nitrogen; refrigerator; dewar | 样本单位小时H = sum(n_k × (end_k_seconds-start_k_seconds)/3600)，按实际数量变化切无重叠区间。同类n有限非负，期间非负；容器大小和条件不同不作同一H。设施分配驱动K = sum(actual_occupied_or_reserved_capacity_k × elapsed_hours_k)，需相同定义单位且物理关系经验证；全部用户含隔离过期未匹配备用及未占容量责任构成完整池，W有限正。H或K不是银行最终Q；合格发放历史要追踪既往保管资源且不重复已含阶段。 | cp_bank; cp_bank_support; cp_cold; quantity/time; capacity; physical driver; history | 样本单位h及容量h；同池归属份额 | ghg-product-2011 |
 | calc_nitrogen | liquid_nitrogen; nitrogen_air | 投入上游耗用：LN2_used_kg = B_ext_open_kg + external_LN2_receipts_kg - B_ext_close_kg - disjoint_unused_returns_kg - disjoint_unused_transfers_out_kg，包含大储罐工作容器运输罐全部外供来源未用库存，内部灌装相变及内部回收不算采购。未来库存保留；实际备用蒸发损失按同系统期间责任归属。独立氮释放账：N2_air_kg = total_N2_open_kg + all_external_N2_in_kg - total_N2_close_kg - disjoint_external_N2_out_kg - verified_nonair_sinks_kg，总库存包括边界内所有液气相及容器内氮；内部相变移罐相抵，带氮运输罐出入按真实边界计一次。仅核实为大气释放的闭合残差才入空气行，不能认为全部采购立即排空。液体kg = L × 有据同状态液体kg/L；气体kg = actual_m3 × 同绝对压力温度组成气体kg/m3。密度有限正，不能把液相密度用于气体或标况体积当实际体积；无法转换或负不明残差审查，不截零。先实际耗用及释放各自归属，再按数量状态归一化；不重复外供氮与现场制氮资源。 | cp_cold; all-phase stock and external movements; phase; T; absolute P; composition; density; vent proof | 分开的耗用液氮kg和实际氮气释放kg每参考流 | who-semen-2021; ghg-product-2011 |
 | calc_energy | electricity | 实测匹配终端交流MJ = kWh ×3.6；分表或物理归属并包含实际备用、处理冷机及支持责任，剔除供应商完整模块已含电力；不同测量点不默认等价。仅原生队列量除Q一次。 | cp_cold; matching AC kWh; all-user allocation | MJ每参考流 | ghg-product-2011 |
-| calc_building | building | A_service_m2year = sum(area_m2 × elapsed_seconds / seconds_per_supplier_year)，覆盖互不重叠的明确银行支持区域及期间，含归属备用。面积及时长为有限非负值；seconds_per_supplier_year为有限正的供应商声明时间约定。同一面积时间维度的供应商参考R_m2year须为有限正值，并覆盖按有据全寿命服务分母分摊的明确建筑建造、维护及寿命终结。缩放 = A_service_m2year / R_m2year；服务数量只除以Q一次。不得逐年收取完整建筑建造负荷。按一栋建筑、一年或其他维度引用的供应商数据，须先有单独证实的面积及寿命桥接。记录并剔除已在其他处计量的供应商内含公用工程。 | cp_support；区域面积；时间戳；seconds_per_supplier_year；R_m2year；全寿命面积时间分母 | 每参考流m2 year；无量纲供应商缩放 | ghg-product-2011 |
-| calc_r134a | r134a_input; r134a_air | 对储存S及安装系统充注C采用同一闭合边界及期间，全部以kg记录。E_R134a = S_open + C_open + P_new + T_in - S_close - C_close - O_return - O_export - O_other - D_inside。P_new为外购游离制冷剂；T_in为其他外部流入，含随设备入场的充注量。外部流出O_return、O_export及O_other为互斥发运类别；回收外运只计一次。D_inside仅为边界内已核实销毁或转化；外运后在外部销毁的气体只列一次外部流出，不得再次扣减D_inside。储存向设备补充及设备回收至场内储存均为内部转移，既不是P_new也不是外部流出。新安装充注留在C_close；场内保留回收气留在S_close。安装、更换及退役采用相同条款记录。全部质量为有限非负值；缺项、负残差或任何无法解释的残差须审查，不得截为零或仅从补充量推断泄漏。仅将已核对且有佐证的大气释放一次分配给明确受益对象后除以Q。对独立r134a_input上游数量，采用外供来源批次耗用桥接：B_ext_used_kg = B_ext_open_kg + P_new_kg - B_ext_close_kg - U_return_kg - U_transfer_out_kg。B_ext_open和B_ext_close为可供未来领用的未使用外供批次库存，与内部回收制冷剂分别识别。U_return及U_transfer_out为互不重叠的未用退回及外转，不得已在B_ext_close中重复扣除。内部回收与再充注不形成新采购，绝不计入P_new。按批次标识及库存流动与实体S+C账核对，但不得用此耗用桥接替代释放平衡。仅将所得本期外供耗用（含归属损失）分配给同系统、同期间的受益对象，再只除以Q一次；仍在库的采购量归属未来耗用，不归本期银行任务队列。缺失、负或无法解释的批次残差须审查。设备或建筑供应商清单已含初装充注制造负荷时，本投入剔除该重叠上游负荷，同时保留完整实体批次及S+C数量账；若初装制造单独建模，按有据资本寿命只分配一次。 | cp_cold；S_open；C_open；P_new；T_in；S_close；C_close；互斥外部流出；D_inside；资产及维护账  B_ext_open_kg；P_new_kg；B_ext_close_kg；U_return_kg；U_transfer_out_kg； | 分别为每参考流外供耗用kg与核实大气释放kg | ghg-product-2011; epa-fugitive-2020 |
-| calc_assets | refrigerator; dewar; workstation | 逐实际资产f = u_cohort/u_lifetime，驱动同定义同单位，寿命有限正、队列有限非负；制造当量项 = f × 1项实体资产，不假定供应商R=1。实际配置容量及原生R需匹配，实体采购期初在用和当期报废另记。制造维护寿命终结采用完整模块或互斥阶段一次，所有用户期间累计份额不超1，完整实际寿命含备用空闲及提前报废闭合到1。预测寿命保留剩余份额与情景不确定性，实际结账校正，不每期重分完整制造。 | cp_assets; same-unit cohort/lifetime driver; history; native R | 每参考流制造当量项 | ghg-product-2011 |
-| calc_supplier | nat_test; hla_test; cold_transport; 所有实际供应商组件 | 实际供应商R_native须有限正，并与数量原生单位、银行功能、样本类型质量、检测方法位点分辨率、托运载荷路线温控和所含生命周期阶段匹配。相同Item(s)不使检测托运样本任务相等。原始或已归属队列路径：向量 × A_native/R_native，再仅/Q一次；已每参考流路径：向量 × I_native/R_native，不再除Q，两路径互斥。完整外购银行检验冷链运输或资产服务模块与重复自营阶段互斥；原生服务参考与展开全寿命向量路径亦互斥。实际托运原生kg km或h须由真实载荷距离时间推出，不能按通用一任务系数换算。 | cp_bank; cp_assets; cp_support; actual R and native scope | 语义原生匹配的无量纲供应商乘数 | ghg-product-2011 |
-| calc_digital | digital_storage | GB h = sum(bytes_k / bytes_per_GB × elapsed_seconds_k/3600)，采用实际存储量变化分段，bytes_per_GB为有限正供应商惯例且数据量时间有限非负。明确计费逻辑含副本压缩元数据，保持供应商R_GBh同口径且有限正；不得已含副本后再乘副本数。追溯保留期限超任务的尾部责任须保留；记录数和样本数不推定字节量。所得原生量按匹配R缩放并只对队列除Q一次。 | cp_support; actual byte intervals; convention; replica boundary; native R | GB h每参考流及供应商乘数 | ghg-product-2011 |
+| calc_building | building | A_service_m2year = sum(area_m2 × elapsed_seconds / seconds_per_supplier_year)，覆盖互不重叠的明确银行支持区域及期间，含归属备用。面积及时长为有限非负值；seconds_per_supplier_year为有限正的供应商声明时间约定。同一面积时间维度的供应商参考R_m2year须为有限正值，并覆盖按有据全寿命服务分母分摊的明确建筑建造、维护及寿命终结。缩放 = A_service_m2year / R_m2year；服务数量只除以Q一次。不得逐年收取完整建筑建造负荷。按一栋建筑、一年或其他维度引用的供应商数据，须先有单独证实的面积及寿命桥接。记录并剔除已在其他处计量的供应商内含公用工程。 | cp_support; 区域面积; 时间戳; seconds_per_supplier_year; R_m2year; 全寿命面积时间分母 | 每参考流m2 year；无量纲供应商缩放 | ghg-product-2011 |
+| calc_r134a | r134a_input; r134a_air | 对储存S及安装系统充注C采用同一闭合边界及期间，全部以kg记录。E_R134a = S_open + C_open + P_new + T_in - S_close - C_close - O_return - O_export - O_other - D_inside。P_new为外购游离制冷剂；T_in为其他外部流入，含随设备入场的充注量。外部流出O_return、O_export及O_other为互斥发运类别；回收外运只计一次。D_inside仅为边界内已核实销毁或转化；外运后在外部销毁的气体只列一次外部流出，不得再次扣减D_inside。储存向设备补充及设备回收至场内储存均为内部转移，既不是P_new也不是外部流出。新安装充注留在C_close；场内保留回收气留在S_close。安装、更换及退役采用相同条款记录。全部质量为有限非负值；缺项、负残差或任何无法解释的残差须审查，不得截为零或仅从补充量推断泄漏。仅将已核对且有佐证的大气释放一次分配给明确受益对象后除以Q。对独立r134a_input上游数量，采用外供来源批次耗用桥接：B_ext_used_kg = B_ext_open_kg + P_new_kg - B_ext_close_kg - U_return_kg - U_transfer_out_kg。B_ext_open和B_ext_close为可供未来领用的未使用外供批次库存，与内部回收制冷剂分别识别。U_return及U_transfer_out为互不重叠的未用退回及外转，不得已在B_ext_close中重复扣除。内部回收与再充注不形成新采购，绝不计入P_new。按批次标识及库存流动与实体S+C账核对，但不得用此耗用桥接替代释放平衡。仅将所得本期外供耗用（含归属损失）分配给同系统、同期间的受益对象，再只除以Q一次；仍在库的采购量归属未来耗用，不归本期银行任务队列。缺失、负或无法解释的批次残差须审查。设备或建筑供应商清单已含初装充注制造负荷时，本投入剔除该重叠上游负荷，同时保留完整实体批次及S+C数量账；若初装制造单独建模，按有据资本寿命只分配一次。 | cp_cold; S_open; C_open; P_new; T_in; S_close; C_close; 互斥外部流出; D_inside; 资产及维护账  B_ext_open_kg; P_new_kg; B_ext_close_kg; U_return_kg; U_transfer_out_kg | 分别为每参考流外供耗用kg与核实大气释放kg | ghg-product-2011; epa-fugitive-2020 |
+| calc_assets | refrigerator; dewar; workstation | 逐实际资产f = u_cohort/u_lifetime，驱动同定义同单位，寿命有限正、队列有限非负；制造当量项 = f × 1项实体资产，不假定供应商R=1。实际配置容量及原生R需匹配，实体采购期初在用和当期报废另记。制造维护寿命终结采用完整模块或互斥阶段一次，所有用户期间累计份额不超1，完整实际寿命含备用空闲及提前报废闭合到1。预测寿命保留剩余份额与情景不确定性，实际结账校正，不每期重分完整制造。 | cp_assets; cp_assets_support; same-unit cohort/lifetime driver; history; native R | 每参考流制造当量项 | ghg-product-2011 |
+| calc_supplier | nat_test; hla_test; cold_transport; 所有实际供应商组件 | 实际供应商R_native须有限正，并与数量原生单位、银行功能、样本类型质量、检测方法位点分辨率、托运载荷路线温控和所含生命周期阶段匹配。相同Item(s)不使检测托运样本任务相等。原始或已归属队列路径：向量 × A_native/R_native，再仅/Q一次；已每参考流路径：向量 × I_native/R_native，不再除Q，两路径互斥。完整外购银行检验冷链运输或资产服务模块与重复自营阶段互斥；原生服务参考与展开全寿命向量路径亦互斥。实际托运原生kg km或h须由真实载荷距离时间推出，不能按通用一任务系数换算。 | cp_bank; cp_bank_support; cp_assets; cp_assets_support; cp_support; actual R and native scope | 语义原生匹配的无量纲供应商乘数 | ghg-product-2011 |
+| calc_digital | digital_storage | 清单 GB h = sum((bytes_k / 1000000000) × elapsed_seconds_k / 3600)。在存储字节数、配置或责任每次变化时分段。字节数和经过时长均有限非负。逻辑或物理存储、压缩、元数据及副本与供应商边界匹配，已含副本只计一次。完成后的保留期须有界并留存实际删除证据。不得按服务件数推算字节量。清单采用十进制GB（1 GB = 1000000000 字节）。按各供应商有证据的每原生单位正字节数（1 GiB = 1073741824 字节）和匹配时间基准，由原始字节重建相同分段。仅用原生需求除以匹配的有限正原生参考量R。不得把GiB标为GB，也不得叠加两套表达。仅归属一次，只有群体量才除以Q一次。 | cp_support; actual byte intervals; convention; replica boundary; native R | GB h每参考流及供应商乘数 | ghg-product-2011 |
 | calc_waste | discarded_red_cells; contaminated_bag; wastewater | 每种实际废物net_kg = gross_kg - tare_kg，校准称量且同边界；整袋含内容物与已分拆内容物袋材料互斥。废弃批次保管处理历史资源保留，实际废物处理模块R按净kg或实际原生量匹配。废水m3由流量积分或容积次数实测，包含水质；不能等同全部进水。外部完整处理与重复自营处理资源或排放互斥，缺数待审。 将匹配废物流的kg或m3保留为已归属队列量A，每参考流量为A/Q。处理采用供应清单时，先按匹配R对A缩放，再把队列清单除以Q一次。已经按每参考流计量的投入不再除。 | cp_waste; net/gross/tare; actual volume; route; native R | kg或m3每参考流 | who-waste-2024; ghg-product-2011 |
 
 所有Q、W、供应商R、寿命、密度及时间换算分母须有限正；实际量有限非负，差额须核对，负或未知不截零。以上库存、样本时间、氮及供应商寿命公式为声明前景操作控制，不是临床处方或行业温度强度因子。EPA原文设备capacity为额定正确全充注，不直接等于本PCR实际安装C；必须有实测或带不确定性桥接。原文采购气体简化法、默认泄漏、GWP和WHO品牌或临床数值均不作默认清单。
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 质量要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
-| dq_function | bank_output | 完整银行类别但按真实功能规模样本质量期间及结果分层；无任务样本移植等价假定。 | un-cpc-2025; cp_bank |
-| dq_custody | 所有样本 | 原生库存、父子谱系、历史保管交接及匹配去向闭合；供体机构和受体治疗边界明确，敏感数据限制访问。 | cp_bank; who-blood-2002; who-semen-2021 |
-| dq_loss | 实际失败过期和备用 | 实际冷链库存耗用和释放账独立，所有失败损失备用责任保留，无共同温度蒸发率或寿命推定。 | cp_cold; cp_bank; epa-fugitive-2020 |
-| dq_native | 所有投入及供应商 | 实际量原生R功能阶段匹配，全寿命历史守恒和唯一归一化；所有未列实际流增补，未知非零。 | cp_materials; cp_assets; cp_support; cp_waste; ghg-product-2011 |
+| dq_function | bank_output | 完整银行类别但按真实功能规模样本质量期间及结果分层；无任务样本移植等价假定。 | un-cpc-2025; cp_bank; cp_bank_support |
+| dq_custody | 所有样本 | 原生库存、父子谱系、历史保管交接及匹配去向闭合；供体机构和受体治疗边界明确，敏感数据限制访问。 | cp_bank; cp_bank_support; who-blood-2002; who-semen-2021 |
+| dq_loss | 实际失败过期和备用 | 实际冷链库存耗用和释放账独立，所有失败损失备用责任保留，无共同温度蒸发率或寿命推定。 | cp_cold; cp_bank; cp_bank_support; epa-fugitive-2020 |
+| dq_native | 所有投入及供应商 | 实际量原生R功能阶段匹配，全寿命历史守恒和唯一归一化；所有未列实际流增补，未知非零。 | cp_materials; cp_materials_support; cp_assets; cp_assets_support; cp_support; cp_waste; ghg-product-2011 |
 
 ## 9. 校验规则
 
@@ -569,13 +572,13 @@ sync_with: pcr.en-US.md
 | required_quality_disclosure | 缺失历史与身份、原生R代理和适用未采集、未来库存寿命和保留尾部、分配及冷链状态不确定性。 |
 | update_trigger | 功能样本规模质量、采集处理匹配保存运输责任、设备能源氮气供应、损失库存信息保留或证据变化。 |
 
-## 11. 数据来源
+## 11. 数据源
 
-| source_id | 类型 | 参考文献 | 用途 |
+| Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc-2025 | official_guidance | UNSD,CPC3.0 Explanatory Notes,30 June2025,PDF506–509; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整银行类别、储存编目匹配及临床检验邻类；无强度因子。 |
-| who-blood-2002 | official_guidance | WHO,The blood cold chain: guide to the selection and procurement of equipment and accessories(2002),ISBN9241545798,PDF12–13,16–18,56 (printed1–2,5–7,45); https://www.who.int/publications/i/item/9241545798 | 仅血液分支采集检验、储存运输、设备维护及损失情境；历史品牌、温度、损失及维护数字不采纳。 |
-| who-semen-2021 | official_guidance | WHO,laboratory manual for the examination and processing of human semen,6th edition(2021),ISBN9789240030787,PDF185,188–190,194,235 (printed171,174–176,180,221); https://www.who.int/publications/i/item/9789240030787 | 仅精液分支容器氮气相态、身份库存核对、检验及运输废弃情境；不泛化其他银行，不采用临床温度剂量。 |
-| ghg-product-2011 | standard | WRI/WBCSD,Product Life Cycle Accounting and Reporting Standard(2011),printed28–29,36,42,62–63; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 一般功能生命周期及分配；本任务库存时间原生R和全寿命公式为前景控制，不是银行实测因子。 |
-| epa-fugitive-2020 | official_guidance | US EPA,Fugitive Emissions Guidance(December2020),PDF11–12,15; https://19january2021snapshot.epa.gov/sites/static/files/2020-12/documents/fugitiveemissions.pdf | 储存、收发及额定capacity平衡情境；实际安装和外供批次控制自定；不采用采购气体捷径、默认泄漏或GWP。 |
-| who-waste-2024 | official_guidance | WHO,Health-care waste,24 October2024,Types of waste and Environmental and climate impact; https://www.who.int/news-room/fact-sheets/detail/health-care-waste | 实际生物病理感染化学锐器分流与处理；无全球比例或床日量。 |
+| un-cpc-2025 | official_guidance | UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, PDF 506–509; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整银行类别、储存编目匹配及临床检验邻类；无强度因子。 |
+| who-blood-2002 | official_guidance | WHO, The blood cold chain: guide to the selection and procurement of equipment and accessories (2002), ISBN 9241545798, PDF 12–13, 16–18, 56 (printed 1–2, 5–7, 45); https://www.who.int/publications/i/item/9241545798 | 仅血液分支采集检验、储存运输、设备维护及损失情境；历史品牌、温度、损失及维护数字不采纳。 |
+| who-semen-2021 | official_guidance | WHO, laboratory manual for the examination and processing of human semen, 6th edition (2021), ISBN 9789240030787, PDF 185, 188–190, 194, 235 (printed 171, 174–176, 180, 221); https://www.who.int/publications/i/item/9789240030787 | 仅精液分支容器氮气相态、身份库存核对、检验及运输废弃情境；不泛化其他银行，不采用临床温度剂量。 |
+| ghg-product-2011 | standard | WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), printed 28–29, 36, 42, 62–63; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 一般功能生命周期及分配；本任务库存时间原生R和全寿命公式为前景控制，不是银行实测因子。 |
+| epa-fugitive-2020 | official_guidance | US EPA, Fugitive Emissions Guidance(December 2020), PDF 11–12, 15; https://19january2021snapshot.epa.gov/sites/static/files/2020-12/documents/fugitiveemissions.pdf | 储存、收发及额定capacity平衡情境；实际安装和外供批次控制自定；不采用采购气体捷径、默认泄漏或GWP。 |
+| who-waste-2024 | official_guidance | WHO,Health-care waste, 24 October 2024, Types of waste and Environmental and climate impact; https://www.who.int/news-room/fact-sheets/detail/health-care-waste | 实际生物病理感染化学锐器分流与处理；无全球比例或床日量。 |

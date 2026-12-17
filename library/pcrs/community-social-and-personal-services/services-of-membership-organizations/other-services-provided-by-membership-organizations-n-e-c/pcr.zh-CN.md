@@ -62,7 +62,7 @@ B通路是积极的残余判定，不是缺信息后备。记录真实会员关�
 | --- | --- | --- | --- | --- |
 | service_count | association_service_output | Number of items | Item(s) | cp_service证资格实际交付及同质任务/持续层Q > 0，现金会员户数或经过时间不独证Q。 |
 | normalization_once | all inventory rows | 原生属性 | 原生单位 | 完整历史当前未来资源及共享归属一次，再仅除Q一次。全部卡片协议每参考流，R缩放不再除Q。 |
-| electricity_units | electricity | 净热值 | MJ | 电表kWh乘3.6得MJ；已核实流须中国低于1千伏，其它地域电压另需合适身份数据。 |
+| electricity_units | electricity | 净热值 | MJ | 本流仅适用于中国（CN）用户侧低于 1 kV 的电网交流电消费组合。按计量点和供电路线拆分，归属后的交流电量按 1 kWh = 3.6 MJ 仅换算一次。 |
 | materials | copy_paper, toner | 质量 | kg | 全部外来实体含捐赠原料和未用退回，仅扣未用期末原料及互斥外部未用退调出；发出印刷通知及损耗废次品保留，原内含在制成品负荷及尾部随负责群体一次。 |
 | native_services | secretariat; bookkeeping; payment_processing | 供应原生服务量纲 | person-hour或Item(s) | 采实际角色任务时间或原生交易状态及匹配正R，会费征费储备、费用工资转账不为物理量。 |
 | water_bridge | tap_water; water_distribution; wastewater | 质量或体积 | kg或m3 | 厂门与交付水数量阶段不同，需实际密度及兼容网络平衡损失桥接；场址污水与厂入口须独立组成收集原生桥接，不默认等同。 |
@@ -327,7 +327,7 @@ A通路治理协调清单采实际通知登记会议记录访问行政决定、�
 
 ###### 交流电（`electricity`）
 
-实际外购低于1千伏交流电；保留供应边界，电表kWh换成MJ。不同电压/地域须匹配供电身份。 沿用直读身份为中国供应，不同地理须另匹配身份。
+仅纳入中国（CN）用户侧实测的低于 1 kV 的电网交流电消费组合。核实地域、电压、期间、供电组合和供应商边界。其他地域、电压等级或专线供电另行匹配流和供应数据。自发电按实际投入和排放建模一次。用户侧供应已含的发电和输配损耗不得重复计入。未匹配供电保留实测量并标明未解决。
 
 - 选定流：交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值 / MJ
@@ -514,13 +514,13 @@ A通路治理协调清单采实际通知登记会议记录访问行政决定、�
 
 - 选定流：室内会议厅占用服务
 - 流属性/单位：面积时间 / m2-hour
-- 数量规则：完整声明服务群体实际不重叠归属原生数量/Q；cp_supplier。
+- 数量规则：完整声明服务群体实际不重叠归属原生数量/Q；cp_supplier_activity。
 - 数值来源模式：calculated_value（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：calculated_from_collection（`calculated_from_collection`）
-- 采集协议：`cp_supplier`
+- 采集协议：`cp_supplier_activity`
 - 来源：`ghg-product-2011`
 
 ##### 废物流
@@ -552,10 +552,11 @@ A通路治理协调清单采实际通知登记会议记录访问行政决定、�
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_service | p_service | 合格已交付服务及义务 | 资格阶段群体账 | A/B；实际会员功能；差异排除；任务持续跨度；权利人群规模；要求供应质量渠道；验收日期状态Q；失败取消开放待命；原在制成品负荷；未来义务 | 须正面资格、同质功能规模质量期间分层，核对实际交付已履行可用性及原结转剩余义务；未做及资格未知不生Q | Item(s); actual duration | 每任务期间转移及关闭 | 完整历史当前跨度及分配尾部 | 提供方及声明会员志愿地方供应参与 | 每参考流 | 资格判定与实际服务可用性证据、阶段群体原负荷账 |
-| cp_utilities | p_support | 电力、热量、厂门水及配送 | 计量/源网络登记 | 独立资源；原生单位；日期读数；电压地理；交付体积质量及实际密度；源厂质量；配送损失产率及兼容平衡；泵网络阶段；R；份额 | 各资源分核，自来水先证源至交付量及配送范围再用厂门产品；缺密度/产率/平衡不得猜。完整交付水与相同自有厂门/配送构成互斥 | kWh; MJ; kg; m3 | 每月及服务关闭 | 实际负责阶段群体 | 提供方/供应商及声明行政终端 | 每参考流 | 计量源厂交付平衡、密度状态、损失桥接、R和阶段份额证据 |
+| cp_utilities | p_support | 电力、热量、厂门水及配送 | 计量/源网络登记 | 独立资源；原生单位；日期读数；电压地理；交付体积质量及实际密度；源厂质量；配送损失产率及兼容平衡；泵网络阶段；R；份额 交流电表编号、地域、电压、供电路线、电网组合、供应商覆盖范围及按来源拆分的互斥 kWh 读数 | 各资源分核，自来水先证源至交付量及配送范围再用厂门产品；缺密度/产率/平衡不得猜。完整交付水与相同自有厂门/配送构成互斥 用电表及合同证据分别核对电网购电、专线购电和自发电。仅对符合中国低于 1 kV 用户侧电网消费组合的供电使用所选身份。 | kWh; MJ; kg; m3 | 每月及服务关闭 | 实际负责阶段群体 | 提供方/供应商及声明行政终端 | 每参考流 | 计量源厂交付平衡、密度状态、损失桥接、R和阶段份额证据 |
 | cp_material | p_records | 原纸及墨粉耗用 | 实体库存/批次 | 规格；单位；期初未用原料；全部外来收货含捐赠/未用退回；期末未用；互斥外部未用退货/转出键；期初/末在制成品内含量；损耗；发放/群体 | 分开核对原料耗用与内含结转；内部抵消，印刷发放/废次品/损耗保留；完整外部印刷与相同原料互斥 | kg | 收货/使用及关闭 | 完整责任服务/群体及结转 | 全部实际库房/印刷提供方 | 每参考流 | 盘点、捐赠/收货、原生规格及在制成品/处置责任台账 |
 | cp_digital | p_records | 计算、传输及存储 | 供应商/终端用量 | 负荷配置；实际vCPU及秒；原始传输存储bytes或明确已换单位值；清单十进制GB与供应GB/GiB及原生每单位字节；容量变更时间；各自然计费月起止计费时区完整月实际秒；实际子段秒；适用时固定原生月时长证据；已换算标志；冗余地域保存群体；正R；供应终端覆盖 | 导出原始遥测保单位和换算状态，清单bytes仅换十进制GB一次，供应原生另桥不重复字节转换。存储按实际自然计费月及容量边界分段，分别用各完整月长算后求和；固定原生月须证据并从同原始段重建，不假月份或重复流。完整供应与自有终端构成互斥 | vCPU-hour; GB; GB-month; MJ | 负荷/每月及保存关闭 | 实际使用及分配未来保存 | 全部声明供应商、分支及终端 | 每参考流 | 日志、约定、覆盖矩阵及未来尾部证据 |
-| cp_supplier | p_records; p_activity | 完整协会通知记录印刷及会议 | 供应使用账 | 格式页面单双面纸；验收废次品未用退回在制；会议面积时间；服务阶段群体；R单位配置阶段；重叠 | 核实际供应印刷会议及物料能源资本处理范围、库存群体责任R，预约不独证交付 | Item(s); m2-hour; supplier-native unit | 每收货会议及关闭 | 完整负责阶段尾部 | 实际供应及声明会员参与 | 每参考流 | 印刷使用发放退回、规格R及阶段覆盖 |
+| cp_supplier | p_records | outsourced_print | 供应使用账 | 格式页面单双面纸；验收废次品未用退回在制；会议面积时间；服务阶段群体；R单位配置阶段；重叠 | 核实际供应印刷会议及物料能源资本处理范围、库存群体责任R，预约不独证交付。仅采集 p_records 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | Item(s); m2-hour; supplier-native unit | 每收货会议及关闭 | 完整负责阶段尾部 | 实际供应及声明会员参与 | 每参考流 | 印刷使用发放退回、规格R及阶段覆盖 |
+| cp_supplier_activity | p_activity | venue | 供应使用账 | 格式页面单双面纸；验收废次品未用退回在制；会议面积时间；服务阶段群体；R单位配置阶段；重叠 | 核实际供应印刷会议及物料能源资本处理范围、库存群体责任R，预约不独证交付。仅采集 p_activity 适用字段。以原始记录标识关联跨过程台账，每笔数量只计一次。 | Item(s); m2-hour; supplier-native unit | 每收货会议及关闭 | 完整负责阶段尾部 | 实际供应及声明会员参与 | 每参考流 | 印刷使用发放退回、规格R及阶段覆盖 |
 | cp_professional | p_professional | 秘书簿记支付支持 | 供应任务时间交易账 | 角色任务交付；协会阶段；实测秘书簿记秒；人时钟表时；R配置阶段；交易类型状态请求失败重试结算退回；重叠 | 核对采购捐赠实际供应，桥角色时间原生交易状态和R；内部职务时间与完整外购互斥，货币储备不建物理需求 | secretary-person-hour; bookkeeper-person-hour; Item(s) | 每任务交易及关闭 | 完整负责跨度后续 | 实际协会供应及声明参与 | 每参考流 | 任务时间交易、原生规格R及重叠矩阵 |
 | cp_travel | p_activity | 服务旅行 | 实际行程登记 | 用途/服务；路线；距离；人数；方式/舱位/牵引；日期；供应R；共享受益者 | 核对实际票据/旅行，区分请求与实际出行，不记避免旅行；其它方式分列 | passenger-km | 每次行程 | 完整实际责任服务/群体 | 负责旅行及声明必要访问 | 每参考流 | 票据、路线、人数及边界/份额证据 |
 | cp_assets | p_support | 笔记本及建筑份额 | 完整寿命登记 | 配置资产；件数/面积；制造范围；服役日期；期间及全寿命同驱动使用；全部用户/闲置；累计和剩余份额；维护/处置；原生R | 盘点自有/借用资产，证明正寿命，核对历史/当前/未来份额，排除相同完整供应内含资本 | Item(s); m2-year; native driver | 年度/变更/退役 | 实际期间及全寿命基准 | 全部历史/当前/未来受益者 | 每参考流 | 资产及面积时间登记、寿命证据、累计台账及重叠控制 |
@@ -563,16 +564,16 @@ A通路治理协调清单采实际通知登记会议记录访问行政决定、�
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_service | association_service_output | Q计预声明同功能任务或持续期间规模质量渠道时长层正面合格唯一已交付单位，1 Item(s)由作者定。持续可用性须实际履行权利覆盖，不仅请求或时间。会议通知会员不默认完整单位，失败取消开放保责任不造产出，Q=0保绝对账。 | cp_service | 正有限Q；参考1 Item(s)；零Q独立绝对清单 | |
 | calc_normalize | all inventory rows | 各原生实测/推导期间或群体量，以有记录的分层份额归属一次，再仅除以Q一次，参考产出保持1 Item(s)。不将异质量纲资源合成一个物理池。 | all linked protocols; cp_service; resource-specific share | 原生单位每参考流 | ghg-product-2011 |
-| calc_supplier | all inventory rows | 供应商倍数 = 归属同量纲原生数量/正有限原生R，匹配功能、产品规格、硬件/格式、阶段、地理/年份及单位。已每参考流的量不得再次除以Q。完整服务与相同材料/能源/资本构成互斥。缺功能/配置/单位桥接则不可用。 | cp_supplier; cp_professional; cp_utilities; cp_waste; cp_digital; cp_travel; cp_assets; native R | 无量纲供应倍数；每参考流原生交换 | ghg-product-2011 |
+| calc_supplier | all inventory rows | 供应商倍数 = 归属同量纲原生数量/正有限原生R，匹配功能、产品规格、硬件/格式、阶段、地理/年份及单位。已每参考流的量不得再次除以Q。完整服务与相同材料/能源/资本构成互斥。缺功能/配置/单位桥接则不可用。 | cp_supplier; cp_supplier_activity; cp_professional; cp_utilities; cp_waste; cp_digital; cp_travel; cp_assets; native R | 无量纲供应倍数；每参考流原生交换 | ghg-product-2011 |
 | calc_kwh | electricity | 电表kWh乘3.6得MJ再分配归一；不重复电力供应已含上游效率。 | cp_utilities | MJ每参考流 | |
 | calc_material | copy_paper; toner | 原料耗用 = 期初未用原料 + 全部外部收货（含捐赠/未用退回）- 期末未用原料 - 互斥外部未用退货/转出，内部移动抵消。发放印刷文件、废次品及损耗保留。另设在制/成品内含台账，把期初既有负荷转给负责群体，期末未来群体负荷递延，不新增原料收货或删除实体领用。失败印刷/损耗保留实际责任，取用结转不重复历史供应，交付/处置尾部归该群体一次。完整外部印刷排除相同自有原料。所得归属供应仅除以Q一次。 | cp_material; raw and embodied WIP/finished ledgers; dispatch/loss/cohort records | 每参考流实际归属供应kg | |
-| calc_print_facility | outsourced_print; venue | 印刷量保实际格式页面纸及实测质量规格桥接；会议m2小时=不重叠负责面积乘实际秒/3600，有理由时含待命。明确阶段功能，发票预约不证明交付。未用废次品在制成品及原负荷和未来交付处置各一次，完整供应已含自有构成排除。匹配R缩放归一一次。 | cp_supplier; cp_material; cp_service | 每参考流印刷Item(s)或会议m2小时 | |
+| calc_print_facility | outsourced_print; venue | 印刷量保实际格式页面纸及实测质量规格桥接；会议m2小时=不重叠负责面积乘实际秒/3600，有理由时含待命。明确阶段功能，发票预约不证明交付。未用废次品在制成品及原负荷和未来交付处置各一次，完整供应已含自有构成排除。匹配R缩放归一一次。 | cp_supplier; cp_supplier_activity; cp_material; cp_service | 每参考流印刷Item(s)或会议m2小时 | |
 | calc_professional | secretariat; bookkeeping; payment_processing | 各供应角色人时=实际负责角色秒总和/3600，明确任务交付配置；R为钟表时或完整件服务须另桥。内部时间驱动资源与相同完整外购不双计。支付依实际原生类型状态含失败重试结算退回，费用本金会费不是量，一交易不为最终协会单位。匹配正功能单位阶段R，仅除Q一次。 | cp_professional; actual task/time/transaction ledger; native R | 每参考流角色人时或实际处理Item(s) | |
-| calc_digital | cloud_compute; network_data; cloud_storage | vCPU小时=实际vCPU乘秒数总和/3600，匹配配置。清单传输GB严格十进制：原始传输字节/1,000,000,000，仅换一次；保留遥测是原始bytes还是已换算量。供应商原生GB/GiB另分，1 GiB=1,073,741,824 bytes；原生需求=清单十进制GB乘1,000,000,000/供应原生单位实际字节数，再除正原生R。已换GB不得再次除字节因子，也不把GiB直接显示为清单GB。存储按声明供应商计费时区，在每实际自然计费月边界及每容量变化处分段。清单GB-month=逐月m逐子段i求和[(存储bytes_i/1,000,000,000)乘实际子段秒_i/该完整自然计费月实际秒_m]。各二月三月等采用各自实际月长及声明时间基准，不将跨月总和除任意单月长度；已换存储GB直接使用，不再除字节因子。供应商固定时长月仅在其参考明确证明时长约定时采用；原生月份或字节约定不同时，按同一不重叠原始容量时间分段重建相同需求的原生表达，再按R缩放。不得以假定固定月换已汇总自然月结果，不把显示和原生两种表达加成两条流。记录月起止时区、各输入单位状态及已作换算，明确冗余地域、历史当前未来保存责任和缺口。供应未含终端交流电时才另实测，直流电池量须有交流充电损失桥。无默认kWh/GB、终端功率或固定时长月。服务群体归属后仅除Q一次，已每参考需求不再次归一。 | cp_digital; original bytes/capacity/time segments; inventory decimal units; supplier-native byte/month evidence; actual billing month bounds/time zone; native R | 每参考流vCPU小时、十进制GB、自然计费月GB-month或终端MJ，附不重叠供应原生桥 | ghg-product-2011 |
+| calc_digital | cloud_compute; network_data; cloud_storage | vCPU小时=实际vCPU乘秒数总和/3600，匹配配置。清单传输GB严格十进制：原始传输字节/1,000,000,000，仅换一次；保留遥测是原始bytes还是已换算量。供应商原生GB/GiB另分，1 GiB=1,073,741,824 bytes；原生需求=清单十进制GB乘1,000,000,000/供应原生单位实际字节数，再除正原生R。已换GB不得再次除字节因子，也不把GiB直接显示为清单GB。存储按声明供应商计费时区，在每实际自然计费月边界及每容量变化处分段。清单GB-month=逐月m逐子段i求和[(存储bytes_i/1,000,000,000)乘子段实际秒数 seconds_i / 完整自然计费月实际秒数 seconds_m]。各二月三月等采用各自实际月长及声明时间基准，不将跨月总和除任意单月长度；已换存储GB直接使用，不再除字节因子。供应商固定时长月仅在其参考明确证明时长约定时采用；原生月份或字节约定不同时，按同一不重叠原始容量时间分段重建相同需求的原生表达，再按R缩放。不得以假定固定月换已汇总自然月结果，不把显示和原生两种表达加成两条流。记录月起止时区、各输入单位状态及已作换算，明确冗余地域、历史当前未来保存责任和缺口。供应未含终端交流电时才另实测，直流电池量须有交流充电损失桥。无默认kWh/GB、终端功率或固定时长月。服务群体归属后仅除Q一次，已每参考需求不再次归一。 | cp_digital; original bytes/capacity/time segments; inventory decimal units; supplier-native byte/month evidence; actual billing month bounds/time zone; native R | 每参考流vCPU小时、十进制GB、自然计费月GB-month或终端MJ，附不重叠供应原生桥 | ghg-product-2011 |
 | calc_assets | laptop_supply; building | 设备份额 = 群体驱动使用/正的全寿命同驱动使用，覆盖全部受益者及闲置/待命，分配实际配置资产及不重叠维护/处置。保留历史累计及修订后剩余寿命，闭账份额为一。建筑m2年 = 不重叠负责面积乘实际秒数/正的供应商年份秒数，其原生服务库存须将全寿命制造/维护/处置按核实全寿命面积时间摊销。以整栋件数参考的建筑须有独立量纲/寿命桥接。排除完整服务已含相同资本，匹配R且归一一次。 | cp_assets; lifetime/area/time; all-user ledger; native R | 每参考流资产Item(s)或建筑m2年 | ghg-product-2011 |
 | calc_travel | air_travel; rail_travel | 客公里 = 各实际路段km乘实际归属人数总和，按方式/舱位/牵引/地域拆分。共享路段向全部受益者仅分配一次。完整外购运输与相同自有燃料/车辆互斥，其它方式单列。按R缩放且仅除以Q一次，不记避免旅行。 | cp_travel; leg distance; passengers; mode and native R | 每参考流客公里 | |
 | calc_water | tap_water; water_distribution; wastewater | 交付水质量=实测交付体积乘实际兼容密度。厂门需求依有证据源网络平衡，仅比例产率适用时厂质量=交付质量/正有限实际产率，产率≤1，损失返流中间供应各核对一次。缺产率平衡密度不可用，不猜1/1000。配送需求保实际交付体积原生参考及阶段，不重复生产损失。场址污水独立建立实际收集厂流及组成负荷桥接，厂质量参考不通用换场址m3。匹配R、分配、仅除Q一次。 | cp_utilities; cp_waste; source/delivery/collection balances; actual density/yield; supplier R | 每参考流分别厂门kg、配送m3及场址/处理原生污水需求 | |
@@ -581,7 +582,7 @@ A通路治理协调清单采实际通知登记会议记录访问行政决定、�
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 质量要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_scope | reference and Q | 正面A/B资格、实际功能规模质量渠道任务期间交付及历史剩余责任核对，会费户会员会议数或仅经过时间不建立等价。 | cp_service |
 | dq_actual | all inventory rows | 记录实际发生或有证据未发生，实体供应含购买、捐赠及志愿者引起资源，保留原生单位、规格、自有/供应阶段及桥接缺口。 | All linked protocols; stock/coverage matrix |
@@ -593,6 +594,7 @@ A通路治理协调清单采实际通知登记会议记录访问行政决定、�
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
 | v_reference | association_service_output | 一个1 Item(s)产出、明确服务功能/规模/质量/持续期及正有限同质Q，未核实服务身份保持明确；作者参考约定不是来源固定数量。 | ghg-product-2011 |
+| v_power_scope | electricity | 所选 UUID 不得用于中国低于 1 kV 用户侧电网消费组合以外的供电，包括自发电。按来源核实数量和覆盖证据后方可合并负荷。 |  |
 | v_function | complete category | 须A实际非倡导业主租户协会功能或B有据残余差异判定，排具体会员及独立产品；目的不明组织或排除功能行政不自动残余。 | un-cpc3-95999; un-cpc3-95 |
 | v_quantity | all inventory rows | 每行单原子交换及每参考分母，推导量用calculated_value及采集协议；核实有限原生量、正R、量纲/配置/状态桥接及一次除Q，不造货币物料流或默认强度。 | ghg-product-2011 |
 | v_reconcile | resources and obligations | 保失败取消开放闲置待命、任务阶段在制成品原负荷、全用户历史资本、采购捐赠原库存及未来尾部。完整供应R、厂交付水和场址厂污水不默认身份因子。 | ghg-product-2011 |
@@ -613,10 +615,10 @@ A通路治理协调清单采实际通知登记会议记录访问行政决定、�
 
 ## 11. 数据源
 
-| 数据源编号 | 类型 | 参考文献 | 用途 |
+| Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc3-95999 | official_guidance | 联合国统计司CPC3.0子类95999（2025）；https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95999 | 业主租户非倡导及未另分类会员服务，仅类别不给数量分母。 |
-| un-cpc3-95 | official_guidance | 联合国统计司CPC3.0大类95（2025）；https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 会员范围及独立住宿教育医疗社会文体边界，不含全地产。 |
+| un-cpc3-95999 | official_guidance | 联合国统计司CPC 3.0子类95999（2025）；https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95999 | 业主租户非倡导及未另分类会员服务，仅类别不给数量分母。 |
+| un-cpc3-95 | official_guidance | 联合国统计司CPC 3.0大类95（2025）；https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | 会员范围及独立住宿教育医疗社会文体边界，不含全地产。 |
 | nsw-strata-roles | official_guidance | NSW政府，Who’s who in strata，2026-06-22更新；https://www.nsw.gov.au/housing-and-construction/strata/roles | 当地共同体决定记录职务委托行政及楼宇物业角色分界，不泛化法律阈值或强度。 |
 | reston-governance | official_guidance | Reston Association，Governance，观察2026-12-14；https://www.reston.org/101/Governance | 第一方会员监督委员会会议财务行政实例，混合组合按任务资格，不整体纳。 |
 | reston-documents | official_guidance | Reston Association，Governing Documents，观察2026-12-14；https://www.reston.org/218/Governing-Documents | 实际会籍权利治理文件及公共地产责任，当地契约不作通法。 |

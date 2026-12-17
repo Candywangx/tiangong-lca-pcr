@@ -3,9 +3,9 @@ generated_from: markdown
 source_markdown: pcr.en-US.md
 product_category_identity:
   canonical_pcr_id: "pcr.community-social-and-personal-services.human-health-and-social-care-services.welfare-services-without-accommodation"
-  classification_refs: "CPC3.0 five levels: 9 Community, social and personal services → 93 Human health and social care services → 935 Other social services without accommodation → 9353 Welfare services without accommodation → 93530 Welfare services without accommodation. Whole semantic category; accepted mapping is separate governance."
+  classification_refs: "CPC 3.0 five levels: 9 Community, social and personal services → 93 Human health and social care services → 935 Other social services without accommodation → 9353 Welfare services without accommodation → 93530 Welfare services without accommodation. Whole semantic category; accepted mapping is separate governance."
   covered_products: "Welfare-aid/rent-supplement/food-stamp eligibility determination and household budget counselling without accommodation, across actual providers/brands/populations/channels."
-  excluded_products: "Welfare-scheme public administration913, independent financial/investment/payment processing715, accounting/tax/legal82, clinical/accommodation and other distinct social-service functions; financial transfers are not physical service outputs."
+  excluded_products: "Welfare-scheme public administration 913, independent financial/investment/payment processing 715, accounting/tax/legal 82, clinical/accommodation and other distinct social-service functions; financial transfers are not physical service outputs."
   representative_product: "One actually completed, qualified welfare service unit within a homogeneous eligibility-case OR defined household-budget-counselling function/extent/quality/channel/bounded-duration stratum. These functions are not averaged as equivalent."
   production_route: "Actual service remit/need and household-person scope → intake/evidence collection or budget review → actual eligibility assessment/decision communication or defined budget counselling → qualified delivery/closure/handover → bounded follow-up/retention and attributable preparation/facility/digital/waste responsibility."
   market_state: "Delivered qualified assessment/counselling, not approval, money/benefit face value, income improvement, staff task or physical goods quantity."
@@ -316,7 +316,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_services
+              collection_protocol_id: cp_services_digital
               source_ids:
                 - ghg-product-2011
             ranges: []
@@ -325,7 +325,7 @@ process_inventory:
           name: "Welfare-case digital record storage service"
           flow_type: "product"
           property_unit: "Data volume-time / GB h"
-          description: "Actual native byte-time service with stated GB convention, replica/compression/metadata and bounded retention responsibility, not a standard record size per case or the financial transfer itself."
+          description: "Actual native byte-time service with stated GB convention, replica/compression/metadata and bounded retention responsibility, not a standard record size per case or the financial transfer itself. Report decimal GB in inventory and keep supplier-native quantities separate under calc_digital."
           amount:
             expression: "Actual attributable native cohort quantity / N; Actual native byte-time service with stated GB convention, replica/compression/metadata and bounded retention responsibility, not a standard record size per case or the financial transfer itself."
             value_mode: "calculated_value"
@@ -335,7 +335,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_services
+              collection_protocol_id: cp_services_digital
               source_ids:
                 - ghg-product-2011
             ranges: []
@@ -447,7 +447,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_services
+              collection_protocol_id: cp_services_support
               source_ids:
                 - ghg-product-2011
             ranges: []
@@ -628,11 +628,23 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "gross-issue/net-use/return closure; future stock retained"
     - protocol_id: cp_goods
-      process_id: "p_goods_p_waste"
-      flow_role: "conditional actual in-kind goods custody/handover"
+      process_id: "p_goods"
+      flow_role: "rice; rice_distribution"
       record_type: "unallocated physical stock/fate ledger"
       raw_fields: "each specific good/material/waste native unit/state/moisture/composition; all-custody opening/external receipts/closing/gross issues/internal unused returns/recipient-held future custody/disjoint unused external returns-transfers; disjoint unused stocks and opening-closing WIP, actual transformation inputs/added water/composition/yield, physical handover G count/same-configuration net kg/loss-spoilage-release fates; donor/retailer upstream responsibility/module coverage, goods versus eligibility/counselling function responsibility and physical burden relations; money/voucher rights/redemption amount ledger separate without kg conversion"
-      collection_method: "Activate only actual routes with each concrete exchange, calibrated weighing and same-state transformation bridges; unallocated physical balance and attributed service-burden ledger separate, no food quantity from face value and no repeated internal-return deductions"
+      collection_method: "Activate only actual routes with each concrete exchange, calibrated weighing and same-state transformation bridges; unallocated physical balance and attributed service-burden ledger separate, no food quantity from face value and no repeated internal-return deductions. Use only applicable fields for p_goods. Link shared records by source ID and count each quantity once across processes."
+      unit: "native goods unit; kg"
+      frequency: "each actual custody batch/handover/stock period"
+      temporal_coverage: "actual custody/handover and future-stock responsibility period"
+      site_scope: "all physical custody sites/beneficiary functions"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "physical quantities not multiplied by burden shares, future stock/WIP responsibility retained, absent-goods route evidenced"
+    - protocol_id: cp_goods_waste
+      process_id: "p_waste"
+      flow_role: "residue and disposal of transferred goods"
+      record_type: "unallocated physical stock/fate ledger"
+      raw_fields: "each specific good/material/waste native unit/state/moisture/composition; all-custody opening/external receipts/closing/gross issues/internal unused returns/recipient-held future custody/disjoint unused external returns-transfers; disjoint unused stocks and opening-closing WIP, actual transformation inputs/added water/composition/yield, physical handover G count/same-configuration net kg/loss-spoilage-release fates; donor/retailer upstream responsibility/module coverage, goods versus eligibility/counselling function responsibility and physical burden relations; money/voucher rights/redemption amount ledger separate without kg conversion"
+      collection_method: "Activate only actual routes with each concrete exchange, calibrated weighing and same-state transformation bridges; unallocated physical balance and attributed service-burden ledger separate, no food quantity from face value and no repeated internal-return deductions. Use only applicable fields for p_waste. Link shared records by source ID and count each quantity once across processes."
       unit: "native goods unit; kg"
       frequency: "each actual custody batch/handover/stock period"
       temporal_coverage: "actual custody/handover and future-stock responsibility period"
@@ -640,11 +652,35 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "physical quantities not multiplied by burden shares, future stock/WIP responsibility retained, absent-goods route evidenced"
     - protocol_id: cp_assets
-      process_id: "p_welfare_p_digital_p_support"
-      flow_role: "each actual device/asset"
+      process_id: "p_welfare"
+      flow_role: "laptop"
       record_type: "physical provenance/whole-life ledger"
       raw_fields: "device ID/configuration/physical purchase-borrow-rental-donation-transfer/in-use/retirement; laptop-specific architecture/battery-charger coverage/charge links; actual supplier R/unit/function/capacity/manufacture-maintenance-end-of-life; measured unit net kg/same-unit service-readiness h or cycles cohort-lifetime driver, all-prior-owner-user-period allocated/remaining shares/early-retirement scenario; terminal measured dry-net mass/composition/fate or supported scenario/same-lifetime disposal shares"
-      collection_method: "Verify each actual device/history, no universal battery or manufacture reset on transfer; native equipment-service versus expanded life and full versus split lifecycle paths exclusive"
+      collection_method: "Verify each actual device/history, no universal battery or manufacture reset on transfer; native equipment-service versus expanded life and full versus split lifecycle paths exclusive. Use only applicable fields for p_welfare. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; native driver"
+      frequency: "each asset event/allocation period"
+      temporal_coverage: "whole life or disclosed forecast scenario"
+      site_scope: "all owners/users/periods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "finite positive life/R; full history/remaining closure"
+    - protocol_id: cp_assets_digital
+      process_id: "p_digital"
+      flow_role: "asset use and shared lifetime drivers in p_digital"
+      record_type: "physical provenance/whole-life ledger"
+      raw_fields: "device ID/configuration/physical purchase-borrow-rental-donation-transfer/in-use/retirement; laptop-specific architecture/battery-charger coverage/charge links; actual supplier R/unit/function/capacity/manufacture-maintenance-end-of-life; measured unit net kg/same-unit service-readiness h or cycles cohort-lifetime driver, all-prior-owner-user-period allocated/remaining shares/early-retirement scenario; terminal measured dry-net mass/composition/fate or supported scenario/same-lifetime disposal shares"
+      collection_method: "Verify each actual device/history, no universal battery or manufacture reset on transfer; native equipment-service versus expanded life and full versus split lifecycle paths exclusive. Use only applicable fields for p_digital. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; native driver"
+      frequency: "each asset event/allocation period"
+      temporal_coverage: "whole life or disclosed forecast scenario"
+      site_scope: "all owners/users/periods"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "finite positive life/R; full history/remaining closure"
+    - protocol_id: cp_assets_support
+      process_id: "p_support"
+      flow_role: "asset use and shared lifetime drivers in p_support"
+      record_type: "physical provenance/whole-life ledger"
+      raw_fields: "device ID/configuration/physical purchase-borrow-rental-donation-transfer/in-use/retirement; laptop-specific architecture/battery-charger coverage/charge links; actual supplier R/unit/function/capacity/manufacture-maintenance-end-of-life; measured unit net kg/same-unit service-readiness h or cycles cohort-lifetime driver, all-prior-owner-user-period allocated/remaining shares/early-retirement scenario; terminal measured dry-net mass/composition/fate or supported scenario/same-lifetime disposal shares"
+      collection_method: "Verify each actual device/history, no universal battery or manufacture reset on transfer; native equipment-service versus expanded life and full versus split lifecycle paths exclusive. Use only applicable fields for p_support. Link shared records by source ID and count each quantity once across processes."
       unit: "Item(s); kg; native driver"
       frequency: "each asset event/allocation period"
       temporal_coverage: "whole life or disclosed forecast scenario"
@@ -652,11 +688,35 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "finite positive life/R; full history/remaining closure"
     - protocol_id: cp_services
-      process_id: "p_welfare_p_digital_p_support"
-      flow_role: "assessment/communication/storage/transport native services"
+      process_id: "p_welfare"
+      flow_role: "assessment"
       record_type: "actual delivery/supplier records"
-      raw_fields: "each service actual R/unit/function/quality/extent/capacity/covered stages; assessment accepted counts/stages/duration; call carrier IDs/actual connected seconds/group beneficiaries; storage interval bytes/start-end seconds/bytes_per_GB/replica-compression billing/retention tails; transport actual leg mode/km/passenger load-vehicle count/h/empty-return-wait/responsibility; raw-attributed-per-reference quantity state"
-      collection_method: "Match actual quantity/R to each service’s own native definition, not one contact/call as complete service and no repeated carrier legs/module internal resources"
+      raw_fields: "each service actual R/unit/function/quality/extent/capacity/covered stages; assessment accepted counts/stages/duration; raw-attributed-per-reference quantity state"
+      collection_method: "Match actual quantity/R to each service’s own native definition, not one contact/call as complete service and no repeated carrier legs/module internal resources. Use only applicable fields for p_welfare. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); s; min; GB h; native transport unit"
+      frequency: "each delivery/retention interval"
+      temporal_coverage: "actual stages/bounded support tails"
+      site_scope: "all participant/staff/collaborator/supplier users"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "positive finite matching-function R; no duplicate module expansion"
+    - protocol_id: cp_services_digital
+      process_id: "p_digital"
+      flow_role: "voice; storage"
+      record_type: "actual delivery/supplier records"
+      raw_fields: "each service actual R/unit/function/quality/extent/capacity/covered stages; call carrier IDs/actual connected seconds/group beneficiaries; storage interval bytes/start-end seconds/bytes_per_native_unit/replica-compression billing/retention tails; raw-attributed-per-reference quantity state. Original byte log, decimal GB and separate supplier-native units, byte factors and time basis."
+      collection_method: "Match actual quantity/R to each service’s own native definition, not one contact/call as complete service and no repeated carrier legs/module internal resources. Use only applicable fields for p_digital. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); s; min; GB h; native transport unit"
+      frequency: "each delivery/retention interval"
+      temporal_coverage: "actual stages/bounded support tails"
+      site_scope: "all participant/staff/collaborator/supplier users"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "positive finite matching-function R; no duplicate module expansion"
+    - protocol_id: cp_services_support
+      process_id: "p_support"
+      flow_role: "transport"
+      record_type: "actual delivery/supplier records"
+      raw_fields: "each service actual R/unit/function/quality/extent/capacity/covered stages; transport actual leg mode/km/passenger load-vehicle count/h/empty-return-wait/responsibility; raw-attributed-per-reference quantity state"
+      collection_method: "Match actual quantity/R to each service’s own native definition, not one contact/call as complete service and no repeated carrier legs/module internal resources. Use only applicable fields for p_support. Link shared records by source ID and count each quantity once across processes."
       unit: "Item(s); s; min; GB h; native transport unit"
       frequency: "each delivery/retention interval"
       temporal_coverage: "actual stages/bounded support tails"
@@ -667,7 +727,7 @@ dataset_production:
       process_id: "p_support"
       flow_role: "facility energy/water/building/actual combustion"
       record_type: "meter/space/stock/composition records"
-      raw_fields: "actual matching AC kWh/point/period/all-user preparation-vacancy; laptop B_ACeq_open-close_MJ/AC charging receipts/disjoint external energy transfers/batch losses/usable battery DC-state bridge/facility-meter charging overlap; water opening-closing/unit factor or measured m3; zone m2/start-end seconds/supplier-year seconds/whole-life area-time; each gas unused opening/receipts/closing/disjoint unused returns-transfers/reported-state m3-density kg-m3/T/absolute P/composition-moisture or MJ-NCV; fossil C/oxidation/same-unit molar masses or applicable factor/capture destinations"
+      raw_fields: "actual matching AC kWh/point/period/all-user preparation-vacancy; laptop B_ACeq_open-close_MJ/AC charging receipts/disjoint external energy transfers/batch losses/usable battery DC-state bridge/facility-meter charging overlap; water opening-closing/unit factor or measured m3; zone m2/start-end seconds/supplier-year seconds/whole-life area-time; each gas unused opening/receipts/closing/disjoint unused returns-transfers/reported-state m3-density kg-m3/T/absolute P/composition-moisture or MJ-NCV; fossil C/oxidation/same-unit molar masses or applicable factor/capture destinations; fuel grade and period, meter location, stock changes, burner or engine input, pre-combustion losses by species and destination, supporting readings and conversions"
       collection_method: "Subdivide same-state meters/stocks and reconcile all-user space-time/actual state conversion; remove facility-device charging/full-module utility overlap"
       unit: "MJ; kg; m3; m2 year"
       frequency: "meter intervals/fuel batches"
@@ -735,6 +795,7 @@ dataset_production:
       rule: "Within each identical material/state/native unit, net consumption = all unused opening + external receipts - all unused closing - disjoint unused external returns/transfers. Closing includes returned/activity-site/participant-held future stock; internal issues/returns are not new purchases. Gross issues minus unused returns/retention/transfers provide a subsidiary bridge reconciled to the whole-boundary stock without repeated deductions. Net=gross-tare; goods kg=measured count×evidenced same-configuration net kg/item. Opening WIP+actual net inputs=closing WIP+goods+waste/releases/fates, requiring same material/moisture/composition and actual added-material/transformation bridges, not unit yield. Record physical quantities/use-sale-gift-disposal separately; subdivide joint burdens then use evidenced physical relations, sharing resource-burden pools once only. Allocated service burdens are not an unallocated mass balance and goods have no automatic avoided burden. Unused stock and WIP must not overlap, and the net-input balance above has no second internal reusable-return term on its right. Bounded algebra check only: with no opening/closing unused activity-site stock, gross issue I_issue and internal unused return U_return give net withdrawal C=I_issue-U_return; opening WIP+C=closing WIP+goods+waste/releases, without U_return added again. When activity-site opening/closing unused stock exists, reconcile it through the all-site stock bridge rather than omit it. Future-unit WIP responsibility is not automatically all assigned to current delivered N. Milled rice requires real custody/handover on the same moisture/native-good basis; face value creates no rice kg. Recipient-held future goods still under this study actor custody/responsibility remain actual unused stock; effective physical/responsibility handover is G leaving the boundary, not also closing stock. Actual G forms only a labelled G/N physical record, without burden share, another welfare N or substitution credit. Actual upstream modules follow evidenced responsibility/stages and native q/R, excluding repeated stages already in food/full-distribution modules. Intended distribution G is disjoint from unused external returns/transfers U: G is not an unused-transfer deduction in C and not closing stock. Spoilage/discard losses are likewise not unused returns and retain consumed responsibility."
       inputs:
         - cp_goods
+        - cp_goods_waste
         - cp_materials
         - "gross issues"
         - "unused returns/retention"
@@ -747,9 +808,11 @@ dataset_production:
         - ghg-product-2011
     - id: calc_assets
       applies_to: "laptop; all actual added assets/split-disposal rows"
-      rule: "For asset j, f_j, cohort=u_j, cohort/u_j, lifetime with identical driver definition/unit and finite positive life; manufacture-equivalent items=f_j, cohort×1 physical asset, not assumed R=1. kg references need measured same-configuration net kg/item; native equipment-service-hour R excludes expanded lifecycle vectors. Borrow/lease/donation/transfer retains all-prior-owner-user-period allocated/remaining shares; separate physical purchases/in-use/retirement from equivalents. Cumulative≤1, allocated+remaining conserved, complete actual life including readiness/idle/early retirement closes to1. Unknown actual end-of-life needs a supported disclosed scenario reconciled with history later. For split disposal first add specific waste rows: A_disposal_cohort, r_kg=sum_j(f_j, cohort×m_terminal_j, r, drynet_kg), same manufacture share and evidenced terminal dry-net mass/composition/fate. A is already attributed, no further share/full current retirement added, then actual R and sole/N. Full-lifecycle/rental end-of-life excludes split disposal. Zero-use loss/retirement directly assigns one evidenced physical manufacture/end-of-life responsibility without zero-life division or invented mass/life."
+      rule: "For asset j, f_j, cohort=u_j, cohort/u_j, lifetime with identical driver definition/unit and finite positive life; manufacture-equivalent items=f_j, cohort×1 physical asset, not assumed R=1. kg references need measured same-configuration net kg/item; native equipment-service-hour R excludes expanded lifecycle vectors. Borrow/lease/donation/transfer retains all-prior-owner-user-period allocated/remaining shares; separate physical purchases/in-use/retirement from equivalents. Cumulative≤1, allocated+remaining conserved, complete actual life including readiness/idle/early retirement closes to 1. Unknown actual end-of-life needs a supported disclosed scenario reconciled with history later. For split disposal first add specific waste rows: A_disposal_cohort, r_kg=sum_j(f_j, cohort×m_terminal_j, r, drynet_kg), same manufacture share and evidenced terminal dry-net mass/composition/fate. A is already attributed, no further share/full current retirement added, then actual R and sole/N. Full-lifecycle/rental end-of-life excludes split disposal. Zero-use loss/retirement directly assigns one evidenced physical manufacture/end-of-life responsibility without zero-life division or invented mass/life."
       inputs:
         - cp_assets
+        - cp_assets_digital
+        - cp_assets_support
         - cp_waste
         - "same-unit driver/history/remaining shares"
         - "terminal mass/fate"
@@ -794,7 +857,7 @@ dataset_production:
         - epa-fugitive-2020
     - id: calc_carriers
       applies_to: "natural_gas"
-      rule: "For each fuel consumed_kg = unused_open_kg + external_receipts_kg - unused_close_kg - disjoint_unused_returns_or_transfers_kg, including all unused storage/use-system stock; internal filling is not purchase. Liquid kg = measured_L × same_state_density_kg_per_L; gas kg = volume_m3_at_reported_state × density_kg_per_m3_at_same_state. Retain actual/standard reported-volume T/absolute P/composition/moisture and density evidence rather than mixing standard and actual quantities. For energy measurement kg = measured_MJ / matching_NCV_MJ_per_kg with finite positive NCV on the matching net-calorific/moisture basis; routes are exclusive. Density is finite positive, no default NCV/efficiency; apply quantity-state controls to actual consumption."
+      rule: "For each fuel consumed_kg = unused_open_kg + external_receipts_kg - unused_close_kg - disjoint_unused_returns_or_transfers_kg, including all unused storage/use-system stock; internal filling is not purchase. Liquid kg = measured_L × same_state_density_kg_per_L; gas kg = volume_m3_at_reported_state × density_kg_per_m3_at_same_state. Retain actual/standard reported-volume T/absolute P/composition/moisture and density evidence rather than mixing standard and actual quantities. For energy measurement kg = measured_MJ / matching_NCV_MJ_per_kg with finite positive NCV on the matching net-calorific/moisture basis; routes are exclusive. Density is finite positive, no default NCV/efficiency; apply quantity-state controls to actual consumption. Use net fuel consumption for supply only. Reconcile actual combustion separately under calc_combustion."
       inputs:
         - cp_facility
         - stocks
@@ -806,10 +869,12 @@ dataset_production:
         - ghg-product-2011
     - id: calc_combustion
       applies_to: "combustion_co2"
-      rule: "Use one evidenced route per fuel. Carbon route: for a fuel measured as energy, m_fuel_kg = E_fuel_MJ / NCV_MJ_per_kg on the matching net-calorific and moisture basis; for measured fuel mass use it directly. m_CO2_kg = m_fuel_kg × c_fossil_C_kg_per_kg × oxidation_fraction × (molar_mass_CO2 / molar_mass_C). Alternatively use a verified applicable EF_kgCO2_per_MJ × E_fuel_MJ or EF_kgCO2_per_kg × m_fuel_kg with matching native basis. Do not add alternative routes. Fuel amounts/factors are finite nonnegative; NCV and molar masses finite positive, with both molar masses in the same mass-per-mole unit; fossil-carbon and oxidation fractions lie between zero and one. Retain composition/factor provenance, technology, geography/year, capture boundary and uncertainty; no default carbon fraction or factor is supplied. For the carbon route, formed CO2 minus verified captured/exported or retained CO2 gives atmospheric release; a net-release factor already including capture must not be reduced again. Capture destinations and any negative or unexplained balance require reconciliation. Keep biogenic CO2 separate and avoid upstream supplier combustion duplication. Allocate the actual own-combustion kg pool and divide by N once."
+      rule: "For each on-site gas use, reconcile each fuel and period separately before allocation. On a common mass basis, consumed_kg = burned_kg + noncombustion_loss_kg. Keep the full net consumption in fuel supply burdens. Use measured burner or engine input without a second deduction, or derive burned_kg by subtracting verified disjoint pre-combustion losses from net consumption. Reconcile transfers and reusable returns in stock first. Track leaks, spills and venting once by actual species and destination, separating recovery, treatment and release. Require finite nonnegative terms. Flag missing evidence or imbalance for review without assuming zero losses or inferring combustion from an unexplained residual. For both carbon and factor routes set m_fuel_kg = burned_kg and use only the corresponding burned energy for E_fuel_MJ. Use one evidenced route per fuel. Carbon route: for a fuel measured as energy, m_fuel_kg = E_fuel_MJ / NCV_MJ_per_kg on the matching net-calorific and moisture basis; for measured burned mass use it directly. m_CO2_kg = m_fuel_kg × c_fossil_C_kg_per_kg × oxidation_fraction × (molar_mass_CO2 / molar_mass_C). Alternatively use a verified applicable EF_kgCO2_per_MJ × E_fuel_MJ or EF_kgCO2_per_kg × m_fuel_kg with matching native basis. Do not add alternative routes. Fuel amounts/factors are finite nonnegative; NCV and molar masses finite positive, with both molar masses in the same mass-per-mole unit; fossil-carbon and oxidation fractions lie between zero and one. Retain composition/factor provenance, technology, geography/year, capture boundary and uncertainty; no default carbon fraction or factor is supplied. For the carbon route, formed CO2 minus verified captured/exported or retained CO2 gives atmospheric release; a net-release factor already including capture must not be reduced again. Capture destinations and any negative or unexplained balance require reconciliation. Keep biogenic CO2 separate and avoid upstream supplier combustion duplication. Allocate the actual own-combustion kg pool and divide by N once."
       inputs:
         - cp_facility
-        - "fuel mass or energy"
+        - "net consumption"
+        - "pre-combustion losses and destinations"
+        - "burned mass or corresponding energy"
         - NCV
         - "fossil carbon"
         - oxidation
@@ -834,17 +899,21 @@ dataset_production:
       rule: "Actual finite positive R_native must match native unit AND function/stage, need-quality/extent-duration/channel-capacity/covered lifecycle. Assessment counts, call minutes, vehicle/passenger-km and service units are not equivalent by similar dimension. Cohort path: supplier vector×A_native/R_native then /N once; already per-reference path: vector×I_native/R_native without another /N; exclusive. Transport native quantities use actual same-leg d_km×real passenger/vehicle count or measured hours/responsibility, preserving empty-return/wait without occupancy defaults. Full purchased versus repeated own stages and native asset-service versus lifecycle expansion are exclusive."
       inputs:
         - cp_services
+        - cp_services_digital
+        - cp_services_support
         - cp_episode
         - cp_assets
+        - cp_assets_digital
+        - cp_assets_support
         - "actual native R/function/stages"
       output: "semantic/native supplier multiplier"
       source_ids:
         - ghg-product-2011
     - id: calc_digital
       applies_to: "storage"
-      rule: "GB h=sum(bytes_k/bytes_per_GB×elapsed_seconds_k/3600), segmented at actual stored-volume changes. bytes_per_GB is finite positive and data/time finite nonnegative. Actual replica/compression/metadata/retention convention matches finite positive supplier R_GBh; do not multiply replicas already included. Retention tails are explicit/bounded, unit counts do not imply record sizes; scale native quantity under quantity-state/actual-R controls and normalize once."
+      rule: "Inventory GB h = sum((bytes_k / 1000000000) × elapsed_seconds_k / 3600). Split at every change of stored bytes, configuration or responsibility. Require finite nonnegative bytes and elapsed time. Match logical or physical storage, compression, metadata and replication to the supplier boundary. Count bundled replicas once. Keep bounded retention beyond completion and actual deletion evidence. Never infer bytes from service counts. Inventory uses decimal GB (1 GB = 1000000000 bytes). For each supplier, reconstruct the same segments from original bytes using its evidenced positive bytes per native unit (1 GiB = 1073741824 bytes) and matching time basis. Divide only native demand by the matching finite positive native reference R. Never label GiB as GB or sum both representations. Attribute once and divide only cohort quantities by N once."
       inputs:
-        - cp_services
+        - cp_services_digital
         - "byte/time intervals"
         - convention
         - "replica/retention"
@@ -856,7 +925,7 @@ dataset_production:
       applies_to: "voice"
       rule: "Minutes=sum(unique_actual_connected_seconds)/60. A group call on one carrier is not multiplied by persons; count distinct actual carrier legs once within supplier scope. Use finite nonnegative seconds/finite positive matching R_min, actual beneficiary attribution then native q/R/sole/N; already per-reference quantities are not divided again. Minutes do not imply device energy/video bytes/financial outcome."
       inputs:
-        - cp_services
+        - cp_services_digital
         - "actual carrier/seconds"
         - "native R"
       output: "min per reference flow/supplier multiplier"
@@ -868,7 +937,10 @@ dataset_production:
       inputs:
         - cp_waste
         - cp_goods
+        - cp_goods_waste
         - cp_assets
+        - cp_assets_digital
+        - cp_assets_support
         - "net weights"
         - "actual flow/time"
         - fate
@@ -888,11 +960,11 @@ dataset_production:
     - id: dq_physical
       applies_to: "materials/goods/assets"
       requirement: "All-site unused stock/gross issue/net consumption/returns and physical goods distinct from burden allocation; borrowed history/remaining/same-life end-of-life conserved."
-      evidence: "cp_materials; cp_goods; cp_assets; cp_waste"
+      evidence: "cp_materials; cp_goods; cp_goods_waste; cp_assets; cp_assets_digital; cp_assets_support; cp_waste"
     - id: dq_native
       applies_to: "all suppliers/support"
       requirement: "Evidence positive actual R/unit/function/scope, each device architecture/charge state, all-user preparation/vacancy, quantity-state/single normalization."
-      evidence: "cp_services; cp_facility; cp_cooling"
+      evidence: "cp_services; cp_services_digital; cp_services_support; cp_facility; cp_cooling"
     - id: dq_disclosure
       applies_to: "applied dataset"
       requirement: "Restrict sensitive household/income/eligibility/case evidence; add every omitted actual row, unverified identities/missing applicable quantities reviewed not zero, without financial/entitlement/legal authority."
@@ -900,7 +972,7 @@ dataset_production:
 validation_rules:
   - rule_id: validation_rule_1
     applies_to: "foreground_dataset_conformance"
-    rule: "Require one welfare_output and finite positive N of actual matching completed function/household-person/extent/quality/channel/duration. Audit BOTH welfare eligibility and household-budget category coverage while keeping applied strata separate. Public ownership, income documentation or financial vocabulary do not themselves classify scheme administration, accounting or financial advice. Verify actual front-line versus913 administration and other financial/legal/clinical/accommodation/social functions. Approved/refused completed assessments can both qualify; pending/documents/interviews/group or family members are not automatically full cases, and budget counselling is not an eligibility decision. Retain preparation/rework/no-show/failure/cancellation/pending/closed readiness and bounded follow-up without money/approval/income-success denominators, credits or resource deletion."
+    rule: "Require one welfare_output and finite positive N of actual matching completed function/household-person/extent/quality/channel/duration. Audit BOTH welfare eligibility and household-budget category coverage while keeping applied strata separate. Public ownership, income documentation or financial vocabulary do not themselves classify scheme administration, accounting or financial advice. Verify actual front-line versus 913 administration and other financial/legal/clinical/accommodation/social functions. Approved/refused completed assessments can both qualify; pending/documents/interviews/group or family members are not automatically full cases, and budget counselling is not an eligibility decision. Retain preparation/rework/no-show/failure/cancellation/pending/closed readiness and bounded follow-up without money/approval/income-success denominators, credits or resource deletion."
     source_ids: []
   - rule_id: validation_rule_2
     applies_to: "foreground_dataset_conformance"
@@ -921,30 +993,30 @@ published_dataset_profile:
 data_sources:
   - id: "un-cpc-2025"
     type: "official_guidance"
-    reference: "UNSD,CPC3.0 Explanatory Notes,30 June2025,PDF390–392,410–413,497–498,506,508–512; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
-    used_for: "Whole93530 eligibility determination connected with aid/rent supplements/food stamps AND household budget counselling, express public-administration913 exclusion and functional financial/legal/accounting/tax/clinical/accommodation/social neighbors. No actual jurisdiction eligibility, income/benefit/approval/resource/success numbers adopted."
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, PDF 390–392, 410–413, 497–498, 506, 508–512; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Whole 93530 eligibility determination connected with aid/rent supplements/food stamps AND household budget counselling, express public-administration 913 exclusion and functional financial/legal/accounting/tax/clinical/accommodation/social neighbors. No actual jurisdiction eligibility, income/benefit/approval/resource/success numbers adopted."
   - id: "ghg-product-2011"
     type: "standard"
-    reference: "WRI/WBCSD,Product Life Cycle Accounting and Reporting Standard(2011),printed28–29,36,42,62–63; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), printed 28–29, 36, 42, 62–63; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
     used_for: "General functional-unit/lifecycle/data/physical allocation. Case, transfer-stock/WIP, same-lifetime terminal, native-R and quantity-state equations are authored foreground controls, not welfare intensity or policy/financial advice."
   - id: "epa-fugitive-2020"
     type: "official_guidance"
-    reference: "US EPA,Fugitive Emissions Guidance(December2020),PDF11–12,15; https://19january2021snapshot.epa.gov/sites/static/files/2020-12/documents/fugitiveemissions.pdf"
+    reference: "US EPA, Fugitive Emissions Guidance(December 2020), PDF 11–12, 15; https://19january2021snapshot.epa.gov/sites/static/files/2020-12/documents/fugitiveemissions.pdf"
     used_for: "Stored/acquired/disbursed refrigerant and nominal-capacity balance context; actual-installed/external-origin unused-batch controls separately authored without purchased-gas shortcuts or default leakage/GWP."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:38808ddf6d857988e1758b1778e01572de526f9c41c21619d565d981f8ba5210"
+  source_sha256: "sha256:df7a186f28ffa0226ca399723486f6c86adbb9f3b3023c65095bb1bb5df5d919"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8914"
+    - unit_id: "normative_8924"
       family: "system_boundary"
       span:
         start:
-          offset: 8914
+          offset: 8924
           line: 63
           column: 1
         end:
-          offset: 13668
+          offset: 13678
           line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual welfare function/remit, household-individual need/eligibility or counselling scope, intake/state/responsibility, unused physical stock/WIP and existing device/record history/remaining shares. |\n| starting_condition_role | Entry to actual eligibility determination or household budget counselling, not manufacture of a household, entitlement, money or financial improvement. |\n| product_classification_scope | Whole 93530 including both non-residential welfare eligibility and household-budget functions; actual scheme administration, financial/accounting/legal/clinical/accommodation/other social functions separated. |\n| recursive_input_rule | Full purchased welfare packages or support stages match actual native R/extent/stages without repeated own tasks/materials/devices or another complete unit for nested casework. |\n| upstream_dataset_requirement | Actual casework/verification/communication/record support, travel/space/energy/assets and wastes, with preparation/pending/failure/follow-up responsibility; actual goods/payment-support services only within declared actual responsibility. |\n| disclosure | Actual remit/function/recipient and unit quality/duration/channel, completion and decision states, all-user/inter-provider scope, financial transfers versus physical quantities/burdens, stocks/WIP/scaling/native R and identity gaps. |\n\nInclude actual intake/evidence verification, eligibility assessment/decision communication or household-budget review/counselling, required accessibility/representative coordination, actual preparation/requested-documents/rework/pending/failed/cancelled tasks and bounded follow-up/retention. One contact/referral is not proof of complete or downstream delivery; actual assessment completion can be independent of approval/payment. Identify shared-family contacts, representatives, staff and other users without creating a full service for every participant. Scheme-administration, clinical/legal/accounting/financial/payment processing or accommodation stages are separately scoped by actual function/provider; public status or free price alone does not decide classification or burden.\n\nMaintain a financial ledger for cash, rent supplements, voucher/food-stamp rights and redemptions without treating face value as kg/kWh, resource quantity, N or avoided emissions. A digital or paper voucher is not the food it might purchase: actual printing, transaction processing, device/network/storage and redemption/transport/food supply stages are recorded only when actually delivered within declared responsibility, with actual native quantities and R. No automatic beneficiary-spending basket, income-improvement credit or presumed full voucher redemption. Do not count both a complete delivery/redemption module and its repeated physical/digital components.\n\nActual in-kind goods are conditional separate routes, not a standard welfare package or implication that food-stamp determination supplies rice. For the concrete milled-rice example and every other actual good, preserve all-custody raw physical unused stock, WIP, actual distributed/returned/lost/spoiled fates separately from service-burden allocation. A donated/free good has real physical quantity; upstream burden ownership/stages need evidence, not a zero-price shortcut or double counting donor/retailer modules. Packaging/handling, food transformations, recipient-held future stock and transport follow actual responsibility. Physical handover to a recipient is not itself another eligibility/counselling output.\n\nFull purchased stages exclude repeated own resources. On-site, home and remote services retain actual device/network/power, transport and preparation/closed/readiness support; each device has its own architecture rather than universal batteries. Native equipment service and expanded lifetime vectors, full-lifecycle/rental and split manufacture/terminal disposal are exclusive. Borrow/lease/donation/moving retains all-owner life history/remaining shares; actual physical retirement differs from same-share service-lifecycle terminal burden.\n\nThese minimal conditional atomic cards are not a fixed office kit or exhaustive service list. Add each actual omitted paper/voucher/package/good/food/hygiene/chemical, energy/heat/fuel/device, network/compute/payment or other supplier service, transport leg, maintenance, segregated waste and elementary release before claiming completeness. Distinguish evidenced absence from applicable missing data, close every household/individual/representative/staff/other programme and resource period, and retain unknown as review rather than zero (`ghg-product-2011`).\n\n"
@@ -964,11 +1036,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8914
+              offset: 8924
               line: 63
               column: 1
             end:
-              offset: 8935
+              offset: 8945
               line: 63
               column: 22
           text: "## 5. System Boundary"
@@ -984,15 +1056,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33999"
+    - unit_id: "normative_34129"
       family: "allocation"
       span:
         start:
-          offset: 33999
+          offset: 34129
           line: 488
           column: 1
         end:
-          offset: 35862
+          offset: 35992
           line: 494
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nDirectly assign exclusive household/case tasks and subdivide eligibility/counselling, distinct scheme administration, actual goods handling and facility meters where possible. Only an unallocated native resource pool B receives A_j=B×w_j/W, with finite positive W=sum(w_j) and finite nonnegative evidenced weights; already attributed quantities are not shared again. Validate actual case workload/group benefit, device use-readiness, space-time and transport load separately, closing all individuals/households, family representatives, staff and other programmes. Neither approved-claim count nor money value is a universal physical allocator. Retain pending/preparation/rework/failure/cancellation/closed readiness and bounded follow-up under actual responsibility rather than attribute resources only to approved claims.\n\nFinancial transfers, physical goods quantities and service burdens are distinct ledgers. Preserve the whole unallocated custody process’s physical input/unused stock/WIP/handover/waste/release balance before any burden allocation. Physical handover G is not multiplied by burden shares; its separately labelled G/N record is not a second welfare output or a mass balance against allocated input derivatives. First subdivide genuinely different functions; unavoidable joint burdens need an underlying evidenced physical relationship. Native q/R scaling and sole/N normalization follow quantity state without further shares. Full/split, own/purchased and native asset-service/expanded-life routes are exclusive; all-owner history and manufacture/terminal shares conserve life. No automatic money/goods/approval/income/substitution credit. Economic allocation is a disclosed sensitivity only when physical relationships cannot be established, never a standard aid-amount ratio (`ghg-product-2011`).\n\n"
@@ -1012,11 +1084,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33999
+              offset: 34129
               line: 488
               column: 1
             end:
-              offset: 34039
+              offset: 34169
               line: 488
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1032,18 +1104,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_63917"
+    - unit_id: "normative_71554"
       family: "validation"
       span:
         start:
-          offset: 63917
-          line: 540
+          offset: 71554
+          line: 545
           column: 1
         end:
-          offset: 66993
-          line: 548
+          offset: 74631
+          line: 553
           column: 1
-      markdown: "## 9. Validation Rules\n\nRequire one welfare_output and finite positive N of actual matching completed function/household-person/extent/quality/channel/duration. Audit BOTH welfare eligibility and household-budget category coverage while keeping applied strata separate. Public ownership, income documentation or financial vocabulary do not themselves classify scheme administration, accounting or financial advice. Verify actual front-line versus913 administration and other financial/legal/clinical/accommodation/social functions. Approved/refused completed assessments can both qualify; pending/documents/interviews/group or family members are not automatically full cases, and budget counselling is not an eligibility decision. Retain preparation/rework/no-show/failure/cancellation/pending/closed readiness and bounded follow-up without money/approval/income-success denominators, credits or resource deletion.\n\nKeep cash/benefit/face-value rights and redemption in financial records separate from actual physical goods and transaction-support services. Actual distribution G is not the deducted unused-transfer term and discard loss is not an unused return; verify actual native stock/gross issues/unused internal returns/closing stock and disjoint WIP, actual transformation/moisture/added-material bridge and physical releases/handover/loss fates. Do not repeat an internal return already in closing or charge all future stock/WIP to current N; effective handover and retained custody are not the same closing stock. Preserve the raw whole-custody physical ledger separately from the service-burden derivative; physical G is not multiplied by burden shares, its labelled G/N is not another welfare unit or a claimed balance against allocated input derivatives. Match actual good/service supplier quantity/R/stages without monetary-to-kg conversion or repeating complete modules/components.\n\nVerify native R/unit/function/quality/capacity/period/covered stages, only unassigned B receiving one all-user share, attributed cohort sole/N and already-per-reference/already-scaled states without repeated division/scaling. Full/split, own/purchased and asset native-service/lifetime-expansion routes are exclusive. Preserve all-owner device history/remaining shares, same manufacture share times supported terminal dry-net composition/fate and independent current physical retirement, including zero-use evidenced responsibility without invented life/mass. Check own-device architecture, actual AC/DC/charging-loss/storage and meter overlap, building area-time/all-user closure, transport load/empty-return/wait, same-state fuel/NCV/carbon/capture and full S+C refrigerant release versus external unused-batch consumption. Negative/unexplained residuals need review, not clamping. Every actual omitted atomic resource/waste/release and unverified identity/applicable missing quantity must be added or disclosed. Environmental conformance is not entitlement, financial, legal, clinical or scientific approval. Sources: `un-cpc-2025`; `ghg-product-2011`; `epa-fugitive-2020`.\n\n"
+      markdown: "## 9. Validation Rules\n\nRequire one welfare_output and finite positive N of actual matching completed function/household-person/extent/quality/channel/duration. Audit BOTH welfare eligibility and household-budget category coverage while keeping applied strata separate. Public ownership, income documentation or financial vocabulary do not themselves classify scheme administration, accounting or financial advice. Verify actual front-line versus 913 administration and other financial/legal/clinical/accommodation/social functions. Approved/refused completed assessments can both qualify; pending/documents/interviews/group or family members are not automatically full cases, and budget counselling is not an eligibility decision. Retain preparation/rework/no-show/failure/cancellation/pending/closed readiness and bounded follow-up without money/approval/income-success denominators, credits or resource deletion.\n\nKeep cash/benefit/face-value rights and redemption in financial records separate from actual physical goods and transaction-support services. Actual distribution G is not the deducted unused-transfer term and discard loss is not an unused return; verify actual native stock/gross issues/unused internal returns/closing stock and disjoint WIP, actual transformation/moisture/added-material bridge and physical releases/handover/loss fates. Do not repeat an internal return already in closing or charge all future stock/WIP to current N; effective handover and retained custody are not the same closing stock. Preserve the raw whole-custody physical ledger separately from the service-burden derivative; physical G is not multiplied by burden shares, its labelled G/N is not another welfare unit or a claimed balance against allocated input derivatives. Match actual good/service supplier quantity/R/stages without monetary-to-kg conversion or repeating complete modules/components.\n\nVerify native R/unit/function/quality/capacity/period/covered stages, only unassigned B receiving one all-user share, attributed cohort sole/N and already-per-reference/already-scaled states without repeated division/scaling. Full/split, own/purchased and asset native-service/lifetime-expansion routes are exclusive. Preserve all-owner device history/remaining shares, same manufacture share times supported terminal dry-net composition/fate and independent current physical retirement, including zero-use evidenced responsibility without invented life/mass. Check own-device architecture, actual AC/DC/charging-loss/storage and meter overlap, building area-time/all-user closure, transport load/empty-return/wait, same-state fuel/NCV/carbon/capture and full S+C refrigerant release versus external unused-batch consumption. Negative/unexplained residuals need review, not clamping. Every actual omitted atomic resource/waste/release and unverified identity/applicable missing quantity must be added or disclosed. Environmental conformance is not entitlement, financial, legal, clinical or scientific approval. Sources: `un-cpc-2025`; `ghg-product-2011`; `epa-fugitive-2020`.\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1060,12 +1132,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 63917
-              line: 540
+              offset: 71554
+              line: 545
               column: 1
             end:
-              offset: 63939
-              line: 540
+              offset: 71576
+              line: 545
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1084,181 +1156,181 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8914"
+      unit_id: "normative_8924"
       source_span:
         start:
-          offset: 10383
+          offset: 10393
           line: 76
           column: 1
         end:
-          offset: 11170
+          offset: 11180
           line: 76
           column: 788
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8914"
+      unit_id: "normative_8924"
       source_span:
         start:
-          offset: 11172
+          offset: 11182
           line: 78
           column: 1
         end:
-          offset: 11839
+          offset: 11849
           line: 78
           column: 668
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8914"
+      unit_id: "normative_8924"
       source_span:
         start:
-          offset: 11841
+          offset: 11851
           line: 80
           column: 1
         end:
-          offset: 12560
+          offset: 12570
           line: 80
           column: 720
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8914"
+      unit_id: "normative_8924"
       source_span:
         start:
-          offset: 12562
+          offset: 12572
           line: 82
           column: 1
         end:
-          offset: 13104
+          offset: 13114
           line: 82
           column: 543
     - pointer: "/system_boundary/rules/4"
       rule_id: "system_boundary_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8914"
+      unit_id: "normative_8924"
       source_span:
         start:
-          offset: 13106
+          offset: 13116
           line: 84
           column: 1
         end:
-          offset: 13666
+          offset: 13676
           line: 84
           column: 561
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_33999"
+      unit_id: "normative_34129"
       source_span:
         start:
-          offset: 34041
+          offset: 34171
           line: 490
           column: 1
         end:
-          offset: 34863
+          offset: 34993
           line: 490
           column: 823
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_33999"
+      unit_id: "normative_34129"
       source_span:
         start:
-          offset: 34865
+          offset: 34995
           line: 492
           column: 1
         end:
-          offset: 35860
+          offset: 35990
           line: 492
           column: 996
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_63917"
+      unit_id: "normative_71554"
       source_span:
         start:
-          offset: 63941
-          line: 542
+          offset: 71578
+          line: 547
           column: 1
         end:
-          offset: 64831
-          line: 542
-          column: 891
+          offset: 72469
+          line: 547
+          column: 892
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_63917"
+      unit_id: "normative_71554"
       source_span:
         start:
-          offset: 64833
-          line: 544
+          offset: 72471
+          line: 549
           column: 1
         end:
-          offset: 65813
-          line: 544
+          offset: 73451
+          line: 549
           column: 981
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_63917"
+      unit_id: "normative_71554"
       source_span:
         start:
-          offset: 65815
-          line: 546
+          offset: 73453
+          line: 551
           column: 1
         end:
-          offset: 66991
-          line: 546
+          offset: 74629
+          line: 551
           column: 1177
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8914"
+      unit_id: "normative_8924"
       source_span:
         start:
-          offset: 8914
+          offset: 8924
           line: 63
           column: 1
         end:
-          offset: 8935
+          offset: 8945
           line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8914"
+      unit_id: "normative_8924"
       source_span:
         start:
-          offset: 8963
+          offset: 8973
           line: 67
           column: 1
         end:
-          offset: 10381
+          offset: 10391
           line: 74
           column: 250
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33999"
+      unit_id: "normative_34129"
       source_span:
         start:
-          offset: 33999
+          offset: 34129
           line: 488
           column: 1
         end:
-          offset: 34039
+          offset: 34169
           line: 488
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_63917"
+      unit_id: "normative_71554"
       source_span:
         start:
-          offset: 63917
-          line: 540
+          offset: 71554
+          line: 545
           column: 1
         end:
-          offset: 63939
-          line: 540
+          offset: 71576
+          line: 545
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1267,5 +1339,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:38808ddf6d857988e1758b1778e01572de526f9c41c21619d565d981f8ba5210"
-  generated_content_sha256: "sha256:1ee4e6f94213349cb9f6f08d9529ec23929625c3e302a18d95c496946e7520ae"
+    sha256: "sha256:df7a186f28ffa0226ca399723486f6c86adbb9f3b3023c65095bb1bb5df5d919"
+  generated_content_sha256: "sha256:3160f71490dedf3fd218b0e9c501b302110d09859041fbebbf9e8d9b8bb983ab"

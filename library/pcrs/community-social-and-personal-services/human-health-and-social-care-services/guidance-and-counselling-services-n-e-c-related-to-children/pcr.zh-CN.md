@@ -46,7 +46,7 @@ sync_with: pcr.en-US.md
 | 参考流属性 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | 参考单位 | Item(s) |
-| 必需限定信息 | 实际社会功能/议题及教育/临床/法律相邻；资格/辖区/来源及儿童/父母/照护者角色；个体个案或家庭个案约定；需求/任务/程度/质量/合格角色/时长/渠道；履行终点和团体/个案唯一性；W/N_F；准备/失败/备用/运输/有界追踪/交接责任；全用户物理份额；quantity_state、实际原生R/阶段；库存/设备/供电/寿命/去向及不确定性 |
+| 必需限定信息 | 实际社会功能/议题及教育/临床/法律相邻; 资格/辖区/来源及儿童/父母/照护者角色; 个体个案或家庭个案约定; 需求/任务/程度/质量/合格角色/时长/渠道; 履行终点和团体/个案唯一性; W/N_F; 准备/失败/备用/运输/有界追踪/交接责任; 全用户物理份额; quantity_state; 实际原生R/阶段; 库存/设备/供电/寿命/去向及不确定性 |
 
 必需限定信息须在实际数据集元数据或等效说明声明。参考产品UUID留空且manifest声明未解决，已核数量属性/单位组只支持本明确数量，不是产品身份或等价。个体个案与家庭个案产出为不同基准，双方父母/儿童/职员不增一个家庭个案接触数。团体、远程、危机、收养、行为、学校等任务在范围/质量/时长不同时保持不同F。仅登记、连接分钟/消息、在场或结果不满足终点。
 
@@ -424,14 +424,14 @@ sync_with: pcr.en-US.md
 
 以下为PCR作者前景LCA操作方法，待科学审核。UN定义完整社会指导类别，替代照护指南提供较窄家庭支持背景，不作临床/法律/安置要求，GHG给通用服务/边界/物理分配方法。均不规定本接触单位、年龄、会话/团体/项目长度、方案、设备、寿命、资源或结果因子。输入有限且数量/时间非负，实际密度/单件质量/物理驱动/寿命/原生R及N_F分母为正且范围/单位一致。适用数量/换算/质量未知仍为缺口。
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_service | reference_service | 计数前定义一个同质F和W。N_F为按一个明确个体个案或家庭个案约定的唯一实际履行有限个案接触数，不同议题/功能/需求/任务程度/质量/时长/渠道分属不同F。对象一般为父母，但实际儿童/其他照护者责任也可符合。明确所需/交付指导任务与终点证据、合格角色/可及/隐私及实际起终/时长，不以登记、连接、在场或结果计。一个家庭个案接触中的双方父母、儿童、照护者和职员不增产出，地址/法律家庭/成员数不自动是个案数。团体按唯一合格个案终点计，不按出席；远程/异步建议须实际任务审核/建议/计划/沟通终点，不按消息/分钟。预声明危机/转介指导终点可履行而不要求危机解决或收养完成，但中断普通会话不能改名完成。部分/失败/准备及有界追踪保留实际资源。N_F>0，原始产出N_F -> N_F/N_F=1 Item(s)。 | cp_service; cp_reference_service | N_F Item(s) | `ghg-product-2011` |
 | calc_share | all inventory rows | 记录quantity_state为pool_unallocated、cohort_attributed或per_F。互斥池q_attr=q_directF+(d_F/H_all)*q_shared，H_all>0且0<=d_F<=H_all。实际任务/负载/空间时间/路线/容量驱动覆盖全部儿童/父母/照护者/职员及其他对象/活动，完整池各份额和1。职员参与为资源受益/使用，不是第二交付家庭个案。已归属F量不再乘份额。团体会面、个案讨论或父母联合通话不按每人重复整个房间/设备/车辆/网络会话。准备/失败/备用/追踪资源保留实际负责F或明确失败/容量账，不虚构完成产出。 | 各原生协议; cp_service | q_attr | `ghg-product-2011` |
-| calc_power | service_power | E_MJ=(末kWh-初kWh)*3.6，核对实际重置/进出电。计量自身笔记本/打印机/场所实际交流使用点，对直接任务与剩余全用户池归属一次。实际直流/电池量须实测交流输入或本充电器/损失证据桥接，不假定100%效率。去除同数字/打印/设备/场所供应阶段已含电量，不并计完整供应与自身组件电量。不按同址或家庭数计整户/学校电力。 | cp_service_power | E_attr MJ | `ghg-product-2011` |
+| calc_power | service_power | 由电表期末和期初读数计算 E_MJ = (end_kWh - start_kWh) × 3.6，核对实际重置/进出电。计量自身笔记本/打印机/场所实际交流使用点，对直接任务与剩余全用户池归属一次。实际直流/电池量须实测交流输入或本充电器/损失证据桥接，不假定100%效率。去除同数字/打印/设备/场所供应阶段已含电量，不并计完整供应与自身组件电量。不按同址或家庭数计整户/学校电力。 | cp_service_power | E_attr MJ | `ghg-product-2011` |
 | calc_heat | heat | 采用实测热MJ或实际GJ*1000，匹配分区、W及实际全用户任务/负载/空间时间责任，含归属就绪。外购热与同现场燃料/燃烧阶段互斥，实际燃料须自身身份/量/能量排放桥接。不设每接触供热默认。 | cp_heat | heat_attr MJ | `ghg-product-2011` |
 | calc_water | water | 采用实测质量或m_kg=V_m3*rho_kg_per_m3，实际密度/条件为正。同范围核对进量、饮用/滞留/蒸发/储量/非排水/排水量。直接任务或剩余全用户池归属一次，不从一次接触推整户/学校基础量。 | cp_water | water_attr kg | `ghg-product-2011` |
-| calc_stock | soap, paper, toner | 逐准确产品/配方/批次保留未用库U0/U1，排除未消耗在制W0/W1。设外部接收X_in、外部未用退回X_ret、外部转交X_out、毛领G、可复用未消耗内部返库R及G外实际未用库丢弃/损失S：U0+X_in+R=U1+G+X_ret+X_out+S。因此Q_net=U0+X_in-U1-X_ret-X_out=G-R+S。毛工序W0+G=使用+工序丢弃+R+W1+工序损失，各实际项互斥。投入材料使用量Q_use=Q_net+W0-W1=使用+工序丢弃+工序损失+S进入原生管线。内部R已进库平衡/U1或后续G，不作额外外扣或再次工序损失。未用/在制库存及上游历史保留至实际使用，不按当前采购或重复计期末存量。用实测张/数量乘实际正干单件质量或实际体积乘正密度，准确配方/浓度；墨盒数须实际碳粉含量/残余，有效组分/盒体不是成品碳粉/皂。完整外购打印/供应阶段与同纸/碳粉/水/设备拆分互斥。 | cp_soap; cp_paper; cp_toner | Q_use原生材料量 | `ghg-product-2011` |
+| calc_stock | soap, paper, toner | 逐准确产品/配方/批次保留未用库U0/U1，排除未消耗在制W0/W1。设外部接收X_in、外部未用退回X_ret、外部转交X_out、毛领G、可复用未消耗内部返库R及G外实际未用库丢弃/损失S：U0+X_in+R=U1+G+X_ret+X_out+S。因此Q_net=U0+X_in-U1-X_ret-X_out=G-R+S。毛工序W0 + G = 使用量 + 工序丢弃量 process_discard + R + W1 + 工序损失 process_loss，各实际项互斥。投入材料使用量Q_use=Q_net+W0-W1=使用+工序丢弃+工序损失+S进入原生管线。内部R已进库平衡/U1或后续G，不作额外外扣或再次工序损失。未用/在制库存及上游历史保留至实际使用，不按当前采购或重复计期末存量。用实测张/数量乘实际正干单件质量或实际体积乘正密度，准确配方/浓度；墨盒数须实际碳粉含量/残余，有效组分/盒体不是成品碳粉/皂。完整外购打印/供应阶段与同纸/碳粉/水/设备拆分互斥。 | cp_soap; cp_paper; cp_toner | Q_use原生材料量 | `ghg-product-2011` |
 | calc_device | laptop, printer | 逐实际本设备保留期初新/旧/在用/个人/借用、所有/保管、领用/归还/转交、实际全用户使用/归属容量、维护/报废及累计历史。选择一个物理有据使用设备小时或含归属备用/故障的归属可用小时驱动，分子及正H_life约定相同。Q_device是已归属F原生device*h，不再分配。原生供应R device*h服务与展开B_attr=B_life*Q_device/H_life互斥，不再除寿命。自身架构决定供电/充电/电池存在，采用实际交流或有据直流/充电损失桥接，不向缺席架构强设电池，未知非缺席。已含制造/运作电力/电池/维护/修理/终阶段不重复。个人/借用/旧资产既非零也非每次交接新制造，转交不是报废/避免采购。跨全用户/全时期累计完整寿命份额<=1且闭合1，寿命变化/提前报废/超额须保留历史账并重估剩余份额，不重置寿命/截去超额。 | cp_laptop; cp_printer | Q_device device*h或B_attr | `ghg-product-2011` |
 | calc_building | building | Q_area=A_directF*y_W+sum A_shared*y_W*s_F，采用实际W/年约定及一次实测全用户任务/空间/负载划分，含儿童、父母、照护者、职员及其他学校/家庭/社区/办公室活动。这是已归属F的m2*year，不再分配，不因地点计整户/学校。原生供应R m2*year服务与展开B_attr=B_life*Q_area/(A_all*L_year)互斥，A_all、L_year>0，不并记或再次除寿命。跨全用户/时期累计完整寿命份额<=1且闭合1，寿命/使用/容量/退役变化须保留历史账并重估剩余责任，不重置寿命。 | cp_building | Q_area m2*year或B_attr | `ghg-product-2011` |
 | calc_transport | staff_travel, family_travel | q_vehiclekm=sum实际路段km乘一次物理F责任份额，跨全部儿童/父母/照护者/陪同/从业者/其他乘客及停靠，采用实际路线/负荷/空间/可及因果。纳入负责失败/空驶/去返路段。同共享路段只进一次，不在staff_travel/family_travel整段重复或每家属重复。已归属路段不再分配。客km/吨km须实际负荷/功能/单位桥接和兼容供应R。完整外购燃料/车辆/驾驶/排放阶段与相同自营资源互斥，自营分别增各准确燃料/密度/能量桥接、车辆寿命和有据物质/排放。不设标准距离/乘载。 | cp_staff_travel; cp_family_travel | q_attr vehicle*km | `ghg-product-2011` |
@@ -443,7 +443,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 质量要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_case | reference_service | 实际儿童相关社会目的、需求及资格/来源，学校问题不一概排除，教育过程功能另审；实际个体/家庭个案基准、角色、合格交付/任务质量/可及/隐私/时长/渠道证据。家庭参与和观点背景不自动作法律或临床规则。 | `unsd-cpc3-2025`; `un-alternative-care-2009` |
 | dq_trace | all inventory rows | 代表性实际议题/需求/工作量/渠道及季节/样本量，失败/准备/未结个案/追踪责任，全用户物理驱动、准确库存/配方及原生供应R/阶段、资产/供电/寿命/去向历史。披露不确定性、未知、隐私限制及敏感性，不仅选成功家庭或造默认。 | `ghg-product-2011` |
@@ -470,8 +470,8 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-| 数据源编号 | 类型 | 参考文献 | 用途 |
+| Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| unsd-cpc3-2025 | official_guidance | UNSD CPC Version3.0 Explanatory Notes (30June2025), complete originalPDF51293520/9352/93510/93530/93590,511parent935,50592920,507medical,508nursing,509paramedical/residential,410legal. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整类别及学校社会/教育过程和其他实际功能边界，全部五级分类 |
-| un-alternative-care-2009 | official_guidance | United Nations Guidelines for the Alternative Care of Children,A/RES/64/142,adopted18December2009,published24February2010,complete originalPDF2–4,6–8 (purpose/principles,scope,family-support paras32–38). https://digitallibrary.un.org/record/673583/files/A_RES_64_142-EN.pdf | 较窄家庭支持/参与/家访/团体/个案讨论背景，不作完整93520定义、不并其全部医疗/教育/经济/住宿组成、不作临床/法律规则或结果/资源默认 |
-| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011),complete originalPDF30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用GHG服务单位、边界和物理分配背景，全部个案接触/原生R/库存/寿命/失败公式为待科学审核PCR作者LCA操作 |
+| unsd-cpc3-2025 | official_guidance | UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), original PDF pages 512 (93520/9352/93510/93530/93590), 511 (parent 935), 505 (92920), 507 (medical), 508 (nursing), 509 (paramedical/residential), 410 (legal). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整类别及学校社会/教育过程和其他实际功能边界，全部五级分类 |
+| un-alternative-care-2009 | official_guidance | United Nations Guidelines for the Alternative Care of Children, A/RES/64/142, adopted 18 December 2009, published 24 February 2010, complete original PDF 2–4, 6–8 (purpose/principles, scope,family-support paras 32–38). https://digitallibrary.un.org/record/673583/files/A_RES_64_142-EN.pdf | 较窄家庭支持/参与/家访/团体/个案讨论背景，不作完整93520定义、不并其全部医疗/教育/经济/住宿组成、不作临床/法律规则或结果/资源默认 |
+| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), complete original PDF 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用GHG服务单位、边界和物理分配背景，全部个案接触/原生R/库存/寿命/失败公式为待科学审核PCR作者LCA操作 |
