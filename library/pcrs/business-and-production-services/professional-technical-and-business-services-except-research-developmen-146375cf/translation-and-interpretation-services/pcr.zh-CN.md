@@ -103,6 +103,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_output`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：执行资源 (`p_operations`)
 
@@ -124,6 +132,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_energy`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_operation_electricity)
+  - 上限：max(H_operation_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 operation_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 笔记本电脑，完整系统 (`laptop_manufacture`)
 
@@ -190,6 +206,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_ai`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hosted_text_inference)
+  - 上限：max(H_hosted_text_inference)
+  - 单位：block
+  - 基准：每参考流，按 qa_matched_records 独立核对 hosted_text_inference
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 托管音频会议中继服务 (`hosted_audio_relay`)
 
@@ -265,6 +289,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_print`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_outsourced_print)
+  - 上限：max(H_outsourced_print)
+  - 单位：sheet
+  - 基准：每参考流，按 qa_matched_records 独立核对 outsourced_print
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：废物保管及处理 (`p_waste`)
 
@@ -286,6 +318,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_shred`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_completed_dry_shredding)
+  - 上限：max(H_completed_dry_shredding)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 completed_dry_shredding
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -305,6 +345,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_paperwaste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_toner_printed_paper_waste)
+  - 上限：max(H_toner_printed_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 toner_printed_paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃有线USB双耳耳机 (`discarded_usb_headset`)
 
@@ -320,6 +368,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_headsetwaste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_discarded_usb_headset)
+  - 上限：max(H_discarded_usb_headset)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 discarded_usb_headset
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -362,6 +418,7 @@ sync_with: pcr.en-US.md
 | `eligible_expansion` | 仅具资格上游产品或服务输入 | 对有限非负具资格群组原生q_native_j及兼容有限S_j>0，按明确分量身份、顺序、单位及供应商边界加(q_native_j/S_j)*E_supplier_j。直接基本排放、废物产生输出、参考输出及已结算、结转物理移动不调用供应商。结转向量直接计一次，不再q/S。 | q_native_j; S_j; E_supplier_j; 流属性及单位; 地域及时间; 供应商纳入范围; 资格状态 | 原始Q归一化之前的群组环境向量 | `ghg-product-2011` |
 | `finite_settlement` | cp_finite_event及关联执行资源 | 按唯一键保留实际资源记账；按匹配原义务、版本、范围，以增量实际完成替换剩余预测或记一次版本差额。登记事件数非交换。资源量进入所属规则且仅具资格时q/S展开。 | 原合同、群组ID及Q; 任务ID; 义务版本; 匹配预测及实际资源键; 实际完成验收及时间; 剩余待履行范围; 唯一一次增量结算键; 执行资源原始量及原阶段历史引用 | 实际资源及独立识别剩余情景 | `ghg-product-2011` |
 | `final_reference` | 群组结果 | E_T=sum具资格上游展开向量+直接向量+结转向量+已核实报告群组既往向量，各计一次；有限Q>0时result=E_T/Q。数量行不得预除以Q。保留既往受益者及历史基准；未知既往向量或缺实际资源时仅限小计，不是完整总计。 | 具资格展开向量; 直接向量; 结转向量; 报告群组既往向量; Q | 每一份具限定信息验收参考交付 | `ghg-product-2011` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 | requirement_id | 适用对象 | 质量要求 | 证据 |

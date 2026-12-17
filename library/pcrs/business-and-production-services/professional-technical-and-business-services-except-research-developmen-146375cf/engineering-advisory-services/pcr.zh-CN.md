@@ -138,6 +138,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_external_test`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_external_test)
+  - 上限：max(H_external_test)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 external_test
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -173,6 +181,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_office_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_office_power)
+  - 上限：max(H_office_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 office_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 内部失效调查用电（`lab_power`）
 
@@ -190,6 +206,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_lab_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lab_power)
+  - 上限：max(H_lab_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 lab_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 印制工程证据（`paper`）
 
@@ -209,6 +233,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper)
+  - 上限：max(H_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 分析用台式计算机制造份额（`desktop`）
 
@@ -226,6 +258,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_desktop`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_desktop)
+  - 上限：max(H_desktop)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 desktop
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 内部加载设备制造份额（`test_machine`）
 
@@ -304,6 +344,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 产生：废碳钢试验试样（`steel_waste`）
 
@@ -321,6 +369,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_steel_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_steel_waste)
+  - 上限：max(H_steel_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 steel_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 产生：废丙-2-醇清洗液（`ipa_waste`）
 
@@ -338,6 +394,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_ipa_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ipa_waste)
+  - 上限：max(H_ipa_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ipa_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -388,6 +452,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_advice_output`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -415,6 +487,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_follow_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_follow_power)
+  - 上限：max(H_follow_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 follow_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -450,6 +530,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_ipa_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ipa_treatment)
+  - 上限：max(H_ipa_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ipa_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已完成的无污染碳钢试验废料电弧炉重熔处理（`steel_treatment`）
 
@@ -467,6 +555,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_steel_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_steel_treatment)
+  - 上限：max(H_steel_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 steel_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已完成的分选未涂布印刷废纸水力碎浆处理（`paper_treatment`）
 
@@ -484,6 +580,14 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_treatment)
+  - 上限：max(H_paper_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -549,6 +653,7 @@ sync_with: pcr.en-US.md
 | calc_stock | 所有清单行 | 核对期初实物+新供给+回收=消耗+不可逆损失+外退+期末；配对内部转移相消。依alloc_stock_waste分别保留制造阶段状态及结转向量。未知实物去向为明确缺口。 | 称量库存及化学/保管区室; 制造历史 | 消耗/损失合格部分、保留部分及去向缺口 | ghg-product-2011 |
 | calc_waste | 所有清单行 | 期初废物+产生=期末储存+实际完成+已实物转出但未完成，保管阶段兼容且不重复中间转移。每批保留原产生Q，包括旧废物。情景/实际仅匹配一次；声明回收产物、残渣、排放及未验证下游路线。 | 批次质量; 日期; 运营完成; 原始Q; 匹配版本 | 实际完成兼容处理输入及待定状态 | ghg-product-2011 |
 | calc_expand | 所有清单行 | 仅对合格上游产品/服务输入：已归属q_native/S乘完整供应向量，S>0且有限兼容；随后将队列总环境向量及原生交换严格除以原始Q一次。结转向量仅直接计一次/Q。原生量、S和环境向量不能互换；输出严格为1。直接基本/废物输出不调用供应方。 | 已归属原生数量; 供应范围及S; 结转向量; Q | 每参考流展开环境向量及独立保留原生清单 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 
 

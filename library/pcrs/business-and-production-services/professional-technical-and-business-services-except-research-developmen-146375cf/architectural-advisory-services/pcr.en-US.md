@@ -123,6 +123,14 @@ Mandatory quantity derivation and state restrictions: Accepted survey packages a
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_survey`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_survey)
+  - Upper: max(H_survey)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for survey
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -148,7 +156,7 @@ Measured local computing, printing, lighting and evidenced shared facility elect
 
 Mandatory quantity derivation and state restrictions: cp_analysis_power kWh × 3.6 after causal native allocation by calc_pool; calc_expand then divide by Q once.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Calculated value (`calculated_value`)
@@ -158,6 +166,14 @@ Mandatory quantity derivation and state restrictions: cp_analysis_power kWh × 3
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_analysis_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_analysis_electricity)
+  - Upper: max(H_analysis_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for analysis_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purchased architectural analysis computing (`cloud`)
 
@@ -175,6 +191,14 @@ Mandatory quantity derivation and state restrictions: Provider job logs for the 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cloud`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud)
+  - Upper: max(H_cloud)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Reusable analysis computer manufacture share (`desktop`)
 
@@ -236,6 +260,14 @@ Mandatory quantity derivation and state restrictions: Actual generated kg assign
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_generation`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -251,7 +283,7 @@ Actual local devices and evidenced hearing/meeting facilities for remote or in-p
 
 Mandatory quantity derivation and state restrictions: cp_delivery_power actual nonoverlapping delivery kWh, allocated by calc_pool, ×3.6 to MJ; compatible calc_expand then divide by original Q once.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Calculated value (`calculated_value`)
@@ -261,6 +293,14 @@ Mandatory quantity derivation and state restrictions: cp_delivery_power actual n
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_delivery_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hearing_electricity)
+  - Upper: max(H_hearing_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for hearing_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -284,6 +324,14 @@ One accepted independent architectural advisory commission, identified as advice
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_accept`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -301,7 +349,7 @@ Only internal work and local record retention actually required by a finite cont
 
 Mandatory quantity derivation and state restrictions: cp_followup_power actual matched-event kWh × 3.6, allocated to original cohort; calc_event replaces matched forecasts once and uses original Q, never current-period new commissions.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Calculated value (`calculated_value`)
@@ -311,6 +359,14 @@ Mandatory quantity derivation and state restrictions: cp_followup_power actual m
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_followup_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Completed specific waste operation (`paper_sorting`)
 
@@ -328,6 +384,14 @@ Mandatory quantity derivation and state restrictions: Only completed-input kg wi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_sorting)
+  - Upper: max(H_paper_sorting)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_sorting
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -353,6 +417,14 @@ Only actual system-unit retirement, separate from historical fractional manufact
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_asset_end`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_desktop_waste)
+  - Upper: max(H_desktop_waste)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for desktop_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -395,6 +467,7 @@ The following operational protocols and conservation equations are authored fore
 | calc_stock | paper | For each paper lot: opening+purchases+transfers_in=consumed+irreversible_unused_loss+transfers_out+closing, all finite nonnegative kg. Reconcile consumed paper to retained copies, generated waste and evidenced other fates. Preserve manufacture state per portion: finalized causes no new expansion, native-eligible consumed/lost kg can expand once, carried vector transfers its proportional burden once. Include irreversible unused loss in original responsible output cohort even if it never became a report; unknown fate remains a gap, never an inferred air release. Remaining kg and vector/native remainder travel together. | stock lots; manufacture state; original Q | stock and manufacture closure | ghg-product-2011 |
 | calc_waste | paper_waste; paper_sorting | For every original waste lot retain its generating cohort and original finite positive Q. Use the same interval [t0,t1) and the same declared material, moisture/composition and input basis throughout the custody ledger. G, T and O denote mutually exclusive generator storage, transit and operator-pending states. dispatch_G counts only G-to-T transfers, receipt_O only T-to-O receipts, and return_received_G only actual T-to-G returns. Direct G-to-O or O-to-G legs use only the paired other_in/other_out terms and never these three dedicated counters. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Record each direct receipt, return, reject, cross-custodian transfer and evidenced pre-completion loss explicitly in the appropriate other_in/other_out term, with paired event IDs: an operator return via transit is O other_out/T other_in and then T return_received_G/G return_received_G, not an additional generation or a duplicated direct return. Direct generator-to-operator transfers use paired G other_out/O other_in. Each other_out term distinguishes internal transfers from actual boundary exits and pre-completion losses; retain the specific evidenced fate and continuing original-cohort responsibility for each exit. Sum the three ledgers only after cancelling paired internal transfers: total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. Dispatch/receipt logs are not additional final quantities, returned material is not generated twice, and processing a lot through successive downstream stages does not multiply this ledger completion. All measured stocks/flows must be finite nonnegative; retain each signed unresolved residual separately as a blocking reconciliation gap, never as inferred air, completed treatment or a balancing quantity. completed_input is the actual original input whose specifically named operation completed during this interval, not received quantity, pre-completion loss, or recovered-product yield. Keep treatment-stage physical inputs, water/reagents, process stocks, products, residues and species-specific losses in a separate actual process balance; if partial processing changes the material, retain original-input status equivalents separately from measured physical masses and disclose unresolved conversion. Only cumulative quantities measured from the same evidenced zero-opening lot origin may omit total_open. All custody, completion, scenario replacements and any transferred follow-on duties retain original Q; no unsupported credit or disappearance of burden is allowed.  Waste-generation output remains generation/original Q; only evidenced actual completion invokes a compatible completed-input supplier. Keep treatment products, residues and downstream routes separate; unknown is not zero. | original lot/Q; common interval; G/T/O openings and closings; generation/dispatch/receipt/returns; other inputs/outputs; pre-completion losses and fates; completed input; paired event/version; actual/pending resources | waste event and responsibility closure | ghg-product-2011 |
 | calc_event | followup_electricity; paper_sorting | Maintain finite nonexchange duty/event IDs with original commission/generator Q, actual performing resources, pending scope and matching keys. Scenario total=actual completed portions+remaining forecast portions, displayed separately from actual-only total. Partial actual replaces only its matched forecast portion once; final actual removes the final matched forecast, or a versioned delta adjusts the prior posting once. Never add actual to an unchanged full forecast. Internal clarification is represented by actual electricity/work/device records, not a purchased session proxy. No generic durable lifetime obligation amortization. | event IDs; versions; resources; forecast matches; original Q | actual and pending versions without duplicate posting | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

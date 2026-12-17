@@ -108,7 +108,7 @@ Original collection and normalization context: per reference flow
 
 Include management office and directly metered on-site management electricity. Subtract no tenant electricity by assumption; isolate measured tenant circuits and supplier-contained electricity.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
@@ -118,6 +118,14 @@ Include management office and directly metered on-site management electricity. S
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_admin`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_admin_electricity)
+  - Upper: max(H_admin_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for admin_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated office printing paper (`paper`)
 
@@ -138,6 +146,14 @@ Conditional on physical printing; electronic-only delivery needs an evidenced ab
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_admin`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper)
+  - Upper: max(H_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -162,6 +178,14 @@ Reference output only; excluded from upstream expansion. UUID unresolved; item-c
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_reference`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Provider premises and computing assets (`assets`)
 
@@ -234,6 +258,14 @@ Conditional on purchased cloud computing. Provider vector must state electricity
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_digital`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_vm_service)
+  - Upper: max(H_vm_service)
+  - Unit: vCPU h at declared memory and location
+  - Basis: Per reference flow, independently screened by qa_matched_records for vm_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Public internet data transmission service (`data_service`)
 
@@ -296,7 +328,7 @@ Original collection and normalization context: per reference flow
 
 Only equipment operation actually delivered within this management component, disjoint from admin_electricity and purchased service vectors.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
@@ -306,6 +338,14 @@ Only equipment operation actually delivered within this management component, di
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_onsite_electricity)
+  - Upper: max(H_onsite_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for onsite_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Potable tap water (`tap_water`)
 
@@ -326,6 +366,14 @@ Conditional on physical supply within the component; tenant production/process w
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tap_water)
+  - Upper: max(H_tap_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for tap_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sodium hypochlorite aqueous disinfectant (`hypochlorite`)
 
@@ -346,6 +394,14 @@ Conditional on actual self-delivered disinfection; no default dose or solution-t
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hypochlorite)
+  - Upper: max(H_hypochlorite)
+  - Unit: kg of declared concentration solution
+  - Basis: Per reference flow, independently screened by qa_matched_records for hypochlorite
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electric centrifugal water pump (`pump_capital`)
 
@@ -366,6 +422,14 @@ Conditional on self-delivered physical pumping. Customer-owned pump construction
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical_assets`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pump_capital)
+  - Upper: max(H_pump_capital)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for pump_capital
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Window cleaning service (`cleaning_service`)
 
@@ -386,6 +450,14 @@ Only if commissioned as delivered component of this management output; pure coor
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_procurement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cleaning_service)
+  - Upper: max(H_cleaning_service)
+  - Unit: m2 per documented cleaning event
+  - Basis: Per reference flow, independently screened by qa_matched_records for cleaning_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Land-parcel boundary inspection service (`boundary_inspection`)
 
@@ -406,6 +478,14 @@ Conditional for agricultural, forestry, industrial or other properties, includin
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_procurement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_boundary_inspection)
+  - Upper: max(H_boundary_inspection)
+  - Unit: km per documented inspection event
+  - Basis: Per reference flow, independently screened by qa_matched_records for boundary_inspection
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Standing-tree pruning service (`tree_pruning`)
 
@@ -426,6 +506,14 @@ Conditional on commissioned property-care component. Harvesting timber as anothe
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_procurement`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tree_pruning)
+  - Upper: max(H_tree_pruning)
+  - Unit: Item(s) of accepted tree-event at declared tree class
+  - Basis: Per reference flow, independently screened by qa_matched_records for tree_pruning
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Activated-sludge treatment service for domestic wastewater (`sewage_treatment`)
 
@@ -446,6 +534,14 @@ Only the matched actual activated-sludge route for sewage, confirmed by treatmen
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_sewage_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sewage_treatment)
+  - Upper: max(H_sewage_treatment)
+  - Unit: m3 of wastewater actually treated
+  - Basis: Per reference flow, independently screened by qa_matched_records for sewage_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -470,6 +566,14 @@ Conditional on actual discharge, separately characterize pollutants where requir
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sewage)
+  - Upper: max(H_sewage)
+  - Unit: m3 at measured dispatch
+  - Basis: Per reference flow, independently screened by qa_matched_records for sewage
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Provider waste custody and treatment handoff (`waste`)
 
@@ -496,6 +600,14 @@ Only actual repulping of paper_waste with route and accepted-treatment evidence.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_paper_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_repulping)
+  - Upper: max(H_paper_repulping)
+  - Unit: kg of waste paper actually repulped
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_repulping
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dismantling and material-separation service for discarded laptop computers (`laptop_dismantling`)
 
@@ -540,6 +652,14 @@ Keep generation, retained stock and dispatch separate; recovery benefit scenario
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg at dispatch
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded laptop computer (`laptop_waste`)
 
@@ -560,6 +680,14 @@ Conditional on actual disposal; reuse transfers and disposal routes have separat
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_laptop_waste)
+  - Upper: max(H_laptop_waste)
+  - Unit: kg at dispatch
+  - Basis: Per reference flow, independently screened by qa_matched_records for laptop_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -605,6 +733,7 @@ Collection-output contract: Amount rule states the final exchange quantity at th
 | `waste_ledger` | sewage; paper_waste; laptop_waste | opening + generated = measured_dispatch + closing + other_outflow. Keep measured_dispatch primary; treated is separately receipted with owner. Pending = dispatched not yet treatment-confirmed, reconciled by stream and period; replace scenario when actual arrives, never add both. | opening; generated; measured_dispatch; closing; other_outflow; treated; cp_waste; cp_physical_waste | Disjoint dispatch and treatment ledgers | ghg-product-2011 |
 | residual_assignment | failed, idle and retirement residual accounts | After the first all-beneficiary split, retain failed/idle/retirement residual accounts separately from final delivered-service numerators. For each residual native quantity or inherited vector A, identify the benefiting compatible service pools with evidenced reserved capacity or causal workload w_s. If A is nonzero require complete finite nonnegative w_s and positive sum(w_all); transfer A*w_s/sum(w_all) once into those pools and remove the same amount from the residual account, conserving the original total. Do not exclude other products or incompatible strata, allocate an entire facility to one management output, or allocate by successful output count alone. Zero residual bypasses division. If no justified assignment exists, retain unallocated A and block a complete normalized result. Q=0 pools retain absolute burdens for a documented later cohort or remain unresolved; no zero intensity. Already assigned B or H bypasses this transfer. Asset original fractions are not reposted by residual reassignment. | residual A; complete causal w; service pool and posting IDs; Q | Conserved final B/H and explicit unallocated remainder | ghg-product-2011 |
 | `supplier_expansion` | all inventory rows | I = sum_j(B_j/(Q*R_j))*V_j + sum_k(T_k/(Q*R_k))*W_k + E/Q + H/Q; j purchased product, k owned treatment, E directly collected elementary vector, H inherited expanded vector; sets disjoint, R positive and dimension compatible; reference output excluded. Route-specific sewage_treatment, paper_repulping and laptop_dismantling are only in k; j excludes them. qT=T/Q precedes qT/R expansion; dispatch alone triggers no expansion. | B_j; T_k; Q; R_j; R_k; V_j; W_k; E; H; cp_reference; cp_admin; cp_assets; cp_digital; cp_travel; cp_physical; cp_physical_assets; cp_procurement; cp_physical_waste; cp_waste; cp_sewage_treatment; cp_paper_treatment; cp_laptop_treatment | Expanded I per reference item | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 
 ### Data Quality Requirements

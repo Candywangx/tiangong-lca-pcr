@@ -116,9 +116,9 @@ The reference counts one complete already-defined annual service-delivery unit (
 
 ###### Telecommunications service management electricity (`management_electricity`)
 
-Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy.
+Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -128,6 +128,14 @@ Applicable actual low-voltage supply only; collect non-overlapping site/device e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_management_electricity)
+  - Upper: max(H_management_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for management_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Telecommunications provisioning server (`management_server`)
 
@@ -158,6 +166,14 @@ Only a physical paper prepaid card used to deliver resold capacity; measured net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cards`
 - Sources: `unsd-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_prepaid_card)
+  - Upper: max(H_paper_prepaid_card)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_prepaid_card
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Printed polyvinyl chloride prepaid telecommunications card (`pvc_prepaid_card`)
 
@@ -173,6 +189,14 @@ Only actual PVC cards; material-specific net mass, separate from paper and packa
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cards`
 - Sources: `unsd-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pvc_prepaid_card)
+  - Upper: max(H_pvc_prepaid_card)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pvc_prepaid_card
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -317,9 +341,9 @@ Notification SMS route only: actual transmitted segments including multipart spl
 
 ###### Tracking and telemetry station electricity (`tracking_electricity`)
 
-Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy.
+Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -329,6 +353,14 @@ Applicable actual low-voltage supply only; collect non-overlapping site/device e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tracking_electricity)
+  - Upper: max(H_tracking_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for tracking_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tracking station radio antenna (`tracking_antenna`)
 
@@ -440,9 +472,9 @@ Only actual calibration equipment used for this station, with logs and shared-us
 
 ###### Radar station electricity (`radar_electricity`)
 
-Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy.
+Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -452,6 +484,14 @@ Applicable actual low-voltage supply only; collect non-overlapping site/device e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_radar_electricity)
+  - Upper: max(H_radar_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for radar_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Radar RF transmitter (`radar_transmitter`)
 
@@ -533,9 +573,9 @@ Actual detection/track processing and service output delivery hardware. Annualiz
 
 ###### Satellite terminal station electricity (`terminal_electricity`)
 
-Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy.
+Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -545,6 +585,14 @@ Applicable actual low-voltage supply only; collect non-overlapping site/device e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_terminal_electricity)
+  - Upper: max(H_terminal_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for terminal_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Satellite earth-station antenna (`terminal_antenna`)
 
@@ -575,6 +623,14 @@ Only actual transmit route; exclude complete-terminal embedded duplication. Annu
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_terminal_amplifier)
+  - Upper: max(H_terminal_amplifier)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for terminal_amplifier
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Satellite communications modem (`satellite_modem`)
 
@@ -626,9 +682,9 @@ Actual terrestrial network interconnection port/configuration and external carri
 
 ###### Notification platform electricity (`notification_electricity`)
 
-Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy.
+Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -638,6 +694,14 @@ Applicable actual low-voltage supply only; collect non-overlapping site/device e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_notification_electricity)
+  - Upper: max(H_notification_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for notification_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Notification application server (`notification_server`)
 
@@ -656,9 +720,9 @@ Actual trigger handling, template rendering, queue, send/retry and status-log ha
 
 ###### Notification receiving terminal electricity (`notification_receiving_electricity`)
 
-Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy.
+Applicable actual low-voltage supply only; collect non-overlapping site/device energy including attributable standby, conversion and cooling losses; calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Annual attributable amount per reference flow using the linked protocol and the row-specific rule in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -668,6 +732,14 @@ Applicable actual low-voltage supply only; collect non-overlapping site/device e
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_notification_receiving_electricity)
+  - Upper: max(H_notification_receiving_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for notification_receiving_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Smartphone notification receiving terminal (`notification_smartphone`)
 
@@ -728,6 +800,14 @@ Only a provider contract actually quantified in platform-account hours, with spe
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_outsource`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hosted_notification_platform)
+  - Upper: max(H_hosted_notification_platform)
+  - Unit: platform-h
+  - Basis: Per reference flow, independently screened by qa_matched_records for hosted_notification_platform
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Reserved virtual-machine computing service (`outsourced_reserved_compute`)
 
@@ -839,7 +919,7 @@ Actual installation, calibration, repair and recovery vehicle distance with rout
 
 ###### Diesel fuel (`diesel_backup`)
 
-Only actual diesel backup generation: measured fuel consumed, not simply purchased; reconcile beginning/receipts/ending/transfers; calc_maintenance.
+For sites with diesel backup, record the supply attributable to actual generator feed plus pre-combustion losses under calc_maintenance. Reconcile stock movements and prior postings. Only metered or reconciled feed enters combustion calculations.
 
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
@@ -851,6 +931,14 @@ Only actual diesel backup generation: measured fuel consumed, not simply purchas
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel_backup)
+  - Upper: max(H_diesel_backup)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel_backup
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cooling system make-up water (`cooling_water`)
 
@@ -866,6 +954,14 @@ Only actual water-using cooling; meter complete system input and storage. Invent
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_water)
+  - Upper: max(H_cooling_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane (R134a) refrigerant (`r134a_input`)
 
@@ -904,6 +1000,14 @@ Only actual external transfer accepted as usable R134a product with quality/spec
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `epa-refrigerant-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_product_return)
+  - Upper: max(H_r134a_product_return)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_product_return
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -921,6 +1025,14 @@ Actual waste transfer to a named external wastewater-treatment provider only. Di
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_blowdown)
+  - Upper: max(H_cooling_blowdown)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_blowdown
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste R134a refrigerant for external recovery (`r134a_recovered`)
 
@@ -936,6 +1048,14 @@ Only actual external R134a recovery/treatment transfer, not internal recovered s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `epa-refrigerant-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_recovered)
+  - Upper: max(H_r134a_recovered)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_recovered
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded telecommunications provisioning server (`waste_management_server`)
 
@@ -951,6 +1071,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_management_server)
+  - Upper: max(H_waste_management_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_management_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded tracking station radio antenna (`waste_tracking_antenna`)
 
@@ -966,6 +1094,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_tracking_antenna)
+  - Upper: max(H_waste_tracking_antenna)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_tracking_antenna
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded telemetry radio receiver (`waste_telemetry_receiver`)
 
@@ -981,6 +1117,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_telemetry_receiver)
+  - Upper: max(H_waste_telemetry_receiver)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_telemetry_receiver
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded tracking station RF transmitter (`waste_tracking_transmitter`)
 
@@ -996,6 +1140,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_tracking_transmitter)
+  - Upper: max(H_waste_tracking_transmitter)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_tracking_transmitter
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded communications telemetry acquisition unit (`waste_telemetry_acquisition`)
 
@@ -1011,6 +1163,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_telemetry_acquisition)
+  - Upper: max(H_waste_telemetry_acquisition)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_telemetry_acquisition
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded tracking and telemetry processing server (`waste_tracking_processor`)
 
@@ -1026,6 +1186,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_tracking_processor)
+  - Upper: max(H_waste_tracking_processor)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_tracking_processor
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded rF calibration signal generator (`waste_calibration_generator`)
 
@@ -1041,6 +1209,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_calibration_generator)
+  - Upper: max(H_waste_calibration_generator)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_calibration_generator
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded radar RF transmitter (`waste_radar_transmitter`)
 
@@ -1056,6 +1232,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_radar_transmitter)
+  - Upper: max(H_waste_radar_transmitter)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_radar_transmitter
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded radar receiver (`waste_radar_receiver`)
 
@@ -1071,6 +1255,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_radar_receiver)
+  - Upper: max(H_waste_radar_receiver)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_radar_receiver
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded radar antenna (`waste_radar_antenna`)
 
@@ -1086,6 +1278,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_radar_antenna)
+  - Upper: max(H_waste_radar_antenna)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_radar_antenna
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded radar signal processing computer (`waste_radar_processor`)
 
@@ -1101,6 +1301,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_radar_processor)
+  - Upper: max(H_waste_radar_processor)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_radar_processor
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded satellite earth-station antenna (`waste_terminal_antenna`)
 
@@ -1116,6 +1324,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_terminal_antenna)
+  - Upper: max(H_waste_terminal_antenna)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_terminal_antenna
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded satellite uplink RF power amplifier (`waste_terminal_amplifier`)
 
@@ -1131,6 +1347,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_terminal_amplifier)
+  - Upper: max(H_waste_terminal_amplifier)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_terminal_amplifier
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded satellite communications modem (`waste_satellite_modem`)
 
@@ -1146,6 +1370,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_satellite_modem)
+  - Upper: max(H_waste_satellite_modem)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_satellite_modem
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded terrestrial interface IP router (`waste_terrestrial_router`)
 
@@ -1161,6 +1393,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_terrestrial_router)
+  - Upper: max(H_waste_terrestrial_router)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_terrestrial_router
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded notification application server (`waste_notification_server`)
 
@@ -1176,6 +1416,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_notification_server)
+  - Upper: max(H_waste_notification_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_notification_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded smartphone notification receiving terminal (`waste_notification_smartphone`)
 
@@ -1191,6 +1439,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_notification_smartphone)
+  - Upper: max(H_waste_notification_smartphone)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_notification_smartphone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded desktop computer notification receiving terminal (`waste_notification_computer`)
 
@@ -1206,6 +1462,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_notification_computer)
+  - Upper: max(H_waste_notification_computer)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_notification_computer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded feature phone SMS receiving terminal (`waste_notification_feature_phone`)
 
@@ -1221,6 +1485,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_notification_feature_phone)
+  - Upper: max(H_waste_notification_feature_phone)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_notification_feature_phone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Steel scrap from station structures (`waste_station_steel`)
 
@@ -1236,6 +1508,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_station_steel)
+  - Upper: max(H_waste_station_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_station_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Concrete rubble from station foundations (`waste_station_concrete`)
 
@@ -1251,6 +1531,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_station_concrete)
+  - Upper: max(H_waste_station_concrete)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_station_concrete
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste lead-acid battery (`waste_lead_battery`)
 
@@ -1266,6 +1554,14 @@ Actual or evidenced matched-cohort retirement of this specific item. Measure net
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_lead_battery)
+  - Upper: max(H_waste_lead_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_lead_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded paper prepaid telecommunications card (`waste_paper_card`)
 
@@ -1281,6 +1577,14 @@ Only the actual physical card route; trace retired/unused card net mass and evid
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_paper_card)
+  - Upper: max(H_waste_paper_card)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_paper_card
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded PVC prepaid telecommunications card (`waste_pvc_card`)
 
@@ -1296,6 +1600,14 @@ Only the actual physical card route; trace retired/unused card net mass and evid
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_pvc_card)
+  - Upper: max(H_waste_pvc_card)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_pvc_card
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1313,6 +1625,14 @@ Actual evaporative cooling only; reconcile make-up, blowdown, drift/other outflo
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_vapour)
+  - Upper: max(H_water_vapour)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_vapour
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane (R134a), to air (`r134a_leak`)
 
@@ -1342,6 +1662,14 @@ Actual generator fossil CO2 measured or calculated from evidenced fuel carbon/ox
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fossil_co2)
+  - Upper: max(H_fossil_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fossil_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Water, liquid, to air (`cooling_liquid_drift`)
 
@@ -1357,6 +1685,14 @@ Only actual cooling drift droplets emitted to the documented air compartment. Fl
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_liquid_drift)
+  - Upper: max(H_cooling_liquid_drift)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_liquid_drift
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -1378,7 +1714,7 @@ Only actual cooling drift droplets emitted to the documented air compartment. Fl
 | `cp_energy` | service_management; tracking_telemetry; radar_operations; satellite_terminal; notification_platform | resource/mode electricity | calibrated meter and power logs | meter/site/device; kWh; operating mode; duty cycle; standby/idle; interval; cooling/rectifier boundary; share | Use non-overlapping interval meters and representative actual-mode power sampling; peak RF transmitter ratings alone cannot determine wall electricity | kWh; h | interval/season/mode measurements | complete declared observation year and disclosed representative sampling | all selected-profile entities and actual owned/provider sites | per reference flow | original logs, calibration, contracts, supplier scope, stock reconciliation and gap records |
 | `cp_assets` | service_management; tracking_telemetry; radar_operations; satellite_terminal; notification_platform; utilities_retirement | installed physical stock and calendar life | asset register and supplier lifecycle records | asset/model/configuration; physical count/net mass; installation/retirement dates; in-service calendar duration including off/idle; calendar useful life; assembly boundary; shared role; share | Reconcile engineering stock, measured dimensions/mass and manufacturer/provider scope; retain evidence for useful life, replacement/refurbishment and physically identical shared components | item; kg; year | annual inventory and each stock event | complete declared observation year and disclosed representative sampling | all selected-profile entities and actual owned/provider sites | per reference flow | original logs, calibration, contracts, supplier scope, stock reconciliation and gap records |
 | `cp_cards` | service_management | physical prepaid card materials | procurement, issue, activation and stock records | paper/PVC identity; card count; measured net unit/batch mass; beginning/received/issued/unused/rejected stock; valid service linkage | Weigh actual cards excluding packaging or use traceable matched net weighing records; separate paper/PVC and digital credentials; retain unused/rejected material and its actual destination | kg; count | each lot/issue, monthly stock balance | complete declared observation year and disclosed representative sampling | all selected-profile entities and actual owned/provider sites | per reference flow | original logs, calibration, contracts, supplier scope, stock reconciliation and gap records |
-| `cp_maintenance` | utilities_retirement | transport, diesel and combustion | work orders, stock and emissions records | job/route; vehicle-km; diesel opening/receipts/closing/transfers; fossil carbon/oxidation; measured stack CO2; share | Reconcile odometers, installation/repair/calibration work and generator fuel balance; fuel carbon/oxidation requires actual evidence, not a PCR numeric default | vehicle-km; kg | each event and annual balance | complete declared observation year and disclosed representative sampling | all selected-profile entities and actual owned/provider sites | per reference flow | original logs, calibration, contracts, supplier scope, stock reconciliation and gap records |
+| `cp_maintenance` | utilities_retirement | transport, diesel and combustion | work orders, stock and emissions records | job/route; vehicle-km; diesel opening/receipts/closing/transfers; fossil carbon/oxidation; measured stack CO2; share Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence. Opening and closing stock by fuel lot, external movements, metered burner feed, measured pre-combustion leakage and discard by destination, prior supply postings. | Reconcile odometers, installation/repair/calibration work and generator fuel balance; fuel carbon/oxidation requires actual evidence, not a PCR numeric default Reconcile source-specific releases with the net total on the same boundary.  Reconcile feed and losses by lot, assigning each to its responsible service before normalization. | vehicle-km; kg | each event and annual balance | complete declared observation year and disclosed representative sampling | all selected-profile entities and actual owned/provider sites | per reference flow | original logs, calibration, contracts, supplier scope, stock reconciliation and gap records |
 | `cp_retirement` | utilities_retirement | each specific retired item/card | cohort ledger, weighing and waste manifests | item/model/configuration; retired count; calibrated net unit/batch mass; date; lifetime/cohort method; contained components; treatment destination; service share | Measure net waste mass or retired count times traceable measured matching net unit mass, exclude packaging and avoid separate contained battery/modem duplication. Record actual or clearly modelled treatment, not invented customer disposal | kg; count | each retirement and matched annual cohort | complete declared observation year and disclosed representative sampling | all selected-profile entities and actual owned/provider sites | per reference flow | original logs, calibration, contracts, supplier scope, stock reconciliation and gap records |
 | `cp_outsource` | notification_platform | hosted platform and compute inputs | provider contracts and primary activity/lifecycle records | provider/resource/region; native platform-h/instance-h/request; account capacity or vCPU/memory/runtime class; actual reserved UTC intervals; actual requests; idle baseline; included compute/storage/network/carrier/energy/hardware/cooling/manufacture/retirement; share | Verify native provider unit and lifecycle/overlap scope. Whole hosted platform, its embedded compute/carrier components and corresponding owned-server energy/capital are mutually exclusive; hybrid models require disjoint resource/time/stage ledgers. Retain actual reserved idle baseline and measured executions; bill totals do not prove lifecycle coverage or a conversion between requests and hours | platform-h; instance-h; request | each reservation/execution, monthly reconciliation | complete declared observation year and disclosed representative sampling | all selected-profile entities and actual owned/provider sites | per reference flow | original logs, calibration, contracts, supplier scope, stock reconciliation and gap records |
 | `cp_cooling` | utilities_retirement | water and R134a balances | meter, chemical stock and service records | site/system; all water inlets/blowdown/drift/other outlets/storage; raw m3; measured water temperature/composition; evidenced density kg/m3; converted kg; water mass fraction for each inlet/outlet/drift/storage solution and composition evidence; air/liquid receiving compartment and pollutant speciation; chemical opening/closing equipment-plus-cylinder stocks; external receipts/precharged imports/exports/recovery/returns; external batch ids and usable-product specification/purity/recipient acceptance or waste manifests; internal recovery; share | Declare complete equipment-plus-storage boundary. Retain total solution mass for product/waste flows, but express every water conservation term as kg of water component using an evidenced finite water mass fraction in[0,1] for each stream and storage. Convert original m3 to solution kg once with finite positive evidenced density at actual temperature/composition, then multiply by water fraction once; do not assume a brine or additive solution is pure water. Measure all external chemical transfers and stock changes; internal recovery/recharge cancels, never subtract it twice; retain unclosed balances | kg | each service/transfer, monthly/annual balances | complete declared observation year and disclosed representative sampling | all selected-profile entities and actual owned/provider sites | per reference flow | original logs, calibration, contracts, supplier scope, stock reconciliation and gap records |
@@ -1393,12 +1729,13 @@ Only actual cooling drift droplets emitted to the documented air compartment. Fl
 | `calc_energy` | management_electricity; tracking_electricity; radar_electricity; terminal_electricity; notification_electricity; notification_receiving_electricity | Energy per reference flow = sum(non-overlapping interval/device kWh × one attributable service share) / D. Sampling integrates measured wall power over observed modes and an evidenced population; include standby/idle/failed operations and site losses once. Peak RF ratings or messages × assumed kWh cannot replace measurements. | cp_energy; cp_service | kWh per reference flow | `itu-l1410-2024` |
 | `calc_assets` | management_server; tracking_antenna; telemetry_receiver; tracking_transmitter; telemetry_acquisition; tracking_processor; calibration_generator; radar_transmitter; radar_receiver; radar_antenna; radar_processor; terminal_antenna; terminal_amplifier; satellite_modem; terrestrial_router; notification_server; notification_smartphone; notification_computer; notification_feature_phone; station_steel; station_concrete; lead_battery | Asset input per reference flow = sum(installed net physical quantity × in-service calendar time / evidenced calendar useful life × one attributable share) / D. The numerator includes only in-service calendar time inside the observation year: intersect installation-to-retirement intervals with that year, not historical total asset age. Include powered-off/sleep/idle periods within that clipped interval; numerator/life use the same unit. Active or reserved use is a separate allocation key, never the amortization clock. No cost-to-mass or invented equipment life. | cp_assets; cp_service | physical asset quantity per reference flow | `itu-l1410-2024` |
 | `calc_cards` | paper_prepaid_card; pvc_prepaid_card | Each material mass = measured net batch mass or card count × measured matching net unit mass; reconcile input/issued/unused/rejected stocks. Attribute actual annual material and upstream/end-of-life once to the chosen resale-service cohort and divide by D; no price-based physical conversion. | cp_cards; cp_service | kg of each card material per reference flow | `unsd-cpc3-2025` |
-| `calc_maintenance` | maintenance_transport; diesel_backup | Each physical exchange per reference flow = actual matched annual quantity × attributable share / D. Diesel used = opening stock + receipts - closing stock - documented transfers; retain calibration/travel and backup readiness even when service activity is zero. | cp_maintenance; cp_service | each physical amount per reference flow | `itu-l1410-2024` |
+| `calc_maintenance` | maintenance_transport; diesel_backup | Each physical exchange per reference flow = actual matched annual quantity × attributable share / D. Diesel used = opening stock + receipts - closing stock - documented transfers - pre-combustion leakage and discard; retain calibration/travel and backup readiness even when service activity is zero. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission.  For diesel_backup, sum attributed feed and attributed pre-combustion losses before dividing by D once. Exclude losses from the combustion base. | cp_maintenance; cp_service | each physical amount per reference flow | `itu-l1410-2024` |
 | `calc_retirement` | waste_management_server; waste_tracking_antenna; waste_telemetry_receiver; waste_tracking_transmitter; waste_telemetry_acquisition; waste_tracking_processor; waste_calibration_generator; waste_radar_transmitter; waste_radar_receiver; waste_radar_antenna; waste_radar_processor; waste_terminal_antenna; waste_terminal_amplifier; waste_satellite_modem; waste_terrestrial_router; waste_notification_server; waste_notification_smartphone; waste_notification_computer; waste_notification_feature_phone; waste_station_steel; waste_station_concrete; waste_lead_battery; waste_paper_card; waste_pvc_card | For each specific item: net retired kg = measured net batch kg OR documented retired count × traceable measured model/configuration-matched net unit kg. Apply the chosen matched calendar-life/cohort basis and one service share, then divide by D. Packaging and contained components are not counted twice; no default unit mass or automatic recovery credit. | cp_retirement; cp_assets; cp_service | kg each specific waste per reference flow | `itu-l1410-2024` |
 | `calc_cooling` | cooling_water; cooling_blowdown; water_vapour; cooling_liquid_drift; r134a_input; r134a_recovered; r134a_product_return; r134a_leak | Separate solution kg from water-component kg. For each liquid stream/storage, solution kg = measured m3 × evidenced density kg/m3 at actual temperature/composition, exactly once (or directly weighed solution kg); water kg = solution kg × evidenced finite water mass fraction in[0,1], once. Pure-water identity/fraction must be supported rather than assumed. Evaporation water kg = sum(inlet water kg) - wastewater-treatment blowdown water kg - liquid-drift water kg - other outflow water kg (including separately typed direct environmental discharge) - net stored water-component increase. Dissolved/aerosol solutes have their own material/pollutant cards; they are not converted to water or vapour. R134a loss = opening actual equipment-plus-cylinder stock + all external receipts/precharged-equipment inflow - closing total stock - all external waste recovery, usable-product returns and other exports including charged equipment. Each external batch is exclusively a usable product or a waste transfer, never both; no automatic substitution credit. Internal recovery/recharge cancels inside the boundary, not a second subtraction. Purchases are not leakage. Each distinct annual exchange × one share / D; negative/unclosed residuals remain review, not zero. Water balance is authored conservation; EPA supports refrigerant record/stock principles, no default factors. | cp_cooling; cp_service | kg each distinct water/chemical exchange per reference flow | `epa-refrigerant-2020`; `itu-l1410-2024` |
-| `calc_carbon` | fossil_co2 | Fossil CO2 per reference flow = diesel consumed × evidenced fossil carbon mass fraction × evidenced oxidation fraction ×44/12 × attributable share / D, or measured attributable stack CO2 / D. 44/12 is the PCR carbon mass-balance derivation from nominal CO2/C molar masses, not a fuel emission factor supplied by ITU. | cp_maintenance; cp_service | kg fossil CO2 per reference flow |  |
+| `calc_carbon` | fossil_co2 | Fossil CO2 per reference flow = diesel feed kg × evidenced fossil carbon mass fraction × evidenced oxidation fraction ×44/12 × attributable share / D, or attributable measured net fossil CO2 / D. 44/12 is the PCR carbon mass-balance derivation from nominal CO2/C molar masses, not a fuel emission factor supplied by ITU. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation. | cp_maintenance; cp_service | kg fossil CO2 per reference flow |  |
 | `calc_outsource` | hosted_notification_platform; outsourced_reserved_compute; outsourced_function_execution | Each provider input per reference flow = actual measured native platform-hours, specified instance-hours or execution requests × one attributable share / D, for that one specific service card. Preserve capacity/runtime qualifiers, reserved zero-use/idle baseline and all included lifecycle stages. Whole hosted platform OR explicitly disjoint platform/compute/carrier components are permitted; never additionally count corresponding embedded owned-server electricity, hardware or cooling. Other provider-native units require their own atomic card and evidenced calculation, not an assumed conversion. Missing provider lifecycle or baseline allocation remains a gap | cp_outsource; cp_service | each provider-native amount per reference flow | `itu-l1410-2024` |
 | `calc_activity` | other_telecom_service | Retain unique validated profile-specific activity separately from attempts, technical segments and reserved time. Notification success = unique notifications in an explicitly evidenced delivery state; accepted/unknown/displayed states cannot be silently equated. Any supplementary per-activity average = the same attributable annual exchange / positive finite actual activity; it includes allocated idle/failed work and cannot be treated as a marginal or cross-profile conversion. RFC5438 applies to CPIM/IMDN: processed/stored is not delivered, and displayed does not prove a human read. It is conceptual or conditional technical evidence here, not a universal SMS acknowledgement protocol; ordinary SMS bank alerts must use their actual carrier/application evidence. | cp_service; cp_supplier | activity and clearly labelled averages | `ietf-rfc5438`; `itu-l1410-2024` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 
@@ -1416,6 +1753,8 @@ Only actual cooling drift droplets emitted to the documented air compartment. Fl
 | `validate_function` | other_telecom_service | Require exactly one profile/entity definition, all qualifiers and one1 serviceyear reference output. Reject mixed profile denominators, unexplained agency/resale role or absent specialised-station/application route. D, actual year days, every calendar life, all allocation-weight totals, conversion densities and every other divisor must be finite and strictly positive; missing/nonfinite/zero or negative values fail or remain explicitly pending review, never default/pass. | `unsd-cpc3-2025`; `itu-l1410-2024` |
 | `validate_accounting` | physical, supplier and utility accounting | Raw physical quantities must be finite/nonnegative; shares, carbon/oxidation fractions and each liquid water mass fraction finite in[0,1], with reconciled service shares summing to one for each resource. Preserve reserved zero-use inputs, single share/normalization, non-overlapping provider/owned assets, kg water/chemical balances and measured item-to-kg retirement. Unclosed/negative balances and missing measurements do not pass. No duplicate internal refrigerant recovery or waste-versus-elementary discharge typing. Distinguish usable refrigerant product returns from waste batches, solution mass from water-component mass, liquid drift from vapour, and hosted-provider from embedded owned energy/capital. D requires same-entity same-quality interval unions and must retain contract-valid idle/outage without duplicate parallel sessions. | `itu-l1410-2024`; `epa-refrigerant-2020` |
 | `validate_claims` | delivery and reuse claims | Notification success needs evidenced state, not just submitted/accepted count. Supplementary per-activity denominators must be positive finite and functional-profile consistent; zero-activity annual services have no per-activity average. Missing upstream space/network stages, identities and scientific decisions remain disclosed. A PCR check is not TIDAS schema approval or proof that different profile-years are comparable. | `ietf-rfc5438`; `itu-l1410-2024` |
+| verify_fossil_origin | fossil_co2 | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | `ietf-rfc5438`; `itu-l1410-2024` |
+| verify_fuel_draw | diesel_backup | Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved. | `ietf-rfc5438`; `itu-l1410-2024` |
 
 ## 10. Published Dataset Profile
 

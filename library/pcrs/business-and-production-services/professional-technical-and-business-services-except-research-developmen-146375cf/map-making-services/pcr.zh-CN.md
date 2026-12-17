@@ -105,6 +105,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cart_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cart_power)
+  - 上限：max(H_cart_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 cart_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式工作站制造分摊（`workstation`）
 
@@ -173,6 +181,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_inputs`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cloud_compute)
+  - 上限：max(H_cloud_compute)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 cloud_compute
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：校核交付及实际废物（`delivery`）
 
@@ -198,6 +214,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_delivery_paper)
+  - 上限：max(H_delivery_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 delivery_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 黑色激光打印耗材（`delivery_toner`）
 
@@ -233,6 +257,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_delivery_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_delivery_power)
+  - 上限：max(H_delivery_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 delivery_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已完成纸张干式机械粉碎（`paper_treatment`）
 
@@ -250,6 +282,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_treatment)
+  - 上限：max(H_paper_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已完成碳粉盒拆解（`toner_treatment`）
 
@@ -286,6 +326,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reference`
 - 来源：`un-cpc3-2025`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -305,6 +353,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 新增废碳粉盒（`toner_waste`）
 
@@ -322,6 +378,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_toner_waste)
+  - 上限：max(H_toner_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 toner_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：有限后续履行（`followup`）
 
@@ -345,6 +409,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_support_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_power)
+  - 上限：max(H_support_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -383,6 +455,7 @@ sync_with: pcr.en-US.md
 | cohort_once | 所有清单行 | 先用细分再用有据有限非负驱动量，将本底数量及结转或直接向量归属负责批次；全部受益者含失败返工待机责任。正池要求驱动量和有限正；已知零池免除法；未知不等于零。用 supplier_once 展开已分配且符合条件的本底投入，加入已分配结转及直接向量，再按原始有限正验收 Q 仅除一次。实物报表 q_per_reference=q_cohort/Q 是等价展示，不再归一化。参考产出保持 1 Item(s)。零产出中间账户须转归有据负责产出批次或保留未解决，不得消失。 | 批次本底; 批次结转; 批次直接量; 驱动量; Q | 每参考清单 | ghg-product-2011 |
 | waste_custody | paper_waste; toner_waste; paper_treatment; toner_treatment | 逐原始产生批次及总物流：onsite_close=onsite_open+new_generation-dispatch；transit_close=transit_open+dispatch-receipt；operator_pending_close=operator_open+receipt-completion。退回、转移及损失须另记成对对应项。各分区有限非负且独立核对。期初废物不重新产生。贮存、发运及签收不证明处理完成。历史废物实际完成采用原产生 Q；实际对匹配情景仅替换或版本差额入账一次。已签收物料不得再发运。分出实物质量及未解决下游处理分别记录；无自动避免负荷。 | 现场期初; 新产生; 发运; 在途期初; 签收; 运营方期初; 完成; 原始Q | 现场期末; 在途期末; 运营方待处理期末 | ghg-product-2011 |
 | duty_settlement | support_power | 有限合同纠错或支持义务为非交换登记：义务编号、原批次和 Q、范围、履行者、截止、待履行或实际状态及资源行关联。实际资源按各自本底、结转和供应方规则入账；未付款与已入账无关。待履行范围及情景分开；每个匹配情景仅以实际替换一次或作一次版本差额。这是事件义务，不是耐用资产寿命份额。仅凭实际履行或取消证据及剩余责任结清。 | 义务编号; 原始Q; 实际资源行; 待履行版本; 实际版本 | 已结算事件向量; 待履行范围 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

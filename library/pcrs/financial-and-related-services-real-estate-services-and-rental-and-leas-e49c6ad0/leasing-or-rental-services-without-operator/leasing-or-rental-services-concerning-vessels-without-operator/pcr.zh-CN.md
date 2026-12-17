@@ -107,7 +107,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_asset`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -127,7 +127,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_asset`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -147,10 +147,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_asset`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_battery)
+  - 上限：max(H_battery)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 浮式泊位浮桥 (`berth`)
 
@@ -167,7 +175,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_asset`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -195,10 +203,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electricity)
+  - 上限：max(H_electricity)
+  - 单位：kWh
+  - 基准：每参考流，按 qa_matched_records 独立核对 electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 船用柴油 (`mgo`)
 
@@ -215,10 +231,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_mgo)
+  - 上限：max(H_mgo)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 mgo
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 重质燃料油 (`hfo`)
 
@@ -235,10 +259,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hfo)
+  - 上限：max(H_hfo)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 hfo
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 液化天然气 (`lng`)
 
@@ -255,10 +287,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lng)
+  - 上限：max(H_lng)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 lng
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 甲醇 (`methanol`)
 
@@ -275,10 +315,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_methanol)
+  - 上限：max(H_methanol)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 methanol
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氢气 (`hydrogen`)
 
@@ -295,10 +343,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hydrogen)
+  - 上限：max(H_hydrogen)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 hydrogen
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水 (`water`)
 
@@ -315,10 +371,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water)
+  - 上限：max(H_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 拖轮拖带服务 (`tow`)
 
@@ -335,10 +399,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tow)
+  - 上限：max(H_tow)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 tow
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 船舶泊位服务 (`port`)
 
@@ -355,10 +427,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_port)
+  - 上限：max(H_port)
+  - 单位：berth-h
+  - 基准：每参考流，按 qa_matched_records 独立核对 port
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -379,10 +459,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_bilge)
+  - 上限：max(H_bilge)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 bilge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 船舶生活污水 (`sewage`)
 
@@ -399,10 +487,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sewage)
+  - 上限：max(H_sewage)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sewage
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 尾气洗涤器污泥 (`scrubber`)
 
@@ -419,10 +515,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_scrubber)
+  - 上限：max(H_scrubber)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 scrubber
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -441,10 +545,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_co2_fossil)
+  - 上限：max(H_co2_fossil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 co2_fossil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 生物源二氧化碳，排入空气 (`co2_bio`)
 
@@ -461,10 +573,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_co2_bio)
+  - 上限：max(H_co2_bio)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 co2_bio
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 甲烷，排入空气 (`ch4`)
 
@@ -481,10 +601,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ch4)
+  - 上限：max(H_ch4)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ch4
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氮氧化物（以二氧化氮计），排入空气 (`nox`)
 
@@ -501,7 +629,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -521,7 +649,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -541,10 +669,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pm25)
+  - 上限：max(H_pm25)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pm25
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 一氧化碳，排入空气 (`co`)
 
@@ -561,10 +697,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_co)
+  - 上限：max(H_co)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 co
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铜，排入水体 (`copper`)
 
@@ -581,10 +725,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_copper)
+  - 上限：max(H_copper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 copper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：维护及改装（`maintenance`）
 
@@ -607,10 +759,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_steel)
+  - 上限：max(H_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氧化亚铜基防污涂料 (`paint`)
 
@@ -627,10 +787,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paint)
+  - 上限：max(H_paint)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paint
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 润滑油 (`oil`)
 
@@ -647,10 +815,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_oil)
+  - 上限：max(H_oil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 oil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷（R134a） (`r134a`)
 
@@ -667,10 +843,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a)
+  - 上限：max(H_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 船用推进发动机大修服务 (`repair`)
 
@@ -687,10 +871,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair)
+  - 上限：max(H_repair)
+  - 单位：overhaul
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -711,10 +903,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wasteoil)
+  - 上限：max(H_wasteoil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wasteoil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含铜废防污层喷砂磨料 (`blast`)
 
@@ -731,10 +931,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_blast)
+  - 上限：max(H_blast)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 blast
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -753,7 +961,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -779,10 +987,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_bilgetreat)
+  - 上限：max(H_bilgetreat)
+  - 单位：kg-treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 bilgetreat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 船舶生活污水岸上活性污泥曝气及二沉处理服务 (`sewagetreat`)
 
@@ -799,10 +1015,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sewagetreat)
+  - 上限：max(H_sewagetreat)
+  - 单位：kg-treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 sewagetreat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废润滑油真空蒸馏及加氢精制再生服务 (`oilregen`)
 
@@ -819,10 +1043,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_oilregen)
+  - 上限：max(H_oilregen)
+  - 单位：kg-treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 oilregen
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含铜喷砂磨料稳定化及危险废物填埋服务 (`hazland`)
 
@@ -839,7 +1071,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
@@ -859,10 +1091,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_scrubtreat)
+  - 上限：max(H_scrubtreat)
+  - 单位：kg-treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 scrubtreat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 分选船舶废钢电弧炉熔炼及精炼回收服务 (`steeltreat`)
 
@@ -879,10 +1119,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_steeltreat)
+  - 上限：max(H_steeltreat)
+  - 单位：kg-treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 steeltreat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废磷酸铁锂电池湿法冶金回收服务 (`battreat`)
 
@@ -899,10 +1147,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_battreat)
+  - 上限：max(H_battreat)
+  - 单位：kg-treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 battreat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 回收R134a高温销毁服务 (`gastreat`)
 
@@ -919,10 +1175,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_gastreat)
+  - 上限：max(H_gastreat)
+  - 单位：kg-treated
+  - 基准：每参考流，按 qa_matched_records 独立核对 gastreat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 船体拆解服务 (`dismantle`)
 
@@ -939,10 +1203,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_dismantle)
+  - 上限：max(H_dismantle)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 dismantle
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -963,10 +1235,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_scrap)
+  - 上限：max(H_scrap)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 scrap
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废磷酸铁锂动力电池组 (`wastebattery`)
 
@@ -983,10 +1263,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastebattery)
+  - 上限：max(H_wastebattery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastebattery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送销毁的回收R134a制冷剂 (`recoveredgas`)
 
@@ -1003,10 +1291,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `calculated_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_retirement`
 - 来源: `jrc-maritime-2022`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recoveredgas)
+  - 上限：max(H_recoveredgas)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recoveredgas
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：合同租赁可用性（`rental`）
 
@@ -1031,10 +1327,18 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 - 数值来源模式: `fixed_value`
 - 适用范围: `site_specific`
 - 归一化基准：每参考流
-- 基准类型: `process_output`
+- 基准类型: `reference_flow`
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_rental`
 - 来源: `un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -1071,6 +1375,7 @@ Q是在同一分层及清单范围内验收独立船舶职责席位秒数之和�
 | elementary_balance | 所有清单行 | 直接E=B/Q，不展开供应商。燃料碳分区为C_fuel=C_oxidized_to_CO2_gross+C_in_CH4+C_in_CO+C_other+C_retained；捕集碳属于C_oxidized_to_CO2_gross的一部分，不是另一分区。捕集前CO2=C_oxidized_to_CO2_gross*44/12；仅其已含捕集碳时减去捕集kgC*44/12；实测净尾气不得再扣。完全氧化须证据。化石及生物碳分开；每种非CO2物种及水释放须测量或说明。未解释库存残差不得自动视为空气排放。 | cp_operation; cp_maintenance; 碳/物种/库存 记录 | 直接E | ghg-product-2011 |
 | waste_ledger | 所有清单行 | 产生量=外运+期末储存-期初储存，并核对配对转移；实测外运为主，不因该核对再调整。外运D=B/Q不是已处理质量。分别记录去向、实际处理量及处理供应商范围；不自动给予回收信用。 | cp_operation; cp_maintenance; cp_retirement; 外运 及 储存 | 外运D；实际处理账 | ghg-product-2011 |
 | supplier_expansion | 所有清单行 | 对原生B选择Q之后供应商展开：互斥采购产品P及本方负责实际处理服务T，I_j=(B_j/R_j)*V_j/Q，R_j有限正值且原生单位匹配，V_j为原始配置。每项继承负荷仅选择一个互斥基准分支。H_total是已展开但未归一化的可归属总量，严格对应同一目标清单范围、职责席位Q定义及观测或生命周期模式；其参考为整个目标范围，而非1 vessel-h，贡献为H_total/Q一次。另一分支K_ref已经展开、归属并按经核实匹配目标范围、分层、Q定义及模式的每1 vessel-h归一化；贡献为原值K_ref，不得再除Q。同一负荷不得进入两个分支。其他供应商参考或范围的继承清单，须先进行有证据的单位参考换算及对目标范围的互斥责任归属，并保留原始分母；兼容性未知时禁止使用。两个分支均不再展开供应商，也不重复已完成归属。直接基本流E=B/Q。最终I_total=sum_P I_j+sum_T I_j+sum_direct E+sum_inherited_total H_total/Q+sum_inherited_normalized K_ref。排除参考产出及废物外运账；供应商已含运行处理不得再加。待处理情景另标，由实际替换，不得静默混入观测总量。 | cp_asset; cp_operation; cp_maintenance; cp_retirement; B,R,V,H_total,K_ref,Q; 继承原始参考及范围 | 每vessel-h的I_total | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 合成量纲检查（不是船舶经验值）：同船两个验收区间[0,7200)及[3600,10800)得到Q=3 vessel-h，而非4。Q=3、原生燃料B=6 kg、供应商R=2 kg时，每vessel-h的V倍数为1；燃烧4 kg另做平衡。期初10 kg批次已记账60%，消耗4 kg且不可逆丢弃1 kg，仅新增2 kg上游（5×0.4）；剩余5 kg保留其已记账比例。
 

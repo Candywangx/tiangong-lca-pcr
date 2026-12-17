@@ -115,6 +115,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_obs_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_obs_power)
+  - 上限：max(H_obs_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 obs_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自动地面气象站（`station`）
 
@@ -269,6 +277,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_compute_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_compute_power)
+  - 上限：max(H_compute_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 compute_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 机架式服务器（`server`）
 
@@ -355,6 +371,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_quality_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_quality_power)
+  - 上限：max(H_quality_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 quality_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式计算机（`workstation`）
 
@@ -424,6 +448,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_delivery_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_delivery_power)
+  - 上限：max(H_delivery_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 delivery_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 气象数据传输服务（`transmission`）
 
@@ -456,7 +488,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：天气预报及气象服务交付
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345`; 物品数量单位组 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
-- 数量规则：1 件
+- 数量规则：1 Item(s)
 - 数值来源模式：`fixed_value`
 - 适用范围：`site_specific`
 - 归一化基准：每参考流
@@ -464,6 +496,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`method_formula`
 - 采集协议：`cp_reference_service`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -491,6 +531,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_support_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_power)
+  - 上限：max(H_support_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 气象数据归档服务（`archive`）
 
@@ -543,6 +591,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_sonde_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sonde_treatment)
+  - 上限：max(H_sonde_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sonde_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -570,6 +626,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_sonde_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sonde_waste)
+  - 上限：max(H_sonde_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sonde_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃天然橡胶探空气球（`balloon_waste`）
 
@@ -587,6 +651,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_balloon_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_balloon_waste)
+  - 上限：max(H_balloon_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 balloon_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -648,6 +720,7 @@ sync_with: pcr.en-US.md
 | calc_custody | sonde_waste; balloon_waste; sonde_treatment | 逐原始产生批次：现场期末=现场期初+新产生-发运；在途期末=在途期初+发运-接收；经营者待处理期末=经营者期初+接收-完成；另列实际退回/转移/损失。三个仓各自核验；接收不等于完成。历史废物可在当前实际处理，但保留原始 Q，不重新产生；已接收部分最终完成不再发运。 | 现场期初; 在途期初; 经营者期初; 新产生; 发运; 接收; 完成; 退回/转移/损失; 原始产生批次/Q; 实际/情景版本 | 废物与各保管仓数量，以及实际完成处理投入 kg | `ghg-product-2011` |
 | calc_expand | 合格上游产品/服务投入 | 仅合格上游产品/服务投入的批次 q_native/S 乘兼容供应方每 S 的向量 B。S 有限正值，单位/边界匹配。结转 V、直接排放、废物产生和参考输出零供应方调用。 | 合格批次原生 q_native; 兼容供应方 S; 供应方每 S 向量 B; 配置/边界匹配证据 | 展开批次向量 | `ghg-product-2011` |
 | calc_reference | 所有清单行 | I_ref=(sum((q_native/S)*B)+sum(D_V)+direct)/Q；Q 是同一原始责任批次的有限正验收交付数。所有 native 分配先完成；只除 Q 一次；参考输出固定为 1。实物清单量按同一 Q 报告，不能再展开结转量。上述总和为原始批次累计清单：此前已最终记入同一Q的贡献保留一次；后续新增更新与该历史核对，不替代历史。若某求和项已含最终记账历史，不得再加一次。分给其他批次的贡献不计入本Q。 | 批次展开向量; 结转 D_V; 直接批次向量; 原始验收交付 Q; 匹配的实际/情景替换链 | 每参考流清单/向量 | `ghg-product-2011` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

@@ -105,6 +105,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_office_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_office_electricity)
+  - 上限：max(H_office_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 office_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 可重复使用工作站制造（`workstation`）
 
@@ -141,6 +149,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper)
+  - 上限：max(H_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购专业任务（`specialist`）
 
@@ -156,6 +172,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_specialist`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_specialist)
+  - 上限：max(H_specialist)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 specialist
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -191,6 +215,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_field_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_electricity)
+  - 上限：max(H_field_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 可重复使用压力记录仪制造（`logger`）
 
@@ -208,6 +240,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_logger`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_logger)
+  - 上限：max(H_logger)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 logger
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 实际现场出行（`rail`）
 
@@ -223,6 +263,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rail`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_rail)
+  - 上限：max(H_rail)
+  - 单位：passenger-km
+  - 基准：每参考流，按 qa_matched_records 独立核对 rail
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 供应试验用水（`pilot_water`）
 
@@ -238,6 +286,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pilot_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pilot_water)
+  - 上限：max(H_pilot_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 pilot_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性示踪盐（`sodium_chloride`）
 
@@ -270,6 +326,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pe_coupon`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pe_coupon)
+  - 上限：max(H_pe_coupon)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pe_coupon
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性已完成盐水处理（`brine_treatment`）
 
@@ -287,6 +351,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_brine_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_brine_treatment)
+  - 上限：max(H_brine_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 brine_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -312,6 +384,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_brine`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_brine)
+  - 上限：max(H_brine)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 brine
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -337,6 +417,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_followup_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_electricity)
+  - 上限：max(H_followup_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -360,6 +448,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_engineering_output`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -405,6 +501,7 @@ sync_with: pcr.en-US.md
 | stock_ledger | paper; sodium_chloride; pe_coupon | 按实测实物部分及原始制造历史应用 allocation_stock；不展开已最终记账或携带移动。 | 期初库存; 收货; 使用; 损失; 结存; 阶段历史 | 合格原生制造量及另行直接记账的携带向量 | ghg-product-2011 |
 | treatment_register | brine; brine_treatment | 产生废物保留原始产生责任组与 Q。核对产生、存储、发运、接收、完成量及化学性质。接收不等于完成。当前处理采用实际已完成投入范围；历史存储废物可按历史 Q 处理。待完成与情景记录分离；真实版本替换对应情景部分或仅记一次版本差额，不得两者并计。运行处理不能取得资产寿命份额或通用持久义务。 | 原始 Q; 批次; 化学性质; 交接保管; 完成; S; 版本 | 仅一次真实处理及明确待完成范围 | ghg-product-2011 |
 | event_register | followup_electricity | 非交换事件登记将有限真实合同复核、试验或纠正职责绑定原始责任组与 Q，以及真实执行资源行和协议。记录待完成范围及真实与情景版本；以替换或一次差额结算。不得制造外购支持次数。 | 事件; 原始 Q; 职责; 执行资源行; 版本 | 已绑定实际资源与未解决待完成职责 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

@@ -108,6 +108,14 @@ Cohort-assigned measured electricity in MJ divided by original Q; exclude suppli
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_care_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_care_electricity)
+  - Upper: max(H_care_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for care_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Isoflurane, USP liquid (`isoflurane_supply`)
 
@@ -171,6 +179,14 @@ Cohort-assigned measured electricity in MJ divided by original Q; exclude suppli
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_lab_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lab_electricity)
+  - Upper: max(H_lab_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for lab_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Polypropylene sample tube body, uncapped (`polypropylene_tube`)
 
@@ -186,6 +202,14 @@ Actual unexpanded eligible tube-body mass used plus irreversibly lost unused bod
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_tube`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_polypropylene_tube)
+  - Upper: max(H_polypropylene_tube)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for polypropylene_tube
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Purified water, supplied liquid (`purified_water`)
 
@@ -201,6 +225,14 @@ Actual supplied purified-water mass assigned to laboratory per original Q, only 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_purified_water)
+  - Upper: max(H_purified_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for purified_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -226,6 +258,14 @@ Newly waste-designated contaminated body mass per original Q; sample contents an
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_tube_bio_waste`
 - Sources: `who-healthcare-waste-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tube_bio_waste)
+  - Upper: max(H_tube_bio_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tube_bio_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded polypropylene sample tube body, unused and fractured (`tube_clean_waste`)
 
@@ -241,6 +281,14 @@ Actual irreversibly lost unused fractured body mass per original Q; no presumed 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_tube_clean_waste`
 - Sources: `who-healthcare-waste-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tube_clean_waste)
+  - Upper: max(H_tube_clean_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tube_clean_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -264,6 +312,14 @@ Cohort-assigned measured electricity in MJ divided by original Q; exclude suppli
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_report_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_report_electricity)
+  - Upper: max(H_report_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for report_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -287,6 +343,14 @@ Fixed reference output 1 Item(s); original Q counts accepted defined packages, n
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_output`
 - Sources: `un-cpc-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -312,6 +376,14 @@ Cohort-assigned measured electricity in MJ divided by original Q; exclude suppli
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_support_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_electricity)
+  - Upper: max(H_support_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Veterinary ultrasound scanner, complete configured unit (`ultrasound_manufacture`)
 
@@ -420,6 +492,7 @@ For current cohort contaminated-body waste, opening zero, generation0.10 kg, dis
 | calculate_stock_account | polypropylene_tube; isoflurane_supply | Physical opening stock is based on prior physical receipts/consumption/returns/losses, not on whether manufacture was finalized or paid. Opening+receipt=use+irreversible unused loss+return+closing, with paired internal transfers separate. Tag each original manufacturing portion exclusively finalized, unexpanded native or already-expanded carried. Only actual eligible native use+irreversible loss calls its compatible whole-product supplier once; allocate carried vector portions directly once, preserving remaining vector and original histories. Previously posted portions have no new manufacture. Irreversible unused loss cannot disappear from manufacture accounting; its actual chemical/physical waste/non-air/air fate is separate. Never infer whole-product manufacture from one active ingredient or refill; match complete supplied configuration and track component and whole-product ledgers separately. | physical opening; receipts; use; unused loss; returns; closing; original manufacture tags and vectors; Q | Eligible native amount and separate carried vector with physical closure | ghg-product-2011 |
 | custody | tube_bio_waste; tube_clean_waste; tube_steam_service | Preserve original generating cohort and finite positive Q. Onsite closing=opening+new generation-dispatch; transit closing=opening+dispatch-receipt; operator pending closing=opening+receipt-completion. Separately record actual returns/transfers/losses. Stored opening waste is not new generation; old waste may be treated with its original Q. Receipt proves custody only. Actual completion replaces matched forecast or posts one versioned delta, never duplicate cumulative totals; do not redispatch already received material. Sample retention/return is custody until waste designation. | opening onsite; opening transit; opening operator; new generation; dispatch; receipt; completion; other actual transfers; original Q | Three separate closings and original-cohort actual completed treatment | who-healthcare-waste-2024 |
 | followup | cp_followup | Finite included internal follow-up is a nonexchange event register cp_followup, linked to actual performing resource protocols and original cohort/Q, contractual deadline, versions, pending scope and unique settlement keys. Internal work is never represented by purchased support sessions. Separate service extensions create separately declared outputs; no durable asset-lifetime treatment/support fraction. | event/version; original Q; finite deadline; actual performing resource keys; matched forecast segment; incremental completion; unique settlement key | Actual and explicit pending scope, no duplicate forecasts | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

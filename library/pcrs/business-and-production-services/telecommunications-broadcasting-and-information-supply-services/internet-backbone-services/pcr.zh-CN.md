@@ -113,6 +113,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_handoff_electricity)
+  - 上限：max(H_handoff_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 handoff_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 边界路由器制造份额（`border_router`）
 
@@ -143,6 +151,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ixp_port)
+  - 上限：max(H_ixp_port)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 ixp_port
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 光纤交叉连接服务（`cross_connect`）
 
@@ -179,6 +195,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_core_electricity)
+  - 上限：max(H_core_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 core_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 核心路由器制造份额（`core_router`）
 
@@ -209,6 +233,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_land_line_terminal)
+  - 上限：max(H_land_line_terminal)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 land_line_terminal
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 光收发模块制造份额（`optical_module`）
 
@@ -224,6 +256,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_optical_module)
+  - 上限：max(H_optical_module)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 optical_module
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 陆地光缆制造份额（`land_fibre`）
 
@@ -239,6 +279,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_land_fibre)
+  - 上限：max(H_land_fibre)
+  - 单位：m
+  - 基准：每参考流，按 qa_matched_records 独立核对 land_fibre
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 陆地混凝土管道份额（`land_duct`）
 
@@ -284,6 +332,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_upstream_transit)
+  - 上限：max(H_upstream_transit)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 upstream_transit
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -303,6 +359,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_land_cable_waste)
+  - 上限：max(H_land_cable_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 land_cable_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 路由器退役份额（`router_waste`）
 
@@ -318,6 +382,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_router_waste)
+  - 上限：max(H_router_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 router_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 光模块退役份额（`optical_module_waste`）
 
@@ -333,6 +405,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_optical_module_waste)
+  - 上限：max(H_optical_module_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 optical_module_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 陆地光线路终端退役份额（`land_line_terminal_waste`）
 
@@ -348,6 +428,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_land_line_terminal_waste)
+  - 上限：max(H_land_line_terminal_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 land_line_terminal_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 混凝土电缆管道退役份额（`land_duct_waste`）
 
@@ -363,6 +451,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_land_duct_waste)
+  - 上限：max(H_land_duct_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 land_duct_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：海底骨干传输（`submarine_backbone`）
 
@@ -384,6 +480,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_landing_electricity)
+  - 上限：max(H_landing_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 landing_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 海底光缆制造份额（`submarine_cable`）
 
@@ -414,6 +518,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_subsea_repeater)
+  - 上限：max(H_subsea_repeater)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 subsea_repeater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 海缆登陆光线路终端份额（`landing_line_terminal`）
 
@@ -429,6 +541,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_landing_line_terminal)
+  - 上限：max(H_landing_line_terminal)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 landing_line_terminal
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 海缆供电设备份额（`power_feed_unit`）
 
@@ -444,6 +564,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_power_feed_unit)
+  - 上限：max(H_power_feed_unit)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 power_feed_unit
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 敷缆船运行（`cable_lay_vessel`）
 
@@ -459,6 +587,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transport`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cable_lay_vessel)
+  - 上限：max(H_cable_lay_vessel)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 cable_lay_vessel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 修缆船运行（`cable_repair_vessel`）
 
@@ -474,6 +610,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transport`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cable_repair_vessel)
+  - 上限：max(H_cable_repair_vessel)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 cable_repair_vessel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采购海缆容量（`subsea_capacity`）
 
@@ -489,6 +633,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_subsea_capacity)
+  - 上限：max(H_subsea_capacity)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 subsea_capacity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -508,6 +660,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_subsea_cable_waste)
+  - 上限：max(H_subsea_cable_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 subsea_cable_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 海底中继器寿命末期份额（`repeater_waste`）
 
@@ -523,6 +683,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repeater_waste)
+  - 上限：max(H_repeater_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 repeater_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 供电设备寿命末期份额（`power_feed_waste`）
 
@@ -538,6 +706,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_power_feed_waste)
+  - 上限：max(H_power_feed_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 power_feed_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 登陆光线路终端退役份额（`landing_line_terminal_waste`）
 
@@ -553,6 +729,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_landing_line_terminal_waste)
+  - 上限：max(H_landing_line_terminal_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 landing_line_terminal_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：骨干控制与支持（`network_support`）
 
@@ -574,6 +758,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_electricity)
+  - 上限：max(H_support_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 管理服务器制造份额（`management_server`）
 
@@ -604,6 +796,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transport`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_maintenance_van)
+  - 上限：max(H_maintenance_van)
+  - 单位：passenger-km
+  - 基准：每参考流，按 qa_matched_records 独立核对 maintenance_van
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -623,6 +823,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_management_server_waste)
+  - 上限：max(H_management_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 management_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：冷却与备用公用工程（`site_utilities`）
 
@@ -644,6 +852,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外部R134a产品到货（`r134a_receipt`）
 
@@ -674,6 +890,14 @@ IXP提供转发端口或交换结构时，保留端口速率、共享、有效�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铅酸备用电池份额（`backup_battery`）
 
@@ -708,6 +932,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_return)
+  - 上限：max(H_r134a_return)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_return
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -725,6 +957,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_battery)
+  - 上限：max(H_spent_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的冷却排污水（`cooling_blowdown`）
 
@@ -740,6 +980,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 回收R134a外运（`recovered_r134a`）
 
@@ -755,6 +1003,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recovered_r134a)
+  - 上限：max(H_recovered_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recovered_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -772,6 +1028,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_co2)
+  - 上限：max(H_diesel_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### R134a损失至空气（`r134a_air`）
 
@@ -787,6 +1051,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_air)
+  - 上限：max(H_r134a_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却水蒸发至空气（`water_evaporation`）
 
@@ -802,6 +1074,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_evaporation)
+  - 上限：max(H_water_evaporation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_evaporation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 液态冷却飘水进入空气（`water_liquid_drift`）
 
@@ -817,6 +1097,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_liquid_drift)
+  - 上限：max(H_water_liquid_drift)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_liquid_drift
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：年度骨干服务交付（`backbone_delivery`）
 
@@ -838,6 +1126,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_service`
 - 来源：`itu-l1410-2024`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -880,6 +1176,7 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 | calc_transport | cable_lay_vessel; cable_repair_vessel; maintenance_van | 每个初始敷设调遣航次仅映射一次至其电缆资产包或互斥项目份额。其原始观测年服务小时=sum_s(初始部署小时_g*T_g,s/L_g)，采用与calc_assets及退役相同的资产观测交集、不重叠时间片和年约定，不用历史总年龄，也不逐中继器重复整航次。实际年度修理支持仅用观测年内实测活动，或passenger-km=sum(人数*实际km)，含适用调遣返程及乘员分配。实际年度修理与已含寿命维护阶段须避免重复选择。采用匹配完整船车服务LCI或有支持燃料资产排放模块；物理时间片份额及Q_c仅应用一次。 | cp_transport; cp_assets; initial deployment hours_g; T_g,s; L_g; observation-year repair/support; actual passenger-km; Q_c | 每声明的参考流的h或passenger-km | `itu-l1410-2024` |
 | calc_utilities | backup_diesel; r134a_receipt; r134a_return; recovered_r134a; r134a_air; diesel_co2; cooling_water; cooling_blowdown; water_evaporation; water_liquid_drift | 柴油使用采用质量库存平衡；年度化石CO2 kg=sum(校准负载特定kg/h*匹配h)，含试机启停。R134a边界为所代表网络设备及相应站内新料回收料仓储：E=B0+P_in+I_asset-B1-P_out-W_out-O_asset。B0/B1为设备仓储库存和；P_in为分新料再生返还路由外部产品；P_out为可用产品外出；W_out为回收废物外运；I_asset/O_asset为设备进出带充注。内部回收复充相抵，不是新生产；外购设备已含充注不再计独立到货。每外出kg仅一类别，已抽出充注不再计O_asset。负残差须调查。水采用共同水组分kg平衡：W_makeup+W_other_in=W_blowdown+W_vapour+W_drift+W_other_out+delta_W_storage。每个液体体积流i分别采用W_i=V_i*rho_i*f_water,i，rho_i为其自身有据温度组成密度，正且有限，f_water,i为有限且位于[0,1]的水质量分数。原生液体质量采用W_i=m_i*f_water,i；原生蒸气或飘水水组分kg已是W_i。期初期末储量须按各自条件先算水质量，再取delta_W_storage。不能相加不同状态原始m3后给残差乘一个密度，也不能把全部未测损失分给蒸气。投入排污保留原生m3，基本水流保留各自kg；每个适用m3至kg桥接仅作一次平衡或有支持产出计算，已换算量不得再换。实际夹带溶质各设独立种类。逐原始年度行归属后只除以Q_c一次。 | cp_utilities; B0; B1; P_in; P_out; W_out; I_asset; O_asset; stream_i native V_i/m_i; temperature/composition; rho_i; f_water,i; water stocks; Q_c | 每声明的参考流的kg或m3，按行 | `itu-l1410-2024` |
 | calc_per_gb | 可选同期间强度 | 对匹配年度已归属资源X_c及可信同期间范围流量D>0：G=D/10^9；J_x=X_c/G。等价J_x=A_x/((D/Q_c)/10^9)，使用每参考服务流量。已归一A_x不能不经Q_c修正就除以年度D。保留D_AB/D_BA、层成帧、覆盖、地理可达范围及SLA；D为零或未知时J不可用，但年度A_x仍保留。 | X_c; A_x; D; Q_c; cp_traffic | 按指标标明的可选行单位/GB | `ietf-rfc2863-2000`; `itu-l1410-2024` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

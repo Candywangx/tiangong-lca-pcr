@@ -107,6 +107,14 @@ Metered electricity for acquisition instruments and source equipment; allocate c
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_field_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_field_power)
+  - Upper: max(H_field_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for field_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Digital relative gravimeter (`gravimeter`)
 
@@ -167,6 +175,14 @@ Conditional actual controlled asset only. Eligible unexpanded native manufacture
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_road_vehicle`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_road_vehicle)
+  - Upper: max(H_road_vehicle)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for road_vehicle
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Diesel survey vessel (`survey_vessel`)
 
@@ -182,6 +198,14 @@ Conditional actual controlled asset only. Eligible unexpanded native manufacture
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_survey_vessel`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_survey_vessel)
+  - Upper: max(H_survey_vessel)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for survey_vessel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Turbine survey aircraft (`survey_aircraft`)
 
@@ -212,6 +236,14 @@ Actual fuel withdrawn/consumed/lost by the retained compatible platform; stock p
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_diesel`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aviation turbine kerosene (`kerosene`)
 
@@ -227,6 +259,14 @@ Actual fuel withdrawn/consumed/lost by the retained compatible platform; stock p
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_kerosene`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_kerosene)
+  - Upper: max(H_kerosene)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for kerosene
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Contracted gravimetric subsurface survey (`purchased_gravity`)
 
@@ -242,6 +282,14 @@ Only the actual purchased gravity acquisition package with scope, area, depth se
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_purchased_gravity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_purchased_gravity)
+  - Upper: max(H_purchased_gravity)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for purchased_gravity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Potable tap water (`water`)
 
@@ -257,6 +305,14 @@ Conditional actual purchased potable tap water for field crew or cleaning; not c
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water)
+  - Upper: max(H_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -278,6 +334,14 @@ Actual fossil fuel combustion CO2 only, measured or fuel consumed × measured fo
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_fossil_co2`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fossil_co2)
+  - Upper: max(H_fossil_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fossil_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrogen dioxide, to air (`nitrogen_dioxide`)
 
@@ -316,6 +380,14 @@ Metered electricity for processing and interpretation computers; allocate cohort
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_compute_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_compute_power)
+  - Upper: max(H_compute_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for compute_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Portable laptop computer (`laptop`)
 
@@ -348,6 +420,14 @@ Actual printed delivery paper consumed or irreversibly lost; paper is chemical-p
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper)
+  - Upper: max(H_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Delivery and finite settlement (`closeout`)
 
@@ -369,6 +449,14 @@ Metered electricity for actual internal correction and contractual follow-up; al
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_followup_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_power)
+  - Upper: max(H_followup_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Repulping of discarded uncoated office paper (`paper_recycling`)
 
@@ -384,6 +472,14 @@ Conditional actual hydropulping and screening of this waste at a verified mill, 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_recycling`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_recycling)
+  - Upper: max(H_paper_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -420,6 +516,14 @@ Newly discarded paper only; opening stored waste is custody, not newly generated
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_wastepaper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastepaper)
+  - Upper: max(H_wastepaper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastepaper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -473,6 +577,7 @@ The detailed stock, capacity, custody and event policies above are authored cand
 | `c_energy` | field_power; compute_power; followup_power | E_MJ=3.6*E_kWh; E_kWh=sum(W*h)/1000 when power integration is used; reconcile meter delta and shared pool without double-counting. | meter delta; W; h; beneficiary drivers | E_MJ | `ghg-product-2011` |
 | `c_inventory` | all inventory rows | For each cohort apply a_pool, a_asset/a_stock as relevant, then a_expand; only eligible INPUT q_native/S expands; add direct and carried vectors and divide original Q once. Reference output fixed 1. | native quantities; compatible supplier S; direct species; signed carried V; original Q | inventory per reference flow | `ghg-product-2011` |
 | `c_closeout` | wastepaper; paper_recycling; followup_power | Apply a_custody and a_duty by original event ID and Q; distinguish actual completed quantities from pending versions and settle once. | opening compartments; new generation; dispatch; receipt; completion; event versions; performing resources; original Q | closed custody and finite duty ledger | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

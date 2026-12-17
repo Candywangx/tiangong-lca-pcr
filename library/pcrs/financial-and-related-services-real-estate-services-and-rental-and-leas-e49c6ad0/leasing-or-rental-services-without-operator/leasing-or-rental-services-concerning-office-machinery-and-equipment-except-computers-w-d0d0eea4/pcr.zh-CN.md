@@ -330,6 +330,14 @@ JRC影像来源仅链接相关影像生命周期阶段原则，不证明此具�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_delivery`
 - 来源: `jrc-imaging-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_freight)
+  - 上限：max(H_freight)
+  - 单位：t km
+  - 基准：每参考流，按 qa_matched_records 独立核对 freight
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 瓦楞纸板运输箱（`box`）
 
@@ -352,6 +360,14 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_delivery`
 - 来源: `jrc-furniture-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_box)
+  - 上限：max(H_box)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 box
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 交流电（`warehouse_electricity`）
 
@@ -364,7 +380,7 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 
 编制的条件前景候选；不声称保留的外部来源已确立其具体材料、化学体系、技术或数量。依据 cp_delivery 实际采集前，供应商或路线证据保留未解决。
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则: 原始记录经原生单位或库存换算、互斥归属取得原生 B；直接或已归属量跳过第二份额；B/Q 后以正且兼容 R 供应展开一次。耗材仅记实际消耗及尚未记账的不可逆损失，保持批次既往记账状态。
 - 数值来源模式: `foreground_record`
@@ -374,6 +390,14 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_delivery`
 - 来源:
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_warehouse_electricity)
+  - 上限：max(H_warehouse_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 warehouse_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -404,7 +428,7 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 
 JRC影像来源仅链接相关影像生命周期阶段原则，不证明此具体材料、数量、处理技术，或对非影像分层的适用性。准确发生情况、供应范围及路线要求 cp_operation 证据。
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则: 原始记录经原生单位或库存换算、互斥归属取得原生 B；直接或已归属量跳过第二份额；B/Q 后以正且兼容 R 供应展开一次。耗材仅记实际消耗及尚未记账的不可逆损失，保持批次既往记账状态。
 - 数值来源模式: `foreground_record`
@@ -414,6 +438,14 @@ JRC影像来源仅链接相关影像生命周期阶段原则，不证明此具�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-imaging-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_operation_electricity)
+  - 上限：max(H_operation_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 operation_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂布办公复印纸（`copy_paper`）
 
@@ -602,6 +634,14 @@ UN分类仅确立产品或服务包含范围。服务块定义、实物归属及
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源:
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ozone_air)
+  - 上限：max(H_ozone_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ozone_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 甲醛排入室内空气（`formaldehyde_air`）
 
@@ -624,6 +664,14 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_operation`
 - 来源: `jrc-furniture-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_formaldehyde_air)
+  - 上限：max(H_formaldehyde_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 formaldehyde_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：清洁维修与翻新（`maintenance`）
 
@@ -740,6 +788,14 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源:
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water)
+  - 上限：max(H_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 交流电（`repair_electricity`）
 
@@ -752,7 +808,7 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 
 JRC影像来源仅链接相关影像生命周期阶段原则，不证明此具体材料、数量、处理技术，或对非影像分层的适用性。准确发生情况、供应范围及路线要求 cp_maintenance 证据。
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则: 原始记录经原生单位或库存换算、互斥归属取得原生 B；直接或已归属量跳过第二份额；B/Q 后以正且兼容 R 供应展开一次。耗材仅记实际消耗及尚未记账的不可逆损失，保持批次既往记账状态。
 - 数值来源模式: `foreground_record`
@@ -762,6 +818,14 @@ JRC影像来源仅链接相关影像生命周期阶段原则，不证明此具�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源: `jrc-imaging-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_repair_electricity)
+  - 上限：max(H_repair_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 repair_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -796,6 +860,14 @@ JRC影像来源仅链接相关影像生命周期阶段原则，不证明此具�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_maintenance`
 - 来源:
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_isopropanol_air)
+  - 上限：max(H_isopropanol_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 isopropanol_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：租赁管理（`administration`）
 
@@ -836,7 +908,7 @@ JRC影像来源仅链接相关影像生命周期阶段原则，不证明此具�
 
 编制的条件前景候选；不声称保留的外部来源已确立其具体材料、化学体系、技术或数量。依据 cp_administration 实际采集前，供应商或路线证据保留未解决。
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则: 原始记录经原生单位或库存换算、互斥归属取得原生 B；直接或已归属量跳过第二份额；B/Q 后以正且兼容 R 供应展开一次。耗材仅记实际消耗及尚未记账的不可逆损失，保持批次既往记账状态。
 - 数值来源模式: `foreground_record`
@@ -846,6 +918,14 @@ JRC影像来源仅链接相关影像生命周期阶段原则，不证明此具�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_administration`
 - 来源:
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_admin_electricity)
+  - 上限：max(H_admin_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 admin_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -908,6 +988,14 @@ JRC影像来源仅链接相关影像生命周期阶段原则，不证明此具�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源: `jrc-imaging-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cartridge_recovery)
+  - 上限：max(H_cartridge_recovery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cartridge_recovery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废印刷办公纸浮选脱墨制浆处理（`paper_recycling`）
 
@@ -930,6 +1018,14 @@ JRC影像来源仅链接相关影像生命周期阶段原则，不证明此具�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源: `jrc-imaging-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_recycling)
+  - 上限：max(H_paper_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废热敏小票纸焚烧处理（`thermal_incineration`）
 
@@ -974,6 +1070,14 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源: `jrc-furniture-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_panel_incineration)
+  - 上限：max(H_panel_incineration)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 panel_incineration
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 分离后的办公保险柜废钢电弧炉重熔处理（`steel_recycling`）
 
@@ -996,6 +1100,14 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源:
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_steel_recycling)
+  - 上限：max(H_steel_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 steel_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废聚氨酯软包泡沫填埋处理（`foam_landfill`）
 
@@ -1040,6 +1152,14 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源:
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cell_treatment)
+  - 上限：max(H_cell_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cell_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废异丙醇清洁溶剂危险废物焚烧处理（`solvent_incineration`）
 
@@ -1062,6 +1182,14 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源:
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_solvent_incineration)
+  - 上限：max(H_solvent_incineration)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 solvent_incineration
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 办公设备清洁废水好氧活性污泥处理（`wastewater_treatment`）
 
@@ -1084,6 +1212,14 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源:
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastewater_treatment)
+  - 上限：max(H_wastewater_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastewater_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -1116,6 +1252,14 @@ JRC影像来源仅链接相关影像生命周期阶段原则，不证明此具�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源: `jrc-imaging-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_copier)
+  - 上限：max(H_waste_copier)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_copier
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废黑色墨粉盒（`waste_cartridge`）
 
@@ -1138,6 +1282,14 @@ JRC影像来源仅链接相关影像生命周期阶段原则，不证明此具�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源: `jrc-imaging-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_cartridge)
+  - 上限：max(H_waste_cartridge)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_cartridge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废印刷办公纸（`waste_paper`）
 
@@ -1160,6 +1312,14 @@ JRC影像来源仅链接相关影像生命周期阶段原则，不证明此具�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源: `jrc-imaging-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_paper)
+  - 上限：max(H_waste_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废热敏小票纸（`waste_thermal`）
 
@@ -1182,6 +1342,14 @@ JRC影像来源仅链接相关影像生命周期阶段原则，不证明此具�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源:
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_thermal)
+  - 上限：max(H_waste_thermal)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_thermal
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废带涂层刨花板家具板（`waste_panel`）
 
@@ -1204,6 +1372,14 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源: `jrc-furniture-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_panel)
+  - 上限：max(H_waste_panel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_panel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 办公保险柜废钢（`waste_steel`）
 
@@ -1226,6 +1402,14 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源:
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_steel)
+  - 上限：max(H_waste_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废办公椅聚氨酯软包泡沫（`waste_foam`）
 
@@ -1248,6 +1432,14 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源: `jrc-furniture-2017`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_foam)
+  - 上限：max(H_waste_foam)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_foam
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废一次锂二氧化锰纽扣电池（`waste_cell`）
 
@@ -1270,6 +1462,14 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源:
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_cell)
+  - 上限：max(H_waste_cell)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_cell
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废异丙醇清洁溶剂（`waste_solvent`）
 
@@ -1292,6 +1492,14 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源:
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_solvent)
+  - 上限：max(H_waste_solvent)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_solvent
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 办公设备清洁废水（`wastewater`）
 
@@ -1314,6 +1522,14 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 - 证据类型: `calculated_from_collection`
 - 采集协议: `cp_recovery`
 - 来源:
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastewater)
+  - 上限：max(H_wastewater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1350,6 +1566,7 @@ JRC家具来源仅链接相关家具生命周期、材料、维修或终结阶�
 | native_attribution | 所有清单行 | 按 allocation_native、allocation_shared 和 allocation_capital 取得原生B；零共享池绕过除法，正池要求完整非负驱动；资本阶段剩余与容量共同冻结 | N0; f; C; d; P; D; cp_assets; cp_delivery; cp_operation; cp_maintenance; cp_administration | B | |
 | actual_treatment | 处理服务卡 | 先按全寿命终结责任分配实际处理T，得到原生B；发运D仅台账，不与T相加；实际替换相应情景或版本化差额 | T; D; cp_recovery | B_treatment | |
 | typed_inventory | 所有清单行 | I=Σ_p[(B_p/Q)/R_p*V_p]+Σ_t[(B_t/Q)/R_t*V_t]+E/Q+I_inherited。p为互斥采购产品，t为本地责任实际处理，两组覆盖互斥；R>0且单位兼容。E为直接基本流原生向量，不展开。继承向量若为未归一化可归属总量则除匹配Q；若已按兼容参考归一化则保持不变，不再展开；未知基准留缺口。参考输出及废物发运台账不加入I。 | B_p; B_t; Q; R_p; R_t; V_p; V_t; E; I_inherited; cp_recovery | I | |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 以上是本PCR为实物及服务归属编制的核算规则，并非声称 JRC 强制使用这些数值公式。
 

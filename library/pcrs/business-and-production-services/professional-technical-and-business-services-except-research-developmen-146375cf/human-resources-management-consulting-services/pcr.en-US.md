@@ -105,7 +105,7 @@ Meter or measured device-load integration for lawful HR record extraction, inter
 
 Complete collection and normalization conditions: per 1 Item(s) accepted HR consulting assignment from original cohort Q
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × allocated native kWh / Q; cp_electricity_evidence records disjoint meter/period/driver and supplier-covered exclusions
 - Value mode: Calculated value (`calculated_value`)
@@ -115,6 +115,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_evidence`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity_evidence)
+  - Upper: max(H_electricity_evidence)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity_evidence
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Personnel questionnaire hosting service (`survey_hosting`)
 
@@ -132,6 +140,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_survey_hosting`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_survey_hosting)
+  - Upper: max(H_survey_hosting)
+  - Unit: response
+  - Basis: Per reference flow, independently screened by qa_matched_records for survey_hosting
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: HR strategy, policy and procedure design (`hr_design`)
 
@@ -145,7 +161,7 @@ Meter or measured device-load integration for analysis, policy modelling and spe
 
 Complete collection and normalization conditions: per 1 Item(s) accepted HR consulting assignment from original cohort Q
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × allocated native kWh / Q; cp_electricity_design records disjoint meter/period/driver and supplier-covered exclusions
 - Value mode: Calculated value (`calculated_value`)
@@ -155,6 +171,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_design`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity_design)
+  - Upper: max(H_electricity_design)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity_design
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Salary benchmarking database access service (`benchmark_access`)
 
@@ -172,6 +196,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_benchmark_access`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_benchmark_access)
+  - Upper: max(H_benchmark_access)
+  - Unit: session
+  - Basis: Per reference flow, independently screened by qa_matched_records for benchmark_access
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Stakeholder consultation and facilitated review (`hr_dialogue`)
 
@@ -185,7 +217,7 @@ Meter or measured device-load integration for actual consultation/workshop venue
 
 Complete collection and normalization conditions: per 1 Item(s) accepted HR consulting assignment from original cohort Q
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × allocated native kWh / Q; cp_electricity_dialogue records disjoint meter/period/driver and supplier-covered exclusions
 - Value mode: Calculated value (`calculated_value`)
@@ -195,6 +227,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_dialogue`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity_dialogue)
+  - Upper: max(H_electricity_dialogue)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity_dialogue
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated A4 office paper (`office_paper`)
 
@@ -214,6 +254,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_office_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_paper)
+  - Upper: max(H_office_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Black laser-printer toner (`black_toner`)
 
@@ -233,6 +281,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_black_toner`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_black_toner)
+  - Upper: max(H_black_toner)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for black_toner
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Assignment travel (`hr_mobility`)
 
@@ -256,6 +312,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rail_travel`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_rail_travel)
+  - Upper: max(H_rail_travel)
+  - Unit: passenger-km
+  - Basis: Per reference flow, independently screened by qa_matched_records for rail_travel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Facilities, equipment and shared support (`hr_support`)
 
@@ -269,7 +333,7 @@ Meter or measured device-load integration for shared network, lighting, cooling 
 
 Complete collection and normalization conditions: per 1 Item(s) accepted HR consulting assignment from original cohort Q
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × allocated native kWh / Q; cp_electricity_support records disjoint meter/period/driver and supplier-covered exclusions
 - Value mode: Calculated value (`calculated_value`)
@@ -279,6 +343,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_support`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity_support)
+  - Upper: max(H_electricity_support)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity_support
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Notebook computer (`notebook_asset`)
 
@@ -296,6 +368,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_notebook_asset`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_notebook_asset)
+  - Upper: max(H_notebook_asset)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for notebook_asset
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Office room occupancy service (`office_occupancy`)
 
@@ -313,6 +393,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_office_occupancy`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_occupancy)
+  - Upper: max(H_office_occupancy)
+  - Unit: m2 h
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_occupancy
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Municipal tap water (`tap_water`)
 
@@ -330,6 +418,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_tap_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tap_water)
+  - Upper: max(H_tap_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tap_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -351,6 +447,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hfc134a_release`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hfc134a_release)
+  - Upper: max(H_hfc134a_release)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for hfc134a_release
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Delivery, acceptance and retained duties (`hr_delivery`)
 
@@ -364,7 +468,7 @@ Meter or measured device-load integration for delivery, acceptance, corrections 
 
 Complete collection and normalization conditions: per 1 Item(s) accepted HR consulting assignment from original cohort Q
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: 3.6 × allocated native kWh / Q; cp_electricity_delivery records disjoint meter/period/driver and supplier-covered exclusions
 - Value mode: Calculated value (`calculated_value`)
@@ -374,6 +478,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_delivery`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electricity_delivery)
+  - Upper: max(H_electricity_delivery)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for electricity_delivery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Human resources management consulting assignment (`hr_subcontract`)
 
@@ -393,6 +505,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hr_subcontract`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hr_subcontract)
+  - Upper: max(H_hr_subcontract)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for hr_subcontract
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -416,6 +536,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_accepted_hr_assignment`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Residual storage, transfer and verified treatment (`hr_residual`)
 
@@ -441,6 +569,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_recycling`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_recycling)
+  - Upper: max(H_paper_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Data-sanitized notebook dismantling service (`notebook_dismantling`)
 
@@ -460,6 +596,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_notebook_dismantling`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_notebook_dismantling)
+  - Upper: max(H_notebook_dismantling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for notebook_dismantling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -481,6 +625,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded notebook computer (`notebook_waste`)
 
@@ -498,6 +650,14 @@ Complete collection and normalization conditions: per 1 Item(s) accepted HR cons
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_notebook_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_notebook_waste)
+  - Upper: max(H_notebook_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for notebook_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -571,6 +731,7 @@ A negative settlement delta corrects a prior projected amount; it is not a new p
 | `calc_stock` | office_paper and black_toner | Physical stock follows the declared-boundary transfer equation in calc_stock and card quantity=(C+L)/Q regardless of prior upstream posting. Per source-event/sub-lot, U0=U_prior+U_current+U_remaining and B0=B_prior+B_current+B_remaining. Release only current unposted U/B for tagged consumed/lost fractions; select carried_vector B_current/Q OR compatible unposted_supplier_requirement (U_current/R_s)×B_s/Q, never both and never expansion of the physical-only row or carried B Declare the stock control volume, covered stores/users/transit, lot and common interval, with one compatible physical unit. Usable material still held within that boundary is closing stock, not consumed. Use mutually exclusive gross categories: opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing. unused_transfer_in includes unused returns from outside; unused_transfer_out includes unused supplier returns and outward reallocations. Neither is consumption, irreversible loss, waste generation or a new manufacture call. Do not also include those same events in purchase_receipts or in netted issues. For work-area issue/return records derive actual consumption from traced use and all ending stock; internal movements cancel once, and gross withdrawals minus returns alone cannot count external unused transfers as consumption. Retain dated paired counterparty/event IDs and each portion's original manufacturing status, history, units and responsible cohort/Q. Transfer unposted native equivalents and carried-vector coordinates with the unused portion rather than releasing them to current service. For each unposted native or vector coordinate separately: opening+receipts+transfer_in=posted_for_consumption_or_loss+transfer_out+closing; posted history stays immutable. Original remaining balances include traced transferred balances as well as locally held balances. This does not authorize new supplier expansion, an automatic credit/refund, or silent loss of responsibility. Unknown transfer status or signed reconciliation residual is an explicit blocking gap, never an inferred consumption or loss. | Paper and toner lot/sub-lot membership; physical P/C/L; original N0/R_s/B_s/B0/U0; prior posting IDs/recipient/basis/Q; opening unposted U/B; current releases; remaining U/B; exclusive upstream mode; original Q; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual | Full physical consumed/lost native input; separately current unposted upstream representation/Q_c; conserved physical closing stock and remaining U/B | ghg-product-2011 |
 | `calc_waste` | paper_waste; notebook_waste; paper_recycling; notebook_dismantling | Match interval/cohort: Sprod_open+G = D+Sprod_close; Strans_open+D = Rec+Strans_close; Sop_open+Rec = T+Sop_close. T is completion status only; the physical transformation ledger uses actual_feed and actual process stocks. For treatment, native input t_c=T_c/Q_c; supplier expansion only E_c=(T_c/R_s)×B_s/Q_c. B_s covers R_s in matching completed-kg units, not a complete event B0; settle to original Q_c by replacement or one delta from prior posted scenario Use one declared physical processing control volume and interval. Record actual_feed as the material crossing into that control volume during the interval, independently of completed_input, the original input whose named operation actually completed. Reconcile physical_process_open+actual_feed+auxiliary_in+other_physical_in=physical_process_close+products_out+residues_out+species_losses_out+other_physical_out. Physical closing includes unfinished material and held treated products/residues; output terms contain only actual exits, not production still held in closing stock. An equivalent stock-change form uses delta_process_stock=physical_process_close-physical_process_open and actual_feed on the input side. Use compatible physical mass/constituent/moisture bases, with each auxiliary water/reagent/gas and fate separately evidenced; energy retains its own units. completed_input is a completion-status quantity, never a substitute for actual_feed in this physical balance. Operator pending status includes both not-yet-fed and unfinished processing portions in evidenced original-input equivalents. Keep those equivalents separate from measured physical stocks, auxiliary mass and retained completed products; define and verify the conversion when composition changes, or retain a blocking reconciliation gap. Trace original portions so internal feed, completed output and transformation losses are not removed twice from the status ledger. A completed-input treatment supplier still uses evidenced completed_input/S, with the compatible positive supplier reference S (R_s where so named), then original Q once; actual-feed quantity is not a new supplier denominator or a completed treatment claim. Resources actually used on unfinished work remain recorded to the original cohort and reconciled against later supplier coverage, without omission or duplicate posting. Historical in-process stock can complete with zero new feed; a completed-sub-batch whole-cycle balance may be used only with an explicitly isolated sub-batch, matching inputs/outputs and evidenced zero process opening/closing, separately from the interval ledger. | Weighed waste/asset; generation cohort; three custody stocks and interfaces; actual completion/auxiliary/output records; supplier reference and scenario version; physical processing control volume and common interval; actual_feed with dates and original-lot links; separately completed original input; physical process opening/closing including WIP and held treated products/residues; actual auxiliary/other physical inputs and outputs; original-input pending equivalents and evidenced conversion; unfinished-work resources; once-only supplier-stage coverage | Separate dispatched kg/Q_c, completed kg/Q_c, pending stocks and actual treatment vector/Q_c without duplicate transformations | ghg-product-2011 |
 | `calc_refrigerant` | hfc134a_release | Released kg = opening charge+actual additions+imports−closing charge−recovered/exported mass−other documented contained outputs; close species-specific balance with uncertainty and allocate only uncovered releases | Identified fluid/equipment; service scales; recovery logs; actual transfers; driver and Q | kg HFC-134a/Q_c; other species separately measured | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

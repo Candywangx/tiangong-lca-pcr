@@ -131,6 +131,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`unsd-cpc3-2025`; `ccsds-oais-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_appraisal_electricity)
+  - 上限：max(H_appraisal_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 appraisal_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 分包鉴定（`appraisal_service`）
 
@@ -146,6 +154,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_tasks`
 - 来源：`unsd-cpc3-2025`; `ccsds-oais-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_appraisal_service)
+  - 上限：max(H_appraisal_service)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 appraisal_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性档案转运货运（`acquisition_freight`）
 
@@ -161,6 +177,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transport`
 - 来源：`unsd-cpc3-2025`; `ccsds-oais-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_acquisition_freight)
+  - 上限：max(H_acquisition_freight)
+  - 单位：tonne*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 acquisition_freight
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性档案工作铁路出行（`staff_rail`）
 
@@ -225,6 +249,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`unsd-cpc3-2025`; `ccsds-oais-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_intake_workstation_waste)
+  - 上限：max(H_intake_workstation_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 intake_workstation_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接收智能手机退役份额（`intake_phone_waste`）
 
@@ -240,6 +272,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`unsd-cpc3-2025`; `ccsds-oais-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_intake_phone_waste)
+  - 上限：max(H_intake_phone_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 intake_phone_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：编排描述接收（`arrangement_ingest`）
 
@@ -261,6 +301,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`ccsds-oais-2024`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ingest_electricity)
+  - 上限：max(H_ingest_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 ingest_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采购档案描述（`finding_aid_service`）
 
@@ -291,6 +339,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supplier`
 - 来源：`ccsds-oais-2024`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_archival_software)
+  - 上限：max(H_archival_software)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 archival_software
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接收服务器制造份额（`ingest_server`）
 
@@ -355,6 +411,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ccsds-oais-2024`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ingest_server_waste)
+  - 上限：max(H_ingest_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ingest_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 描述显示器退役份额（`description_display_waste`）
 
@@ -370,6 +434,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ccsds-oais-2024`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_description_display_waste)
+  - 上限：max(H_description_display_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 description_display_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性档案扫描仪退役份额（`archival_scanner_waste`）
 
@@ -385,6 +457,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ccsds-oais-2024`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_archival_scanner_waste)
+  - 上限：max(H_archival_scanner_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 archival_scanner_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：实体数字保存保管（`preservation_custody`）
 
@@ -406,6 +486,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`nara-1571-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_custody_electricity)
+  - 上限：max(H_custody_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 custody_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性采购区域供热（`district_heat`）
 
@@ -421,6 +509,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_district_heat)
+  - 上限：max(H_district_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 district_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性采购冷冻水冷却（`purchased_cooling`）
 
@@ -436,6 +532,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_purchased_cooling)
+  - 上限：max(H_purchased_cooling)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 purchased_cooling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性现场锅炉天然气（`natural_gas`）
 
@@ -451,6 +555,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_natural_gas)
+  - 上限：max(H_natural_gas)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 natural_gas
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采购保存存储（`digital_storage`）
 
@@ -721,6 +833,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_facility`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_building_maintenance)
+  - 上限：max(H_building_maintenance)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 building_maintenance
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性档案设施清洁（`cleaning_service`）
 
@@ -736,6 +856,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_facility`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cleaning_service)
+  - 上限：max(H_cleaning_service)
+  - 单位：m2
+  - 基准：每参考流，按 qa_matched_records 独立核对 cleaning_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性设施清洁剂（`cleaning_detergent`）
 
@@ -766,6 +894,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cleaning_water)
+  - 上限：max(H_cleaning_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cleaning_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -785,6 +921,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ccsds-oais-2024`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_storage_server_waste)
+  - 上限：max(H_storage_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 storage_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 存储阵列退役份额（`storage_array_waste`）
 
@@ -800,6 +944,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ccsds-oais-2024`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_storage_array_waste)
+  - 上限：max(H_storage_array_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 storage_array_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 保存路由器退役份额（`custody_router_waste`）
 
@@ -815,6 +967,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ccsds-oais-2024`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_custody_router_waste)
+  - 上限：max(H_custody_router_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 custody_router_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性数据磁带机退役份额（`tape_drive_waste`）
 
@@ -830,6 +990,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ccsds-oais-2024`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tape_drive_waste)
+  - 上限：max(H_tape_drive_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 tape_drive_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性数据磁带盒退役份额（`tape_cartridge_waste`）
 
@@ -845,6 +1013,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ccsds-oais-2024`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tape_cartridge_waste)
+  - 上限：max(H_tape_cartridge_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 tape_cartridge_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 实体档案搁架退役份额（`shelving_bay_waste`）
 
@@ -860,6 +1036,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_shelving_bay_waste)
+  - 上限：max(H_shelving_bay_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 shelving_bay_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性档案柜退役份额（`drawer_cabinet_waste`）
 
@@ -875,6 +1059,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_drawer_cabinet_waste)
+  - 上限：max(H_drawer_cabinet_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 drawer_cabinet_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性空调机组退役份额（`air_conditioner_waste`）
 
@@ -890,6 +1082,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_air_conditioner_waste)
+  - 上限：max(H_air_conditioner_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 air_conditioner_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性加湿器退役份额（`humidifier_waste`）
 
@@ -905,6 +1105,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_humidifier_waste)
+  - 上限：max(H_humidifier_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 humidifier_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性除湿机退役份额（`dehumidifier_waste`）
 
@@ -920,6 +1128,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_dehumidifier_waste)
+  - 上限：max(H_dehumidifier_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 dehumidifier_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性暖通空调过滤器退役份额（`air_filter_waste`）
 
@@ -935,6 +1151,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_air_filter_waste)
+  - 上限：max(H_air_filter_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 air_filter_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 耐用档案盒退役份额（`archive_box_waste`）
 
@@ -950,6 +1174,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_archive_box_waste)
+  - 上限：max(H_archive_box_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 archive_box_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 耐用档案文件夹退役份额（`archive_folder_waste`）
 
@@ -965,6 +1197,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_archive_folder_waste)
+  - 上限：max(H_archive_folder_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 archive_folder_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性耐用档案封套退役份额（`polyester_sleeve_waste`）
 
@@ -980,6 +1220,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_polyester_sleeve_waste)
+  - 上限：max(H_polyester_sleeve_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 polyester_sleeve_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性馆舍混凝土EOL（`demolition_concrete`）
 
@@ -995,6 +1243,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_facility`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_demolition_concrete)
+  - 上限：max(H_demolition_concrete)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 demolition_concrete
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性馆舍钢材EOL（`demolition_steel`）
 
@@ -1010,6 +1266,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_facility`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_demolition_steel)
+  - 上限：max(H_demolition_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 demolition_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性收集清洁废水（`cleaning_wastewater`）
 
@@ -1025,6 +1289,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cleaning_wastewater)
+  - 上限：max(H_cleaning_wastewater)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cleaning_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1042,6 +1314,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_gas_co2)
+  - 上限：max(H_gas_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 gas_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性实际甲烷排放（`gas_methane`）
 
@@ -1057,6 +1337,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_gas_methane)
+  - 上限：max(H_gas_methane)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 gas_methane
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：保护保存干预（`conservation_migration`）
 
@@ -1078,6 +1366,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`ccsds-oais-2024`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_intervention_electricity)
+  - 上限：max(H_intervention_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 intervention_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 专业保护工作（`conservation_service`）
 
@@ -1093,6 +1389,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_tasks`
 - 来源：`ccsds-oais-2024`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_conservation_service)
+  - 上限：max(H_conservation_service)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 conservation_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 采购数字迁移处理（`migration_compute`）
 
@@ -1168,6 +1472,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials`
 - 来源：`ccsds-oais-2024`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wheat_starch)
+  - 上限：max(H_wheat_starch)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wheat_starch
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -1187,6 +1499,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ccsds-oais-2024`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_migration_server_waste)
+  - 上限：max(H_migration_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 migration_server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性数字化相机退役份额（`digitization_camera_waste`）
 
@@ -1202,6 +1522,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ccsds-oais-2024`; `nara-holdings-maintenance-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_digitization_camera_waste)
+  - 上限：max(H_digitization_camera_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 digitization_camera_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：参考检索利用（`reference_access`）
 
@@ -1223,6 +1551,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`unsd-cpc3-2025`; `ccsds-oais-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_access_electricity)
+  - 上限：max(H_access_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 access_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 利用工作站制造份额（`access_desktop`）
 
@@ -1313,6 +1649,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials`
 - 来源：`unsd-cpc3-2025`; `ccsds-oais-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_black_toner)
+  - 上限：max(H_black_toner)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 black_toner
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性实体利用递送（`access_courier`）
 
@@ -1328,6 +1672,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transport`
 - 来源：`unsd-cpc3-2025`; `ccsds-oais-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_access_courier)
+  - 上限：max(H_access_courier)
+  - 单位：tonne*km
+  - 基准：每参考流，按 qa_matched_records 独立核对 access_courier
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -1347,6 +1699,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`unsd-cpc3-2025`; `ccsds-oais-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_access_desktop_waste)
+  - 上限：max(H_access_desktop_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 access_desktop_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 利用显示器退役份额（`access_display_waste`）
 
@@ -1362,6 +1722,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`unsd-cpc3-2025`; `ccsds-oais-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_access_display_waste)
+  - 上限：max(H_access_display_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 access_display_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性利用复制打印机退役份额（`access_printer_waste`）
 
@@ -1377,6 +1745,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`unsd-cpc3-2025`; `ccsds-oais-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_access_printer_waste)
+  - 上限：max(H_access_printer_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 access_printer_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性废参考复制纸（`copy_paper_waste`）
 
@@ -1392,6 +1768,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials`
 - 来源：`unsd-cpc3-2025`; `ccsds-oais-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_copy_paper_waste)
+  - 上限：max(H_copy_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 copy_paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：条件性设备物流维修（`asset_support`）
 
@@ -1428,6 +1812,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`nara-1571-2023`; `itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_equipment_repair)
+  - 上限：max(H_equipment_repair)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 equipment_repair
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：条件性场址公用直接排放（`site_utilities`）
 
@@ -1449,6 +1841,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外部R134a产品到货（`r134a_receipt`）
 
@@ -1479,6 +1879,14 @@ OAIS2024主要提供数字保存功能背景，不是强制部署图通用架构
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铅酸备用电池份额（`backup_battery`）
 
@@ -1513,6 +1921,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_return)
+  - 上限：max(H_r134a_return)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_return
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -1530,6 +1946,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_spent_battery)
+  - 上限：max(H_spent_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 spent_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 送处理的冷却排污水（`cooling_blowdown`）
 
@@ -1545,6 +1969,14 @@ P_out记录实际对外输出或退回的可用产品，与回收废物及空气
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 回收R134a外运（`recovered_r134a`）
 
@@ -1560,6 +1992,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recovered_r134a)
+  - 上限：max(H_recovered_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recovered_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1577,6 +2017,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_co2)
+  - 上限：max(H_diesel_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### R134a损失至空气（`r134a_air`）
 
@@ -1592,6 +2040,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_air)
+  - 上限：max(H_r134a_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却水蒸发至空气（`water_evaporation`）
 
@@ -1607,6 +2063,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_evaporation)
+  - 上限：max(H_water_evaporation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_evaporation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 液态冷却飘水进入空气（`water_liquid_drift`）
 
@@ -1622,6 +2086,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_liquid_drift)
+  - 上限：max(H_water_liquid_drift)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_liquid_drift
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性水直接进入淡水（`water_freshwater`）
 
@@ -1637,6 +2109,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_freshwater)
+  - 上限：max(H_water_freshwater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_freshwater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性水直接进入海水（`water_marine`）
 
@@ -1652,6 +2132,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_marine)
+  - 上限：max(H_water_marine)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_marine
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 条件性水直接进入土壤（`water_soil`）
 
@@ -1667,6 +2155,14 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
 - 来源：`nara-1571-2023`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_soil)
+  - 上限：max(H_water_soil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_soil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：限定档案服务供给（`archive_provision`）
 
@@ -1714,7 +2210,7 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 | cp_energy | acquisition_appraisal; arrangement_ingest; preservation_custody; conservation_migration; reference_access | 交流热能损耗 | 不重叠供能计量 | 交流kWh层级；外部热冷原生MJ状态；自有锅炉内部热或燃料；基础可变闲置全部用户；校准；设施PUE充电PoE供应覆盖 | 核实际独立能源载体，不异量纲相加；交流kWh*3.6=MJ，设施总量不额外PUE，内部产热电不另采购；历史准备能量先Y_c。 | kWh; MJ; h | 事件状态及日历核对 | 明确实际历史制作开发运行区间，全C边界或同年度W | 全部物理池内容软件受益者供应阶段 | 每声明的参考流 | 归一前原始身份时期覆盖单位桥接正且有限分母余量闭合 |
 | cp_assets | acquisition_appraisal; arrangement_ingest; preservation_custody; conservation_migration; reference_access; asset_support; site_utilities | 设备耐用装具 | 持有存量寿命质量记录 | 唯一型号材料几何容量；不重叠持有存量年片；适用历史或F/W窗；有证实际模型日历寿命来源不确定性；kg/unit；全部使用份额；初始货运；实际维修；模型EOL或实处置运输处理 | 含闲置关机保护，不用通电年历史年龄无限档案职责；唯一组件一次，存量装具不又全费用化又摊销，同资产阶段EOL替代。 | Item(s); kg; h; year; tonne*km | 事件状态及日历核对 | 明确实际历史制作开发运行区间，全C边界或同年度W | 全部物理池内容软件受益者供应阶段 | 每声明的参考流 | 归一前原始身份时期覆盖单位桥接正且有限分母余量闭合 |
 | cp_facility | preservation_custody | 实际馆舍设施服务 | 面积结构材料寿命账 | 总建筑面积几何结构气候区；持有年片寿命；档案共享楼面空间时间驱动；建设原生m2阶段；实际混凝土钢材其他质量面积；EOL运输；直接维护清洁面积频率化学水 | 实测面积质量供应阶段，不通用每m2档案建筑质量；资本建设EOL与直接维护清洁不同，整生命周期供应替代一次。 | m2; kg; h; year; 活动量 | 事件状态及日历核对 | 明确实际历史制作开发运行区间，全C边界或同年度W | 全部物理池内容软件受益者供应阶段 | 每声明的参考流 | 归一前原始身份时期覆盖单位桥接正且有限分母余量闭合 |
-| cp_materials | preservation_custody; conservation_migration; reference_access | 实际消耗材料 | 库存配方桥接 | 修补纸淀粉清洁剂碳粉复制纸类型；实际质量干份额面积定量kg每张；使用损耗双面跨年；耐用装具存量或直接消耗；化学添加剂废物范围；实处置或模型群体EOL | 实际材料相应处理，不通用配方消耗；纸张数面积定量/1000或实测kg每张，未来群体EOL实测期废物替代，不重复供应存量分配。 | kg; m2; g/m2; 张 | 事件状态及日历核对 | 明确实际历史制作开发运行区间，全C边界或同年度W | 全部物理池内容软件受益者供应阶段 | 每声明的参考流 | 归一前原始身份时期覆盖单位桥接正且有限分母余量闭合 |
+| cp_materials | preservation_custody; conservation_migration; reference_access | 实际消耗材料 | 库存配方桥接 | 修补纸淀粉清洁剂碳粉复制纸类型；实际质量干份额面积定量kg每张；使用损耗双面跨年；耐用装具存量或直接消耗；化学添加剂废物范围；实处置或模型群体EOL 库存控制边界、批号、未用调入与调出数量、时间、对方、配对单号、退回分类和制造负担记账状态。 | 实际材料相应处理，不通用配方消耗；纸张数面积定量/1000或实测kg每张，未来群体EOL实测期废物替代，不重复供应存量分配。 | kg; m2; g/m2; 张 | 事件状态及日历核对 | 明确实际历史制作开发运行区间，全C边界或同年度W | 全部物理池内容软件受益者供应阶段 | 每声明的参考流 | 归一前原始身份时期覆盖单位桥接正且有限分母余量闭合 |
 | cp_transport | acquisition_appraisal; reference_access; asset_support | 档案资产人员运输 | 批货行程范围记录 | 实际档案副本装具设备包装质量距离方式条件；退回；人公里等级载客共乘；初始资本或直接递送维修；供应处理运输范围 | 用实际原生tonne*km或passenger*km桥接，供应载客阶段一次，不固定行程；必需实体归还上架使任务实际闭合，不由接收假定。 | kg; km; tonne*km; passenger*km | 事件状态及日历核对 | 明确实际历史制作开发运行区间，全C边界或同年度W | 全部物理池内容软件受益者供应阶段 | 每声明的参考流 | 归一前原始身份时期覆盖单位桥接正且有限分母余量闭合 |
 | cp_supplier | acquisition_appraisal; arrangement_ingest; preservation_custody; conservation_migration; reference_access | 准确外供资源 | 单位功能阶段矩阵 | 鉴定描述软件存储热冷保护迁移网络清洁维护单位；地理材料格式质量；内含电水化学资产馆舍EOL运输；已实际履约阶段自有重叠 | 完整LCI仅替代准确资源证据，不证真实性状态可读任务闭合未来保存；分基础设施耗材准确逻辑物理副本，不称云容量即档案服务。 | Item(s); h; m2; MJ; GB*h | 事件状态及日历核对 | 明确实际历史制作开发运行区间，全C边界或同年度W | 全部物理池内容软件受益者供应阶段 | 每声明的参考流 | 归一前原始身份时期覆盖单位桥接正且有限分母余量闭合 |
 | cp_access | reference_access; archive_provision | 利用结果保管贡献 | 请求历史答复链接 | 规范查询对象版本请求结果；答复或有用档案副本；实际可读权益范围门槛；阅览时间；必需归还上架支持；保管期间历史及归属贡献；重复重试；不推真人使用 | 核实际功能完成全范围，零结果拒绝非有用档案单位；不隐藏多年保管，年度清单利用比率不可加期间强度，全史声明须真实历史期。 | 请求; h; 原生范围 | 事件状态及日历核对 | 明确实际历史制作开发运行区间，全C边界或同年度W | 全部物理池内容软件受益者供应阶段 | 每声明的参考流 | 归一前原始身份时期覆盖单位桥接正且有限分母余量闭合 |
@@ -1742,7 +2238,8 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 | calc_period | profile_preservation | 记录实际馆藏范围状态轨迹及实际UTC有界F/W，D仅计同质匹配已提供有限馆藏期间单位，指定一个单位时为1。报告该已过期必需质量可用事件证据并明示不确定失败标准，不假定全部对象无损或未来保存已履约。原生暴露E_k=integral extent_k(t)*dt仅在同声明搁架面积对象或数字逻辑物理副本基准支持分配派生强度，不加异构E_k。期间结果含全部应归属保管运营，即使零请求；永久职责仍持续，不当分母或已完成整档案生命周期。 | cp_reference; cp_period; 实际范围/质量/时间; E_k; D | 合格有限期间清单基准 | `unsd-cpc3-2025`; `ccsds-oais-2024`; `nara-1571-2023` |
 | calc_custody_access | 保管贡献利用强度 | 声称接收到利用足迹时，合计全部纳入历史区间实际应归属保管准备加直接利用任务支持，采用实际存量能量馆舍历史窗；缺历史是缺口，不用当前年替。明确有限期替代可R_access(W)=X_total_preservation_and_access(W)/N_qualified_access(W)，仅N正且有限且匹配同质答复检索定义时。X含全部已归属期间保管基线闲置准备，不仅利用主动负荷。此为同W清单不可加替代视图，不证终生事件负担真人使用。任务共享保管分配须有据有限边界完整画像其他未解守恒，不假定未来检索。零利用报保管总量不除。 | cp_access; cp_history; cp_period; cp_calendar; 完整X(W); N; 实际历史 | 历史任务贡献或明确年度强度 | `unsd-cpc3-2025`; `itu-l1410-2024` |
 | calc_facility | 馆舍设施活动 | 实际馆舍B用实测总建筑面积A_B及准确建设LCI范围，在F内不重叠持有年片求f_B,p=sum_s duration_hours(F与held_B与s之交)/actual_year_hours_s/L_B*a_p,s，L_B为正且有限有证实际模型日历寿命。建设资源量=A_B*f_B,p；独立EOL材料i=M_i,B*f_B,p，用实测匹配总材料质量或一次有证质量面积桥接。有据物理空间时间状态相关a_p,s按各片核全部馆舍功能其他U，不通用kg/m2或每馆藏一建筑。完整生命周期供应替代内含资本EOL暖通阶段；实际期拆除另标替代，不与模型EOL相加，退役收集处理运输须覆盖或缺口。实际维护任务、实清洁面积事件合计为直接期活动，匹配供应频率单位不再乘两次；最终所选窗资源除D一次。 | cp_facility; 实际A_B/M_i,B/持有/年/L_B; a_p,s; 供应范围; 直接活动; D | 每声明的参考流的原生m2、kg或活动量 | `nara-1571-2023` |
-| calc_materials | 耗材材料EOL | 完整供应外用修补纸淀粉清洁剂碳粉复制纸实际实测质量库存配方。纸kg=实际张数*area_m2*grammage_g_m2/1000或有证kg每张，双面失败页不自动等于纸张数。期初加到货减期末退回与使用损耗废物核对，干湿添加剂面积桥接须实际组成几何。按存量寿命分配耐用装具不又全额直接消耗。同材料阶段实测期废物与群体消耗交付材料模型未来EOL替代，不把模型未来处置称本年或两者加，也不由模型推实际支持履约。其他实际处理化学种类包装缺失须原子行或缺口。按正确历史期间任务贡献归属除D一次。 | cp_materials; 库存/质量/配方/张数/面积/定量; EOL情景; 核算窗; D | 每声明的参考流的原生材料量 | `nara-holdings-maintenance-2024` |
+| calc_materials | 耗材材料EOL | 完整供应外用修补纸淀粉清洁剂碳粉复制纸实际实测质量库存配方。纸kg=实际张数*area_m2*grammage_g_m2/1000或有证kg每张，双面失败页不自动等于纸张数。期初+到货+未用调入−期末−退回−未用调出与使用损耗废物核对，干湿添加剂面积桥接须实际组成几何。按存量寿命分配耐用装具不又全额直接消耗。同材料阶段实测期废物与群体消耗交付材料模型未来EOL替代，不把模型未来处置称本年或两者加，也不由模型推实际支持履约。其他实际处理化学种类包装缺失须原子行或缺口。按正确历史期间任务贡献归属除D一次。 在同一批次、计量状态和期间内，收货、退回与未用调拨互斥。完整调拨不计耗用或损失，接收方承接原数量、已记账历史及未记制造负担。控制边界内的调拨相抵。 | cp_materials; 库存/质量/配方/张数/面积/定量; EOL情景; 核算窗; D | 每声明的参考流的原生材料量 | `nara-holdings-maintenance-2024` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 
 ### 数据质量要求
@@ -1765,6 +2262,7 @@ W_out为离开设备仓储边界送外部再生或处理的回收废物，须有
 | vr_units | 有限原生物理数量 | 量份额有限，所用D年寿命复用窗密度几何单位载客全部使用负荷分母正且有限，份额[0,1]。实体原生范围与数字字节副本时间分开；实际模型资产馆舍装具存量寿命面积质量、资本货运或直接活动、EOL处置替代须证据，归一一次；D零未知仅总量。 | `itu-l1410-2024`; `nara-1571-2023` |
 | vr_releases | 实际排放完整性 | 纳入实际未许可意外及获许可物理排放，核设备仓储预充制冷剂平衡及各水流组成状态特定水质量，含实际清洁冷却凝结；未知量种类介质未解，不零值默认淡水或全部残差蒸气。实际其他化学材料须原子行或缺口。 | `nara-1571-2023` |
 | vr_claims | 声明来源限制 | 不由技术元数据结构检查称OAIS/NARA全球气候符合、整档案藏品终生、无条件利用、真人阅读人数科学法律审批。OAIS数字功能NARA机构实体指南各有声明范围，有限期服务限定任务年度利用视图分开；未验证UUID质量历史支持资源缺口明确。 | `ccsds-oais-2024`; `nara-holdings-maintenance-2024`; `nara-1571-2023` |
+| verify_stock_transfers | calc_materials | 逐批核对调出与接收记录，查明差额后再结账，不得把未解释差额当成损耗。 | `ccsds-oais-2024`; `nara-holdings-maintenance-2024`; `nara-1571-2023` |
 
 
 ## 10. 发布数据集画像

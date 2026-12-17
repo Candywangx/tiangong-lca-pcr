@@ -128,6 +128,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`collected_record`
 - 采集协议：`cp_test_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_test_electricity)
+  - 上限：max(H_test_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 test_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 数字 X 射线发生器制造份额（`xray_generator`）
 
@@ -203,6 +211,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`collected_record`
 - 采集协议：`cp_glycerol`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_glycerol)
+  - 上限：max(H_glycerol)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 glycerol
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 混配与回收冲洗用去离子水（`deionized_water`）
 
@@ -220,6 +236,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`collected_record`
 - 采集协议：`cp_deionized_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_deionized_water)
+  - 上限：max(H_deionized_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 deionized_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 干式磁铁矿检测粉（`magnetite`）
 
@@ -271,6 +295,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`collected_record`
 - 采集协议：`cp_report_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_report_electricity)
+  - 上限：max(H_report_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 report_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 可选报告纸（`report_paper`）
 
@@ -288,6 +320,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`collected_record`
 - 采集协议：`cp_report_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_report_paper)
+  - 上限：max(H_report_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 report_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 购入独立专家复核（`specialist_review`）
 
@@ -343,6 +383,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`collected_record`
 - 采集协议：`cp_glycerol_waste_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_glycerol_waste_treatment)
+  - 上限：max(H_glycerol_waste_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 glycerol_waste_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -362,6 +410,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`collected_record`
 - 采集协议：`cp_aqueous_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_aqueous_waste)
+  - 上限：max(H_aqueous_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 aqueous_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃干式磁法检测残渣（`magnetite_residue`）
 
@@ -377,6 +433,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`collected_record`
 - 采集协议：`cp_magnetite_residue`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_magnetite_residue)
+  - 上限：max(H_magnetite_residue)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 magnetite_residue
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃报告纸（`paper_waste`）
 
@@ -392,6 +456,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`collected_record`
 - 采集协议：`cp_paper_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -438,6 +510,7 @@ sync_with: pcr.en-US.md
 | asset_draw | 仪器制造 | 使用 asset_share 中经验证互斥原生结转分支；前瞻仅 C 修订保留全部历史及负荷。 | N0; R; C; d; V; 已结算历史 | 原生 D 或结转 D_V；剩余状态 | ghg-product-2011 |
 | calc83449_custody | 废物 | 使用 waste_and_events 的三个独立期初+流入-流出保管等式；保留原产生 Q 及独立实际处理完成状态。 | 现场期初; 在途期初; 运营方期初; 新产生; 发运; 接收; 完成; 其他转移 | 三个期末分室 | ghg-product-2011 |
 | event_settlement | cp_followup | 实际仅替换匹配预测一次，或在唯一键下计实际减预测差额；保留待履行或待结算范围及原始 Q。 | 原事件; Q; 资源协议; 实际数量; 匹配预测; 版本; 结算键; 完成状态; 待履行或待结算范围 | 事件一次性贡献 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

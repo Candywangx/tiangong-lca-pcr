@@ -283,7 +283,7 @@ sync_with: pcr.en-US.md
 
 计量检查/维修/卫生实际用电；千瓦时乘3.6换算兆焦；应用period_allocation与normalize_once。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式：`calculated_value`
@@ -293,6 +293,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_care`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_care_electricity)
+  - 上限：max(H_care_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 care_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 十二烷基硫酸钠（`detergent`）
 
@@ -333,6 +341,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_care`
 - 来源：`cdc-equipment-2008`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ethanol)
+  - 上限：max(H_ethanol)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ethanol
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水（`care_water`）
 
@@ -353,6 +369,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_care`
 - 来源：`cdc-equipment-2008`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_care_water)
+  - 上限：max(H_care_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 care_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚酯超细纤维清洁布（`cloth`）
 
@@ -465,6 +489,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_care`
 - 来源：`cdc-equipment-2008`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ethanol_air)
+  - 上限：max(H_ethanol_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ethanol_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：活体植物养护（`plants`）
 
@@ -491,6 +523,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_plants`
 - 来源：`rhs-houseplants`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_irrigation_water)
+  - 上限：max(H_irrigation_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 irrigation_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 椰糠栽培基质（`coir`）
 
@@ -531,6 +571,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_plants`
 - 来源：`rhs-houseplants`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_potassium_nitrate)
+  - 上限：max(H_potassium_nitrate)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 potassium_nitrate
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 交流电（`plant_electricity`）
 
@@ -541,7 +589,7 @@ sync_with: pcr.en-US.md
 
 仅实际培育/储存照明、泵送或可归属调温；按植物批次/空间时间分表，并检查供应商是否含温室范围；千瓦时乘3.6。 应用plant_balance与normalize_once。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式：`calculated_value`
@@ -551,6 +599,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_plants`
 - 来源：`rhs-houseplants`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_plant_electricity)
+  - 上限：max(H_plant_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 plant_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -579,7 +635,7 @@ sync_with: pcr.en-US.md
 
 仅实际物品充电/运行及已分配租赁基础设施用电；客户付费使用亦带归属标记纳入。分表或以验证功率乘实际模式/时间记录，不用铭牌/默认工况。应用period_allocation与normalize_once。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式：`calculated_value`
@@ -589,6 +645,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_operation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_use_electricity)
+  - 上限：max(H_use_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 use_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -612,6 +676,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`collected_record`
 - 采集协议：`cp_operation`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -643,6 +715,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_logistics`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_loaded_transport)
+  - 上限：max(H_loaded_transport)
+  - 单位：t·km
+  - 基准：每参考流，按 qa_matched_records 独立核对 loaded_transport
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 公路货运车辆空驶（`empty_transport`）
 
@@ -683,6 +763,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_logistics`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_carton)
+  - 上限：max(H_carton)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 carton
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 低密度聚乙烯缠绕膜（`film`）
 
@@ -741,6 +829,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`; `epa-package-2000`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastewater_treatment)
+  - 上限：max(H_wastewater_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastewater_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 废物流
 
@@ -771,6 +867,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_paper)
+  - 上限：max(H_waste_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃数码照相机（`waste_electronic`）
 
@@ -791,6 +895,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_electronic)
+  - 上限：max(H_waste_electronic)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_electronic
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃植物组织（`waste_plant_tissue`）
 
@@ -811,6 +923,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_plant_tissue)
+  - 上限：max(H_waste_plant_tissue)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_plant_tissue
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含养分植物排水废水（`waste_plant_drainage`）
 
@@ -831,6 +951,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`rhs-houseplants`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_plant_drainage)
+  - 上限：max(H_waste_plant_drainage)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_plant_drainage
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃三元乙丙橡胶拐杖脚垫（`waste_rubber`）
 
@@ -851,6 +979,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_rubber)
+  - 上限：max(H_waste_rubber)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_rubber
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃钢制小提琴琴弦（`waste_steel`）
 
@@ -871,6 +1007,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_steel)
+  - 上限：max(H_waste_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含洗涤剂清洗废水（`waste_wastewater`）
 
@@ -891,6 +1035,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_wastewater)
+  - 上限：max(H_waste_wastewater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃瓦楞纸板（`waste_cardboard`）
 
@@ -911,6 +1063,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_cardboard)
+  - 上限：max(H_waste_cardboard)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_cardboard
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃低密度聚乙烯缠绕膜（`waste_ldpe`）
 
@@ -931,6 +1091,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_ldpe)
+  - 上限：max(H_waste_ldpe)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_ldpe
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -942,7 +1110,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- |
 | allocation_order | 先细分计量事件；否则采用已证明因果的能力/空间时间/事件驱动，纳入非租赁使用及失败/闲置预留等所有受益对象；份额和为1。记录替代方案与敏感性。仅收入不证明物理因果。 | `ghg-product-2011` |
 | allocation_history | 保留原生N0（原取得数量）及供应商R。切点记录已计n_hist、剩余n_rem=N0−n_hist、过去受益对象/时间及能力历史。每个未来阶段用n_j=n_rem×w_j/K，K为剩余兼容已承诺/预计权重和；w包含因果归属的失败/闲置份额，失败时间不产出服务。仅将未计n_rem按新K重预测；保留已计历史。最终退役残量n_res=N0−n_hist−新计总和须向有据原受益者或披露残余责任计一次，不得清除或分给不存在的服务。 | `ghg-product-2011` |
-| allocation_stock | 耗材保留批次原生数量、已计历史及未计结转向量。期初+收货=消耗+不可逆损失+期末+退货；仅计本期消耗/损失中的未计部分。已计部分转移不新增制造，但保留来源；未计损失即使无有用产出亦计一次。可重复维修件/附件有独立匹配寿命账本；本期维修事件不得自动使用资产寿命份额。 | `ghg-product-2011` |
+| allocation_stock | 耗材保留批次原生数量、已计历史及未计结转向量。期初+收货+未用调入=未用调出+消耗+不可逆损失+期末+退货；仅计本期消耗/损失中的未计部分。已计部分转移不新增制造，但保留来源；未计损失即使无有用产出亦计一次。可重复维修件/附件有独立匹配寿命账本；本期维修事件不得自动使用资产寿命份额。 按 stock_ledger 逐批核对。未用调拨与收货、退回、耗用和损失互斥，内部调拨相抵，原记账历史和剩余制造负担随批次转给接收方一次。 | `ghg-product-2011` |
 | allocation_waste | 废物产生与处理为不同事件。历史储存废物保留原产生者/受益者Q；本期实际完成处理归于原责任，不分给本期租赁产出或通用资产寿命份额。独立有据的长期处理义务须有原生L0/R、独立历史、剩余能力及残量账本。实际替换情景，或只计一次版本化实际减原计差值；不得叠加重复。 | `ghg-product-2011` |
 | allocation_recovery | 实体追踪可重复返回、维修库存与回收产物。替代前须证明路线、质量与替代关系；不得自动计避免新购或租赁植物生物碳信用。供应侧回收约定及另报效益不得重复上游再生含量信用。 | `ghg-product-2011` |
 
@@ -955,11 +1123,11 @@ sync_with: pcr.en-US.md
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_fleet | fleet | 资产取得及剩余制造负荷 | 实测及文件记录 | 原发票；每物品ID/型号/配置；N0；供应商R/单位/向量阶段；n_hist；原生n_rem；历史/本期/未来阶段日期；K；受益权重；退役残量 | 读取资产台账、原供应数据集及归档计入记录；检查数量/配置与实际状态，核对全体受益者及签署能力预测 交付前必须执行的推导及核对：按asset_ledger分配原生未计负荷；取得物品不重复计；仅除Q一次 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | Item(s)；实际供应原生R单位；能力小时 | 每事件及期末 | 完整实际T及期初历史、剩余寿命/退役 | 归属范围内全部服务场址、客户使用、供应商及废物保管者 | 每参考流 | 保留校准、带时间戳原始记录、核实来源范围、闭合与异常 |
-| cp_care | care | 周转公用设施、化学品、配件、排放与损失 | 实测及文件记录 | 事件/物品ID；风险类别；经验证器械说明；化学品/SDS批次及活性比例；期初/收货/消耗/损失/期末库存及已计历史；水体积/密度；千瓦时；替换质量/件数；物种排放/回收；实际受益者；新外部水；继承水批次/已计与未计供给向量；未用清水退回数量及转移责任；污排水组分；内部回用；蒸发；期末清水库存 | 称量成分/配件及损失，读取校准表计；核对实际配方、制造商相容性及清洁验收；排气采样或经验证物种质量平衡；不假定消毒路线；区分水表外部跨界与内部回用/污排；追踪未用退回责任，不计污水供给抵扣 交付前必须执行的推导及核对：归一化前确定事件受益对象；stock_ledger；分开已计批次；排放物种平衡；原生数量/Q；water_supply_ledger分开实体水与上游计入账本 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | 逐成分千克；逐制品Item(s)；立方米及千克/立方米密度；千瓦时→兆焦；乙醇千克 | 每事件及期末 | 完整实际T及期初历史、剩余寿命/退役 | 归属范围内全部服务场址、客户使用、供应商及废物保管者 | 每参考流 | 保留校准、带时间戳原始记录、核实来源范围、闭合与异常 |
-| cp_care_components | care | 可重复/长期整备组件与事件耗材区分 | 组件原生寿命及事件记录 | 组件ID/材料/配置；重复使用依据或事件耗材标记；原始N0_c；供应R_c/单位/U_Rc/包含范围；历史原生n_hist_c及展开向量；剩余n_rem_c/向量；阶段日期；兼容剩余K_c/单位及验证驱动；每受益者/事件/Q_c；失败/闲置责任；修订；退役残量；库存批次已计/未计部分 | 读取组件原供应及历史计入证据；检查件数或称净组件；验证重复使用能力及原生单位；核对阶段/全受益者及退役。寿命证据缺失时保留本期事件/库存处理；不借用cp_fleet历史 交付前必须执行的推导及核对：care_component_ledger在历史/本期/剩余间守恒N0_c及其向量；耗材用事件库存路径；原生分配量仅除原Q_c一次 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | 该组件Item(s)或千克；相同原生R_c单位；验证兼容能力单位；Q_c Item(s) | 每领用/维修/归还、阶段修订及退役 | 原取得至历史切点、本期阶段及剩余寿命 | 所有负责场址/客户/事件中的整备自有组件 | 每参考流 | 原发票、核实时正式身份、材料证据、校准、历史账本版本、能力驱动及残量闭合 |
+| cp_care | care | 周转公用设施、化学品、配件、排放与损失 | 实测及文件记录 | 事件/物品ID；风险类别；经验证器械说明；化学品/SDS批次及活性比例；期初/收货/消耗/损失/期末库存及已计历史；水体积/密度；千瓦时；替换质量/件数；物种排放/回收；实际受益者；新外部水；继承水批次/已计与未计供给向量；未用清水退回数量及转移责任；污排水组分；内部回用；蒸发；期末清水库存 库存控制边界、批号、未用调入与调出数量、时间、对方、配对单号、退回分类和制造负担记账状态。 | 称量成分/配件及损失，读取校准表计；核对实际配方、制造商相容性及清洁验收；排气采样或经验证物种质量平衡；不假定消毒路线；区分水表外部跨界与内部回用/污排；追踪未用退回责任，不计污水供给抵扣 交付前必须执行的推导及核对：归一化前确定事件受益对象；stock_ledger；分开已计批次；排放物种平衡；原生数量/Q；water_supply_ledger分开实体水与上游计入账本 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | 逐成分千克；逐制品Item(s)；立方米及千克/立方米密度；千瓦时→兆焦；乙醇千克 | 每事件及期末 | 完整实际T及期初历史、剩余寿命/退役 | 归属范围内全部服务场址、客户使用、供应商及废物保管者 | 每参考流 | 保留校准、带时间戳原始记录、核实来源范围、闭合与异常 |
+| cp_care_components | care | 可重复/长期整备组件与事件耗材区分 | 组件原生寿命及事件记录 | 组件ID/材料/配置；重复使用依据或事件耗材标记；原始N0_c；供应R_c/单位/U_Rc/包含范围；历史原生n_hist_c及展开向量；剩余n_rem_c/向量；阶段日期；兼容剩余K_c/单位及验证驱动；每受益者/事件/Q_c；失败/闲置责任；修订；退役残量；库存批次已计/未计部分 库存控制边界、批号、未用调入与调出数量、时间、对方、配对单号、退回分类和制造负担记账状态。 | 读取组件原供应及历史计入证据；检查件数或称净组件；验证重复使用能力及原生单位；核对阶段/全受益者及退役。寿命证据缺失时保留本期事件/库存处理；不借用cp_fleet历史 交付前必须执行的推导及核对：care_component_ledger在历史/本期/剩余间守恒N0_c及其向量；耗材用事件库存路径；原生分配量仅除原Q_c一次 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | 该组件Item(s)或千克；相同原生R_c单位；验证兼容能力单位；Q_c Item(s) | 每领用/维修/归还、阶段修订及退役 | 原取得至历史切点、本期阶段及剩余寿命 | 所有负责场址/客户/事件中的整备自有组件 | 每参考流 | 原发票、核实时正式身份、材料证据、校准、历史账本版本、能力驱动及残量闭合 |
 | cp_plants | plants | 活体植物状态、培育添加与去向 | 实测及文件记录 | 物种/植物批次及数量；存活尺寸/状态；苗圃包含范围；投入水及排水；椰糠干/湿基准；KNO3比例/养分；其他成分；表计；修剪/死亡；干物质/碳证据；库存历史；受益者 | 交接/归还检查存活状态；计量灌溉/排水；称量基质/盐、修剪及死亡植物；收集标签与苗圃记录；气体仅按适用的物种特定方法计量 交付前必须执行的推导及核对：保留活体库存历史；核对水/养分/生物质并披露生长/蒸散/不确定性；不自动计吸收或处置信用；数量/Q 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | 植物件数；水/基质/成分/生物质千克；千瓦时→兆焦；能力小时 | 每事件及期末 | 完整实际T及期初历史、剩余寿命/退役 | 归属范围内全部服务场址、客户使用、供应商及废物保管者 | 每参考流 | 保留校准、带时间戳原始记录、核实来源范围、闭合与异常 |
 | cp_operation | operation | 已验收服务及运行/基础设施 | 实测及文件记录 | 功能/配置/组件数；合同；起止时间戳；验收；合格H；运行/闲置/失败区间；Q；电表/模式；客户使用清单；面积/空间时间受益者 | 合同与交接/归还及性能/卫生验收核对；扣不合格/重叠区间；运行/充电及共享场地分表，或验证实测运行模式 交付前必须执行的推导及核对：H为兼容验收小时；Q=H/24；共享用电分配给全受益者；原生数量/Q，产出恰为1 Item(s) 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | 时间戳；配置能力小时；Item(s)；千瓦时→兆焦 | 每事件及期末 | 完整实际T及期初历史、剩余寿命/退役 | 归属范围内全部服务场址、客户使用、供应商及废物保管者 | 每参考流 | 保留校准、带时间戳原始记录、核实来源范围、闭合与异常 |
-| cp_logistics | logistics | 载货/空驶路段及实际包装 | 实测及文件记录 | 路段/车辆ID；载货及空驶里程；货物净质量；失败访问；共载受益份额；供应商R及包含空驶/燃料范围；纸箱与LDPE质量；可重复包装历史；mode_complete或mode_split；完整供应对实际空驶段的包含；仅载货排除；各原生R及阶段清单；无重复燃料/移动边界 | 核对发运、路线GPS/里程、地磅及归还接收单；按聚合物/材料称包装；独立检查空驶原生参考及排除项；选择一种模式前逐载货/空驶段验证来源阶段覆盖 交付前必须执行的推导及核对：transport_modes：mode_complete完整载货服务计一次且空驶不另计；mode_split仅载货m×d与空驶d/R_empty各计一次；共载和为1；包装库存核对；原生归属量/Q 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | 吨；千米；吨千米；车辆千米；千克；供应商R单位 | 每事件及期末 | 完整实际T及期初历史、剩余寿命/退役 | 归属范围内全部服务场址、客户使用、供应商及废物保管者 | 每参考流 | 保留校准、带时间戳原始记录、核实来源范围、闭合与异常 |
+| cp_logistics | logistics | 载货/空驶路段及实际包装 | 实测及文件记录 | 路段/车辆ID；载货及空驶里程；货物净质量；失败访问；共载受益份额；供应商R及包含空驶/燃料范围；纸箱与LDPE质量；可重复包装历史；mode_complete或mode_split；完整供应对实际空驶段的包含；仅载货排除；各原生R及阶段清单；无重复燃料/移动边界 库存控制边界、批号、未用调入与调出数量、时间、对方、配对单号、退回分类和制造负担记账状态。 | 核对发运、路线GPS/里程、地磅及归还接收单；按聚合物/材料称包装；独立检查空驶原生参考及排除项；选择一种模式前逐载货/空驶段验证来源阶段覆盖 交付前必须执行的推导及核对：transport_modes：mode_complete完整载货服务计一次且空驶不另计；mode_split仅载货m×d与空驶d/R_empty各计一次；共载和为1；包装库存核对；原生归属量/Q 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | 吨；千米；吨千米；车辆千米；千克；供应商R单位 | 每事件及期末 | 完整实际T及期初历史、剩余寿命/退役 | 归属范围内全部服务场址、客户使用、供应商及废物保管者 | 每参考流 | 保留校准、带时间戳原始记录、核实来源范围、闭合与异常 |
 | cp_treatment | treatment | 逐项废物及已完成处理 | 实测及文件记录 | 废物ID/组成；原产生者/服务/Q；期初储存；产生；发运；接收；实际完成；现场/在途/已收待处理；运营商/技术；供应商R；情景/实际版本；有据时独立L0/R义务/历史/能力；回收产物/排放；延时曝气/二次澄清完成；非感染可生物降解洗涤废水接纳；表面活性剂、COD/BOD、pH、盐度、消毒剂抑制；湿进水千克及兼容负荷供应R千克；湿体积/密度；筛分、均衡、曝气、澄清、污泥、消毒及最终去向的全部包含/排除 | 称量每条流并核对带日期转移清单及运营商完成证明；检查实际路线与组成相容。接收不等于完成；每项实际处理供应投入及残余产出分别添加；验证指明技术/组成/负荷及运营商生物处理接纳；不得以通用处理或发运接收单代替技术完成 交付前必须执行的推导及核对：期初+产生=现场+在途+已收待处理+已完成，按有据转移调整；实际完成归原Q并只替换一次情景；仅证明独立长期义务才用L0账本 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | 逐流千克；原生供应商R单位；原Q服务Item(s) | 每事件及期末 | 完整实际T及期初历史、剩余寿命/退役 | 归属范围内全部服务场址、客户使用、供应商及废物保管者 | 每参考流 | 保留校准、带时间戳原始记录、核实来源范围、闭合与异常 |
 
 ### 计算规则
@@ -968,7 +1136,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | normalize_once | 所有清单行 | Q为原受益服务分母；历史行使用Q_old并从本期服务总量排除这些计入。逐行先算原生归属n；n_service=n/Q；再以一个匹配上游参考U_R展开向量=(n_service/R)×U_R。若供应清单已展开/分配，保留其基准，不再重复分配或除Q。服务产出=Q/Q=1。 | n; Q; R; U_R | 每参考流原生与展开数量 | `ghg-product-2011` |
 | asset_ledger | asset_book; asset_camera; asset_binocular; asset_plant; asset_clock; asset_violin; asset_crutch; asset_party_canopy | n_rem=N0−n_hist；n_j=n_rem×w_j/K；K为剩余受益权重和；保留原始N0/R、供应向量及各阶段历史。修订K仅重分剩余n_rem；退役n_res计一次。每切点n_hist+新计总和+n_remaining=N0。 | N0; n_hist; n_rem; w_j; K; cp_fleet | 除Q前原生资产归属数量 | `ghg-product-2011` |
-| stock_ledger | detergent; ethanol; cloth; ferrule; string; battery; carton; film | 逐批次/单位期初+收货=消耗+不可逆损失+期末+退货。分开已计/未计部分及结转向量；仅本期消耗/损失的未计制造新增负荷。可重复电池/布独立原始数量/历史/能力账本；不重复制造。 | opening; receipts; consumption; loss; closing; returns; posting_history | 原生已计与结转数量/向量 | `ghg-product-2011` |
+| stock_ledger | detergent; ethanol; cloth; ferrule; string; battery; carton; film | 逐批次/单位期初+收货+未用调入=未用调出+消耗+不可逆损失+期末+退货。分开已计/未计部分及结转向量；仅本期消耗/损失的未计制造新增负荷。可重复电池/布独立原始数量/历史/能力账本；不重复制造。 在同一批次、计量状态和期间内，收货、退回与未用调拨互斥。完整调拨不计耗用或损失，接收方承接原数量、已记账历史及未记制造负担。控制边界内的调拨相抵。 | opening; receipts; consumption; loss; closing; returns; posting_history | 原生已计与结转数量/向量 | `ghg-product-2011` |
 | period_allocation | care_electricity; use_electricity | 优先分表；否则e_j=e_total×driver_j/全受益驱动和，含可归属闲置/失败能力。千瓦时乘3.6=兆焦。保留表计闭合及实际驱动证据；仅除Q一次。 | meter_total; driver_j; all_drivers; cp_care; cp_operation | 归属原生能源 | `ghg-product-2011` |
 | event_ownership | 所有清单行 | 先将本期实际维修、清洁、失败访问、包装损失及公用设施/处理事件归于因果负责服务。事件不自动成为寿命负荷。真正长期替换件或处理义务另立原始原生数量/参考/历史/能力账本，并保留残量。 | event_ID; beneficiary; native_quantity; original_Q; supplier_R | 原分母下原生事件负荷 | `ghg-product-2011` |
 | plant_balance | irrigation_water; coir; potassium_nitrate; plant_electricity; waste_plant_tissue | 追踪物种/批次存活、苗圃边界，分开替换与生长。投入水=排水+蒸散+库存变化（含不确定性）；生物质先有干湿及碳基准再建吸收/释放。养分投入损失及排放须有物种特定实测/模型证据，不复制CO2因子或通用N2O默认值。 | species; nursery_scope; water; drainage; stock_change; biomass; nutrient_records; cp_plants | 闭合植物维护清单并明确缺口 | `rhs-houseplants` |
@@ -977,6 +1145,7 @@ sync_with: pcr.en-US.md
 | water_supply_ledger | care_water | 分别保持实体水与上游供给计入账本。期初清水+新外部收货=未用清水退回+污排水+蒸发+期末库存；内部循环仅作内部转移，不新增供给。逐批次保留已计历史及未计结转向量；仅未计供给消耗/损失或有据责任转移作新增归属。不扣污水，不自动给退回信用。供给R须匹配实际新水及继承向量。 | opening_water; fresh_receipts; unused_return; transferred_vector; dirty_water; evaporation; closing_water; reuse; prior_posts; cp_care | 除Q前闭合水组分及供给负荷平衡 | `ghg-product-2011` |
 | transport_modes | loaded_transport; empty_transport | 每完整识别路线/来源边界只选一种模式。mode_complete：一个已核实完整载货服务原生n/R_complete×U_complete包含实际空驶，不另计空驶。mode_split：n_loaded/R_loaded×U_loaded_only+d_empty/R_empty×U_empty，载货源排除空驶阶段。所有共载及失败行程在除Q前仅分配一次；来源边界与实体路段均须互斥。 | mode; source_scope; route_legs; cargo_tonnes; distance; R_complete; R_loaded; R_empty; beneficiary_shares; cp_logistics | 每模式一个不重复原生运输展开 | `ghg-product-2011` |
 | care_component_ledger | cloth; ferrule; string; battery | 仅有据可重复/长期整备组件使用独立原生N0_c/R_c及U_Rc。n_rem_c=N0_c−n_hist_c；保留已计原生/向量历史；n_j_c=n_rem_c×w_j_c/K_c，K_c为含已归属失败/闲置负荷的兼容剩余受益权重和。原生n_j_c/R_c×U_Rc展开后仅除其Q_j一次。修订保留已计历史，仅重分未计剩余；退役残量归原责任一次。N0_c=n_hist_c+新计总和+n_remaining_c及相同向量恒等式须闭合。一次性事件耗材改用stock_ledger/event_ownership；已计库存不再制造。 | N0_c; R_c; U_Rc; n_hist_c; n_rem_c; K_c; w_j_c; Q_j; residual_c; cp_care_components | 整备自有原生组件分配及剩余向量 | `ghg-product-2011` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 
@@ -1014,6 +1183,7 @@ sync_with: pcr.en-US.md
 | validate_history | 检查N0/R、已计历史、阶段/能力/受益者历史、守恒修订及退役残量，含闲置/失败负荷。消耗/损失库存分清已计及结转向量；不重复制造，不漏不可逆损失。 | `ghg-product-2011` |
 | validate_custody | 检查废物产生/储存/发运/接收/完成及原Q；以完成证据确定实际处理。分开待处理情景且实际替换/差值只计一次；长期义务仅限独立原生L0/R及匹配历史/能力。 | `ghg-product-2011` |
 | validate_routes | 检查实际植物/医疗化学组成及制造商/运营商路线证据、物种特定排放模型及原生空车移动。空UUID与缺范围/来源边界保持未解决，不能声称完整符合。 | `rhs-houseplants`; `cdc-equipment-2008` |
+| verify_stock_transfers | 逐批核对调出与接收记录，查明差额后再结账，不得把未解释差额当成损耗。 | `rhs-houseplants`; `cdc-equipment-2008` |
 
 ## 10. 发布数据集画像
 

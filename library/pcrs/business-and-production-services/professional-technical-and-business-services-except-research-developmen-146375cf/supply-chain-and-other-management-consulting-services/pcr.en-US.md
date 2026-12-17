@@ -115,6 +115,14 @@ Apply only when this specific exchange occurs within the declared responsibility
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_advice`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_specialist_advice)
+  - Upper: max(H_specialist_advice)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for specialist_advice
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cloud computation service (`cloud_compute`)
 
@@ -176,7 +184,7 @@ No generic exchange prescribed; add actual atomic exchanges where responsibility
 
 Apply only when this specific exchange occurs within the declared responsibility; retain native activity and supplier coverage separately.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Allocated measured kWh × 3.6 / Q; exclude supplier-covered cloud electricity
 - Value mode: `calculated_value`
@@ -186,6 +194,14 @@ Apply only when this specific exchange occurs within the declared responsibility
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_office`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_electricity)
+  - Upper: max(H_office_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Notebook computer (`notebook_capital`)
 
@@ -246,6 +262,14 @@ Apply only when this specific exchange occurs within the declared responsibility
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_office`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tap_water)
+  - Upper: max(H_tap_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for tap_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -277,6 +301,14 @@ Apply only when this specific exchange occurs within the declared responsibility
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_office_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste notebook computer (`notebook_waste`)
 
@@ -292,6 +324,14 @@ Apply only when this specific exchange occurs within the declared responsibility
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_notebook`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_notebook_waste)
+  - Upper: max(H_notebook_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for notebook_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -332,6 +372,14 @@ Apply only when this specific exchange occurs within the declared responsibility
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_field`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_field_diesel)
+  - Upper: max(H_field_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for field_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Handheld barcode reader (`barcode_reader`)
 
@@ -408,6 +456,14 @@ Apply only when this specific exchange occurs within the declared responsibility
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_pilot`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pilot_cardboard_waste)
+  - Upper: max(H_pilot_cardboard_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pilot_cardboard_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -425,6 +481,14 @@ Apply only when this specific exchange occurs within the declared responsibility
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_field`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel_co2)
+  - Upper: max(H_diesel_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Implementation workshops and training (`p_workshop`)
 
@@ -446,6 +510,14 @@ Apply only when this specific exchange occurs within the declared responsibility
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_workshop`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_training_delivery)
+  - Upper: max(H_training_delivery)
+  - Unit: session
+  - Basis: Per reference flow, independently screened by qa_matched_records for training_delivery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -489,6 +561,14 @@ Apply only when this specific exchange occurs within the declared responsibility
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_treatment)
+  - Upper: max(H_paper_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -556,6 +636,7 @@ Woodfree copy paper denotes a chemical-pulp-based paper category; it does not me
 | asset_phase | notebook_capital; barcode_reader | N0=H_N+N_rem; B0=H_B+B_rem. Use posts n=N_rem×u/C_rem and b=B_rem×u/C_rem; N_close=N_rem-n, B_close=B_rem-b, C_close=C_rem-u. Update H_N and H_B independently. Revision freezes both histories and both remainders; retirement posts N_close and B_close once without re-expanding previously posted native equivalents. | N0; R_s; V_s; H_N; N_rem; H_B; B_rem; C_rem; u | phase postings and closed source event |  |
 | stock_lot | copy_paper; copy_paper_manufacture; pilot_cardboard; pilot_cardboard_manufacture | Resolve mutually exclusive F/C/U lot status for every withdrawal/loss; retain final-posted history F without current recharge, transfer C once, and post only U into dedicated manufacturing-equivalent supplier rows. Physical kg are nonexpandable; native, equivalent and vector balances are separate. Declare the stock control volume, covered stores/users/transit, lot and common interval, with one compatible physical unit. Usable material still held within that boundary is closing stock, not consumed. Use mutually exclusive gross categories: opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing. unused_transfer_in includes unused returns from outside; unused_transfer_out includes unused supplier returns and outward reallocations. Neither is consumption, irreversible loss, waste generation or a new manufacture call. Do not also include those same events in purchase_receipts or in netted issues. For work-area issue/return records derive actual consumption from traced use and all ending stock; internal movements cancel once, and gross withdrawals minus returns alone cannot count external unused transfers as consumption. Retain dated paired counterparty/event IDs and each portion's original manufacturing status, history, units and responsible cohort/Q. Transfer unposted native equivalents and carried-vector coordinates with the unused portion rather than releasing them to current service. For each unposted native or vector coordinate separately: opening+receipts+transfer_in=posted_for_consumption_or_loss+transfer_out+closing; posted history stays immutable. Original remaining balances include traced transferred balances as well as locally held balances. This does not authorize new supplier expansion, an automatic credit/refund, or silent loss of responsibility. Unknown transfer status or signed reconciliation residual is an explicit blocking gap, never an inferred consumption or loss. | opening; receipts; consumption; loss; closing; prior vector; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual | balanced native stock and burden |  |
 | duty_delta | finite event | If prior scenario B_est was posted, post (B_actual-B_est)/Q_original once or replace it by B_actual/Q_original; clear remaining duty only with completion evidence. | event; owner; version; B_est; B_actual; Q_original | unique event settlement |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Synthetic conservation examples — not defaults
 

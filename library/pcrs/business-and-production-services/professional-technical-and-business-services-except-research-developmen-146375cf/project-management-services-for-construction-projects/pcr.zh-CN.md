@@ -119,6 +119,14 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_office_electricity`
 
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_office_electricity)
+  - 上限：max(H_office_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 office_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 
@@ -147,6 +155,14 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_cloud_compute`
 
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cloud_compute)
+  - 上限：max(H_cloud_compute)
+  - 单位：vCPU*h
+  - 基准：每参考流，按 qa_matched_records 独立核对 cloud_compute
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 
@@ -175,6 +191,14 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_subcontract_management`
 
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_subcontract_management)
+  - 上限：max(H_subcontract_management)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 subcontract_management
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 
@@ -209,6 +233,14 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_site_electricity`
 
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_site_electricity)
+  - 上限：max(H_site_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 site_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 
@@ -329,6 +361,14 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_paper_supply`
 
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_supply)
+  - 上限：max(H_paper_supply)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_supply
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 
@@ -357,6 +397,14 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_drinking_water`
 
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_drinking_water)
+  - 上限：max(H_drinking_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 drinking_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 
@@ -385,6 +433,14 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_district_heat`
 
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_district_heat)
+  - 上限：max(H_district_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 district_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 
@@ -419,6 +475,14 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_paper_pulping`
 
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_pulping)
+  - 上限：max(H_paper_pulping)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_pulping
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 
@@ -451,6 +515,14 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_paper_waste`
 
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 
@@ -485,6 +557,14 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_closeout_electricity`
 
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_closeout_electricity)
+  - 上限：max(H_closeout_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 closeout_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 
@@ -502,7 +582,7 @@ sync_with: pcr.en-US.md
 
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345`; 物品数量单位组 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
 
-- 数量规则：1 件
+- 数量规则：1 Item(s)
 
 - 数值来源模式：前景记录（`foreground_record`）
 
@@ -559,6 +639,7 @@ sync_with: pcr.en-US.md
 | c_normalize | 全部清单 | 执行a_expand：批次原生量分配→合格供应商展开→加入直接和结转向量→仅除原始Q一次；各投入单位分别保留。 | 原生记录; h_i/H; 兼容S及向量; Q | 每1 Item(s)清单或向量 |  |
 | c_electricity | 电力行 | kWh=终读数-初读数，或sum(W*h/1000)，然后MJ=3.6*kWh。非单位参考供应商S=36 MJ时调用q/36次；不以工时作为参考输出分母。 | 不重叠电表或功率时间及份额 | 批次电力MJ |  |
 | c_events | 有限内部跟进 | 按义务编号将实际资源绑定原始Q；按版本保留待定估计。匹配估计仅替换一次，或实际减估计差额入账一次。不虚构采购支持数量。 | 义务与资源链接; 实际和待定版本; 结束日 | 已结算义务与明确待定范围 |  |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

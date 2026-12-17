@@ -116,6 +116,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_sales_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sales_electricity)
+  - 上限：max(H_sales_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 sales_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式个人计算机，完整配置单元（`desktop`）
 
@@ -169,6 +177,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_print_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_print_electricity)
+  - 上限：max(H_print_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 print_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂布不含磨木浆印刷纸，化学浆基（`printing_paper`）
 
@@ -188,6 +204,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_printing_paper`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_printing_paper)
+  - 上限：max(H_printing_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 printing_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 黑色单张纸胶印油墨（`black_ink`）
 
@@ -205,6 +229,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_black_ink`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_black_ink)
+  - 上限：max(H_black_ink)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 black_ink
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 单张纸胶印机，完整配置机器（`offset_press`）
 
@@ -241,6 +273,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_purchased_printing`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_purchased_printing)
+  - 上限：max(H_purchased_printing)
+  - 单位：m2
+  - 基准：每参考流，按 qa_matched_records 独立核对 purchased_printing
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -268,6 +308,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_unprinted_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_unprinted_waste)
+  - 上限：max(H_unprinted_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 unprinted_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 带黑墨未涂布不含磨木浆印刷纸废物（`printed_waste`）
 
@@ -285,6 +333,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_printed_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_printed_waste)
+  - 上限：max(H_printed_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 printed_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃未用黑色单张纸胶印油墨（`ink_waste`）
 
@@ -302,6 +358,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_ink_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ink_waste)
+  - 上限：max(H_ink_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ink_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -328,6 +392,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_road_freight`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_road_freight)
+  - 上限：max(H_road_freight)
+  - 单位：t.km
+  - 基准：每参考流，按 qa_matched_records 独立核对 road_freight
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -364,6 +436,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_facility_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_facility_electricity)
+  - 上限：max(H_facility_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 facility_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购热水区域供热（`district_heat`）
 
@@ -381,6 +461,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_district_heat`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_district_heat)
+  - 上限：max(H_district_heat)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 district_heat
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 市政管网供应饮用自来水（`potable_water`）
 
@@ -398,6 +486,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_potable_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_potable_water)
+  - 上限：max(H_potable_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 potable_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -425,6 +521,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_sanitary_wastewater`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sanitary_wastewater)
+  - 上限：max(H_sanitary_wastewater)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 sanitary_wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -451,6 +555,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_followup_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_electricity)
+  - 上限：max(H_followup_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 台式个人计算机，完整配置单元（`followup_desktop`）
 
@@ -504,6 +616,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_unprinted_shredding`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_unprinted_shredding)
+  - 上限：max(H_unprinted_shredding)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 unprinted_shredding
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 带黑墨未涂布不含磨木浆印刷纸废物干式机械破碎及打包（`printed_shredding`）
 
@@ -521,6 +641,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_printed_shredding`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_printed_shredding)
+  - 上限：max(H_printed_shredding)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 printed_shredding
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -557,7 +685,7 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345`; 物品数量单位组 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
 - 流属性 UUID：`01846770-4cfe-4a25-8ad9-919d8d378345`
 - 单位组 UUID：`5beb6eed-33a9-47b8-9ede-1dfe8f679159`
-- 数量规则：1 件
+- 数量规则：1 Item(s)
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
 - 归一化基准：每参考流
@@ -565,6 +693,14 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_printspace_output`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -620,6 +756,7 @@ GHG 产品标准仅用于一般服务功能/规模/期间/质量、边界披露�
 | custody_balance | 所有废物行及特定处理 | 按每个原产生批次标识及 Q 和准确流，在同一兼容数量基准上：现场期末=现场期初+新产生-发运+A_on；在途期末=在途期初+发运-接收+A_tr；运营方期末=运营方期初+接收-完成+A_op。每个其他实际移动分段 j 记录有限非负 m_j、来源、目的地、方向、配对分段标识、时间戳及原批次标识/Q。定义 I(条件) 在条件真时为1、否则为0；对隔室 c，A_c=sum_j(m_j*I(destination_j=c)-m_j*I(source_j=c))；A_on、A_tr、A_op 分别为现场、在途及运营方的这些带符号调整。每个分段互斥地归为基础发运/接收/完成或调整，具有唯一记录/分类及去重核对，不得两边入账。内部移动以相同兼容数量及分段标识借记来源、贷记目的地，所以其 sum(A)=0。外部流入/流出或实际损失要求明确识别边界/来源/目的地及实测数量，并有证据去向或准确未知去向缺口；外部净量=sum(A)=外部流入-外部流出。因此总期末=总期初+新产生-完成+外部流入-外部流出。内部退回、外部保管移动及未知去向不自动新建废物、空气排放、制造调用或已完成处理。校验所有操作数/调整及非负中间/期末隔室；数量未知阻止闭合。历史期初不是新产生。完成仍是有独立证据的特定阶段实际处理且具有兼容已完成投入 S，不从接收或调整推断。 | 原批次标识; Q; 准确流及兼容数量基准; 三个期初; 新产生; 发运; 接收; 独立证据完成及兼容已完成投入 S; 移动 m_j 及时间戳; 来源及目的地及方向; 配对分段标识及基础或调整分类及去重证据; A_on 及 A_tr 及 A_op; 外部边界及实际或未知去向 | 三个期末隔室及实际已完成阶段投入 | ghg-product-2011 |
 | actual_replace | 处理及 cp_followup_event | 按版本匹配结算：保留既往实际；用唯一键将新增量实际仅一次替换其匹配剩余预测范围。剩余待定范围仍标情景。后续完成使用已接收物料而不重复发运，保留原批次标识及 Q，不除以资产寿命。 | 原批次标识; Q; 事件/流标识; 版本; 匹配预测; 增量实际; 结算键 | 实际及单独标明剩余情景，无重叠 | ghg-product-2011 |
 | normalize_once | 所有上游投入及环境向量 | 批次分配后，符合条件上游产品/服务投入贡献 (q_native/S)*兼容供应商向量，S 有限正值且边界/单位匹配。直接基本流及结转向量不调用供应商而相加；求和批次贡献后仅除原 Q 一次。参考输出固定 1；废物产生输出及已结清实体移动不调用供应商。 | 分配后符合条件 q_native; 兼容 S 及纳入范围; 供应商向量; 直接/结转向量; 原 Q | 每一验收版面单元环境向量 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

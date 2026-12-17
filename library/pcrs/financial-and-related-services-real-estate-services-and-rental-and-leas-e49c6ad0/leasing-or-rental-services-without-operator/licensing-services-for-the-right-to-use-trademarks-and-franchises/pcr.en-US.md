@@ -102,7 +102,7 @@ Cards are route-specific candidate exchanges, not exhaustive recipes. Unknown pr
 
 For actual design, pilots, failed trials and manual preparation. A franchisee production pilot is included only to the extent causally assigned to developing the licensed format; retail output remains a separately identified beneficiary.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered original/pilot/update kWh × 3.6; route by vintage then allocate and divide by Q.
 - Value mode: Calculated value (`calculated_value`)
@@ -112,6 +112,14 @@ For actual design, pilots, failed trials and manual preparation. A franchisee pr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_original`
 - Sources: `wipo-franchise-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_original_power)
+  - Upper: max(H_original_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for original_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated office paper (`original_paper`)
 
@@ -157,6 +165,14 @@ Conditional specified outsourced manual development. Collect physical accepted m
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_original`
 - Sources: `wipo-franchise-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_acquired_format)
+  - Upper: max(H_acquired_format)
+  - Unit: completed-manual
+  - Basis: Per reference flow, independently screened by qa_matched_records for acquired_format
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Qualified rights delivery (`grant`)
 
@@ -168,7 +184,7 @@ Conditional specified outsourced manual development. Collect physical accepted m
 
 Actual verification, authorization and document delivery operations; rights value is not an energy measure.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered rights issuance/delivery kWh × 3.6; direct or shared duty routing then divide by Q.
 - Value mode: Calculated value (`calculated_value`)
@@ -178,6 +194,14 @@ Actual verification, authorization and document delivery operations; rights valu
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grant`
 - Sources: `wipo-licensing-2015`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_grant_power)
+  - Upper: max(H_grant_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for grant_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated office paper (`grant_paper`)
 
@@ -244,6 +268,14 @@ Output from printing or expiry; keep generation date, storage, dispatch, receive
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grant`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_grant_waste_paper)
+  - Upper: max(H_grant_waste_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for grant_waste_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Contracted training, quality and continuing support (`support`)
 
@@ -255,7 +287,7 @@ Output from printing or expiry; keep generation date, storage, dispatch, receive
 
 Only included support obligations; actual classroom or online support meters and associated supporting systems. Future duty estimates are scenario quantities, not historical electricity.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual training/quality/update kWh × 3.6, duty routing and resource allocation then divide by Q.
 - Value mode: Calculated value (`calculated_value`)
@@ -265,6 +297,14 @@ Only included support obligations; actual classroom or online support meters and
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_support`
 - Sources: `wipo-franchise-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_support_power)
+  - Upper: max(H_support_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for support_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passenger transport by electric intercity train (`rail_visit`)
 
@@ -280,6 +320,14 @@ Conditional quality/training visit using this transport mode only; do not add tr
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_support`
 - Sources: `wipo-franchise-2019`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_rail_visit)
+  - Upper: max(H_rail_visit)
+  - Unit: passenger-km
+  - Basis: Per reference flow, independently screened by qa_matched_records for rail_visit
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Remote training video hosting service (`cloud_support`)
 
@@ -331,6 +379,14 @@ Conditional verified NMC replacement battery. Collect its own physical serial, n
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_asset`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_battery_asset)
+  - Upper: max(H_battery_asset)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for battery_asset
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -350,6 +406,14 @@ Separate battery casing and other chemistries before applying the NMC route. Ret
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_asset`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_nmc_waste)
+  - Upper: max(H_nmc_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for nmc_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Verified printed-paper repulping (`paper`)
 
@@ -361,7 +425,7 @@ Separate battery casing and other chemistries before applying the NMC route. Ret
 
 Use direct route only; a whole-service supplier dataset replaces its included electricity and water.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Stage meter kWh × 3.6 for actually completed repulping; attributable amount / historical Q.
 - Value mode: Calculated value (`calculated_value`)
@@ -371,6 +435,14 @@ Use direct route only; a whole-service supplier dataset replaces its included el
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_power)
+  - Upper: max(H_paper_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Freshwater for paper repulping (`paper_water`)
 
@@ -386,6 +458,14 @@ Actual gross fresh supply by evidenced grade/geography. Internal recirculation h
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_water)
+  - Upper: max(H_paper_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -403,6 +483,14 @@ Conditional verified repulping feed; do not sum this linked transfer with the ge
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_in)
+  - Upper: max(H_paper_in)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_in
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -422,6 +510,14 @@ No assumed yield or avoided virgin-paper credit; record actual beneficiary and a
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pulp_out)
+  - Upper: max(H_pulp_out)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pulp_out
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Returned unused freshwater from paper-repulping supply (`paper_return`)
 
@@ -437,6 +533,14 @@ Conditional unchanged unused water actually returned across the boundary, with r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_return)
+  - Upper: max(H_paper_return)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_return
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -454,6 +558,14 @@ Conditional deinking stage demonstrated by operator; water balance and contamina
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_sludge)
+  - Upper: max(H_paper_sludge)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_sludge
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Wastewater from uncoated office-paper repulping (`paper_wastewater`)
 
@@ -469,6 +581,14 @@ Conditional contacted wastewater actually discharged or dispatched; water-compon
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_wastewater)
+  - Upper: max(H_paper_wastewater)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Verified NMC battery mechanical pretreatment and sulfuric leach (`battery`)
 
@@ -480,7 +600,7 @@ Conditional contacted wastewater actually discharged or dispatched; water-compon
 
 Only operator-specific actual route; identify discharge, dismantling, crushing, leaching and further recovery as separate completion stages.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured pretreatment and sulfuric-leach stage kWh × 3.6; compatible completed batch share / historical Q.
 - Value mode: Calculated value (`calculated_value`)
@@ -490,6 +610,14 @@ Only operator-specific actual route; identify discharge, dismantling, crushing, 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_battery`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_battery_power)
+  - Upper: max(H_battery_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for battery_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sulfuric acid aqueous solution (`sulfuric_acid`)
 
@@ -505,6 +633,14 @@ Conditional operator-certified sulfuric leach using this aqueous solution. Recor
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_battery`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sulfuric_acid)
+  - Upper: max(H_sulfuric_acid)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sulfuric_acid
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Deionized water (`battery_water`)
 
@@ -520,6 +656,14 @@ Conditional actual independently supplied deionized water for washing/leaching. 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_battery`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_battery_water)
+  - Upper: max(H_battery_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for battery_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -537,6 +681,14 @@ Hazardous goods receipt and authorized operator route must be evidenced; receipt
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_battery`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_nmc_in)
+  - Upper: max(H_nmc_in)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for nmc_in
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -556,6 +708,14 @@ Conditional actual accepted intermediate solution; no claim of final metal recov
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_battery`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_nmc_liquor)
+  - Upper: max(H_nmc_liquor)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for nmc_liquor
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -573,6 +733,14 @@ Specific operator batch waste, not a generic residue selector; composition/recei
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_battery`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_nmc_residue)
+  - Upper: max(H_nmc_residue)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for nmc_residue
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -607,6 +775,7 @@ Specific operator batch waste, not a generic residue selector; composition/recei
 | calc_stock | paper/toner/PVC | Physical lot balance: opening+receipts=consumed+irreversible_loss+closing+external_returns, cancelling internal movements. Separately V0=historically_posted+new_releases+closing_carried+externally_transferred_remaining. For each physically identified homogeneous sublot, release its tagged unposted upstream inventory/vector for consumed/lost units; retain the remainder. Any within-lot proportional formula requires matched initial/posted/remaining evidence. Prior manufacturing H is not replayed. Physical withdrawals do not invoke supplier A/R; supplier R is retained only to trace original acquisition or separately evidenced new receipts. | Distinct lot IDs; physical opening/receipts/issues/loss/closing; original manufacturing inventory/vector; historical posted H; tagged opening/closing unposted vector; within-lot composition; acquisition R; no-reexpansion tag | Single release of manufacture burden | ghg-product-2011 |
 | calc_fate | each waste lot and duty | Keep each stage/event L0 native extent, prior actual completed extent and vector, remaining extent, supplier R_close and generating historical beneficiaries/Q. Do not apply asset remaining-life capacity to closure. Generation+opening storage=completed+closing storage+dispatched not completed+other verified fate; receipt is not completion. Terminal completion requires zero unassigned actual native/vector remainder, assigning residual to evidenced historical responsibility. Partial stages list genuinely pending future stages independently. Actual replaces its matching scenario or posts one event/version-bound delta. Every emitted species needs its own measured or validated model and atomic card; no copied CO2 formula. | Event/stage ID; L0 native extent; prior actual completed native/vector history; R_close; terminal/partial status; measured historical battery discharge-kWh responsibility; originating Q; pending future stage list; scenario version | Actual/scenario/pending reconciliation | ghg-product-2011 |
 | calc_supply | paper-water and acid-solution supplies | Gross supplied water A_gross is the inventory input; returned, discharged, retained, evaporated and recirculated quantities are separately measured physical balances. Net consumptive water is not A_gross. Supplier-return correction requires a matching documented reversal of the actual supplier reference boundary, not a physical return alone. Acid card uses kg delivered solution A_sol with measured mass fraction w and preferred concentration-matched solution reference R_sol: q=A_sol/R_sol. If R_acid instead uses pure-equivalent kg, q=A_sol×w/R_acid is allowed only with evidenced coverage of the intended delivered solution (carrier water grade/preparation/transport or explicit separate nonoverlapping supplies). Carrier water A_sol×(1−w) remains a physical component, never automatically a DI-water purchase. Only evidenced independent DI purchase enters battery_water; missing carrier coverage is a gap. | Gross supply/return/discharge meters; concentration; supplier native R and included carrier scope | Native physical balance and nonduplicated supplier invocations | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

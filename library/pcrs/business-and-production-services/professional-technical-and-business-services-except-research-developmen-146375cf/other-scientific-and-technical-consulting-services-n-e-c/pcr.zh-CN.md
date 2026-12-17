@@ -109,6 +109,14 @@ Q为原始报告批次中等效合格任务的有限正数。职责、质量或�
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_power`
 - 来源: ghg-product-2011; gsf-sci-1-1-0
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_electricity)
+  - 上限：max(H_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 桌面计算机制造量分摊 (`desktop`)
 
@@ -187,6 +195,14 @@ Q为原始报告批次中等效合格任务的有限正数。职责、质量或�
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_paper`
 - 来源: ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper)
+  - 上限：max(H_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -256,6 +272,14 @@ Q为原始报告批次中等效合格任务的有限正数。职责、质量或�
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_shredding`
 - 来源: ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_shredding)
+  - 上限：max(H_paper_shredding)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_shredding
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -279,6 +303,14 @@ Q为原始报告批次中等效合格任务的有限正数。职责、质量或�
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_waste`
 - 来源: ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_unprinted_paper_waste)
+  - 上限：max(H_unprinted_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 unprinted_paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -316,6 +348,7 @@ Q为原始报告批次中等效合格任务的有限正数。职责、质量或�
 | calc_custody | 废物分仓 | onsite_close=onsite_open+generation-dispatch+adj_onsite；transit_close=transit_open+dispatch-receipt+adj_transit；operator_close=operator_open+receipt-completion+adj_operator。实测有符号调整另列；内部成对转移抵消，外部未知去向保留缺口。 | 现场期初; 在途期初; 运营方期初; 新产生; 发运; 接收; 完成; 现场调整; 在途调整; 运营方调整; 原批次ID; 原始Q | 独立非负保管kg及实际完成kg | ghg-product-2011 |
 | calc_total | 批次环境结果 | B=sum(q_native_j/S_j × E_supplier_j)+B_direct+B_carried+B_prior；result=B/Q。S_j有限正且相容；Q有限正。q_native_j不含输出、结转向量、已结算制造和情景义务。 | q_native_j; S_j; E_supplier_j; B_direct; B_carried; B_prior; Q; cohort_ID; 结算唯一键 | 每1参考流的环境向量 | ghg-product-2011 |
 | calc_followup | 有限内部事件 | 实际资源与待履行资源预测分离。增量实际完成仅替换匹配待履行范围；部分完成后不得再加入累计实际总量。保留原事件及批次和Q及唯一键。 | 事件ID; 原批次ID; 原始Q; 截止日; 资源行; 实际区间; 版本; 匹配预测; 待履行范围; 完成; 结算唯一键 | 仅含实际值的贡献及独立待履行范围 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

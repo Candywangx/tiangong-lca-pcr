@@ -94,9 +94,9 @@ The reference counts one complete already-defined annual service-delivery unit (
 
 ###### Electricity, alternating current, low voltage (`network_electricity`)
 
-Allocated metered electricity including access standby, switching, rectifier losses and site cooling; use calc_energy.
+Allocated metered electricity including access standby, switching, rectifier losses and site cooling; use calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Allocated annual amount per reference flow, derived from the linked collection protocol and the calculation rule applicable to this row in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -106,6 +106,14 @@ Allocated metered electricity including access standby, switching, rectifier los
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_network_electricity)
+  - Upper: max(H_network_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for network_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Copper telecommunications cable (`copper_cable`)
 
@@ -256,6 +264,14 @@ Annualized installed lead-acid backup battery quantity; use calc_assets; only th
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_backup_battery)
+  - Upper: max(H_backup_battery)
+  - Unit: item
+  - Basis: Per reference flow, independently screened by qa_matched_records for backup_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -277,9 +293,9 @@ Annualized installed lead-acid backup battery quantity; use calc_assets; only th
 
 ###### Electricity, alternating current, low voltage (`endpoint_electricity`)
 
-Measured endpoint and termination electricity including standby, allocated to this service; use calc_energy; do not add mains electricity for a line-powered passive telephone.
+Measured endpoint and termination electricity including standby, allocated to this service; use calc_energy; do not add mains electricity for a line-powered passive telephone. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Allocated annual amount per reference flow, derived from the linked collection protocol and the calculation rule applicable to this row in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -289,6 +305,14 @@ Measured endpoint and termination electricity including standby, allocated to th
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_endpoint_electricity)
+  - Upper: max(H_endpoint_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for endpoint_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fixed telephone terminal (`telephone`)
 
@@ -370,9 +394,9 @@ Annualized fixed-location radio customer terminal quantity; use calc_assets; fix
 
 ###### Electricity, alternating current, low voltage (`platform_electricity`)
 
-Metered service-platform and attributable support electricity including cooling overhead exactly once; use calc_energy.
+Metered service-platform and attributable support electricity including cooling overhead exactly once; use calc_energy. This UUID applies only to grid-average delivery below 1 kV in China (CN). Count generation, transmission, distribution and included losses once. For other locations or mixes retain measured demand and match a separate supply flow, leaving its identity unresolved until verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Allocated annual amount per reference flow, derived from the linked collection protocol and the calculation rule applicable to this row in section 8.
 - Value mode: Calculated value (`calculated_value`)
@@ -382,6 +406,14 @@ Metered service-platform and attributable support electricity including cooling 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_platform_electricity)
+  - Upper: max(H_platform_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for platform_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Telecommunications application server (`voice_server`)
 
@@ -463,7 +495,7 @@ Attributable installation, repair and recovery vehicle distance; use calc_mainte
 
 ###### Diesel fuel (`backup_diesel`)
 
-Measured backup-generator fuel consumed, not fuel purchased; use calc_maintenance; only sites with diesel generation.
+For sites with diesel backup, record the supply attributable to actual generator feed plus pre-combustion losses under calc_maintenance. Reconcile stock movements and prior postings. Only metered or reconciled feed enters combustion calculations.
 
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
@@ -475,6 +507,14 @@ Measured backup-generator fuel consumed, not fuel purchased; use calc_maintenanc
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_backup_diesel)
+  - Upper: max(H_backup_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for backup_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -500,6 +540,14 @@ Weighed discarded telephones allocated to the same service population; use calc_
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_discarded_phone)
+  - Upper: max(H_discarded_phone)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for discarded_phone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste lead-acid battery (`discarded_battery`)
 
@@ -515,12 +563,20 @@ Weighed retired lead-acid backup batteries; use calc_maintenance; only if this b
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_discarded_battery)
+  - Upper: max(H_discarded_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for discarded_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
 ###### Carbon dioxide, fossil, to air (`diesel_co2`)
 
-Calculated from measured generator diesel consumption and documented fuel carbon content and oxidation fraction, or measured stack mass; use calc_combustion.
+Calculated from actual generator feed, documented fossil carbon content and oxidation fraction, or measured net fossil stack CO2; use calc_combustion.
 
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
@@ -532,6 +588,14 @@ Calculated from measured generator diesel consumption and documented fuel carbon
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel_co2)
+  - Upper: max(H_diesel_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -551,7 +615,7 @@ Calculated from measured generator diesel consumption and documented fuel carbon
 | `cp_energy` | fixed_network; customer_equipment; service_delivery | electricity | meter and device measurement | meter id; kWh; interval; voltage; device modes; site overhead; service share | Read calibrated utility/submeters; representative endpoint power logging covers active and standby modes; reconcile meter hierarchy | kWh | interval readings, monthly totals | complete observation year and disclosed representative sampling | all owned/leased network sites and endpoints in the declared service population | per reference flow | raw logs, calibration, reconciliation, supplier scope and gap register |
 | `cp_assets` | fixed_network; customer_equipment; service_delivery | equipment and outside plant | asset register and supplier records | asset id/model; installed count/length; supplier boundary; service life; use dates; refurbishment; service share | Reconcile engineering inventory and installed asset ledger; verify measured dimensions, specific configuration, actual retirement and manufacturer data | item; m; year | annual stock and event updates | complete observation year and disclosed representative sampling | all owned/leased network sites and endpoints in the declared service population | per reference flow | raw logs, calibration, reconciliation, supplier scope and gap register |
 | `cp_supplier` | fixed_network; service_delivery | leased access and termination | supplier activity and boundary records | supplier; segment; circuit-days; minutes; destination; included life stages; service share | Reconcile contracts, traffic settlement and supplier primary inventory; map every network segment once | circuit-year; min | monthly | complete observation year and disclosed representative sampling | all owned/leased network sites and endpoints in the declared service population | per reference flow | raw logs, calibration, reconciliation, supplier scope and gap register |
-| `cp_maintenance` | maintenance_end_of_life | support transport, diesel and waste | work orders, stock balances, waste manifests | job id; route vehicle-km; diesel opening/purchases/closing stock; waste mass/chemistry; treatment; fuel carbon; oxidation; share | Reconcile work orders, odometers, generator meters and signed waste transfer records; verify fuel certificates or measured emissions | vehicle-km; kg | each event, annual reconciliation | complete observation year and disclosed representative sampling | all owned/leased network sites and endpoints in the declared service population | per reference flow | raw logs, calibration, reconciliation, supplier scope and gap register |
+| `cp_maintenance` | maintenance_end_of_life | support transport, diesel and waste | work orders, stock balances, waste manifests | job id; route vehicle-km; diesel opening/purchases/closing stock; waste mass/chemistry; treatment; fuel carbon; oxidation; share Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence. Opening and closing stock by fuel lot, external movements, metered burner feed, measured pre-combustion leakage and discard by destination, prior supply postings. | Reconcile work orders, odometers, generator meters and signed waste transfer records; verify fuel certificates or measured emissions Reconcile source-specific releases with the net total on the same boundary.  Reconcile feed and losses by lot, assigning each to its responsible service before normalization. | vehicle-km; kg | each event, annual reconciliation | complete observation year and disclosed representative sampling | all owned/leased network sites and endpoints in the declared service population | per reference flow | raw logs, calibration, reconciliation, supplier scope and gap register |
 
 ### Calculation Rules
 
@@ -561,8 +625,9 @@ Calculated from measured generator diesel consumption and documented fuel carbon
 | `calc_energy` | network_electricity; endpoint_electricity; platform_electricity | Electricity per reference flow = sum(metered interval kWh × attributable service share) / D. For sampled devices integrate measured power by observed mode-hours, scale to evidenced endpoint population, and document sampling uncertainty. | cp_energy; cp_service | kWh per reference flow | `itu-l1410-2024` |
 | `calc_assets` | copper_cable; fibre_cable; access_switch; ip_router; telephone; ont; voice_server; coax_cable; cable_headend; optical_line_terminal; fixed_radio_node; backup_battery; cable_modem; fixed_wireless_terminal | Asset input per reference flow = sum(installed physical quantity × observation service time / evidenced physical lifetime × attributable share) / D. Use the same time unit; do not convert asset cost to physical quantity. Lifetime and supplier manufacture/end-of-life boundary are mandatory records, not PCR defaults. | cp_assets; cp_service | item or m per reference flow | `itu-l1410-2024` |
 | `calc_supplier` | local_loop; termination | Supplier input per reference flow = attributable circuit-years or destination-specific termination minutes / D; ensure supplier and local inventories have disjoint segments and stages. | cp_supplier; cp_service | supplier units per reference flow | `itu-l1410-2024` |
-| `calc_maintenance` | maintenance_transport; backup_diesel; discarded_phone; discarded_battery | For each separate exchange, amount per reference flow = sum(actual annual exchange × attributable share) / D. Diesel consumption = opening stock + receipts - closing stock - documented transfers; reconcile capital retirement to the selected cohort/lifetime method. | cp_maintenance; cp_service | physical amount per reference flow | `itu-l1410-2024` |
-| `calc_combustion` | diesel_co2 | Fossil CO2 per reference flow = attributable diesel kg × documented fossil carbon mass fraction × documented oxidation fraction × 44/12 / D, or measured attributable stack CO2 / D. The 44/12 ratio is the PCR carbon mass-balance derivation from nominal molar masses of CO2 (44) and C (12), not an ITU emission factor. Retain carbon source, biogenic share and missing pollutant gaps; no default numerical fuel factor. | cp_maintenance; cp_service | kg fossil CO2 per reference flow |  |
+| `calc_maintenance` | maintenance_transport; backup_diesel; discarded_phone; discarded_battery | For each separate exchange, amount per reference flow = sum(actual annual exchange × attributable share) / D. Diesel consumption = opening stock + receipts - closing stock - documented transfers - pre-combustion leakage and discard; reconcile capital retirement to the selected cohort/lifetime method. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission.  For backup_diesel, sum attributed feed and attributed pre-combustion losses before dividing by D once. Exclude losses from the combustion base. | cp_maintenance; cp_service | physical amount per reference flow | `itu-l1410-2024` |
+| `calc_combustion` | diesel_co2 | Fossil CO2 per reference flow = attributable diesel feed kg × documented fossil carbon mass fraction × documented oxidation fraction × 44/12 / D, or attributable measured net fossil CO2 / D. The 44/12 ratio is the PCR carbon mass-balance derivation from nominal molar masses of CO2 (44) and C (12), not an ITU emission factor. Retain carbon source, biogenic share and missing pollutant gaps; no default numerical fuel factor. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation. | cp_maintenance; cp_service | kg fossil CO2 per reference flow |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 
@@ -579,6 +644,8 @@ Calculated from measured generator diesel consumption and documented fuel carbon
 | `validate_function` | fixed_service | Require all reference qualifiers and one reference output. D and the actual days in the declared observation year must be finite and strictly positive. Reject scope mixing of fixed telephony, standalone Internet, mobile service or private lines; feature-only and payphone profiles must be separately declared. | `unsd-cpc3-2025`; `itu-l1410-2024` |
 | `validate_accounts` | inventory and allocation | Require a consistent per-reference-flow denominator, finite nonnegative physical quantities, traced conversion units and finite shares in [0,1] summing to one for each shared resource. Every divisor, including D, physical lifetime, days in the observation year and each allocation-weight total, must be finite and strictly positive. A missing or nonfinite quantity, missing allocation evidence, or zero/nonpositive lifetime or divisor must fail validation or remain explicitly pending review; never substitute a default or report a pass. Reconcile network segments and capital/waste accounting; missing data must not be encoded as measured zero. | `itu-l1410-2024` |
 | `validate_completion` | data package | Require original activity evidence, supplier boundaries and disclosed lifecycle/identity gaps. A mechanical PCR check does not establish scientific approval, numerical plausibility, complete TIDAS schema validation or comparability of unlike service profiles. | `itu-l1410-2024` |
+| verify_fossil_origin | diesel_co2 | Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. | `itu-l1410-2024` |
+| verify_fuel_draw | backup_diesel | Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved. | `itu-l1410-2024` |
 
 ## 10. Published Dataset Profile
 

@@ -106,7 +106,7 @@ Declare every required qualifier in the dataset; a count support identity does n
 
 Briefing and planning workstation/meter intervals.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Sum attributable metered kWh or integral(W*hours)/1000; convert kWh*3.6 to MJ, allocate before division by original Q.
 - Value mode: Foreground record (`foreground_record`)
@@ -116,6 +116,14 @@ Briefing and planning workstation/meter intervals.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brief_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_brief_power)
+  - Upper: max(H_brief_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for brief_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -139,7 +147,7 @@ Briefing and planning workstation/meter intervals.
 
 Camera charging, actual LED circuits and job-specific auxiliary equipment; exclude already included supplier electricity.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Sum attributable metered kWh or integral(W*hours)/1000; convert kWh*3.6 to MJ, allocate before division by original Q.
 - Value mode: Foreground record (`foreground_record`)
@@ -149,6 +157,14 @@ Camera charging, actual LED circuits and job-specific auxiliary equipment; exclu
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_capture_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_capture_power)
+  - Upper: max(H_capture_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for capture_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Digital interchangeable-lens camera body (`camera`)
 
@@ -194,6 +210,14 @@ Actual paper grade, coating/colour and mass measured; no assumed composition. Re
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backdrop`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_backdrop)
+  - Upper: max(H_backdrop)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for backdrop
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Photographic studio space occupation service (`studio`)
 
@@ -247,7 +271,7 @@ Actual rail journeys for site scouting, capture or correction; not a default for
 
 Editing, colour checking, retouching, actual corrections and quality approval; task intervals must not overlap the briefing meter pool.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Sum attributable metered kWh or integral(W*hours)/1000; convert kWh*3.6 to MJ, allocate before division by original Q.
 - Value mode: Foreground record (`foreground_record`)
@@ -257,6 +281,14 @@ Editing, colour checking, retouching, actual corrections and quality approval; t
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_edit_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_edit_power)
+  - Upper: max(H_edit_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for edit_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop editing workstation (`computer`)
 
@@ -310,7 +342,7 @@ Actual image hosting/archive including finite correction periods; unknown underl
 
 Local packaging/transfer administration and finite delivery corrections not included in post-production meters or suppliers.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Sum attributable metered kWh or integral(W*hours)/1000; convert kWh*3.6 to MJ, allocate before division by original Q.
 - Value mode: Foreground record (`foreground_record`)
@@ -320,6 +352,14 @@ Local packaging/transfer administration and finite delivery corrections not incl
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_delivery_power)
+  - Upper: max(H_delivery_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for delivery_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fixed-network digital data transfer service (`network`)
 
@@ -335,6 +375,14 @@ Actual client previews, file delivery and corrections on fixed networks; mobile/
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_network`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_network)
+  - Upper: max(H_network)
+  - Unit: GB
+  - Basis: Per reference flow, independently screened by qa_matched_records for network
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Pigment inkjet photographic printing service on resin-coated paper (`print`)
 
@@ -350,6 +398,14 @@ Optional actual outsourced route for displays/brochures/catalogues or approvals;
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_print`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_print)
+  - Upper: max(H_print)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for print
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Corrugated cardboard box (`box`)
 
@@ -413,6 +469,14 @@ Conditional documented dry sorting/shredding route for clean unprinted cellulose
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_treatment)
+  - Upper: max(H_paper_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -438,6 +502,14 @@ Measure exact unprinted paper; do not substitute substrate mass for gross printe
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -448,7 +520,7 @@ Measure exact unprinted paper; do not substitute substrate mass for gross printe
 | allocation_pool | First subdivide measured job-specific resources; for a residual shared pool allocate by an evidenced physical cause such as metered lighting circuit-hours, occupied studio-area-hours or edit-machine occupied time. Include successful jobs, rework, failures, idle/standby and other beneficiaries. Positive pools require finite nonnegative drivers and a finite positive driver sum. A known-zero pool bypasses division; unknown is not zero. Trace failure/idle responsibility to actual final cohorts or disclose unresolved attribution. Financial allocation needs justification and sensitivity. | ghg-product-2011 |
 | allocation_asset | For each original manufacture stage/serial and linked parent-child account, preserve N0, finalized native portions, prior posting IDs with beneficiary cohort ID and original Q, remaining eligible native R or carried signed environmental vector V, capacity C and actual draw d. Each stage is exclusively unexpanded native, already expanded carried, or fully finalized; never copy R between these states. Physical commissioning/stock-to-asset transfer is a linked custody movement with zero manufacture calls, not a full draw. Record quantity mapping and unique original stage; consume only evidenced actual capacity or separately evidenced irreversible settlement. |  |
 | allocation_guard | Before every branch validate finite nonnegative N0,R,C,d, 0<=R<=N0, 0<=d<=C and reconciled original histories; each V component must be finite signed. In carried state eligible native R=0; V is its separate remaining burden and R is never copied from a native account. Valid d=0 preserves R,V,C and history without division, including C=0 with remaining burden. Positive d requires C>0. Native D=R*d/C and R_next=R-D; carried D_V=V*d/C and V_next=V-D_V; C_next=C-d. Known-zero burden/vector bypasses division only after guards and still decrements C for positive use. C-only prospective revision preserves N0, past postings, R and every V; never rewrite past draws. Retirement assigns all residual once to evidenced responsible cohorts; it is an alternative to continued use. Unknown responsibility blocks a complete total. |  |
-| allocation_stock | For each physically specific stock stage: opening+new receipts+paired returns in=useful use+process spoilage+irreversible unused loss+closing+paired returns out, on one compatible basis. Physical stock and manufacture burden are separate ledgers. Portions whose manufacture was already posted make zero new calls, retaining the actual prior responsible cohort and posting; native eligible consumed+spoiled+irreversibly lost portions expand once, or a separate carried V is posted once. Retained usable stock has its remaining burden. Substrate mass in spoiled prints is not gross ink-bearing waste mass. Unknown loss fate is not air. No avoided-production credits are assumed. |  |
+| allocation_stock | For each physically specific stock stage: opening+new receipts+paired returns in+unused transfers in=unused transfers out+useful use+process spoilage+irreversible unused loss+closing+paired returns out, on one compatible basis. Physical stock and manufacture burden are separate ledgers. Portions whose manufacture was already posted make zero new calls, retaining the actual prior responsible cohort and posting; native eligible consumed+spoiled+irreversibly lost portions expand once, or a separate carried V is posted once. Retained usable stock has its remaining burden. Substrate mass in spoiled prints is not gross ink-bearing waste mass. Unknown loss fate is not air. No avoided-production credits are assumed. Apply calc_stock by lot. Keep intact transfers separate from receipts, returns, use and loss. Cancel internal movements and pass posting history and remaining manufacturing burden to the recipient once. |  |
 | allocation_expand | Allocate cohort-native inputs first. Only eligible unexpanded upstream product/service INPUT quantity q_native may call a boundary-compatible supplier once as q_native/S with finite S>0 in the same property/unit. S is supplier reference, never carried vector V. Add direct elementary and carried cohort vectors, retained prior postings belonging to the same original cohort once, and divide by finite original Q>0 once. Reference output stays 1 Item(s). Physical transfers, reference output, waste generation, direct elementary emissions and already-posted manufacture make zero supplier calls. Actual treatment is a separate route input. A partial represented subtotal cannot be advertised as a complete footprint. |  |
 
 
@@ -465,13 +537,13 @@ Measure exact unprinted paper; do not substitute substrate mass for gross printe
 | cp_camera | capture | Digital interchangeable-lens camera body | foreground measured/linked register | original cohort ID and Q; serial and model; original manufacture stage; stock parent/asset child IDs; quantity mapping and paired transfer; N0; finalized portions with beneficiary ID/Q and unique posting; exclusive native R or carried V and component units; C and d basis; task intervals including idle/rework; prior C/d; prospective revision; retirement; supplier S and included components | Link same-serial acquisition/stock register to operational asset and actual shutter/occupied-hour history; audit original stage once and reconcile histories before guarded draw. No mass or lifetime default. | Item(s) | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
 | cp_light | capture | LED photographic lighting fixture | foreground measured/linked register | original cohort ID and Q; serial and model; original manufacture stage; stock parent/asset child IDs; quantity mapping and paired transfer; N0; finalized portions with beneficiary ID/Q and unique posting; exclusive native R or carried V and component units; C and d basis; task intervals including idle/rework; prior C/d; prospective revision; retirement; supplier S and included components | Link same-serial acquisition/stock register to operational asset and actual shutter/occupied-hour history; audit original stage once and reconcile histories before guarded draw. No mass or lifetime default. | Item(s) | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
 | cp_computer | post | Desktop editing workstation | foreground measured/linked register | original cohort ID and Q; serial and model; original manufacture stage; stock parent/asset child IDs; quantity mapping and paired transfer; N0; finalized portions with beneficiary ID/Q and unique posting; exclusive native R or carried V and component units; C and d basis; task intervals including idle/rework; prior C/d; prospective revision; retirement; supplier S and included components | Link same-serial acquisition/stock register to operational asset and actual shutter/occupied-hour history; audit original stage once and reconcile histories before guarded draw. No mass or lifetime default. | Item(s) | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
-| cp_backdrop | capture | Unprinted cellulose paper photographic backdrop | foreground measured/linked register | original cohort ID and Q; physical product grade and lot; opening physical mass; receipts; useful use; process spoilage; irreversible unused loss; closing; paired returns; original manufacturing stage N0/R or V; prior posting with beneficiary ID/Q; measured loss fates; supplier S kg and inclusions | Calibrated net weighing with tare and lot custody at every issue/return/discard; separate physical mass from posted manufacture and unknown fate. | kg | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
+| cp_backdrop | capture | Unprinted cellulose paper photographic backdrop | foreground measured/linked register | original cohort ID and Q; physical product grade and lot; opening physical mass; receipts; useful use; process spoilage; irreversible unused loss; closing; paired returns; original manufacturing stage N0/R or V; prior posting with beneficiary ID/Q; measured loss fates; supplier S kg and inclusions Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history. | Calibrated net weighing with tare and lot custody at every issue/return/discard; separate physical mass from posted manufacture and unknown fate. | kg | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
 | cp_studio | capture | Photographic studio space occupation service | foreground measured/linked register | original cohort ID and Q; site and room; floor area; actual/reserved start/end and proof; occupancy drivers for all users/idle; included HVAC/electricity/capital; separate meter IDs; supplier S h and area/service match | Verify access/occupation and capacity reservation evidence against supplier stage statement; cancellation fee alone is insufficient. | h | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
 | cp_rail | capture | Intercity passenger rail transport service | foreground measured/linked register | original cohort ID and Q; journey ID; travellers; origin/destination; actual travelled route km; purpose split; actual corrections/scouting links; operator and service class; supplier S person*km and inclusions | Match boarding/completion records and actual operator distance to job diary; retain failed scouting and joint-purpose allocation. | person*km | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
 | cp_hosting | post | Managed digital image storage service | foreground measured/linked register | original cohort ID and Q; provider/account; region; object/version; actual GB-time interval; redundancy; contractual expiry; task/event IDs; underlying server/storage/cooling/network/hardware inclusions or gaps; supplier S GB*h and included electricity; prior included posting ID | Export timed storage usage and provider boundary evidence; reconcile deletion/retention, correction intervals and same data already included elsewhere. | GB*h | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
 | cp_network | delivery | Fixed-network digital data transfer service | foreground measured/linked register | original cohort ID and Q; endpoint/network type; actual sent/received bytes; retries; bytes-to-GB conversion; delivery/correction task intervals; hosting overlap; network electricity/hardware inclusion or unknown attribution; supplier S GB and inclusions | Read transfer logs and provider traffic bills by unique transfer ID, remove duplicated endpoints, reconcile included hosting transfers. | GB | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
-| cp_print | delivery | Pigment inkjet photographic printing service on resin-coated paper | foreground measured/linked register | original cohort ID and Q; order/lot; actual technology; resin-coated paper grade; pigment ink system; image dimensions/area; accepted and failed counts; finish; reprint event; supplier S Item(s) and included paper/ink/energy/waste; delivered quantity | Read completed supplier production/delivery records and specification; verify exact print function and failed-output burden, not an invoice total without quantities. | Item(s) | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
-| cp_box | delivery | Corrugated cardboard box | foreground measured/linked register | original cohort ID and Q; physical product grade and lot; opening physical mass; receipts; useful use; process spoilage; irreversible unused loss; closing; paired returns; original manufacturing stage N0/R or V; prior posting with beneficiary ID/Q; measured loss fates; supplier S kg and inclusions | Calibrated net weighing with tare and lot custody at every issue/return/discard; separate physical mass from posted manufacture and unknown fate. | kg | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
+| cp_print | delivery | Pigment inkjet photographic printing service on resin-coated paper | foreground measured/linked register | original cohort ID and Q; order/lot; actual technology; resin-coated paper grade; pigment ink system; image dimensions/area; accepted and failed counts; finish; reprint event; supplier S Item(s) and included paper/ink/energy/waste; delivered quantity Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history. | Read completed supplier production/delivery records and specification; verify exact print function and failed-output burden, not an invoice total without quantities. | Item(s) | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
+| cp_box | delivery | Corrugated cardboard box | foreground measured/linked register | original cohort ID and Q; physical product grade and lot; opening physical mass; receipts; useful use; process spoilage; irreversible unused loss; closing; paired returns; original manufacturing stage N0/R or V; prior posting with beneficiary ID/Q; measured loss fates; supplier S kg and inclusions Stock boundary, lot, unused transfers in and out with quantity, date, counterparty and matching ID, return classification and manufacturing posting history. | Calibrated net weighing with tare and lot custody at every issue/return/discard; separate physical mass from posted manufacture and unknown fate. | kg | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
 | cp_paper_treatment | closeout | Completed dry shredding service for unprinted cellulose paper backdrop waste | foreground measured/linked register | original generating cohort ID and Q; lot/compartment; opening onsite/transit/operator pending; new waste designation; dispatch; receipt; actual completed dry shredding kg; source/destination/direction/time; paired parent/segment adjustment IDs; signed returns/transfers/losses; exclusive base/adjustment flag; gross mass and composition; output destinations and uncertainty; operator evidence; treatment supplier S completed-input kg; matched scenario version and settlement key | Calibrated weighings, paired custody tickets and operator batch-completion evidence by original cohort; reconcile each compartment and actual separated output fate. | kg | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
 | cp_paper_waste | closeout | Unprinted cellulose paper photographic backdrop waste | foreground measured/linked register | original generating cohort ID and Q; lot/compartment; opening onsite/transit/operator pending; new waste designation; dispatch; receipt; actual completed dry shredding kg; source/destination/direction/time; paired parent/segment adjustment IDs; signed returns/transfers/losses; exclusive base/adjustment flag; gross mass and composition; output destinations and uncertainty; operator evidence; treatment supplier S completed-input kg; matched scenario version and settlement key | Calibrated weighings, paired custody tickets and operator batch-completion evidence by original cohort; reconcile each compartment and actual separated output fate. | kg | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
 | cp_output | delivery | Advertising and related photography service commission | foreground measured/linked register | commission ID and original cohort Q; subject/use stratum; brief; accepted image count and specification; capture coverage; quality/signoff; print/digital route; licence; deadlines; correction and storage duties; acceptance/version IDs | Reconcile agreed brief, image manifest, delivery receipt and signed acceptance; use equivalent commission count only. | Item(s) | each actual interval/lot/event | original cohort from briefing through finite duty closeout, retaining earlier stage history | actual performing site/operator and client location | per declared reference flow | calibration/specification/logs, paired receipts, original postings and supplier boundary retained; unknowns explicit |
@@ -486,10 +558,11 @@ Measure exact unprinted paper; do not substitute substrate mass for gross printe
 | calc_energy | all electricity rows | E_kWh=sum(delta meter kWh) or sum(W*hours)/1000 for disjoint states; E_MJ=3.6*E_kWh. Use one method per interval, allocate native MJ before supplier expansion. | meter difference kWh; actual W; actual hours; all physical drivers | cohort MJ |  |
 | calc_pool | shared studio/electricity/assets | For positive pool P and nonnegative finite drivers a_j with finite sum A>0: P_j=P*a_j/A. Known P=0 bypasses division after valid drivers; unknown P or A is a gap. Include idle/failure final responsible cohorts. | pool P; each beneficiary driver a_j; all beneficiaries; original cohort ID and Q | allocated cohort pool | ghg-product-2011 |
 | calc_asset | camera/light/computer stages | Before every branch validate finite nonnegative N0,R,C,d, 0<=R<=N0, 0<=d<=C and reconciled original histories; each V component must be finite signed. In carried state eligible native R=0; V is its separate remaining burden and R is never copied from a native account. Valid d=0 preserves R,V,C and history without division, including C=0 with remaining burden. Positive d requires C>0. Native D=R*d/C and R_next=R-D; carried D_V=V*d/C and V_next=V-D_V; C_next=C-d. Known-zero burden/vector bypasses division only after guards and still decrements C for positive use. C-only prospective revision preserves N0, past postings, R and every V; never rewrite past draws. Retirement assigns all residual once to evidenced responsible cohorts; it is an alternative to continued use. Unknown responsibility blocks a complete total. | N0; R or V; C; d; original stage and beneficiary histories; prospective C revision | D or D_V; R_next or V_next; C_next; conserved history |  |
-| calc_stock | paper and box stock | For each physically specific stock stage: opening+new receipts+paired returns in=useful use+process spoilage+irreversible unused loss+closing+paired returns out, on one compatible basis. Physical stock and manufacture burden are separate ledgers. Portions whose manufacture was already posted make zero new calls, retaining the actual prior responsible cohort and posting; native eligible consumed+spoiled+irreversibly lost portions expand once, or a separate carried V is posted once. Retained usable stock has its remaining burden. Substrate mass in spoiled prints is not gross ink-bearing waste mass. Unknown loss fate is not air. No avoided-production credits are assumed. | opening; receipts; useful use; spoilage; irreversible unused loss; closing; paired returns; original manufacture and postings | physical closure and eligible native or carried contribution |  |
+| calc_stock | paper and box stock | For each physically specific stock stage: opening+new receipts+paired returns in+unused transfers in=unused transfers out+useful use+process spoilage+irreversible unused loss+closing+paired returns out, on one compatible basis. Physical stock and manufacture burden are separate ledgers. Portions whose manufacture was already posted make zero new calls, retaining the actual prior responsible cohort and posting; native eligible consumed+spoiled+irreversibly lost portions expand once, or a separate carried V is posted once. Retained usable stock has its remaining burden. Substrate mass in spoiled prints is not gross ink-bearing waste mass. Unknown loss fate is not air. No avoided-production credits are assumed.For the same lot, material state and period, classify receipts, returns and intact transfers exclusively. An intact transfer is neither use nor loss. Pass the quantity, posting history and remaining manufacturing burden to the recipient. Cancel transfers internal to the stock boundary. | opening; receipts; useful use; spoilage; irreversible unused loss; closing; paired returns; original manufacture and postings | physical closure and eligible native or carried contribution |  |
 | calc_custody | paper waste and treatment | For each original generating cohort: onsite_close=onsite_open+new_generation-dispatch+signed onsite adjustments; transit_close=transit_open+dispatch-receipt+signed transit adjustments; operator_close=operator_open+receipt-completion+signed operator adjustments. Pair internal debit/credit by parent/segment/direction/time; they cancel globally but verify each nonnegative compartment. External measured boundary adjustments retain destinations or unknown fate. Do not redispatch already received waste at later completion. | original generating cohort ID and Q; three openings; new generation; dispatch; receipt; actual completion; paired signed adjustments | three closing compartments; completed treatment input; pending/gap |  |
 | calc_duty | finite internal event register | Use original cohort ID/Q; actual performing resource rows carry the burden, register is no exchange. Actual A plus remaining forecast F stays versioned. Replace only matched remainder with incremental actual, or post one versioned delta; no duplicate cumulative actual. Distinguish absent, supplier-included/accounted, finalized/zero-remaining and unknown hardware/network/hosting. | event ID; original cohort ID and Q; actual intervals; actual resource rows and C/d histories; matched remaining forecast; incremental completion; unique settlement key | actual contribution and separate pending forecast |  |
 | calc_expand | eligible upstream inputs only | Allocate cohort-native inputs first. Only eligible unexpanded upstream product/service INPUT quantity q_native may call a boundary-compatible supplier once as q_native/S with finite S>0 in the same property/unit. S is supplier reference, never carried vector V. Add direct elementary and carried cohort vectors, retained prior postings belonging to the same original cohort once, and divide by finite original Q>0 once. Reference output stays 1 Item(s). Physical transfers, reference output, waste generation, direct elementary emissions and already-posted manufacture make zero supplier calls. Actual treatment is a separate route input. A partial represented subtotal cannot be advertised as a complete footprint. | cohort q_native; compatible supplier S and scope; direct cohort vector; carried V; original cohort prior postings; Q | represented vector per one qualified commission |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 
 ### Synthetic accounting demonstration
@@ -528,6 +601,7 @@ Base actual electricity outside E is 8 kWh=28.8 MJ giving 16 U; together with E 
 | validate_ledger | Reject duplicate stage/call/posting/settlement IDs, incomplete history, negative/nonfinite physical balances, exhausted capacity with positive draw, unmatched transfers, double-counted supplier inclusions, and missing loss or failed-job responsibility. Signed environmental components are not physical counts. |  |
 | validate_custody_event | Check opening, new generation, dispatch, receipt and actual completed treatment separately; preserve original generating cohort ID/Q. Require paired directional adjustments and nonnegative intermediate compartments. Receipt is not completion. Check actual finite internal duties against performing electricity, hardware, hosting/network and other resources, matched forecasts, original cohort and unique settlement key. Pending scope remains explicit. |  |
 | validate_gaps | Blank UUIDs and unrepresented routes remain named unresolved gaps, not zero or validated identities. Use collected operator/supplier evidence for actual technology and fate. No default chemical recipe, lifetime, emission factor, recovery yield, air fate or displacement credit follows from UN classification or this candidate policy. |  |
+| verify_stock_transfers | Match dispatch and receipt by lot before closing the ledger. Do not classify unexplained discrepancies as losses. |  |
 
 
 ## 10. Published Dataset Profile

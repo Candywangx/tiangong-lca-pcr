@@ -111,6 +111,14 @@ Collect preparation and actual demonstration/lighting electricity under cp_deliv
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_delivery_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_delivery_power)
+  - Upper: max(H_delivery_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for delivery_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -130,6 +138,14 @@ Collect preparation and actual demonstration/lighting electricity under cp_deliv
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_output`
 - Sources: `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Sample and advertising-material preparation (`materials`)
 
@@ -151,6 +167,14 @@ Conditional actual dry coffee sample route only. Use an actual unpackaged dry ro
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_coffee`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_coffee_sample)
+  - Upper: max(H_coffee_sample)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for coffee_sample
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Low-density polyethylene monolayer pouch, unprinted (`ldpe_pouch`)
 
@@ -166,6 +190,14 @@ Conditional only where actual pouch specification confirms LDPE monolayer. Weigh
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_pouch`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ldpe_pouch)
+  - Upper: max(H_ldpe_pouch)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ldpe_pouch
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Printed leaflet on uncoated woodfree chemical-pulp-based paper (`printed_leaflet`)
 
@@ -181,6 +213,14 @@ Collect finished net leaflet mass, grade and supplier printing inclusion under c
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_leaflet`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_printed_leaflet)
+  - Upper: max(H_printed_leaflet)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for printed_leaflet
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Reusable equipment responsibility (`assets`)
 
@@ -217,6 +257,14 @@ Conditional administration/execution desktop manufacture only; D or D_V under as
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_desktop`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_desktop_computer)
+  - Upper: max(H_desktop_computer)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for desktop_computer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Aerial advertising route (`aerial`)
 
@@ -242,6 +290,14 @@ Conditional actual documented battery-electric van route. cp_freight uses net pa
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_freight`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electric_van_freight)
+  - Upper: max(H_electric_van_freight)
+  - Unit: t*km
+  - Basis: Per reference flow, independently screened by qa_matched_records for electric_van_freight
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Finite internal completion and reporting (`followup`)
 
@@ -263,6 +319,14 @@ Actual internal completion/reconciliation and report work uses cp_followup_power
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_followup_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_power)
+  - Upper: max(H_followup_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Waste generation, custody and actual treatment (`waste`)
 
@@ -284,6 +348,14 @@ Conditional dry shredding only, from accepted dry paper feed to weighed dry pape
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_treatment`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_shredding)
+  - Upper: max(H_paper_shredding)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_shredding
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -303,6 +375,14 @@ Newly discarded dry coffee only; retained/returned nonwaste samples remain custo
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_coffee_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_coffee_waste)
+  - Upper: max(H_coffee_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for coffee_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded unprinted monolayer LDPE pouches (`ldpe_waste`)
 
@@ -318,6 +398,14 @@ Newly waste-designated empty LDPE mass under cp_ldpe_waste; identify contaminati
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ldpe_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ldpe_waste)
+  - Upper: max(H_ldpe_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ldpe_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded printed uncoated woodfree chemical-pulp-based paper leaflets (`paper_waste`)
 
@@ -333,6 +421,14 @@ Newly discarded leaflet mass under cp_paper_waste. Opening stored paper retains 
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -379,6 +475,7 @@ Raw collection records retain unnormalized totals for each original cohort. The 
 | stock_account | coffee_sample, ldpe_pouch, printed_leaflet | physical_close=opening+receipts-distributed-used-returned-lost, with mutually exclusive destinations; stage-native manufacture or carried vector assigned to used/distributed and irreversible unused loss; finalized movement gets no new manufacture. | physical opening; receipts; distributed; used; returned; lost; manufacture mode/history; original Q | physical stock and exclusive manufacture responsibility | ghg-product-2011 |
 | waste_custody | coffee_waste, ldpe_waste, paper_waste, paper_shredding | onsite_close=onsite_open+generation-dispatch; transit_close=transit_open+dispatch-receipt; operator_close=operator_open+receipt-completion; reconcile other transfers separately; treatment quantity is compatible actual completed input, not generation or receipt. | original Q; compartment openings; new generation; dispatch; receipt; incremental completion; other transfers; matched scenario version | separate conserved custody and once-only actual treatment input | ghg-product-2011 |
 | finite_event | followup_power | Retain prior actuals; replace only matching remaining forecast with incremental completion under unique key; use cp_followup_power and asset account actual d; keep unperformed duties pending. | cp_event original ID; original Q; deadline; prior actual; remaining forecast; incremental actual; resource protocols; unique settlement key | versioned actual and pending original-cohort vectors | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -106,6 +106,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_support_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_power)
+  - 上限：max(H_support_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 便携式笔记本电脑（`laptop_draw`）
 
@@ -136,6 +144,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_purchased_analysis`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_purchased_analysis)
+  - 上限：max(H_purchased_analysis)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 purchased_analysis
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -176,6 +192,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chem_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_chem_power)
+  - 上限：max(H_chem_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 chem_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电感耦合等离子体质谱仪（`icp_draw`）
 
@@ -236,6 +260,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_di_water`
 - 来源：`epa-3051a-2007`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_di_water)
+  - 上限：max(H_di_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 di_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氩气，纯度99.999%（`argon`）
 
@@ -296,6 +328,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_microwave_draw`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_microwave_draw)
+  - 上限：max(H_microwave_draw)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 microwave_draw
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 全氟烷氧基聚合物酸提取容器内衬（`pfa_liner_draw`）
 
@@ -330,6 +370,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acid_liquor`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_acid_liquor)
+  - 上限：max(H_acid_liquor)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 acid_liquor
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 丢弃的未处理土壤样品残余（`soil_residue`）
 
@@ -345,6 +393,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_soil_residue`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_soil_residue)
+  - 上限：max(H_soil_residue)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 soil_residue
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -381,6 +437,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_nitric_vapor`
 - 来源：`epa-3051a-2007`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_nitric_vapor)
+  - 上限：max(H_nitric_vapor)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 nitric_vapor
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 二氧化氮，排入空气（`nitrogen_dioxide`）
 
@@ -398,6 +462,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_nitrogen_dioxide`
 - 来源：`epa-3051a-2007`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_nitrogen_dioxide)
+  - 上限：max(H_nitrogen_dioxide)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 nitrogen_dioxide
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氯，排入空气（`chlorine`）
 
@@ -413,6 +485,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chlorine`
 - 来源：`epa-3051a-2007`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_chlorine)
+  - 上限：max(H_chlorine)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 chlorine
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：生物性质前处理与分析（`bio`）
 
@@ -434,6 +514,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bio_power`
 - 来源：`fda-bam3-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_bio_power)
+  - 上限：max(H_bio_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 bio_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电热实验室蒸汽高压灭菌器（`autoclave_draw`）
 
@@ -449,6 +537,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_autoclave_draw`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_autoclave_draw)
+  - 上限：max(H_autoclave_draw)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 autoclave_draw
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 脱水平板计数琼脂培养基，商品M124配方（`plate_agar`）
 
@@ -479,6 +575,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_buffer_water`
 - 来源：`fda-bam3-2026`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_buffer_water)
+  - 上限：max(H_buffer_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 buffer_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 无菌聚苯乙烯培养皿（`petri_dish`）
 
@@ -509,6 +613,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bio_di_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_bio_di_water)
+  - 上限：max(H_bio_di_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 bio_di_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 次氯酸钠溶液，质量分数5%（`hypochlorite`）
 
@@ -543,6 +655,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bio_plate_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_bio_plate_waste)
+  - 上限：max(H_bio_plate_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 bio_plate_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废含次氯酸钠接种仪清洗液（`hypo_rinsate`）
 
@@ -558,6 +678,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hypo_rinsate`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hypo_rinsate)
+  - 上限：max(H_hypo_rinsate)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 hypo_rinsate
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：废物处理与有限结算（`settle`）
 
@@ -579,6 +707,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acid_neutralization`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_acid_neutralization)
+  - 上限：max(H_acid_neutralization)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 acid_neutralization
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 接种琼脂聚苯乙烯培养皿废物的场外饱和蒸汽灭菌服务（`plate_sterilization`）
 
@@ -594,6 +730,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_plate_sterilization`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_plate_sterilization)
+  - 上限：max(H_plate_sterilization)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 plate_sterilization
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -655,6 +799,7 @@ sync_with: pcr.en-US.md
 | `calc_stock` | 具体耗材与样品保管 | 同一兼容总量/组分基准上，实物期初+收货=领用+不可逆未用损失+退回/转移+期末；制造记账单独追踪。样品接收=转移分样+退回+非废物归档+新丢弃+明确未解决去向；不得把全部保留样品等同废物。 | 批次/等级; 领用/损失; 组分比例; 期初历史; 保管; 原始 Q | 核对的实物与制造台账并含明确去向缺口 | ghg-product-2011 |
 | `calc_custody` | 废物与处理 | 分别执行 a_events 三项期初/新生成/转移/完成平衡。仅展开已完成兼容处理投入 K/S；一次替换匹配预测；保留待结算范围与原始生成 Q。 | 场内期初; 在途期初; 运营者期初; G; D; H; K; 其他移动; S; 事件版本; 原始 Q | 实际完成量及待处理保管状态 | ghg-product-2011 |
 | `calc_result` | 一项合格服务 | 按 a_expand 先分配，仅以 q_native/S 展开可展开原生投入，加直接/结转向量，再按原始 Q 归一化一次；有限内部事件链接实际资源，不是交换。 | 批组数量; S; 原生可展开状态; 直接/结转向量; 原始 Q; 事件版本 | 一项服务清单并披露不完整范围 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

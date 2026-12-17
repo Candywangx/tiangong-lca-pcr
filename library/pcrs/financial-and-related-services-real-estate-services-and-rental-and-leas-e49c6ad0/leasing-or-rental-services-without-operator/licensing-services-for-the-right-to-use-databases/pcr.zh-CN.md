@@ -97,7 +97,7 @@ sync_with: pcr.en-US.md
 
 用于实际数据获取、扫描、清洗、去重、核验、模式与元数据制作及整理。工时用于识别活动，人体代谢不作为交换。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：记录采集 kWh与互斥电表范围；仅转换一次 E_MJ=3.6×E_kWh。展开前使用来源 route_id及第一级原生份额：original_vintage→B_v→实际许可受益方；current_duty→指定义务批次及 Q；other→自身台账。核对供应商重叠；仅对已核实 仅IT设备范围加冷却开销，包含失败闲置预留并保留未来未入账历史。
 - 数值来源模式：`calculated_value`
@@ -107,6 +107,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_content_electricity`
 - 来源：`gsf-sci-1-1-0`; `un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_content_electricity)
+  - 上限：max(H_content_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 content_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 获许可的事实数据库编纂组件 (`source_content_right`)
 
@@ -155,7 +163,7 @@ sync_with: pcr.en-US.md
 
 实际权利核对、许可内容快照或导出制作、授权管理、校验和验证及合同包含的更新和支持。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：记录采集 kWh与互斥电表范围；仅转换一次 E_MJ=3.6×E_kWh。展开前使用来源 route_id及第一级原生份额：original_vintage→B_v→实际许可受益方；current_duty→指定义务批次及 Q；other→自身台账。核对供应商重叠；仅对已核实 仅IT设备范围加冷却开销，包含失败闲置预留并保留未来未入账历史。
 - 数值来源模式：`calculated_value`
@@ -165,6 +173,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_grant_electricity`
 - 来源：`gsf-sci-1-1-0`; `un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_grant_electricity)
+  - 上限：max(H_grant_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 grant_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -197,6 +213,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_license_output`
 - 来源：`un-cpc3-2025`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -216,7 +240,7 @@ sync_with: pcr.en-US.md
 
 自有或共用硬件能耗、冷却及支持设施，限未包含在内容和许可电表或供应商清单中的部分；包括备份、冗余、失败与闲置预留。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：记录采集 kWh与互斥电表范围；仅转换一次 E_MJ=3.6×E_kWh。展开前使用来源 route_id及第一级原生份额：original_vintage→B_v→实际许可受益方；current_duty→指定义务批次及 Q；other→自身台账。核对供应商重叠；仅对已核实 仅IT设备范围加冷却开销，包含失败闲置预留并保留未来未入账历史。
 - 数值来源模式：`calculated_value`
@@ -226,6 +250,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_infra_electricity`
 - 来源：`gsf-sci-1-1-0`; `un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_infra_electricity)
+  - 上限：max(H_infra_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 infra_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 机架式数据库服务器 (`server_asset`)
 
@@ -256,6 +288,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cloud_storage`
 - 来源：`gsf-sci-1-1-0`; `un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cloud_storage)
+  - 上限：max(H_cloud_storage)
+  - 单位：GB-day
+  - 基准：每参考流，按 qa_matched_records 独立核对 cloud_storage
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 蒸发冷却用自来水 (`cooling_water`)
 
@@ -271,6 +311,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cooling_water`
 - 来源：`gsf-sci-1-1-0`; `un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷制冷剂 (`r134a_input`)
 
@@ -286,6 +334,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_r134a_input`
 - 来源：`gsf-sci-1-1-0`; `un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_input)
+  - 上限：max(H_r134a_input)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_input
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -317,6 +373,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_r134a_waste`
 - 来源：`un-cpc3-2025`; `gsf-sci-1-1-0`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_waste)
+  - 上限：max(H_r134a_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 报废机架式数据库服务器 (`server_waste`)
 
@@ -332,6 +396,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_server_waste`
 - 来源：`gsf-sci-1-1-0`; `un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_server_waste)
+  - 上限：max(H_server_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 server_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -349,6 +421,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_r134a_air`
 - 来源：`gsf-sci-1-1-0`; `un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_air)
+  - 上限：max(H_r134a_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：有条件的实体载体与交付 (`media`)
 
@@ -400,6 +480,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_box`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_box)
+  - 上限：max(H_box)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 box
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 轻型货运厢式车运输服务 (`delivery_vkm`)
 
@@ -446,6 +534,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_usb_waste`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_usb_waste)
+  - 上限：max(H_usb_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 usb_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -471,6 +567,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_usb_treatment`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_usb_treatment)
+  - 上限：max(H_usb_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 usb_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 机架式数据库服务器的人工去污及拆解服务 (`server_treatment`)
 
@@ -486,6 +590,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_server_treatment`
 - 来源：`un-cpc3-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_server_treatment)
+  - 上限：max(H_server_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 server_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -557,6 +669,7 @@ sync_with: pcr.en-US.md
 | `c_reservations` | 硬件及支持能耗 | 对阶段 p，d_jp=预留资源_j(t) 对时间积分；K_p=可用资源(t) 对时间积分。全部预留加闲置未分配容量核对至 K_p，不得重叠预留。硬件份额与运行能耗份额有别，并使用有因果兼容性的驱动单位。无实测映射不得将原生 GB-day 存储转为服务器小时。 | 预留遥测；阶段配置；可用容量；全部受益方 | 守恒阶段份额及剩余历史 | `gsf-sci-1-1-0` |
 | `c_stock` | 库存及制冷剂 | 库存充注物理台账区分继承数量、外购新料、内部领用未用退库回收退库、保留库存充注、完整外部转出、确认物种空气排放及不可逆废料。核对 r134a_air两等式，内部转移抵消。上游原始向量=此前已入账+本期新入账+保留未入账，其中新料获取向量进入相应来源批次。仅将应归属未入账消耗损失入账一次；空气及废物不另产生制造入账。未解释差额保留缺口。一般库存期初+收货=领用+未用损失+期末；匹配范围水平衡取水=排水+蒸发+储量变化。 | 来源批次；外购继承库存充注；全部转移；此前结转新增向量；确认空气排放；外部废物；保留余额；路径Q | 闭合原生库存回路及守恒上游向量，独立排放废物 | `un-cpc3-2025`; `gsf-sci-1-1-0` |
 | `c_fate` | 废物批次 | 期初暂存+产生=发运+期末暂存；指定阶段运营方期初保管+接收=阶段完成+待处理+有记录转移。阶段完成分离部分在终端证据前仍为下游待办。保留至义务终点的全部合同未来事件。每一匹配事件实际向量替代情景一次，或差额=V_actual-V_scenario；其他未来情景向量及原始 Q不变。路线不完整保留缺口，不采用寿命容量分摊。 | 义务起止；事件编号；阶段及终端节点；来源责任Q；R_s；匹配实际情景；唯一差额；未来剩余事件 | 全期限实际待定情景事件清单及唯一结算 | `un-cpc3-2025` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

@@ -98,7 +98,7 @@ Mandatory original cohort-native amount, formula and guard instruction for row c
 
 Mandatory native accounting linkage for this row: `calc_pool`, `calc_energy`, `calc_expand`, `calc_total`. The per-reference display below does not replace this linkage or any of its conditions. The finite measurement check establishes display-denominator consistency only; it does not automatically validate complex formulas, conditions, original data or methodology.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Reference-flow display a_display = a_cohort/Q; a_cohort is this row's eligible unexpanded native cohort input quantity before supplier expansion, determined by its mandatory native instructions. a_display is a derived display only and must never re-enter as a native quantity or be divided by Q again; carried and prior-posted vectors do not create a new physical input.
 - Value mode: Foreground record (`foreground_record`)
@@ -108,6 +108,14 @@ Mandatory native accounting linkage for this row: `calc_pool`, `calc_energy`, `c
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_capture_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_capture_electricity)
+  - Upper: max(H_capture_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for capture_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Document microfilm camera (`camera_asset`)
 
@@ -146,6 +154,14 @@ Mandatory native accounting linkage for this row: `calc_pool`, `calc_expand`, `c
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outsourced_microfilming`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_outsourced_microfilming)
+  - Upper: max(H_outsourced_microfilming)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for outsourced_microfilming
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Unexposed polyester-base silver-gelatin microfilm (`film_stock`)
 
@@ -167,6 +183,14 @@ Current consumed-portion accounting for this row: execute complete calc_stock th
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_film_stock`
 - Sources: `ghg-product-2011`; `nara-microfilm-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_film_stock)
+  - Upper: max(H_film_stock)
+  - Unit: m
+  - Basis: Per reference flow, independently screened by qa_matched_records for film_stock
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -196,6 +220,14 @@ Mandatory native accounting linkage for this row: `calc_custody`, `calc_total`. 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_film_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_film_waste)
+  - Upper: max(H_film_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for film_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -213,7 +245,7 @@ Mandatory original cohort-native amount, formula and guard instruction for row w
 
 Mandatory native accounting linkage for this row: `calc_pool`, `calc_energy`, `calc_expand`, `calc_total`. The per-reference display below does not replace this linkage or any of its conditions. The finite measurement check establishes display-denominator consistency only; it does not automatically validate complex formulas, conditions, original data or methodology.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Reference-flow display a_display = a_cohort/Q; a_cohort is this row's eligible unexpanded native cohort input quantity before supplier expansion, determined by its mandatory native instructions. a_display is a derived display only and must never re-enter as a native quantity or be divided by Q again; carried and prior-posted vectors do not create a new physical input.
 - Value mode: Foreground record (`foreground_record`)
@@ -223,6 +255,14 @@ Mandatory native accounting linkage for this row: `calc_pool`, `calc_energy`, `c
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wet_electricity)
+  - Upper: max(H_wet_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for wet_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Roll microfilm wet processor (`processor_asset`)
 
@@ -263,6 +303,14 @@ Current consumed-portion accounting for this row: execute complete calc_stock th
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_developer`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_developer)
+  - Upper: max(H_developer)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for developer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aqueous ammonium-thiosulfate photographic fixer (`fixer`)
 
@@ -284,6 +332,14 @@ Current consumed-portion accounting for this row: execute complete calc_stock th
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fixer`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fixer)
+  - Upper: max(H_fixer)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fixer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Glacial acetic acid (`stop_acid`)
 
@@ -305,6 +361,14 @@ Current consumed-portion accounting for this row: execute complete calc_stock th
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stop_acid`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_stop_acid)
+  - Upper: max(H_stop_acid)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for stop_acid
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Potable mains water (`wash_water`)
 
@@ -326,6 +390,14 @@ Current consumed-portion accounting for this row: execute complete calc_stock th
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wash_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wash_water)
+  - Upper: max(H_wash_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for wash_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -355,6 +427,14 @@ Mandatory native accounting linkage for this row: `calc_custody`, `calc_total`. 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_developer_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_developer_waste)
+  - Upper: max(H_developer_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for developer_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Silver-bearing spent aqueous ammonium-thiosulfate fixer (`fixer_waste`)
 
@@ -374,6 +454,14 @@ Mandatory native accounting linkage for this row: `calc_custody`, `calc_total`. 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fixer_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fixer_waste)
+  - Upper: max(H_fixer_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fixer_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Silver-bearing photographic wash wastewater (`wash_waste`)
 
@@ -393,6 +481,14 @@ Mandatory native accounting linkage for this row: `calc_custody`, `calc_total`. 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wash_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wash_waste)
+  - Upper: max(H_wash_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wash_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -414,6 +510,14 @@ Mandatory native accounting linkage for this row: `calc_species`, `calc_total`. 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_silver_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_silver_water)
+  - Upper: max(H_silver_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for silver_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Quality control, delivery and finite follow-up (`delivery`)
 
@@ -429,7 +533,7 @@ Mandatory original cohort-native amount, formula and guard instruction for row d
 
 Mandatory native accounting linkage for this row: `calc_pool`, `calc_energy`, `calc_expand`, `calc_total`. The per-reference display below does not replace this linkage or any of its conditions. The finite measurement check establishes display-denominator consistency only; it does not automatically validate complex formulas, conditions, original data or methodology.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Reference-flow display a_display = a_cohort/Q; a_cohort is this row's eligible unexpanded native cohort input quantity before supplier expansion, determined by its mandatory native instructions. a_display is a derived display only and must never re-enter as a native quantity or be divided by Q again; carried and prior-posted vectors do not create a new physical input.
 - Value mode: Foreground record (`foreground_record`)
@@ -439,6 +543,14 @@ Mandatory native accounting linkage for this row: `calc_pool`, `calc_energy`, `c
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_delivery_electricity)
+  - Upper: max(H_delivery_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for delivery_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop workstation (`workstation_asset`)
 
@@ -517,6 +629,14 @@ Current consumed-portion accounting for this row: execute complete calc_stock th
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reel`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_reel)
+  - Upper: max(H_reel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for reel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Corrugated cardboard microfilm shipping box (`box`)
 
@@ -538,6 +658,14 @@ Current consumed-portion accounting for this row: execute complete calc_stock th
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_box`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_box)
+  - Upper: max(H_box)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for box
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -565,6 +693,14 @@ Mandatory native accounting linkage for this row: `calc_total`. The per-referenc
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_accepted_output`
 - Sources: `un-cpc-2025`; `ghg-product-2011`; `nara-microfilm-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -594,6 +730,14 @@ Mandatory native accounting linkage for this row: `calc_expand`, `calc_total`. T
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fixer_recovery`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_fixer_recovery)
+  - Upper: max(H_fixer_recovery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for fixer_recovery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -694,6 +838,7 @@ The amount-field expression a_display=a_cohort/Q is a derived display after nati
 | calc_expand | eligible upstream product/service input rows only | U_j=(q_native_j/S_j)*E_supplier_j; finite positive compatible S_j and documented process/supplier boundaries required. Native q is cohort quantity before Q division. Carry V directly; outputs/direct elementary flows/previously posted movements zero calls. | q_native_j; S_j; E_supplier_j; process and supplier boundaries | U_j cohort environmental vector | `ghg-product-2011` |
 | calc_total | accepted_output | E_reference=(sum(U_j)+E_direct_A+E_carried_A+E_prior_A)/Q. Add each this-cohort original historical posting once without new supplier call; other cohorts history is conserved but excluded. Q is original finite positive accepted commission count. Unverified necessary scope blocks a complete total. | U_j; E_direct_A; E_carried_A; E_prior_A; Q | environmental vector per 1 accepted commission | `ghg-product-2011` |
 | calc_species | silver_water | m_silver_kg=c_silver_mg_per_L*V_water_L/1000000 only on matched measured species/sample and discharge compartment. Validate concentration/volume finite nonnegative and detection uncertainty. Use no CO2 formula, no inferred missing fate, no supplier re-expansion. | silver concentration and detection limit; actual discharged volume; species and compartment; sample time; supplier inclusion | direct kg silver to declared fresh-water compartment | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Synthetic accounting examples
 

@@ -92,7 +92,7 @@ sync_with: pcr.en-US.md
 
 计量收件、扫描、编辑、校样、内部更正及约定交付保留任务的全部可归属用电时段；将 kWh 换算为 MJ。共用场地负荷须有拆分或分配证据。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：计量收件、扫描、编辑、校样、内部更正及约定交付保留任务的全部可归属用电时段；将 kWh 换算为 MJ。共用场地负荷须有拆分或分配证据。
 - 数值来源模式：计算值（`calculated_value`）
@@ -102,6 +102,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_work_power`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_work_electricity)
+  - 上限：max(H_work_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 work_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 带显示器的台式计算机 (`workstation`)
 
@@ -119,6 +127,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_workstation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_workstation)
+  - 上限：max(H_workstation)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 workstation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 平板照片扫描仪 (`scanner`)
 
@@ -151,6 +167,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_external_compute`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_external_compute)
+  - 上限：max(H_external_compute)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 external_compute
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 照片修复及修饰服务 (`restoration_service`)
 
@@ -166,6 +190,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_subcontract`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_restoration_service)
+  - 上限：max(H_restoration_service)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 restoration_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -189,6 +221,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -214,6 +254,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_deionized_water)
+  - 上限：max(H_deionized_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 deionized_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 乙醇 (`ethanol`)
 
@@ -284,6 +332,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_print_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_printed_waste)
+  - 上限：max(H_printed_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 printed_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含乙醇液态溶剂废物 (`solvent_waste`)
 
@@ -299,6 +355,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solvent_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_solvent_waste)
+  - 上限：max(H_solvent_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 solvent_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -337,6 +401,14 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_distillation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_solvent_distillation)
+  - 上限：max(H_solvent_distillation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 solvent_distillation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -391,6 +463,7 @@ sync_with: pcr.en-US.md
 | expand_once | 所有清单行 | 先分配群组原生量。仅符合条件未展开上游产品或服务输入按兼容供应方调用一次：E_new_j=(q_native_j/S_j)*E_supplier_j，要求 S_j 有限正，流属性及单位及实际包含范围相同。q_native_j 须有限非负；供应、直接及先前向量须带符号有限且分量单位不变。直接基本流及废物产生输出不调用供应方。结转 D_V 及报告群组已入账向量 E_prior 直接各加一次；保留其他受益者已结算历史，不复制到报告群组。E_cohort=sum(E_new_j)+E_direct+sum(D_V)+E_prior；result=E_cohort/Q_original。原 Q 须有限正；不得先将数量行除 Q 再在此重复除。供应 S 不是结转 V。缺兼容供应方或历史时完整结果不可得。参考产出始终一。 | q_native_j; S_j; E_supplier_j; E_direct; D_V; E_prior; Q_original | 群组向量及一次归一化结果 | ghg-product-2011 |
 | finite_event | 所有清单行 | 将每个有限内部事件关联原群组 ID 及 Q、截止日期、实际执行过程及资源协议。待履行范围须版本化，不得声称完成。以唯一结算键将实际增量完成匹配剩余预测；一次替换匹配范围或入账版本差量，同范围不得保留预测并另加实际。内部任务用电、已有硬件、网络及托管须有实际存在、包含及历史证据；缺失资源归属保持缺口。处理及有限支持义务是事件义务，不能类推为持久寿命份额例外。 | 事件 ID; 原群组 ID 及 Q; 截止日期; 实际任务资源; 待履行范围; 预测版本; 匹配实际增量; 结算键 | 一次结算实际及明确待履行范围 | ghg-product-2011 |
 | power_conversion | work_electricity | MJ = 3.6*kWh；采用实测功率时间法时 kWh=sum(W*h)/1000。供应展开前分配群组原始 MJ；无用电默认强度。 | kWh; W; h; 实测时段; 原群组 ID 及 Q | 群组原生 MJ | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

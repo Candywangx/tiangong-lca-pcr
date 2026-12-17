@@ -118,6 +118,14 @@ Meter the actual prepare circuit, including startup, calibration, failed tests a
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prepare_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_prepare_electricity)
+  - Upper: max(H_prepare_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for prepare_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Metallographic specimen cutting saw (`saw`)
 
@@ -156,6 +164,14 @@ Only when acquired specifically for this service and upstream manufacture remain
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_coupon`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steel_coupon)
+  - Upper: max(H_steel_coupon)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for steel_coupon
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### PMMA test coupon (`pmma_coupon`)
 
@@ -175,6 +191,14 @@ Only when acquired specifically for this service and upstream manufacture remain
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pmma_coupon`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pmma_coupon)
+  - Upper: max(H_pmma_coupon)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pmma_coupon
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cotton fabric test specimen (`cotton_specimen`)
 
@@ -194,6 +218,14 @@ Only when acquired specifically for this service and upstream manufacture remain
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cotton_specimen`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cotton_specimen)
+  - Upper: max(H_cotton_specimen)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cotton_specimen
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Pine-wood test specimen (`pine_specimen`)
 
@@ -213,6 +245,14 @@ Only when acquired specifically for this service and upstream manufacture remain
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pine_specimen`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pine_specimen)
+  - Upper: max(H_pine_specimen)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pine_specimen
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Soda-lime glass test specimen (`glass_specimen`)
 
@@ -232,6 +272,14 @@ Only when acquired specifically for this service and upstream manufacture remain
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glass_specimen`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_glass_specimen)
+  - Upper: max(H_glass_specimen)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for glass_specimen
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Concrete test specimen (`concrete_specimen`)
 
@@ -251,6 +299,14 @@ Only when acquired specifically for this service and upstream manufacture remain
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concrete_specimen`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_concrete_specimen)
+  - Upper: max(H_concrete_specimen)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for concrete_specimen
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Silicon-carbide abrasive paper (`sic_paper`)
 
@@ -270,6 +326,14 @@ Conditional actual preparation or thermal material; no universal recipe. Include
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sic_paper`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sic_paper)
+  - Upper: max(H_sic_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sic_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Ethanol cleaning solvent (`ethanol`)
 
@@ -289,6 +353,14 @@ Conditional actual preparation or thermal material; no universal recipe. Include
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ethanol`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ethanol)
+  - Upper: max(H_ethanol)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ethanol
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Distilled water (`distilled_water`)
 
@@ -308,6 +380,14 @@ Conditional actual preparation or thermal material; no universal recipe. Include
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distilled_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_distilled_water)
+  - Upper: max(H_distilled_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for distilled_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -333,6 +413,14 @@ Only ethanol actually emitted to the declared air compartment; no supplier call.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ethanol_air`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ethanol_air)
+  - Upper: max(H_ethanol_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ethanol_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Mechanical-property testing (`mechanical`)
 
@@ -358,6 +446,14 @@ Meter the actual mechanical circuit, including startup, calibration, failed test
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_mechanical_electricity)
+  - Upper: max(H_mechanical_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for mechanical_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Universal testing machine with configured grips and extensometer (`load_frame`)
 
@@ -461,6 +557,14 @@ Meter the actual electrical circuit, including startup, calibration, failed test
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrical_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_electrical_electricity)
+  - Upper: max(H_electrical_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for electrical_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Four-terminal electrical resistance measurement instrument (`conductivity_meter`)
 
@@ -507,6 +611,14 @@ Meter the actual thermal circuit, including startup, calibration, failed tests a
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_thermal_electricity)
+  - Upper: max(H_thermal_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for thermal_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electric high-temperature test furnace (`furnace`)
 
@@ -545,6 +657,14 @@ Conditional actual preparation or thermal material; no universal recipe. Include
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_argon`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_argon)
+  - Upper: max(H_argon)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for argon
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Liquid nitrogen (`liquid_nitrogen`)
 
@@ -564,6 +684,14 @@ Conditional actual preparation or thermal material; no universal recipe. Include
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liquid_nitrogen`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_liquid_nitrogen)
+  - Upper: max(H_liquid_nitrogen)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for liquid_nitrogen
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -591,6 +719,14 @@ Meter the actual radiometric circuit, including startup, calibration, failed tes
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_radiometric_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_radiometric_electricity)
+  - Upper: max(H_radiometric_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for radiometric_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Shielded gamma-ray spectrometer (`gamma_spectrometer`)
 
@@ -656,6 +792,14 @@ Meter the actual report circuit, including startup, calibration, failed tests an
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_report_electricity`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_report_electricity)
+  - Upper: max(H_report_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for report_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Desktop computer with monitor (`desktop`)
 
@@ -698,6 +842,14 @@ One accepted service reference, including the declared specimen set, test proper
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output`
 - Sources: `un-cpc3-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Waste custody and evidenced treatment (`waste`)
 
@@ -723,6 +875,14 @@ Only if operator evidence confirms dry sorting and cold shearing, excluding melt
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_sort_shear`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steel_sort_shear)
+  - Upper: max(H_steel_sort_shear)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for steel_sort_shear
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -746,6 +906,14 @@ Only measured material newly designated as waste; retained or returned nonwaste 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_coupon_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_steel_coupon_waste)
+  - Upper: max(H_steel_coupon_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for steel_coupon_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### PMMA test coupon newly designated waste (`pmma_coupon_waste`)
 
@@ -765,6 +933,14 @@ Only measured material newly designated as waste; retained or returned nonwaste 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pmma_coupon_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pmma_coupon_waste)
+  - Upper: max(H_pmma_coupon_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pmma_coupon_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cotton fabric test specimen newly designated waste (`cotton_specimen_waste`)
 
@@ -784,6 +960,14 @@ Only measured material newly designated as waste; retained or returned nonwaste 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cotton_specimen_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cotton_specimen_waste)
+  - Upper: max(H_cotton_specimen_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cotton_specimen_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Pine-wood test specimen newly designated waste (`pine_specimen_waste`)
 
@@ -803,6 +987,14 @@ Only measured material newly designated as waste; retained or returned nonwaste 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pine_specimen_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pine_specimen_waste)
+  - Upper: max(H_pine_specimen_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pine_specimen_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Soda-lime glass test specimen newly designated waste (`glass_specimen_waste`)
 
@@ -822,6 +1014,14 @@ Only measured material newly designated as waste; retained or returned nonwaste 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glass_specimen_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_glass_specimen_waste)
+  - Upper: max(H_glass_specimen_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for glass_specimen_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Concrete test specimen newly designated waste (`concrete_specimen_waste`)
 
@@ -841,6 +1041,14 @@ Only measured material newly designated as waste; retained or returned nonwaste 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concrete_specimen_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_concrete_specimen_waste)
+  - Upper: max(H_concrete_specimen_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for concrete_specimen_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent aqueous ethanol cleaning solution (`ethanol_waste`)
 
@@ -860,6 +1068,14 @@ Gross-mixture waste mass with measured ethanol fraction and contaminant identity
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ethanol_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ethanol_waste)
+  - Upper: max(H_ethanol_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for ethanol_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -929,6 +1145,7 @@ Raw collection records retain unnormalized totals for each original cohort. The 
 | waste_custody | steel_coupon_waste, pmma_coupon_waste, cotton_specimen_waste, pine_specimen_waste, glass_specimen_waste, concrete_specimen_waste, ethanol_waste | Separate nonwaste sample custody from newly waste-designated quantity. For each actual waste species/grade and original Q, onsite closing = onsite opening + new generation - dispatch; transit closing = transit opening + dispatch - receipt; operator pending closing = operator opening + receipt - completed treatment. Record actual returns/transfers/losses separately with paired counterparts and known fates. Receipt is not completion. Previously stored waste retains its original generating Q; do not generate opening stock again or redispatch waste already received. Actual treatment is a separate eligible route input. | onsite opening; new generation; dispatch; transit opening; receipt; operator opening; completion; other actual transfers; original Q | three separate physical closing compartments | ghg-product-2011 |
 | treatment_actual | steel_sort_shear | Use evidenced completed compatible carbon-steel input only; divide by matched completed-input S once for supplier expansion and original Q once for reporting. Keep pending/scenario separate and replace its matched version once; actual historical waste retains original generating Q. | completed steel input; compatible completed-input S; operator technology; original generating Q; matched scenario version | actual treatment vector and separately pending scenario | ghg-product-2011 |
 | duty_settlement | report_electricity, desktop | Archive/clarification/retest and treatment follow-up are finite nonexchange event obligations tied to original contract/cohort Q, named performing process, actual resource rows, responsible end, scenario/actual version and settlement key. Internal work uses actual electricity, instrument/computer use and exact other materials; purchased support sessions cannot substitute for internal work. Keep pending/scenario separately; replace matched estimates once or post a versioned delta once. Completion of a contract does not create a generic durable lifetime waste obligation or transfer responsibility to an unbounded future service. | cp_duties; original Q; performing resource rows; actual native quantities; compatible S; carried vectors; pending/scenario match key; finite T | once-only actual duty vector and finite remaining scope | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -111,6 +111,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_design_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_design_electricity)
+  - 上限：max(H_design_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 design_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 移动工作站计算机 （`mobile_workstation`）
 
@@ -141,6 +149,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_engineering_subcontract`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_engineering_subcontract)
+  - 上限：max(H_engineering_subcontract)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 engineering_subcontract
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：现场勘测与验证 （`field`）
 
@@ -162,6 +178,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_field_electricity`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_electricity)
+  - 上限：max(H_field_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 射频频谱分析仪 （`rf_analyser`）
 
@@ -292,6 +316,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_copper_scrap`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_copper_scrap)
+  - 上限：max(H_copper_scrap)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 copper_scrap
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废单模石英光纤电信光缆 （`optical_scrap`）
 
@@ -307,6 +339,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_optical_scrap`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_optical_scrap)
+  - 上限：max(H_optical_scrap)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 optical_scrap
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废 75 欧姆铜导体同轴电缆 （`coaxial_scrap`）
 
@@ -322,6 +362,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_coaxial_scrap`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_coaxial_scrap)
+  - 上限：max(H_coaxial_scrap)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 coaxial_scrap
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废异丙醇水溶液，实测组成 （`ipa_waste`）
 
@@ -337,6 +385,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_ipa_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ipa_waste)
+  - 上限：max(H_ipa_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ipa_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -356,6 +412,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_ipa_air`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ipa_air)
+  - 上限：max(H_ipa_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ipa_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：具体实际废物处理 （`treatment`）
 
@@ -377,6 +441,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cable_separation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cable_separation)
+  - 上限：max(H_cable_separation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cable_separation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废异丙醇水溶液间歇蒸馏处理 （`solvent_distillation`）
 
@@ -392,6 +464,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_solvent_distillation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_solvent_distillation)
+  - 上限：max(H_solvent_distillation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 solvent_distillation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：交付及有限责任台账 （`delivery`）
 
@@ -459,6 +539,7 @@ sync_with: pcr.en-US.md
 | electric_conversion | design_electricity；field_electricity | 实测时间曲线支持时 E_kWh=sum(W_i*h_i)/1000；E_MJ=3.6*E_kWh。已测 kWh 不重复叠加功率时间量。 | 实测 W；h；kWh；分配驱动 | 归一化前 MJ | `ghg-product-2011` |
 | solvent_balance | ipa_supply；ipa_waste；ipa_air | 每个组分 k：期初_k+新增_k+配对回收转入_k=期末未用_k+液态废物_k+有据空气_k+其他有据去向_k+配对转出_k。溶液总量平衡另列；含量将总量换算为组分质量，不能用组分替代处理总量。未知余量是缺口，不是空气。 | 总 kg；含量；实测分区；去向模型；Q | 独立总量及异丙醇/水组分平衡 | `ghg-product-2011` |
 | event_settlement | 有限后续履约及贮存废物处理 | 待履约估计与实际分开。对每个唯一原始事件/批次及版本，实际替换匹配预测量，或仅对该份额记差额=实际减先前；保留未执行余量。不能叠加完整预测和完整实际。即便后期执行，资源仍保留原始产生/服务 Q。 | 事件键；原始 Q；实际原生资源行；待履约量；版本历史 | 原始队列一次结算 | `ghg-product-2011` |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

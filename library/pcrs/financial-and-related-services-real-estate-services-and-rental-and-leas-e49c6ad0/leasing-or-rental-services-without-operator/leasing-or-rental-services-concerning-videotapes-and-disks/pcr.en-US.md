@@ -108,15 +108,23 @@ Original collection and normalization context: per reference flow; native attrib
 
 One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_access_energy`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_access_electricity)
+  - Upper: max(H_access_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for access_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Occupation of serviced retail premises (`rented_premises`)
 
@@ -133,9 +141,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_access_assets`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_rented_premises)
+  - Upper: max(H_rented_premises)
+  - Unit: m2 h
+  - Basis: Per reference flow, independently screened by qa_matched_records for rented_premises
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retail building construction (`retail_building`)
 
@@ -152,7 +168,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_access_assets`
 
@@ -172,7 +188,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_access_assets`
 
@@ -196,7 +212,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_access`
 
@@ -222,7 +238,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_medium`
 
@@ -242,7 +258,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_medium`
 
@@ -262,7 +278,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_medium`
 
@@ -282,7 +298,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_medium`
 
@@ -302,7 +318,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_medium`
 
@@ -322,7 +338,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_medium`
 
@@ -342,7 +358,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_medium`
 
@@ -362,7 +378,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_medium`
 
@@ -381,9 +397,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_medium`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_purchased_subhire)
+  - Upper: max(H_purchased_subhire)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for purchased_subhire
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Circulation and care (`p_circulation`)
 
@@ -407,7 +431,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_circulation`
 
@@ -426,9 +450,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_circulation`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_clean_water)
+  - Upper: max(H_clean_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for clean_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Isopropanol (`clean_isopropanol`)
 
@@ -445,9 +477,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_circulation`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_clean_isopropanol)
+  - Upper: max(H_clean_isopropanol)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for clean_isopropanol
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Specialist VHS videotape cleaning service (`specialist_tape_care`)
 
@@ -465,10 +505,18 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_circulation`
 - Sources: `loc-av-care`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_specialist_tape_care)
+  - Upper: max(H_specialist_tape_care)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for specialist_tape_care
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Road freight transport of video and game media (`loaded_freight`)
 
@@ -485,7 +533,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_circulation`
 
@@ -504,7 +552,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_circulation`
 
@@ -527,7 +575,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_circulation`
 
@@ -546,15 +594,23 @@ Original collection and normalization context: per reference flow; native attrib
 
 One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_digital_energy`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_digital_electricity)
+  - Upper: max(H_digital_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for digital_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Rack server manufacture (`server_asset`)
 
@@ -572,7 +628,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_digital_assets`
 
@@ -591,10 +647,18 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_digital`
 - Sources: `gsf-sci-110`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hosting_reserved)
+  - Upper: max(H_hosting_reserved)
+  - Unit: vCPU h
+  - Basis: Per reference flow, independently screened by qa_matched_records for hosting_reserved
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Reserved digital storage hosting service (`storage_reserved`)
 
@@ -611,7 +675,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_digital`
 - Sources: `gsf-sci-110`
@@ -631,7 +695,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_digital`
 - Sources: `gsf-sci-110`
@@ -651,15 +715,23 @@ Original collection and normalization context: per reference flow; native attrib
 
 One exact exchange conditional on actual occurrence; missing identity or occurrence evidence remains explicit.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Derived native exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use_energy`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_use_electricity)
+  - Upper: max(H_use_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for use_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### LCD television manufacture (`tv_asset`)
 
@@ -677,7 +749,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use_assets`
 
@@ -697,7 +769,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use_assets`
 
@@ -717,7 +789,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use_assets`
 
@@ -737,7 +809,7 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use_assets`
 
@@ -756,9 +828,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use_travel`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_participant_travel)
+  - Upper: max(H_participant_travel)
+  - Unit: passenger km
+  - Basis: Per reference flow, independently screened by qa_matched_records for participant_travel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Retirement and treatment custody (`p_retirement`)
 
@@ -781,9 +861,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_retirement`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_optical)
+  - Upper: max(H_treat_optical)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_optical
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Controlled incineration of VHS cassette waste (`treat_tape`)
 
@@ -800,9 +888,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_retirement`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_tape)
+  - Upper: max(H_treat_tape)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_tape
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Dismantling and recycling of ROM game cartridges (`treat_cartridge`)
 
@@ -819,9 +915,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_retirement`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_cartridge)
+  - Upper: max(H_treat_cartridge)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_cartridge
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mechanical recycling of polypropylene disc cases (`treat_case`)
 
@@ -838,9 +942,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_retirement`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_case)
+  - Upper: max(H_treat_case)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_case
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Distillation recovery of isopropanol cleaning residue (`treat_solvent`)
 
@@ -857,9 +969,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_retirement`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_solvent)
+  - Upper: max(H_treat_solvent)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_solvent
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Biological treatment of aqueous disc-cleaning wastewater (`treat_water`)
 
@@ -876,9 +996,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_retirement`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treat_water)
+  - Upper: max(H_treat_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treat_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -899,9 +1027,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_retirement`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_optical)
+  - Upper: max(H_waste_optical)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_optical
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired VHS video cassette (`waste_tape`)
 
@@ -918,9 +1054,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_retirement`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_tape)
+  - Upper: max(H_waste_tape)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_tape
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired ROM game cartridge (`waste_cartridge`)
 
@@ -937,9 +1081,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_retirement`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_cartridge)
+  - Upper: max(H_waste_cartridge)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_cartridge
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded polypropylene disc case (`waste_case`)
 
@@ -956,9 +1108,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_retirement`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_case)
+  - Upper: max(H_waste_case)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_case
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Collected isopropanol cleaning residue (`waste_solvent`)
 
@@ -975,9 +1135,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_retirement`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_solvent)
+  - Upper: max(H_waste_solvent)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_solvent
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Collected aqueous disc-cleaning wastewater (`wastewater`)
 
@@ -994,9 +1162,17 @@ One exact exchange conditional on actual occurrence; missing identity or occurre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_retirement`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastewater)
+  - Upper: max(H_wastewater)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -1052,6 +1228,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | waste_custody | All waste output cards | Use measured waste dispatch W_out as primary custody quantity; reconcile W_gen+W_open=W_out+W_close+other evidenced transfers without adjusting W_out twice. Treatment T_done is separately evidenced and may differ from dispatch. The cards below are conditional authored candidate technologies, not verified available routes: match actual medium composition, moisture, acceptance, recovery cut and supplier residues. One owner expands treatment once; supplier-contained electricity, recycling residues and final disposal are not added again. Uncovered residuals require specific added cards and fate evidence. Pending T is an explicit gap or tagged scenario, replaced upon actual evidence. No automatic recycling credit, assumed incineration or default landfill. Loss of a copy is not proof of air emission or known disposal. | W_gen; W_open; W_out; W_close; other transfers; T_done; cp_retirement | W ledger |  |
 | obligation_basis | treat_optical, treat_tape, treat_cartridge, treat_case | Durable retirement only: Original obligation: B_T=T0*d_T/C_T with original lifetime responsibility capacity; retain all past postings. Remaining obligation: B_T=T_remaining*d_remaining/C_T_remaining only with matching remaining basis. Finite nonnegative drivers across all beneficiaries/idle, positive capacity and original>=past+current postings are required; phase changes conserve history. Actual treatment or maintenance replaces the same-cohort scenario or posts versioned delta; never dump future T on current Q. Current cleaning residue/wastewater and their recurring operational scenarios use operational_treatment, never this capacity allocation. | original or remaining T; matching original or remaining responsibility capacity; past postings; target driver; actual/scenario cohort ID; cp_retirement | B_T |  |
 | operational_treatment | treat_solvent, treat_water | Operational cleaning treatment follows operational_treatment, not capital_phase or durable lifetime capacity. For each generating activity/lot g retain generation period and matching reference Q_g, attribution state, treatment already posted and scenario version. An already-attributed current operational amount uses native B_g=T_done,g directly; a genuinely shared treatment pool uses its complete compatible causal denominator once, then bypasses another share. Current-period Q includes only that period's generation responsibility. Earlier-period stored waste remains linked to its originating activity and Q_g: actual treatment replaces its previous scenario through a versioned native/vector delta in the original generation study or a separately disclosed prior-period correction, never an added burden divided by current Q. If no prior treatment was posted, disclose the missing original obligation and revise that original cohort; dispatch in the current period cannot transfer responsibility. A prospective recurring cleaning scenario uses its matching projected generating activity and Q_g; it cannot borrow media/case lifetime C_T. Keep physically untreated balances as pending; missing treatment evidence does not prove completion. | T_done by generating lot; generation period; Q_g; attribution state; shared-pool drivers; prior amount/vector postings; scenario segments; cp_retirement | B_g and versioned correction |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -105,16 +105,24 @@ Original collection and normalization context: per reference flow
 
 Metered office/equipment electricity after disjoint attribution; exclude supplier-contained electricity. Use native B from native_posting and B/Q once via normalize_service.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_management_power)
+  - Upper: max(H_management_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for management_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Office capacity (`office_capacity`)
 
@@ -131,10 +139,18 @@ Actual occupied/reserved office capacity service with original supplier basis; s
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_capacity)
+  - Upper: max(H_office_capacity)
+  - Unit: m2 h
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_capacity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Laptop capacity (`laptop_capacity`)
 
@@ -151,7 +167,7 @@ Capital item fraction from original manufacture and end-of-life vector, conservi
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
@@ -171,10 +187,18 @@ Actual reservation integral, including attributed idle reserved capacity; one co
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud_compute)
+  - Upper: max(H_cloud_compute)
+  - Unit: vCPU h
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud_compute
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cloud storage (`cloud_storage`)
 
@@ -191,7 +215,7 @@ Actual bytes over calendar billing interval divided by 10^9; GiB=2^30 bytes. Use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
@@ -211,7 +235,7 @@ Actual attributable staff/necessary participant bus journeys; vehicle km require
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
@@ -231,10 +255,18 @@ Consumed paper mass including failed/reprinted administration; opening lot prior
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_paper)
+  - Upper: max(H_office_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -259,10 +291,18 @@ Original collection and normalization context: per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_service
 - Sources: un-cpc3-2025
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -281,10 +321,18 @@ Measured attributable dispatched paper waste; generation and temporary stock rec
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_management
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_paper)
+  - Upper: max(H_waste_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -303,16 +351,24 @@ Original collection and normalization context: per reference flow
 
 Metered actual provider-operated common lighting/pump electricity; separate tenant meters and cleaning-supplier electricity already included in purchased service. Use native B from native_posting and B/Q once via normalize_service.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_physical
 - Sources: rics-wlc-2024
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_common_power)
+  - Upper: max(H_common_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for common_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Common water (`common_water`)
 
@@ -329,10 +385,18 @@ Actual supplied common-operation water, excluding tenant independent use and wat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_physical
 - Sources: rics-wlc-2024
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_common_water)
+  - Upper: max(H_common_water)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for common_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cleaning service (`cleaning_service`)
 
@@ -349,10 +413,18 @@ Completed actual cleaning area times passes; supplier vector must cover specifie
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_physical
 - Sources: rics-wlc-2024
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cleaning_service)
+  - Upper: max(H_cleaning_service)
+  - Unit: m2-pass
+  - Basis: Per reference flow, independently screened by qa_matched_records for cleaning_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Common hall capacity (`common_hall_capacity`)
 
@@ -369,7 +441,7 @@ Conditional apartment/joint-estate physical scope: attributed original structure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_physical
 - Sources: rics-wlc-2024
@@ -389,7 +461,7 @@ Conditional site-operation scope: attributable original road fraction with actua
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_physical
 - Sources: rics-wlc-2024
@@ -409,10 +481,18 @@ Conditional owned/common pump operation: capital fraction and actual maintenance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_physical
 - Sources: rics-wlc-2024
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pump_capacity)
+  - Upper: max(H_pump_capacity)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for pump_capacity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -439,10 +519,18 @@ Measured wastewater dispatch to treatment; not equal to all purchased water, and
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_physical
 - Sources: rics-wlc-2024
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_common_wastewater)
+  - Upper: max(H_common_wastewater)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for common_wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -467,10 +555,18 @@ Actual confirmed recovered waste paper; match waste_paper IDs and provider scope
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_treatment
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_recovery)
+  - Upper: max(H_paper_recovery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_recovery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Wastewater treatment (`wastewater_treatment`)
 
@@ -487,10 +583,18 @@ Actual confirmed wastewater treatment matched to common_wastewater; choose purch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_treatment
 - Sources: ghg-product-2011
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastewater_treatment)
+  - Upper: max(H_wastewater_treatment)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastewater_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -536,6 +640,7 @@ Collection-output contract: Amount rule states the final exchange quantity at th
 | normalize_service | all inventory rows | x=B/Q once for each non-reference native row; supplier-complete purchased product set P and downstream treatment set T are disjoint. I=sum_P x_k*V_k/R_k + sum_T x_t*V_t/R_t + E/Q + H_inherited/Q. R>0 has compatible native units, V is supplier expanded inventory, E directly collected elementary quantities, H_inherited already-expanded vectors not yet divided by Q. Already normalized inherited vectors remain separately tagged and are not divided again. Reference output and waste dispatch are not supplier-expanded; actual treatment only in T. Run residual_assignment before normalization; include assigned failed/idle shares once. Unallocated nonzero residual blocks a complete result even if Q is positive. | B; Q; supplier V/R; direct E; inherited H; cp_treatment | Expanded inventory vector I per service package; unresolved treatment/impact gaps | ghg-product-2011 |
 | future_replacement | all inventory rows | Pending treatment/future asset obligations use separately tagged scenarios until actual records replace the same scenario IDs. Never add actual and scenario for the same obligation, or add lifetime asset burdens to period fractions. | pending ledger; scenario/actual IDs; posting history | Separate actual and prospective inventories | ghg-product-2011,rics-wlc-2024 |
 | residual_assignment | failed, idle and retirement residual accounts | After the first all-beneficiary split, retain failed/idle/retirement residual accounts separately from final delivered-service numerators. For each residual native quantity or inherited vector A, identify the benefiting compatible service pools with evidenced reserved capacity or causal workload w_s. If A is nonzero require complete finite nonnegative w_s and positive sum(w_all); transfer A*w_s/sum(w_all) once into those pools and remove the same amount from the residual account, conserving the original total. Do not exclude other products or incompatible strata, allocate an entire facility to one management output, or allocate by successful output count alone. Zero residual bypasses division. If no justified assignment exists, retain unallocated A and block a complete normalized result. Q=0 pools retain absolute burdens for a documented later cohort or remain unresolved; no zero intensity. Already assigned B or H bypasses this transfer. Asset original fractions are not reposted by residual reassignment. | residual A; complete causal w; service pool and posting IDs; Q | Conserved final B/H and explicit unallocated remainder | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

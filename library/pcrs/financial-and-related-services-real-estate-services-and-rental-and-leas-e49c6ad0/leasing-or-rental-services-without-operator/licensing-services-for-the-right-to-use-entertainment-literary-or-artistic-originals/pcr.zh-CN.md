@@ -103,7 +103,7 @@ sync_with: pcr.en-US.md
 
 仅实际承担的创作或母版准备；分离供应者已覆盖电力.
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则: 原始源E0=创作电表kWh × 3.6，保留于cp_original_vintage；本期归属原生量为sum b×t除Q，t为有记录的实际本期提取，不是完整E0。仅选原生交换或其相容展开向量一次。
 - 数值来源模式: 计算值（`calculated_value`）
@@ -113,6 +113,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_creation_power`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_creation_power)
+  - 上限：max(H_creation_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 creation_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂布不含机械木浆印刷纸 (`manuscript_paper`)
 
@@ -177,6 +185,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_original_paper_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_original_paper_waste)
+  - 上限：max(H_original_paper_waste)
+  - 单位：kg dry
+  - 基准：每参考流，按 qa_matched_records 独立核对 original_paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：商业授权履约 (`grant`)
 
@@ -188,7 +204,7 @@ sync_with: pcr.en-US.md
 
 实际谈判、核验及约定交付；共享基础负荷保留全部受益者.
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则: 实际授权履约原生kWh × 3.6，与原作创作及档案电力分开，受益份额 / Q
 - 数值来源模式: 计算值（`calculated_value`）
@@ -198,6 +214,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_grant_power`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_grant_power)
+  - 上限：max(H_grant_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 grant_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -217,6 +241,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_rights_grant`
 - 来源: `ghg-product-2011`; `un-cpc3-2025`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：保存与可复用档案部件 (`archive`)
 
@@ -228,7 +260,7 @@ sync_with: pcr.en-US.md
 
 仅合同承担的档案或支持；区分当前实际与未来情景.
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则: 实际保存或支持区间原生kWh × 3.6；分别归属当前义务和原群组旧Q结算
 - 数值来源模式: 计算值（`calculated_value`）
@@ -238,6 +270,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_archive_power`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_archive_power)
+  - 上限：max(H_archive_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 archive_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 磁性硬盘驱动器 (`archive_disk`)
 
@@ -253,6 +293,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_archive_disk`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_archive_disk)
+  - 上限：max(H_archive_disk)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 archive_disk
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -272,6 +320,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_archive_disk_waste`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_archive_disk_waste)
+  - 上限：max(H_archive_disk_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 archive_disk_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：分选手稿纸制浆 (`paper_pulp`)
 
@@ -283,7 +339,7 @@ sync_with: pcr.en-US.md
 
 实际制浆批次；不能因已发运就推定用电.
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则: 完成批次电表kWh × 3.6，分配到原生W及原产生Q；展开时原生MJ除匹配供应者参考量
 - 数值来源模式: 计算值（`calculated_value`）
@@ -293,6 +349,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_paper_pulp_power`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_pulp_power)
+  - 上限：max(H_paper_pulp_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_pulp_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 工业过程供给淡水 (`paper_pulp_water`)
 
@@ -308,6 +372,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_paper_pulp_water`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_pulp_water)
+  - 上限：max(H_paper_pulp_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_pulp_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -325,6 +397,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_paper_pulp_feed`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_pulp_feed)
+  - 上限：max(H_paper_pulp_feed)
+  - 单位：kg dry
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_pulp_feed
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -344,6 +424,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_paper_fibre`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_fibre)
+  - 上限：max(H_paper_fibre)
+  - 单位：kg wet
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_fibre
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -361,6 +449,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_paper_effluent`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_effluent)
+  - 上限：max(H_paper_effluent)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_effluent
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：磁盘机械安全销毁 (`disk_destroy`)
 
@@ -372,7 +468,7 @@ sync_with: pcr.en-US.md
 
 仅实际机械销毁用电；分开下游精炼及仅接收批次.
 
-- 选定流: 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流: 电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位: 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则: 已完成破碎批次原始kWh × 3.6；归属实际完成投入Wd及原产生责任，随后仅除匹配历史Q一次
 - 数值来源模式: 计算值（`calculated_value`）
@@ -382,6 +478,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_disk_destroy_power`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_disk_destroy_power)
+  - 上限：max(H_disk_destroy_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 disk_destroy_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -399,6 +503,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_disk_destroy_feed`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_disk_destroy_feed)
+  - 上限：max(H_disk_destroy_feed)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 disk_destroy_feed
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -418,6 +530,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_disk_aluminium`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_disk_aluminium)
+  - 上限：max(H_disk_aluminium)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 disk_aluminium
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -435,6 +555,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_disk_residue`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_disk_residue)
+  - 上限：max(H_disk_residue)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 disk_residue
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -452,6 +580,14 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集计算（`calculated_from_collection`）
 - 采集协议: `cp_disk_pm25`
 - 来源: `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_disk_pm25)
+  - 上限：max(H_disk_pm25)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 disk_pm25
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -507,6 +643,7 @@ sync_with: pcr.en-US.md
 | stock_conservation | manuscript_paper, archive_disk | 期初+增加=使用+不可逆损失+期末；B0+新增负荷=历史H+当前记账+期末携带R。实物损失把未记向量归属产生责任 | 批次数量；B0；H；R；损失；转移历史 | 分别闭合实物及负荷 | ghg-product-2011 |
 | component_phase | archive_disk | cp_archive_disk保留D0[kg]、供应r_kg、n0=D0/r_kg及B0=n0×Vref，并把原生h_D/d_rem及向量H_V/R_V与部件小时容量K0/K_rem分开。前瞻修订K_rem后，实际使用u_j产生d_j=d_rem×u_j/K_rem；n_j=d_j/r_kg；V_j=R_V×u_j/K_rem。展开前要求n_j×固定源绑定Vref=V_j。冻结h_D/H_V；后续d_rem减sum d_j，R_V减sum V_j。保留失败闲置并在退役时归属剩余kg当量及向量。实际废弃质量另测，不等于未分配制造份额。每笔维修作为独立源，仅选原生或展开表示一次。 | cp_archive_disk；D0；r_kg；源绑定Vref；n0；B0；h_D；d_rem；H_V；R_V；K0；K_rem；u_j；维修事件；原Q；表示模式 | 阶段历史及守恒未分配剩余 | ghg-product-2011 |
 | duty_settlement | archive_power, paper_pulp_feed, disk_destroy_feed | 实际完成替换匹配预测，或仅记一次有符号带版本delta=actual−先前情景。保留原群组Q及产生责任。以cp_contract_duties记录完整实际、情景、待完成日程及单次记账；不向运营资源再叠加独立义务摊销或向量。处理资源仅用实际完成W | cp_contract_duties；义务事件；完整期限日程；完成证据；原Q；情景版本；源记账结算ID；差额ID | 实际情景待完成状态及无重复结算 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 闭合计算示例
 

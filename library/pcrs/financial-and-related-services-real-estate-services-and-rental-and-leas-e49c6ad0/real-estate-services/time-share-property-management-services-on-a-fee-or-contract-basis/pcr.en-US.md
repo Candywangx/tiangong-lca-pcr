@@ -96,7 +96,7 @@ Original collection and normalization context: per reference flow; collected per
 
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
@@ -106,6 +106,14 @@ Record only when this specific exchange occurs within the declared responsibilit
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_admin`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_admin_electricity)
+  - Upper: max(H_admin_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for admin_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Office accommodation service, declared exclusive support area (`office_service`)
 
@@ -166,6 +174,14 @@ Record only when this specific exchange occurs within the declared responsibilit
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_admin`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hosting)
+  - Upper: max(H_hosting)
+  - Unit: vCPU h
+  - Basis: Per reference flow, independently screened by qa_matched_records for hosting
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Passenger transport service by intercity rail (`rail_travel`)
 
@@ -206,6 +222,14 @@ Record only when this specific exchange occurs within the declared responsibilit
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_admin`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_submanagement)
+  - Upper: max(H_submanagement)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for submanagement
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated office copy paper (`copy_paper`)
 
@@ -226,6 +250,14 @@ Actual administration paper, including failed/reprinted work and unused damage. 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_admin`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_copy_paper)
+  - Upper: max(H_copy_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for copy_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 #### Outputs
@@ -273,6 +305,14 @@ Record only when this specific exchange occurs within the declared responsibilit
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_admin`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_copy_paper_waste)
+  - Upper: max(H_copy_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for copy_paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Responsibility-assigned property work (`p_physical`)
 
@@ -289,7 +329,7 @@ Original collection and normalization context: per reference flow; collected per
 
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
@@ -299,6 +339,14 @@ Record only when this specific exchange occurs within the declared responsibilit
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_physical_electricity)
+  - Upper: max(H_physical_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for physical_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Contracted interior floor-cleaning service, declared method (`cleaning`)
 
@@ -319,6 +367,14 @@ Record only when this specific exchange occurs within the declared responsibilit
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cleaning)
+  - Upper: max(H_cleaning)
+  - Unit: m2
+  - Basis: Per reference flow, independently screened by qa_matched_records for cleaning
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Potable tap water (`water`)
 
@@ -339,6 +395,14 @@ Record only when this specific exchange occurs within the declared responsibilit
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water)
+  - Upper: max(H_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sodium hypochlorite aqueous solution, declared concentration (`hypochlorite`)
 
@@ -359,6 +423,14 @@ Record only when this specific exchange occurs within the declared responsibilit
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hypochlorite)
+  - Upper: max(H_hypochlorite)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for hypochlorite
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waterborne acrylic interior wall paint (`paint`)
 
@@ -379,6 +451,14 @@ Record only when this specific exchange occurs within the declared responsibilit
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paint)
+  - Upper: max(H_paint)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paint
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Electric refrigerator, declared configuration (`refrigerator`)
 
@@ -443,6 +523,14 @@ Record only when this specific exchange occurs within the declared responsibilit
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastewater)
+  - Upper: max(H_wastewater)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastewater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded 1,1,1,2-tetrafluoroethane, non-emitted refrigerant (`r134a_waste`)
 
@@ -463,6 +551,14 @@ Record when this specific exchange occurs; otherwise retain documented absence.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_waste)
+  - Upper: max(H_r134a_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -511,6 +607,14 @@ Record only when this specific exchange occurs within the declared responsibilit
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_recycling)
+  - Upper: max(H_paper_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Floor-washing wastewater treatment service (`wastewater_treatment`)
 
@@ -531,6 +635,14 @@ Record only when this specific exchange occurs within the declared responsibilit
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wastewater_treatment)
+  - Upper: max(H_wastewater_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wastewater_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded 1,1,1,2-tetrafluoroethane destruction treatment service (`r134a_treatment`)
 
@@ -551,6 +663,14 @@ Record when this specific exchange occurs; otherwise retain documented absence.
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
 - Sources: `ghg-product-2011`; `rics-wlca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_treatment)
+  - Upper: max(H_r134a_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -586,6 +706,7 @@ Collection-output contract: Amount rule states the final exchange quantity at th
 | calc_capital | laptop; office_service; refrigerator | For original quantity A, phase posting B=A*f_p*d_target/D_p. Freeze opening remaining fraction f_p and total remaining capacity D_p together. A new phase uses f_next=f_p−sum(all current-phase posted B)/A and a newly evidenced remaining D_next; historical phases remain posted. Retirement residual subtracts prior plus all current-phase postings. Direct purchased office-service time already in B is not allocated again. | cp_capital; cp_physical; A; f_p; D_p; driver ledger; prior postings | B asset-equivalent; conserved residual | ghg-product-2011; rics-wlca-2024 |
 | calc_refrigerant | r134a_supply; r134a_air; r134a_waste; r134a_treatment | Maintain installed equipment I, unused cylinder stock U and recovered stock S separately, each with lot prior-posting state. Installed: opening_I + new charges + recovered charges + charged-equipment-in = closing_I + recovery-to-S + charged-equipment-out + evidenced air_I + non-emitted waste_I. Cylinder: opening_U + external receipts + stock-in = closing_U + charges-to-I + unused external returns + stock-out + evidenced air_U + non-emitted waste_U. Recovered: opening_S + recovery-from-I + stock-in = closing_S + recovered charges-to-I + stock-out + evidenced air_S + non-emitted waste_S. Internal transfer IDs pair once across source/destination ledgers; external direct charges enter I once and bypass U. B_r134a_supply = new unposted charge + attributable unrecoverable unposted stock loss/discard; gas already posted never receives new supply burden. E_r134a = evidenced air_I + air_U + air_S, attributed once; waste is not air and actual treatment expands once in p_waste. Unexplained residuals stay unverified. Keep remaining unposted stock burden conserved. | cp_physical; cp_waste; installed/cylinder/recovered ledgers; gas waste cohort | B_r134a_supply; E_r134a; B_r134a_waste; B_r134a_treatment | rics-wlca-2024 |
 | calc_normalize | all non-reference inventory rows | Keep native B_i and supplier-expanded inventory I distinct. After disjoint supplier expansions and direct E/inherited H are summed by a_once, divide once by the same positive Q: I_ref=I/Q. Card quantity q_i=B_i/Q for inspection is not an additional normalization of I. Direct elementary q_e=E_e/Q. Missing Q or incompatible R blocks output. Run residual_assignment before normalization; include assigned failed/idle shares once. Unallocated nonzero residual blocks a complete result even if Q is positive. | cp_output; cp_admin; cp_capital; cp_physical; cp_waste; B; V; R; E; H; Q | I_ref and typed normalized exchange quantities | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

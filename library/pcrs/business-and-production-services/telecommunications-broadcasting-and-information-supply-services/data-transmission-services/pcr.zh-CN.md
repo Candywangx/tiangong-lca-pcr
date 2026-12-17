@@ -103,9 +103,9 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 
 ###### 低压网络电力（`network_electricity_lv`）
 
-计算规则：`normalize_delivery`。仅实际地理/年度/消费组合匹配的低于1千伏终端供电适用，已含中压至低压及末端配电损耗不得再加。传输、接入/控制、冷却/UPS及空闲计量池分开。
+计算规则：`normalize_delivery`。仅实际地理/年度/消费组合匹配的低于1千伏终端供电适用，已含中压至低压及末端配电损耗不得再加。传输、接入/控制、冷却/UPS及空闲计量池分开。 此 UUID 仅适用于中国（CN）低于 1 kV 的电网平均终端供电，发电、输配电及已含损耗只计一次。其他地区或供电组合保留本行实测用电量，另配相符的供应流，未核实时身份留空。
 
-- 选定流：电力，交流电（低压，<1千伏终端供电） `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66`（能量 `93a60a57-a3c8-11da-a746-0800200c9a66`） / MJ
 - 数量规则：按关联采集协议计算每参考流应归属数量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -115,6 +115,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_network_electricity_lv)
+  - 上限：max(H_network_electricity_lv)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 network_electricity_lv
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 中压网络电力（`network_electricity_mv`）
 
@@ -130,6 +138,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_network_electricity_mv)
+  - 上限：max(H_network_electricity_mv)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 network_electricity_mv
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 备用柴油（`backup_diesel`）
 
@@ -145,6 +161,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_backup_diesel)
+  - 上限：max(H_backup_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 backup_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却补水（`cooling_water`）
 
@@ -160,6 +184,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_water)
+  - 上限：max(H_cooling_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### R410A补充（`r410a_input`）
 
@@ -254,6 +286,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：来源规则（`source_rule`）
 - 采集协议：`cp_delivery`
 - 来源：`itu-l1410-2024`; `nist-binary-prefixes`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：item
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 回收R410A外部再用（`recovered_r410a`）
 
@@ -269,6 +309,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_recovered_r410a)
+  - 上限：max(H_recovered_r410a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 recovered_r410a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -286,6 +334,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_r410a)
+  - 上限：max(H_waste_r410a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_r410a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却排污水（`cooling_blowdown`）
 
@@ -301,6 +357,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cooling_blowdown)
+  - 上限：max(H_cooling_blowdown)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 cooling_blowdown
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -318,6 +382,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_vapour)
+  - 上限：max(H_water_vapour)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_vapour
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 冷却液滴漂移（`water_drift`）
 
@@ -333,6 +405,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_drift)
+  - 上限：max(H_water_drift)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_drift
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油二氧化碳（`diesel_co2`）
 
@@ -348,6 +428,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_co2)
+  - 上限：max(H_diesel_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油氮氧化物（`diesel_nox`）
 
@@ -363,6 +451,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_nox)
+  - 上限：max(H_diesel_nox)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_nox
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 柴油细颗粒物（`diesel_pm25`）
 
@@ -378,6 +474,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_pm25)
+  - 上限：max(H_diesel_pm25)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_pm25
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### HFC-32释放（`hfc32_air`）
 
@@ -393,6 +497,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hfc32_air)
+  - 上限：max(H_hfc32_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 hfc32_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### HFC-125释放（`hfc125_air`）
 
@@ -408,6 +520,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hfc125_air)
+  - 上限：max(H_hfc125_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 hfc125_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：网络基础设施供应及退役（`assets`）
 
@@ -474,6 +594,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_nonip_switch_asset)
+  - 上限：max(H_nonip_switch_asset)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 nonip_switch_asset
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 光纤电缆年度制造当量（`fibre_cable_asset`）
 
@@ -504,6 +632,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_microwave_radio_asset)
+  - 上限：max(H_microwave_radio_asset)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 microwave_radio_asset
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定无线数据接入基站年度制造当量（`fixed_radio_node_asset`）
 
@@ -549,6 +685,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_steel_tower_asset)
+  - 上限：max(H_steel_tower_asset)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 steel_tower_asset
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 钢筋混凝土无线塔基础年度制造当量（`concrete_foundation_asset`）
 
@@ -583,6 +727,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_packet_router)
+  - 上限：max(H_waste_packet_router)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_packet_router
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役双绞铜线通信电缆（`waste_copper_pair_cable`）
 
@@ -598,6 +750,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_copper_pair_cable)
+  - 上限：max(H_waste_copper_pair_cable)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_copper_pair_cable
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役同轴数据传输电缆（`waste_coaxial_cable`）
 
@@ -613,6 +773,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_coaxial_cable)
+  - 上限：max(H_waste_coaxial_cable)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_coaxial_cable
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役非IP数据网络交换机（`waste_nonip_switch`）
 
@@ -628,6 +796,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_nonip_switch)
+  - 上限：max(H_waste_nonip_switch)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_nonip_switch
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役光纤电缆（`waste_fibre_cable`）
 
@@ -643,6 +819,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_fibre_cable)
+  - 上限：max(H_waste_fibre_cable)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_fibre_cable
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役点对点微波无线收发机（`waste_microwave_radio`）
 
@@ -658,6 +842,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_microwave_radio)
+  - 上限：max(H_waste_microwave_radio)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_microwave_radio
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役固定无线数据接入基站（`waste_fixed_radio_node`）
 
@@ -673,6 +865,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_fixed_radio_node)
+  - 上限：max(H_waste_fixed_radio_node)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_fixed_radio_node
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役固定式铅酸蓄电池（`waste_lead_battery`）
 
@@ -688,6 +888,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_lead_battery)
+  - 上限：max(H_waste_lead_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_lead_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役钢制电信塔架（`waste_steel_tower`）
 
@@ -703,6 +911,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_steel_tower)
+  - 上限：max(H_waste_steel_tower)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_steel_tower
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役钢筋混凝土无线塔基础（`waste_concrete_foundation`）
 
@@ -718,6 +934,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_concrete_foundation)
+  - 上限：max(H_waste_concrete_foundation)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_concrete_foundation
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：固定交接点设备（`cpe`）
 
@@ -739,6 +963,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cpe_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cpe_router_asset)
+  - 上限：max(H_cpe_router_asset)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 cpe_router_asset
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铜对终接设备制造当量（`copper_modem_asset`）
 
@@ -799,6 +1031,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cpe_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fixed_radio_modem_asset)
+  - 上限：max(H_fixed_radio_modem_asset)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 fixed_radio_modem_asset
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 固定卫星地球终端年度制造当量（`satellite_terminal_asset`）
 
@@ -817,9 +1057,9 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 
 ###### 固定CPE电力（`cpe_electricity`）
 
-计算规则：`normalize_delivery`。采用双端完整插座/输入电力实测，包含调制解调器/终端空闲及一次电源损耗，与供应商已含地面/CPE电力分开。
+计算规则：`normalize_delivery`。采用双端完整插座/输入电力实测，包含调制解调器/终端空闲及一次电源损耗，与供应商已含地面/CPE电力分开。 此 UUID 仅适用于中国（CN）低于 1 kV 的电网平均终端供电，发电、输配电及已含损耗只计一次。其他地区或供电组合保留本行实测用电量，另配相符的供应流，未核实时身份留空。
 
-- 选定流：电力，交流电（低压，<1千伏终端供电） `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66`（能量 `93a60a57-a3c8-11da-a746-0800200c9a66`） / MJ
 - 数量规则：按关联采集协议计算每参考流应归属数量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -829,6 +1069,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cpe_power`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cpe_electricity)
+  - 上限：max(H_cpe_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 cpe_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -848,6 +1096,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cpe_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_cpe_router)
+  - 上限：max(H_waste_cpe_router)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_cpe_router
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役铜对数据终接调制解调器（`waste_copper_modem`）
 
@@ -863,6 +1119,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cpe_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_copper_modem)
+  - 上限：max(H_waste_copper_modem)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_copper_modem
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役同轴数据终接调制解调器（`waste_coaxial_modem`）
 
@@ -878,6 +1142,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cpe_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_coaxial_modem)
+  - 上限：max(H_waste_coaxial_modem)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_coaxial_modem
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役光网络终端（`waste_optical_terminal`）
 
@@ -893,6 +1165,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cpe_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_optical_terminal)
+  - 上限：max(H_waste_optical_terminal)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_optical_terminal
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役固定无线数据调制解调器（`waste_fixed_radio_modem`）
 
@@ -908,6 +1188,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cpe_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_fixed_radio_modem)
+  - 上限：max(H_waste_fixed_radio_modem)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_fixed_radio_modem
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 退役固定卫星地球终端（`waste_satellite_terminal`）
 
@@ -923,6 +1211,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cpe_assets`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_satellite_terminal)
+  - 上限：max(H_waste_satellite_terminal)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_satellite_terminal
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：服务管理及维护（`support`）
 
@@ -932,9 +1228,9 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 
 ###### 支持电力（`support_electricity`）
 
-计算规则：`normalize_delivery`。仅网络/CPE及购入计算池之外的独立低压办公/软件/开通/计费电力。
+计算规则：`normalize_delivery`。仅网络/CPE及购入计算池之外的独立低压办公/软件/开通/计费电力。 此 UUID 仅适用于中国（CN）低于 1 kV 的电网平均终端供电，发电、输配电及已含损耗只计一次。其他地区或供电组合保留本行实测用电量，另配相符的供应流，未核实时身份留空。
 
-- 选定流：电力，交流电（低压，<1千伏终端供电） `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66`（能量 `93a60a57-a3c8-11da-a746-0800200c9a66`） / MJ
 - 数量规则：按关联采集协议计算每参考流应归属数量。
 - 数值来源模式：计算值（`calculated_value`）
@@ -944,6 +1240,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_support`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_electricity)
+  - 上限：max(H_support_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 现场维护出行（`field_travel`）
 
@@ -959,6 +1263,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_support`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_travel)
+  - 上限：max(H_field_travel)
+  - 单位：person-km
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_travel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 购入管理计算（`cloud_management`）
 
@@ -974,6 +1286,14 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_support`
 - 来源：`itu-l1410-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cloud_management)
+  - 上限：max(H_cloud_management)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 cloud_management
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -996,7 +1316,7 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_delivery | network | 年度功能及已受理交付 | 合同、源及接收端口台账 | 服务权利；资费；源/目的端口；协议/层；SDU/报头规则；压缩/加密；唯一单元/方向/接收方/偏移；提供/线上/尝试/受理/计费字节；重复/重试/控制；时间戳；损坏/丢失/延迟/抖动；期初/期末队列；预留/容量/服务水平/中断 | 建立适用性及一致场景，核对同层源/目的受理、计数器重置和计费；按接收方对同单元副本去重，与真实双向/扇出分开。记录年度容量/使用功能及全部年内资源/交付事件，包含跨入/跨出工作；后续跟踪分开 | octet; bit; GB; h; rate; time | 连续计数及月结 | 相同完整连续十二个月；较晚队列截止单独注明日期 | 全部明确目标端口/流量，含共享年度供给的零使用客户 | 每参考流 | 合同及拓扑；计数模式；端点受理轨迹；已验证层/单位换算；质量及未知数据覆盖 |
 | cp_energy | network | 网络电力 | 校准电表及账单 | 场址；电压；供电交付/组合；千瓦时；电表层级；接入/核心网/传输/冷却/UPS/空闲边界；分配驱动 | 将购入及分表总量核对为独立年度原始池，保留待机/中断/测试。千瓦时转兆焦，各应用一次annual_allocation及normalize_delivery；缺失电表仅按经验证模型和不确定性建模 | kWh; MJ | 分时计量及月账单 | 相同完整十二个月 | 全部自有/租赁纳入传输及控制场址 | 每参考流 | 校准；账单；层级核对；模型验证及缺测比例 |
-| cp_fuel | network | 备用柴油及各空气物种 | 燃料存量及机组记录 | 期初/期末存量；外部接收/输出；密度；质量；发动机/负载/控制/小时；各物种实测或因子/单位 | 核对质量消耗及运行日志，取得实际发动机/负载/治理措施匹配实测或因子；在唯一分配及归一前计算combustion_species | kg; h; kg pollutant/kg fuel | 每次接收/运行及年度平衡 | 相同完整十二个月 | 仅纳入自有场址备用机组 | 每参考流 | 存量盘点；燃料密度；匹配发动机证据；因子来源及不确定性 |
+| cp_fuel | network | 备用柴油及各空气物种 | 燃料存量及机组记录 | 期初/期末存量；外部接收/输出；密度；质量；发动机/负载/控制/小时；各物种实测或因子/单位 分批燃料碳源与碳含量、各来源氧化及捕集量、净排放测量边界、净排放中化石份额及依据。 各燃料批次期初期末、外部收发、燃烧设备进料表、燃前泄漏和报废的实测质量及去向、已记供应负担。 | 核对质量消耗及运行日志，取得实际发动机/负载/治理措施匹配实测或因子；在唯一分配及归一前计算combustion_species 按来源核对各股净排放与同边界总量。 | kg; h; kg pollutant/kg fuel | 每次接收/运行及年度平衡 | 相同完整十二个月 | 仅纳入自有场址备用机组 | 每参考流 | 存量盘点；燃料密度；匹配发动机证据；因子来源及不确定性 |
 | cp_cooling | network | 水/制冷剂输入、释放及外运 | 计量、存量及维修记录 | 期初/期末存水；输入/排污/蒸气/漂水/其他输出；密度/温度/水比例；设备加库存制冷剂存量；外部散装接收/输出；新/预充设备带入充注量；离开设备残余充注量；散装与设备内含核对；内部转移；完整释放物种分数；回收产品/废物分类及接收方；处理路线 | 按存量及实际水比例核对water_balance。制冷剂设备加库存为单边界，内部回收/充注抵消，仅外部转移跨界。取得有限完整释放组成及独立散装产品/废物与设备内含输出质量，不把工厂充注重复为散装补充，再各分配/归一一次 | m3; kg | 月度计量及每次维修/外运 | 相同完整十二个月 | 纳入网络冷却系统 | 每参考流 | 校准计量；水平衡；维修单；组分证据；转移及废物处理记录 |
 | cp_upstream | network | 购入传输及预留可用性 | 供应商合同、计数及生命周期数据 | 供应商及交接点；原生单位/协议层/报头/受理；传输字节及失败/重试状态；预留小时；共享容量/服务水平；资费；全包或可变/基线范围；自有/供应商CPE；制造/运行/寿命终止；卫星轨道/波束/频段/空间发射地面寿命容量范围 | 按实际实测跨层/GB换算核对供应商原生量与目标单位，不用通用开销比例。完整全包与拆分基线/可变模式互斥。零传输也采集预留可用性。已归属目标的供应商原始量在最终除目标D_GB前采用份额1 | item; GB; octet; h; capacity | 月度及合同/拓扑变化 | 相同完整十二个月 | 各独立地面/固定卫星供应商段及声明设备 | 每参考流 | 供应商参考定义；年度/基线清单；计量单位桥接；交接点及已含阶段图；证据缺口 |
 | cp_assets | assets | 各网络资产及寿命终止路线 | 拓扑/地理信息、资产台账及供应商清单 | 型号；标称在役件/米/千克/立方米数量；安装/退役日期；日历寿命；闲置/关机/维修持有；千克/件、千克/米、千克/立方米；共享驱动；收集/处理/保留；已含阶段 | 调查实际支撑硬件及土建，核对包范围及日期，举证寿命和质量换算；先形成未分配年度asset_equivalents再各分配归一一次，仅上游未含时独立建模预期寿命终止 | item; m; kg; m3; year | 年度调查及更换事件 | 相同研究年；寿命证据单独注明日期 | 实际分组/非IP交换、光缆/铜对/同轴、固定无线/微波、备用及场址配套资产 | 每参考流 | 资产台账；供应商完整包及清单；称重/图纸；寿命/退役依据；处理/保留路线 |
@@ -1013,9 +1333,10 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 | normalize_delivery | 除data_delivery外的所有清单行 | 固定data_delivery产出保持1item。其他交换每1GB服务包补充数量为Q_year/D_GB，采用annual_allocation已形成的Q_year，并要求有限且为正的同场景D_GB，本规则不再次应用分配份额。保留必须的完整年度设施/容量/服务水平/使用结果及Q_year，即使零交付；此时每GB归一仍不可用/不确定，不能置零或成功通过。 | Q_year；cp_delivery；正D_GB；annual_allocation结果 | 每参考流补充年度平均交换 | itu-l1410-2024; nist-binary-prefixes |
 | period_quality | data_delivery | 年度平均交付GB因子采用同年资源归属及接收完成事件。保留期初/跨入及期末/跨出传输队列、其全部年内资源使用，以及独立后续重试/跟踪。不得用较晚截止的提交队列成功量除年度Q_year并称完整传输足迹。质量按协议/服务水平/方向/路线分层；仅兼容定义按实测量加权汇总。 | cp_delivery；年度资源事件；受理/完成时间；队列；服务水平指标 | 年度质量/吞吐背景，区别于完整队列研究 | itu-l1410-2024 |
 | asset_equivalents | packet_router_asset, copper_pair_cable_asset, coaxial_cable_asset, nonip_switch_asset, fibre_cable_asset, microwave_radio_asset, fixed_radio_node_asset, lead_battery_asset, steel_tower_asset, concrete_foundation_asset, waste_packet_router, waste_copper_pair_cable, waste_coaxial_cable, waste_nonip_switch, waste_fibre_cable, waste_microwave_radio, waste_fixed_radio_node, waste_lead_battery, waste_steel_tower, waste_concrete_foundation, cpe_router_asset, copper_modem_asset, coaxial_modem_asset, optical_terminal_asset, fixed_radio_modem_asset, satellite_terminal_asset, waste_cpe_router, waste_copper_modem, waste_coaxial_modem, waste_optical_terminal, waste_fixed_radio_modem, waste_satellite_terminal | 原始年度资产当量等于标称在役量乘研究日历年内为服务持有比例，再除有依据总寿命年数。含闲置/关机/维修持有，不按开机小时。寿命终止千克按实测千克/件、千克/米或千克/立方米，千克存量保持千克。核对收集/处理/保留比例；上游已含寿命终止不再加。应用一次annual_allocation后再一次normalize_delivery。 | cp_assets；cp_cpe_assets；日期；日历寿命；数量；实测质量换算；寿命终止比例 | 原始年度资产及独立预期寿命终止量，再形成年度/每包结果 | itu-l1410-2024 |
-| combustion_species | diesel_co2, diesel_nox, diesel_pm25 | 燃料消耗质量等于期初存量加外部接收，减期末存量及非发电外部输出。体积记录采用实际密度。各污染物按实测总量或发动机/负载/控制匹配因子及原始燃料质量计算，不提供默认因子。随后annual_allocation及normalize_delivery各一次。 | cp_fuel；燃料质量/密度；各物种实测/因子 | 各年度及每包燃烧物种质量 | itu-l1410-2024 |
+| combustion_species | diesel_co2, diesel_nox, diesel_pm25 | 燃料消耗质量等于期初存量加外部接收，减期末存量及非发电外部输出减燃前泄漏和报废量。体积记录采用实际密度。各污染物按实测总量或发动机/负载/控制匹配因子及原始燃料质量计算，不提供默认因子。随后annual_allocation及normalize_delivery各一次。 化石 CO2 行仅接收化石源净排放。按来源核算实际氧化为 CO2 的化石碳，折算后仅扣一次同源捕集量。实测量或因子已限定化石净排放时直接采用。对混合净烟气，以净 CO2 总质量乘有证据的净排放化石份额（0 至 1），生物源另列。不得直接套用燃料混配比、再次扣除捕集或重复分配。 各项按同一批次和质量基准互斥记录。燃烧因子仅适用于实际进入燃烧设备的燃料，按仪表核对。供应量含进料及燃前损失，已记供应负担不再计入。按实际去向另记泄漏或废物。实测排放与因子法择一。 | cp_fuel；燃料质量/密度；各物种实测/因子 | 各年度及每包燃烧物种质量 | itu-l1410-2024 |
 | refrigerant_release | hfc32_air, hfc125_air | 设备及场内库存构成单一边界。原始释放等于期初设备/库存质量加外部散装接收和新进入/预充设备所含制冷剂，减期末设备/库存质量、外部散装输出和离开边界设备所含制冷剂。各输入/输出类别互斥，包含实际外运回收散装产品/废物。整机清单已含工厂预充在本物理平衡中计入，但不重复作为散装补充输入；带充设备退出不再重复计为独立回收气体外运。内部充注/回收抵消，不再次扣除。负平衡须调查。按实际有记录释放组成推导各物种，再各分配归一一次。全部组分质量分数有限、非负、位于[0,1]，完整释放混合物在有记录的测量/舍入不确定性内合计为1；实际其他组分另列具体流，不把未知缺失份额重新归一给已知物种。 | cp_cooling；存量；外部移动；实际组成 | 各年度及每包释放质量 | itu-l1410-2024 |
 | water_balance | cooling_water, cooling_blowdown, water_vapour, water_drift | 期初存水加外部水输入，等于期末存水、排污、蒸气、液态漂水及全部其他水输出之和。液体体积按规定温度实测密度换算，水质量比例与1的重要差异须计入，化学品/固体分开。蒸气残差要求全部非蒸气/存量项有依据，否则须明确实测/建模并保留缺口。先形成原始年度各流量，再各分配归一一次。 | cp_cooling；体积；密度；水比例；存量；全部水去向 | 独立年度及每包水、废水、蒸气和漂水 | itu-l1410-2024 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 
@@ -1042,6 +1363,8 @@ SDU定义固定在声明的客户侧服务接入点及协议层。按明确报�
 | validation_numeric | 全部数量、计数差、驱动、因子、密度、寿命、比例及指标必须有限。数量及权重非负。日历期、寿命、体积质量换算密度及适用完整驱动总量严格为正。在役/分配/取出/处理/水比例位于[0,1]并核对。释放混合物物种分数有限且非负，在有记录的测量/舍入不确定性内合计为1，缺失组分保留待审缺口，绝不暗中重新归一。仅计算每GB结果时要求D_GB>0，保留零交付年度报告。负燃料/制冷剂/水残差、缺失分母或单位不兼容须错误/待审，绝不编造零值。 | itu-l1410-2024; nist-binary-prefixes |
 | validation_overlap | 核对年度池、供应商全包/拆分模式、日历资产换算、CPE纳入、水/制冷剂平衡及一次分配加一次归一。不重复供应商能源、已含设备/组件、处理或自动避免生产抵扣。 | itu-l1410-2024 |
 | validation_identity | 身份完整交付前核实精确流/属性/单位组身份、单位及正式双语显示。候选机械通过不建立科学审批、完整清单身份或发布授权。 | itu-l1410-2024 |
+| verify_fossil_origin | 缺少化石来源证据时将化石 CO2 数量标为未解决，不得把未分源总量全部记为化石排放。 | itu-l1410-2024 |
+| verify_fuel_draw | 不得将库存差额直接当作燃烧量。核对燃料供应、设备进料和燃前损失，差额未解释时保留缺口。 | itu-l1410-2024 |
 
 ## 10. 发布数据集画像
 

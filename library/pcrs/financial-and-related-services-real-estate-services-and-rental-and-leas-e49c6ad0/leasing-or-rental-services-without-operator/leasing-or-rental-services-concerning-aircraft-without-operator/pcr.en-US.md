@@ -106,7 +106,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `nlr-dlr-aviation-2025`
@@ -126,7 +126,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `nlr-dlr-aviation-2025`
@@ -146,7 +146,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `nlr-dlr-aviation-2025`
@@ -188,16 +188,24 @@ Original collection and normalization context: Per 1 Item(s) of explicitly quali
 
 Office and rental-control electricity only; excludes separately metered ground, maintenance and charging electricity.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rental`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_power)
+  - Upper: max(H_office_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aircraft rental availability service (`subrental`)
 
@@ -214,7 +222,7 @@ Actual subrental of the same explicitly qualified service quantum only; supplier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rental`
 - Sources: `nlr-dlr-aviation-2025`
@@ -234,10 +242,18 @@ Actual purchased ferry flight with its specified aircraft, route and supplier re
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rental`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_ferry_service)
+  - Upper: max(H_ferry_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for ferry_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -266,7 +282,7 @@ All fulfilled qualified duty intervals, including a rented aircraft kept ready b
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rental`
 - Sources: `nlr-dlr-aviation-2025`
@@ -300,10 +316,18 @@ Only the actual propulsion or auxiliary configuration and evidenced fuel lot; fo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_kerosene)
+  - Upper: max(H_kerosene)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for kerosene
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aviation gasoline (`avgas`)
 
@@ -320,10 +344,18 @@ Only the actual propulsion or auxiliary configuration and evidenced fuel lot; fo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_avgas)
+  - Upper: max(H_avgas)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for avgas
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Liquid hydrogen (`hydrogen`)
 
@@ -340,10 +372,18 @@ Only the actual propulsion or auxiliary configuration and evidenced fuel lot; fo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hydrogen)
+  - Upper: max(H_hydrogen)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for hydrogen
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Alternating current (`charging_power`)
 
@@ -354,16 +394,24 @@ Original collection and normalization context: Per 1 Item(s) of explicitly quali
 
 Aircraft charging and separately metered ground equipment only; actual source and charging loss boundary.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_charging_power)
+  - Upper: max(H_charging_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for charging_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Propylene glycol (`propylene_glycol`)
 
@@ -380,10 +428,18 @@ Where an actual deicing product contains this measured constituent; water, other
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_propylene_glycol)
+  - Upper: max(H_propylene_glycol)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for propylene_glycol
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -420,10 +476,18 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co2_fossil)
+  - Upper: max(H_co2_fossil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co2_fossil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Carbon dioxide, biogenic (`co2_biogenic`)
 
@@ -440,10 +504,18 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co2_biogenic)
+  - Upper: max(H_co2_biogenic)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co2_biogenic
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitric oxide (`nitric_oxide`)
 
@@ -460,10 +532,18 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_nitric_oxide)
+  - Upper: max(H_nitric_oxide)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for nitric_oxide
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrogen dioxide (`nitrogen_dioxide`)
 
@@ -480,10 +560,18 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_nitrogen_dioxide)
+  - Upper: max(H_nitrogen_dioxide)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for nitrogen_dioxide
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Carbon monoxide (`carbon_monoxide`)
 
@@ -500,10 +588,18 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_carbon_monoxide)
+  - Upper: max(H_carbon_monoxide)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for carbon_monoxide
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Sulfur dioxide (`sulfur_dioxide`)
 
@@ -520,10 +616,18 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sulfur_dioxide)
+  - Upper: max(H_sulfur_dioxide)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for sulfur_dioxide
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Black carbon particulate (`black_carbon`)
 
@@ -540,10 +644,18 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_black_carbon)
+  - Upper: max(H_black_carbon)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for black_carbon
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Methane (`methane`)
 
@@ -560,10 +672,18 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_methane)
+  - Upper: max(H_methane)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for methane
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Water vapour (`water_vapour`)
 
@@ -580,10 +700,18 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_vapour)
+  - Upper: max(H_water_vapour)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_vapour
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hydrogen (`hydrogen_air`)
 
@@ -600,10 +728,18 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hydrogen_air)
+  - Upper: max(H_hydrogen_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for hydrogen_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Lead (`lead_air`)
 
@@ -620,10 +756,18 @@ Conditional on measured/evidenced engine, fuel and release route; absence requir
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_lead_air)
+  - Upper: max(H_lead_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for lead_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Propylene glycol (`glycol_freshwater`)
 
@@ -640,10 +784,18 @@ Only measured/evidenced direct discharge of propylene glycol to freshwater from 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_glycol_freshwater)
+  - Upper: max(H_glycol_freshwater)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for glycol_freshwater
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Maintenance and component replacement (`maintenance`)
 
@@ -666,7 +818,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -686,7 +838,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -706,7 +858,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -726,7 +878,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -746,7 +898,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -766,7 +918,7 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
@@ -786,10 +938,18 @@ When present; a configuration-specific supplier inventory must match the actual 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water)
+  - Upper: max(H_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Alternating current (`maintenance_power`)
 
@@ -800,16 +960,24 @@ Original collection and normalization context: Per 1 Item(s) of explicitly quali
 
 Metered hangar and maintenance equipment consumption not included in purchased maintenance datasets.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Collect native consumed or irreversible unposted loss quantity; unit-convert, attribute once to disjoint duties to obtain B. Direct quantities bypass shared allocation. Expand I=(B/R)*v once using compatible R>0, then I/Q; supplier-contained exchanges are not recollected.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_maintenance_power)
+  - Upper: max(H_maintenance_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for maintenance_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane (R134a) (`r134a`)
 
@@ -826,10 +994,18 @@ Only installed equipment using this exact substance; retain unused stock, instal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a)
+  - Upper: max(H_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Bromotrifluoromethane (Halon 1301) (`halon1301`)
 
@@ -846,10 +1022,18 @@ Only installed equipment using this exact substance; retain unused stock, instal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_halon1301)
+  - Upper: max(H_halon1301)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for halon1301
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aircraft airworthiness inspection service (`inspection_service`)
 
@@ -866,10 +1050,18 @@ Actual purchased inspection with explicit configuration/task and supplier refere
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_inspection_service)
+  - Upper: max(H_inspection_service)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for inspection_service
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -906,10 +1098,18 @@ Only independently evidenced releases of this exact substance from unused stock 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_air)
+  - Upper: max(H_r134a_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Bromotrifluoromethane (Halon 1301) (`halon1301_air`)
 
@@ -926,10 +1126,18 @@ Only independently evidenced releases of this exact substance from unused stock 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_halon1301_air)
+  - Upper: max(H_halon1301_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for halon1301_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Waste and aircraft end of life (`recovery`)
 
@@ -952,10 +1160,18 @@ Conditional candidate only when the actual facility confirms vacuum distillation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_oil_treatment)
+  - Upper: max(H_oil_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for oil_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hydrometallurgical treatment of waste nickel-cadmium aircraft batteries (`battery_treatment`)
 
@@ -972,10 +1188,18 @@ Candidate route only when actual receipt confirms chemistry, pack/component scop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_battery_treatment)
+  - Upper: max(H_battery_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for battery_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mechanical recycling treatment of aircraft rubber tires (`tire_treatment`)
 
@@ -992,7 +1216,7 @@ Candidate route only when actual receipt confirms chemistry, pack/component scop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1012,10 +1236,18 @@ Candidate route only when actual receipt confirms chemistry, pack/component scop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_aluminium_treatment)
+  - Upper: max(H_aluminium_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for aluminium_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Landfill treatment of aircraft carbon-fibre epoxy composite scrap (`composite_landfill`)
 
@@ -1032,10 +1264,18 @@ Candidate route only when actual receipt confirms chemistry, pack/component scop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_composite_landfill)
+  - Upper: max(H_composite_landfill)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for composite_landfill
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Pyrolysis treatment of aircraft carbon-fibre epoxy composite scrap (`composite_pyrolysis`)
 
@@ -1052,10 +1292,18 @@ Candidate route only when actual receipt confirms chemistry, pack/component scop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_composite_pyrolysis)
+  - Upper: max(H_composite_pyrolysis)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for composite_pyrolysis
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Rotary-kiln thermal oxidation treatment of waste R134a with acid-gas scrubbing (`r134a_destroy`)
 
@@ -1072,10 +1320,18 @@ Conditional candidate only when actual manifests and plant records identify rota
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_destroy)
+  - Upper: max(H_r134a_destroy)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_destroy
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Reclamation treatment of waste Halon 1301 (`halon_reclaim`)
 
@@ -1092,10 +1348,18 @@ Candidate route only when actual receipt confirms chemistry, pack/component scop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_halon_reclaim)
+  - Upper: max(H_halon_reclaim)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for halon_reclaim
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aerobic biological treatment of collected propylene-glycol-bearing aircraft deicing runoff (`glycol_biological_treatment`)
 
@@ -1112,10 +1376,18 @@ Conditional actual aerobic biological wastewater treatment only when facility ac
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_glycol_biological_treatment)
+  - Upper: max(H_glycol_biological_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for glycol_biological_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -1144,7 +1416,7 @@ Only an actually recovered identified propylene-glycol product meeting evidenced
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
@@ -1166,10 +1438,18 @@ Actual identified non-emitted stream; distinguish reusable certified components 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_oil)
+  - Upper: max(H_waste_oil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_oil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste nickel-cadmium aircraft battery (`waste_battery`)
 
@@ -1186,10 +1466,18 @@ Actual identified non-emitted stream; distinguish reusable certified components 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_battery)
+  - Upper: max(H_waste_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste aircraft rubber tire (`waste_tire`)
 
@@ -1206,10 +1494,18 @@ Actual identified non-emitted stream; distinguish reusable certified components 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_tire)
+  - Upper: max(H_waste_tire)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_tire
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aircraft aluminium alloy scrap (`aluminium_scrap`)
 
@@ -1226,10 +1522,18 @@ Actual identified non-emitted stream; distinguish reusable certified components 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_aluminium_scrap)
+  - Upper: max(H_aluminium_scrap)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for aluminium_scrap
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Aircraft carbon-fibre epoxy composite scrap (`cfrp_scrap`)
 
@@ -1246,10 +1550,18 @@ Actual identified non-emitted stream; distinguish reusable certified components 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cfrp_scrap)
+  - Upper: max(H_cfrp_scrap)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cfrp_scrap
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste R134a refrigerant (`waste_r134a`)
 
@@ -1266,10 +1578,18 @@ Actual identified non-emitted stream; distinguish reusable certified components 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_r134a)
+  - Upper: max(H_waste_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste Halon 1301 extinguishant (`waste_halon`)
 
@@ -1286,10 +1606,18 @@ Actual identified non-emitted stream; distinguish reusable certified components 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_halon)
+  - Upper: max(H_waste_halon)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_halon
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Propylene-glycol-bearing aircraft deicing runoff (`glycol_runoff`)
 
@@ -1306,10 +1634,18 @@ Only actually collected deicing runoff dispatched as waste. W is total measured 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery`
 - Sources: `nlr-dlr-aviation-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_glycol_runoff)
+  - Upper: max(H_glycol_runoff)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for glycol_runoff
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1347,6 +1683,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | c_units | electricity and fuel | MJ=3.6*kWh; mass fuel from volume requires actual lot density and temperature; energy-to-mass requires actual LHV and compatible basis. No universal density, LHV or emissions factor is supplied. | cp_operation and process meter/lot measurements | native MJ or kg before attribution | nlr-dlr-aviation-2025 |
 | c_final | final expanded inventory | I_FU=[sum disjoint purchased products (B_i/R_i)*v_i + sum owned actual-treatment services (B_t/R_t)*v_t + sum directly collected attributable elementary E_e + sum attributable unnormalized inherited expanded vectors V_u]/Q + sum already-normalized compatible inherited vectors V_n. R_i,R_t>0 unit-compatible. Use either V_u or V_n for a lineage, never both; unknown basis blocks use. Reference output, recovered product output and waste dispatch ledgers are excluded from expansion; W/Q and qualified recovered glycol G/Q are separately reported without automatic substitution credit. Never feed expanded I back as native B or divide again. | all process-owned protocols and supplier references plus direct species/lineage basis | one environmental inventory vector per qualified service item, with separate dispatch ledger | nlr-dlr-aviation-2025 |
 | c_glycol_fate | deicing glycol fate | For each linked deicing batch use the application-surface boundary: opening surface glycol plus applied glycol equals closing surface glycol plus qualified recovered glycol plus glycol remaining in collected wet runoff plus measured direct environmental release plus other independently evidenced fates. Storage is a separate boundary: opening stock plus external receipts plus paired recovered return equals closing stock plus application issue plus external returns/dispatch plus evidenced stock loss plus unexplained residual. Application issue and any recovered return are paired internal transfers when combining stock and application boundaries; cancel them rather than add applied glycol again to total opening stock. Recovered glycol retained in combined closing stock cannot also count as an external recovered output. Measure runoff wet mass and glycol mass fraction separately; glycol_in_runoff=wet_mass*measured_fraction, with compatible sampling. Declare one sampling/custody cut. Before recovery, count complete collected glycol in runoff and do not also add post-recovery G at that cut. After recovery, count measured G plus only the measured residual glycol in runoff. Never combine pre-recovery wet-runoff chemical mass with post-recovery G as additive fates. A glycol quantity entering biological treatment is not also direct environmental discharge or recovered output. Treatment supplier owns its covered transformation/emissions/residues once. Uncollected or unexplained fate remains a disclosed gap; no default loss, purity, removal or treatment factor. | cp_operation deicing and discharge records plus cp_recovery runoff/reuse/treatment custody | Disjoint chemical-mass fate ledger and separate wet-mass W/T with matching service Q | nlr-dlr-aviation-2025 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 Synthetic glycol boundary example (not an empirical default): opening stock10 kg, no receipts, application issue5 kg, closing stock5 kg; opening/closing surface0 kg and collected runoff containing5 kg glycol. Stock closes10=5+5; surface closes0+5=0+5; combined closes10=5+5 after cancelling internal application. Do not calculate10+5=5+5. If2 kg is recovered from that runoff and returned to stock, final stock is7 kg and residual runoff contains3 kg: combined10=7+3, not7+3+2. Wet runoff mass remains a separately measured quantity.
 

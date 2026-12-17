@@ -134,6 +134,14 @@ Corded home-repair drilling stratum; retain work material, bit, torque/power and
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_asset`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_corded_drill)
+  - Upper: max(H_asset_corded_drill)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_corded_drill
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Cordless orbital sander body without battery or charger (`asset_cordless_sander`)
 
@@ -164,6 +172,14 @@ Fuelled garden cutting stratum; the actual engine, blade, fuel compatibility and
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_asset`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_asset_petrol_mower)
+  - Upper: max(H_asset_petrol_mower)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for asset_petrol_mower
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Lithium nickel manganese cobalt oxide rechargeable battery pack (`asset_nmc_pack`)
 
@@ -205,7 +221,7 @@ Only when this charger is supplied/used; separate sharing history across all com
 
 Meter depot lighting, diagnostics and standby separately from customer charging and operation.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: 3.6 * attributable depot kWh / Q; upstream generation dataset and supply geography remain explicit.
 - Value mode: Calculated value (`calculated_value`)
@@ -215,6 +231,14 @@ Meter depot lighting, diagnostics and standby separately from customer charging 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hub_energy`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hub_electricity)
+  - Upper: max(H_hub_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for hub_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water (`wash_water`)
 
@@ -230,6 +254,14 @@ Only where model-compatible washing actually occurs. Dry sanding does not imply 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hub_material`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wash_water)
+  - Upper: max(H_wash_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wash_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Anhydrous sodium carbonate (`carbonate_cleaner`)
 
@@ -284,6 +316,14 @@ Only for the wash_water/carbonate_cleaner route; identify contaminants, actual c
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hub_waste`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wash_effluent)
+  - Upper: max(H_wash_effluent)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wash_effluent
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded hardened steel rotary mower blade (`retired_mower_blade`)
 
@@ -299,6 +339,14 @@ Only when the replacement_mower_blade route actually retires a matched old blade
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hub_blade`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_mower_blade)
+  - Upper: max(H_retired_mower_blade)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_mower_blade
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Customer actual use and consumables (`p_use`)
 
@@ -310,7 +358,7 @@ Only when the replacement_mower_blade route actually retires a matched old blade
 
 Actual plug/charger input including charging loss, idle, failed jobs and extraction; do not use nameplate Ah/V or hired time as metered energy. User-paid electricity remains physical use burden.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: 3.6 * attributable measured kWh / Q; charge energy balances must account for opening/closing battery state and cross-rental charging.
 - Value mode: Calculated value (`calculated_value`)
@@ -320,6 +368,14 @@ Actual plug/charger input including charging loss, idle, failed jobs and extract
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_energy`
 - Sources: `bosch-psm18li-2022`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_user_electricity)
+  - Upper: max(H_user_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for user_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Unleaded E10 petrol (`petrol_e10`)
 
@@ -340,6 +396,14 @@ Only if actual four-stroke model and fuel records establish E10 grade. Other pet
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_fuel`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_petrol_e10)
+  - Upper: max(H_petrol_e10)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for petrol_e10
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Mineral-based four-stroke engine lubricating oil (`engine_oil`)
 
@@ -360,6 +424,14 @@ Only when actual engine specification and SDS establish this product. Two-stroke
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_fuel`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_engine_oil)
+  - Upper: max(H_engine_oil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for engine_oil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Paper-backed aluminium oxide abrasive sanding sheet (`abrasive_paper`)
 
@@ -409,6 +481,14 @@ Only actual E10 spill captured and handed off as waste petrol. Unused recovered 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_fuel`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_recovered_petrol_spill)
+  - Upper: max(H_recovered_petrol_spill)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for recovered_petrol_spill
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Spent paper-backed aluminium oxide sanding sheet (`spent_abrasive`)
 
@@ -424,6 +504,14 @@ Only after abrasive_paper use/irreversible discard. Characterize adhered coating
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_waste`
 - Sources: `bosch-psm18li-2022`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_abrasive)
+  - Upper: max(H_spent_abrasive)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_abrasive
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded high-carbon steel hand-saw blade (`spent_blade`)
 
@@ -439,6 +527,14 @@ Only when blade is actually retired; sharpening or return to reusable stock is n
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_waste`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_spent_blade)
+  - Upper: max(H_spent_blade)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for spent_blade
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Captured untreated-wood sanding dust (`wood_dust`)
 
@@ -454,6 +550,14 @@ Only with confirmed untreated wood, no paint/adhesive/preservative contamination
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_waste`
 - Sources: `bosch-psm18li-2022`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_wood_dust)
+  - Upper: max(H_wood_dust)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for wood_dust
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Collected grass clippings (`grass_clippings`)
 
@@ -469,6 +573,14 @@ Only when clippings are collected and removal belongs to the rental study; mulch
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_waste`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_grass_clippings)
+  - Upper: max(H_grass_clippings)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for grass_clippings
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Used mineral-based engine lubricating oil (`used_oil`)
 
@@ -484,6 +596,14 @@ Only actual drainage/recovery of engine_oil; oil burned or leaked is a separate 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_waste`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_used_oil)
+  - Upper: max(H_used_oil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for used_oil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -501,6 +621,14 @@ Only fossil carbon actually oxidized in a confirmed combustion route; biogenic C
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_emissions`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co2_fossil)
+  - Upper: max(H_co2_fossil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co2_fossil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Carbon monoxide, to air (`carbon_monoxide`)
 
@@ -516,6 +644,14 @@ Only measured/modelled CO by engine, load and time with approved source; not a C
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_emissions`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_carbon_monoxide)
+  - Upper: max(H_carbon_monoxide)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for carbon_monoxide
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrogen dioxide, to air (`nitrogen_dioxide`)
 
@@ -531,6 +667,14 @@ Only separately resolved NO2; total NOx cannot be renamed NO2 without species co
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_emissions`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_nitrogen_dioxide)
+  - Upper: max(H_nitrogen_dioxide)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for nitrogen_dioxide
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Particulate matter below 2.5 micrometres, to air (`pm25`)
 
@@ -546,6 +690,14 @@ Only species/size-specific measured or documented model basis for actual sanding
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_emissions`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pm25)
+  - Upper: max(H_pm25)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pm25
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Delivery, collection and customer pickup (`p_logistics`)
 
@@ -572,6 +724,14 @@ Only actual supplier freight in this mode. Record all loaded and empty legs, wei
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_logistics`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_delivery_freight)
+  - Upper: max(H_delivery_freight)
+  - Unit: t*km
+  - Basis: Per reference flow, independently screened by qa_matched_records for delivery_freight
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Empty diesel light commercial van operation service (`empty_van_operation`)
 
@@ -587,6 +747,14 @@ Only logistics_modes mode B with an actual compatible supplier native reference 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_logistics`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_empty_van_operation)
+  - Upper: max(H_empty_van_operation)
+  - Unit: km
+  - Basis: Per reference flow, independently screened by qa_matched_records for empty_van_operation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Retirement and waste generation (`p_retire`)
 
@@ -608,6 +776,14 @@ Only confirmed actual retirement of the corresponding asset; identify serial, me
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retire`
 - Sources: `bosch-psm18li-2022`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_battery)
+  - Upper: max(H_retired_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded cordless orbital sander body without battery (`retired_sander`)
 
@@ -623,6 +799,14 @@ Only confirmed actual retirement of the corresponding asset; identify serial, me
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retire`
 - Sources: `bosch-psm18li-2022`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_sander)
+  - Upper: max(H_retired_sander)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_sander
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded hand-pushed reel lawn mower (`retired_manual`)
 
@@ -638,6 +822,14 @@ Only confirmed actual retirement of the corresponding asset; identify serial, me
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retire`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_manual)
+  - Upper: max(H_retired_manual)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_manual
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded corded electric rotary drill (`retired_corded`)
 
@@ -653,6 +845,14 @@ Only confirmed actual retirement of the corresponding asset; identify serial, me
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retire`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_corded)
+  - Upper: max(H_retired_corded)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_corded
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded four-stroke petrol lawn mower drained of fuel (`retired_fuelled`)
 
@@ -668,6 +868,14 @@ Only confirmed actual retirement of the corresponding asset; identify serial, me
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retire`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_fuelled)
+  - Upper: max(H_retired_fuelled)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_fuelled
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Discarded AC lithium-ion tool battery charger (`retired_charger`)
 
@@ -683,6 +891,14 @@ Only confirmed actual retirement of the corresponding asset; identify serial, me
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retire`
 - Sources: `bosch-psm18li-2022`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_charger)
+  - Upper: max(H_retired_charger)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_charger
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Verified downstream completion (`p_treat`)
 
@@ -709,6 +925,14 @@ Only chemistry-confirmed NMC and operator-confirmed hydrometallurgy with complet
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treat`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_battery)
+  - Upper: max(H_treatment_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Re-refining of used mineral-based engine lubricating oil (`treatment_oil`)
 
@@ -729,6 +953,14 @@ Only operator-accepted used-oil chemistry and re-refining completion, with actua
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treat`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_oil)
+  - Upper: max(H_treatment_oil)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_oil
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Incineration of spent paper-backed aluminium oxide sanding sheet (`treatment_abrasive`)
 
@@ -749,6 +981,14 @@ Only accepted contamination-specific waste and evidenced incinerator completion;
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treat`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_abrasive)
+  - Upper: max(H_treatment_abrasive)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_abrasive
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Material recycling of discarded high-carbon steel hand-saw blade (`treatment_steel`)
 
@@ -769,6 +1009,14 @@ Only actual operator-confirmed metal recovery with contamination and yield evide
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treat`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_steel)
+  - Upper: max(H_treatment_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Composting of captured untreated-wood sanding dust (`treatment_wood`)
 
@@ -789,6 +1037,14 @@ Only verified clean untreated substrate and operator acceptance/completed proces
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treat`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_wood)
+  - Upper: max(H_treatment_wood)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_wood
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Composting of collected grass clippings (`treatment_grass`)
 
@@ -809,6 +1065,14 @@ Only separately collected grass and actual operator composting evidence; on-site
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treat`
 - Sources: `un-cpc3-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_treatment_grass)
+  - Upper: max(H_treatment_grass)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for treatment_grass
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Qualified service delivery (`p_service`)
 
@@ -835,6 +1099,14 @@ Only compatible function/quality/duty strata; time convention is author-defined,
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_service`
 - Sources: `un-cpc3-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -883,6 +1155,7 @@ Collection-output contract: Amount rule states the final native exchange at the 
 | co2_carbon | co2_fossil | CO2_fossil=oxidized fossil carbon kg*44/12, only with measured carbon content, fossil fraction and incomplete-oxidation evidence; separate CO,CH4 and residual carbon. CO/NO2/PM use species-specific measurements or activity factors, never this carbon-to-CO2 formula. | fossil carbon oxidized; cp_use_emissions | kg CO2_fossil |  |
 | fuel_stock_balance | petrol_e10; engine_oil; recovered_petrol_spill; used_oil | Physical stock per material: H_stock+F_new=C+S+K+U (petrol); H_stock+F_new=K_bottle+K_sump+U+W_drain+B+L (oil). S=S_recovered+S_unresolved; spill/leak is not combustion. Separate burden closure: R_before+newly acquired unposted burden=A_supply+R_after. A_supply is only this interval depleted/irreversibly discarded portions’ unposted upstream share, including S and W_drain, excluding reusable U/K and previously posted shares. Native F_new and inherited H_stock are ledger records, not additive to allocated A_supply. Waste-oil/petrol treatment is a separate event and never credits original supply; if service shares were previously allocated, retain A_hist and transfer only R, never assume new or zero stock. | F_new; H_stock; A_hist; R_stock; C; S; K; U; W_drain; B; L; cp_use_fuel | separate physical stock, upstream shares and waste/unresolved fate |  |
 | logistics_modes | delivery_freight; empty_van_operation | Choose mutually exclusive mode per job/boundary: A=verified empty-inclusive supplier tkm reference; B=explicit loaded-only supplier tkm plus actual empty-operation d_empty*w (native km), sum w=1. Divide each attributable amount by its originating Q once. A complete measured vehicle subinventory replaces the loaded/empty references it covers and is not added; missing compatible boundary/unit remains a gap. Document and close causal co-load/failure/idle/external-beneficiary shares. | loaded_tkm; d_empty; w; Q; supplier boundary; cp_logistics | disjoint supplier tkm and empty vehicle-km intensities |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Synthetic closure examples (not observations or defaults)
 

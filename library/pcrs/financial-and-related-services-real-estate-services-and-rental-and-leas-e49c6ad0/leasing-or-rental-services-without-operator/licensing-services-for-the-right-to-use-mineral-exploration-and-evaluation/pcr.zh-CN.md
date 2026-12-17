@@ -125,6 +125,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_origin`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_seismic)
+  - 上限：max(H_seismic)
+  - 单位：km
+  - 基准：每参考流，按 qa_matched_records 独立核对 seismic
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 矿产勘探取芯钻探服务（`borehole`）
@@ -141,6 +149,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_origin`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_borehole)
+  - 上限：max(H_borehole)
+  - 单位：m
+  - 基准：每参考流，按 qa_matched_records 独立核对 borehole
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 岩芯地球化学测定服务（`assay`）
@@ -157,13 +173,21 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_origin`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_assay)
+  - 上限：max(H_assay)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 assay
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 交流电（`origin_electricity`）
 
 本原子交换按下述适用条件跨越所属过程边界，由该过程采集协议证明数量与归属。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 / MJ
 - 数量规则：将解释、评价及原始数据准备电表量与现场供应商用电分开；kWh × 3.6 后按 cp_origin 分配原件版本。
 - 数值来源模式：calculated_value (`calculated_value`)
@@ -173,6 +197,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_origin`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_origin_electricity)
+  - 上限：max(H_origin_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 origin_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 柴油（`field_diesel`）
@@ -189,6 +221,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_field`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_diesel)
+  - 上限：max(H_field_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 工艺用水（`field_water`）
@@ -205,6 +245,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_field`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_field_water)
+  - 上限：max(H_field_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 field_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 膨润土粉（`bentonite`）
@@ -221,6 +269,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_field`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_bentonite)
+  - 上限：max(H_bentonite)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 bentonite
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 取芯钻机（`drill_asset`）
@@ -237,6 +293,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_field`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_drill_asset)
+  - 上限：max(H_drill_asset)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 drill_asset
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ##### 废物流
@@ -268,6 +332,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_field`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_drilling_mud)
+  - 上限：max(H_drilling_mud)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 drilling_mud
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ##### 基本流
@@ -287,6 +359,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_field`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_fossil_co2)
+  - 上限：max(H_fossil_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 fossil_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ### 过程：授权核验与交付（`grant`）
@@ -312,13 +392,21 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_grant`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_incoming_right)
+  - 上限：max(H_incoming_right)
+  - 单位：item
+  - 基准：每参考流，按 qa_matched_records 独立核对 incoming_right
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 交流电（`grant_electricity`）
 
 本原子交换按下述适用条件跨越所属过程边界，由该过程采集协议证明数量与归属。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 / MJ
 - 数量规则：按 cp_grant 计量合同准备、来源/质量验证、安全交付与归档访问用电；纳入有归属依据的共享设施份额并仅归一一次。
 - 数值来源模式：calculated_value (`calculated_value`)
@@ -328,6 +416,14 @@ sync_with: pcr.en-US.md
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_grant`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_grant_electricity)
+  - 上限：max(H_grant_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 grant_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 数据归档服务器（`server_asset`）
@@ -374,6 +470,14 @@ Q 为声明完整期限内已接受且不重复的合同授权单位。每参考
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_grant`
 - 来源：`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：item
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ##### 废物流
@@ -393,6 +497,14 @@ Q 为声明完整期限内已接受且不重复的合同授权单位。每参考
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_grant`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_weee)
+  - 上限：max(H_weee)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 weee
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ##### 基本流
@@ -411,7 +523,7 @@ Q 为声明完整期限内已接受且不重复的合同授权单位。每参考
 
 本原子交换按下述适用条件跨越所属过程边界，由该过程采集协议证明数量与归属。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 / MJ
 - 数量规则：实际合同解释咨询、更正、重交与更新：cp_support 事件计量电力；未来待完成/情景事件单列，保留原授权 Q，并版本化替换。
 - 数值来源模式：calculated_value (`calculated_value`)
@@ -421,6 +533,14 @@ Q 为声明完整期限内已接受且不重复的合同授权单位。每参考
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_support`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_electricity)
+  - 上限：max(H_support_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ###### 铁路旅客运输服务（`rail`）
@@ -496,6 +616,14 @@ Q 为声明完整期限内已接受且不重复的合同授权单位。每参考
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_end`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_server_treatment)
+  - 上限：max(H_server_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 server_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ##### 废物流
@@ -515,6 +643,14 @@ Q 为声明完整期限内已接受且不重复的合同授权单位。每参考
 - 证据类型：calculated_from_collection (`calculated_from_collection`)
 - 采集协议：`cp_end`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_received_mud)
+  - 上限：max(H_received_mud)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 received_mud
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 ##### 基本流
@@ -550,7 +686,7 @@ Q 为声明完整期限内已接受且不重复的合同授权单位。每参考
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_origin | origin | seismic; borehole; assay; origin_electricity | 原件行及受益方账本 | edition_id; origin_scope; deposit_type; route; native_row_id; N0; H; Nrem; native_unit; supplier_R; R_unit; conversion; B0; Bposted; Brem; expansion_state; past_beneficiaries; failed_idle; cohort_remaining_capacity; current_share; allocation_reason; revisions; Q; row_role; supplier_applicability; supplier_dataset_id; supplier_scope; supplier_geography; supplier_technology; supplier_period; supplier_vector_bR; expansion_state | 逐原件读调查航迹/测线、钻探日志、样品链/实验室报告、电表、来源合同及历史负担记录；核对供应范围。 汇总规则：先逐行 Nrem×s；互斥选择原生展开或 Brem×s；未定容量留人工审查。 | km; m; item; MJ; 原生向量单位 | 每原件/每修订 | 从原件形成至当前及可论证未来群 | 全来源地域及全部受益方 | 每参考流 | 原件校验和、日志/发票、完整受益方及守恒账本 |
-| cp_field | origin | field_diesel; field_water; bentonite; drill_asset; drilling_mud; fossil_co2 | 自营现场、库存/资产及独立原件来源历史账本 | job_id; drilling_metres; survey_route; supplier_overlap; diesel_burn_kg; water_supplied_kg; density; bentonite_kg; stock_open; receipts; consumed; irreversible_unused_loss; stock_close; physical_withdrawal; posted_fraction; carried_vector; unposted_equivalent; rig_N0; rig_H; rig_Nrem; rig_B0; rig_Bposted; rig_Brem; phase_hours_capacity; used_reserved_failed_idle_hours; asset_revision; retirement_residual; fossil_carbon_fraction; oxidized_fraction; retained_exported_carbon; measured_species; compartment; method; mud_generated_kg; mud_composition; mud_water; waste_id; producer; Q; allocation_share; native_unit; supplier_R; R_unit; row_role; supplier_applicability; supplier_dataset_id; supplier_scope; supplier_geography; supplier_technology; supplier_period; supplier_vector_bR; expansion_state; rig_all_beneficiaries; rig_past_hours; rig_remaining_capacity; rig_current_hours; original_edition_allocation; original_edition_id; source_event_id; source_row_id; source_role; source_native_unit; source_N0; source_H; source_Nrem; source_current; source_remaining_after; source_B0; source_Bposted; source_Brem; source_Bcurrent; source_Bremaining_after; source_posting_ids; source_past_beneficiaries; source_complete_remaining_beneficiaries; source_failed_idle; source_capacity_basis; source_remaining_capacity; source_current_weight; source_all_remaining_weight; source_prospective_revision; source_retirement_residual; source_original_Q; source_expansion_state; original_waste_lot_id; original_waste_generated_history; original_treatment_completed_input_history; original_treatment_Bposted; prior_cp_end_settlement_id; later_duty_id; later_duty_original_Q; source_posting_once | 逐作业燃料/水表、配方称量、库存收发、钻机台账、按物种排放监测及废物称量；实际化学/工艺决定新增卡。 汇总规则：实物库存守恒；供应展开用未记账当量或携带向量一次；原件分配后归一一次；排放/废物不设 R。 为每版本/事件/源行读取来源原件及完整许可/自用/失败/闲置受益历史；在库存制造和设备阶段账之外，逐行核对 source_N0=source_H+source_current+source_remaining_after 及相应向量；历史 source_H 冻结，只分配 source_Nrem，物理源事件不重发生。已有处理完成记录与原件负担记账不同，引用 cp_end 已完成量及其向量历史，不重复采购处理；后来真实未完成义务单列。 | kg; item; h; m; 原生向量单位 | 每现场作业/资产阶段 | 原始现场事件及原件全历史至当前/有证据剩余受益群和后续义务 | 直接运营现场及所有共享作业 | 每参考流 | 仪表/密度/配方/碳与物种方法、库存及资产历史证据；原件来源行历史、完整受益群、容量证据与 cp_end 既往结算链接 |
+| cp_field | origin | field_diesel; field_water; bentonite; drill_asset; drilling_mud; fossil_co2 | 自营现场、库存/资产及独立原件来源历史账本 | job_id; drilling_metres; survey_route; supplier_overlap; diesel_burn_kg; water_supplied_kg; density; bentonite_kg; stock_open; receipts; consumed; irreversible_unused_loss; stock_close; physical_withdrawal; posted_fraction; carried_vector; unposted_equivalent; rig_N0; rig_H; rig_Nrem; rig_B0; rig_Bposted; rig_Brem; phase_hours_capacity; used_reserved_failed_idle_hours; asset_revision; retirement_residual; fossil_carbon_fraction; oxidized_fraction; retained_exported_carbon; measured_species; compartment; method; mud_generated_kg; mud_composition; mud_water; waste_id; producer; Q; allocation_share; native_unit; supplier_R; R_unit; row_role; supplier_applicability; supplier_dataset_id; supplier_scope; supplier_geography; supplier_technology; supplier_period; supplier_vector_bR; expansion_state; rig_all_beneficiaries; rig_past_hours; rig_remaining_capacity; rig_current_hours; original_edition_allocation; original_edition_id; source_event_id; source_row_id; source_role; source_native_unit; source_N0; source_H; source_Nrem; source_current; source_remaining_after; source_B0; source_Bposted; source_Brem; source_Bcurrent; source_Bremaining_after; source_posting_ids; source_past_beneficiaries; source_complete_remaining_beneficiaries; source_failed_idle; source_capacity_basis; source_remaining_capacity; source_current_weight; source_all_remaining_weight; source_prospective_revision; source_retirement_residual; source_original_Q; source_expansion_state; original_waste_lot_id; original_waste_generated_history; original_treatment_completed_input_history; original_treatment_Bposted; prior_cp_end_settlement_id; later_duty_id; later_duty_original_Q; source_posting_once 库存控制边界、批号、未用调入与调出数量、时间、对方、配对单号、退回分类和制造负担记账状态。 | 逐作业燃料/水表、配方称量、库存收发、钻机台账、按物种排放监测及废物称量；实际化学/工艺决定新增卡。 汇总规则：实物库存守恒；供应展开用未记账当量或携带向量一次；原件分配后归一一次；排放/废物不设 R。 为每版本/事件/源行读取来源原件及完整许可/自用/失败/闲置受益历史；在库存制造和设备阶段账之外，逐行核对 source_N0=source_H+source_current+source_remaining_after 及相应向量；历史 source_H 冻结，只分配 source_Nrem，物理源事件不重发生。已有处理完成记录与原件负担记账不同，引用 cp_end 已完成量及其向量历史，不重复采购处理；后来真实未完成义务单列。 | kg; item; h; m; 原生向量单位 | 每现场作业/资产阶段 | 原始现场事件及原件全历史至当前/有证据剩余受益群和后续义务 | 直接运营现场及所有共享作业 | 每参考流 | 仪表/密度/配方/碳与物种方法、库存及资产历史证据；原件来源行历史、完整受益群、容量证据与 cp_end 既往结算链接 |
 | cp_grant | grant | incoming_right; grant_electricity; server_asset; licensed_output; weee | 合同交付/设施及资产记录 | grant_id; version_hash; licensor; beneficiaries; deposit_type; territory; permitted_use; exclusivity; start; end; quality; acceptance; accepted_compatible_Q; rejected_work; right_native_N; native_unit; supplier_R; R_unit; recursion_scope; delivery_meter_kWh; facility_share_basis; server_N0; server_H; server_Nrem; server_B0; server_Bposted; server_Brem; phase_resource_hours; current_reserved_hours; all_beneficiary_hours; failed_idle_hours; remaining_capacity; prospective_revision; retirement_residual; weee_kg; waste_id; generating_Q; row_role; supplier_applicability; supplier_dataset_id; supplier_scope; supplier_geography; supplier_technology; supplier_period; supplier_vector_bR; expansion_state | 核对合同标的/权利链、验收与交付记录、分表/云计量、资产使用及退役称重；失败作业不得删去。 汇总规则：兼容已接受 Q；服务器按剩余原生台数及剩余容量份额，不按 N/R 台数；用电扣除已含供应量。 | item; kWh; MJ; resource-h; kg | 每授权/资产阶段 | 合同全期及资产历史/剩余阶段 | 许可方与实际交付/归档设施及全部共享用户 | 每参考流 | 权利与版本/质量、验收、原始资产/供应参考和用电证据 |
 | cp_support | support | support_electricity; rail | 合同事件记录 | event_id; original_grant; original_Q; duty; due_date; actual_scenario_pending; kWh; passenger_count; distance_km; class; route; native_unit; supplier_R; R_unit; conversion; provider_scope; completion; scenario_id; replaced_version; delta; settlement_once; row_role; supplier_applicability; supplier_dataset_id; supplier_scope; supplier_geography; supplier_technology; supplier_period; supplier_vector_bR; expansion_state | 合同排程与工单、电表、实名出行票据/距离及事件完成凭证；情景不用伪造实测。 汇总规则：关联原始 Q；实际替换情景或记差量一次，不能叠加。 | kWh; MJ; passenger-km; event | 每事件/结算 | 完整合同期限含交付后义务 | 实际支持/访问地点 | 每参考流 | 合同/工单/旅程、电表与版本化结算 |
 | cp_end | end | received_mud; mud_treatment; server_treatment | 废物责任与完成账本 | waste_id; producer; original_Q; original_allocation_share; composition; hazard; generated_kg; pending_producer_open_kg; pending_producer_close_kg; pending_transit_open_kg; pending_transit_close_kg; pending_operator_open_input_kg; pending_operator_close_input_kg; pending_other_open_kg; pending_other_close_kg; inprocess_pending_input_equivalent_kg; dispatched_kg; received_kg; completed_input_kg; pretreatment_loss_kg; pretreatment_loss_species; pretreatment_loss_compartment; pretreatment_loss_route; pretreatment_loss_evidence; transformation_input_kg; transformation_auxiliary_input_kg; transformation_residue_output_kg; transformation_species_outputs_kg; transformation_other_outputs_kg; transformation_evidence; route; operator; treatment_completion_evidence; native_unit; supplier_R; R_unit; supplier_boundary; actual_scenario_pending; scenario_id; replacement_version; delta; settlement_once; row_role; supplier_applicability; supplier_dataset_id; supplier_scope; supplier_geography; supplier_technology; supplier_period; supplier_vector_bR; expansion_state | 逐批磅单、转移联单、接收回执与实际完成证明；completed_input_kg 是已完成操作所接收的匹配处理输入质量，非残渣质量。pending_open/close 汇总产生者、运输在途、运营商及其他具名保管者的全部未完成量；运营商未完成在制品按原处理输入当量记，并另存实际物质量。处理前损失 仅指处理输入边界之前实测且有单独物种/环境区室或路线证据的损失，不含已完成处理内部转化。内部残渣/排放/其他输出另与输入及辅助投入守恒，不能从 completed_input 再减一次。 汇总规则：分配 completed_input/R 的完整供应向量，内部已含排放不再叠加；原份额/原Q及一次替换保留。 | kg; 原生向量单位 | 每批移交/完成 | 原产生批次至实际完成或明确待完成 | 产生者、运输/暂存及实际运营商 | 每参考流 | 逐保管者输入基准守恒、处理前损失物种/路线证据、完成输入及内部转化分账、原Q和一次结算 |
@@ -562,11 +698,12 @@ Q 为声明完整期限内已接受且不重复的合同授权单位。每参考
 | --- | --- | --- | --- | --- | --- |
 | expand_native | 适用产品/服务投入 | a_i = N_i,allocated / R_i; B_i = a_i × b_i(R_i). N 与 R 须同维且边界相容；R>0；N/R 无量纲。 | N_i; R_i; b_i | 未归一向量 | ghg-product-2011 |
 | remaining_share | 原件/资产 | Nrem=N0−H; x_j=Nrem×s_j; s_j=w_j/sum(w_all_remaining); sum(x_j)+Nremaining_after=Nrem. Bposted+sum(B_j)+Bremaining_after=B0。容量必须有独立证据，历史 H 不回写。 | N0; H; Nrem; B0; Bposted; Brem; w_j; w_all_remaining | 当前原生份额或携带向量，二选一 | ghg-product-2011 |
-| stock_balance | field_diesel; bentonite | opening+receipts=consumed+irreversible_unused_loss+closing; physical_withdrawal=consumed+irreversible_unused_loss. 另记已记账与携带负担；仅未记账制造当量进入采购展开，或仅释放携带向量一次。 | stock_open; receipts; consumed; irreversible_unused_loss; stock_close; posted_fraction; carried_vector | 守恒实物与负担 | ghg-product-2011 |
+| stock_balance | field_diesel; bentonite | opening+receipts+unused_transfer_in=consumed+irreversible_unused_loss+closing+returns+unused_transfer_out; physical_withdrawal=consumed+irreversible_unused_loss. 另记已记账与携带负担；仅未记账制造当量进入采购展开，或仅释放携带向量一次。 在同一批次、计量状态和期间内，收货、退回与未用调拨互斥。完整调拨不计耗用或损失，接收方承接原数量、已记账历史及未记制造负担。控制边界内的调拨相抵。 | stock_open; receipts; consumed; irreversible_unused_loss; stock_close; posted_fraction; carried_vector | 守恒实物与负担 | ghg-product-2011 |
 | electricity_conversion | 电力行 | E_MJ=3.6×E_kWh；先扣重叠供应量再按适用原件/服务份额分配；供应电源/电压/地域另证。 | kWh; allocation_share; overlap | MJ | ghg-product-2011 |
 | species_balance | fossil_co2 | CO2 = burned_fuel_kg × measured_fossil_carbon_fraction × oxidized_fraction ×44/12，仅在碳衡算含留存/转出并可核对时使用；CH4/N2O/NOx 等不得复制此式，须各自原件/模型与物种卡。 | burned_fuel_kg; fossil_carbon_fraction; oxidized_fraction; retained_exported_carbon | 排入空气的化石CO2质量（kg） | ghg-product-2011 |
 | waste_settlement | end | generated+pending_open=completed_input+pending_close+pretreatment_loss；pending 汇总产生者/在途/运营商（含未完成在制品的输入当量）/其他具名保管者；只扣有独立物种/路线证据的处理前损失。completed_input 为已完成处理的输入kg；内部另核对 completed_input+auxiliary_inputs=residues+species_releases+other_outputs，不重复扣转化损失。completed_input/R 供应展开保留原份额/Q，供应向量已含内部释放时不叠加。 | generated_kg; pending_producer_open_kg; pending_producer_close_kg; pending_transit_open_kg; pending_transit_close_kg; pending_operator_open_input_kg; pending_operator_close_input_kg; pending_other_open_kg; pending_other_close_kg; completed_input_kg; pretreatment_loss_kg; transformation_auxiliary_input_kg; transformation_residue_output_kg; transformation_species_outputs_kg; transformation_other_outputs_kg; supplier_R; original_Q | 实际/待完成/情景分列 | ghg-product-2011 |
 | final_normalization | 全部过程 | I=(sum(B_allocated)+direct_species_allocated)/Q；已展开携带量不再除供应 R；所有项只除相同的 Q 一次。 | B_allocated; direct_species_allocated; Q | 每1 item许可清单 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 
 ### 合成守恒示例
@@ -614,6 +751,7 @@ Q 为声明完整期限内已接受且不重复的合同授权单位。每参考
 | validate_ledgers | 检查实际各行属性/原生单位、协议过程归属、适用供应投入的 N 与 R 单位相容且 R>0（允许有实际证据的零分子）、历史/剩余/当前守恒、受益方/失败闲置容量、库存损失、互斥来源路径及只归一一次。 | ghg-product-2011 |
 | validate_coverage | 无法取得完整地震/钻探/样品/解释来源、其他适用化学品/物种、遗留资产或未来义务证据时，结果为不完整/人工审查；不得用示例默认填充或宣称方法批准。 | ghg-product-2011 |
 | validate_waste | 逐批验证质量与完成凭证、生成者原Q、实际/待完成/情景的互斥一次结算；终端退役后不得留下未来技术容量分摊残余。 | ghg-product-2011 |
+| verify_stock_transfers | 逐批核对调出与接收记录，查明差额后再结账，不得把未解释差额当成损耗。 | ghg-product-2011 |
 
 
 

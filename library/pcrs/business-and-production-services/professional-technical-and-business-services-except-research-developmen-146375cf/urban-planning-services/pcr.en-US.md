@@ -99,7 +99,7 @@ For actual local modelling, analysis or economic/environmental assessment; exclu
 
 Mandatory quantity derivation and state restrictions: Metered modelling, GIS and assessment electricity assigned by calc_pool, converted by calc_energy, then calc_normalize.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: `calculated_value`
@@ -109,6 +109,14 @@ Mandatory quantity derivation and state restrictions: Metered modelling, GIS and
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_analysis_power`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_analysis_power)
+  - Upper: max(H_analysis_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for analysis_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### GIS analysis computing service, 4 vCPU and 16 GiB RAM instance (`cloud`)
 
@@ -217,6 +225,14 @@ Mandatory quantity derivation and state restrictions: Actual sheets including re
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_printing`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_printing)
+  - Upper: max(H_printing)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for printing
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Completed repulping treatment service for segregated non-hazardous printed chemical-pulp paper waste (`paper_treatment`)
 
@@ -234,6 +250,14 @@ Mandatory quantity derivation and state restrictions: Actual completed-input mas
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_paper_treatment`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_treatment)
+  - Upper: max(H_paper_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -257,6 +281,14 @@ The accepted function and finite-duty status must be explicit, including partial
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_acceptance`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -276,6 +308,14 @@ Mandatory quantity derivation and state restrictions: Measured generated mass by
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste_paper`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_paper)
+  - Upper: max(H_waste_paper)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_paper
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -320,6 +360,14 @@ Mandatory quantity derivation and state restrictions: Actual occupied floor area
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_office`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office)
+  - Upper: max(H_office)
+  - Unit: m2*h
+  - Basis: Per reference flow, independently screened by qa_matched_records for office
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -347,7 +395,7 @@ Actual finite contracted duties only; future unsettled work is separately versio
 
 Mandatory quantity derivation and state restrictions: Actual internal correction, hearing response and retention electricity linked to finite events; calc_energy then calc_events and calc_normalize using original Q.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: `calculated_value`
@@ -357,6 +405,14 @@ Mandatory quantity derivation and state restrictions: Actual internal correction
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_followup_power`
 - Sources: `un-cpc3-2025`; `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_power)
+  - Upper: max(H_followup_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -410,6 +466,7 @@ No direct species is assumed absent. Audit actual sources: bought services conta
 | calc_events | followup_power | For finite event e bind original cohort/Q, duty interval, resource row/protocol and actual/scenario version. Partial actual replaces only matched forecast part once; retain separately labelled pending remainder. Final actual replaces remainder; never recalculate old events with new Q or amortise over asset/city life. | event IDs; cp_followup_power; cp_acceptance | actual and pending event records | ghg-product-2011 |
 | calc_expand | all inventory rows | After attribution, upstream eligible product/service INPUT q_native uses multiplier q_native/S for compatible finite S>0. Multiply the supplier inventory once. Post finite signed carried environmental vector directly in its own components/units, without supplier calls. Waste generation, elementary outputs, reference service and already posted movements have zero supplier calls. | q_native; S; carried vector; supplier scope | cohort environmental inventory | ghg-product-2011 |
 | calc_normalize | all inventory rows | For original cohort Q>0 finite, divide attributed native exchanges and separately expanded/carried environmental inventory by Q exactly once; reference output is 1 Item(s). Do not divide supplier multiplier by Q twice. | Q; cp_acceptance; attributed quantities | per reference flow | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

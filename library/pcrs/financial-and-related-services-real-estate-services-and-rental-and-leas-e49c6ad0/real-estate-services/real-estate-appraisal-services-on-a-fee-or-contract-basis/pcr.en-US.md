@@ -115,7 +115,7 @@ Original collection and normalization context: per declared reference flow
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 
 - Flow property / unit: Net calorific value / MJ
 
@@ -134,6 +134,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_office`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_electricity)
+  - Upper: max(H_office_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### District heating heat (`district_heat`)
@@ -165,6 +173,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_office`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_district_heat)
+  - Upper: max(H_district_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for district_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Office building (`office_building`)
@@ -351,6 +367,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_office`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_tap_water)
+  - Upper: max(H_tap_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for tap_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Activated-sludge treatment service for municipal wastewater (`sewer_treatment`)
@@ -384,6 +408,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_office`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_sewer_treatment)
+  - Upper: max(H_sewer_treatment)
+  - Unit: m3
+  - Basis: Per reference flow, independently screened by qa_matched_records for sewer_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Virtual machine compute service (`cloud_compute`)
@@ -446,6 +478,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_office`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_network_transfer)
+  - Upper: max(H_network_transfer)
+  - Unit: GB
+  - Basis: Per reference flow, independently screened by qa_matched_records for network_transfer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Cadastral property record retrieval service (`land_record`)
@@ -510,6 +550,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_office_waste`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_treatment)
+  - Upper: max(H_paper_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Controlled incineration service for waste black toner cartridges (`toner_treatment`)
@@ -543,6 +591,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_office_waste`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_toner_treatment)
+  - Upper: max(H_toner_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for toner_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ##### Waste flows
@@ -589,6 +645,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_office_waste`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Waste black toner cartridge (`toner_waste`)
@@ -620,6 +684,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_office_waste`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_toner_waste)
+  - Upper: max(H_toner_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for toner_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ##### Elementary flows
@@ -756,6 +828,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_site`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_petrol)
+  - Upper: max(H_petrol)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for petrol
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Automotive diesel (`diesel`)
@@ -787,6 +867,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_site`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Alternating current (`site_electricity`)
@@ -799,7 +887,7 @@ Original collection and normalization context: per declared reference flow
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 
 - Flow property / unit: Net calorific value / MJ
 
@@ -818,6 +906,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_site`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_site_electricity)
+  - Upper: max(H_site_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for site_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### 1,1,1,2-Tetrafluoroethane (`r134a_supply`)
@@ -881,6 +977,14 @@ Conditional on documented R134a occurrence and the specific downstream route; ac
 - Collection protocol: `cp_site`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_treatment)
+  - Upper: max(H_r134a_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ##### Waste flows
@@ -926,6 +1030,14 @@ Conditional on documented R134a occurrence and the specific downstream route; ac
 - Collection protocol: `cp_site`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_waste)
+  - Upper: max(H_r134a_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ##### Elementary flows
@@ -960,6 +1072,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_site`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_carbon_dioxide)
+  - Upper: max(H_carbon_dioxide)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for carbon_dioxide
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Methane, fossil, to air (`methane`)
@@ -991,6 +1111,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_site`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_methane)
+  - Upper: max(H_methane)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for methane
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### Dinitrogen monoxide, to air (`nitrous_oxide`)
@@ -1022,6 +1150,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_site`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_nitrous_oxide)
+  - Upper: max(H_nitrous_oxide)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for nitrous_oxide
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ###### 1,1,1,2-Tetrafluoroethane, to air (`r134a_air`)
@@ -1053,6 +1189,14 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 - Collection protocol: `cp_site`
 
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_air)
+  - Upper: max(H_r134a_air)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_air
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 
 ### Process: Appraisal completion and delivery (`delivery`)
@@ -1180,6 +1324,7 @@ Collection-output contract: Amount rule states the final exchange quantity at th
 | c_digital | cloud and network | vCPU*h=integral(vCPU allocation dt_seconds)/3600. Busy, reserved-idle and other reserved allocation are disjoint; traffic bytes/10^9 gives GB, GiB uses2^30 bytes and needs explicit conversion. Actual billing intervals follow real endpoints, not a 30-day default. Zero traffic may retain reserved capacity. Supplier functional reference and R match actual delivered resource, including responsibility for physical servers/power/cooling/network/end-of-life. | allocation timeline; seconds; byte counters; provider coverage; R | native resource B in vCPU*h or GB | `ghg-product-2011` |
 | c_waste | waste and actual treatment | Dispatch is measured primary data; opening storage+generation=dispatch+closing storage+documented other transfers is reconciliation, not a second correction. W is dispatch; T is actual completed compatible treatment. W/Q is a physical ledger, not an expanded elementary vector. Technology-specific treatment service expands T/Q once with one owner and explicit supplier-contained stages. Close accepted treatment with actual recovered outputs, air/water releases and downstream reject/sludge/ash/scrubber residue fates, avoiding another expansion of supplier-contained residues. Unknown technology, untraced residues and pending treatment are explicit completeness gaps or separately tagged scenarios replaced by actuals; no default recovery credit. Alternatives require distinct specific cards, not a selector or exclusion of appraisal variants. Capital end-of-life already in its asset vector is not added again. T requires evidence of completed treatment for the matched dispatch cohort, not merely facility acceptance or receipt. Reconcile recipient opening stock + receipts + transfers_in = actually_treated + closing stock + transfers_out. Keep received-but-untreated quantity pending, outside actual T. | dispatch scale; storage; treatment receipt and completion evidence; scenario replacement key; supplier coverage | separate W_i and T_i ledgers | `ghg-product-2011` |
 | c_vector | final environmental inventory | After q_i=B_i/Q, I=sum_{i in P}(q_i/R_i)*V_i + sum_{t in T}(q_t/R_t)*V_t + E/Q + H/Q. P is disjoint purchased-product/capital service inputs; T disjoint owned-treatment service inputs; V is supplier expanded environmental vector for positive unit-compatible reference R. E is directly collected elementary vector, H inherited already-expanded cohort vector. I never returns to native B and is never divided by Q again. Exclude reference output and waste dispatch; do not expand E or H. Label scenario components separately. | q_i; positive compatible R; supplier V; P/T ownership; direct E; inherited H; Q | I per completed qualified assignment | `ghg-product-2011` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 
 ### Data Quality Requirements

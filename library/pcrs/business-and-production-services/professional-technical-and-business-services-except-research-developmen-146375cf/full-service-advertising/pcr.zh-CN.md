@@ -115,6 +115,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_plan_power`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_plan_power)
+  - 上限：max(H_plan_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 plan_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 完整配置台式计算机（`desktop_manufacture`）
 
@@ -174,6 +182,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_execute_power`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_execute_power)
+  - 上限：max(H_execute_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 execute_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 成品CMYK印刷A2未涂布化学浆基纸质广告海报（`printed_poster`）
 
@@ -191,6 +207,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_poster`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_printed_poster)
+  - 上限：max(H_printed_poster)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 printed_poster
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 印刷报纸广告刊登服务（`newspaper_insertion`）
 
@@ -225,6 +249,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tv`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_tv_spot)
+  - 上限：max(H_tv_spot)
+  - 单位：s
+  - 基准：每参考流，按 qa_matched_records 独立核对 tv_spot
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 互联网展示广告交付服务（`digital_display`）
 
@@ -259,6 +291,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_photo`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_product_photo)
+  - 上限：max(H_product_photo)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 product_photo
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -284,6 +324,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_followup_power`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_power)
+  - 上限：max(H_followup_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 完整配置台式计算机（`followup_desktop`）
 
@@ -314,7 +362,7 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 
 - 选定流：完整广告活动服务
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345`; 物品数量单位组 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
-- 数量规则：1 件
+- 数量规则：1 Item(s)
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
@@ -322,6 +370,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_campaign`
 - 来源：un-cpc-2025, ghg-product-2011
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：库存、废物保管与处理结算（`settle`）
 
@@ -345,6 +401,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_shredding)
+  - 上限：max(H_paper_shredding)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_shredding
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -366,6 +430,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper_waste`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃CMYK印刷未涂布化学浆纸质海报（`poster_waste`）
 
@@ -383,6 +455,14 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_poster_waste`
 - 来源：ghg-product-2011
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_poster_waste)
+  - 上限：max(H_poster_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 poster_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -391,7 +471,7 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 | a_pool | 共享资源 | 先细分并直接归属实际资源。正共享池须采用所有受益者的有限非负有据驱动量，包括返工、失败和闲置活动，分母须有限且为正。已知零池不除法；未知不是零。失败/闲置责任须最终归入实际负责的活动输出群组，或保留为明确未解决缺口；零输出暂存账户不是最终归宿。优先物理因果关系；经济代理须论证并检验。 | ghg-product-2011 |
 | a_expand | 群组清单 | 先分配群组原生数量。只有合格未展开的上游产品/服务输入可按(q_native/S)*B_supplier调用相容供应方环境向量，S须有限且为正、原生单位与范围相同。直接基本流及已展开结转向量直接加入，再将群组总向量除以原始Q一次。参考输出、废物产生及非交换事件零供应方调用。结转V与供应方S是不同符号。 | ghg-product-2011 |
 | a_asset | 可重复使用的资本资产 | 各制造阶段互斥地属于已结清、合格未展开原生R或已展开结转V。每个分支前校验有限非负N0、R、C、d，0<=R<=N0、0<=d<=C、阶段历史调和及有限有符号向量V。d=0时不除法并保留状态，即使C=0且仍有负担。正d要求C>0：原生D=R*d/C、R_next=R-D；结转D_V=V*d/C、V_next=V-D_V；均C_next=C-d。已知零负担在校验后跳过除法，但实际使用仍减少C。已展开阶段不得新建原生R。仅C的前瞻修订保留N0、全部已入账历史、R和V各分量；实际退役时将剩余负担结算至负责群组，退役账户不得再用。 | ghg-product-2011 |
-| a_stock | 消耗品库存 | 分别按原制造阶段调和物理期初+入库=使用+不可逆未用损失+退回+期末。制造已入账与支付状态无关；物理期初是实际剩余库存，不是原始采购量。未展开的消耗及不可逆未用损失均须一次计入合格制造；已结清/结转数量零新增制造调用，适用向量只结转一次。未知物理损失去向不自动成为基本排放。 | ghg-product-2011 |
+| a_stock | 消耗品库存 | 分别按原制造阶段调和物理期初+入库+未用调入=未用调出+使用+不可逆未用损失+退回+期末。制造已入账与支付状态无关；物理期初是实际剩余库存，不是原始采购量。未展开的消耗及不可逆未用损失均须一次计入合格制造；已结清/结转数量零新增制造调用，适用向量只结转一次。未知物理损失去向不自动成为基本排放。 按 calc_stock 逐批核对。未用调拨与收货、退回、耗用和损失互斥，内部调拨相抵，原记账历史和剩余制造负担随批次转给接收方一次。 | ghg-product-2011 |
 | a_event | 有限义务 | 内部修改/报告是非交换事件登记，不是外购支持次数，也不是资产寿命份额。各事件关联原始Q、实际执行用电/资源协议、范围/截止期、版本、待履行预测及唯一结算键。增量实际完成须一次匹配其剩余预测；展示部分和最终状态，避免累计重复计入。外购处理是独立相容的实际输入。 | ghg-product-2011 |
 
 销售、再生、展示量或替代均不自动产生抵扣。上述详细台账是依据一般GHG分配指导提出的候选政策；反事实主张需要独立证据及相容研究目标。
@@ -409,8 +489,8 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 | cp_followup_power | followup | followup_power | foreground_record | 电表编号; 期初/期末读数; 时间戳; 实测W; 小时; 事件编号; 直接负载; 用电量池总量; 全部受益者; 驱动量; Q; 供应方S; 包含阶段 | 对本执行过程读取经校准分表或实测功率时间积分；核对总表并剔除供应方重叠。 强制汇总计算说明：按calc_energy和calc_cohort得到每参考流可归属过程MJ | kWh; MJ | 逐事件及期间结账 | 原始群组及所有关联后续义务 | 实际场址及已识别供应方 | 每个声明的参考流 | 可追溯记录、校准/版本及独立调和 |
 | cp_asset | plan | desktop_manufacture | foreground_record | 资产序号; 处理器; 内存; 存储; 显示器/外设; N0; 原已结清阶段; 物理保管; R或V; V分量单位; C; d; 阶段/受益者; 全部历史支取; 退役; Q; 供应方S | 连接采购/配置和使用日志、原阶段制造入账及有符号向量台账；校验历史与测量可用容量，不设默认寿命。 强制汇总计算说明：按原始群组计算合格D或结转D_V；calc_asset后calc_cohort | Item(s); h | 逐事件及期间结账 | 原始群组及所有关联后续义务 | 实际场址及已识别供应方 | 每个声明的参考流 | 可追溯记录、校准/版本及独立调和 |
 | cp_followup_asset | followup | followup_desktop | foreground_record | 事件编号; 资产序号; 处理器; 内存; 存储; 显示器/外设; N0; 原已结清阶段; 物理保管; R或V; V分量单位; C; d; 阶段/受益者; 全部历史支取; 退役; Q; 供应方S | 将独立后续工作事件使用与cp_internal_event及同一原始资本账户核对；连接采购/配置和使用日志、原阶段制造入账及有符号向量台账；校验历史与测量可用容量，不设默认寿命。 强制汇总计算说明：按原始群组计算合格D或结转D_V；calc_asset后calc_cohort | Item(s); h | 逐事件及期间结账 | 原始群组及所有关联后续义务 | 实际场址及已识别供应方 | 每个声明的参考流 | 可追溯记录、校准/版本及独立调和 |
-| cp_paper | plan | paper_stock | foreground_record | 批次/等级; 实测纸张质量; 实际物理期初; 入库; 使用; 不可逆未用损失; 退回; 期末; 原N0; 消耗历史; 已结清制造; 剩余R或V; 各去向; Q; 供应方S | 按原批次使用经校准称重及库存移动记录；区分支付状态、物理消耗和制造入账。 强制汇总计算说明：calc_stock合格消耗加损失或结转向量，每参考流 | kg | 逐事件及期间结账 | 原始群组及所有关联后续义务 | 实际场址及已识别供应方 | 每个声明的参考流 | 可追溯记录、校准/版本及独立调和 |
-| cp_poster | execute | printed_poster | foreground_record | 供应方; 尺寸; 实测定量; 纸张/油墨/后加工身份; 物理期初; 交付/验收/拒收数量; 使用; 不可逆未用损失; 退回/期末数量; 实测单份质量; 制造阶段及原生/结转/已入账历史; 供应方S; 已含废品范围; 群组Q | 核对采购规格、供应方生产和交付验收；保留成品边界及原废品责任。 强制汇总计算说明：每参考流合格成品投入数量；calc_cohort | Item(s) | 逐事件及期间结账 | 原始群组及所有关联后续义务 | 实际场址及已识别供应方 | 每个声明的参考流 | 可追溯记录、校准/版本及独立调和 |
+| cp_paper | plan | paper_stock | foreground_record | 批次/等级; 实测纸张质量; 实际物理期初; 入库; 使用; 不可逆未用损失; 退回; 期末; 原N0; 消耗历史; 已结清制造; 剩余R或V; 各去向; Q; 供应方S 库存控制边界、批号、未用调入与调出数量、时间、对方、配对单号、退回分类和制造负担记账状态。 | 按原批次使用经校准称重及库存移动记录；区分支付状态、物理消耗和制造入账。 强制汇总计算说明：calc_stock合格消耗加损失或结转向量，每参考流 | kg | 逐事件及期间结账 | 原始群组及所有关联后续义务 | 实际场址及已识别供应方 | 每个声明的参考流 | 可追溯记录、校准/版本及独立调和 |
+| cp_poster | execute | printed_poster | foreground_record | 供应方; 尺寸; 实测定量; 纸张/油墨/后加工身份; 物理期初; 交付/验收/拒收数量; 使用; 不可逆未用损失; 退回/期末数量; 实测单份质量; 制造阶段及原生/结转/已入账历史; 供应方S; 已含废品范围; 群组Q 库存控制边界、批号、未用调入与调出数量、时间、对方、配对单号、退回分类和制造负担记账状态。 | 核对采购规格、供应方生产和交付验收；保留成品边界及原废品责任。 强制汇总计算说明：每参考流合格成品投入数量；calc_cohort | Item(s) | 逐事件及期间结账 | 原始群组及所有关联后续义务 | 实际场址及已识别供应方 | 每个声明的参考流 | 可追溯记录、校准/版本及独立调和 |
 | cp_newspaper | execute | newspaper_insertion | foreground_record | 期次; 版别; 刊登日期; 广告尺寸/色彩; 完成数量; 供应方S; 纸张/印刷/发行包含范围; Q | 出版方样报及完成证明，不仅是采购订单 强制汇总计算说明：每参考流实际完成的相容原生投入；calc_cohort | Item(s) | 逐事件及期间结账 | 原始群组及所有关联后续义务 | 实际场址及已识别供应方 | 每个声明的参考流 | 可追溯记录、校准/版本及独立调和 |
 | cp_tv | execute | tv_spot | foreground_record | 频道; 地域; 实际排期; 确认秒数; 单条时长; 供应方S; 播出/制作阶段; Q | 核对播出方实播日志、合同和供应方边界 强制汇总计算说明：每参考流实际完成的相容原生投入；calc_cohort | s | 逐事件及期间结账 | 原始群组及所有关联后续义务 | 实际场址及已识别供应方 | 每个声明的参考流 | 可追溯记录、校准/版本及独立调和 |
 | cp_digital | execute | digital_display | foreground_record | 广告服务器定义; 已服务及无效数量; 完成标志; 设备类别; 地域; 时间; 供应方S; 网络/服务器/用户设备范围; Q | 导出已去重可归属服务器日志，并独立核对供应方报告活动及包含能源 强制汇总计算说明：每参考流实际完成的相容原生投入；calc_cohort | Item(s) | 逐事件及期间结账 | 原始群组及所有关联后续义务 | 实际场址及已识别供应方 | 每个声明的参考流 | 可追溯记录、校准/版本及独立调和 |
@@ -428,9 +508,10 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 | calc_energy | plan_power, execute_power, followup_power | E_kWh = 电表期末-期初，或sum(实测W*h)/1000；E_MJ=3.6*E_kWh；仅分配无重叠负载及有据共享池。 | 电表读数; 实测W; 小时; 驱动量; Q | 群组MJ | ghg-product-2011 |
 | calc_cohort | 所有清单行 | 将原生q归属负责的原始群组；合格上游投入向量=(q_native/S)*B_supplier；加入直接及结转向量；结果=B_cohort/Q一次。废物/参考输出是物理账户，零供应方调用。 | q_native; S; B_supplier; 直接向量; 结转V; 原始Q | 每参考流向量 | ghg-product-2011 |
 | calc_asset | desktop_manufacture, followup_desktop | 在d=0/原生/结转/零负担分支前执行a_asset校验；仅合法正d、C使用D=R*d/C或D_V=V*d/C；保留阶段历史且C_next=C-d；修订只改C，退役结算守恒剩余量。 | N0; R; C; d; V; 原历史; Q | 合格D或结转D_V | ghg-product-2011 |
-| calc_stock | paper_stock, paper_waste, printed_poster, poster_waste | 期初+入库=使用+不可逆未用损失+退回+期末；各阶段原生合格量=未展开使用+未展开不可逆未用损失；结转制造向量按适用消耗/损失份额一次流转。不推断空气去向。 | 物理期初; 入库; 使用; 未用损失; 退回; 期末; 阶段历史; R或V | 按阶段守恒的库存及制造 | ghg-product-2011 |
+| calc_stock | paper_stock, paper_waste, printed_poster, poster_waste | 期初+入库+未用调入=未用调出+使用+不可逆未用损失+退回+期末；各阶段原生合格量=未展开使用+未展开不可逆未用损失；结转制造向量按适用消耗/损失份额一次流转。不推断空气去向。 在同一批次、计量状态和期间内，收货、退回与未用调拨互斥。完整调拨不计耗用或损失，接收方承接原数量、已记账历史及未记制造负担。控制边界内的调拨相抵。 | 物理期初; 入库; 使用; 未用损失; 退回; 期末; 阶段历史; R或V | 按阶段守恒的库存及制造 | ghg-product-2011 |
 | calc_waste | paper_waste, poster_waste, paper_shredding | 现场期末=现场期初+新产生-发运；在途期末=在途期初+发运-接收；运营方期末=运营方期初+接收-完成；其他退回/转移/损失另列。处理调用仅用相容实际完成投入；待完成预测独立版本化，匹配实际一次替换预测并保留原产生Q。不得再次发运运营方已接收物料。 | 期初各隔室; 新产生; 发运; 接收; 完成; 其他转移; 原始群组ID; 原始Q; 版本 | 分开的保管、实际处理与待完成项 | ghg-product-2011 |
 | calc_event | cp_internal_event | 对各原事件键，保留先前实际项，只以增量实际执行资源向量替换匹配剩余预测；待履行范围持续明确至最终完成。不建事件交换或资产寿命份额。 | 事件键; 原始Q; 先前实际; 增量实际; 剩余预测; 资源协议编号 | 版本化实际与待履行结算 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 
@@ -461,6 +542,7 @@ GHG来源只支持一般服务参考、边界透明和分配原则。本方法�
 | v_ledgers | 全部台账 | 拒绝非有限/负物理状态、超额支取、历史不闭合、重复阶段、无支持供应方S及预测当作实际。有符号向量分量可为负但须有限且守恒。 | ghg-product-2011 |
 | v_coverage | 全部过程 | 记录已接受输入、已执行/跳过检查、发现、需人工审查条件和缺口。空缺UUID、未知去向或实际资源路线缺失均阻止声称完整清单；自动检查不建立科学或翻译批准。 | ghg-product-2011 |
 | v_custody | 废物及有限义务 | 逐一检查现场/在途/运营方隔室、原Q、完成证据、待履行版本和唯一结算键；实际增量只一次替换匹配预测。 | ghg-product-2011 |
+| verify_stock_transfers | calc_stock | 逐批核对调出与接收记录，查明差额后再结账，不得把未解释差额当成损耗。 | ghg-product-2011 |
 
 ## 10. 发布数据集画像
 

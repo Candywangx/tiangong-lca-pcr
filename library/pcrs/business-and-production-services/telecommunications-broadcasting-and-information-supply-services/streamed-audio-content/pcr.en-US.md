@@ -118,6 +118,14 @@ Actual AC end-use electricity; non-overlapping interval/mode measurements includ
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_production_electricity)
+  - Upper: max(H_production_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for production_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Audio production workstation (`production_workstation`)
 
@@ -328,6 +336,14 @@ Actual attributable road journeys and propulsion/occupancy; do not add fuel embe
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transport`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_production_road)
+  - Upper: max(H_production_road)
+  - Unit: vehicle-km
+  - Basis: Per reference flow, independently screened by qa_matched_records for production_road
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -361,6 +377,14 @@ Actual AC end-use electricity; non-overlapping interval/mode measurements includ
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_capture_electricity)
+  - Upper: max(H_capture_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for capture_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Live audio contribution encoder (`capture_encoder`)
 
@@ -406,6 +430,14 @@ Actual provider-native link-hours, endpoint/bandwidth/quality and fixed/mobile/s
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_suppliers`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_capture_link)
+  - Upper: max(H_capture_link)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for capture_link
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -439,6 +471,14 @@ Actual AC end-use electricity; non-overlapping interval/mode measurements includ
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_delivery_electricity)
+  - Upper: max(H_delivery_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for delivery_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Audio streaming origin server (`origin_server`)
 
@@ -454,6 +494,14 @@ Actual self-managed encoding/packaging/origin/DRM/account hardware. Multiple sof
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_origin_server)
+  - Upper: max(H_origin_server)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for origin_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Audio stream cache server (`cache_server`)
 
@@ -499,6 +547,14 @@ Actual own router outside complete supplier equipment/energy coverage. Measured 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_delivery_router)
+  - Upper: max(H_delivery_router)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for delivery_router
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Audio streaming site Ethernet cable (`site_cable`)
 
@@ -529,6 +585,14 @@ Actual native instance-h with vCPU/memory/region/encoding capacity and idle. Com
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_suppliers`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_hosted_compute)
+  - Upper: max(H_hosted_compute)
+  - Unit: instance-h
+  - Basis: Per reference flow, independently screened by qa_matched_records for hosted_compute
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hosted audio object storage service (`hosted_storage`)
 
@@ -667,6 +731,14 @@ Actual AC end-use electricity; non-overlapping interval/mode measurements includ
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_receiving_electricity)
+  - Upper: max(H_receiving_electricity)
+  - Unit: kWh
+  - Basis: Per reference flow, independently screened by qa_matched_records for receiving_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Audio streaming smartphone (`reader_phone`)
 
@@ -772,6 +844,14 @@ Actual incremental/attributed in-vehicle audio receiver and power scope. Vehicle
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_car_receiver)
+  - Upper: max(H_car_receiver)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for car_receiver
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Audio listening headphones (`headphones`)
 
@@ -970,6 +1050,14 @@ Actual backup generator diesel from fuel balance, disjoint from purchased genera
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_backup_diesel)
+  - Upper: max(H_backup_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for backup_diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Tap water for audio service cooling (`cooling_water`)
 
@@ -985,6 +1073,14 @@ Actual external makeup water, preserve whole solution mass and evidenced water-c
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_water)
+  - Upper: max(H_cooling_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane refrigerant (R134a) (`r134a_input`)
 
@@ -1023,6 +1119,14 @@ Only externally transferred product with evidenced usable specification and reci
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `epa-refrigerant-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_product)
+  - Upper: max(H_r134a_product)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_product
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -1040,6 +1144,14 @@ Waste solution transferred to identified external wastewater treatment only; dir
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cooling_blowdown)
+  - Upper: max(H_cooling_blowdown)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for cooling_blowdown
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste R134a refrigerant for recovery (`r134a_waste`)
 
@@ -1055,6 +1167,14 @@ Actual external waste batch for recovery, not the same batch as usable returned 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `epa-refrigerant-2020`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_waste)
+  - Upper: max(H_r134a_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1072,6 +1192,14 @@ Actual fossil combustion to air measured or evidenced fuel-carbon balance; 44/12
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_combustion_co2)
+  - Upper: max(H_combustion_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for combustion_co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Water vapour to air from cooling (`water_vapour`)
 
@@ -1087,6 +1215,14 @@ Actual water-component evaporation to air, distinct from entrained liquid drift;
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_vapour)
+  - Upper: max(H_water_vapour)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_vapour
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Liquid water to air from cooling drift (`water_drift`)
 
@@ -1102,6 +1238,14 @@ Actual drift water-component kg to air; solutes need separate actual elementary 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_drift)
+  - Upper: max(H_water_drift)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_drift
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Liquid water to surface freshwater from cooling (`water_discharge`)
 
@@ -1117,6 +1261,14 @@ Only actual permitted direct surface-freshwater discharge, water-component kg an
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_water_discharge)
+  - Upper: max(H_water_discharge)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for water_discharge
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-Tetrafluoroethane (R134a) to air (`r134a_air`)
 
@@ -1163,6 +1315,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_production_workstation)
+  - Upper: max(H_retired_production_workstation)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_production_workstation
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired audio recording microphone (`retired_production_microphone`)
 
@@ -1178,6 +1338,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_production_microphone)
+  - Upper: max(H_retired_production_microphone)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_production_microphone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired audio recording interface (`retired_production_interface`)
 
@@ -1193,6 +1361,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_production_interface)
+  - Upper: max(H_retired_production_interface)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_production_interface
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired portable audio field recorder (`retired_production_recorder`)
 
@@ -1208,6 +1384,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_production_recorder)
+  - Upper: max(H_retired_production_recorder)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_production_recorder
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired audio mixing console (`retired_production_mixer`)
 
@@ -1223,6 +1407,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_production_mixer)
+  - Upper: max(H_retired_production_mixer)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_production_mixer
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired studio monitor loudspeaker (`retired_production_monitor`)
 
@@ -1238,6 +1430,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_production_monitor)
+  - Upper: max(H_retired_production_monitor)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_production_monitor
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired studio monitoring headphones (`retired_production_headphone`)
 
@@ -1253,6 +1453,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_production_headphone)
+  - Upper: max(H_retired_production_headphone)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_production_headphone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired acoustic piano for audio production (`retired_production_piano`)
 
@@ -1268,6 +1476,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_production_piano)
+  - Upper: max(H_retired_production_piano)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_production_piano
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired electronic musical keyboard (`retired_production_keyboard`)
 
@@ -1283,6 +1499,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_production_keyboard)
+  - Upper: max(H_retired_production_keyboard)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_production_keyboard
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired live audio contribution encoder (`retired_capture_encoder`)
 
@@ -1298,6 +1522,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_capture_encoder)
+  - Upper: max(H_retired_capture_encoder)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_capture_encoder
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired live audio contribution communications terminal (`retired_capture_terminal`)
 
@@ -1313,6 +1545,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_capture_terminal)
+  - Upper: max(H_retired_capture_terminal)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_capture_terminal
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired audio streaming origin server (`retired_origin_server`)
 
@@ -1328,6 +1568,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_origin_server)
+  - Upper: max(H_retired_origin_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_origin_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired audio stream cache server (`retired_cache_server`)
 
@@ -1343,6 +1591,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_cache_server)
+  - Upper: max(H_retired_cache_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_cache_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired audio master and streaming storage appliance (`retired_audio_storage`)
 
@@ -1358,6 +1614,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_audio_storage)
+  - Upper: max(H_retired_audio_storage)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_audio_storage
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired audio streaming site router (`retired_delivery_router`)
 
@@ -1373,6 +1637,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_delivery_router)
+  - Upper: max(H_retired_delivery_router)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_delivery_router
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired audio streaming site Ethernet cable (`retired_site_cable`)
 
@@ -1388,6 +1660,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_site_cable)
+  - Upper: max(H_retired_site_cable)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_site_cable
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired audio streaming smartphone (`retired_reader_phone`)
 
@@ -1403,6 +1683,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_reader_phone)
+  - Upper: max(H_retired_reader_phone)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_reader_phone
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired audio streaming tablet computer (`retired_reader_tablet`)
 
@@ -1418,6 +1706,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_reader_tablet)
+  - Upper: max(H_retired_reader_tablet)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_reader_tablet
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired audio streaming laptop computer (`retired_reader_laptop`)
 
@@ -1433,6 +1729,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_reader_laptop)
+  - Upper: max(H_retired_reader_laptop)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_reader_laptop
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired audio streaming desktop computer (`retired_reader_desktop`)
 
@@ -1448,6 +1752,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_reader_desktop)
+  - Upper: max(H_retired_reader_desktop)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_reader_desktop
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired networked smart loudspeaker (`retired_smart_speaker`)
 
@@ -1463,6 +1775,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_smart_speaker)
+  - Upper: max(H_retired_smart_speaker)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_smart_speaker
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired network audio player (`retired_network_player`)
 
@@ -1478,6 +1798,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_network_player)
+  - Upper: max(H_retired_network_player)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_network_player
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired in-vehicle network audio receiver (`retired_car_receiver`)
 
@@ -1493,6 +1821,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_car_receiver)
+  - Upper: max(H_retired_car_receiver)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_car_receiver
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired audio listening headphones (`retired_headphones`)
 
@@ -1508,6 +1844,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_headphones)
+  - Upper: max(H_retired_headphones)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_headphones
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired external audio playback loudspeaker (`retired_external_speaker`)
 
@@ -1523,6 +1867,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_external_speaker)
+  - Upper: max(H_retired_external_speaker)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_external_speaker
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired network audio recording endpoint (`retired_machine_recorder`)
 
@@ -1538,6 +1890,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_machine_recorder)
+  - Upper: max(H_retired_machine_recorder)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_machine_recorder
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired audio receiving premises router (`retired_reader_router`)
 
@@ -1553,6 +1913,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_reader_router)
+  - Upper: max(H_retired_reader_router)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_reader_router
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired structural steel for audio service facilities (`retired_site_steel`)
 
@@ -1568,6 +1936,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_site_steel)
+  - Upper: max(H_retired_site_steel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_site_steel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired concrete for audio service foundations (`retired_site_concrete`)
 
@@ -1583,6 +1959,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_site_concrete)
+  - Upper: max(H_retired_site_concrete)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_site_concrete
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Retired stationary lead-acid backup battery (`retired_backup_battery`)
 
@@ -1598,6 +1982,14 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_retirement`
 - Sources: `itu-l1410-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_retired_backup_battery)
+  - Upper: max(H_retired_backup_battery)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for retired_backup_battery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -1624,7 +2016,7 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 | `cp_assets` | production; live_capture; delivery; receiving; facilities | physical stock and calendar life | engineering/asset/cohort and supplier records | asset/model/serial/configuration; net Item(s)/kg/physical m; integrated constituents; install/retire/hold dates; disjoint stock slices; actual production or service resource window; in-service calendar intersection T; evidenced calendar life L; shares and complete beneficiaries | Reconcile physical stock, assembly scope and changes, reused/rented equipment and actual ownership/provider overlap. Include powered-off/sleep/idle in-service time; active render/listen time is only a separate allocation key. Historic production equipment belongs to its production window, not current stream W | Item(s); kg; m; calendar time | every stock change and actual matched window | Complete profile-specific actual windows: W entitlement intervals, full request cohort or explicitly partial same-W throughput; sampling/gaps explicit | All selected content/profile resources and actual endpoint/listener scope | per reference flow | Original logs, definitions, calibration, provider scope, pool/cohort balances and uncertainty |
 | `cp_suppliers` | live_capture; delivery; receiving | native lifecycle supply and idle pools | primary provider inventory, reservations and counters | provider/region/stage; actual instance-h/GB-month/GB/h/execution; platform/encode/link/storage class/capacity/channels/replication; calendar month/partial convention; native interface/layer and attempts; complete/partial capital/use/power/cooling/content/network/terminal/EOL; resource windows; zero-use/pre-request/inter-event pool and all beneficiaries/shares | Verify provider-native unit/class and lifecycle, then full package OR disjoint baseline/variable/stages. Reconcile complete calendar holding/idle pools, not only billable output traffic. No conversion of bytes/jobs/allowance/cost to human listening or valid endpoint media time. Other native units require a separate atomic card and evidence | instance-h; GB-month; GB; h; execution | each reservation/use/month and complete resource pools | Complete profile-specific actual windows: W entitlement intervals, full request cohort or explicitly partial same-W throughput; sampling/gaps explicit | All selected content/profile resources and actual endpoint/listener scope | per reference flow | Original logs, definitions, calibration, provider scope, pool/cohort balances and uncertainty |
 | `cp_transport` | production; live_capture; facilities | production travel, capital deployment, repair and recovery | dated journeys, work orders and associated asset/cohort routes | stage/date/job/asset/cohort; actual resource window; native passenger/vehicle-km, class/occupancy/propulsion; initial lifetime deployment and recovery route; associated calendar T/L; actual repair versus replacement deployment; supplier coverage and shares | Actual production/support and repair use observed journeys directly, not a second amortization. Initial capital and annual-equivalent recovery follow matched asset/cohort T/L; actual dated recovery requires coherent event/manufacture mode. Passenger and vehicle distances stay distinct; no complete transport plus embedded fuel duplicate | passenger-km; vehicle-km | each dated journey/stage and matched lifetime route | Complete profile-specific actual windows: W entitlement intervals, full request cohort or explicitly partial same-W throughput; sampling/gaps explicit | All selected content/profile resources and actual endpoint/listener scope | per reference flow | Original logs, definitions, calibration, provider scope, pool/cohort balances and uncertainty |
-| `cp_utilities` | facilities | backup fuel and emissions | fuel stock, generator meter and stack/carbon evidence | opening/receipts/closing/external transfers; diesel kg; generated electricity boundary; fossil carbon fraction/oxidation or measured stack kg; share | Reconcile all stock transfers and measured use, no assumed emission/carbon fractions. Generated electricity is not added again as purchased supply | kg; kWh | each fuel/use event and matched resource-window balance | Complete profile-specific actual windows: W entitlement intervals, full request cohort or explicitly partial same-W throughput; sampling/gaps explicit | All selected content/profile resources and actual endpoint/listener scope | per reference flow | Original logs, definitions, calibration, provider scope, pool/cohort balances and uncertainty |
+| `cp_utilities` | facilities | backup fuel and emissions | fuel stock, generator meter and stack/carbon evidence | opening/receipts/closing/external transfers; diesel kg; generated electricity boundary; fossil carbon fraction/oxidation or measured stack kg; share Fuel carbon content and origin by lot, oxidation and capture by source, net measurement boundary, fossil share of net emissions and supporting evidence. Opening and closing stock by fuel lot, external movements, metered burner feed, measured pre-combustion leakage and discard by destination, prior supply postings. | Reconcile all stock transfers and measured use, no assumed emission/carbon fractions. Generated electricity is not added again as purchased supply Reconcile source-specific releases with the net total on the same boundary. | kg; kWh | each fuel/use event and matched resource-window balance | Complete profile-specific actual windows: W entitlement intervals, full request cohort or explicitly partial same-W throughput; sampling/gaps explicit | All selected content/profile resources and actual endpoint/listener scope | per reference flow | Original logs, definitions, calibration, provider scope, pool/cohort balances and uncertainty |
 | `cp_cooling` | facilities | water-component and chemical stocks | meters, composition/density and whole-system charge/transfer records | all inlets/outlets/stocks; solution kg or original m3; actual temperature/composition/density kg/m3; water fraction; water-component kg; vapour/drift/blowdown/direct freshwater and pollutants; equipment+cylinder R134a opening/closing, separately purchased bulk versus equipment-contained precharge, equipment LCI charge coverage/gaps, charge-inside-equipment imports/exports versus recovered bulk usable/waste batches and recipient, internal recovery; share | One complete equipment-plus-store boundary. Convert m3 to solution kg once by evidenced finite positive density, then water kg by evidenced finite water fraction[0,1]; balances use water-component kg, waste solution flow retains full mass. Equipment-contained charge included in equipment LCI enters stock reconciliation only, not a second bulk purchase. Trace each exported batch as charge still inside equipment OR separately recovered usable/waste bulk, never both. Internal chemical recovery/recharge cancels, never subtract twice | kg | each transfer/service; monthly/W balance | Complete profile-specific actual windows: W entitlement intervals, full request cohort or explicitly partial same-W throughput; sampling/gaps explicit | All selected content/profile resources and actual endpoint/listener scope | per reference flow | Original logs, definitions, calibration, provider scope, pool/cohort balances and uncertainty |
 | `cp_retirement` | retirement | asset/cohort mass and fate | calibrated net weights, cohort and treatment ledgers | asset/cohort/model/configuration; count or actual physical cable m; matched measured kg/Item(s) or kg/m; native structural/battery kg; net batch weighing; packaging/contained parts; annual-equivalent T/L or actual dated resource-window events; external waste/usable/in-situ/unknown fate fractions; destination/treatment and supplier coverage; share | Match each waste card to its asset and choose one measured native mass bridge. Keep modelled lifecycle EOL versus actual resource-window event ledger separate and coherent with manufacturing/cohort time. Unknown/unrecovered fate not silently collected waste or zero | kg; Item(s); physical m; calendar time | each measured batch/event and matched cohort | Complete profile-specific actual windows: W entitlement intervals, full request cohort or explicitly partial same-W throughput; sampling/gaps explicit | All selected content/profile resources and actual endpoint/listener scope | per reference flow | Original logs, definitions, calibration, provider scope, pool/cohort balances and uncertainty |
 
@@ -1638,9 +2030,10 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 | `calc_assets` | production_workstation; production_microphone; production_interface; production_recorder; production_mixer; production_monitor; production_headphone; production_piano; production_keyboard; capture_encoder; capture_terminal; origin_server; cache_server; audio_storage; delivery_router; site_cable; reader_phone; reader_tablet; reader_laptop; reader_desktop; smart_speaker; network_player; car_receiver; headphones; external_speaker; machine_recorder; reader_router; site_steel; site_concrete; backup_battery | Each physical input=sum_s(net installed stock Item(s)/kg/physical m in disjoint slice s×T_s/L_s×one final attributable share)/D. T_s is in-service calendar duration intersected with the true profile-specific resource window, not historical age or powered-on hours: eligible W entitlement intervals, actual historic B_c production windows, complete request-cohort associated periods, or W for period-throughput. L_s is evidenced calendar useful life in the same units; include powered-off/sleep/idle, actual stock changes and no complete-kit/component duplicates. Content reuse is a distinct partition, not equipment life. Already-built B_c asset quantities are not amortized again. | cp_assets; cp_content; cp_media | native physical asset input per reference flow | `itu-l1410-2024` |
 | `calc_suppliers` | capture_link; delivery; fixed_access; mobile_access; mobile_reservation | Each specific supplier input=actual native instance-h/GB-month/GB/h/execution in matching resource windows×one attributable share/D. Sum compatible resources only with real capacity, region, quality, replica and calendar-month conventions. Preserve zero-use reservation and complete pre-request/inter-event holding pools with all beneficiaries; no traffic-only erasure of baseline. Use full package OR disjoint baseline/variable/stages, not embedded local energy/capital/cooling/network/EOL again. Encoding jobs/bytes and source/CDN output never convert to actual client render/listener hours without independent profile evidence. Unknown provider lifecycle or pool residual prevents unsupported completeness. | cp_suppliers; cp_media | native supplier input per reference flow | `itu-l1410-2024` |
 | `calc_transport` | production_rail; production_air; production_road; maintenance_transport | Actual dated production/support and maintenance/repair journeys in the applicable true resource windows: sum observed passenger-km or vehicle-km×one attributable share/D, no second T/L. Initial capital deployment: matching lifetime deployment route×associated asset/cohort calendar T/L×one share/D; replacement deployment follows replacement asset, not ordinary repair. Recovery uses either matched lifetime route×annual-equivalent T/L OR actual dated recovery route with coherent actual-event manufacture/EOL reconciliation, not both. Include actual return/mobilization once, keep passenger versus vehicle units and supplier coverage distinct. No travel presumed caused by listening. | cp_transport; cp_assets; cp_retirement; cp_media | native distance per reference flow | `itu-l1410-2024` |
-| `calc_utilities` | backup_diesel; combustion_co2 | Fuel use=opening+external receipts-closing-external transfers, reconciled to actual generator use. Diesel input=fuel use×one share/D. FossilCO2=(measured stack kg OR fuel kg×evidenced fossil-carbon mass fraction×evidenced oxidation fraction×44/12)×one share/D; choose one method.44/12 follows CO2/C molecular-mass balance, not a sourced ITU default emission factor. Other actual combustion pollutants require separate cards/evidence. No fuel-plus-purchased-generated-electricity overlap. | cp_utilities; cp_media | kg per reference flow | `itu-l1410-2024` |
+| `calc_utilities` | backup_diesel; combustion_co2 | Fuel use=opening+external receipts-closing-external transfers - pre-combustion leakage and discard, reconciled to actual generator use. Diesel input=(fuel use + pre-combustion losses)×one share/D. FossilCO2=(measured stack kg OR fuel kg×evidenced fossil-carbon mass fraction×evidenced oxidation fraction×44/12)×one share/D; choose one method.44/12 follows CO2/C molecular-mass balance, not a sourced ITU default emission factor. Other actual combustion pollutants require separate cards/evidence. No fuel-plus-purchased-generated-electricity overlap. For the fossil CO2 row, use only net fossil emissions. In a carbon balance convert fossil carbon actually oxidized to CO2 and deduct corresponding capture once. Use a net fossil measurement or factor directly. For mixed exhaust multiply total net CO2 mass by the evidenced fossil fraction of net emitted CO2 (0 to 1) and report biogenic CO2 separately. Do not substitute the fuel blend ratio, deduct capture again or repeat allocation. Use disjoint terms on one lot and mass basis. Apply combustion factors only to actual burner feed reconciled to meters. Supply includes feed plus pre-combustion losses, excluding any duplicate upstream posting. Record leakage or waste separately by actual fate. Use measurements or factors once per emission. | cp_utilities; cp_media | kg per reference flow | `itu-l1410-2024` |
 | `calc_cooling` | all cooling cards | For every water inlet/outlet/stock convert measured m3 once to solution kg by actual evidenced temperature/composition density>0, then component-water kg=solution kg×evidenced water fraction[0,1]. Water balance: component opening+all component inputs=component closing+vapour+liquid drift+water in treatment blowdown+direct-water discharge+other evidenced water outlets; all terms kg. Waste solution product/waste amount retains whole solution kg, not only water. Pollutant/solute outputs and actual other receiving bodies need separate elementary cards. R134a release=opening equipment+cylinder stock+all external receipts/precharged imports-closing stock-external precharged exports-waste exports-usable-product exports-other evidenced external transfers. Factory precharge already represented in equipment manufacture LCI appears only as contained-charge stock movement, never a second R134a purchase; independently modelled missing charge must have evidence of equipment-stage non-overlap. External precharged equipment exports include only charge still inside equipment; separately recovered gas goes to usable-product OR waste bulk export once, not also that equipment export. Internal recovery/recharge cancels; classify every physical batch once. Each actual exchange×one share/D; negative/unclosed/unknown residual remains review, no default loss fractions/credits. | cp_cooling; cp_media | specific kg exchange per reference flow | `itu-l1410-2024`; `epa-refrigerant-2020` |
 | `calc_retirement` | retirement | First match asset/cohort and choose one mutually exclusive net-mass bridge: direct calibrated net batch kg; equipment Item(s)×matched measured kg/Item(s); physical site-cable m×matched measured kg/m; native steel/concrete/lead-acid stock kg directly. No fixed device weights, route/strand length substitute or double contained parts. Annual-equivalent lifecycle EOL: sum(net stock mass×actual resource-window calendar T/L×evidenced external-waste fate fraction×one share)/D, same slices/life as manufacture; it models eventual fate, not actual resource-window disposal. Keep usable recovery, in-situ/unrecovered and unknown fates separate, fractions reconciled to full stock fate. Actual dated W retirement ledger enters only with explicit coherent manufacturing/cohort/temporal reconciliation and measured event mass×fate×one share/D, no second T/L. Never add both modes or supplier-included EOL; zero actual retirements does not erase modelled lifetime EOL. Treatment destination and usable versus waste status require evidence. | cp_retirement; cp_assets; cp_media | each matched waste kg per reference flow | `itu-l1410-2024` |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 
@@ -1660,6 +2053,8 @@ Only this matched physical asset/cohort. Use one mutually exclusive measured nat
 | `validate_temporal` | all inventories and pools | Require coherent entitlement W numerator/fractional D, complete all-period request cohort OR explicitly partial same-W throughput. Keep failed/open/censored requests and carry-in/out/in-progress bridge; a complete result requires evidenced real terminal outcome for every member and all mandatory support closed. An arbitrary cutoff is neither failure nor completion; disclosure of unresolved outcomes/support permits only partial/period/scenario reporting, never a complete result. No annual numerator over multi-period D. Verify historic B_c production windows/meters/asset calendar/EOL before beneficiary allocation, not current delivery-W clipping. Reconcile every pre-request/inter-event holding/idle/calendar pool to all cohort/other/unresolved shares; residual gaps block complete claims, not erased or assigned to invented future streams. | `itu-l1410-2024` |
 | `validate_finite` | all physical calculations | Raw physical quantities finite nonnegative; resource/content shares, water/carbon/oxidation/fate fractions finite[0,1], full weights/fates reconcile. D, every actual term/month/year/window duration, sample/timestamp clock rate, useful calendar life, density, measured kg/Item(s) or kg/m bridge, allocation weight total and every divisor must be finite strictly positive. Missing/nonfinite/zero-negative denominator or unsupported unit/mass/time conversion fails or remains explicit review, never defaults to zero/one/pass. | `itu-l1410-2024` |
 | `validate_lifecycle` | provider, capital, material and claim scope | Verify whole supplier versus component stages once, capital calendar intersections and native measured mass/EOL mode, initial deployment versus true maintenance/recovery. Keep solution mass versus water-component kg, vapour versus liquid drift, external wastewater treatment versus direct receiving medium and actual pollutants distinct. R134a equipment-plus-store balance tracks actual contained precharge only as stock when represented in equipment LCI, not another bulk purchase; charge exported inside equipment and separately recovered product/waste are mutually exclusive physical batches; internal recovery cancels. Negative/unclosed/unknown accounts do not pass. Comparisons need matched content/profile/quality/speed/endpoint/listening and lifecycle; no universal kWh/GB, bitrate-energy or human-listener factor, automatic avoided-product/recycling credit or scientific approval from mechanical checks. | `itu-l1410-2024`; `epa-refrigerant-2020` |
+| verify_fossil_origin | combustion_co2 | PCR-defined check. Keep fossil CO2 unresolved if provenance is missing. Reject posting an undifferentiated total as wholly fossil. |  |
+| verify_fuel_draw | backup_diesel | PCR-defined check. Reject stock drawdown as a proxy for combustion. Reconcile supply, burner feed and pre-combustion losses. Leave unexplained differences unresolved. |  |
 
 
 ## 10. Published Dataset Profile

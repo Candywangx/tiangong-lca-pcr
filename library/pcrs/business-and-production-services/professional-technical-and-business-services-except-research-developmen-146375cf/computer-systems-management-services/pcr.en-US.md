@@ -107,7 +107,7 @@ Actual attributable client-system electricity, including operations, updates, mo
 
 Mandatory quantity derivation and state restrictions: Actual attributable client-system electricity, including operations, updates, monitoring and idle/reserved duties; apply c_energy, c_pool and c_normalize. Exclude only amounts already inside a selected supplier.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Foreground record (`foreground_record`)
@@ -117,6 +117,14 @@ Mandatory quantity derivation and state restrictions: Actual attributable client
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_system_electricity`
 - Sources: `itu-ict-lca-2024`; `sci-software-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_system_electricity)
+  - Upper: max(H_system_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for system_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Rack-mounted server (`server_manufacture`)
 
@@ -185,6 +193,14 @@ Mandatory quantity derivation and state restrictions: Actual qualified annual en
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_os_licence`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_os_licence)
+  - Upper: max(H_os_licence)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for os_licence
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Reserved virtual-machine hosting hour (`vm_hosting`)
 
@@ -202,6 +218,14 @@ Mandatory quantity derivation and state restrictions: Only externally purchased 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_vm_hosting`
 - Sources: `itu-ict-lca-2024`; `sci-software-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_vm_hosting)
+  - Upper: max(H_vm_hosting)
+  - Unit: h
+  - Basis: Per reference flow, independently screened by qa_matched_records for vm_hosting
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Packet data transmission service (`packet_transmission`)
 
@@ -238,6 +262,14 @@ Mandatory quantity derivation and state restrictions: Only separate actual trans
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_service`
 - Sources: `un-cpc-2025`; `itu-ict-lca-2024`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -257,6 +289,14 @@ Mandatory quantity derivation and state restrictions: Actual retired rack server
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_server`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_server)
+  - Upper: max(H_waste_server)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_server
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Operator tools, site work and enabling office (`operator`)
 
@@ -270,7 +310,7 @@ Attributable operator management-console, monitoring, patching, deployment/testi
 
 Mandatory quantity derivation and state restrictions: Attributable operator management-console, monitoring, patching, deployment/testing and office electricity; c_energy, c_pool, c_normalize.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Foreground record (`foreground_record`)
@@ -280,6 +320,14 @@ Mandatory quantity derivation and state restrictions: Attributable operator mana
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operator_electricity`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_operator_electricity)
+  - Upper: max(H_operator_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for operator_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Notebook computer (`operator_laptop`)
 
@@ -314,6 +362,14 @@ Mandatory quantity derivation and state restrictions: Only supplied district hot
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_office_heat`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_heat)
+  - Upper: max(H_office_heat)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_heat
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Municipally supplied potable water (`potable_water`)
 
@@ -331,6 +387,14 @@ Mandatory quantity derivation and state restrictions: Actual supplied potable gr
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_potable_water`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_potable_water)
+  - Upper: max(H_potable_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for potable_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated woodfree printing paper (`paper`)
 
@@ -378,7 +442,7 @@ Actual separately metered backup storage, restore tests, offsite disaster readin
 
 Mandatory quantity derivation and state restrictions: Actual separately metered backup storage, restore tests, offsite disaster readiness, UPS losses and cooling electricity not in other suppliers; c_energy, c_pool, c_normalize.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Foreground record (`foreground_record`)
@@ -388,6 +452,14 @@ Mandatory quantity derivation and state restrictions: Actual separately metered 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_resilience_electricity`
 - Sources: `itu-ict-lca-2024`; `sci-software-1-1`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_resilience_electricity)
+  - Upper: max(H_resilience_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for resilience_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Lithium iron phosphate stationary UPS battery (`ups_battery`)
 
@@ -422,6 +494,14 @@ Mandatory quantity derivation and state restrictions: Only actual diesel standby
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_diesel`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_diesel)
+  - Upper: max(H_diesel)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for diesel
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Virgin 1,1,1,2-tetrafluoroethane (R134a) (`r134a`)
 
@@ -460,6 +540,14 @@ Mandatory quantity derivation and state restrictions: Actual waste generation, s
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_r134a`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_waste_r134a)
+  - Upper: max(H_waste_r134a)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for waste_r134a
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -479,6 +567,14 @@ Mandatory quantity derivation and state restrictions: Actual species-specific re
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_co2`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_co2)
+  - Upper: max(H_co2)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for co2
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Nitrogen oxides, expressed as NO2, to air (`nox`)
 
@@ -513,6 +609,14 @@ Mandatory quantity derivation and state restrictions: Actual species-specific re
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pm25`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_pm25)
+  - Upper: max(H_pm25)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for pm25
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### 1,1,1,2-tetrafluoroethane (R134a), to air (`r134a_air`)
 
@@ -543,7 +647,7 @@ Actual internal finite post-period restore/reconfiguration duty energy; c_event,
 
 Mandatory quantity derivation and state restrictions: Actual internal finite post-period restore/reconfiguration duty energy; c_event, c_energy, c_normalize using original Q, including pending forecasts kept separate.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable native exchange quantity in the declared row unit, divided once by the original finite positive homogeneous cohort Q, subject to every derivation, supplier-boundary and state condition in this card description. Expanded environmental vectors are posted only through a separate coordinate ledger, never as this exchange amount.
 - Value mode: Foreground record (`foreground_record`)
@@ -553,6 +657,14 @@ Mandatory quantity derivation and state restrictions: Actual internal finite pos
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_followup_electricity`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Notebook computer (`followup_notebook`)
 
@@ -608,6 +720,14 @@ Only actual operator-verified rack-server route: receipt and data-secure dismant
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_server_treatment`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_server_treatment)
+  - Upper: max(H_server_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for server_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### R134a waste high-temperature destruction service (`r134a_treatment`)
 
@@ -623,6 +743,14 @@ Only verified dedicated high-temperature oxidation of recovered R134a, including
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_r134a_treatment`
 - Sources: `itu-ict-lca-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_r134a_treatment)
+  - Upper: max(H_r134a_treatment)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for r134a_treatment
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -684,6 +812,7 @@ Only verified dedicated high-temperature oxidation of recovered R134a, including
 | c_emission | co2; nox; pm25 | CO2 uses measurement or evidenced combusted carbon times44/12 net of other carbon fates; NOx uses species-convention concentration times matched gas volume; PM2.5 uses size-specific measurement/model and volume. Species models must match generator, load and aftertreatment; never copy CO2 formula or enter CO2 as CO2e inventory. | actual fuel carbon; concentration; standard dry volume; species basis | individual elementary species kg | itu-ict-lca-2024 |
 | c_event | followup_electricity; followup_notebook; purchased_support | Nonexchange duty register keeps eventID, original contract cohort/Q, scope/deadline, performer, resource rows/protocols, actual/pending version and replacement key. Internal work links actual resources, never fictional purchased sessions. Replace matched forecast scope by actual once or post only evidenced version delta; never add actual plus entire forecast. Remaining work stays separately pending and cannot shift to unrelated future customers. | event register; original Q; performing resources; versions | once-only original-cohort settlement | itu-ict-lca-2024 |
 | c_waste | waste_server; waste_r134a; server_treatment; r134a_treatment | For each original waste lot/generating cohort and original Q, fix the same [t0,t1) reconciliation interval and record same-basis original waste-input masses at generator G and transit T, and evidenced original-input pending equivalents at operator O including not-yet-fed and unfinished processing; these status equivalents do not replace transformed physical process masses. Use G_open+generation+returns_to_G+other_G_in=G_close+dispatch_G+other_G_out; T_open+dispatch_G+other_T_in=T_close+receipt_O+returns_to_G+other_T_out; O_open+receipt_O+other_O_in=O_close+completed_input+other_O_out. Record every return/external transfer/known loss separately with dated paired IDs; a return to transit is O_out/T_in, not also a direct return to G. All internal transfers cancel once at the common boundary; external transfers/losses retain specific evidenced fates. Closing G/T/O are pending stocks, not additional generated mass; completion is a period flow in original qualified input kg, not product/residue output mass. The separate treatment-stage physical balance uses actual feed, physical process stocks and material inputs/outputs as defined below, retaining unresolved downstream fates. Never mix cumulative lifetime dispatch/receipt with period flows or closing snapshots. Historical material keeps its original generating Q through every custody state; do not use current Q. Native treatment calls only actual completed-input kg with compatible finite positive S; a received-input supplier requires an explicit bridge to completion/outstanding duty, never receipt-as-completion. Actual replaces only matching scenario/forecast once or posts one documented version delta; retain all pending quantities, responsibility and open routes. No default credit. Use one declared physical processing control volume and interval. Record actual_feed as the material crossing into that control volume during the interval, independently of completed_input, the original input whose named operation actually completed. Reconcile physical_process_open+actual_feed+auxiliary_in+other_physical_in=physical_process_close+products_out+residues_out+species_losses_out+other_physical_out. Physical closing includes unfinished material and held treated products/residues; output terms contain only actual exits, not production still held in closing stock. An equivalent stock-change form uses delta_process_stock=physical_process_close-physical_process_open and actual_feed on the input side. Use compatible physical mass/constituent/moisture bases, with each auxiliary water/reagent/gas and fate separately evidenced; energy retains its own units. completed_input is a completion-status quantity, never a substitute for actual_feed in this physical balance. Operator pending status includes both not-yet-fed and unfinished processing portions in evidenced original-input equivalents. Keep those equivalents separate from measured physical stocks, auxiliary mass and retained completed products; define and verify the conversion when composition changes, or retain a blocking reconciliation gap. Trace original portions so internal feed, completed output and transformation losses are not removed twice from the status ledger. A completed-input treatment supplier still uses evidenced completed_input/S, with the compatible positive supplier reference S (R_s where so named), then original Q once; actual-feed quantity is not a new supplier denominator or a completed treatment claim. Resources actually used on unfinished work remain recorded to the original cohort and reconciled against later supplier coverage, without omission or duplicate posting. Historical in-process stock can complete with zero new feed; a completed-sub-batch whole-cycle balance may be used only with an explicitly isolated sub-batch, matching inputs/outputs and evidenced zero process opening/closing, separately from the interval ledger. | original Q; generation; custody; completion; S; versions; physical processing control volume and common interval; actual_feed with dates and original-lot links; separately completed original input; physical process opening/closing including WIP and held treated products/residues; actual auxiliary/other physical inputs and outputs; original-input pending equivalents and evidenced conversion; unfinished-work resources; once-only supplier-stage coverage | actual treatment and separate pending ledger | itu-ict-lca-2024 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 
 ### Data Quality Requirements

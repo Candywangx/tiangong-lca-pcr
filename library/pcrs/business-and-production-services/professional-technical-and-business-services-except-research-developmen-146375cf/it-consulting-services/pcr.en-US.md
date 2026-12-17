@@ -99,7 +99,7 @@ Required qualifiers must be declared in the foreground data package. Count prope
 
 Metered attributable analysis IT electricity; convert measured kWh × 3.6; allocate with alloc_shared, then divide by original Q once.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered attributable analysis IT electricity; convert measured kWh × 3.6; allocate with alloc_shared, then divide by original Q once.
 - Value mode: `calculated_value`
@@ -109,6 +109,14 @@ Metered attributable analysis IT electricity; convert measured kWh × 3.6; alloc
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_analysis_energy`
 - Sources: `gsf-sci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_analysis_electricity)
+  - Upper: max(H_analysis_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for analysis_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Notebook computer (`laptop_manufacture`)
 
@@ -139,6 +147,14 @@ Actual configuration-qualified reserved server-hours, including occupied and sta
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_analysis_cloud`
 - Sources: `gsf-sci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_cloud_analysis)
+  - Upper: max(H_cloud_analysis)
+  - Unit: server-hour
+  - Basis: Per reference flow, independently screened by qa_matched_records for cloud_analysis
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Fixed broadband data transmission service (`internet_analysis`)
 
@@ -154,6 +170,14 @@ Measured transferred GB for analysis and remote interviews, using a supplier ref
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_analysis_network`
 - Sources: `gsf-sci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_internet_analysis)
+  - Upper: max(H_internet_analysis)
+  - Unit: GB
+  - Basis: Per reference flow, independently screened by qa_matched_records for internet_analysis
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Hosted technical-analysis software service (`saas_analysis`)
 
@@ -184,6 +208,14 @@ Accepted subcontract technical-opinion engagements matched by scope, quality, de
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_analysis_subcontract`
 - Sources: `unsd-cpc-2025`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_subconsulting)
+  - Upper: max(H_subconsulting)
+  - Unit: Item(s)
+  - Basis: Per reference flow, independently screened by qa_matched_records for subconsulting
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Serviced office occupancy service (`office_occupancy`)
 
@@ -198,6 +230,14 @@ Occupied or causally reserved area-hours; provider boundary includes building st
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_analysis_office`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_office_occupancy)
+  - Upper: max(H_office_occupancy)
+  - Unit: m2-hour
+  - Basis: Per reference flow, independently screened by qa_matched_records for office_occupancy
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -278,7 +318,7 @@ Unexpanded native-eligible manufacture fraction of the actual demonstration appl
 
 Attributable test/demo electricity from metering and declared baseline; kWh × 3.6, remove supplier-included power and normalize once.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable test/demo electricity from metering and declared baseline; kWh × 3.6, remove supplier-included power and normalize once.
 - Value mode: `calculated_value`
@@ -288,6 +328,14 @@ Attributable test/demo electricity from metering and declared baseline; kWh × 3
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_site_energy`
 - Sources: `gsf-sci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_site_electricity)
+  - Upper: max(H_site_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for site_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated woodfree office paper (`paper_input`)
 
@@ -339,7 +387,7 @@ Measured net toner consumption or traceable cartridge net-content balance; cartr
 
 Actual attributable report preparation, peer checking and expert testimony communication electricity, including failed drafts and retests, kWh × 3.6 and alloc_shared.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual attributable report preparation, peer checking and expert testimony communication electricity, including failed drafts and retests, kWh × 3.6 and alloc_shared.
 - Value mode: `calculated_value`
@@ -349,6 +397,14 @@ Actual attributable report preparation, peer checking and expert testimony commu
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_delivery_energy`
 - Sources: `gsf-sci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_delivery_electricity)
+  - Upper: max(H_delivery_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for delivery_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -372,6 +428,14 @@ Actual attributable report preparation, peer checking and expert testimony commu
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_delivery_output`
 - Sources: `unsd-cpc-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -387,7 +451,7 @@ Actual attributable report preparation, peer checking and expert testimony commu
 
 Actual electricity consumed by internal clarification/review events attached to original cohort, using cp_followup_energy; scenario and actual settlement under calc_duty, never purchased support-session substitution.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual internal clarification/review-event electricity from cp_followup_energy: attributable collected kWh multiplied by 3.6 MJ/kWh, divided by immutable original Q once per reference flow. Keep actual/scenario settlement and pending scope separate; no purchased support-session substitution.
 - Value mode: `calculated_value`
@@ -397,6 +461,14 @@ Actual electricity consumed by internal clarification/review events attached to 
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_followup_energy`
 - Sources: `gsf-sci-2024`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_followup_electricity)
+  - Upper: max(H_followup_electricity)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for followup_electricity
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Reserved cloud virtual-server service (`followup_cloud`)
 
@@ -458,6 +530,14 @@ Actual completed eligible paper-input kg at a documented repulping operator, exc
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment_completion`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_recycling)
+  - Upper: max(H_paper_recycling)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_recycling
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -482,6 +562,14 @@ Measured whole-device waste generated at actual retirement, allocated to histori
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment_laptop`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_laptop_waste)
+  - Upper: max(H_laptop_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for laptop_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Waste uncoated woodfree office paper (`paper_waste`)
 
@@ -496,6 +584,14 @@ Measured discarded or irreversibly lost paper, identified by original stock/coho
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_treatment_paper`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_waste)
+  - Upper: max(H_paper_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -547,6 +643,7 @@ For every protocol aggregate its own process-native quantities, remove duplicate
 | calc_stock | paper_input; toner_input | Use the complete kg stock/transfer equation below. Split every manufacture portion into finalized, eligible-native or carried-vector state; charge use and loss once under alloc_stock; preserve remaining closing burden. Declare the stock control volume, covered stores/users/transit, lot and common interval, with one compatible physical unit. Usable material still held within that boundary is closing stock, not consumed. Use mutually exclusive gross categories: opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing. unused_transfer_in includes unused returns from outside; unused_transfer_out includes unused supplier returns and outward reallocations. Neither is consumption, irreversible loss, waste generation or a new manufacture call. Do not also include those same events in purchase_receipts or in netted issues. For work-area issue/return records derive actual consumption from traced use and all ending stock; internal movements cancel once, and gross withdrawals minus returns alone cannot count external unused transfers as consumption. Retain dated paired counterparty/event IDs and each portion's original manufacturing status, history, units and responsible cohort/Q. Transfer unposted native equivalents and carried-vector coordinates with the unused portion rather than releasing them to current service. For each unposted native or vector coordinate separately: opening+receipts+transfer_in=posted_for_consumption_or_loss+transfer_out+closing; posted history stays immutable. Original remaining balances include traced transferred balances as well as locally held balances. This does not authorize new supplier expansion, an automatic credit/refund, or silent loss of responsibility. Unknown transfer status or signed reconciliation residual is an explicit blocking gap, never an inferred consumption or loss. | stock kg; posting state; vector units; original cohort; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual | exclusive native draw and direct vector |  |
 | calc_duty | followup_electricity; followup_cloud | Finite duty is a nonexchange register: original cohort/Q, scope, expiry, performer, event and scenario/actual version. Actual performing electricity/cloud is posted through these resource rows. Replace the matching scenario OR post actual minus previously posted scenario once; do not sum both or turn internal staff time into purchased sessions. Expiry requires documented completed/cancelled/unresolved scope and final resource settlement. | duty/event; original Q; actual native resources; scenario posting | actual resources and separately pending scope |  |
 | calc_treatment | laptop_waste; paper_waste; electronics_treatment; paper_recycling | Physical waste custody outputs do not call a second same-stage treatment supplier when completed-service input already accounts for it. Match the received-input or completed-input supplier reference and evidenced bridge explicitly; settle actual/scenario replacement or one versioned delta to the original cohort once. Current event resources do not automatically use lifetime fractions. For every original lot use the same interval, material/moisture and original-input basis. G, T and O are generator storage, transit and operator pending status including unfinished processing. opening_storage means G_open+T_open+O_open, never onsite storage alone; closing_storage is G_close+T_close+O_close. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Pair each dated internal leg once: return through transit is O other_out/T other_in then T return_received_G/G return_received_G; direct O-to-G return is O other_out/G other_in, and direct G-to-O delivery is G other_out/O other_in instead of the dedicated transit counters. Split other_out into internal transfers, external exits and independently evidenced pre-completion losses; retain fate and responsibility. Dedicated counters and other_in/out never repeat the same event. After cancelling internal pairs use total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. All actual stocks/flows are finite nonnegative; unresolved signed residuals are blocking gaps, not air, consumption or completed treatment. Original-input status equivalents and actual process physical masses follow the separate processing rule below. Completion may come from historical eligible receipt and pending opening, even when current receipt is zero. Cumulative lot completion is bounded by traced original route-eligible input, after its other fates and pending stock are reconciled; period completion is not bounded only by current-period receipt. Keep original generating Q through every interval and actual/scenario settlement. Use one declared physical processing control volume and interval. Record actual_feed as the material crossing into that control volume during the interval, independently of completed_input, the original input whose named operation actually completed. Reconcile physical_process_open+actual_feed+auxiliary_in+other_physical_in=physical_process_close+products_out+residues_out+species_losses_out+other_physical_out. Physical closing includes unfinished material and held treated products/residues; output terms contain only actual exits, not production still held in closing stock. An equivalent stock-change form uses delta_process_stock=physical_process_close-physical_process_open and actual_feed on the input side. Use compatible physical mass/constituent/moisture bases, with each auxiliary water/reagent/gas and fate separately evidenced; energy retains its own units. completed_input is a completion-status quantity, never a substitute for actual_feed in this physical balance. Operator pending status includes both not-yet-fed and unfinished processing portions in evidenced original-input equivalents. Keep those equivalents separate from measured physical stocks, auxiliary mass and retained completed products; define and verify the conversion when composition changes, or retain a blocking reconciliation gap. Trace original portions so internal feed, completed output and transformation losses are not removed twice from the status ledger. A completed-input treatment supplier still uses evidenced completed_input/S, with the compatible positive supplier reference S (R_s where so named), then original Q once; actual-feed quantity is not a new supplier denominator or a completed treatment claim. Resources actually used on unfinished work remain recorded to the original cohort and reconciled against later supplier coverage, without omission or duplicate posting. Historical in-process stock can complete with zero new feed; a completed-sub-batch whole-cycle balance may be used only with an explicitly isolated sub-batch, matching inputs/outputs and evidenced zero process opening/closing, separately from the interval ledger. | lot kg; custody/completion; operator boundary; original Q; physical processing control volume and common interval; actual_feed with dates and original-lot links; separately completed original input; physical process opening/closing including WIP and held treated products/residues; actual auxiliary/other physical inputs and outputs; original-input pending equivalents and evidenced conversion; unfinished-work resources; once-only supplier-stage coverage | completed actual and separate pending scenario |  |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Data Quality Requirements
 

@@ -98,7 +98,7 @@ sync_with: pcr.en-US.md
 
 仅在此具体交换发生于声明责任边界内时记录，否则以证据说明未发生。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66`; 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导交换数量
 - 数值来源模式：计算值（`calculated_value`）
@@ -108,6 +108,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_admin`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_admin_electricity)
+  - 上限：max(H_admin_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 admin_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 办公场所使用服务，明确的专用支持面积 (`office_service`)
 
@@ -168,6 +176,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_admin`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hosting)
+  - 上限：max(H_hosting)
+  - 单位：vCPU h
+  - 基准：每参考流，按 qa_matched_records 独立核对 hosting
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 城际铁路旅客运输服务 (`rail_travel`)
 
@@ -208,6 +224,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_admin`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_submanagement)
+  - 上限：max(H_submanagement)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 submanagement
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂布办公复印纸（`copy_paper`）
 
@@ -228,6 +252,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_admin`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_copy_paper)
+  - 上限：max(H_copy_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 copy_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 
 #### 输出
@@ -275,6 +307,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_admin`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_copy_paper_waste)
+  - 上限：max(H_copy_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 copy_paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：按责任归属的物业实体工作 (`p_physical`)
 
@@ -291,7 +331,7 @@ sync_with: pcr.en-US.md
 
 仅在此具体交换发生于声明责任边界内时记录，否则以证据说明未发生。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66`; 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导交换数量
 - 数值来源模式：计算值（`calculated_value`）
@@ -301,6 +341,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_physical`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_physical_electricity)
+  - 上限：max(H_physical_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 physical_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 外购室内地面清洁服务，明确工艺 (`cleaning`)
 
@@ -321,6 +369,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_physical`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cleaning)
+  - 上限：max(H_cleaning)
+  - 单位：m2
+  - 基准：每参考流，按 qa_matched_records 独立核对 cleaning
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 可饮用自来水 (`water`)
 
@@ -341,6 +397,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_physical`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water)
+  - 上限：max(H_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 次氯酸钠水溶液，明确浓度 (`hypochlorite`)
 
@@ -361,6 +425,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_physical`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hypochlorite)
+  - 上限：max(H_hypochlorite)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 hypochlorite
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 水性丙烯酸内墙涂料 (`paint`)
 
@@ -381,6 +453,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_physical`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paint)
+  - 上限：max(H_paint)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paint
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电冰箱，明确配置 (`refrigerator`)
 
@@ -445,6 +525,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_physical`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastewater)
+  - 上限：max(H_wastewater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃的1,1,1,2-四氟乙烷，非排放制冷剂 (`r134a_waste`)
 
@@ -465,6 +553,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_physical`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_waste)
+  - 上限：max(H_r134a_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -513,6 +609,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_recycling)
+  - 上限：max(H_paper_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 地面清洗废水处理服务 (`wastewater_treatment`)
 
@@ -533,6 +637,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastewater_treatment)
+  - 上限：max(H_wastewater_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastewater_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃1,1,1,2-四氟乙烷销毁处理服务 (`r134a_treatment`)
 
@@ -553,6 +665,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`; `rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_treatment)
+  - 上限：max(H_r134a_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -588,6 +708,7 @@ sync_with: pcr.en-US.md
 | calc_capital | laptop; office_service; refrigerator | 对原始数量A，阶段记账B=A*f_p*d_target/D_p。同时冻结期初剩余份额f_p及总剩余容量D_p。新阶段采用f_next=f_p−sum(全部当前阶段已记B)/A及重新取证的剩余D_next；历史阶段保留记账。报废剩余负担份额扣除既往及全部当前阶段记账。已归属B的直接外购办公服务时间不再分配。 | cp_capital; cp_physical; A; f_p; D_p; 驱动台账; 既往记账 | B资产当量；守恒余量 | ghg-product-2011; rics-wlca-2024 |
 | calc_refrigerant | r134a_supply; r134a_air; r134a_waste; r134a_treatment | 分别维护已安装设备I、未用钢瓶库存U及回收库存S，每个批次均有既往记账状态。安装系统：期初I + 新气充入 + 回收气充入 + 带充注设备转入 = 期末I + 回收到S + 带充注设备转出 + 有证据空气损失I + 非排放废弃I。钢瓶：期初U + 外购收货 + 库存转入 = 期末U + 充入I + 未用外退 + 库存转出 + 有证据空气损失U + 非排放废弃U。回收库存：期初S + 从I回收 + 库存转入 = 期末S + 回收气充入I + 库存转出 + 有证据空气损失S + 非排放废弃S。内部转移标识在来源／目的台账间仅配对一次；外部直接充注仅进入I一次，跳过U。B_r134a_supply = 新未记账充注 + 归属的不可回收未记账库存损失／废弃；已记账气体不再产生新供应负荷。E_r134a = 有证据空气损失I + 有证据空气损失U + 有证据空气损失S，仅归属一次；废弃不是空气，实际处理仅在p_waste展开一次。未解释残差保持未验证。尚未记账剩余库存负荷保持守恒。 | cp_physical; cp_waste; 已安装／钢瓶／回收台账; 弃气废物批群 | B_r134a_supply; E_r134a; B_r134a_waste; B_r134a_treatment | rics-wlca-2024 |
 | calc_normalize | 全部非参考清单行 | 原生B_i与供应商展开清单I保持分离。按a_once汇总不重叠供应商展开及直接E／承接H后，仅除以同一正Q一次：I_ref=I/Q。供查阅的卡片数量q_i=B_i/Q不构成对I再次归一化。直接基本流q_e=E_e/Q。Q缺失或R不相容时禁止输出。 归一化前执行residual_assignment；已归属失败闲置份额仅纳入一次。即使Q为正，非零未分配剩余也阻断完整结果。 | cp_output; cp_admin; cp_capital; cp_physical; cp_waste; B; V; R; E; H; Q | I_ref及带类型的归一化交换量 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

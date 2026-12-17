@@ -107,6 +107,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_admin_energy`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_admin_electricity)
+  - 上限：max(H_admin_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 admin_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂布 A4 化学浆基打印纸 (`report_paper`)
 
@@ -147,6 +155,14 @@ cp_paper 中符合条件且尚未展开的纸张制造量：耗用量加未用�
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_lane_energy`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_inspection_electricity)
+  - 上限：max(H_inspection_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 inspection_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### EN 590 车用柴油 (`diesel_supply`)
 
@@ -164,6 +180,14 @@ cp_paper 中符合条件且尚未展开的纸张制造量：耗用量加未用�
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_diesel`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel_supply)
+  - 上限：max(H_diesel_supply)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel_supply
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 干燥氮气，纯度 99.999% (`zero_nitrogen`)
 
@@ -221,6 +245,14 @@ cp_paper 中符合条件且尚未展开的纸张制造量：耗用量加未用�
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_exhaust`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_inspection_co2)
+  - 上限：max(H_inspection_co2)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 inspection_co2
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 一氧化碳，排放至空气 (`inspection_co`)
 
@@ -238,6 +270,14 @@ cp_paper 中符合条件且尚未展开的纸张制造量：耗用量加未用�
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_exhaust`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_inspection_co)
+  - 上限：max(H_inspection_co)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 inspection_co
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氮氧化物，以二氧化氮计，排放至空气 (`inspection_nox`)
 
@@ -335,6 +375,14 @@ cp_paper 中符合条件且尚未展开的纸张制造量：耗用量加未用�
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_followup_energy`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_followup_electricity)
+  - 上限：max(H_followup_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 followup_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：废物保管与实际处理（`p_residual`）
 
@@ -358,6 +406,14 @@ cp_paper 中符合条件且尚未展开的纸张制造量：耗用量加未用�
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_paper_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_pulping)
+  - 上限：max(H_paper_pulping)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_pulping
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -379,6 +435,14 @@ cp_paper 中符合条件且尚未展开的纸张制造量：耗用量加未用�
 - 证据类型：由采集计算 (`calculated_from_collection`)
 - 采集协议：`cp_paper_custody`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_discarded_paper)
+  - 上限：max(H_discarded_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 discarded_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -422,6 +486,7 @@ cp_paper 中符合条件且尚未展开的纸张制造量：耗用量加未用�
 | calc_custody | discarded_paper; paper_pulping | 场内期末=场内期初+新产生-发运；在途期末=在途期初+发运-接收；运营者期末=运营者期初+接收-完成。其他实际退回、转移和损失记录在相应区室。接收不等于完成；各废物批保留原始 Q。 | 场内期初; 新产生; 发运; 在途期初; 接收; 运营者期初; 完成; 其他移动; 原始 Q | 三个独立保管期末量；完成处理量 | ghg-product-2011 |
 | calc_event | followup_electricity; paper_pulping | 按唯一事件键及原始 Q，用实际量替换完全匹配的预测，或入账 delta=实际-匹配预测 一次；明确保留未匹配待履行范围。内部工作由履行资源行计算；不得用外购支持替代。 | 事件 ID; 原始 Q; 履行资源; 预测 ID; 版本; 结算键; 实际; 待履行范围 | 一次结算的原始队列向量及披露的待履行范围 | ghg-product-2011 |
 | calc_total | 所有清单行 | 将原生投入分配至队列，按有限正且兼容的 S 展开符合条件的 q_native/S，加入队列直接及携带向量，仅除以原始 Q 一次。直接及废物输出不调用供应数据集。 | 已分配 q_native; 供应方 S; 供应向量; 直接向量; 携带向量; 原始 Q | 每 1 Item(s) 参考流清单 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

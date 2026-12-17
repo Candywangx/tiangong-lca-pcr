@@ -103,7 +103,7 @@ The required qualifiers belong in dataset metadata, process notes, reference-flo
 
 Only actual study-owned creation or master preparation; split supplier-covered power.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Original source E0=creation meter kWh × 3.6 is retained in cp_original_vintage; current attributable native amount is sum b×t divided by Q, where t is the documented actual interval withdrawal, not the full E0. Select native exchange OR its compatible expanded vector once.
 - Value mode: Calculated value (`calculated_value`)
@@ -113,6 +113,14 @@ Only actual study-owned creation or master preparation; split supplier-covered p
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_creation_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_creation_power)
+  - Upper: max(H_creation_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for creation_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Uncoated woodfree printing paper (`manuscript_paper`)
 
@@ -177,6 +185,14 @@ Only actual segregated waste of this grade; contamination/composition determines
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_original_paper_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_original_paper_waste)
+  - Upper: max(H_original_paper_waste)
+  - Unit: kg dry
+  - Basis: Per reference flow, independently screened by qa_matched_records for original_paper_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Commercial grant fulfilment (`grant`)
 
@@ -188,7 +204,7 @@ Only actual segregated waste of this grade; contamination/composition determines
 
 Actual negotiations, verification and licensed delivery; shared baseload retains all beneficiaries.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual grant-fulfilment native kWh × 3.6, separated from original creation/archive power, beneficiary share / Q
 - Value mode: Calculated value (`calculated_value`)
@@ -198,6 +214,14 @@ Actual negotiations, verification and licensed delivery; shared baseload retains
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grant_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_grant_power)
+  - Upper: max(H_grant_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for grant_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -217,6 +241,14 @@ Only accepted grants meeting all required qualifiers; actual future delivery is 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rights_grant`
 - Sources: `ghg-product-2011`; `un-cpc3-2025`
+- Range: Reference output normalization check
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 1
+  - Upper: 1
+  - Unit: Item(s)
+  - Basis: Qualified reference output per reference flow
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Preservation and reusable archive component (`archive`)
 
@@ -228,7 +260,7 @@ Only accepted grants meeting all required qualifiers; actual future delivery is 
 
 Only contractually owned archive/support; distinguish current actual from future scenario.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual retention/support interval native kWh × 3.6; current-duties and original-cohort old-Q settlements separately allocated
 - Value mode: Calculated value (`calculated_value`)
@@ -238,6 +270,14 @@ Only contractually owned archive/support; distinguish current actual from future
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_archive_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_archive_power)
+  - Upper: max(H_archive_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for archive_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Magnetic hard disk drive (`archive_disk`)
 
@@ -253,6 +293,14 @@ Only an actual separately inventoried disk; physical repair/replacement input re
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_archive_disk`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_archive_disk)
+  - Upper: max(H_archive_disk)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for archive_disk
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -272,6 +320,14 @@ Only actual magnetic disk retirement; batteries and unrelated electronics exclud
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_archive_disk_waste`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_archive_disk_waste)
+  - Upper: max(H_archive_disk_waste)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for archive_disk_waste
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Segregated manuscript-paper pulping (`paper_pulp`)
 
@@ -283,7 +339,7 @@ Only actual magnetic disk retirement; batteries and unrelated electronics exclud
 
 Actual pulping batch; no electricity implied by dispatch alone.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Completed-batch meter kWh × 3.6, allocated to that native W and original generating Q; native MJ divided by matching supplier reference if expanded
 - Value mode: Calculated value (`calculated_value`)
@@ -293,6 +349,14 @@ Actual pulping batch; no electricity implied by dispatch alone.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_pulp_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_pulp_power)
+  - Upper: max(H_paper_pulp_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_pulp_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Freshwater, industrial process supply (`paper_pulp_water`)
 
@@ -308,6 +372,14 @@ Actual pulper water input; supplied-water boundary and metered returns explicit.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_pulp_water`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_pulp_water)
+  - Upper: max(H_paper_pulp_water)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_pulp_water
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -325,6 +397,14 @@ Segregated known-composition paper accepted by an actual pulper; stored/received
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_pulp_feed`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_pulp_feed)
+  - Upper: max(H_paper_pulp_feed)
+  - Unit: kg dry
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_pulp_feed
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -344,6 +424,14 @@ Only actual saleable recovered pulp; reject fractions separately characterized.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_fibre`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_fibre)
+  - Upper: max(H_paper_fibre)
+  - Unit: kg wet
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_fibre
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -361,6 +449,14 @@ Only actual effluent with characterized composition; not an elementary discharge
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_effluent`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_paper_effluent)
+  - Upper: max(H_paper_effluent)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for paper_effluent
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ### Process: Secure magnetic-disk mechanical destruction (`disk_destroy`)
 
@@ -372,7 +468,7 @@ Only actual effluent with characterized composition; not an elementary discharge
 
 Actual mechanical destruction electricity only; separate downstream refining and receipt-only batches.
 
-- Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Completed shred-batch raw kWh × 3.6; assign actual completed feed Wd and original generating responsibility, then divide matching historical Q once
 - Value mode: Calculated value (`calculated_value`)
@@ -382,6 +478,14 @@ Actual mechanical destruction electricity only; separate downstream refining and
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_disk_destroy_power`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_disk_destroy_power)
+  - Upper: max(H_disk_destroy_power)
+  - Unit: MJ
+  - Basis: Per reference flow, independently screened by qa_matched_records for disk_destroy_power
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -399,6 +503,14 @@ Actual secure mechanical shredding after documented decontamination; no assumed 
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_disk_destroy_feed`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_disk_destroy_feed)
+  - Upper: max(H_disk_destroy_feed)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for disk_destroy_feed
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 #### Outputs
 
@@ -418,6 +530,14 @@ Only actually separated aluminium of stated composition; other metals/board resi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_disk_aluminium`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_disk_aluminium)
+  - Upper: max(H_disk_aluminium)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for disk_aluminium
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Waste flows
 
@@ -435,6 +555,14 @@ Only actual residue; hazardous components have separate chemistry-specific route
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_disk_residue`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_disk_residue)
+  - Upper: max(H_disk_residue)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for disk_residue
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ##### Elementary flows
 
@@ -452,6 +580,14 @@ Only actual environmental release; captured dust remains a characterized waste r
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_disk_pm25`
 - Sources: `ghg-product-2011`
+- Range: Matched-record screening interval
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: min(H_disk_pm25)
+  - Upper: max(H_disk_pm25)
+  - Unit: kg
+  - Basis: Per reference flow, independently screened by qa_matched_records for disk_pm25
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -507,6 +643,7 @@ Every protocol is owned by the listed process and produces the listed row only. 
 | stock_conservation | manuscript_paper, archive_disk | Opening + additions = used + irreversible lost + closing; B0 + added burden = prior H + current postings + closing carried R. Physical losses carry their unposted vector to generating responsibility | vintage quantities; B0; H; R; losses; transfer history | physical and burden closure independently | ghg-product-2011 |
 | component_phase | archive_disk | cp_archive_disk retains D0[kg], supplier r_kg, n0=D0/r_kg and B0=n0×Vref, native h_D/d_rem and vector H_V/R_V independently from capacity K0/K_rem[component-hours]. After a prospective K_rem revision, actual use u_j yields d_j=d_rem×u_j/K_rem; n_j=d_j/r_kg; V_j=R_V×u_j/K_rem. Require n_j×the fixed source-bound Vref=V_j before expansion. Freeze h_D/H_V; next d_rem subtracts sum d_j and next R_V subtracts sum V_j. Preserve failed/idle use and assign residual kg-equivalent/vector at retirement. Actual discarded mass is measured separately, not equal to unallocated manufacture share. Keep each repair as a distinct source; select native OR expanded representation once. | cp_archive_disk; D0; r_kg; source-bound Vref; n0; B0; h_D; d_rem; H_V; R_V; K0; K_rem; u_j; repair events; original Q; representation_mode | phase history and conserved unallocated remainder | ghg-product-2011 |
 | duty_settlement | archive_power, paper_pulp_feed, disk_destroy_feed | Actual completion replaces matching forecast, or post one signed versioned delta = actual − previous scenario. Keep original cohort Q and original generating responsibility. Use cp_contract_duties for the complete actual/scenario/pending schedule and once-only postings; no independent obligation amortization/vector is added to operational resources. Treatment resources use actual completed W only | cp_contract_duties; duty event; complete term/schedule; completion evidence; original Q; scenario version; source/posting/settlement ID; delta ID | actual/scenario/pending status and no duplicate settlement | ghg-product-2011 |
+| qa_matched_records | Inventory rows with QA intervals | Divide verified qualifying output by that same positive output to check that the normalized reference equals 1. For each other screened row r, form H_r from at least two verified observations independent of the value under test. Match service profile, process, technology, location, time window, load, material state and allocation boundary. Convert each observation once to the row unit per reference flow using its own positive denominator. Keep record IDs, denominators and versions. Investigate values outside the observed minimum and maximum without clipping or replacing measurements. Insufficient or incompatible observations leave the interval undetermined. Never impute a zero or a default quantity from this screen. | Independent comparable records and qualified output | Row-specific bounds or undetermined status |  |
 
 ### Worked Closure Examples
 

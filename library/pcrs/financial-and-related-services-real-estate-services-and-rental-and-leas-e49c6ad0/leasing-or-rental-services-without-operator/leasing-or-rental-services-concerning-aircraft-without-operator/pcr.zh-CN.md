@@ -106,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_asset`
 - 来源：`nlr-dlr-aviation-2025`
@@ -126,7 +126,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_asset`
 - 来源：`nlr-dlr-aviation-2025`
@@ -146,7 +146,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_asset`
 - 来源：`nlr-dlr-aviation-2025`
@@ -188,16 +188,24 @@ sync_with: pcr.en-US.md
 
 仅办公室及租赁管理用电；不含另行计量的地面、维修及充电电力。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：采集原生消耗量或此前未入账的不可逆损失量；换算单位后仅向互斥责任时段归属一次得到 B。直接归属量跳过共享分配。用相容且为正的 R 仅展开一次 I=(B/R)*v，再求 I/Q；不再重复采集供应方已包含的交换。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rental`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_office_power)
+  - 上限：max(H_office_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 office_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 航空器租赁可用服务（`subrental`）
 
@@ -214,7 +222,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rental`
 - 来源：`nlr-dlr-aviation-2025`
@@ -234,10 +242,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rental`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ferry_service)
+  - 上限：max(H_ferry_service)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 ferry_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -266,7 +282,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rental`
 - 来源：`nlr-dlr-aviation-2025`
@@ -300,10 +316,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_kerosene)
+  - 上限：max(H_kerosene)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 kerosene
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 航空汽油（`avgas`）
 
@@ -320,10 +344,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_avgas)
+  - 上限：max(H_avgas)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 avgas
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 液氢（`hydrogen`）
 
@@ -340,10 +372,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hydrogen)
+  - 上限：max(H_hydrogen)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 hydrogen
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 交流电（`charging_power`）
 
@@ -354,16 +394,24 @@ sync_with: pcr.en-US.md
 
 仅航空器充电及独立计量地勤设备；记录实际电源及充电损耗边界。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：采集原生消耗量或此前未入账的不可逆损失量；换算单位后仅向互斥责任时段归属一次得到 B。直接归属量跳过共享分配。用相容且为正的 R 仅展开一次 I=(B/R)*v，再求 I/Q；不再重复采集供应方已包含的交换。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_charging_power)
+  - 上限：max(H_charging_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 charging_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 丙二醇（`propylene_glycol`）
 
@@ -380,10 +428,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_propylene_glycol)
+  - 上限：max(H_propylene_glycol)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 propylene_glycol
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -420,10 +476,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_co2_fossil)
+  - 上限：max(H_co2_fossil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 co2_fossil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 二氧化碳，生物源（`co2_biogenic`）
 
@@ -440,10 +504,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_co2_biogenic)
+  - 上限：max(H_co2_biogenic)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 co2_biogenic
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 一氧化氮（`nitric_oxide`）
 
@@ -460,10 +532,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_nitric_oxide)
+  - 上限：max(H_nitric_oxide)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 nitric_oxide
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 二氧化氮（`nitrogen_dioxide`）
 
@@ -480,10 +560,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_nitrogen_dioxide)
+  - 上限：max(H_nitrogen_dioxide)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 nitrogen_dioxide
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 一氧化碳（`carbon_monoxide`）
 
@@ -500,10 +588,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_carbon_monoxide)
+  - 上限：max(H_carbon_monoxide)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 carbon_monoxide
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 二氧化硫（`sulfur_dioxide`）
 
@@ -520,10 +616,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sulfur_dioxide)
+  - 上限：max(H_sulfur_dioxide)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sulfur_dioxide
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 黑碳颗粒物（`black_carbon`）
 
@@ -540,10 +644,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_black_carbon)
+  - 上限：max(H_black_carbon)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 black_carbon
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 甲烷（`methane`）
 
@@ -560,10 +672,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_methane)
+  - 上限：max(H_methane)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 methane
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 水蒸气（`water_vapour`）
 
@@ -580,10 +700,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water_vapour)
+  - 上限：max(H_water_vapour)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water_vapour
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 氢气（`hydrogen_air`）
 
@@ -600,10 +728,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_hydrogen_air)
+  - 上限：max(H_hydrogen_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 hydrogen_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 铅（`lead_air`）
 
@@ -620,10 +756,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_lead_air)
+  - 上限：max(H_lead_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 lead_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 丙二醇（`glycol_freshwater`）
 
@@ -640,10 +784,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_operation`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_glycol_freshwater)
+  - 上限：max(H_glycol_freshwater)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 glycol_freshwater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：维护及部件更换（`maintenance`）
 
@@ -666,7 +818,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maintenance`
 - 来源：`nlr-dlr-aviation-2025`
@@ -686,7 +838,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maintenance`
 - 来源：`nlr-dlr-aviation-2025`
@@ -706,7 +858,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maintenance`
 - 来源：`nlr-dlr-aviation-2025`
@@ -726,7 +878,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maintenance`
 - 来源：`nlr-dlr-aviation-2025`
@@ -746,7 +898,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maintenance`
 - 来源：`nlr-dlr-aviation-2025`
@@ -766,7 +918,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maintenance`
 - 来源：`nlr-dlr-aviation-2025`
@@ -786,10 +938,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maintenance`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_water)
+  - 上限：max(H_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 交流电（`maintenance_power`）
 
@@ -800,16 +960,24 @@ sync_with: pcr.en-US.md
 
 未包含在外购维修数据集中的机库及维修设备计量消耗。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：采集原生消耗量或此前未入账的不可逆损失量；换算单位后仅向互斥责任时段归属一次得到 B。直接归属量跳过共享分配。用相容且为正的 R 仅展开一次 I=(B/R)*v，再求 I/Q；不再重复采集供应方已包含的交换。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maintenance`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_maintenance_power)
+  - 上限：max(H_maintenance_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 maintenance_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 1,1,1,2-四氟乙烷（R134a）（`r134a`）
 
@@ -826,10 +994,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maintenance`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a)
+  - 上限：max(H_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 溴三氟甲烷（哈龙1301）（`halon1301`）
 
@@ -846,10 +1022,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maintenance`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_halon1301)
+  - 上限：max(H_halon1301)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 halon1301
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 航空器适航检查服务（`inspection_service`）
 
@@ -866,10 +1050,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maintenance`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_inspection_service)
+  - 上限：max(H_inspection_service)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 inspection_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -906,10 +1098,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maintenance`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_air)
+  - 上限：max(H_r134a_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 溴三氟甲烷（哈龙1301）（`halon1301_air`）
 
@@ -926,10 +1126,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maintenance`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_halon1301_air)
+  - 上限：max(H_halon1301_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 halon1301_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：废物及航空器寿命终结（`recovery`）
 
@@ -952,10 +1160,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_oil_treatment)
+  - 上限：max(H_oil_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 oil_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废镍镉航空蓄电池湿法冶金处理（`battery_treatment`）
 
@@ -972,10 +1188,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_battery_treatment)
+  - 上限：max(H_battery_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 battery_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 航空器橡胶轮胎机械回收处理（`tire_treatment`）
 
@@ -992,7 +1216,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
@@ -1012,10 +1236,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_aluminium_treatment)
+  - 上限：max(H_aluminium_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 aluminium_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 航空器碳纤维环氧复合材料废料填埋处理（`composite_landfill`）
 
@@ -1032,10 +1264,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_composite_landfill)
+  - 上限：max(H_composite_landfill)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 composite_landfill
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 航空器碳纤维环氧复合材料废料热解处理（`composite_pyrolysis`）
 
@@ -1052,10 +1292,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_composite_pyrolysis)
+  - 上限：max(H_composite_pyrolysis)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 composite_pyrolysis
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废R134a回转窑热氧化及酸性气体洗涤处理（`r134a_destroy`）
 
@@ -1072,10 +1320,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_destroy)
+  - 上限：max(H_r134a_destroy)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_destroy
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废哈龙1301再生处理（`halon_reclaim`）
 
@@ -1092,10 +1348,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_halon_reclaim)
+  - 上限：max(H_halon_reclaim)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 halon_reclaim
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 收集的含丙二醇航空器除冰径流好氧生物处理（`glycol_biological_treatment`）
 
@@ -1112,10 +1376,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_glycol_biological_treatment)
+  - 上限：max(H_glycol_biological_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 glycol_biological_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -1144,7 +1416,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
@@ -1166,10 +1438,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_oil)
+  - 上限：max(H_waste_oil)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_oil
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废镍镉航空蓄电池（`waste_battery`）
 
@@ -1186,10 +1466,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_battery)
+  - 上限：max(H_waste_battery)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_battery
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废航空器橡胶轮胎（`waste_tire`）
 
@@ -1206,10 +1494,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_tire)
+  - 上限：max(H_waste_tire)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_tire
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 航空器铝合金废料（`aluminium_scrap`）
 
@@ -1226,10 +1522,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_aluminium_scrap)
+  - 上限：max(H_aluminium_scrap)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 aluminium_scrap
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 航空器碳纤维环氧复合材料废料（`cfrp_scrap`）
 
@@ -1246,10 +1550,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cfrp_scrap)
+  - 上限：max(H_cfrp_scrap)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cfrp_scrap
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废R134a制冷剂（`waste_r134a`）
 
@@ -1266,10 +1578,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_r134a)
+  - 上限：max(H_waste_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废哈龙1301灭火剂（`waste_halon`）
 
@@ -1286,10 +1606,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_halon)
+  - 上限：max(H_waste_halon)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_halon
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 含丙二醇航空器除冰径流（`glycol_runoff`）
 
@@ -1306,10 +1634,18 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery`
 - 来源：`nlr-dlr-aviation-2025`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_glycol_runoff)
+  - 上限：max(H_glycol_runoff)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 glycol_runoff
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -1347,6 +1683,7 @@ sync_with: pcr.en-US.md
 | c_units | 电力及燃料 | MJ=3.6*kWh；体积燃料换质量须用实际批次密度及温度；能量换质量须有实际低位热值及相容基准。本PCR不提供通用密度、低位热值或排放因子。 | cp_operation及各过程电表；批次测量 | 归属前原生MJ或kg | nlr-dlr-aviation-2025 |
 | c_final | 最终展开清单 | I_FU=[互斥外购产品合计 (B_i/R_i)*v_i + 本方负责实际处理服务合计 (B_t/R_t)*v_t + 直接采集可归属基本流 E_e 合计 + 可归属未归一化继承已展开向量 V_u 合计]/Q + 已归一化且相容继承向量 V_n 合计。R_i、R_t 为正且单位相容。同一谱系只能用 V_u 或 V_n，不能同时用；基准不明则阻止使用。参考输出、回收产品输出及废物外运台账不参与展开；W/Q及满足质量要求的回收丙二醇G/Q单独报告，不自动给替代抵扣。不得将已展开 I 返作原生 B 或再次相除。 | 全部过程自有协议；供应方参考；直接物种及谱系基准 | 每合格服务件的一个环境清单向量，外运台账独立 | nlr-dlr-aviation-2025 |
 | c_glycol_fate | 除冰丙二醇去向 | 对每个关联除冰批次采用施用表面边界：期初表面丙二醇量加施用量，等于期末表面量、满足质量的回收丙二醇、收集湿径流中剩余丙二醇、实测直接环境释放及其他独立证实去向之和。储存另立边界：期初库存+外部收货+配对回收返入=期末库存+施用领出+外部退回／发运+有证据库存损失+未解释差额。合并储存及施用边界时，施用领出和任何回收返入均为配对内部转移，须相消，不得在库存期初总量上再次加施用量。已保留在合并期末库存的回收丙二醇不能同时计为外部回收产出。径流湿质量与丙二醇质量分数须分别测量；径流丙二醇=湿质量*实测质量分数，采样须相容。须声明一个采样及流转责任截面。回收前截面计入径流中全部收集丙二醇，不能再加回收后的G；回收后截面计入实测G与径流中仅剩余的实测丙二醇。不得把回收前径流化学质量与回收后G相加作为互斥去向。进入生物处理的丙二醇不能同时计为直接环境排放或回收输出。处理供应方仅负责其已覆盖的转化、排放及残余物一次。未收集或无法解释去向保留为披露缺口；不设默认损失、纯度、去除或处理因子。 | cp_operation除冰及排放记录，加cp_recovery径流、复用及处理责任记录 | 互斥化学质量去向台账，以及匹配服务Q的独立湿质量W/T | nlr-dlr-aviation-2025 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 丙二醇边界虚构算例（非经验默认值）：期初库存10 kg，无收货，施用领出5 kg，期末库存5 kg；表面期初／期末均为0 kg，收集径流含丙二醇5 kg。库存闭合10=5+5；表面闭合0+5=0+5；合并后相消内部施用，闭合10=5+5，不得计算10+5=5+5。若从该径流回收2 kg并返库，最终库存7 kg，剩余径流含丙二醇3 kg，则合并闭合10=7+3，不是7+3+2。湿径流质量仍须单独测量。
 

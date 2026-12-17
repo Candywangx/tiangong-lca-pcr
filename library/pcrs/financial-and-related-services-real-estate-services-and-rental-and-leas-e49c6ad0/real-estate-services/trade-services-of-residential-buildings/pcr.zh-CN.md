@@ -209,7 +209,7 @@ sync_with: pcr.en-US.md
 
 此项交流电交换跨越已声明的过程边界。保留该具体对象、活动或实测外运量及其链接的采集证据。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导交换数量
 - 数值来源模式：计算值（`calculated_value`）
@@ -219,6 +219,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_holding_utilities`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_holding_electricity)
+  - 上限：max(H_holding_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 holding_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水（`holding_water`）
 
@@ -239,6 +247,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_holding_utilities`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_holding_water)
+  - 上限：max(H_holding_water)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 holding_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 住宅建筑翻新服务（`refurbishment_service`）
 
@@ -259,6 +275,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_works`
 - 来源：`rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_refurbishment_service)
+  - 上限：max(H_refurbishment_service)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 refurbishment_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 住宅房产保安巡逻服务（`security_service`）
 
@@ -329,6 +353,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wastewater)
+  - 上限：max(H_wastewater)
+  - 单位：m3
+  - 基准：每参考流，按 qa_matched_records 独立核对 wastewater
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 拆除混凝土废物（`concrete_waste`）
 
@@ -349,6 +381,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_waste`
 - 来源：`rics-wlca-2024`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_concrete_waste)
+  - 上限：max(H_concrete_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 concrete_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -427,7 +467,7 @@ sync_with: pcr.en-US.md
 
 此项交流电交换跨越已声明的过程边界。保留该具体对象、活动或实测外运量及其链接的采集证据。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每参考流的已推导交换数量
 - 数值来源模式：计算值（`calculated_value`）
@@ -437,6 +477,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transaction_utilities`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_transaction_electricity)
+  - 上限：max(H_transaction_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 transaction_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 房产交易服务器托管服务（`cloud_service`）
 
@@ -457,6 +505,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transaction`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cloud_service)
+  - 上限：max(H_cloud_service)
+  - 单位：h
+  - 基准：每参考流，按 qa_matched_records 独立核对 cloud_service
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 小客车客运服务（`passenger_travel`）
 
@@ -497,6 +553,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transaction`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_office_paper)
+  - 上限：max(H_office_paper)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 office_paper
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 废物流
 
@@ -547,6 +611,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transaction_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_paper_waste)
+  - 上限：max(H_paper_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 paper_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -687,6 +759,7 @@ sync_with: pcr.en-US.md
 | land_time | land_occupation | B=sum(不相交占用地块份额_m2 * 该日历年占用天数 / 该年实际天数)；采用 [start,end) 及实际 365 或 366 天。然后 n=B/Q，不再除时长或面积。 | measured_plot_share; holding_intervals; calendar_year; Q; cp_property | 每参考流的 m2-year | rics-wlca-2024 |
 | waste_reconcile | wastewater; concrete_waste; paper_waste | 期初暂存+产生-外运=期末暂存，单独说明修正。B 使用实测外运量；平衡差异须调查，不能再次从外运量扣除。由唯一指定责任方展开处理。 | opening_store; generation; dispatch; closing_store; cp_preparation_waste; cp_transaction_waste | 已核对外运 B 及处理责任 | ghg-product-2011 |
 | paper_consumption | office_paper | 每批次窗口选择一条使用量路径。直接U为实测文件使用量，不再扣未用退回。库存推算U=期初+收货+调入-未用退回-调出-期末-L，L为有独立证据的不可逆未用损坏。核对期初+收货+调入=U+L+未用退回+调出+期末，均为非负kg；残差不明或直接推算用量不一致阻断完整性，不能称为使用。新增归属B仅含未入账U+L子量；已入账使用损坏子量从原库存账户转移守恒原始向量H，不新增供应方展开。未用期末、退回及转移保留状态与原向量；历史未知为缺口。normalize_once及supplier_expand仅对新增B应用一次，最终向量仅加归属队列H/Q一次。退回不二次抵扣，废物外运处理不能替代上游制造。 | cp_transaction; U; L; 期初; 收货; 调入; 未用退回; 调出; 期末; 子量入账状态; H; Q | 新增使用损坏子量B、继承H及守恒库存账 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 ### 数据质量要求
 

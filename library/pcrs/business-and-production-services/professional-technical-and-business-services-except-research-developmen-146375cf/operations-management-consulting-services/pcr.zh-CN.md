@@ -116,7 +116,7 @@ sync_with: pcr.en-US.md
 
 已分配的办公室计量电量从 kWh 乘3.6，除以 Q。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66`; 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：已分配的办公室计量电量从 kWh 乘3.6，除以 Q。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -126,6 +126,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_office_electricity`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_office_electricity)
+  - 上限：max(H_office_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 office_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 未涂布办公打印纸（`paper`）
 
@@ -171,6 +179,14 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_specialist_advice`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_specialist_advice)
+  - 上限：max(H_specialist_advice)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 specialist_advice
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -182,7 +198,7 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 
 - 选定流：经验收的运营管理咨询委托
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345`; 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
-- 数量规则：1 件
+- 数量规则：1 Item(s)
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
@@ -190,6 +206,14 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_accepted_engagement`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：现场、工厂及农业田间协助（`p_field`）
 
@@ -226,6 +250,14 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_diesel`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_diesel)
+  - 上限：max(H_diesel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 diesel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚乙烯土壤采样袋（`sampling_bag`）
 
@@ -241,6 +273,14 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_sampling_bag`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sampling_bag)
+  - 上限：max(H_sampling_bag)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sampling_bag
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 乙醇清洗溶剂（`ethanol`）
 
@@ -256,6 +296,14 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_ethanol`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ethanol)
+  - 上限：max(H_ethanol)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ethanol
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 清洗溶液用水（`cleaning_water`）
 
@@ -271,6 +319,14 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_water`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_cleaning_water)
+  - 上限：max(H_cleaning_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 cleaning_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 硝酸铵肥料（`trial_fertilizer`）
 
@@ -286,6 +342,14 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_trial_fertilizer`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_trial_fertilizer)
+  - 上限：max(H_trial_fertilizer)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 trial_fertilizer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 实验室土壤硝酸盐分析服务（`soil_test`）
 
@@ -320,6 +384,14 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_pe_waste`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pe_waste)
+  - 上限：max(H_pe_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pe_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废弃受污染土壤样品（`soil_waste`）
 
@@ -335,6 +407,14 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_soil_waste`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_soil_waste)
+  - 上限：max(H_soil_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 soil_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 废含水乙醇清洗液（`ethanol_liquid_waste`）
 
@@ -350,6 +430,14 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_ethanol_liquid_waste`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_ethanol_liquid_waste)
+  - 上限：max(H_ethanol_liquid_waste)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 ethanol_liquid_waste
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -367,6 +455,14 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_carbon_dioxide`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_carbon_dioxide)
+  - 上限：max(H_carbon_dioxide)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 carbon_dioxide
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 一氧化二氮，排入空气（`nitrous_oxide`）
 
@@ -382,6 +478,14 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_nitrous_oxide`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_nitrous_oxide)
+  - 上限：max(H_nitrous_oxide)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 nitrous_oxide
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 硝酸根，排入地下水（`nitrate_water`）
 
@@ -423,7 +527,7 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 
 实际原型制作/测试、调试及实操培训用电每原始 Q，由 kWh 乘3.6；排除 office_electricity 或供应方向量已含电量。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66`; 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：实际原型制作/测试、调试及实操培训用电每原始 Q，由 kWh 乘3.6；排除 office_electricity 或供应方向量已含电量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -433,6 +537,14 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assistance_electricity`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_assistance_electricity)
+  - 上限：max(H_assistance_electricity)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 assistance_electricity
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 流程原型用铝合金板（`prototype_aluminium`）
 
@@ -467,6 +579,14 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_prototype_scrap`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_prototype_scrap)
+  - 上限：max(H_prototype_scrap)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 prototype_scrap
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：可重复使用的交付设备（`p_asset`）
 
@@ -524,6 +644,14 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_pe_recycling`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_pe_recycling)
+  - 上限：max(H_pe_recycling)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 pe_recycling
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 受污染土壤热脱附处理服务（`soil_treatment`）
 
@@ -539,6 +667,14 @@ Q 项经验收等效委托 / Q = 1；未结有限义务保留原批次。
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_soil_treatment`
 - 来源：`un-cpc3-2025`；`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_soil_treatment)
+  - 上限：max(H_soil_treatment)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 soil_treatment
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -570,7 +706,7 @@ cp_finite_followup 是 p_close 拥有的非废物义务登记，不是新交换�
 | cp_ethanol | p_field | ethanol | 事件台账 | 溶剂批次、溶液 kg、检测质量分数、使用/退回/损失、清洗任务及安全数据表；上文协议拥有的通用字段；F最终原受益方/Q与回执、U已展开未归属向量、N未展开制造等效量、各状态原始/历史/期初/使用/不可逆损失/期末、quantity_role与独占可展开量、当前最终归属回执；实体量不可重复展开 | 对账签署原记录、计量/称量或实际运营方接收/完成记录 | kg | 每事件；月末 | 完整原合同及后续结算时段 | 实际供应方/客户场所和地块 | 每声明的参考流 | 原记录哈希；校准/单位基础；责任及完整性审查 |
 | cp_trial_fertilizer | p_field | trial_fertilizer | 事件台账 | 试验/地块/季节、批次/产品 kg、氮分数、施用日期、对照地块、责任；上文协议拥有的通用字段；F最终原受益方/Q与回执、U已展开未归属向量、N未展开制造等效量、各状态原始/历史/期初/使用/不可逆损失/期末、quantity_role与独占可展开量、当前最终归属回执；实体量不可重复展开 | 对账签署原记录、计量/称量或实际运营方接收/完成记录 | kg | 每事件；月末 | 完整原合同及后续结算时段 | 实际供应方/客户场所和地块 | 每声明的参考流 | 原记录哈希；校准/单位基础；责任及完整性审查 |
 | cp_soil_test | p_field | soil_test | 事件台账 | 样品链、测试方法/基质、实验室验收、检测次数、R_s/V_s 覆盖；上文协议拥有的通用字段 | 对账签署原记录、计量/称量或实际运营方接收/完成记录 | test | 每事件；月末 | 完整原合同及后续结算时段 | 实际供应方/客户场所和地块 | 每声明的参考流 | 原记录哈希；校准/单位基础；责任及完整性审查 |
-| cp_carbon_dioxide | p_field | carbon_dioxide | 事件台账 | 燃料 kg、碳分数、氧化分数、残留/未燃碳、尾气测量、来源特定模型；上文协议拥有的通用字段 | 对账签署原记录、计量/称量或实际运营方接收/完成记录 | kg | 每事件；月末 | 完整原合同及后续结算时段 | 实际供应方/客户场所和地块 | 每声明的参考流 | 原记录哈希；校准/单位基础；责任及完整性审查 |
+| cp_carbon_dioxide | p_field | carbon_dioxide | 事件台账 | 燃料 kg、碳分数、氧化分数、残留/未燃碳、尾气测量、来源特定模型；上文协议拥有的通用字段 分批燃料碳源与碳含量、各来源氧化及捕集量、净排放测量边界、净排放中化石份额及依据。 | 对账签署原记录、计量/称量或实际运营方接收/完成记录 按来源核对各股净排放与同边界总量。 | kg | 每事件；月末 | 完整原合同及后续结算时段 | 实际供应方/客户场所和地块 | 每声明的参考流 | 原记录哈希；校准/单位基础；责任及完整性审查 |
 | cp_nitrous_oxide | p_field | nitrous_oxide | 事件台账 | 地块/对照面积、箱式通量与时间序列、土壤/气候/管理、N2O 与 N2O-N 区分、不确定性；上文协议拥有的通用字段 | 对账签署原记录、计量/称量或实际运营方接收/完成记录 | kg | 每事件；月末 | 完整原合同及后续结算时段 | 实际供应方/客户场所和地块 | 每声明的参考流 | 原记录哈希；校准/单位基础；责任及完整性审查 |
 | cp_nitrate_water | p_field | nitrate_water | 事件台账 | 地块、排水路径/体积、硝酸根检测物种/单位、采样日期、背景、责任；上文协议拥有的通用字段 | 对账签署原记录、计量/称量或实际运营方接收/完成记录 | kg | 每事件；月末 | 完整原合同及后续结算时段 | 实际供应方/客户场所和地块 | 每声明的参考流 | 原记录哈希；校准/单位基础；责任及完整性审查 |
 | cp_ethanol_air | p_field | ethanol_air | 事件台账 | 乙醇投入/退回/回收、液体废物、残留溶剂、通风/捕集、直接测量；上文协议拥有的通用字段 | 对账签署原记录、计量/称量或实际运营方接收/完成记录 | kg | 每事件；月末 | 完整原合同及后续结算时段 | 实际供应方/客户场所和地块 | 每声明的参考流 | 原记录哈希；校准/单位基础；责任及完整性审查 |
@@ -594,10 +730,11 @@ cp_finite_followup 是 p_close 拥有的非废物义务登记，不是新交换�
 | c_expand | 兼容采购投入 | 兼容新增采购服务/投入先分配原生量 x_i=w_i*x。库存消耗品或资产来源等效量仅用独占 N 状态制造等效量 x_N_i，不能用仅实体量 x_phys_i、U 追踪量或 F 追踪量。新增展开基本流清单=(eligible_native_i/R_s)*V_s；仅加入符合条件的携带未归属 V_U_i，再除 Q 一次。向量按基本流物种/来源、环境介质及单位逐分量匹配；kg CO2e 等影响指标不是基本流交换。表征为独立操作，须披露方法/版本/时间范围。废物/输出/直接排放无供应方倍数；仅供应方覆盖不重叠且未表征分量相同的直接排放可相加。 | 原生 x、权重、供应方 R_s 及向量 V_s、Q | 原生交换与独立环境向量 | ghg-product-2011 |
 | c_asset | p_asset | 各阶段将历史最终 E_F 分开保留；E_U_i=E_U_rem*d_i/C_rem，E_N_i=E_N_rem*d_i/C_rem；V_U_i=B_U_rem*d_i/C_rem。新增展开量仅 E_N_i，结转贡献仅 V_U_i；F 对当期新增负担为零。每个 U/N 状态期初=归属+期末，来源事件原生 E0=全部最终归属追踪量+剩余 U/N 等效量。按 a_assets 向前修订及退役剩余；安装数量或 U/F 等效量不能展开。 | N0、R_s、V_s、B0、历史负担、容量历史、d_i、原始 Q | 守恒来源事件份额 | ghg-product-2011 |
 | c_stock | paper; diesel; sampling_bag; ethanol; cleaning_water; trial_fertilizer; prototype_aluminium | 每份消耗/损失对账 x_phys=x_F+x_U+x_N。原生实体卡=x_phys_i/Q，标记 physical_only，不能自动展开。另列独占新增可展开 x_N_i/Q 及携带未归属 V_U_i/Q；当期制造贡献=((x_N_i/R_s)*V_s+V_U_i)/Q。F 制造保持历史原受益方/Q 最终归属，当期新增负担零。分别保留 F/U/N 期初、使用/损失、期末及最终归属回执；不重复实体投入。混合溶液的水/组分分别保留。 | 批次实体与入账台账 | 实体量；未入账制造及结转向量 | ghg-product-2011 |
-| c_emission | carbon_dioxide; nitrous_oxide; nitrate_water; ethanol_air | CO2 碳模型：燃料质量*碳分数*氧化分数*44/12，保留碳对账。N2O 用物种通量积分，仅检测以 N 为基时 N2O-N 乘44/28。硝酸根用浓度*水体积，仅以 N 为基时硝酸盐氮乘62/14。乙醇按化合物质量平衡。结果各除 Q 一次；不设通用因子。 | 物种测量、单位、路径、时段、对照 | 物种专用基本流 kg/Q | ghg-product-2011 |
+| c_emission | carbon_dioxide; nitrous_oxide; nitrate_water; ethanol_air | CO2 碳模型：燃料质量*碳分数*氧化分数*44/12，保留碳对账。N2O 用物种通量积分，仅检测以 N 为基时 N2O-N 乘44/28。硝酸根用浓度*水体积，仅以 N 为基时硝酸盐氮乘62/14。乙醇按化合物质量平衡。结果各除 Q 一次；不设通用因子。 化石 CO2 行仅接收化石源净排放。按来源核算实际氧化为 CO2 的化石碳，折算后仅扣一次同源捕集量。实测量或因子已限定化石净排放时直接采用。对混合净烟气，以净 CO2 总质量乘有证据的净排放化石份额（0 至 1），生物源另列。不得直接套用燃料混配比、再次扣除捕集或重复分配。 | 物种测量、单位、路径、时段、对照 | 物种专用基本流 kg/Q | ghg-product-2011 |
 | c_custody | pe_waste; soil_waste; ethanol_liquid_waste; prototype_scrap; p_close | 逐个原始废物批次保留产生群组、有限正值原始 Q，统一采用区间 [t0,t1) 及声明的兼容材料/水分/投入基准。G_store、T_transit、O_pending 分别为互斥的产生方存放、在途及运营方待完成状态。核对 G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G；T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T；O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O。每笔直接转移、拒收、退回及处理前损失均须有日期、事件编号和明确方向：运营方经在途退回时先记 O 的 other_out/T 的 other_in，再记 T 的 return_received_G/G 的 return_received_G。运营方直接退至产生方时改以 O 的 other_out/G 的 other_in 配对；产生方直接交付运营方时以 G 的 other_out/O 的 other_in 配对。专用 dispatch、receipt 或 return_received_G 事件不能再计入 other_in/other_out。各 other_out 分列配对内部转移、真实边界外流及有独立证据的处理前损失，保留具体去向和持续责任。内部配对转移仅抵销一次后才合并：total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss，分别为总期初、产生、外部转入、总期末、完成投入、外部转出及处理前损失。毛额重复发运/接收不是新增产生或完成。库存及实际流量须有限非负；有符号未知残差单列为阻断缺口，不能推为空气、完成投入或补平数量。completed_input 是确实完成所指明操作的原始投入，不是接收量、预处理损失或回收产品产量。部分加工改变实物组成时，O_pending 采用有据原始投入状态当量，含未完成加工份额，与实测实物存量分开；未解决换算阻断闭合。另核对实际处理过程：实物期初+实际投料+辅助水+各其他物料投入=实物期末+产品+残渣+物种专属释放/损失，采用匹配的质量/组分/水分基准；能量保留自身单位。本区间投料可以不同于完成投入。处理产品、残渣和释放不额外作为处理前损失或从待完成状态二次扣除，供应方已覆盖释放不重复记。只有从同批有据零期初起点覆盖整个累计区间，才可省略期初；仅含正向流的简式还要求无反向或其他流。保管、情景替换及转出后续义务均保留原始 Q；连续下游阶段不得重复增加同一所指操作的完成量。 实际与待完成/情景分别保留，实际仅替换匹配预测或记一次差额，不得并加；只有有据完成量才按自身正值兼容参考数量调用处理供应方并按原始 Q 归一化一次。 | 批次/Q、时段及分阶段保管；辅助投入/转化记录；原批次/Q；统一区间及材料/水分/投入基准；G/T/O期初期末；产生；dispatch_G；receipt_O；return_received_G；各有方向other_in/out及事件/对方编号；内部/外部分类；处理前损失及有据去向；实际完成；过程投料/库存/辅助投入输出；原始投入换算；未解决残差 | 实际完成处理与待处理质量 | ghg-product-2011 |
 | c_duty | p_close; accepted_engagement | p_close 拥有非废物 cp_finite_followup：每个义务ID和结算键绑定原批次/Q、责任人、应履行/实际日期、执行过程、已链接原子行/协议/来源事件ID及数量/单位、待定/完成状态、情景/历史版本与已入账量。若链接事件已计入常规办公室/田间/云计算行，须按引用复用，不能再录一次。实际完成替换历史情景，或仅一次向原批次记版本化实际减历史差额；未解决剩余义务保持待定，不记零。废物产生/处理保留独立的现有保管/事件协议及原 Q；不创建通用跟踪交换或寿命份额。 | 义务ID、原始 Q、责任人、时段、版本、历史/实际入账、剩余义务 | 唯一历史结算 | ghg-product-2011 |
 | c_cpu_capacity | cloud_compute | 同一 CPU 类及兼容计量基础下 x_CPU=sum(n_alloc,j*Δt_j)，按原始 Q 归一化一次。逐分配ID避免重叠、并发之和不超过相应资源容量；失败/返工/有责任闲置保留。墙钟、预留容量时间、实际利用 CPU 时间及计费取整分别对账，不能互换或推断跨CPU类性能 | 分配数量、资源间隔小时、CPU类/计量基础、失败/返工日志、账单规则、Q | 可核验的 vCPU-hour/Q 容量时间 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 
 ### 合成守恒示例（仅演示，不是默认证据）
@@ -636,6 +773,7 @@ cp_finite_followup 是 p_close 拥有的非废物义务登记，不是新交换�
 | v_acceptance | reference; accepted_engagement | 须有正 Q、等效性记录、完整验收限定及明确剩余有限义务。工时/收入/建议不能悄然替代验收输出。 | un-cpc3-2025 |
 | v_conservation | 所有过程 | 核查原生事件分配和、供应方 R_s 兼容、一次 Q 归一化、各资产阶段/退役及分离的实体/入账库存。对账全部保管及完成转化时段。防止供应方/直接排放重叠及情景重复结算。 | ghg-product-2011 |
 | v_gaps | 所有清单行 | 缺少流 UUID、支持身份、原始量、物种模型、转化证据或责任边界须人工审查。不能以零填补、套通用默认；解析/检查成功不构成方法学批准。 | ghg-product-2011 |
+| verify_fossil_origin | carbon_dioxide | 缺少化石来源证据时将化石 CO2 数量标为未解决，不得把未分源总量全部记为化石排放。 | ghg-product-2011 |
 
 
 ## 10. 发布数据集画像

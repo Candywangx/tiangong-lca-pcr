@@ -116,6 +116,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`un-cpc3-2025`; `jrc-furniture-2017`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_chair)
+  - 上限：max(H_asset_chair)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_chair
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚氨酯泡沫床垫（`asset_mattress`）
 
@@ -138,6 +146,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`un-cpc3-2025`; `jrc-furniture-2017`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_mattress)
+  - 上限：max(H_asset_mattress)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_mattress
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 钢制床垫支架（`asset_support_frame`）
 
@@ -160,6 +176,14 @@ sync_with: pcr.en-US.md
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`un-cpc3-2025`; `jrc-furniture-2017`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_support_frame)
+  - 上限：max(H_asset_support_frame)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_support_frame
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 使用 R134a 的家用冰箱（`asset_fridge`）
 
@@ -182,6 +206,14 @@ R134a 制冷器具的条件性代表配置；不得作为其他功能或材料�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`un-cpc3-2025`; `jrc-appliances-2019`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_fridge)
+  - 上限：max(H_asset_fridge)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_fridge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 使用 R32 的房间空调器（`asset_aircon`）
 
@@ -204,6 +236,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`un-cpc3-2025`; `jrc-appliances-2019`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_aircon)
+  - 上限：max(H_asset_aircon)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_aircon
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 家用电动洗衣机（`asset_washer`）
 
@@ -226,6 +266,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`un-cpc3-2025`; `jrc-appliances-2019`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_washer)
+  - 上限：max(H_asset_washer)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_washer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 家用电风扇（`asset_fan`）
 
@@ -248,6 +296,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_fan)
+  - 上限：max(H_asset_fan)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_fan
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电烤面包机（`asset_toaster`）
 
@@ -270,6 +326,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_toaster)
+  - 上限：max(H_asset_toaster)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_toaster
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 电动食品搅拌器（`asset_mixer`）
 
@@ -292,6 +356,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_mixer)
+  - 上限：max(H_asset_mixer)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_mixer
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 丙烷家用灶具（`asset_gas_cooker`）
 
@@ -314,6 +386,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_gas_cooker)
+  - 上限：max(H_asset_gas_cooker)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_gas_cooker
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 不锈钢平底深锅（`asset_saucepan`）
 
@@ -336,6 +416,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_saucepan)
+  - 上限：max(H_asset_saucepan)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_saucepan
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 瓷质餐盘（`asset_plate`）
 
@@ -358,6 +446,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_plate)
+  - 上限：max(H_asset_plate)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_plate
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 不锈钢餐刀（`asset_knife`）
 
@@ -380,6 +476,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_knife)
+  - 上限：max(H_asset_knife)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_knife
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 钠钙玻璃装饰品（`asset_ornament`）
 
@@ -402,6 +506,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_asset_ornament)
+  - 上限：max(H_asset_ornament)
+  - 单位：Item(s)
+  - 基准：每参考流，按 qa_matched_records 独立核对 asset_ornament
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### R134a 冰箱租赁服务（`subrental_fridge`）
 
@@ -424,6 +536,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_subrent`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_subrental_fridge)
+  - 上限：max(H_subrental_fridge)
+  - 单位：item h
+  - 基准：每参考流，按 qa_matched_records 独立核对 subrental_fridge
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 可复用聚丙烯运输箱（`reusable_crate`）
 
@@ -446,6 +566,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assets`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_reusable_crate)
+  - 上限：max(H_reusable_crate)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 reusable_crate
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：配送与回收运输（`logistics`）
 
@@ -474,6 +602,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_logistics`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_loaded_road)
+  - 上限：max(H_loaded_road)
+  - 单位：t km
+  - 基准：每参考流，按 qa_matched_records 独立核对 loaded_road
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 空载柴油货车行驶服务（`empty_van`）
 
@@ -496,6 +632,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_logistics`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_empty_van)
+  - 上限：max(H_empty_van)
+  - 单位：vehicle km
+  - 基准：每参考流，按 qa_matched_records 独立核对 empty_van
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：清洗维修及制冷剂操作（`preparation`）
 
@@ -514,7 +658,7 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 
 来源用途：GHG 仅支持一般功能参考单位、生命周期及分配原则。本卡具体配置、材料化学物、配方、排放、供应商边界及采集库存方法为作者条件要求，不是来源已核实经验数据或技术。实际发生、相容性及数量须声明的前景及供应商证据。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式：`foreground_record`
@@ -524,6 +668,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_preparation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_prep_power)
+  - 上限：max(H_prep_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 prep_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水（`wash_water`）
 
@@ -546,6 +698,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_preparation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_wash_water)
+  - 上限：max(H_wash_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 wash_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 碳酸钠（`sodium_carbonate`）
 
@@ -568,6 +728,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_preparation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_sodium_carbonate)
+  - 上限：max(H_sodium_carbonate)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 sodium_carbonate
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚氨酯床垫泡沫（`foam_repair`）
 
@@ -590,6 +758,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_preparation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_foam_repair)
+  - 上限：max(H_foam_repair)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 foam_repair
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 不锈钢螺钉（`steel_repair`）
 
@@ -612,6 +788,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_preparation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_steel_repair)
+  - 上限：max(H_steel_repair)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 steel_repair
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 瓦楞纸箱（`carton`）
 
@@ -634,6 +818,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_preparation`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_carton)
+  - 上限：max(H_carton)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 carton
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 原生制冷剂 R134a（`r134a_supply`）
 
@@ -656,6 +848,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_refrigerant`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_supply)
+  - 上限：max(H_r134a_supply)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_supply
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 原生制冷剂 R32（`r32_supply`）
 
@@ -678,6 +878,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_refrigerant`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r32_supply)
+  - 上限：max(H_r32_supply)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r32_supply
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -704,6 +912,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_refrigerant`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r134a_air)
+  - 上限：max(H_r134a_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r134a_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### R32，排入空气（`r32_air`）
 
@@ -726,6 +942,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_refrigerant`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_r32_air)
+  - 上限：max(H_r32_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 r32_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：所供功能的使用（`use`）
 
@@ -744,7 +968,7 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 
 来源用途：JRC 家电 PDF19、24—25 仅支持其样本实际涵盖器具的功能能源及用水，不沿用数量特征，也不推定覆盖每种其他家用产品。GHG 支持生命周期归属原则。本卡对其他有证据配置的适用依据是作者采集要求，不是声称 JRC 覆盖；实际数量及供应商边界须前景证据。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式：`foreground_record`
@@ -754,6 +978,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_use`
 - 来源：`jrc-appliances-2019`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_use_power)
+  - 上限：max(H_use_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 use_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 自来水（`use_water`）
 
@@ -776,6 +1008,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_use`
 - 来源：`jrc-appliances-2019`; `ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_use_water)
+  - 上限：max(H_use_water)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 use_water
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 丙烷（`propane`）
 
@@ -798,6 +1038,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_use`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_propane)
+  - 上限：max(H_propane)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 propane
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -824,6 +1072,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_service`
 - 来源：`un-cpc3-2025`; `ghg-product-2011`
+- 数量范围：参考产出归一化校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：1
+  - 上限：1
+  - 单位：Item(s)
+  - 基准：每参考流的合格参考产出
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ##### 基本流
 
@@ -849,6 +1105,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_use`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_co2_air)
+  - 上限：max(H_co2_air)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 co2_air
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：废物保管与实际处理（`retirement`）
 
@@ -877,6 +1141,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_wood)
+  - 上限：max(H_treat_wood)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_wood
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚氨酯床垫泡沫废物受控焚烧服务（`treat_foam`）
 
@@ -899,6 +1171,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_foam)
+  - 上限：max(H_treat_foam)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_foam
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 不锈钢重熔服务（`treat_steel`）
 
@@ -921,6 +1201,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_steel)
+  - 上限：max(H_treat_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已脱除制冷剂家用电器机械拆解服务（`treat_eee`）
 
@@ -943,6 +1231,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_eee)
+  - 上限：max(H_treat_eee)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_eee
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 瓷质器皿惰性废物填埋服务（`treat_porcelain`）
 
@@ -965,6 +1261,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_porcelain)
+  - 上限：max(H_treat_porcelain)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_porcelain
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 钠钙玻璃碎玻璃制备服务（`treat_glass`）
 
@@ -987,6 +1291,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_glass)
+  - 上限：max(H_treat_glass)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_glass
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 瓦楞纸板废物再制浆服务（`treat_cardboard`）
 
@@ -1009,6 +1321,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_cardboard)
+  - 上限：max(H_treat_cardboard)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_cardboard
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚丙烯运输箱废物机械再生服务（`treat_pp`）
 
@@ -1031,6 +1351,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_pp)
+  - 上限：max(H_treat_pp)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_pp
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### R134a 废物高温销毁服务（`treat_r134a`）
 
@@ -1053,6 +1381,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_r134a)
+  - 上限：max(H_treat_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### R32 废物高温销毁服务（`treat_r32`）
 
@@ -1075,6 +1411,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_r32)
+  - 上限：max(H_treat_r32)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_r32
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 碳酸钠清洗废水中和及生物处理服务（`treat_ww`）
 
@@ -1097,6 +1441,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_treatment`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_treat_ww)
+  - 上限：max(H_treat_ww)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 treat_ww
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 #### 输出
 
@@ -1123,6 +1475,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_wood)
+  - 上限：max(H_waste_wood)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_wood
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚氨酯床垫泡沫废物（`waste_foam`）
 
@@ -1145,6 +1505,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_foam)
+  - 上限：max(H_waste_foam)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_foam
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 分离的不锈钢废物（`waste_steel`）
 
@@ -1167,6 +1535,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_steel)
+  - 上限：max(H_waste_steel)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_steel
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 已脱除制冷剂的家用电器废物（`waste_eee`）
 
@@ -1189,6 +1565,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_eee)
+  - 上限：max(H_waste_eee)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_eee
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 瓷质器皿废物（`waste_porcelain`）
 
@@ -1211,6 +1595,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_porcelain)
+  - 上限：max(H_waste_porcelain)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_porcelain
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 分离的钠钙玻璃废物（`waste_glass`）
 
@@ -1233,6 +1625,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_glass)
+  - 上限：max(H_waste_glass)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_glass
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 瓦楞纸板废物（`waste_cardboard`）
 
@@ -1255,6 +1655,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_cardboard)
+  - 上限：max(H_waste_cardboard)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_cardboard
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 聚丙烯运输箱废物（`waste_pp`）
 
@@ -1277,6 +1685,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_pp)
+  - 上限：max(H_waste_pp)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_pp
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 回收的 R134a 废物（`waste_r134a`）
 
@@ -1299,6 +1715,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_r134a)
+  - 上限：max(H_waste_r134a)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_r134a
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 回收的 R32 废物（`waste_r32`）
 
@@ -1321,6 +1745,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_r32)
+  - 上限：max(H_waste_r32)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_r32
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 碳酸钠清洗废水（`waste_ww`）
 
@@ -1343,6 +1775,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_waste_ww)
+  - 上限：max(H_waste_ww)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 waste_ww
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ### 过程：租赁支持及场所（`support`）
 
@@ -1361,7 +1801,7 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 
 来源用途：GHG 仅支持一般功能参考单位、生命周期及分配原则。本卡具体配置、材料化学物、配方、排放、供应商边界及采集库存方法为作者条件要求，不是来源已核实经验数据或技术。实际发生、相容性及数量须声明的前景及供应商证据。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：每参考流的已推导原生交换数量
 - 数值来源模式：`foreground_record`
@@ -1371,6 +1811,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_support`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_support_power)
+  - 上限：max(H_support_power)
+  - 单位：MJ
+  - 基准：每参考流，按 qa_matched_records 独立核对 support_power
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ###### 租赁仓库建筑建造（`depot_building`）
 
@@ -1393,6 +1841,14 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_support`
 - 来源：`ghg-product-2011`
+- 数量范围：可比记录校验区间
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：min(H_depot_building)
+  - 上限：max(H_depot_building)
+  - 单位：kg
+  - 基准：每参考流，按 qa_matched_records 独立核对 depot_building
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：由采集记录计算（`calculated_from_collection`）
 
 ## 7. 分配与共产品处理
 
@@ -1416,7 +1872,7 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 | cp_logistics | logistics | 有载及空载行驶 | 运单、地磅及路线记录 | 行程 ID；路段 ID；物品及外运 ID；货物总 kg；km；车辆及方式；有载或空载；全部货物份额；供应商空返及处理覆盖；接收事件 | 使用实测发货质量及线路距离；识别每路段装载状态及含失败配送的全部受益者。确认供应商参考单位及未含空载路段。 交付前必须执行的推导及核对：cr_freight；仅一次归属后按单位分别 cr_supplier 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | kg；t；km；t km；vehicle km | 每路段 | 实际配送及回收事件 | 全部路线及货物受益者 | 每参考流 | 重量；路线；发票；空载边界 |
 | cp_preparation | preparation | 清洗、维修及一次性投入 | 仪表、化学品批次及维修工单登记 | 工单 ID；资产及承诺 ID；电表期初期末 kWh；水 kg 或体积及密度；确切化学品或部件；批次期初、新购、退回、转移、使用、损失及期末 kg；已过账状态；包装；全部受益者；供应商边界；废水采样及保管 | 读取独立仪表，称量实际批次与替换部件，保留配方及卫生记录。区分内部退回或回收与新供应，配对旧部件及废物 ID。缺少的实际化学品或部件须新增原子卡片。 交付前必须执行的推导及核对：cr_lots；cr_shared；cr_supplier；未来工单用 cr_obligations；水及溶质不重复 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | kWh；MJ；kg；有密度证据的 m3 | 每工单、批次及仪表期 | 观察作业及另有证据的未来服务义务 | 全部清洗维修场所及受益者 | 每参考流 | 校准；批次保管及历史过账；供应商边界；卫生测试；废物关联 |
 | cp_refrigerant | preparation | 按化学物区分的制冷剂质量及释放 | 气瓶、暂存、安装及回收四边界事件账 | 化学物及纯度；批次 ID；事件 ID；所有者；未用期初、采购、领出、未用退回、外退及期末；暂存期初、总领出、退回、实际充注及期末；安装期初、外部充注、库存充注、回收回用、带液设备调入调出、回收及期末；回收期初、回收、回用、产品外运、废物外运及期末；各边界实测空气与非空气损失；已过账及未过账子质量；实际废物责任 | 按化学物称量每事件，转移 ID 配对；关联设备序列号、发票及回收处理联单。独立证实空气释放及未排入空气的损失；安装使用泄漏交叉引用唯一释放所有者。总领出不等于实际充注。 交付前必须执行的推导及核对：cr_refrigerant；余额未解决；原生供应按 cr_lots；cr_shared 仅一次归属；基本空气流仅 B/Q 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | 每种化学物及边界的 kg | 每次充注、操作、回收、转移及释放 | 完整批次历史及观察事件 | 供应者、用户场所安装设备、气瓶及回收操作方 | 每参考流 | 校准秤；事件配对；充注序列；历史过账；独立释放及非空气外运证据 |
-| cp_use | use | 功能使用及直接燃烧 | 使用仪表、职责日志及燃料碳账 | 承诺 ID；分层及配置；职责；kWh；水 kg 或体积及密度；丙烷批次质量及过账；燃烧质量；燃料碳；CH4、CO、其他碳、残留及捕集碳；实测总或净排气；供应商已含边界；全部用户 | 计量实际功能特定的能源及水，区分待机及其他家庭用途。核对燃料供应、库存、燃烧及碳形态；缺失非 CO2 排放为需独立原子卡片的证据缺口，不得为零。 交付前必须执行的推导及核对：cr_lots；cr_shared；cr_carbon；采购产品 cr_supplier，直接排放 B/Q 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | kWh；MJ；kg；kgC；kgCO2 | 每职责及仪表或燃料事件 | 观察使用；未来使用另标情景 | 全部所供功能及负责用户场所 | 每参考流 | 仪表；性能测试；碳及燃烧分析；总、净及捕集区分 |
+| cp_use | use | 功能使用及直接燃烧 | 使用仪表、职责日志及燃料碳账 | 承诺 ID；分层及配置；职责；kWh；水 kg 或体积及密度；丙烷批次质量及过账；燃烧质量；燃料碳；CH4、CO、其他碳、残留及捕集碳；实测总或净排气；供应商已含边界；全部用户 分批燃料碳源与碳含量、各来源氧化及捕集量、净排放测量边界、净排放中化石份额及依据。 | 计量实际功能特定的能源及水，区分待机及其他家庭用途。核对燃料供应、库存、燃烧及碳形态；缺失非 CO2 排放为需独立原子卡片的证据缺口，不得为零。 交付前必须执行的推导及核对：cr_lots；cr_shared；cr_carbon；采购产品 cr_supplier，直接排放 B/Q 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 按来源核对各股净排放与同边界总量。 | kWh；MJ；kg；kgC；kgCO2 | 每职责及仪表或燃料事件 | 观察使用；未来使用另标情景 | 全部所供功能及负责用户场所 | 每参考流 | 仪表；性能测试；碳及燃烧分析；总、净及捕集区分 |
 | cp_waste | retirement | 废物产生、保管及外运 | 废物保管及外运联单 | 废物 ID；化学物或材料及配置；来源工单及资产；责任；期初库存；产生；接收；直接非废物转移；实测外运；期末库存；路线及保管方；含水；采样组成 | 在保管边界称量实际外运；独立核对产生及储存质量；区分废水湿 kg 与组分 kg、安装残余充注与回收废物。证明外运不要求已完成处理。 交付前必须执行的推导及核对：cr_waste；账本输出不展开；实测外运不作库存修正 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | kg；明确干湿及组分基准 | 每产生、储存及外运事件 | 观察及继承期初废物分别记录 | 全部废物保管方及所有者 | 每参考流 | 秤及联单；库存核对；组成；转移 ID 配对及责任 |
 | cp_treatment | retirement | 实际自有处理及未来义务 | 处理接收及完成记录 | 外运 ID；处理事件 ID；产生工单 ID 及产生期间；外运、接收及实际处理日期；历史负责受益者及 Q；当期运营或耐用资产义务分类；所有者；实际路线及技术；接收及实际处理 kg；进料组成、含水及脱除边界；供应商 R、单位及向量；已含残渣、废液及空气；未覆盖去向；先前实际及情景过账与覆盖数量；期初暂存废物及待处理状态；受益者容量 | 独立于外运取得已完成处理证据；将期初暂存废物追溯至产生工单及期间、负责受益者及 Q、历史实际及情景覆盖。归属前区分当期运营工单处理与耐用资产全寿命义务。核查实际技术与化学相容性及全部残渣。未知下游去向为缺口，不得推定填埋；候选行不证明路线。未来义务另取证，实际处理可得时替换先前情景。 交付前必须执行的推导及核对：cr_treatment_responsibility：直接当期工单 B 不变，共享当期工单池仅一次 cr_shared；暂存历史结清产生责任及历史过账；仅耐用资产全寿命义务用 cr_obligations；再仅一次 cr_supplier，不二次施加全寿命份额；实际替换对应先前情景 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | 匹配供应商进料的已处理 kg；无量纲阶段份额 | 每处理及情景修订 | 区分实际期间、已完成寿命及前瞻寿命 | 全部负责受益者及处理运营方 | 每参考流 | 处理证明；供应商进料、参考及残渣边界；责任；版本化情景替换 |
 | cp_support | support | 支持电力及场所资本 | 仓库仪表、职责驱动及建造台账 | 期间；电表 kWh；原始建筑质量 N0 及供应商 R 和边界；f；阶段 C；建筑面积及经过 h；完整受益者及闲置；直接归属；继承向量基准 | 独立计量支持；采集实际平面图、建造参考及所有占用及闲置面积时间。直接归属绕过第二份额。实际采购办公、信息技术、热力及运输服务需新具体原子卡片及相容供应商边界。 交付前必须执行的推导及核对：期间电力 cr_shared；建筑 cr_capital；cr_supplier；继承向量 cr_inventory 按本推导及流卡必须执行的推导完成后，才交付每声明参考流的行特定原生交换数量，保留全部范围、原始／历史Q及供应边界条件。原始批次总量、已归属原生交换与供应／结转展开向量分开。各结果仅按匹配相容Q归一一次；已归一结果不得再次除Q。数量未知或Q<=0时保留负担及覆盖缺口；本交付基准不将未知置零，也不产生新增供应展开。 | kWh；MJ；kg；m2 h | 仪表区间及阶段事件 | 完整阶段或历史及观察支持期间 | 全部场所及所支持业务与闲置受益者 | 每参考流 | 校准；完整驱动核对；原始建造参考及历史 |
@@ -1432,11 +1888,12 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 | cr_lots | 新增消耗品、燃料及原生制冷剂 | 每化学物或材料及已过账和未过账批次：期初+新增接收+配对内收=使用+不可逆损失或废弃+外部未用退回+配对内发+期末。拆分及转移保留各子质量及历史上游过账。新增上游供给计此前未过账的使用或充注质量，加未过账不可逆损失或废弃；已过账使用或回收不产生新制造。净供应扣除的外部未用退回不得另作为输出收益。仅质量库存平衡不能证明历史负担。 | 化学物批次质量; 配对 ID; 过账标记; 使用损失退回量 | 新增上游本征 B 及独立核对库存损失 | ghg-product-2011 |
 | cr_refrigerant | R134a 及 R32 各边界 | 每确切化学物使用四个独立 kg 平衡。未用：U0+采购+未用退回=U1+总领出+外退+air_U+nonair_U。暂存：S0+总领出=S1+未用退回+实际库存充注+air_S+nonair_S。安装：E0+实际库存充注+直接外充+回收回用+带液设备调入=E1+带液设备调出+转回收+air_E+nonair_E。回收：H0+转回收+回收接收=H1+回收回用+回收产品外运+回收废物外运+air_H+nonair_H。各空气项须独立证实；非空气项包括独立计量且交予废物保管方的未排入空气泄漏及处置。配对事件 ID 使内部转移跨账相等；总领出不同于实际充注。每项仅一次；无法解释余额保留缺口。回收产品外运及回收废物外运保管记录分开：产品外运携带已有负担，实际发生时须有确切产品输出卡，不自动取得收益。全部空气事件仅过账到按化学物区分的准备过程释放卡；废物外运进入对应化学废物卡并有唯一负责处理所有者。全部外充、库存充注及未过账损失按 cr_lots；制造已含初装及历史已过账回收不重复上游供应。 | U0; U1; S0; S1; E0; E1; H0; H1; 充注及转移配对事件; 独立空气及非空气项; 批次历史过账 | 闭合的按化学物账本，上游 B、直接空气 B 及废物 B 分开 | ghg-product-2011 |
 | cr_freight | 公路行驶量 | 有载本征 B=sum(归属货物 kg/1000 kg每t * 实际有载 km)。空载本征 B=sum(实际未覆盖 vehicle km * 因果路段份额)。分别保留 t km 与 vehicle km，份额仅一次，线路受益者完整；供应商已含燃料不得另计。 | 货物 kg; 有载 km; 未覆盖空载 vehicle km; 份额及覆盖 | 独立本征货运及空载 B | ghg-product-2011 |
-| cr_carbon | 直接丙烷 CO2 | C_air 定义为实际以 CO2 排入空气的碳，C_cap 为独立捕集碳；kgC输入=C_air+kgC在CH4+kgC在CO+kgC其他排气+kgC残留+C_cap，各去向互斥。直接化石 CO2=C_air*44/12。若改用独立实测捕集前总 CO2，仅一次扣除 C_cap*44/12；不得将捕集 kgC 直接从 kgCO2 扣除。实测净排气直接过账，不再次扣捕集。其他实际 CH4、CO 及排放须独立卡片和身份依据。 | 燃料碳 kgC; 互斥碳去向; 总净及捕集证据 | kg 单位本征直接化石 CO2 B；未列排放缺口明确 | ghg-product-2011 |
+| cr_carbon | 直接丙烷 CO2 | C_air 定义为实际以 CO2 排入空气的碳，C_cap 为独立捕集碳；kgC输入=C_air+kgC在CH4+kgC在CO+kgC其他排气+kgC残留+C_cap，各去向互斥。直接化石 CO2=C_air*44/12。若改用独立实测捕集前总 CO2，仅一次扣除 C_cap*44/12；不得将捕集 kgC 直接从 kgCO2 扣除。实测净排气直接过账，不再次扣捕集。其他实际 CH4、CO 及排放须独立卡片和身份依据。 化石 CO2 行仅接收化石源净排放。按来源核算实际氧化为 CO2 的化石碳，折算后仅扣一次同源捕集量。实测量或因子已限定化石净排放时直接采用。对混合净烟气，以净 CO2 总质量乘有证据的净排放化石份额（0 至 1），生物源另列。不得直接套用燃料混配比、再次扣除捕集或重复分配。 | 燃料碳 kgC; 互斥碳去向; 总净及捕集证据 | kg 单位本征直接化石 CO2 B；未列排放缺口明确 | ghg-product-2011 |
 | cr_waste | 废物保管及实际处理 | 废物期初+产生+接收=期末+实测外运+其他有记录保管转出；先量外运，平衡仅核对。处理期初待处理+接收进料=实际已处理+期末待处理+有记录拒收及转移；关联不同事件日期、质量、含水及回收产品分离。产生、外运、接收及处理不得等同。湿废水与所含溶质 kg 是不同表达，不作为可相加已处理质量。库存核对变化不改变实际外运。 | 产生; 库存; 实际外运; 接收及实际处理; 保管 ID | 账本外运 B 及互斥自有实际处理 B | ghg-product-2011 |
 | cr_treatment_responsibility | 实际处理及暂存废物 | 展开前分三支。(1) 当期运营废物属于产生工单及期间：直接已归属处理 B 绕过全寿命分配；共享运营池按 cr_shared 以完整因果受益者仅分配一次。(2) 期初暂存废物或待处理进料保留原产生工单及期间、责任及匹配 Q、保管数量、历史实际及情景过账。延后实际处理替换或结清先前情景，或按同一历史责任计版本化差额；历史实际覆盖不再次过账，历史 B 不得除以无关本期 Q。外运日期不改变产生归属。(3) 仅独立有证据的耐用资产全寿命义务按 cr_obligations，使用自有 L0、守恒余量及完整匹配容量，之后展开。各分支实际处理量与外运、待处理及情景互斥；再仅一次 cr_supplier。 | 实际处理 kg; 产生工单及期间; 负责历史 Q; 期初暂存及待处理; 历史实际及情景过账; 运营因果驱动; 独立耐用资产 L0 及容量 | 归属本征处理 B 及匹配本期或历史 Q，含情景结清 | ghg-product-2011 |
 | cr_supplier | 采购产品及自有实际处理投入 | 选择除 Q 前展开：I_j=(B_j/R_j)*V_j，B_j 为归属本征交换，R_j 为正有限且单位相容、进料及配置相同的供应商参考，V_j 为每 R_j 环境向量。B 与 R 仅一次换成同单位，仅展开一次，然后 I_j/Q。已归属 B 绕过新增份额。不得把 I 回输入为本征 B，或展开前后各除 Q 一次。 | 归属本征 B; 相容正 R; 已含阶段 V; Q | 已展开向量 I，再贡献 I/Q | ghg-product-2011 |
 | cr_inventory | 有类型的最终清单 | 每个结果仅对应一个匹配负责受益者及期间 Q；属于另一 Q 的历史处理在相应历史结果及版本结清，不得混入本期求和。I_perQ=[互斥采购产品展开 I_p 之和+互斥自有处理展开 I_t 之和+归属但未归一化的继承已展开向量 I_h]/Q + 直接采集归属基本流 B_e/Q 之和。已归一化且相容的继承向量 J_h 直接加 J_h，不再次除法或展开。I_p/I_t 保留实际与前瞻义务标记：前瞻供应、维护及处理仅能以明确有证据且先归属后展开的本征义务进入，与同一时段实际覆盖互斥，实际到达时替换或核对。参考输出及废物外运账排除。继承参考、分配或归一化基准未知时阻断使用。实际处理证据替换或结清对应先前待处理情景，或按同一责任基准计版本化差额；预测不得替换实际证据，也不得与其相加；披露未建模路线、化学物及不完整全寿命义务。 | I_p; I_t; 有明确基准的 I_h 或 J_h; B_e; Q; 边界账本 | 每合格租赁小时计数包的有类型环境向量及缺口 | ghg-product-2011 |
+| qa_matched_records | 带质控区间的清单行 | 参考产出以同一批已核实的合格产出量除以自身正值，归一后为 1。其他带区间的行按行号 r 建立 H_r，使用至少两份独立于待查值的已核实记录，匹配服务规格、工序、技术、地域、期间、负荷、物料状态及分配边界。各记录按本行方法换算至同一单位和每参考流口径一次。用最小值和最大值筛查，保留记录编号、分母和版本。超界时复核原始凭证，不截断或替换实测值。样本不足或口径不匹配时区间未定，不得据此补零或推算默认用量。 | 独立可比记录及合格产出量 | 逐行筛查上下限或未定状态 |  |
 
 
 ### 数据质量要求
@@ -1472,6 +1929,7 @@ R32 房间制冷器具的条件性代表配置；不得作为其他功能或材�
 | va_inventory | 每卡及协议 | 要求具体原子交换、正确过程自有 cp 引用、化学及功能发生证据与精确身份缺口。核查供应商阶段不重复、自有及转租时段不重叠、无重复份额、重复除 Q、废物输出供应商展开或继承向量再展开。 | ghg-product-2011 |
 | va_conservation | 库存资本制冷剂及处理 | 拒绝负或非有限阶段余额、不完整受益者容量、冻结余量及容量不匹配；分别核查原始及本阶段过账。要求四个化学账及配对事件、独立空气及非空气去向和唯一释放所有者。实测外运不因核对改变；待处理、实际处理及未来义务核对且不重复。 | ghg-product-2011 |
 | va_completeness | 研究声明及输出 | 报告已做、跳过、错误、警告及未解决身份、路线、未来负担。替代分层数据、实际非 CO2 燃烧排放、电池或化学链、下游残渣缺失使相关全寿命范围不完整。人工代数审核不是科学批准、语义验证或发布。 | ghg-product-2011 |
+| verify_fossil_origin | co2_air | 缺少化石来源证据时将化石 CO2 数量标为未解决，不得把未分源总量全部记为化石排放。 | ghg-product-2011 |
 
 ## 10. 发布数据集画像
 
