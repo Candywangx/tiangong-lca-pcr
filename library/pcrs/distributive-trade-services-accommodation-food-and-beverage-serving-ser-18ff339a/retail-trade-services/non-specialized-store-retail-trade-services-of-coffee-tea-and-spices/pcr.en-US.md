@@ -28,6 +28,8 @@ This is one partial incremental retail module for non-specialized walk-in stores
 
 ## 3. Reference Flow
 
+This reference flow is a partial incremental shelf/checkout module, not the complete retail service or tea product. Complete the named common-service groups and couple successful goods only under the existing completion and goods-responsibility rules; do not add already included failed-goods burdens again.
+
 | Field | Value |
 | --- | --- |
 | What | Finally accepted retail service for one sealed 250 g unflavoured black tea pouch |

@@ -475,7 +475,7 @@ sync_with: pcr.en-US.md
 
 | source_id | type | reference | used_for |
 | --- | --- | --- | --- |
-| husqvarna-lf60lat-uk | official_guidance | https://www.husqvarnaconstruction.com/uk/compactors/lf60lat/ | 厂家产品身份/配置：仅限英国货号 967854804、350 mm、Honda GX160 及沥青/土壤用途；不证明门店库存/交易、实测质量、运行因子或合规 |
+| husqvarna-lf60lat-uk | web_evidence | https://www.husqvarnaconstruction.com/uk/compactors/lf60lat/ | 厂家产品身份/配置：仅限英国货号 967854804、350 mm、Honda GX160 及沥青/土壤用途；不证明门店库存/交易、实测质量、运行因子或合规 |
 | un-cpc-retail | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/622 | 专营实体店零售渠道；实际私人家庭自用路线为所声明窄范围 |
 | un-cpc-444 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/444 | 建筑压实机械组边界；已核查 44424/44430 区别，不据此声称本门店服务的推进子类 |
 | un-cpc-62287 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62287 | 仅证明本叶类别指向 444 组商品；不把全部叶类别与本窄服务等同。 |

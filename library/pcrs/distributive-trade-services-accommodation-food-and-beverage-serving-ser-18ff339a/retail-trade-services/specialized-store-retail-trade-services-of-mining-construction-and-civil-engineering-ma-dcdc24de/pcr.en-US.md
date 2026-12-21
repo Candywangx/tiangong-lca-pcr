@@ -475,7 +475,7 @@ Collect the actual numerator, native source and ownership of this single object 
 
 | source_id | type | reference | used_for |
 | --- | --- | --- | --- |
-| husqvarna-lf60lat-uk | official_guidance | https://www.husqvarnaconstruction.com/uk/compactors/lf60lat/ | Manufacturer product identity/configuration: UK article 967854804, 350 mm, Honda GX160 and asphalt/soil function only; no shop stock/transaction, measured mass, operational factor or compliance claim |
+| husqvarna-lf60lat-uk | web_evidence | https://www.husqvarnaconstruction.com/uk/compactors/lf60lat/ | Manufacturer product identity/configuration: UK article 967854804, 350 mm, Honda GX160 and asphalt/soil function only; no shop stock/transaction, measured mass, operational factor or compliance claim |
 | un-cpc-retail | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/622 | Specialist-store retail channel; actual private-household own-use route is the narrower declared scope |
 | un-cpc-444 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/444 | Construction compaction machinery group boundary; reviewed 44424/44430 distinction does not claim a propulsion subclass for this shop service |
 | un-cpc-62287 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62287 | Leaf note identifies goods of group 444; it does not equate this narrow service with the whole leaf. |

@@ -293,7 +293,7 @@ UNSD CPC3.0 62485 涵盖 471 组、4722 类和 475/479 组商品，62484 另列�
 | unsd-47222 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/47222 | 蜂窝无线网络电话商品身份 |
 | ashfield-handsets | official_guidance | https://www.ashfield.gov.uk/markets-and-town-centres/idlewells-market/ | 经营者实际全品牌手机买卖及更宽维修平板业务；不证明全新实测批次 |
 | knutsford-stall | official_guidance | https://www.knutsfordtowncouncil.gov.uk/knutsford-mobile-opens-in-knutsford-market-hall | 2023实际摊位开业手机供应；广告“新”不证明工厂全新 |
-| leicester-operator | dataset | https://www.leicestermarket.co.uk/new-traders/ | 改造期间拒绝手机新申请的实际经营者反证 |
+| leicester-operator | web_evidence | https://www.leicestermarket.co.uk/new-traders/ | 改造期间拒绝手机新申请的实际经营者反证 |
 | leicester-council | official_guidance | https://www.leicester.gov.uk/business-and-licences/business-start-and-growth-leicester/trading-leicester-market | 与经营者申请条件冲突；实际场址资格须核验 |
 | bromley-exclusion | official_guidance | https://www.bromley.gov.uk/licences/street-trading-licence/2 | 市场明确禁止电子手机的场址反证 |
 | ghg-product-standard | standard | https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 2011服务单位边界分离物理分配原则；详细驱动为作者规定，无数字转移 |

@@ -573,6 +573,6 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | un-cpc-623 | official_guidance | United Nations Statistics Division, CPC 3.0 group 623, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/623 | 远程订购新货并运送/配送至顾客门口；不支持仅网页展示/自提的解释。 |
 | un-cpc-62321 | official_guidance | United Nations Statistics Division, CPC 3.0 subclass 62321, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62321 | 包括012/013/213/214组；仅较窄保存果实路线，不自动等价鲜品路线。 |
-| dole-product | official_guidance | Dole Packaged Foods, Pineapple Chunks in Juice - 20 oz, https://www.dolefoodservice.com/product/6 | 20 oz单罐UPC、独立12/20 oz整箱UPC及未开封常温稳定状态。仅标示规格，不证明实际质量/库存/交易/来源因子。 |
-| dole-consumer | official_guidance | Dole Sunshine, Canned Pineapple Chunks in 100% Pineapple Juice 20 oz, https://www.dolesunshine.com/us/en/products/canned-pineapple-chunks-in-100-pineapple-juice-20oz/ | 果汁商品/20 oz选项；保留柠檬酸脚注与展示配料表差异，待实际标签准入核实。产地/广告不构成实测供应路线。 |
-| walmart-fulfillment | official_guidance | Walmart, Fulfillment Options, https://www.walmart.com/cp/fulfillment-options/1987240 | 第一方区分本地门店到门配送、到家包裹运输及自提；支持渠道概念，不证明本SKU可达、参与供应方、实际方式或来源性能。 |
+| dole-product | web_evidence | Dole Packaged Foods, Pineapple Chunks in Juice - 20 oz, https://www.dolefoodservice.com/product/6 | 20 oz单罐UPC、独立12/20 oz整箱UPC及未开封常温稳定状态。仅标示规格，不证明实际质量/库存/交易/来源因子。 |
+| dole-consumer | web_evidence | Dole Sunshine, Canned Pineapple Chunks in 100% Pineapple Juice 20 oz, https://www.dolesunshine.com/us/en/products/canned-pineapple-chunks-in-100-pineapple-juice-20oz/ | 果汁商品/20 oz选项；保留柠檬酸脚注与展示配料表差异，待实际标签准入核实。产地/广告不构成实测供应路线。 |
+| walmart-fulfillment | web_evidence | Walmart, Fulfillment Options, https://www.walmart.com/cp/fulfillment-options/1987240 | 第一方区分本地门店到门配送、到家包裹运输及自提；支持渠道概念，不证明本SKU可达、参与供应方、实际方式或来源性能。 |

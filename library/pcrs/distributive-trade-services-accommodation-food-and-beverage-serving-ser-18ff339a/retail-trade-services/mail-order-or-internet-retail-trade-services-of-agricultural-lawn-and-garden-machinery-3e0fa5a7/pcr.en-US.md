@@ -25,6 +25,8 @@ Apply scope_gate, retail_gate, configuration_work and source_contract together. 
 
 ## 3. Reference Flow
 
+This reference flow is goods-inclusive: it already includes original goods manufacture and original packing under source_contract. Do not add another whole-goods manufacturing background to the same entitlement. Comparison or combination with an incremental retail module requires matching the goods and service gates and removing overlapping contributions.
+
 | Field | Value |
 | --- | --- |
 | What | Goods-inclusive Internet retail fulfilment of complete new original boxed mains-corded non-self-propelled rotary household lawnmower kit |

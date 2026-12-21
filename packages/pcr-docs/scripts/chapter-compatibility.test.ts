@@ -1,4 +1,4 @@
-import migration from '../../../docs/reviews/pcr91-original-id-20261209/migration-report.json' with {type:'json'};
+import restorations from '../../../classifications/migrations/original-pcr-id-restorations.json' with {type:'json'};
 import {createHash} from 'node:crypto';
 import layoutProof from '../../../docs/reviews/pcr168-page-layout-20261129/retained-routes.json' with {type:'json'};
 import anchorLedger from '../compatibility/published-chapter-anchors.json' with {type:'json'};
@@ -14,6 +14,11 @@ import packedAnchors from '../compatibility/packed-chapter-anchors.json' with {t
 import {canonicalReadingParts} from './reading-routes.ts';
 import {providerRuntimeSourceRoot,createProviderRuntime} from './provider-runtime.ts';
 import {readPcrCatalogPage} from '../../pcr-core/src/index.ts';
+
+const migration = { pairs: restorations.aliases.map(alias => ({
+  sourcePath: alias.source_pcr_path,
+  targetPath: 'library/pcrs/' + alias.target.pcr_id.slice('pcr.'.length).split('.').join('/'),
+})) };
 
 test('all retained packed documents preserve current logical chapter owners and historical anchors',()=>{
  const root=providerRuntimeSourceRoot(import.meta.url);

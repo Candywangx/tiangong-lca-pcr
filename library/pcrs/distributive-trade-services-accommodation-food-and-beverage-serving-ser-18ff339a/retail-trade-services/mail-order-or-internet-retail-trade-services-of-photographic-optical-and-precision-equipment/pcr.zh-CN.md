@@ -526,10 +526,10 @@ sync_with: pcr.en-US.md
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| castle-product | dataset | Castle Cameras，Nikon Prostaff P3 8x42 FW29370/BAA932YA，2026-11-25快照；https://www.castlecameras.co.uk/nikon-prostaff-p3-8x42-binoculars/p15132 | 实际SKU和EAN、列明完整附件、无源光学构造和当时库存促销；冲突设备重量及光学细节不是测量默认值或已验证性能 |
-| nikon-product | dataset | Nikon英国，PROSTAFF P3 8x42 BAA932YA，2026-11-25快照；https://www.nikon.co.uk/en_GB/product/sport-optics/binoculars/prostaff-p3-8x42 | 仅制造商商品身份；Nikon直营商店促销及条款不证明Castle商家履约或真实来源清单 |
+| castle-product | web_evidence | Castle Cameras，Nikon Prostaff P3 8x42 FW29370/BAA932YA，2026-11-25快照；https://www.castlecameras.co.uk/nikon-prostaff-p3-8x42-binoculars/p15132 | 实际SKU和EAN、列明完整附件、无源光学构造和当时库存促销；冲突设备重量及光学细节不是测量默认值或已验证性能 |
+| nikon-product | web_evidence | Nikon英国，PROSTAFF P3 8x42 BAA932YA，2026-11-25快照；https://www.nikon.co.uk/en_GB/product/sport-optics/binoculars/prostaff-p3-8x42 | 仅制造商商品身份；Nikon直营商店促销及条款不证明Castle商家履约或真实来源清单 |
 | castle-delivery | standard | Castle Cameras配送信息，商家规则2026-11-25快照；https://www.castlecameras.co.uk/delivery-information | Bournemouth及可能门店调货、真实结算地址及DPD或Royal Mail准入、失败重投责任；费用和承运名不是环境数量或全公路证明 |
 | castle-returns | standard | Castle Cameras退回与退款，商家规则2026-11-25快照；https://www.castlecameras.co.uk/returns-refunds | 网购通知、寄回及真实检查、纳入促销物、安全包装及无取件服务；与另页条款冲突保留，不作法律验证 |
 | castle-terms | standard | Castle Cameras条款条件，商家规则2026-11-25快照；https://www.castlecameras.co.uk/terms-conditions | 真实订单接受、Opayo银行卡、地址及退款退回故障区别、嵌入网站服务及冲突期限；商家规则不是获准法律或科学限值 |
-| celestron-product | dataset | Celestron Nature DX8x42mm屋脊双筒镜71332，2026-11-25快照；https://www.celestron.com/products/nature-dx-8x42mm-roof-binoculars | 第二制造商案例，说明相位镀层BaK-4屋脊光学、聚碳酸酯及橡胶构造和列明附件差异；不提供类别质量、清单、可互换来源系数或英国交付证明 |
+| celestron-product | web_evidence | Celestron Nature DX8x42mm屋脊双筒镜71332，2026-11-25快照；https://www.celestron.com/products/nature-dx-8x42mm-roof-binoculars | 第二制造商案例，说明相位镀层BaK-4屋脊光学、聚碳酸酯及橡胶构造和列明附件差异；不提供类别质量、清单、可互换来源系数或英国交付证明 |
 | nikon-optical-spec | handbook | Nikon PROSTAFF P3 8x42及10x42官方光学规格，保留2026-10-28快照；https://imaging.nikon.com/sport-optics/lineup/binoculars/prostaff/prostaff_p3_x42/index.html | 历史参考型号列证据，说明两种固定倍率及屋脊棱镜设计；准确来源列分开保留。不据此声称当前状态、完整套装清单或物料清单、通用质量或零售路线因子。 |

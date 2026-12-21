@@ -233,7 +233,7 @@ sync_with: pcr.en-US.md
 | eskom-operation | official_guidance | https://www.eskom.co.za/prepayment/prepayment-operation/ | 家庭机器购买→唯一电表一次额度→实际用电；历史运行说明，无物理1:1默认 |
 | eskom-domestic | official_guidance | https://www.eskom.co.za/distribution/customer-service/energy-saving-smart-energy/eskom-smart-prepaid-split-meters-programme/ | 住宅ATM路线、独立电表耗电余额及供应商电表归属；无当前账户断言 |
 | cape-buy | official_guidance | https://www.capetown.gov.za/city-connect/pay/municipal-accounts/electricity/buy-prepaid-electricity/ | 实际电力部门ATM供应及远程店铺其他路线；过时2024更新段不是当前电表授权 |
-| standard-atm | dataset | https://www.standardbank.co.za/southafrica/business/products-and-services/ways-to-bank/self-service-banking/atm-banking | 实际ATM购电步骤；商业网页本身不证明家庭资格 |
+| standard-atm | web_evidence | https://www.standardbank.co.za/southafrica/business/products-and-services/ways-to-bank/self-service-banking/atm-banking | 实际ATM购电步骤；商业网页本身不证明家庭资格 |
 | cape-tariff | official_guidance | https://www.capetown.gov.za/work-and-business/commercial-utility-services/commercial-electricity-services/the-cost-of-electricity/ | 固定费用电量欠款区别；未采用费率范围 |
 | standard-debt | handbook | https://www.standardbank.co.za/static_file/South%20Africa/PDF/Miscellaneous/Prepaid%20electricity%20FAQs.pdf | 供应商收费欠款及不可逆付款反证；非通用法律规则 |
 | ecb-guideline | official_guidance | https://www.ecb.org.na/wp-content/uploads/2026/01/2512-Final-Electricity-Vending-Guidelines-for-the-ESI-.pdf | 仅纳米比亚售电最终用户后台定义；不跨司法辖区套用规则 |

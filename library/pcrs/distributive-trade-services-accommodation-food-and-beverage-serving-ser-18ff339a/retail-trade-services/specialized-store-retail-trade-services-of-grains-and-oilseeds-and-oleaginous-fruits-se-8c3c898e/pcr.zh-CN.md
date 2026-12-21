@@ -313,4 +313,4 @@ status: candidate
 | --- | --- | --- | --- |
 | un-cpc622 | official_guidance | UN CPC3.0 group622, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/622 | 狭窄相关商品范围及店员/店主协助；须有实际门店证据 |
 | un-cpc62211 | official_guidance | UN CPC3.0 subclass62211, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62211 | 分类背景：011/014/015/016/017/018/0191/0192/0194/233；仅较窄路线 |
-| kbc-whole-oats | dataset | KBC Horse Supplies, Whole Oats - 50 lbs, SKU61-608T, https://kbchorsesupplies.com/whole-oats-50-lbs/ | 实际商业全燕麦候选及马用品渠道；不证明物种、配方、袋BOM、当前批次或柜台交易 |
+| kbc-whole-oats | web_evidence | KBC Horse Supplies, Whole Oats - 50 lbs, SKU61-608T, https://kbchorsesupplies.com/whole-oats-50-lbs/ | 实际商业全燕麦候选及马用品渠道；不证明物种、配方、袋BOM、当前批次或柜台交易 |

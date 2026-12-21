@@ -1021,7 +1021,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | un-cpc-62225 | official_guidance | UNSD CPC Version 3.0, subclass 62225, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62225 | 分类包括组234/235/236；本原封糖果服务为较窄子集，不覆盖整叶。 |
 | haribo-goldbears | literature | HARIBO UK, Goldbears, https://www.haribo.com/en-gb/products/haribo/goldbears | 第一方果味软糖配方身份观察；不提供定量 LCI、本地真实批次或袋物料清单。 |
-| haribo-stores | dataset | HARIBO UK, Our UK Stores, https://www.haribo.com/en-gb/stores | 实体 HARIBO 糖果专门店存在；不证明分店有此 SKU 或实际无环境调节设备。 |
+| haribo-stores | web_evidence | HARIBO UK, Our UK Stores, https://www.haribo.com/en-gb/stores | 实体 HARIBO 糖果专门店存在；不证明分店有此 SKU 或实际无环境调节设备。 |
 | forrest-goldbears | literature | Forrest Foods, Haribo Gold Bears160g, SKU2HAR160B, inner EAN5012035962142, https://forrestfoods.com/products/haribo-gold-bears-160g | 第一方供应商列示160g内单元及每箱12件；观察到较长交付周期提示，不证明可用库存/当前标签或完整配方等同。 |
 | jrc-retail | official_guidance | European Commission JRC, Best Environmental Management Practice in the Retail Trade Sector, EUR25998EN (2013), PDF pp18–19,149–150,351,361–362, https://susproc.jrc.ec.europa.eu/activities/emas/documents/RetailTradeSector.pdf | 零售来源覆盖：照明、物流、水/化学品、废物；不采用标杆数量/系数。固定方程为声明的前景设计，不是引文或标准强制要求。 |
 | ghgp-product | standard | WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), PDF pp29–34,64–66, https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 服务单位及细分/物理分配原则；PCR 特定分配/归属方程为声明的方法，不声称完整符合该标准。 |

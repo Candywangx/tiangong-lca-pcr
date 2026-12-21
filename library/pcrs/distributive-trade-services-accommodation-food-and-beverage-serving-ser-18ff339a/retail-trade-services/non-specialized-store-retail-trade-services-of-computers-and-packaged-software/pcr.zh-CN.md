@@ -330,5 +330,5 @@ sync_with: pcr.en-US.md
 | un-cpc452 | official_guidance | United Nations CPC3.0 group452 computing machinery — https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/452 | 计算主机属于452硬件子集的分类上下文；不扩至整个叶类或软件 |
 | apple-mini-spec | standard | Apple, Mac mini(2024) Tech Specs — https://support.apple.com/en-us/121555 | 真实配置和包内容；只用于所述规格及局限，不提供量化 LCI/实际 BOM/批准 |
 | lenovo-m75q-spec | standard | Lenovo, ThinkCentre M75q Gen5 PSREF, November24 2026 — https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M75q_Gen_5/ThinkCentre_M75q_Gen_5_Spec.pdf | 独立制造商小型台式机结构变型案例：工厂配置、SSD、适配器及无键鼠选项；不证明本批次整包/BOM/制造LCI/密封/非专门店准入，不导入规格数值 |
-| costco-mixed-mini | official_guidance | Costco, retained Compare Products page menu — https://www.costco.com/CompareProductsDisplay?partNumbers=4000225148 | 仅用于混合商品类目菜单；不证明 Mac SKU/配置或本地可售性；实际具名场址路线须现场门槛证据 |
+| costco-mixed-mini | web_evidence | Costco, retained Compare Products page menu — https://www.costco.com/CompareProductsDisplay?partNumbers=4000225148 | 仅用于混合商品类目菜单；不证明 Mac SKU/配置或本地可售性；实际具名场址路线须现场门槛证据 |
 | ghg-product2011 | standard | WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard(2011), chapters6,7,9 — https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅用于服务单位与细分/物理分配概念；PCR 公式为声明采集方法；不声明整套标准符合性 |

@@ -1660,3 +1660,7 @@ fatal policy; successful result, emitted Worker, keyboard and navigation asserti
 remain mandatory. Production search code, corpus, budgets and runtime versions are
 not changed by these observations. Fresh sealed-source qualification is separate
 from any successful replay of old artifacts on another host architecture.
+
+## Upstream identity restoration evidence
+
+The [upstream identity decision](adr/pcr91-upstream-restore-original-ids-20261210.md) records the route inventory for its own baseline. The fork retains its additional published routes and packed chapter evidence. The 91 former PCR identities in the [restoration registry](../classifications/migrations/original-pcr-id-restorations.json) must agree with both language routes in the fork.

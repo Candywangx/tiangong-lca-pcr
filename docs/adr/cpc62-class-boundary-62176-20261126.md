@@ -11,7 +11,7 @@ lastReviewedAt: "2026-11-30"
 
 # CPC3.0 62176: reusable class
 
-At 2026-11-27T06:11:28.467Z, main accepts the retained original ID `pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-cleaning-materials` as a narrower reusable class under the user's requirement. This supersedes the prior commercial-product eligibility decision at [the retained prior ADR](cpc62-first50-eight-dimension-repair-20261124.md); prior source and mapping bytes remain in the round evidence. The classification leaf is not claimed fully covered.
+At 2026-11-27T06:11:28.467Z, main accepts the retained original ID `pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-cleaning-materials` as a narrower reusable class under the user's requirement. This supersedes the prior commercial-product eligibility decision at the historical local decision (supporting review material is not included in this branch); prior source and mapping bytes remain in the round evidence. The classification leaf is not claimed fully covered.
 
 One independent author /root/cpc62176_scope_author completed this PCR; NEW reviewer /root/cpc62176_scope_reviewer performed one full eight-area/product-class review and directly repaired findings. Main checked source/report hashes, actual official identity evidence, deterministic projection/measurement and public readback, and did not conduct another full semantic review. All writers reused the existing shared ROOT under the user's explicit override; no author worktree, Git commit or Linux Harness author seal is claimed.
 
@@ -51,7 +51,7 @@ projection: 本人从全部原始Markdown表格枚举再与两种实际parse结�
 
 governance: 保留原PCR身份/目录及candidate/authored_methodology、中文aligned；本次是一次独立实质复核和本人直接修复，不含科学/安全/法律/发布批准。原ADR仍含Cif限例及旧hash，narrower关系可支持现真实子类，须主agent串行更新共享决定/映射/派生指纹并最终全库validate，我未改共享文件。
 
-Canonical English SHA256: `9719058d42a1f27ed0191d523bf1e41d741f87ede4a0e73c55e85ae9a67d3b8e`. Exact four-file hashes, actual author/reviewer reports, original source receipts and integration evidence appear in [the batch record](../reviews/cpc621-pr40-sync-20261130/README.md). Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `9719058d42a1f27ed0191d523bf1e41d741f87ede4a0e73c55e85ae9a67d3b8e`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

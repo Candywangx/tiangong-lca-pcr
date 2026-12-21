@@ -629,3 +629,7 @@ failure, deadline and all source/seal/acceptance checks. These diagnostic record
 are not product, publication or methodology authority. See the [engineering
 contract](typescript-engineering.md#failed-search-case-evidence-238) and
 [dependency guide](dependency-maintenance.md#site-tool-and-webkit-qualification-238).
+
+## 显式物料身份恢复
+
+`classifications/migrations/original-pcr-id-restorations.json` 保存经决定接受的旧语义 ID 定位信息，采用现有 alias Schema。Builder 将其与分类叶退役记录确定性合成；公开 reader 只返回终端定位与下一步命令，不自动读取目标方法。恢复 ID 不表示两版产品边界或既有数据集等价。软件测试只依赖最小迁移数据；必需的官方响应及 receipt 保存在 `docs/evidence/`，不依赖作者 reviews 报告。

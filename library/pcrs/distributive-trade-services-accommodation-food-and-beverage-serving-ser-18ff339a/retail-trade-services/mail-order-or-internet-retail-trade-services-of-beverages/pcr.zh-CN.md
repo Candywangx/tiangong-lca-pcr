@@ -573,6 +573,6 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | un-cpc623 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/623 | 原始新货远程订购及顾客门口的组边界；非场址或定量来源 |
 | un-cpc62326 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62326 | 原始列举饮料组241/242/243/244；较窄软饮料服务范围 |
-| dash-lemon | official_guidance | https://dash-water.com/products/lemon-sparkling-water?variant=16428855099462 | 厂家产品/形态/12罐标称330ml页面及网上购物车；须实际包装/批次，不作实际库存、质量、营养因子或交易 |
-| dash-delivery | official_guidance | https://dash-water.com/pages/delivery-info | 厂家英国配送、仓库发运/邮件跟踪和不退货说法；与dash-terms冲突须按实际订单解决 |
-| dash-terms | official_guidance | https://dash-water.com/pages/terms-and-conditions | 厂家收悉与发运接受之别、取消、从收货起14天/未开膜退货条款；不作法律意见或全部现行合同证明 |
+| dash-lemon | web_evidence | https://dash-water.com/products/lemon-sparkling-water?variant=16428855099462 | 厂家产品/形态/12罐标称330ml页面及网上购物车；须实际包装/批次，不作实际库存、质量、营养因子或交易 |
+| dash-delivery | web_evidence | https://dash-water.com/pages/delivery-info | 厂家英国配送、仓库发运/邮件跟踪和不退货说法；与dash-terms冲突须按实际订单解决 |
+| dash-terms | web_evidence | https://dash-water.com/pages/terms-and-conditions | 厂家收悉与发运接受之别、取消、从收货起14天/未开膜退货条款；不作法律意见或全部现行合同证明 |

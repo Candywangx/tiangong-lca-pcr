@@ -269,8 +269,8 @@ cp_waste按terminal_quantity得q_waste；外运时为声明配方及完整包装
 | 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc3-62172 | official_guidance | UNSD CPC3.0 62172 https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62172 | 分类含组346贸易；不证明本子范围精确覆盖 |
-| yara-complex | official_guidance | Yara UK YaraMila COMPLEX https://www.yara.co.uk/crop-nutrition/fertiliser/compound/yaramila-complex/ | 厂商原件仅支持粒状12-11-18的N/P2O5/K2O声明及25/600千克包装存在；实际量、BOM、LCI和合规不由网页证明 |
-| yara-storage | official_guidance | Yara UK Fertiliser storage https://www.yara.co.uk/crop-nutrition/fertiliser-handling-and-safety/fertiliser-storage/ | 天气/水分/包装完整、储存与事故路径定性依据；不转用文中其他肥料数值阈值 |
+| yara-complex | web_evidence | Yara UK YaraMila COMPLEX https://www.yara.co.uk/crop-nutrition/fertiliser/compound/yaramila-complex/ | 厂商原件仅支持粒状12-11-18的N/P2O5/K2O声明及25/600千克包装存在；实际量、BOM、LCI和合规不由网页证明 |
+| yara-storage | web_evidence | Yara UK Fertiliser storage https://www.yara.co.uk/crop-nutrition/fertiliser-handling-and-safety/fertiliser-storage/ | 天气/水分/包装完整、储存与事故路径定性依据；不转用文中其他肥料数值阈值 |
 | ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard2011, chapters6-7 and9 https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 服务单位、边界及先细分后因果分配的方法背景；本PCR具体责任/补全/寿命方程是声明设计，不声称标准逐条强制或全符合 |
 | jrc-retail-2013 | official_guidance | European Commission JRC EUR25998EN2013, Best Environmental Management Practice in the Retail Trade Sector, overview and sections2.1,2.3,2.4 https://susproc.jrc.ec.europa.eu/activities/emas/documents/RetailTradeSector.pdf | 零售电力、设施、运输和废物范围背景；不采用标杆作默认活动数据或当前法规 |
 | un-cpc3-346 | official_guidance | UNSD CPC 3.0组346肥料和杀虫剂 https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/346 | 仅商品分类背景；不证明实际配方、场址合规或全叶覆盖 |

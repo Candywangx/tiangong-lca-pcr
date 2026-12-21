@@ -651,7 +651,7 @@ sync_with: pcr.en-US.md
 | 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc-62221 | official_guidance | UNSD CPC Version3.0,62221, hierarchy and explanatory note. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62221 | 012/013/213/214范围；本214子集不是整叶 |
-| delmonte-pineapple-juice | official_guidance | Del Monte, Pineapple Slices in100%Juice, manufacturer webpage and linked original20oz can image. https://www.delmonte.com/products/fruits/pineapple/pineapple-slices-100-juice | 真实商品形态及冲突披露；不提供现场批次/BOM/LCI或合规证明 |
+| delmonte-pineapple-juice | web_evidence | Del Monte, Pineapple Slices in100%Juice, manufacturer webpage and linked original20oz can image. https://www.delmonte.com/products/fruits/pineapple/pineapple-slices-100-juice | 真实商品形态及冲突披露；不提供现场批次/BOM/LCI或合规证明 |
 | codex-pineapple-1981 | standard | CODEX STAN42-1981, Canned Pineapple, retained9-page original, sections1,2.1,6,7,8. https://www.fao.org/input/download/standards/234/CXS_042e.pdf | 菠萝/圆片/热处理/液体介质定义及净/沥干区分；不用旧限值宣称当前合规 |
 | ghgp-product-2011 | standard | WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard(2011), chapters6,7,9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 服务分析单位、边界透明和优先细分原则；PCR特定方程由前景协议定义，非完整标准符合性 |
 | jrc-retail-2013 | official_guidance | European Commission JRC, Best Environmental Management Practice in the Retail Trade Sector(2013), executive summary,2.1.6.7,2.4.6.1–2. https://susproc.jrc.ec.europa.eu/activities/emas/documents/RetailTradeSector.pdf | 照明/能源、供水、物流、食品/包装废物的定性清单筛查，不采用数值基准 |

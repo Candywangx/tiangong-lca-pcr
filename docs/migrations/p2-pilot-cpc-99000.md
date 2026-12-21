@@ -23,8 +23,9 @@ checkPaths:
   - library/indexes/pcr-index.yaml
   - packages/pcr-core/src/pcr-id-aliases.mjs
   - packages/tiangong-pcr-cli/**
-lastReviewedAt: 2026-07-14
-lastReviewedCommit: 41e00bafd03530af7871e4620e59862dd779473e
+lastReviewedAt: "2026-12-12"
+lastReviewedCommit: "e11e3f8e34657d6475df67395930d154b14d4f92"
+lastReviewedNote: "Reviewed the later 99000 identity decision while retaining the historical pilot outcome."
 ---
 
 # Phase 3 物理迁移试点：CPC 99000

@@ -312,5 +312,5 @@ sync_with: pcr.en-US.md
 | 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc-paperback-retail | official_guidance | 联合国统计司，CPC 3.0，62151 说明：https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62151 | 仅分类背景；印刷图书 322 组是子集，不代表子类全部产品 |
-| prh-paperback-specification | official_guidance | Penguin Random House Secondary Education，《1984》，ISBN 9780451524935，主产品块：https://penguinrandomhousesecondaryeducation.com/book/?isbn=9780451524935 | 代表全新大众平装书规格；不提供制造质量、BOM、环境因子或通用版次身份 |
+| prh-paperback-specification | web_evidence | Penguin Random House Secondary Education，《1984》，ISBN 9780451524935，主产品块：https://penguinrandomhousesecondaryeducation.com/book/?isbn=9780451524935 | 代表全新大众平装书规格；不提供制造质量、BOM、环境因子或通用版次身份 |
 | wri-product-allocation | standard | WRI/WBCSD，《产品生命周期核算与报告标准》（2011），第9章印刷页63：https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 因果物理分配前先细分；本 PCR 的柜台、池、分配驱动量及补全方法为自定要求，不声称是标准强制条文或完整标准符合性 |

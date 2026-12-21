@@ -422,5 +422,5 @@ D_dispatch / Q；cal_waste。独立实测完整载体总kg包含实际袋及袋�
 | --- | --- | --- | --- |
 | un-cpc623 | official_guidance | UNSD CPC3.0 group623 — https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/623 | 远程订购新货并发运/配送至顾客门口；仅路线边界 |
 | un-cpc62324 | official_guidance | UNSD CPC3.0 subclass62324 — https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62324 | 叶类包括212组加工保藏鱼；仅适用更窄物种/形态路线 |
-| wildplanet-returns | official_guidance | Wild Planet Foods, Shipping and Returns — https://wildplanetfoods.com/pages/shipping-and-returns | 完整购买日起算退回条件、促销/退款限制、退回运费及损坏报告；须比较实际接受条款 |
-| wildplanet-sardines | official_guidance | Wild Planet Foods, Wild Sardines In Extra Virgin Olive Oil — https://wildplanetfoods.com/products/wild-planet-sardines | 制造商展示罐/配方、可选物种、包装选项、网络购买/配送及购买日起算退回条款；不证明实际批次、质量、库存、交易、来源因子或符合性 |
+| wildplanet-returns | web_evidence | Wild Planet Foods, Shipping and Returns — https://wildplanetfoods.com/pages/shipping-and-returns | 完整购买日起算退回条件、促销/退款限制、退回运费及损坏报告；须比较实际接受条款 |
+| wildplanet-sardines | web_evidence | Wild Planet Foods, Wild Sardines In Extra Virgin Olive Oil — https://wildplanetfoods.com/products/wild-planet-sardines | 制造商展示罐/配方、可选物种、包装选项、网络购买/配送及购买日起算退回条款；不证明实际批次、质量、库存、交易、来源因子或符合性 |

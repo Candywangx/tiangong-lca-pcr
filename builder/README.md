@@ -392,3 +392,7 @@ to `task_ids` on the next write. A plain integration interrupted before commit, 
 manual inspection; recovery never resets it. Failed or dirty candidates remain available for diagnosis.
 A retained lock is never stolen automatically; inspect its PID and remove only a proven inactive batch lock before
 retrying. No automatic retries or background polling occur. `--help` works for every command.
+
+## Explicit material identity restoration input
+
+`aliases:build` and `aliases:check` also read the optional managed JSON source `classifications/migrations/original-pcr-id-restorations.json`. It uses `pcr-id-aliases.schema.json` and admits only `canonical_pcr` / `canonical_pcr_replacement` entries. These are terminal locators, not instructions to follow a new method automatically. The complete combined alias set passes the shared runtime semantic preflight before bytes are replaced; regenerate the catalog binding after an alias build. Keep reviewed restoration data here rather than importing authoring reports into runtime or tests.
