@@ -21,9 +21,9 @@ checkPaths:
   - .docpact/config.yaml
   - builder/**
   - classifications/**
-lastReviewedAt: 2026-11-29
-lastReviewedCommit: d86f65712009d646d8a17f075143efd9c51d2df3
-lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate."
+lastReviewedAt: "2026-12-12"
+lastReviewedCommit: "e11e3f8e34657d6475df67395930d154b14d4f92"
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. Verified the single 99000 restoration, narrower household laundry scope for 98000 and retention of the existing 96113 and 96330 decisions."
 ---
 
 # Classification Policy
@@ -111,6 +111,7 @@ successful result with `mapping: null` and `pcr: null`; an unknown coordinate or
 
 `classifications/aliases/pcr-id-aliases.yaml` is a deterministic generated registry, not a mapping file and not a PCR
 catalog. Its entries preserve old CPC leaf-derived ids as terminal `classification_coverage` locators.
+A schema-valid material record at its original leaf identity remains a PCR even without an accepted classification edge. Alias generation reads that manifest through no-follow managed paths and omits it from retired locators; missing records and retained empty scaffolds still receive locators. This does not accept a mapping.
 Every source id and historical source path is unique; aliases may not collide with material ids, chain, cycle, or
 point at an unknown coverage leaf. Rebuild with `npm run aliases:build` and verify with `npm run aliases:check`; do not
 hand-edit the registry. `library/catalog.yaml` pins its canonical path, exact-byte SHA-256, and entry count; runtime
@@ -130,9 +131,12 @@ Explicit legacy/all catalog browsing can still inventory them, but an exact old 
 redirect locator; guidance and validation reject it.
 
 Phase 2 is complete: ordinary CPC imports create zero PCR records, current mapping v2 retains accepted material edges
-only, and the alias-first redirect contract preserves retired ids. The first Phase 3 pilot removes only CPC `99000`:
-that code is known-unmapped and the old PCR id redirects. Canonical manifests under `library/pcrs/` define the current
+only, and the alias-first redirect contract preserves retired ids. The first physical pilot retired the empty CPC
+`99000` scaffold. Its [identity restoration decision](adr/2026-12-10-restore-cpc-99000-original-identity.md) restores the original PCR for a narrower accepted method. Canonical manifests under `library/pcrs/` define the current
 physical inventory and lifecycle states. `library/indexes/pcr-index.yaml` enumerates material records; explicit
 `list --scope legacy` browsing inventories surviving scaffolds. Read alias membership from the registry and its
-verified count from `library/catalog.yaml`. CPC `98000` and bulk physical
-migration are still pending; do not describe the pilot as completion of physical migration.
+verified count from `library/catalog.yaml`. CPC `98000` is a material candidate in its original directory, with an accepted narrower mapping for laundry performed by directly employed domestic workers. Bulk physical migration of other legacy directories remains pending.
+
+### Explicit material identity restorations
+
+`classifications/migrations/original-pcr-id-restorations.json` is the reviewed source of explicit terminal canonical-PCR locators. It uses the existing alias registry schema and does not create a PCR or accept a classification edge. `aliases:build` combines it with leaf retirements, validates all semantics before replacing bytes, and `catalog:build` pins the resulting registry. Missing input is compatible with repositories without explicit restorations; malformed, duplicate, chained, unsafe or unresolved entries fail closed. `resolve --pcr` reports `legacy_id_redirect` with a copyable command; guidance/content commands reject the former ID. A caller must separately establish applicability of the target, especially after a substantive product-boundary change.
