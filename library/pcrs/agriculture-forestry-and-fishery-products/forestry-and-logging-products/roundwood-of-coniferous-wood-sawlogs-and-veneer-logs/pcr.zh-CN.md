@@ -926,7 +926,7 @@ sync_with: pcr.en-US.md
 
 - 按入场状态逐节点核对 required/conditional 激活与上游覆盖；外购已达状态原料不得重复此前生长、采收或整理，分类相同不能替代状态及门点匹配。
 
-## 10. 发布数据集画像
+## 10. 发布数据集概况
 
 | Field | Value |
 | --- | --- |
@@ -938,7 +938,7 @@ sync_with: pcr.en-US.md
 | required_quality_disclosure | 实测/估算体积及燃料；树皮证据；平衡残差；共用资产驱动量；缺失阶段；未解 UUID 及暂定范围 |
 | update_trigger | 产品用途、森林路线、测尺、经营制度、分配依据、地区或平台核实的流身份发生变化 |
 
-## 11. 数据源
+## 11. 数据来源
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
