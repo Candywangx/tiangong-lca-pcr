@@ -10,7 +10,7 @@ sync_with: pcr.en-US.md
 ## 1. 适用范围
 覆盖在农场出场或第一调理交付点销售的栽培鲜果或冷藏越橘属水果，包括蓝莓、越橘和蔓越莓等。加工品、冷冻后产品、苗木和野生采集产品不适用。
 
-## 2. 产品类别识别
+## 2. 产品类别身份
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | `pcr.agriculture-forestry-and-fishery-products.products-of-agriculture-horticulture-and-market-gardening.other-berries-fruits-of-the-genus-vaccinium` |
@@ -52,7 +52,7 @@ sync_with: pcr.en-US.md
 | `measure_perennial_allocation` | perennial establishment | Area, productive years, yield | ha, year, kg | 按有记录的生产年限和产量分摊建园。 |
 
 ## 5. 系统边界
-### 边界概化
+### 边界抽象
 | Field | Value |
 | --- | --- |
 | declared_starting_condition | 期初经营性地块及其声明的建园状态 |
