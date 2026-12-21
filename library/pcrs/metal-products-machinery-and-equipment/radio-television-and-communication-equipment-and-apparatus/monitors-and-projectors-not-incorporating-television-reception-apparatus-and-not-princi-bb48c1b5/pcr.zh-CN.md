@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 成品设备净质量，不含三级运输包装和单独销售的附件 |
 | How well | 按所声明出货配置、可销售且通过功能测试的设备，路线和技术限定信息完整 |
 | How long or cycle | 从声明的前景报告期归一化得到的一个完整生产批次 |
-| reference_flow_link | packaging 中的 packaged_product_output |
+| reference_flow_link | `packaged_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 显示器和投影仪，不包括电视接收装置，也不主要用于自动数据处理系统 `327360e4-f3be-43e9-81b1-e0cb3a51d782` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,11 +104,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：路线特定部件和材料投入
 - 流属性/单位：Mass / kg
-- 数量规则：汇总合格数量乘以实测或供应商声明的单件质量，扣除退回的未使用物品
+- 数量规则：汇总合格数量乘以实测或供应商声明的单件质量，扣除退回的未使用物品。保留工序强度（每 kg 转入最终装配的预制子组件），按第 8 节折算至成品参考流。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入最终装配的预制子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_bom`
 - 来源：`barco-ecoscore-objective-criteria`
@@ -119,11 +119,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：供应至制造场址的电力
 - 流属性/单位：Energy / kWh
-- 数量规则：子组件产线计量电量减去单独计量的非过程负荷；无专用电表时仅可按第 7 节分配
+- 数量规则：子组件产线计量电量减去单独计量的非过程负荷；无专用电表时仅可按第 7 节分配。保留工序强度（每 kg 转入最终装配的预制子组件），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入最终装配的预制子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
 - 来源：
@@ -136,11 +136,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：按处理路线划分的路线特定制造废料
 - 流属性/单位：Mass / kg
-- 数量规则：按废物代码和处理去向计量的外运质量
+- 数量规则：按废物代码和处理去向计量的外运质量。保留工序强度（每 kg 转入最终装配的预制子组件），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入最终装配的预制子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_dispatch`
 - 来源：
@@ -160,8 +160,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按子组件族实测的合格转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 - 来源：
@@ -182,11 +182,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：显示面板组件
 - 流属性/单位：Mass / kg
-- 数量规则：根据合格 BOM 数量和实测或供应商声明的单件质量计算
+- 数量规则：根据合格 BOM 数量和实测或供应商声明的单件质量计算。保留工序强度（每 kg 已装配显示设备），按第 8 节折算至成品参考流。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已装配显示设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_bom`
 - 来源：`eu-2019-2021-electronic-displays`; `barco-ecoscore-objective-criteria`
@@ -197,11 +197,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：投影仪光机和光源组件
 - 流属性/单位：Mass / kg
-- 数量规则：根据合格 BOM 数量和实测或供应商声明的单件质量计算
+- 数量规则：根据合格 BOM 数量和实测或供应商声明的单件质量计算。保留工序强度（每 kg 已装配投影设备），按第 8 节折算至成品参考流。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已装配投影设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_bom`
 - 来源：`iec-61947-1-2002`; `iec-62906-5-1-2021`
@@ -212,11 +212,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：电子板和电源组件
 - 流属性/单位：Mass / kg
-- 数量规则：根据合格 BOM 数量和实测或供应商声明的单件质量计算
+- 数量规则：根据合格 BOM 数量和实测或供应商声明的单件质量计算。保留工序强度（每 kg 已装配设备），按第 8 节折算至成品参考流。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已装配设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_bom`
 - 来源：`ecma-370-2026`; `barco-ecoscore-objective-criteria`
@@ -227,11 +227,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：散热系统部件
 - 流属性/单位：Mass / kg
-- 数量规则：根据合格 BOM 数量和实测或供应商声明的单件质量计算
+- 数量规则：根据合格 BOM 数量和实测或供应商声明的单件质量计算。保留工序强度（每 kg 已装配设备），按第 8 节折算至成品参考流。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已装配设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_bom`
 - 来源：`barco-ecoscore-objective-criteria`
@@ -242,11 +242,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：外壳、机架和机械五金
 - 流属性/单位：Mass / kg
-- 数量规则：根据合格 BOM 数量和实测或供应商声明的单件质量计算
+- 数量规则：根据合格 BOM 数量和实测或供应商声明的单件质量计算。保留工序强度（每 kg 已装配设备），按第 8 节折算至成品参考流。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已装配设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_bom`
 - 来源：`eu-2019-2021-electronic-displays`; `ecma-370-2026`; `barco-ecoscore-objective-criteria`
@@ -257,11 +257,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：随附电缆和附件套件
 - 流属性/单位：Mass / kg
-- 数量规则：根据出货附件数量和实测或供应商声明的单件质量计算
+- 数量规则：根据出货附件数量和实测或供应商声明的单件质量计算。保留工序强度（每 kg 已装配设备），按第 8 节折算至成品参考流。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已装配设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_bom`
 - 来源：`ecma-370-2026`; `barco-ecoscore-objective-criteria`
@@ -272,11 +272,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：供应至制造场址的电力
 - 流属性/单位：Energy / kWh
-- 数量规则：声明报告期内计量的最终装配用电
+- 数量规则：声明报告期内计量的最终装配用电。保留工序强度（每 kg 已装配设备），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已装配设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
 - 来源：
@@ -289,11 +289,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：按材料和处理路线划分的装配废物
 - 流属性/单位：Mass / kg
-- 数量规则：按废物代码和处理去向计量的外运质量
+- 数量规则：按废物代码和处理去向计量的外运质量。保留工序强度（每 kg 已装配设备），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已装配设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_dispatch`
 - 来源：
@@ -313,8 +313,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测的合格转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 - 来源：
@@ -335,11 +335,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：已装配显示器或投影仪设备
 - 流属性/单位：Mass / kg
-- 数量规则：进入测试设备的实测质量
+- 数量规则：进入测试设备的实测质量。保留工序强度（每 kg 合格已测试设备），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已测试设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 - 来源：
@@ -350,11 +350,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：供应至制造场址的电力
 - 流属性/单位：Energy / kWh
-- 数量规则：声明报告期内测试区域的计量电量，包括失败测试和复测
+- 数量规则：声明报告期内测试区域的计量电量，包括失败测试和复测。保留工序强度（每 kg 合格已测试设备），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已测试设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
 - 来源：`energy-star-displays-v8-2020`; `barco-ecoscore-objective-criteria`
@@ -367,11 +367,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：按部件和处理路线划分的测试不合格废物
 - 流属性/单位：Mass / kg
-- 数量规则：最终处置决定后的实测质量
+- 数量规则：最终处置决定后的实测质量。保留工序强度（每 kg 合格已测试设备），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已测试设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_dispatch`
 - 来源：
@@ -391,8 +391,8 @@ sync_with: pcr.en-US.md
 - 数量规则：转入包装的实测合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 - 来源：`energy-star-displays-v8-2020`; `iec-61947-1-2002`; `iec-62906-5-1-2021`; `iso-iec-21118-2020`
@@ -403,11 +403,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：退回返工的设备
 - 流属性/单位：Mass / kg
-- 数量规则：退回所标识上游前景过程的实测质量
+- 数量规则：退回所标识上游前景过程的实测质量。保留工序强度（每 kg 合格已测试设备），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已测试设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rework_records`
 - 来源：
@@ -431,7 +431,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与包装后参考产品输出核对的实测投入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
@@ -446,7 +446,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据包装 BOM 数量和实测或供应商声明的单件质量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_bom`
@@ -463,7 +463,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和去向计量的外运质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_dispatch`
@@ -481,10 +481,10 @@ sync_with: pcr.en-US.md
 
 - 选定流：显示器和投影仪，不包括电视接收装置，也不主要用于自动数据处理系统 `327360e4-f3be-43e9-81b1-e0cb3a51d782`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：核对产品质量并单独报告包装质量后，输出 1 kg 成品设备净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：标识引用（`identity_reference`）
 - 来源：
@@ -508,14 +508,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom` | subassembly_production; final_assembly | 面板/光机、电子组件、电源、散热、外壳、电缆和附件 | 受控 BOM 加收货/领料记录 | route; model; part number; component family; description; technology; supplier; purchased_or_made; quantity issued; quantity returned; unit mass; mass source; material; recycled content | 将受版本控制的 BOM 与收货和产线领料记录关联；用校准秤或供应商声明核验单件质量 | item; kg | 每次 BOM 修订和生产批次 | 整个报告期 | 报告场址所有装配和子组件产线 | 按路线、型号和部件族汇总净领用数量乘以已核验单件质量 | 批准的 BOM 版本；供应商声明；秤校准；领料/退料记录 |
-| `cp_process_energy` | subassembly_production; final_assembly; functional_testing | 电力 | 结算电表/分表和设备日志 | meter id; start/end reading; timestamp; voltage; process/line; operating hours; test cycle; allocation driver | 校准电表或公用事业级分表；与场址账单核对并扣除单独计量的排除负荷 | kWh | 连续或每批次/测试循环，按月汇总 | 优先连续 12 个月；声明更短的启动期 | 报告场址过程和测试区域 | 汇总计量 kWh 并按合格过程输出归一化；披露任何共享公用设施驱动量 | 电表校准；账单核对；覆盖日志 |
-| `cp_waste_dispatch` | subassembly_production; final_assembly; functional_testing; packaging | 制造和包装废物 | 废物称重单和转移记录 | date; process; route; waste code; material/component; mass; destination; treatment; hazardous status | 校准场址秤或持证废物承包商称重单 | kg | 每次外运 | 整个报告期 | 报告场址所有前景过程 | 按过程、材料、废物代码和去向汇总；保留扣除任何收入前的总质量 | 称重单；转移联单；承包商收据 |
-| `cp_output_mass` | subassembly_production; final_assembly; functional_testing; packaging | 转移和合格产品质量 | 生产和转移记录 | route; model; batch; serial count; gross unit mass; net unit mass; packaging mass; accepted/rejected status; transfer process | 与批次/序列号生产记录关联的校准秤 | kg; item | 每批次，或按型号质量核验并进行数量核对 | 整个报告期 | 报告场址所有前景过程 | 按路线/型号/过程汇总合格净质量；核对过程间转移和最终输出 | 秤校准；批次结案；序列号/数量核对 |
-| `cp_rework_records` | functional_testing | 返工和复测 | 缺陷和返工日志 | serial/batch; route; failure mode; return process; replaced part and mass; labor event; retest duration; final disposition | 将测试系统结果关联到工单和部件领退记录 | item; kg; h | 每次失败测试和复测 | 整个报告期 | 报告场址测试和返工区域 | 将每个返工事件和替换部件归于其合格批次或最终废物处置 | 测试日志；工单；部件记录；处置批准 |
+| `cp_component_bom` | subassembly_production; final_assembly | 面板/光机、电子组件、电源、散热、外壳、电缆和附件 | 受控 BOM 加收货/领料记录 | route; model; part number; component family; description; technology; supplier; purchased_or_made; quantity issued; quantity returned; unit mass; mass source; material; recycled content | 将受版本控制的 BOM 与收货和产线领料记录关联；用校准秤或供应商声明核验单件质量。汇总时，按路线、型号和部件族汇总净领用数量乘以已核验单件质量。 | item; kg | 每次 BOM 修订和生产批次 | 整个报告期 | 报告场址所有装配和子组件产线 | 每 1 kg 参考流 | 批准的 BOM 版本；供应商声明；秤校准；领料/退料记录 |
+| `cp_process_energy` | subassembly_production; final_assembly; functional_testing | 电力 | 结算电表/分表和设备日志 | meter id; start/end reading; timestamp; voltage; process/line; operating hours; test cycle; allocation driver | 校准电表或公用事业级分表；与场址账单核对并扣除单独计量的排除负荷。汇总计量 kWh 并按合格过程输出归一化；披露任何共享公用设施驱动量。 | kWh | 连续或每批次/测试循环，按月汇总 | 优先连续 12 个月；声明更短的启动期 | 报告场址过程和测试区域 | 每 1 kg 参考流 | 电表校准；账单核对；覆盖日志 |
+| `cp_waste_dispatch` | subassembly_production; final_assembly; functional_testing; packaging | 制造和包装废物 | 废物称重单和转移记录 | date; process; route; waste code; material/component; mass; destination; treatment; hazardous status | 校准场址秤或持证废物承包商称重单。汇总时，按过程、材料、废物代码和去向汇总；保留扣除任何收入前的总质量。 | kg | 每次外运 | 整个报告期 | 报告场址所有前景过程 | 每 1 kg 参考流 | 称重单；转移联单；承包商收据 |
+| `cp_output_mass` | subassembly_production; final_assembly; functional_testing; packaging | 转移和合格产品质量 | 生产和转移记录 | route; model; batch; serial count; gross unit mass; net unit mass; packaging mass; accepted/rejected status; transfer process | 与批次/序列号生产记录关联的校准秤。汇总时，按路线/型号/过程汇总合格净质量；核对过程间转移和最终输出。 | kg; item | 每批次，或按型号质量核验并进行数量核对 | 整个报告期 | 报告场址所有前景过程 | 每 1 kg 参考流 | 秤校准；批次结案；序列号/数量核对 |
+| `cp_rework_records` | functional_testing | 返工和复测 | 缺陷和返工日志 | serial/batch; route; failure mode; return process; replaced part and mass; labor event; retest duration; final disposition | 将测试系统结果关联到工单和部件领退记录。汇总时，将每个返工事件和替换部件归于其合格批次或最终废物处置。 | item; kg; h | 每次失败测试和复测 | 整个报告期 | 报告场址测试和返工区域 | 每 1 kg 参考流 | 测试日志；工单；部件记录；处置批准 |
 | `cp_product_specification` | functional_testing | 路线、视觉性能和排除项标识 | 批准的规格和符合性记录 | route; intended use; tuner/receiver present; display technology; width; height; diagonal; screen area; luminance; projector technology; light source; light output; native resolution; maximum image size; normal configuration; included modules | 从批准的型号规格提取，并对照路线适用的测试报告核验 | route; mm; inch; cm2; cd/m2; lm; pixels | 每个型号或规格版本 | 报告期内有效的规格 | 数据集纳入的每个型号 | 保留型号层级字段；路线标识或排除项字段不得采用质量加权汇总 | 签署的规格；符合性声明；测试报告 |
 | `cp_power_state_test` | functional_testing | 正常/开机、ECO、待机、网络待机和关机功率 | 实验室或生产功率测试 | model; serial; route; state; W; voltage; frequency; test pattern; configuration; brightness/light output; warm-up; stabilization; connected modules; method; timestamp | 在声明的路线适用方法和出货/正常配置下使用校准功率分析仪 | W | 每个型号/规格版本，以及影响功率的变更后 | 报告期内有效的测试 | 数据集纳入的每个型号 | 保留型号/状态结果；仅在报告型号层级范围和配置后使用产量加权平均 | 分析仪校准；完整测试记录；规格批准 |
-| `cp_packaging_bom` | packaging | 包装材料和随附附件 | 包装 BOM 和装箱记录 | model; packaging part; material; quantity; unit mass; recycled content; dimensions; included accessory; pallet inclusion | 将批准的包装 BOM 与包装领料记录关联，并核验代表性单件质量 | kg; item; mm | 每次包装修订和生产批次 | 整个报告期 | 报告场址包装线 | 按材料和型号汇总数量乘以已核验单件质量；包装与参考质量分开报告 | 批准的包装 BOM；秤校准；供应商声明；领料记录 |
+| `cp_packaging_bom` | packaging | 包装材料和随附附件 | 包装 BOM 和装箱记录 | model; packaging part; material; quantity; unit mass; recycled content; dimensions; included accessory; pallet inclusion | 将批准的包装 BOM 与包装领料记录关联，并核验代表性单件质量。汇总时，按材料和型号汇总数量乘以已核验单件质量；包装与参考质量分开报告。 | kg; item; mm | 每次包装修订和生产批次 | 整个报告期 | 报告场址包装线 | 每 1 kg 参考流 | 批准的包装 BOM；秤校准；供应商声明；领料记录 |
 
 ### 计算规则
 
@@ -524,7 +524,7 @@ sync_with: pcr.en-US.md
 | `calculate_component_mass` | 每个部件族 | 部件净质量 = sum((领用数量 - 退回的未使用数量) x 已核验单件质量) | cp_component_bom | 每 kg 参考产品的部件族质量 kg | `barco-ecoscore-objective-criteria` |
 | `calculate_screen_area` | display_route | 可视屏幕面积 = 沿面板表面测量的最大可视图像宽度 x 最大可视图像高度 | cp_product_specification | 各型号屏幕面积，cm2 或 m2 | `eu-2019-2021-electronic-displays`; `energy-star-displays-v8-2020` |
 | `calculate_native_resolution` | 所有路线 | 原生总分辨率 = 原生水平像素 x 原生垂直像素；保留两个像素维度和总数 | cp_product_specification | 各型号 pixels 和 megapixels | `energy-star-displays-v8-2020`; `iso-iec-21118-2020` |
-| `normalize_inventory` | 所有前景行 | 归一化量 = 报告期过程量 / 合格成品净质量 kg | cp_component_bom; cp_process_energy; cp_waste_dispatch; cp_output_mass; cp_rework_records; cp_packaging_bom | 每 1 kg 参考产品的清单量 | `iec-63366-2025` |
+| `normalize_inventory` | 所有前景行 | 归一化量 = 报告期过程量 / 合格成品净质量 kg。工序强度先乘以归属于该路线和型号的对应转移子组件、装配设备或合格已测试设备质量，再除以合格成品净质量。若记录的是转移总量，直接以实测转移质量为分子。分母不含包装，仅归一化一次。 | cp_component_bom; cp_process_energy; cp_waste_dispatch; cp_output_mass; cp_rework_records; cp_packaging_bom | 每 1 kg 参考产品的清单量 | `iec-63366-2025` |
 | `reconcile_product_mass` | 从最终装配至包装 | 合格产品质量 = 进入合格设备的部件质量 - 移除/不合格部件 + 合格替换部件；包装质量单独核对 | cp_component_bom; cp_output_mass; cp_rework_records; cp_packaging_bom | 按型号/批次的产品质量平衡差和包装质量 |  |
 
 ### 数据质量要求
