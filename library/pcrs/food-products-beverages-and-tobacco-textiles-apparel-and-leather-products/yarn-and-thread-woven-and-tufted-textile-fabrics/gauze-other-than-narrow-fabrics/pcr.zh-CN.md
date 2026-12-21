@@ -3,7 +3,7 @@ pcr_id: pcr.food-products-beverages-and-tobacco-textiles-apparel-and-leather-pro
 language: zh-CN
 status: candidate
 content_maturity: authored_methodology
-translation_status: reviewed
+translation_status: aligned
 sync_with: pcr.en-US.md
 ---
 
@@ -46,7 +46,7 @@ sync_with: pcr.en-US.md
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
-| 必需限定信息 | 纤维组成；地经和绞经组织；成品宽度；单位面积质量；水分或调湿基准；坯布/预处理/漂白/染色状态；颜色；整理配方；织机技术；生产地域；场址；报告期；批次覆盖范围；包装配置 |
+| 必需限定信息 | 纤维组成; 地经和绞经组织; 成品宽度; 单位面积质量; 水分或调湿基准; 坯布/预处理/漂白/染色状态; 颜色; 整理配方; 织机技术; 生产地域; 场址; 报告期; 批次覆盖范围; 包装配置 |
 
 参考产品 UUID 仍未解析；质量流属性 UUID、质量单位组 UUID 和 kg 参考单位已经确认。人类可读流名称有意保持精确和原子化；不得以范围更宽的棉织物、医用纱布或玻璃纤维 UUID 替代。发布前仍须通过新的 `state_code=100` 直接读取确认精确产品流 UUID。
 

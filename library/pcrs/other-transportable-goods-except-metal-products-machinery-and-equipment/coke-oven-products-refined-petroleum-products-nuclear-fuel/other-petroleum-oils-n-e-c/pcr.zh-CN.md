@@ -4,7 +4,7 @@ language: zh-CN
 sync_with: pcr.en-US.md
 status: candidate
 content_maturity: authored_methodology
-translation_status: reviewed
+translation_status: aligned
 ---
 
 # 抗氧剂抑制型矿物变压器油
@@ -19,7 +19,7 @@ translation_status: reviewed
 
 成品技术表证明真实抑制型矿物变压器油类别，浓缩液手册证明真实完整DBPC/矿物油制剂；两者不证明所引成品制造商恰用该浓缩液或调质流程。手册亦讨论本PCR排除的在役维护。所选新油调和边界属于明确披露的方法综合，实际应用须提供自己的新生产配方、制剂及工艺记录，不据此推定具名商品配方或过滤介质。
 
-## 2. 产品类别身份
+## 2. 产品类别识别
 
 | 字段 | 值 |
 | --- | --- |
@@ -62,7 +62,7 @@ translation_status: reviewed
 
 ## 5. 系统边界
 
-### 边界抽象
+### 边界概化
 
 | 字段 | 值 |
 | --- | --- |
