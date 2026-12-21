@@ -21,8 +21,8 @@ checkPaths:
   - .docpact/config.yaml
   - builder/**
   - classifications/**
-lastReviewedAt: "2026-12-12"
-lastReviewedCommit: "e11e3f8e34657d6475df67395930d154b14d4f92"
+lastReviewedAt: 2026-12-21
+lastReviewedCommit: d8de3bd6da2b98ef3dd833408bb65ed04da6d2c8
 lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. Verified the single 99000 restoration, narrower household laundry scope for 98000 and retention of the existing 96113 and 96330 decisions."
 ---
 
