@@ -38,7 +38,7 @@ The product boundary follows `un-cpc-3-0-structure-2025`, code 44216 and adjacen
 | Field | Value |
 | --- | --- |
 | Reference amount | M |
-| Reference product flow | Machine-tools for deburring, sharpening, grinding, honing, lapping, polishing or otherwise finishing metal, sintered metal carbides or cermets by means of grinding stones, abrasives or polishing products, machine-tools for planing, shaping, slotting, broaching, gear cutting, gear grinding or gear finishing, sawing, cutting-off and other machine-tools working by removing metal, sintered metal carbides or cermets n.e.c. `84023a05-6bd8-46e1-9d67-a9b99457f876` |
+| Reference product flow | Accepted machine tool for metal removal or abrasive finishing |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
@@ -262,7 +262,7 @@ Include the finished grey-cast-iron machine bed purchased for the configuration.
 
 Include separately purchased industrial AC motors installed in the machine. Record motor specification and total net installed mass; exclude motors already inside a purchased spindle assembly or auxiliary package.
 
-- Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
+- Selected flow: Industrial AC motor
 - Flow property / unit: Mass / kg
 - Amount rule: Collect the actual exchange amount in kg per one accepted finished machine.
 - Value mode: Foreground record (`foreground_record`)
@@ -482,7 +482,7 @@ Include polyethylene film used to protect the machine during dispatch. Weigh act
 
 Output one complete accepted machine with net measured mass M kg. Exclude transport packaging and temporary test pieces; include the declared installed assemblies and retained fills.
 
-- Selected flow: Machine-tools for deburring, sharpening, grinding, honing, lapping, polishing or otherwise finishing metal, sintered metal carbides or cermets by means of grinding stones, abrasives or polishing products, machine-tools for planing, shaping, slotting, broaching, gear cutting, gear grinding or gear finishing, sawing, cutting-off and other machine-tools working by removing metal, sintered metal carbides or cermets n.e.c. `84023a05-6bd8-46e1-9d67-a9b99457f876`
+- Selected flow: Accepted machine tool for metal removal or abrasive finishing
 - Flow property / unit: Mass / kg
 - Amount rule: M kg
 - Value mode: Foreground record (`foreground_record`)

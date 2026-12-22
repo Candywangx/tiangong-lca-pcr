@@ -41,13 +41,13 @@ Peat tar, unassessed lignite/other mineral-tar routes, reconstituted tar, wood t
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Coal tar `7b09995f-2ee9-4584-b244-c2d84ea75585` |
+| Reference product flow | Crude coal tar |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | site; period; coal and coke-oven route; condensate interface; delivery moisture and sampling method; free-water and solids determination; measured C/H/O/N/S and organic sulfur; delivery temperature; acceptance specification; tank and stocks; all physical coproduct destinations; upstream inventory and allocation stage; energy supplier basis; water/residue receivers; emission coverage |
 
-Declare every required qualifier in the actual data package; missing qualifiers make that package incomplete. Collect the actual SKU/grade, composition, acceptance specification, supplier and receiver, complete elemental C/H/O/N/S assay and measurement bases. The broad coal-tar flow is used only for this physically defined coal-carbonisation subset, without asserting a verified provider, density, heating value or yield. A different coal-tar record with a fixed calorific grade is usable only when that grade is independently demonstrated; a broad record's absence of a heat-value restriction does not waive another record's restriction.
+Declare every required qualifier in the actual data package; missing qualifiers make that package incomplete. Collect the actual SKU/grade, composition, acceptance specification, supplier and receiver, complete elemental C/H/O/N/S assay and measurement bases. The reference is crude coal tar from coal carbonisation as delivered. Before selecting a flow with a specified net calorific value, independently verify that grade at the measured residual moisture on the same reporting basis. Do not infer a provider, density, heating value or yield from the flow name.
 
 ## 4. Measurement and Unit Rules
 
@@ -208,7 +208,7 @@ Record treated industrial water for actual separator, tank or loading-line clean
 
 One accepted crude coal-tar delivery after separation, any actual dewatering and gate sampling. Exclude a separate free aqueous phase and transport packaging; residual dispersed water is measured and declared.
 
-- Selected flow: Coal tar `7b09995f-2ee9-4584-b244-c2d84ea75585`
+- Selected flow: Crude coal tar
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: 1 kg
 - Value mode: `foreground_record`

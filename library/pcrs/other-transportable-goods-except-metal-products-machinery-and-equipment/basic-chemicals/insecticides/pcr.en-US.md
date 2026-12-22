@@ -43,13 +43,13 @@ The patent is a laboratory formulation disclosure, not a current factory survey 
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Pesticide `23a65bba-3eb5-406c-ad26-6841bd151f9c` |
+| Reference product flow | Pesticide `c3b1a62e-834c-41a1-8a46-88313405c7b2` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | sole active imidacloprid CAS 138261-41-3; aqueous SC; nominal 600 g/L and measured g/kg; measured density with temperature and method; complete as-supplied ingredient identities and assay/water/solvent/carrier; JM solution supply state; purchased hydrogel solids; release tests; manufacturer/site/country; SKU and batch; reporting period and accepted-output cohort; packaging components and net/gross mass; upstream provider geography/technology; native generic identity limits and classification debt |
 
-The native reference record is deliberately generic; it permits a substance or mixture used against pests and has no fixed grade, CAS, formulation, route or supply geography. It does not make the reference an aggregate: this PCR binds it to one qualified wet SC. The native 35499 classification is inconsistent with the specific insecticidal preparation context and remains disclosed debt. The record carries only Mass, reference internal ID 0 and meanValue 1. The verified mass property points to the mass unit group and its reference unit kg. No value is a formulation-density conversion. Missing any required product qualifier makes a dataset incomplete.
+The native reference covers pest-control substances or mixtures from conventional industrial production, with a production mix at plant. It specifies no grade, CAS number, formulation or region of supply. It does not make the reference an aggregate: this PCR binds it to one qualified wet SC. The native 35499 classification is inconsistent with the specific insecticidal preparation context and remains disclosed debt. The record carries only Mass, reference internal ID 0 and meanValue 1. The verified mass property points to the mass unit group and its reference unit kg. No value is a formulation-density conversion. Missing any required product qualifier makes a dataset incomplete.
 
 ## 4. Measurement and Unit Rules
 
@@ -310,9 +310,9 @@ Conditional on actual secondary packaging; record carton mass, rejected packs an
 
 ###### Pesticide (`finished_sc`)
 
-One qualified output: the selected 600 g/L nominal imidacloprid aqueous suspension concentrate, not a portfolio of pesticides. Native Product flow name Pesticide / 农药 describes a pest-control substance or mixture, chemical or biological; no CAS, concentration, formulation, treatment route, grade, mix/location component or locationOfSupply is specified. Its native classification 35499 is a disclosed classification debt, not evidence for 34661 or a residual-identity exclusion. Its only flow property is reference Mass with meanValue 1; this is not density. This broad identity supplies no recipe, supplier, geography, efficacy or background intensity; retain all specific qualifiers and select actual upstream providers independently.
+One qualified output: the selected 600 g/L nominal imidacloprid aqueous suspension concentrate, not a portfolio of pesticides. Native Product flow name Pesticide / 农药 describes a pest-control substance or mixture, chemical or biological. It specifies conventional industrial production and a production mix at plant, leaving the CAS number, concentration, formulation, grade and supply region unspecified. Its native classification 35499 is a disclosed classification debt, not evidence for 34661 or a residual-identity exclusion. Its only flow property is reference Mass with meanValue 1; this is not density. This broad identity supplies no recipe, supplier, geography, efficacy or background intensity; retain all specific qualifiers and select actual upstream providers independently.
 
-- Selected flow: Pesticide `23a65bba-3eb5-406c-ad26-6841bd151f9c`
+- Selected flow: Pesticide `c3b1a62e-834c-41a1-8a46-88313405c7b2`
 - Flow property / unit: Mass / kg
 - Amount rule: 1 kg
 - Value mode: fixed_value
