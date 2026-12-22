@@ -587,6 +587,12 @@ whole-language budgets remain available for compatibility tests and captured
 artifacts; they are no longer selected by production generation. Version 15 is a
 separate contract, not a larger allowance for the old all-at-once loader.
 
+### Targeted candidate-page evidence
+
+`site-browser.ts --pcr-paths <domain/subdomain/slug,...>` adds exact bilingual PCR leaves to the ordinary exported-site qualification. Every requested EN/ZH page must exist; missing pages fail instead of substituting a sample. Each engine checks the requested pages on both viewports, desktop TOC navigation, exact-target search navigation and all three original-file downloads from each locale. Each page case uses a fresh browser context so bilingual pages sharing original source URLs independently prove cold HTTP 200 and exact source bytes; the language-preference journeys retain their deliberate shared-session checks. Receipts bind the exported source and file tree, screenshots and downloaded bytes. This evidence does not promote candidate methodology or replace scientific review.
+
+The same-source optional `config/site-browser-targets.json` array supplies additional semantic paths to sealed CI qualification. It adds checks to the ordinary sample set, never replaces them. The browser receipt records its SHA-256 and required download count; the sealer verifies that count.
+
 ### Query-scoped inverted shards (v15)
 
 The generator retains `searchTerms`, NFKC normalization, Han word/single-character/
