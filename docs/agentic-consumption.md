@@ -78,6 +78,10 @@ performs TIDAS structural or agentic methodology review.
 
 ## Review scope and evidence
 
+A complete `coverage list --classification cpc:3.0 --status unmapped` page can have zero items and no next command.
+Use the classification summary to check the totals. Even with every leaf mapped, verify the
+selected method’s readiness and scope for the specific supply.
+
 | Command | Contract |
 | --- | --- |
 | `guidance --topic <topic>` | Paged complete projection values with stored hashes, rule IDs and complete source context |

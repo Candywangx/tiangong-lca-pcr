@@ -101,6 +101,10 @@ Rules:
   `docs/reviews/pcr149-original-ids-20261127/README.md`. Do not recreate the removed candidate IDs or
   count a held `classification_refs` entry as an accepted mapping. Website URL compatibility is separate
   from PCR identity and cannot turn a retired candidate URL into another canonical PCR.
+- The [shared 44720/44730 draft](docs/adr/2026-12-15-archive-shared-44720-44730-candidate.md) is archived. Keep the two original IDs separate.
+  Do not restore or automatically redirect the shared proxy.
+- Keep the [restored CPC 88909 identity](docs/adr/2026-12-15-restore-cpc-88909-original-identity.md) for the complete umbrella service.
+  Its detached-canopy predecessor remains a historical hold.
 - After publication, the top-level four files are the current consumer-facing release. Open later work with
   `pcr:revise` and operate explicitly on `--workspace revision`; never edit, sync, or bump published/deprecated current
   content in place.
@@ -172,8 +176,8 @@ they are checked before catalog lookup, cannot chain or cycle, and must not be s
 `resolve --pcr` returns the locator and a copyable next command, while content commands fail with
 `PCR_LEGACY_ID_REDIRECT`. For CPC `99000`, the [identity restoration decision](docs/adr/2026-12-10-restore-cpc-99000-original-identity.md) reinstates the original PCR ID and directory. Its accepted narrower edge is governed by the mapping ADR.
 Explicit reviewed material-ID restorations are authored in `classifications/migrations/original-pcr-id-restorations.json` using the existing alias schema. The deterministic builder adds their terminal `canonical_pcr` locators to the generated registry; resolution never follows them into content, and a changed product boundary never implies method equivalence. Remaining legacy directories are compatibility artifacts. Inventory them from canonical manifests under
-`library/pcrs/`; `library/indexes/pcr-index.yaml` separately enumerates material records. Bulk physical migration
-is not complete.
+`library/pcrs/`; `library/indexes/pcr-index.yaml` separately enumerates material records. The legacy inventory and the alias
+registry can each be empty. Check both independently of classification coverage.
 
 ## Builder CLI and Authoring Docs
 

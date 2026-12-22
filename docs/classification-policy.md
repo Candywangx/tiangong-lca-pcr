@@ -75,6 +75,13 @@ mapping edges only for reviewed semantic matches, never by copying a PCR tree or
 
 External classification codes must not become PCR directory names. If two classification leaves resolve to the same semantic PCR, map both leaves to that PCR id. If two different PCRs would otherwise share the same semantic slug, disambiguate with a short stable hash or a clearer semantic qualifier, not with the classification code.
 
+When integrating separate decisions, distinguish an earlier hold on a shared proxy from later acceptance of
+individual methods. A narrower mapping can require an external classification decision for the precise supply.
+In that case, the accepted edge alone cannot establish that a particular delivery qualifies.
+
+The [CPC 88909 restoration](adr/2026-12-15-restore-cpc-88909-original-identity.md) retains the original ID for the complete umbrella service.
+The historical detached-canopy review applies only to the archived files and provides no accepted mapping.
+
 ## Coverage Read Model
 
 Classification coverage and the PCR catalog answer different questions:

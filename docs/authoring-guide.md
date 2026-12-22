@@ -105,6 +105,14 @@ The system boundary section stores `Boundary Abstraction` facts: `declared_start
 
 System-boundary, allocation, and validation requirements are projected as machine-addressable normative rules with `rule_id`, `applies_to`, `rule`, and `source_ids`. Existing numbered lists, bullets, and normative paragraphs receive deterministic fallback ids. Use an explicit rule table and stable ids when external validators, review findings, or feedback records need to reference an individual rule over time. English and Chinese material PCRs must preserve the same ordered rule ids for these three rule families.
 
+Check the default `guidance` result and `guidance --topic overview` when a boundary determines eligibility.
+Put essential scope limits in the boundary abstraction and the applicable normative rules. A section number or
+inventory preamble alone can leave a reader without a required condition. Identify conditional exchanges and
+distinguish documented absence, measured zero and missing observations.
+
+A calculation that counts accepted units or sums time reports the actual total in its output field.
+Keep the fixed reference amount in the reference flow and normalize the observed inventory only once.
+
 Each inventory flow card should carry a stable `row_id`, the selected flow UUID when available, the flow property/unit used in that row, `amount`, `value_mode`, `specificity`, `basis`, `basis_kind`, `evidence_kind`, `collection_protocol_id`, and `source_ids`.
 
 The foreground data collection section defines the raw fields, collection method, unit, frequency, temporal coverage, site scope, aggregation rule, calculation rules, and quality evidence that produce the first dataset values.
