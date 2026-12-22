@@ -21,8 +21,8 @@ checkPaths:
   - .docpact/config.yaml
   - builder/**
   - classifications/**
-lastReviewedAt: 2026-12-21
-lastReviewedCommit: d8de3bd6da2b98ef3dd833408bb65ed04da6d2c8
+lastReviewedAt: 2026-12-22
+lastReviewedCommit: 929c57517df6ce4bee1165a7dccdb8e2f23b0fa7
 lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. Verified the single 99000 restoration, narrower household laundry scope for 98000 and retention of the existing 96113 and 96330 decisions."
 ---
 
@@ -144,7 +144,8 @@ only, and the alias-first redirect contract preserves retired ids. The first phy
 `99000` scaffold. Its [identity restoration decision](adr/2026-12-10-restore-cpc-99000-original-identity.md) restores the original PCR for a narrower accepted method. Canonical manifests under `library/pcrs/` define the current
 physical inventory and lifecycle states. `library/indexes/pcr-index.yaml` enumerates material records; explicit
 `list --scope legacy` browsing inventories surviving scaffolds. Read alias membership from the registry and its
-verified count from `library/catalog.yaml`. CPC `98000` is a material candidate in its original directory, with an accepted narrower mapping for laundry performed by directly employed domestic workers. Bulk physical migration of other legacy directories remains pending.
+verified count from `library/catalog.yaml`. CPC `98000` is a material candidate in its original directory, with an accepted narrower mapping for laundry performed by directly employed domestic workers. A fully mapped classification can coexist with an empty scaffold inventory and retained canonical redirects.
+Check all three inventories separately. Acceptance of a scoped mapping leaves the PCR review status unchanged.
 
 ### Explicit material identity restorations
 
