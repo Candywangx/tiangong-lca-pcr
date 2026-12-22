@@ -35,7 +35,9 @@ It excludes sorghum grown as grain or feed rather than specifically for seed, sw
 | How much | 1 kg net marketable seed, excluding packaging |
 | How well | Species and variety identified; hybrid/open-pollinated status, seed class, germination, analytical purity, varietal purity, moisture, treatment/coating, and certification scheme or no-claim status declared |
 | How long or cycle | One seed-production crop cycle plus post-harvest handling and storage through producer-gate dispatch |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `final_sorghum_seed` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -48,7 +50,7 @@ It excludes sorghum grown as grain or feed rather than specifically for seed, sw
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
 
-Product and gate — rf_sorghum_seed_mass
+Product and gate — Use `final_sorghum_seed` after seed treatment, packing or storage. If the lot is released directly after conditioning, use `conditioned_seed_output` once it meets sowing specifications.
 
 ## 4. Measurement and Unit Rules
 
@@ -90,7 +92,6 @@ Product and gate — rf_sorghum_seed_mass
 | `postharvest_drying` | Post-harvest drying and handling | required | Include measured handling; report zero drying energy only when no active drying occurs | Moisture adjustment and handling | Per kg dried uncleaned seed lot and normalized to 1 kg final marketable seed |
 | `seed_cleaning_conditioning` | Seed cleaning and conditioning | required | Always included | Removal of foreign material, off-size seed, and nonconforming fractions | Per 1 kg conditioned seed output |
 | `treatment_packaging_storage` | Seed treatment, packaging, and storage | conditional | Include every operation occurring before producer-gate dispatch; untreated, bulk, or no-storage cases must be declared | Final market state preparation | Per 1 kg final marketable seed |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Sorghum seed-crop cultivation and harvest (`seed_crop_cultivation`)
 
@@ -519,9 +520,13 @@ Record direct treatment or fumigation emissions only when they cross the environ
 
 This is the reference product. Report 1 kg net seed mass and all required qualifiers; packaging mass is separate.
 
+Measurement basis — fixed reference amount of 1 kg net marketable seed.
+
+Use `final_sorghum_seed` after seed treatment, packing or storage. If the lot is released directly after conditioning, use `conditioned_seed_output` once it meets sowing specifications. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Sorghum, seed `0ad65fec-228e-47cf-8d8d-6d00f56c18ed`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1 kg net marketable seed
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -547,44 +552,6 @@ Record unused treatment mixtures, spills, rejected packaging, and damaged seed s
 ##### Elementary flows
 
 No default elementary output is specified.
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Sorghum, seed `0ad65fec-228e-47cf-8d8d-6d00f56c18ed`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Sorghum, seed `0ad65fec-228e-47cf-8d8d-6d00f56c18ed`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

@@ -37,7 +37,9 @@ sync_with: pcr.en-US.md
 | How much | 申报 gate 处 1 kg 净产品 |
 | How well | 符合申报的产品识别和市场规格；记录来源物种、产品形态、适用时的脂肪和水分测量基准，以及包装和储存状态 |
 | How long or cycle | 在申报工厂或发运 gate 交付的一个生产批次；不赋予使用期限功能 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `unpackaged_reference_product` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -91,7 +93,6 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | `milkfat_product_manufacturing` | 其他动物乳脂产品制造 | required |  | 从接收物种已识别原料到未包装产品的前景制造 | 1 kg 未包装参考产品 |
 | `packaging_and_dispatch_storage` | 包装与发运储存 | conditional | 当包装或包装后储存发生在申报参考 gate 之前时纳入。 | 前景整饰和发运 | 1 kg 包装参考产品 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：其他动物乳脂产品制造（`milkfat_product_manufacturing`）
 
@@ -199,11 +200,15 @@ sync_with: pcr.en-US.md
 
 ###### 未包装参考乳脂产品（`unpackaged_reference_product`）
 
-记录制造 gate 处申报产品形态的验收净质量。选定的 Tiangong 流识别是固定的；具体数据集是否符合本残余物种类别由批次限定信息确定。
+记录制造厂出厂时所申报产品形态的验收净质量。选定的 Tiangong 流识别是固定的；具体数据集是否符合本残余物种类别由批次限定信息确定。
+
+计量依据　实测验收净产品质量；归一化至 1 kg 参考产品。
+
+乳脂产品在生产工序出口放行时取 `unpackaged_reference_product`。包含包装和发运前储存时取 `packaged_reference_product`，扣除包装质量。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
 
 - 选定流：从其他动物奶中提取的黄油和其他油脂 `57b3e5ff-3686-4435-96b5-9c09b765a0ac`
 - 流属性/单位：Mass / kg
-- 数量规则：实测验收净产品质量；归一化至 1 kg 参考产品
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -370,44 +375,6 @@ sync_with: pcr.en-US.md
 - 来源：
 
 ##### 基本流
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：从其他动物奶中提取的黄油和其他油脂 `57b3e5ff-3686-4435-96b5-9c09b765a0ac`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：从其他动物奶中提取的黄油和其他油脂 `57b3e5ff-3686-4435-96b5-9c09b765a0ac`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

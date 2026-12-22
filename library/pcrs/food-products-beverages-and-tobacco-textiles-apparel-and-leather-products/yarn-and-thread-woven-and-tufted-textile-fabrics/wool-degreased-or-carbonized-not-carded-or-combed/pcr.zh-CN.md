@@ -39,7 +39,9 @@ sync_with: pcr.en-US.md
 | How much | 整理设施门口 1 kg 可销售产出的净干质量 |
 | How well | 满足生产者声明的水分、残余油脂、植物性杂质和质量规格；声明路线与羊毛细度类别；不含梳理或精梳 |
 | How long or cycle | 一个完整生产批次或生产周期；不适用使用寿命 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `scoured_wool_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -94,7 +96,6 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | `aqueous_scouring_and_drying` | 开松、水洗、回收、脱水和干燥 | conditional | `degreased_route` 和始于含脂/原毛的一体化 `carbonized_route` 必需；始于购入洗净羊毛的仅碳化设施数据集排除 | 前景脱脂和状态调整 | 本过程 1 kg 净干可销售洗净羊毛产出 |
 | `loose_fibre_carbonising` | 散纤维碳化、中和、漂洗和干燥 | conditional | 仅 `carbonized_route` 必需；`degreased_route` 排除 | 从洗净散毛去除植物性杂质 | 本过程 1 kg 净干可销售碳化羊毛产出 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：开松、水洗、回收、脱水和干燥（`aqueous_scouring_and_drying`）
 
@@ -308,13 +309,17 @@ sync_with: pcr.en-US.md
 
 ###### 可销售洗净羊毛（`scoured_wool_output`）
 
+计量依据　干质量归一化后的固定参考产出。
+
+脱脂羊毛取 `scoured_wool_output`，炭化后取 `carbonized_wool_output`，均按净干质量计。炭化羊毛须保留产品流身份限制的披露。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：洗净毛 `1f286780-8831-47b4-88dd-582d6b7f8947`
 - Direction: outputs
 - Flow type: product
 - UUID status: 已核验天工产品流；按合同不写版本
 - Applicability: `aqueous_scouring_and_drying` 的参考产出
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：干质量归一化后的固定参考产出
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -1361,44 +1366,6 @@ sync_with: pcr.en-US.md
   - 基准：每 1 kg 净干碳化产出
   - 基准类型：燃料清单（`fuel_inventory`）
   - 证据类型：推理估算（`reasoned_estimate`）
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与联产品处理
 

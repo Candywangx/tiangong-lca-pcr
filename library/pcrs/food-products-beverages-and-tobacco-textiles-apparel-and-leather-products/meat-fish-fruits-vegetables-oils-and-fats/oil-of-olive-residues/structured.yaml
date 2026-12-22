@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg"
   how_well: "Conforming to the declared crude, refined, or blended olive-pomace-oil grade and its applicable composition, quality, residual-solvent, moisture, impurity, and packaging requirements"
   how_long_or_cycle: "One production batch delivered at the declared factory gate; no service life is assigned"
-  reference_flow_link: "declared_gate_output"
+  reference_flow_link: "storage_oil_output"
 system_boundary:
   rules:
     - rule_id: boundary_received_pomace_to_gate
@@ -124,12 +124,6 @@ process_map:
     inclusion_condition: "Include when the declared gate is packaged product rather than bulk oil."
     role: "foreground packaging"
     quantitative_reference: "1 kg net packaged oil"
-  - id: gate_accounting
-    name: "Net output at the declared gate"
-    inclusion: "required"
-    inclusion_condition: "Only the declared route and gate"
-    role: "Accounting only"
-    quantitative_reference: "1 kg"
 process_inventory:
   - id: integrated_pomace_oil_production
     label: "Integrated pomace drying, oil extraction, solvent recovery, and grade-specific refining"
@@ -699,9 +693,9 @@ process_inventory:
           flow_ref:
             uuid: "a398f8c0-8c39-4924-ae53-bb901e1eac90"
           property_unit: "Mass / kg"
-          description: "Record the net oil mass dispatched to bulk delivery or the packaging process. Source basis — 1 kg oil delivered from storage."
+          description: "Record the net oil mass dispatched to bulk delivery or the packaging process. Source basis — 1 kg oil delivered from storage. Measurement basis — measured dispatched net oil mass. Bulk oil uses storage_oil_output. For packaged oil use packaging_oil_output net of packaging. Reconcile integrated and blended oil transfers to the grade released. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
           amount:
-            expression: "measured dispatched net oil mass"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
@@ -1063,58 +1057,6 @@ process_inventory:
             ranges: []
       elementary:
         []
-  - id: gate_accounting
-    label: "Net output at the declared gate"
-    inputs:
-      product:
-        - row_id: declared_gate_transfer
-          role: "Transfer from the last included stage"
-          name: "Oil of olive residues"
-          flow_type: "product"
-          flow_ref:
-            uuid: "a398f8c0-8c39-4924-ae53-bb901e1eac90"
-          property_unit: "Mass / kg"
-          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: declared_gate_output
-          role: "Declared reference output"
-          name: "Oil of olive residues"
-          flow_type: "product"
-          flow_ref:
-            uuid: "a398f8c0-8c39-4924-ae53-bb901e1eac90"
-          property_unit: "Mass / kg"
-          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
 allocation_rules:
   - rule_id: allocation_subdivide_first
     applies_to: "separately metered processes and batches"
@@ -1364,19 +1306,19 @@ data_sources:
     used_for: "EU grade characteristics, final-consumer package capacity and first-opening system, legal name, and storage labelling"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:354b3577b7b916ee8bf03abb5e742750326b457e535d72775e1adbd9352cf836"
+  source_sha256: "sha256:d6d66f109ec8a67ad9009777badbce2661f640e70bab0198c76175efc64cb4ce"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5218"
+    - unit_id: "normative_5383"
       family: "system_boundary"
       span:
         start:
-          offset: 5218
-          line: 60
+          offset: 5383
+          line: 62
           column: 1
         end:
-          offset: 7683
-          line: 80
+          offset: 7848
+          line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_received_pomace_to_gate` | foreground production | Start with olive pomace received at the extractor gate and include drying, extraction, solvent recovery, refining required for the declared grade, blending when applicable, storage, loading, and packaging when the declared gate includes it. | `alonso-farinas-olive-pomace-oil-lca-2020`; `fao-who-cxc-36-1987-2024` |\n| `boundary_upstream_links` | purchased inputs | Link olive pomace, electricity, each fuel, water, each chemical, each packaging component, and treatment of each exported waste to geographically and temporally representative upstream datasets; do not hide them in combined utility or packaging exchanges. | `eu-environmental-footprint-2021-2279` |\n| `boundary_direct_emissions` | foreground emissions | Include separately measured or calculated technical-hexane loss and each combustion emission that crosses the environment boundary. | `alonso-farinas-olive-pomace-oil-lca-2020` |\n| `boundary_capital_goods` | infrastructure | Exclude construction and decommissioning only when the study declares that omission and demonstrates it is immaterial for the intended use; otherwise include them consistently. | `alonso-farinas-olive-pomace-oil-lca-2020`; `eu-environmental-footprint-2021-2279` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | received_olive_pomace_at_extractor_gate |\n| starting_condition_role | disclosed product input with upstream production and transport supplied by linked datasets |\n| product_classification_scope | CPC 3.0 subclass 21673, Oil of olive residues |\n| recursive_input_rule | An input already in CPC 21673, such as refined olive-pomace oil entering blending or finished oil entering storage or packaging, remains an explicit product input and links to its preceding foreground dataset; do not re-expand that preceding production inside the consuming process. |\n| upstream_dataset_requirement | Link olive-pomace production and inbound transport separately and disclose origin mill, two-phase or three-phase origin when known, received mass, moisture, and transport distance. |\n| disclosure | Declare product grade, starting pomace condition, solvent or physical extraction route, drying fuel, refining and blending status, allocation choice, packaging state, geography, reference period, and all excluded stages. |\n\n"
       headings:
@@ -1395,12 +1337,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5218
-              line: 60
+              offset: 5383
+              line: 62
               column: 1
             end:
-              offset: 5239
-              line: 60
+              offset: 5404
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1415,16 +1357,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43875"
+    - unit_id: "normative_42899"
       family: "allocation"
       span:
         start:
-          offset: 43875
-          line: 956
+          offset: 42899
+          line: 923
           column: 1
         end:
-          offset: 45442
-          line: 966
+          offset: 44466
+          line: 933
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | separately metered processes and batches | Avoid allocation by subdividing drying, extraction, refining, blending, storage, and packaging records wherever direct metering or batch records permit. | `eu-environmental-footprint-2021-2279` |\n| `allocation_internal_pomace_fuel` | extracted pomace combusted on site | Treat measured extracted pomace burned in the dryer as an internal product input and subtract it from exported extracted-pomace output; do not credit it again as exported fuel. | `alonso-farinas-olive-pomace-oil-lca-2020` |\n| `allocation_exported_co_products` | exported extracted olive pomace and other marketable outputs | If subdivision cannot isolate burdens, apply a documented physical relationship that reflects the process function; use another relationship only after explaining why subdivision, system expansion, and physical allocation are not feasible. | `eu-environmental-footprint-2021-2279` |\n| `allocation_soap_stock` | soap stock | Treat soap stock as waste unless reviewed evidence demonstrates a marketable product and the foreground records support co-product treatment. | `alonso-farinas-olive-pomace-oil-lca-2020` |\n| `allocation_disclosure` | all multifunctional processes | Report output masses, internal use, exported quantities, chosen allocation method, factors, prices or physical parameters, reference period, and sensitivity result. | `eu-environmental-footprint-2021-2279` |\n\n"
       headings:
@@ -1443,12 +1385,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43875
-              line: 956
+              offset: 42899
+              line: 923
               column: 1
             end:
-              offset: 43915
-              line: 956
+              offset: 42939
+              line: 923
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1463,16 +1405,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53325"
+    - unit_id: "normative_52349"
       family: "validation"
       span:
         start:
-          offset: 53325
-          line: 1001
+          offset: 52349
+          line: 968
           column: 1
         end:
-          offset: 55894
-          line: 1014
+          offset: 54918
+          line: 981
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | The product flow UUID, Mass property UUID, Units of mass UUID, kg unit, CPC 21673 coordinate, declared product grade, and full product semantics must all match. | `unsd-cpc-3-0-2025`; `fao-who-cxs-33-1981-2024`; `ioc-trade-standard-2026` |\n| `validate_grade_and_route` | product dataset | Reject a dataset that omits crude/refined/blended grade, solvent or physical extraction route, refining status, blend composition when applicable, intended use, or gate. | `fao-who-cxs-33-1981-2024`; `ioc-trade-standard-2026` |\n| `validate_mass_and_moisture` | production inventory | Require measured oil output, wet pomace mass, pomace moisture or dry matter, extracted-pomace output, internal fuel use, and an investigated mass-balance residual. | `alonso-farinas-olive-pomace-oil-lca-2020` |\n| `validate_solvent` | solvent extraction route | Require technical-hexane purchase, recovery, inventory, and loss records; reject halogenated-solvent use for a conforming edible product and apply the applicable residual-solvent quality checks. | `fao-who-cxs-33-1981-2024`; `alonso-farinas-olive-pomace-oil-lca-2020` |\n| `validate_atomic_inventory` | all process inventories | Reject any selected flow that is a plural collection, combined carrier, combined packaging label, combined waste label, or unresolved selector instruction; every actual exchange must be a separate row. |  |\n| `validate_allocation` | multifunctional processes | Require subdivision evidence or the documented allocation hierarchy, factors, co-product output quantities, internal use, and sensitivity result; reject double credit for extracted pomace used as on-site fuel. | `eu-environmental-footprint-2021-2279`; `alonso-farinas-olive-pomace-oil-lca-2020` |\n| `validate_storage_and_packaging` | declared bulk or packaged gate | Require storage inspection and temperature records; for packaged product require a component-level bill of materials and jurisdiction-specific package and labelling conformance. | `fao-who-cxc-36-1987-2024`; `eu-olive-oil-marketing-2022-2104` |\n| `validate_single_case_evidence` | literature case evidence | Treat the Alonso-Fariñas case only as non-constraining process and calculation context. Do not derive an amount range from one publication, one facility case, or two scenarios within that same case; foreground quantities require collected or independently calculated evidence. | `alonso-farinas-olive-pomace-oil-lca-2020` |\n\n"
       headings:
@@ -1491,12 +1433,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53325
-              line: 1001
+              offset: 52349
+              line: 968
               column: 1
             end:
-              offset: 53347
-              line: 1001
+              offset: 52371
+              line: 968
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1515,272 +1457,272 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_received_pomace_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5218"
+      unit_id: "normative_5383"
       source_span:
         start:
-          offset: 5312
-          line: 64
+          offset: 5477
+          line: 66
           column: 1
         end:
-          offset: 5690
-          line: 64
+          offset: 5855
+          line: 66
           column: 379
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5218"
+      unit_id: "normative_5383"
       source_span:
         start:
-          offset: 5691
-          line: 65
+          offset: 5856
+          line: 67
           column: 1
         end:
-          offset: 6038
-          line: 65
+          offset: 6203
+          line: 67
           column: 348
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_5218"
+      unit_id: "normative_5383"
       source_span:
         start:
-          offset: 6039
-          line: 66
+          offset: 6204
+          line: 68
           column: 1
         end:
-          offset: 6272
-          line: 66
+          offset: 6437
+          line: 68
           column: 234
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_capital_goods"
       identity_kind: "explicit"
-      unit_id: "normative_5218"
+      unit_id: "normative_5383"
       source_span:
         start:
-          offset: 6273
-          line: 67
+          offset: 6438
+          line: 69
           column: 1
         end:
-          offset: 6582
-          line: 67
+          offset: 6747
+          line: 69
           column: 310
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_43875"
+      unit_id: "normative_42899"
       source_span:
         start:
-          offset: 43988
-          line: 960
+          offset: 43012
+          line: 927
           column: 1
         end:
-          offset: 44259
-          line: 960
+          offset: 43283
+          line: 927
           column: 272
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_pomace_fuel"
       identity_kind: "explicit"
-      unit_id: "normative_43875"
+      unit_id: "normative_42899"
       source_span:
         start:
-          offset: 44260
-          line: 961
+          offset: 43284
+          line: 928
           column: 1
         end:
-          offset: 44558
-          line: 961
+          offset: 43582
+          line: 928
           column: 299
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_exported_co_products"
       identity_kind: "explicit"
-      unit_id: "normative_43875"
+      unit_id: "normative_42899"
       source_span:
         start:
-          offset: 44559
-          line: 962
+          offset: 43583
+          line: 929
           column: 1
         end:
-          offset: 44942
-          line: 962
+          offset: 43966
+          line: 929
           column: 384
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_soap_stock"
       identity_kind: "explicit"
-      unit_id: "normative_43875"
+      unit_id: "normative_42899"
       source_span:
         start:
-          offset: 44943
-          line: 963
+          offset: 43967
+          line: 930
           column: 1
         end:
-          offset: 45172
-          line: 963
+          offset: 44196
+          line: 930
           column: 230
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_43875"
+      unit_id: "normative_42899"
       source_span:
         start:
-          offset: 45173
-          line: 964
+          offset: 44197
+          line: 931
           column: 1
         end:
-          offset: 45440
-          line: 964
+          offset: 44464
+          line: 931
           column: 268
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_53325"
+      unit_id: "normative_52349"
       source_span:
         start:
-          offset: 53420
-          line: 1005
+          offset: 52444
+          line: 972
           column: 1
         end:
-          offset: 53710
-          line: 1005
+          offset: 52734
+          line: 972
           column: 291
     - pointer: "/validation_rules/1"
       rule_id: "validate_grade_and_route"
       identity_kind: "explicit"
-      unit_id: "normative_53325"
+      unit_id: "normative_52349"
       source_span:
         start:
-          offset: 53711
-          line: 1006
+          offset: 52735
+          line: 973
           column: 1
         end:
-          offset: 53987
-          line: 1006
+          offset: 53011
+          line: 973
           column: 277
     - pointer: "/validation_rules/2"
       rule_id: "validate_mass_and_moisture"
       identity_kind: "explicit"
-      unit_id: "normative_53325"
+      unit_id: "normative_52349"
       source_span:
         start:
-          offset: 53988
-          line: 1007
+          offset: 53012
+          line: 974
           column: 1
         end:
-          offset: 54254
-          line: 1007
+          offset: 53278
+          line: 974
           column: 267
     - pointer: "/validation_rules/3"
       rule_id: "validate_solvent"
       identity_kind: "explicit"
-      unit_id: "normative_53325"
+      unit_id: "normative_52349"
       source_span:
         start:
-          offset: 54255
-          line: 1008
+          offset: 53279
+          line: 975
           column: 1
         end:
-          offset: 54574
-          line: 1008
+          offset: 53598
+          line: 975
           column: 320
     - pointer: "/validation_rules/4"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_53325"
+      unit_id: "normative_52349"
       source_span:
         start:
-          offset: 54575
-          line: 1009
+          offset: 53599
+          line: 976
           column: 1
         end:
-          offset: 54839
-          line: 1009
+          offset: 53863
+          line: 976
           column: 265
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_53325"
+      unit_id: "normative_52349"
       source_span:
         start:
-          offset: 54840
-          line: 1010
+          offset: 53864
+          line: 977
           column: 1
         end:
-          offset: 55190
-          line: 1010
+          offset: 54214
+          line: 977
           column: 351
     - pointer: "/validation_rules/6"
       rule_id: "validate_storage_and_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_53325"
+      unit_id: "normative_52349"
       source_span:
         start:
-          offset: 55191
-          line: 1011
+          offset: 54215
+          line: 978
           column: 1
         end:
-          offset: 55505
-          line: 1011
+          offset: 54529
+          line: 978
           column: 315
     - pointer: "/validation_rules/7"
       rule_id: "validate_single_case_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_53325"
+      unit_id: "normative_52349"
       source_span:
         start:
-          offset: 55506
-          line: 1012
+          offset: 54530
+          line: 979
           column: 1
         end:
-          offset: 55892
-          line: 1012
+          offset: 54916
+          line: 979
           column: 387
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5218"
+      unit_id: "normative_5383"
       source_span:
         start:
-          offset: 5218
-          line: 60
+          offset: 5383
+          line: 62
           column: 1
         end:
-          offset: 5239
-          line: 60
+          offset: 5404
+          line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5218"
+      unit_id: "normative_5383"
       source_span:
         start:
-          offset: 6610
-          line: 71
+          offset: 6775
+          line: 73
           column: 1
         end:
-          offset: 7681
-          line: 78
+          offset: 7846
+          line: 80
           column: 238
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43875"
+      unit_id: "normative_42899"
       source_span:
         start:
-          offset: 43875
-          line: 956
+          offset: 42899
+          line: 923
           column: 1
         end:
-          offset: 43915
-          line: 956
+          offset: 42939
+          line: 923
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53325"
+      unit_id: "normative_52349"
       source_span:
         start:
-          offset: 53325
-          line: 1001
+          offset: 52349
+          line: 968
           column: 1
         end:
-          offset: 53347
-          line: 1001
+          offset: 52371
+          line: 968
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1789,5 +1731,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:354b3577b7b916ee8bf03abb5e742750326b457e535d72775e1adbd9352cf836"
-  generated_content_sha256: "sha256:c00ada239c3c1e7f8c76bfd85f055ec36afa01bf0c24b0afeb9cb47fab86bf64"
+    sha256: "sha256:d6d66f109ec8a67ad9009777badbce2661f640e70bab0198c76175efc64cb4ce"
+  generated_content_sha256: "sha256:74c0ded5da5a3ab1f6c053e739a3334d4be8292acdf3d9c3481c6817b971f2a3"

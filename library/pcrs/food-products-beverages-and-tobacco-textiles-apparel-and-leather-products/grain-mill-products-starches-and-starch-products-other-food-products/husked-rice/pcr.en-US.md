@@ -39,7 +39,9 @@ The normative Chinese product name in this library is **去壳稻米**. The sele
 | How much | 1 kg net husked rice |
 | How well | Meets the declared product specification and applicable legal/contract quality limits; moisture and impurity basis declared; not intentionally whitened or polished |
 | How long or cycle | One production lot at the declared mill/factory gate; no use-duration function applies to this mass product |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `husked_rice_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -96,7 +98,6 @@ Product and gate — One kilogram of net conforming output from `dehusking_and_s
 | `dehusking_and_separation` | Dehusking and separation | `required` | Always included | Foreground removal of rice husk and separation of husked rice, husk, and rejects | 1 kg net conforming husked rice output |
 | `conditioning_and_storage` | Conditioning and storage | `conditional` | Included when drying, aeration, tempering, storage, or blending occurs before the declared output gate | Foreground conditioning and inventory holding | kg conditioned husked rice released |
 | `packaging` | Packaging | `conditional` | Included when product is packed before the declared output gate | Foreground packing into the declared market form | 1 kg net packaged husked rice, packaging excluded from reference mass |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Paddy receipt and cleaning (`paddy_receipt_and_cleaning`)
 
@@ -269,9 +270,13 @@ Record electricity used by huskers, separators, aspiration, conveying, and assoc
 
 Record net conforming husked rice after separation. The product has only the husk removed; intentional bran or germ removal is excluded.
 
+Measurement basis — exactly 1 kg net conforming reference product after normalization.
+
+Use `husked_rice_output` at dehusking, `conditioned_husked_rice_output` after conditioning or storage, or `packaged_husked_rice_output` after packaging. Choose the last included output. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Husked rice `f762700e-8463-40fa-a164-0ecd28c744d6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net conforming reference product after normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
 - Normalization basis: per 1 kg reference flow
@@ -594,44 +599,6 @@ Source basis — per 1 kg net packaged husked rice.
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Husked rice `f762700e-8463-40fa-a164-0ecd28c744d6`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Husked rice `f762700e-8463-40fa-a164-0ecd28c744d6`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

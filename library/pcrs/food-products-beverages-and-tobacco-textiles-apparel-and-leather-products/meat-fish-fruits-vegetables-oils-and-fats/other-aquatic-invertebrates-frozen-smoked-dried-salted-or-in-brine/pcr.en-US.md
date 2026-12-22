@@ -35,7 +35,9 @@ Fish, crustaceans, molluscs, aquatic mammals, terrestrial invertebrates, and pro
 | How much | 1 kg of conforming product on the route-specific net-mass basis below |
 | How well | Product meets the declared organism identity, intended-use class, preservation route, moisture or salt condition, temperature where relevant, and acceptance specification |
 | How long or cycle | One production lot at facility gate; no storage-service duration is included unless separately declared |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `frozen_reference_product` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -92,7 +94,6 @@ Quantity basis — 1 kg conforming product, excluding packaging
 | `freezing_route` | Freezing and glazing route | `conditional` | Include only when route is `frozen` | Freeze, optionally glaze, and pack the product | 1 kg deglazed frozen reference product |
 | `smoking_drying_route` | Smoking or drying route | `conditional` | Include only when route is `smoked` or `dried`; select exactly one mode | Smoke or dry, condition, cool, and pack the product | 1 kg as-sold product with moisture declared |
 | `salting_brining_route` | Salting or brining route | `conditional` | Include only when route is `salted` or `in_brine`; select exactly one mode | Apply dry salt or brine, condition, drain as applicable, and pack the product | 1 kg salted net product or drained brined product |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Receiving and preparation (`receiving_preparation`)
 
@@ -270,9 +271,13 @@ Source basis — per kg deglazed frozen product output.
 
 This output realizes the reference flow only for the declared `frozen` route and deglazed mass convention.
 
+Measurement basis — 1 kg deglazed conforming frozen product after conversion from measured gross and glaze masses.
+
+Use `frozen_reference_product` for frozen product after the specified glaze adjustment, `smoke_dry_reference_product` for smoked or dried product, or `salt_brine_reference_product` for salted or brined product. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+
 - Selected flow: Other aquatic invertebrates, frozen, smoked, dried, salted or in brine `026ea2a8-cdc9-469d-9eb5-10a7d33efab6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg deglazed conforming frozen product after conversion from measured gross and glaze masses
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -593,44 +598,6 @@ Source basis — per kg salted net product or drained brined output.
 - Collection protocol: `cp_salting_brining_route`
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Other aquatic invertebrates, frozen, smoked, dried, salted or in brine `026ea2a8-cdc9-469d-9eb5-10a7d33efab6`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Other aquatic invertebrates, frozen, smoked, dried, salted or in brine `026ea2a8-cdc9-469d-9eb5-10a7d33efab6`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

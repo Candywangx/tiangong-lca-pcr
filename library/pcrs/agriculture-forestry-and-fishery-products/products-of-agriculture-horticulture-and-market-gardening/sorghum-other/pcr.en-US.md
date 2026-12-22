@@ -35,7 +35,9 @@ The PCR is not a default inventory. Seed, nutrient, water, crop-protection, ener
 | How much | 1,000 kg |
 | How well | Product is not seed or sweet sorghum; moisture content, foreign matter or grade, and included conditioning are declared |
 | How long or cycle | One declared crop cycle; the data period shall include the full rotation cycle when rotation materially affects inputs, yield, residues, or soil emissions |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `farm_gate_sorghum` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -91,7 +93,6 @@ Product and gate — The final included foreground process shall provide exactly
 | --- | --- | --- | --- | --- | --- |
 | `field_cultivation` | Sorghum field cultivation and harvest | required |  | Foreground crop establishment, management, harvest, and managed-soil emission accounting | Measured field and crop-cycle records normalized to the mass reaching the final included process |
 | `on_farm_postharvest` | On-farm cleaning, drying, handling, and storage | conditional | Include when any operation occurs before the declared farm-gate reference point or changes product moisture, mass, cleanliness, or losses | Foreground conditioning and storage before delivery | Measured input-output and energy balance normalized to 1,000 kg final reference product |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1000 kg |
 
 ### Process: Sorghum field cultivation and harvest (`field_cultivation`)
 
@@ -389,9 +390,13 @@ This is the reference product when on-farm post-harvest conditioning is included
 
 Source basis — 1,000 kg final reference product.
 
+Measurement basis — Exactly 1,000 kg net output at the declared reference moisture and cleanliness or grade.
+
+With postharvest handling use `farm_gate_sorghum`. When the boundary ends at harvest use `harvested_sorghum` on the declared moisture basis. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Sorghum, other `ff8b6c96-9f97-4952-8832-abfbc4295b65`
 - Flow property / unit: Mass / kg
-- Amount rule: Exactly 1,000 kg net output at the declared reference moisture and cleanliness or grade
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1000 kg reference flow
@@ -441,44 +446,6 @@ Source basis — per 1,000 kg conditioned sorghum output.
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_postharvest_balance`
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Sorghum, other `ff8b6c96-9f97-4952-8832-abfbc4295b65`
-- Flow property / unit: Mass / kg
-- Amount rule: 1000 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1000 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Sorghum, other `ff8b6c96-9f97-4952-8832-abfbc4295b65`
-- Flow property / unit: Mass / kg
-- Amount rule: 1000 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1000 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

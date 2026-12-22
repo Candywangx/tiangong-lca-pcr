@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net product at the factory-storage gate, excluding packaging mass."
   how_well: "Delivered product state, botanical source, dry-solids or moisture basis, formulation, aroma-recovery status, heat-treatment status, and packaging configuration are declared and conform to the product specification."
   how_long_or_cycle: "One production batch or campaign ending at release to factory storage; storage duration and temperature are declared when they affect refrigeration or loss."
-  reference_flow_link: "declared_gate_output"
+  reference_flow_link: "reference_product_liquid_tea_extract"
 system_boundary:
   rules:
     - rule_id: boundary_foreground_steps
@@ -191,12 +191,6 @@ process_map:
     inclusion_condition: "Record each actual packaging component and storage condition."
     role: "foreground finishing"
     quantitative_reference: "per 1 kg final product"
-  - id: gate_accounting
-    name: "Net output at the declared gate"
-    inclusion: "required"
-    inclusion_condition: "Only the declared route and gate"
-    role: "Accounting only"
-    quantitative_reference: "1 kg"
 process_inventory:
   - id: raw_material_receipt
     label: "Raw-material receipt and screening"
@@ -2141,9 +2135,9 @@ process_inventory:
           name: "Packaged liquid tea extract"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This atomic exchange is included only when the named flow and declared route apply; it shall not be combined with another botanical source, product state, or material."
+          description: "This atomic exchange is included only when the named flow and declared route apply; it shall not be combined with another botanical source, product state, or material. Measurement basis — exactly 1 kg net released product; tea and liquid-extract route only. Use reference_product_liquid_tea_extract only for liquid tea extract. For each lot select the matching reference_product_ row at packaging_and_storage by botanical source (tea or maté) and form (liquid extract, concentrate, instant powder or preparation). Apply the stated quantity only to the matching released product. Leave other product variants inactive."
           amount:
-            expression: "exactly 1 kg net released product; tea and liquid-extract route only"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
@@ -2390,54 +2384,6 @@ process_inventory:
               collection_protocol_id: cp_waste_records
               source_ids: []
             ranges: []
-      elementary:
-        []
-  - id: gate_accounting
-    label: "Net output at the declared gate"
-    inputs:
-      product:
-        - row_id: declared_gate_transfer
-          role: "Transfer from the last included stage"
-          name: "Product released by the selected route as defined in Section 3"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: declared_gate_output
-          role: "Declared reference output"
-          name: "Product released by the selected route as defined in Section 3"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
       elementary:
         []
 allocation_rules:
@@ -2826,19 +2772,19 @@ data_sources:
     used_for: "Original process evidence for conditional washing/blanching, water/enzyme and ethanol-assisted extraction, sieving, carrier addition, atomization, hot-air drying, powder separation, and route-specific electricity/heat/material collection; not used for category-wide ranges."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a406bc8c23e512ca8db28779526c50ef82c574da5ad7c713d159c2d137dca9ab"
+  source_sha256: "sha256:0fcf14fe140c38606f32aa4f964d1a9ad9d3c334f043ba315cf48435c000cfe2"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6357"
+    - unit_id: "normative_6540"
       family: "system_boundary"
       span:
         start:
-          offset: 6357
-          line: 62
+          offset: 6540
+          line: 64
           column: 1
         end:
-          offset: 9008
-          line: 82
+          offset: 9191
+          line: 84
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_steps` | foreground manufacturing | Include raw-material receipt and screening, water addition, extraction, separation, clarification or filtration, concentration, applicable route steps, sanitation, packaging, storage, and directly controlled utilities. | `fao-who-jmpr-boscalid-2019`; `ec-jrc-fdm-bref-2019` |\n| `boundary_route_exclusivity` | route selection | Declare one botanical source and one delivered product state; include aroma recovery, spray drying, freeze drying, formulation, heat treatment, fuel combustion, and refrigeration only when the declared route uses them. | `iso-6079-2021`; `dao-et-al-2021-tea-spray-drying` |\n| `boundary_complete_exchanges` | process inventory | Record all materially relevant material and energy inputs, wastes, wastewater, and direct elementary flows without collection labels or combined utility rows. | `eu-pef-method-2021`; `ec-jrc-fdm-bref-2019` |\n| `boundary_upstream_links` | purchased inputs | Link each purchased raw material, ingredient, aid, filter medium, cleaning chemical, packaging component, refrigerant, and utility to an upstream dataset with matching identity and geography; do not assign zero burden when a provider is missing. | `eu-pef-method-2021` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Tea or maté raw material received at the extract-manufacturing site, with botanical identity, prior processing state, moisture, supplier, origin, and incoming packaging declared. |\n| starting_condition_role | Foreground manufacturing input; cultivation and primary leaf processing are upstream. |\n| product_classification_scope | CPC 3.0: 23914, interpreted by the declared product identity rather than by a generic beverage or leaf flow. |\n| recursive_input_rule | A purchased tea or maté extract, concentrate, powder, essence, or preparation used as an ingredient remains a visible product input linked to its upstream dataset; do not recursively recreate its production inside this foreground package. |\n| upstream_dataset_requirement | Each raw material, ingredient, processing aid, filter medium, cleaning chemical, packaging component, refrigerant, purchased electricity, steam, or heat requires a compatible upstream provider or an explicit unresolved-provider disclosure. |\n| disclosure | Declare botanical source, input state, extraction solvent, concentration technology, applicable aroma and drying route, formulation, heat treatment, utilities, packaging, storage, exclusions, provider gaps, and any cut-off. |\n\n"
       headings:
@@ -2857,12 +2803,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6357
-              line: 62
+              offset: 6540
+              line: 64
               column: 1
             end:
-              offset: 6378
-              line: 62
+              offset: 6561
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -2877,16 +2823,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_92907"
+    - unit_id: "normative_91983"
       family: "allocation"
       span:
         start:
-          offset: 92907
-          line: 1856
+          offset: 91983
+          line: 1823
           column: 1
         end:
-          offset: 94295
-          line: 1865
+          offset: 93371
+          line: 1832
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | botanical, product-state, drying, formulation, utility, and packaging routes | Subdivide meters, batches, and process records before allocation so tea and maté, liquid and powder, spray and freeze drying, and different formulations are not averaged by default. | `eu-pef-method-2021` |\n| `allocation_internal_recovery` | recovered water, solvent, aroma, and rework | Treat material returned within the same product system as an internal loop; record make-up and losses and do not create an avoided-burden credit for internal recovery. | `eu-pef-method-2021` |\n| `allocation_residue_status` | spent leaves, filter cake, sludge, and product losses | Treat outputs as waste unless a documented specification, transfer, purchaser, and destination demonstrate a co-product. Do not assign a credit solely because a possible use exists. | `eu-pef-method-2021` |\n| `allocation_unavoidable_multifunctionality` | jointly produced saleable outputs after subdivision | If allocation remains unavoidable, document the physical relationship that drives the shared process and allocate on that basis; if no defensible physical relationship exists, use economic allocation and disclose prices, period, geography, and sensitivity. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -2905,12 +2851,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 92907
-              line: 1856
+              offset: 91983
+              line: 1823
               column: 1
             end:
-              offset: 92947
-              line: 1856
+              offset: 92023
+              line: 1823
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2925,16 +2871,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_106396"
+    - unit_id: "normative_105472"
       family: "validation"
       span:
         start:
-          offset: 106396
-          line: 1912
+          offset: 105472
+          line: 1879
           column: 1
         end:
-          offset: 109055
-          line: 1928
+          offset: 108131
+          line: 1895
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Exactly one botanical source and one delivered product state are declared, the output row matches them, and no approximate Tiangong reference-product UUID is used. | `unsd-cpc-3-0-2025`; `iso-6079-2021` |\n| `validate_reference_mass` | reference amount | Net released product equals exactly 1 kg after normalization and packaging mass is separate. |  |\n| `validate_route_exclusivity` | process map | Tea and maté, liquid and powder, spray and freeze drying, and different formulations are not simultaneously defaulted; every conditional process has a declared applicability decision. | `iso-6079-2021`; `dao-et-al-2021-tea-spray-drying` |\n| `validate_atomic_inventory` | inventory rows | Every selected flow is one material, carrier, ingredient, aid, medium, waste, or elementary emission; combined collections and selector labels fail validation. | `eu-pef-method-2021` |\n| `validate_mass_solids_balance` | production batch | Wet-mass and dry-solids balances reconcile within the site's documented measurement uncertainty, or the difference is investigated and disclosed. | `fao-who-jmpr-boscalid-2019` |\n| `validate_energy_fuels` | utilities | Electricity, purchased steam, purchased heat, natural gas, and each other fuel are separately recorded; direct combustion emissions are present when fuel is combusted on site. | `ec-jrc-fdm-bref-2019` |\n| `validate_formulation` | preparation route | The approved formulation BOM equals the sum of separately inventoried ingredients and processing aids after returns and losses; undeclared carriers, sugars, sweeteners, or additives fail validation. |  |\n| `validate_wastewater_waste` | outputs | Tea residue, maté residue, filter residue, product loss, wastewater, sludge, and each packaging-waste material have separate amounts and destinations when applicable. | `ec-jrc-fdm-bref-2019` |\n| `validate_refrigerants` | refrigeration | Each refrigerant identity, make-up, recovery, closing charge, and calculated leak are reconciled; a generic refrigerant row fails validation. | `ec-jrc-fdm-bref-2019` |\n| `validate_data_quality` | published dataset | Temporal, technological, geographical, completeness, and precision evidence is retained and the data-quality assessment is reported. | `eu-pef-method-2021` |\n| `validate_ranges` | quantitative guidance | No empirical range is accepted unless at least two independent original sources have compatible boundary, unit, and basis evidence; otherwise the range is omitted and the manifest evidence gap remains open. |  |\n\n"
       headings:
@@ -2953,12 +2899,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 106396
-              line: 1912
+              offset: 105472
+              line: 1879
               column: 1
             end:
-              offset: 106418
-              line: 1912
+              offset: 105494
+              line: 1879
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2977,298 +2923,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_steps"
       identity_kind: "explicit"
-      unit_id: "normative_6357"
+      unit_id: "normative_6540"
       source_span:
         start:
-          offset: 6451
-          line: 66
+          offset: 6634
+          line: 68
           column: 1
         end:
-          offset: 6785
-          line: 66
+          offset: 6968
+          line: 68
           column: 335
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_6357"
+      unit_id: "normative_6540"
       source_span:
         start:
-          offset: 6786
-          line: 67
+          offset: 6969
+          line: 69
           column: 1
         end:
-          offset: 7110
-          line: 67
+          offset: 7293
+          line: 69
           column: 325
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_complete_exchanges"
       identity_kind: "explicit"
-      unit_id: "normative_6357"
+      unit_id: "normative_6540"
       source_span:
         start:
-          offset: 7111
-          line: 68
+          offset: 7294
+          line: 70
           column: 1
         end:
-          offset: 7372
-          line: 68
+          offset: 7555
+          line: 70
           column: 262
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_6357"
+      unit_id: "normative_6540"
       source_span:
         start:
-          offset: 7373
-          line: 69
+          offset: 7556
+          line: 71
           column: 1
         end:
-          offset: 7692
-          line: 69
+          offset: 7875
+          line: 71
           column: 320
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_92907"
+      unit_id: "normative_91983"
       source_span:
         start:
-          offset: 93020
-          line: 1860
+          offset: 92096
+          line: 1827
           column: 1
         end:
-          offset: 93340
-          line: 1860
+          offset: 92416
+          line: 1827
           column: 321
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_92907"
+      unit_id: "normative_91983"
       source_span:
         start:
-          offset: 93341
-          line: 1861
+          offset: 92417
+          line: 1828
           column: 1
         end:
-          offset: 93614
-          line: 1861
+          offset: 92690
+          line: 1828
           column: 274
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residue_status"
       identity_kind: "explicit"
-      unit_id: "normative_92907"
+      unit_id: "normative_91983"
       source_span:
         start:
-          offset: 93615
-          line: 1862
+          offset: 92691
+          line: 1829
           column: 1
         end:
-          offset: 93909
-          line: 1862
+          offset: 92985
+          line: 1829
           column: 295
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_unavoidable_multifunctionality"
       identity_kind: "explicit"
-      unit_id: "normative_92907"
+      unit_id: "normative_91983"
       source_span:
         start:
-          offset: 93910
-          line: 1863
+          offset: 92986
+          line: 1830
           column: 1
         end:
-          offset: 94293
-          line: 1863
+          offset: 93369
+          line: 1830
           column: 384
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_106396"
+      unit_id: "normative_105472"
       source_span:
         start:
-          offset: 106491
-          line: 1916
+          offset: 105567
+          line: 1883
           column: 1
         end:
-          offset: 106746
-          line: 1916
+          offset: 105822
+          line: 1883
           column: 256
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_106396"
+      unit_id: "normative_105472"
       source_span:
         start:
-          offset: 106747
-          line: 1917
+          offset: 105823
+          line: 1884
           column: 1
         end:
-          offset: 106893
-          line: 1917
+          offset: 105969
+          line: 1884
           column: 147
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_106396"
+      unit_id: "normative_105472"
       source_span:
         start:
-          offset: 106894
-          line: 1918
+          offset: 105970
+          line: 1885
           column: 1
         end:
-          offset: 107179
-          line: 1918
+          offset: 106255
+          line: 1885
           column: 286
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_106396"
+      unit_id: "normative_105472"
       source_span:
         start:
-          offset: 107180
-          line: 1919
+          offset: 106256
+          line: 1886
           column: 1
         end:
-          offset: 107413
-          line: 1919
+          offset: 106489
+          line: 1886
           column: 234
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_solids_balance"
       identity_kind: "explicit"
-      unit_id: "normative_106396"
+      unit_id: "normative_105472"
       source_span:
         start:
-          offset: 107414
-          line: 1920
+          offset: 106490
+          line: 1887
           column: 1
         end:
-          offset: 107646
-          line: 1920
+          offset: 106722
+          line: 1887
           column: 233
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy_fuels"
       identity_kind: "explicit"
-      unit_id: "normative_106396"
+      unit_id: "normative_105472"
       source_span:
         start:
-          offset: 107647
-          line: 1921
+          offset: 106723
+          line: 1888
           column: 1
         end:
-          offset: 107889
-          line: 1921
+          offset: 106965
+          line: 1888
           column: 243
     - pointer: "/validation_rules/6"
       rule_id: "validate_formulation"
       identity_kind: "explicit"
-      unit_id: "normative_106396"
+      unit_id: "normative_105472"
       source_span:
         start:
-          offset: 107890
-          line: 1922
+          offset: 106966
+          line: 1889
           column: 1
         end:
-          offset: 108140
-          line: 1922
+          offset: 107216
+          line: 1889
           column: 251
     - pointer: "/validation_rules/7"
       rule_id: "validate_wastewater_waste"
       identity_kind: "explicit"
-      unit_id: "normative_106396"
+      unit_id: "normative_105472"
       source_span:
         start:
-          offset: 108141
-          line: 1923
+          offset: 107217
+          line: 1890
           column: 1
         end:
-          offset: 108376
-          line: 1923
+          offset: 107452
+          line: 1890
           column: 236
     - pointer: "/validation_rules/8"
       rule_id: "validate_refrigerants"
       identity_kind: "explicit"
-      unit_id: "normative_106396"
+      unit_id: "normative_105472"
       source_span:
         start:
-          offset: 108377
-          line: 1924
+          offset: 107453
+          line: 1891
           column: 1
         end:
-          offset: 108589
-          line: 1924
+          offset: 107665
+          line: 1891
           column: 213
     - pointer: "/validation_rules/9"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_106396"
+      unit_id: "normative_105472"
       source_span:
         start:
-          offset: 108590
-          line: 1925
+          offset: 107666
+          line: 1892
           column: 1
         end:
-          offset: 108795
-          line: 1925
+          offset: 107871
+          line: 1892
           column: 206
     - pointer: "/validation_rules/10"
       rule_id: "validate_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_106396"
+      unit_id: "normative_105472"
       source_span:
         start:
-          offset: 108796
-          line: 1926
+          offset: 107872
+          line: 1893
           column: 1
         end:
-          offset: 109053
-          line: 1926
+          offset: 108129
+          line: 1893
           column: 258
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6357"
+      unit_id: "normative_6540"
       source_span:
         start:
-          offset: 6357
-          line: 62
+          offset: 6540
+          line: 64
           column: 1
         end:
-          offset: 6378
-          line: 62
+          offset: 6561
+          line: 64
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6357"
+      unit_id: "normative_6540"
       source_span:
         start:
-          offset: 7720
-          line: 73
+          offset: 7903
+          line: 75
           column: 1
         end:
-          offset: 9006
-          line: 80
+          offset: 9189
+          line: 82
           column: 241
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_92907"
+      unit_id: "normative_91983"
       source_span:
         start:
-          offset: 92907
-          line: 1856
+          offset: 91983
+          line: 1823
           column: 1
         end:
-          offset: 92947
-          line: 1856
+          offset: 92023
+          line: 1823
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_106396"
+      unit_id: "normative_105472"
       source_span:
         start:
-          offset: 106396
-          line: 1912
+          offset: 105472
+          line: 1879
           column: 1
         end:
-          offset: 106418
-          line: 1912
+          offset: 105494
+          line: 1879
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -3277,5 +3223,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a406bc8c23e512ca8db28779526c50ef82c574da5ad7c713d159c2d137dca9ab"
-  generated_content_sha256: "sha256:98e71ec900a1546eb8a7d3c6d3d77df6706b9faa05c7a4487ab7921e9a453817"
+    sha256: "sha256:0fcf14fe140c38606f32aa4f964d1a9ad9d3c334f043ba315cf48435c000cfe2"
+  generated_content_sha256: "sha256:61e22021ba0e4b71fe08a09db8c3a80fd3beff506db3cae990810d63f208a085"

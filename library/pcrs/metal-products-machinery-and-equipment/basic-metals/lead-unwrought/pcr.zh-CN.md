@@ -33,7 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 生产者大门处 1 kg 净可销售未锻轧铅 |
 | How well | 已声明铅含量、杂质或合金成分、产品牌号规范、原生/再生路线、铸造形态及符合性状态 |
 | How long or cycle | 一个生产批次或报告期产出；不表示使用阶段服务寿命 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `primary_lead_product` |
+
+以精矿为主要原料时取 `primary_lead_product`，以废铅或铅碎料为主要原料时取 `secondary_lead_product`。保留声明的原料配比。
+
+沿用所选产出的产品身份。
 
 | 字段 | 值 |
 | --- | --- |
@@ -88,7 +92,6 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | `primary_unwrought_lead` | 原生未锻轧铅生产 | `conditional` | 当含铅精矿为主要进料时纳入；声明烧结/鼓风炉、直接冶炼或其他经核实炉型配置。 | 前景原生冶炼、精炼与铸造 | 净可销售未锻轧铅 kg |
 | `secondary_unwrought_lead` | 再生未锻轧铅生产 | `conditional` | 当铅废料为主要进料时纳入；声明废料预处理和炉型配置。 | 前景再生回收、冶炼、精炼与铸造 | 净可销售未锻轧铅 kg |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 通常仅选择一条路线。兼有两条路线的生产者只有在分别记录路线产出和共享作业且无交换重复计数时，才可报告实测的场址特定混合路线。
 
@@ -249,9 +252,13 @@ sync_with: pcr.en-US.md
 
 本行是原生路线数据包的定量参考输出。
 
+计量依据　按计量的净可销售产出归一化后为 1 kg。
+
+按第 3 节声明的主要原料确定产出。精矿冶炼取 `primary_lead_product`，再生冶炼取 `secondary_lead_product`。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+
 - 选定流：粗铅 `063889a6-fcdf-48f8-a229-992a07bc2b0a`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- 数量规则：按计量的净可销售产出归一化后为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -675,44 +682,6 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_emissions`
 - 来源：`us-epa-ap42-secondary-lead-2010`; `eu-jrc-nfm-bref-2017`
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：粗铅 `063889a6-fcdf-48f8-a229-992a07bc2b0a`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：粗铅 `063889a6-fcdf-48f8-a229-992a07bc2b0a`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

@@ -35,7 +35,9 @@ The foreground boundary begins with weighed paddy at the mill gate and ends with
 | How much | 1 kg net rice product at the declared as-received moisture content |
 | How well | Meets the declared product specification for milling degree, moisture, broken-kernel fraction, impurities, parboiling state, and packaging state |
 | How long or cycle | One production lot or campaign represented by the foreground data package; no service life is assigned |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `bulk_milled_rice` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -90,7 +92,6 @@ Product and gate — The functional unit is realized by exactly 1 kg of the Tian
 | `parboiling` | Parboiling and redrying | conditional | Include when the declared product is produced from paddy parboiled at the foreground facility | Foreground route-specific treatment | kg parboiled paddy transferred to milling |
 | `milling_separation` | Dehusking, whitening or polishing, and separation | required | Always included for semi-milled or wholly milled rice | Foreground core production | kg conforming bulk milled rice |
 | `packaging` | Product packaging for dispatch | conditional | Include when packaging is part of the declared mill-gate delivery state | Foreground finishing | kg packaged reference product |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Paddy receipt, cleaning, and conditioning (`paddy_receiving_conditioning`)
 
@@ -416,9 +417,13 @@ Source basis — per 1 kg conforming bulk milled rice output.
 
 This is the quantitative reference output before optional packaging. Record net mass, moisture, milling degree, and broken-kernel fraction.
 
+Measurement basis — exactly 1 kg after normalization of the measured conforming output.
+
+Bulk rice uses `bulk_milled_rice`. For rice released after packaging use `packaged_milled_rice` on the same net rice basis, retaining the specified broken-kernel fraction. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Rice, semi- or wholly milled `4125cc1c-d304-48b4-a701-f40a581df3c3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg after normalization of the measured conforming output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -640,44 +645,6 @@ Record packaging scrap, damaged packs, and rejected product-packaging combinatio
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Rice, semi- or wholly milled `4125cc1c-d304-48b4-a701-f40a581df3c3`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Rice, semi- or wholly milled `4125cc1c-d304-48b4-a701-f40a581df3c3`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

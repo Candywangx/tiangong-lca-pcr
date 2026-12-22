@@ -37,7 +37,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 产品净重，不含包装 |
 | How well | 在生产设施达到可发运状态；申报冷冻状态、切制形式、带皮状态及未烹制、水煮或蒸制路线；排除制泥、油炸、切片制脆片、油脂预煮和配方加工的马铃薯产品 |
 | How long or cycle | 一个生产批次，直至申报的工厂冻藏期结束 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `dispatch_ready_product_output` |
+
+按链接行说明的路线条件选取唯一实际产出。参考数量仅适用于所选产出。
 
 | 字段 | 值 |
 | --- | --- |
@@ -50,7 +52,7 @@ sync_with: pcr.en-US.md
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
 
-产品及交付条件　rf_frozen_potatoes_at_plant
+产品及交付条件　按声明储存期结束后的 `dispatch_ready_product_output` 申报。用储存前的 `frozen_potatoes_output` 核对发运净质量和有记录的损耗。
 
 计量口径　1 kg 净重冷冻马铃薯产品
 
@@ -96,7 +98,6 @@ sync_with: pcr.en-US.md
 | `freezing_packaging` | 冻结与包装 | `required` | 始终纳入 | 前景冻结与包装 | 1 kg 净重冷冻马铃薯产品 |
 | `frozen_storage` | 工厂冻藏 | `required` | 对工厂门所代表的储存时长纳入 | 前景储存 | 1 kg 净重冷冻马铃薯产品及其申报储存时长 |
 | `outbound_distribution` | 冷藏出厂配送 | `excluded_by_default` | 仅当申报研究扩展到生产设施门外时纳入 | 下游配送 | 扩展范围下的吨公里及储存时间 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：接收、分选、清洗、去皮和切制（`receiving_preparation`）
 
@@ -488,7 +489,7 @@ sync_with: pcr.en-US.md
 
 ###### 冷冻马铃薯参考产品（`frozen_potatoes_output`）
 
-这是定量参考产出。记录冻结后的产品净重，不包含包装质量。
+这是入库前的冻结工序产出。记录冻结后的产品净重，不包含包装质量。
 
 - 选定流：Potatoes, frozen / 冷冻土豆 `cca3d996-be28-4f23-915d-6432bd1bdac3`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -621,9 +622,13 @@ sync_with: pcr.en-US.md
 
 记录经过所代表储存期后，在申报工厂门点位的合格冷冻马铃薯产品净重。
 
+计量依据　固定参考产出 1 kg 净重可发运冷冻马铃薯产品。
+
+按声明储存期结束后的 `dispatch_ready_product_output` 申报。用储存前的 `frozen_potatoes_output` 核对发运净质量和有记录的损耗。放行产品只计一次。
+
 - 选定流：Potatoes, frozen / 冷冻土豆 `cca3d996-be28-4f23-915d-6432bd1bdac3`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定参考产出 1 kg 净重可发运冷冻马铃薯产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
 - 归一化基准：每 1 kg 参考流
@@ -683,44 +688,6 @@ sync_with: pcr.en-US.md
   - 基准：申报储存时长内每 1 kg 净重冷冻马铃薯参考产品排放的制冷剂
   - 基准类型：储存时长（`storage_duration`）
   - 证据类型：推理估算（`reasoned_estimate`）
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：Potatoes, frozen / 冷冻土豆 `cca3d996-be28-4f23-915d-6432bd1bdac3`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：Potatoes, frozen / 冷冻土豆 `cca3d996-be28-4f23-915d-6432bd1bdac3`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

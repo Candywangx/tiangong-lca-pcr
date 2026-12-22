@@ -37,7 +37,9 @@ sync_with: pcr.en-US.md
 | How much | 按声明的实测质量或商业质量基准计 1 kg 交付产品 |
 | How well | 符合声明的路线、棉纤维类型/来源、形态、水分或回潮约定、批次规格及适用质量属性 |
 | How long or cycle | 场址门口的一个生产批次；不适用使用寿命 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `carded_cotton_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -101,7 +103,6 @@ sync_with: pcr.en-US.md
 | `carding_drawing` | 梳棉及路线所需并条 | required | 梳棉始终适用；交付状态或精梳准备需要时并条 | 分离并平行纤维；形成普梳输出或精梳中间品 | 普梳棉输出/中间品 kg |
 | `combing_preparation` | 成卷/条准备、精梳及精梳后并条 | conditional | 仅 `route=combed` 纳入 | 去除短纤和棉结、平行长纤并形成精梳棉 | 精梳棉输出 kg |
 | `site_services_packaging` | 可归属场址服务、除尘、检验和包装 | required | 包装材料按实际交付形态逐种条件纳入；调湿、场内燃料或制冷剂仅实际使用时按原子流新增 | 提供公用工程、捕集粉尘、检验并准备可售输出 | 1 kg 交付参考产品 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：原料接收与调湿（`receiving_conditioning`）
 
@@ -642,6 +643,10 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每梳棉批次及每 1 kg 声明路线最终产品。
 
+计量依据　实测合格普梳输出；仅作为交付产品时最终参考量固定为 1 kg。
+
+仅交付普梳棉时取 `carded_cotton_output`。交付精梳棉时取最后并条或调质后的 `combed_cotton_output`，并核算去除的短纤维。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 流名称：Cotton, carded or combed
 - 方向：输出（`outputs`）
 - 流类型：产品（`product`）
@@ -655,7 +660,7 @@ sync_with: pcr.en-US.md
 - 来源 id 或状态：`un-cpc-3-2025`; `osha-1910-262-textiles`; confirmed UUID `93976740-418a-40e3-8901-dbc34f0acdc6`
 - 选定流：精梳或粗梳的皮棉 `93976740-418a-40e3-8901-dbc34f0acdc6`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：实测合格普梳输出；仅作为交付产品时最终参考量固定为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -1391,44 +1396,6 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_auxiliary_packaging`
 - 来源：`eu-pef-2021-2279`
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：精梳或粗梳的皮棉 `93976740-418a-40e3-8901-dbc34f0acdc6`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：精梳或粗梳的皮棉 `93976740-418a-40e3-8901-dbc34f0acdc6`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

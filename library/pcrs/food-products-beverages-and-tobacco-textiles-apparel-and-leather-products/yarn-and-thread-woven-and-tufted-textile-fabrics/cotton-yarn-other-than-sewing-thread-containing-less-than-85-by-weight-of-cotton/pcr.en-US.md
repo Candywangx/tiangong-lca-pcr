@@ -35,7 +35,9 @@ The PCR does not cover cotton yarn containing 85% or more cotton by mass, cotton
 | How much | 1 kg net saleable yarn at the manufacturing gate |
 | How well | Cotton content is greater than 0% and less than 85% by mass; the yarn meets the declared blend composition, yarn count, twist, strength or quality grade, colour state, moisture convention, spinning technology, and package specification |
 | How long or cycle | One delivery of intermediate yarn at the factory gate; no use-duration function applies |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_yarn_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -90,7 +92,6 @@ Product and gate — The reference flow is the net mass of conforming saleable y
 | `carding_drawing_preparation` | Carding, drawing, and spinning preparation | required | Always | Align and equalize fibres; include combing and roving when used | kg sliver or roving transferred |
 | `spinning_winding_packaging` | Spinning, twisting, winding, quality control, and packaging | required | Always | Form and package conforming saleable yarn | 1 kg net conforming yarn |
 | `onsite_wet_processing` | On-site fibre or yarn wet processing | conditional | Include when bleaching, dyeing, washing, scouring, or another wet treatment is performed before sale | Apply and remove treatment chemicals and manage water, energy, and effluent | kg treated yarn output |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Fibre receipt, opening, cleaning, and blending (`fibre_opening_blending`)
 
@@ -514,9 +515,13 @@ Record cones, tubes, cartons, films, straps, pallets, and labels by material and
 
 The output is the net reference product after rejection of off-specification yarn and exclusion of packaging mass.
 
+Measurement basis — fixed reference amount of 1 kg net conforming yarn.
+
+Use `reference_yarn_output` when the wound yarn is the released product, including when only the fibre was wet-treated. If yarn wet processing is the final stage, use `treated_yarn_output` on the declared moisture basis. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Cotton yarn (other than sewing thread), containing less than 85% by weight of cotton `c18d2185-7f88-431e-8bfe-8180bb29e192`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1 kg net conforming yarn
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -708,44 +713,6 @@ Source basis — per kg treated yarn output.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wet_processing`
 - Sources: `eu-jrc-textiles-bref-2023`
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

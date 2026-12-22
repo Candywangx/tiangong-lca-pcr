@@ -35,7 +35,9 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg |
 | How well | 产品不是种用高粱或甜高粱；声明水分含量、杂质或等级，以及纳入的调理活动 |
 | How long or cycle | 一个已声明作物周期；当轮作对投入、产量、残余物或土壤排放有重大影响时，数据期必须覆盖完整轮作周期 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `farm_gate_sorghum` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -91,7 +93,6 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | `field_cultivation` | 高粱田间种植与收获 | `required` |  | 前景作物建植、管理、收获和受管理土壤排放核算 | 实测田块和作物周期记录，归一化到进入最后一个纳入过程的质量 |
 | `on_farm_postharvest` | 农场内清理、干燥、处理与储存 | `conditional` | 任何作业发生于所声明农场门参考节点之前，或改变产品水分、质量、清洁度或损失时纳入 | 交付前的前景调理和储存 | 实测投入产出与能源平衡，归一化到 1,000 kg 最终参考产品 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1000 kg |
 
 ### 过程：高粱田间种植与收获（`field_cultivation`）
 
@@ -389,9 +390,13 @@ sync_with: pcr.en-US.md
 
 原始记录基准　1,000 kg 最终参考产品。
 
+计量依据　所声明参考水分以及清洁度或等级下恰好 1,000 kg 净输出。
+
+包含收后处理时取 `farm_gate_sorghum`。边界止于收获时按声明水分基准取 `harvested_sorghum`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：高粱，其他 `ff8b6c96-9f97-4952-8832-abfbc4295b65`
 - 流属性/单位：Mass / kg
-- 数量规则：所声明参考水分以及清洁度或等级下恰好 1,000 kg 净输出
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1000 kg 参考流
@@ -441,44 +446,6 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_postharvest_balance`
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：高粱，其他 `ff8b6c96-9f97-4952-8832-abfbc4295b65`
-- 流属性/单位：质量 / kg
-- 数量规则：1000 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1000 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：高粱，其他 `ff8b6c96-9f97-4952-8832-abfbc4295b65`
-- 流属性/单位：质量 / kg
-- 数量规则：1000 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1000 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

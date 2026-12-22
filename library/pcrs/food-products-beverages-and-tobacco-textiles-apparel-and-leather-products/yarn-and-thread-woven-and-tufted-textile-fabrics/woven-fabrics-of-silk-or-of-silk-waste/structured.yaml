@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg"
   how_well: "Saleable output meeting the declared yarn composition, weave, areal mass, width, finish, quality grade, and moisture condition"
   how_long_or_cycle: "One production batch or reporting-period output at the plant gate; no use-stage duration is represented"
-  reference_flow_link: "declared_gate_output"
+  reference_flow_link: "woven_silk_fabric_output"
 system_boundary:
   rules:
     - rule_id: boundary_gate_to_gate
@@ -115,12 +115,6 @@ process_map:
     inclusion_condition: "Include only operations performed within the reporting site or explicitly claimed product system"
     role: "Foreground wet processing"
     quantitative_reference: "kg saleable finished woven silk fabric leaving this process"
-  - id: gate_accounting
-    name: "Net output at the declared gate"
-    inclusion: "required"
-    inclusion_condition: "Only the declared route and gate"
-    role: "Accounting only"
-    quantitative_reference: "1 kg"
 process_inventory:
   - id: warp_weave
     label: "Warping, conditional sizing, and weaving"
@@ -265,9 +259,9 @@ process_inventory:
           flow_ref:
             uuid: "f7cf0661-025b-47cc-b5e2-d44b43e07e6b"
           property_unit: "Mass / kg"
-          description: "Record the measured saleable fabric output when warp_weave is the last foreground process. When integrated wet processing follows, treat this flow as an internal transfer and use finished_woven_silk_fabric_output as the reference-flow link."
+          description: "Record the measured saleable fabric output when warp_weave is the last foreground process. When integrated wet processing follows, treat this flow as an internal transfer and use finished_woven_silk_fabric_output as the reference-flow link. Measurement basis — measured conditioned mass accepted as saleable output after inspection. Use woven_silk_fabric_output for fabric released after weaving and finished_woven_silk_fabric_output for fabric released after the included wet processing. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
           amount:
-            expression: "measured conditioned mass accepted as saleable output after inspection"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
@@ -441,58 +435,6 @@ process_inventory:
               source_ids:
                 - eu-textiles-bat-2022
             ranges: []
-      elementary:
-        []
-  - id: gate_accounting
-    label: "Net output at the declared gate"
-    inputs:
-      product:
-        - row_id: declared_gate_transfer
-          role: "Transfer from the last included stage"
-          name: "Woven fabrics of silk or of silk waste"
-          flow_type: "product"
-          flow_ref:
-            uuid: "f7cf0661-025b-47cc-b5e2-d44b43e07e6b"
-          property_unit: "Mass / kg"
-          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: declared_gate_output
-          role: "Declared reference output"
-          name: "Woven fabrics of silk or of silk waste"
-          flow_type: "product"
-          flow_ref:
-            uuid: "f7cf0661-025b-47cc-b5e2-d44b43e07e6b"
-          property_unit: "Mass / kg"
-          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
       elementary:
         []
 allocation_rules:
@@ -750,19 +692,19 @@ data_sources:
     used_for: "LCI consistency, allocation, reporting, and interpretation framework"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:72be561fc5b47ff6548d5f9bd7d0771263d6c838f4a9ba49097cf8b800fb2e35"
+  source_sha256: "sha256:c3026b43a8601da9179761b59809111ef18b99142501672a4cdc2d6aa4e05f9a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5196"
+    - unit_id: "normative_5367"
       family: "system_boundary"
       span:
         start:
-          offset: 5196
-          line: 60
+          offset: 5367
+          line: 62
           column: 1
         end:
-          offset: 7547
-          line: 80
+          offset: 7718
+          line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Silk filament yarn and/or yarn spun from silk waste received at the reporting mill gate, with supplier, yarn state, composition, moisture condition, and upstream dataset reference declared |\n| starting_condition_role | Upstream product input to foreground fabric production |\n| product_classification_scope | Woven silk fabrics covered by CPC 3.0 code 26510; the classification reference does not replace the semantic product and finish-state declaration |\n| recursive_input_rule | A purchased woven silk fabric entering on-site wet processing shall reference a separate upstream dataset. An internally woven fabric is an internal transfer and shall not be counted again as a purchased input. |\n| upstream_dataset_requirement | Supplier- or region-specific silk yarn data are preferred. Generic upstream data shall disclose geography, technology, time, yarn origin, and whether silk waste is included. |\n| disclosure | Declare the plant gate, integrated or purchased starting material, yarn shares, sizing status, wet-processing operations, treatment of internal transfers, and all excluded life-cycle stages. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_gate_to_gate` | foreground_fabric_production | Include material and energy exchanges from yarn receipt through the declared saleable fabric at the plant gate; include wet processing only when it is performed within the reporting site or claimed product system. | `jrc-textiles-bref-2023` |\n| `boundary_route_disclosure` | process_route | Distinguish warping, sizing, weaving, silk pretreatment, dyeing, printing, and finishing; do not infer an unreported wet process from the product name. | `jrc-textiles-bref-2023`; `eu-textiles-bat-2022` |\n| `boundary_atomic_chemicals` | chemicals_and_auxiliaries | Record every chemical product actually consumed as its own product-flow exchange with identity and amount; a chemicals total or formulation family is not an exchange. | `eu-textiles-bat-2022` |\n| `boundary_waste_and_emissions` | outputs | Record each waste, wastewater, recovered material, and direct emission separately at the point it crosses the foreground boundary; do not net recovery against consumption. | `eu-textiles-bat-2022` |\n\n"
       headings:
@@ -781,12 +723,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5196
-              line: 60
+              offset: 5367
+              line: 62
               column: 1
             end:
-              offset: 5217
-              line: 60
+              offset: 5388
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -801,16 +743,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21501"
+    - unit_id: "normative_20489"
       family: "allocation"
       span:
         start:
-          offset: 21501
-          line: 384
+          offset: 20489
+          line: 351
           column: 1
         end:
-          offset: 22746
-          line: 393
+          offset: 21734
+          line: 360
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | foreground_processes | Avoid allocation by separately metering warping/weaving and wet-processing operations and by treating integrated intermediate fabric as an internal transfer. | `iso-14044-2006` |\n| `allocation_shared_utilities` | shared_site_utilities | Allocate a shared meter only with a documented causal parameter such as measured operating time and demand, steam enthalpy and mass, or metered water use; disclose the parameter and reconciliation. | `iso-14044-2006`; `eu-textiles-bat-2022` |\n| `allocation_recovered_material` | recovered_silk_and_sizing_material | Report recovered silk, sizing material, and other recovered outputs separately. Do not subtract them from gross inputs or assign an avoided burden unless the downstream study declares and justifies that allocation method. | `iso-14044-2006`; `eu-textiles-bat-2022` |\n| `allocation_unavoidable` | residual_multioutput_process | If subdivision or a physical causal relation is not practicable, disclose the selected allocation basis, affected flows, and sensitivity; this PCR supplies no default economic factor. | `iso-14044-2006` |\n\n"
       headings:
@@ -829,12 +771,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21501
-              line: 384
+              offset: 20489
+              line: 351
               column: 1
             end:
-              offset: 21541
-              line: 384
+              offset: 20529
+              line: 351
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -849,16 +791,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31360"
+    - unit_id: "normative_30348"
       family: "validation"
       span:
         start:
-          offset: 31360
-          line: 431
+          offset: 30348
+          line: 398
           column: 1
         end:
-          offset: 33193
-          line: 443
+          offset: 32181
+          line: 410
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference_flow | The reference product UUID, CPC 26510 identity, Mass property, Units of mass group, kg unit, and all required qualifiers shall be present and mutually consistent. | `unsd-cpc-3-0` |\n| `validate_bilingual_inventory` | bilingual_markdown | English and Chinese process ids, directions, flow types, row ids, row order, selected UUIDs, controlled tokens, and rule-id order shall match exactly. |  |\n| `validate_route_completeness` | foreground_processes | `warp_weave` is mandatory. Include `wet_processing` only when performed or claimed, and then include its water, electricity, steam when used, each actual chemical, wastewater, waste, and direct-emission exchange separately. | `jrc-textiles-bref-2023`; `eu-textiles-bat-2022` |\n| `validate_atomic_flows` | process_inventory | Reject any card whose selected flow is a collection, selector, combined utility, combined chemical, combined waste, or unresolved placeholder rather than one atomic exchange. |  |\n| `validate_internal_transfer` | integrated_route | The woven-fabric transfer between `warp_weave` and `wet_processing` shall be internal and counted once; a purchased fabric input shall carry a separate upstream dataset. | `iso-14044-2006` |\n| `validate_mass_and_utility_reconciliation` | reporting_period | Reconcile material mass, electricity, water, steam, chemical issues, waste, and wastewater to the same production period and explain residuals or shared-meter allocations. | `eu-textiles-bat-2022` |\n| `validate_no_unlabelled_estimates` | amounts | Reject AI-generated or undocumented numerical ranges. Amounts shall come from foreground records, explicit calculations from those records, or cited external evidence. |  |\n\n"
       headings:
@@ -877,12 +819,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31360
-              line: 431
+              offset: 30348
+              line: 398
               column: 1
             end:
-              offset: 31382
-              line: 431
+              offset: 30370
+              line: 398
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -901,246 +843,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_gate_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5196"
+      unit_id: "normative_5367"
       source_span:
         start:
-          offset: 6493
-          line: 75
+          offset: 6664
+          line: 77
           column: 1
         end:
-          offset: 6794
-          line: 75
+          offset: 6965
+          line: 77
           column: 302
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_5196"
+      unit_id: "normative_5367"
       source_span:
         start:
-          offset: 6795
-          line: 76
+          offset: 6966
+          line: 78
           column: 1
         end:
-          offset: 7047
-          line: 76
+          offset: 7218
+          line: 78
           column: 253
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_atomic_chemicals"
       identity_kind: "explicit"
-      unit_id: "normative_5196"
+      unit_id: "normative_5367"
       source_span:
         start:
-          offset: 7048
-          line: 77
+          offset: 7219
+          line: 79
           column: 1
         end:
-          offset: 7301
-          line: 77
+          offset: 7472
+          line: 79
           column: 254
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_waste_and_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_5196"
+      unit_id: "normative_5367"
       source_span:
         start:
-          offset: 7302
-          line: 78
+          offset: 7473
+          line: 80
           column: 1
         end:
-          offset: 7545
-          line: 78
+          offset: 7716
+          line: 80
           column: 244
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_21501"
+      unit_id: "normative_20489"
       source_span:
         start:
-          offset: 21614
-          line: 388
+          offset: 20602
+          line: 355
           column: 1
         end:
-          offset: 21838
-          line: 388
+          offset: 20826
+          line: 355
           column: 225
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_21501"
+      unit_id: "normative_20489"
       source_span:
         start:
-          offset: 21839
-          line: 389
+          offset: 20827
+          line: 356
           column: 1
         end:
-          offset: 22139
-          line: 389
+          offset: 21127
+          line: 356
           column: 301
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recovered_material"
       identity_kind: "explicit"
-      unit_id: "normative_21501"
+      unit_id: "normative_20489"
       source_span:
         start:
-          offset: 22140
-          line: 390
+          offset: 21128
+          line: 357
           column: 1
         end:
-          offset: 22479
-          line: 390
+          offset: 21467
+          line: 357
           column: 340
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_unavoidable"
       identity_kind: "explicit"
-      unit_id: "normative_21501"
+      unit_id: "normative_20489"
       source_span:
         start:
-          offset: 22480
-          line: 391
+          offset: 21468
+          line: 358
           column: 1
         end:
-          offset: 22744
-          line: 391
+          offset: 21732
+          line: 358
           column: 265
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_31360"
+      unit_id: "normative_30348"
       source_span:
         start:
-          offset: 31455
-          line: 435
+          offset: 30443
+          line: 402
           column: 1
         end:
-          offset: 31687
-          line: 435
+          offset: 30675
+          line: 402
           column: 233
     - pointer: "/validation_rules/1"
       rule_id: "validate_bilingual_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_31360"
+      unit_id: "normative_30348"
       source_span:
         start:
-          offset: 31688
-          line: 436
+          offset: 30676
+          line: 403
           column: 1
         end:
-          offset: 31899
-          line: 436
+          offset: 30887
+          line: 403
           column: 212
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_31360"
+      unit_id: "normative_30348"
       source_span:
         start:
-          offset: 31900
-          line: 437
+          offset: 30888
+          line: 404
           column: 1
         end:
-          offset: 32233
-          line: 437
+          offset: 31221
+          line: 404
           column: 334
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_31360"
+      unit_id: "normative_30348"
       source_span:
         start:
-          offset: 32234
-          line: 438
+          offset: 31222
+          line: 405
           column: 1
         end:
-          offset: 32461
-          line: 438
+          offset: 31449
+          line: 405
           column: 228
     - pointer: "/validation_rules/4"
       rule_id: "validate_internal_transfer"
       identity_kind: "explicit"
-      unit_id: "normative_31360"
+      unit_id: "normative_30348"
       source_span:
         start:
-          offset: 32462
-          line: 439
+          offset: 31450
+          line: 406
           column: 1
         end:
-          offset: 32704
-          line: 439
+          offset: 31692
+          line: 406
           column: 243
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_and_utility_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_31360"
+      unit_id: "normative_30348"
       source_span:
         start:
-          offset: 32705
-          line: 440
+          offset: 31693
+          line: 407
           column: 1
         end:
-          offset: 32969
-          line: 440
+          offset: 31957
+          line: 407
           column: 265
     - pointer: "/validation_rules/6"
       rule_id: "validate_no_unlabelled_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_31360"
+      unit_id: "normative_30348"
       source_span:
         start:
-          offset: 32970
-          line: 441
+          offset: 31958
+          line: 408
           column: 1
         end:
-          offset: 33191
-          line: 441
+          offset: 32179
+          line: 408
           column: 222
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5196"
+      unit_id: "normative_5367"
       source_span:
         start:
-          offset: 5196
-          line: 60
+          offset: 5367
+          line: 62
           column: 1
         end:
-          offset: 5217
-          line: 60
+          offset: 5388
+          line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5196"
+      unit_id: "normative_5367"
       source_span:
         start:
-          offset: 5245
-          line: 64
+          offset: 5416
+          line: 66
           column: 1
         end:
-          offset: 6420
-          line: 71
+          offset: 6591
+          line: 73
           column: 208
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21501"
+      unit_id: "normative_20489"
       source_span:
         start:
-          offset: 21501
-          line: 384
+          offset: 20489
+          line: 351
           column: 1
         end:
-          offset: 21541
-          line: 384
+          offset: 20529
+          line: 351
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31360"
+      unit_id: "normative_30348"
       source_span:
         start:
-          offset: 31360
-          line: 431
+          offset: 30348
+          line: 398
           column: 1
         end:
-          offset: 31382
-          line: 431
+          offset: 30370
+          line: 398
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1149,5 +1091,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:72be561fc5b47ff6548d5f9bd7d0771263d6c838f4a9ba49097cf8b800fb2e35"
-  generated_content_sha256: "sha256:bc7cd8df1fc30272443489968416db42bae9bc15fc00842607716ad54114c680"
+    sha256: "sha256:c3026b43a8601da9179761b59809111ef18b99142501672a4cdc2d6aa4e05f9a"
+  generated_content_sha256: "sha256:a511487940e12d7747d270db71b0caa374ae6e3eb452686983ab1083336e11a3"

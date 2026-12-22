@@ -37,7 +37,9 @@ This candidate PCR is intended to produce auditable foreground data. It does not
 | How much | 1 kg of delivered product on the declared measured or commercial mass basis |
 | How well | conforms to the declared route, cotton fibre type/origin, presentation, moisture or regain convention, lot specification, and applicable quality attributes |
 | How long or cycle | one production lot at the facility gate; no service-life duration applies |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `carded_cotton_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -101,7 +103,6 @@ Product and gate — the reference product is the final saleable carded or combe
 | `carding_drawing` | Carding and route-required drawing | required | Carding always applies; drawing applies when performed for the declared delivery or combing-preparation state | separate and align fibres; produce carded output or combing intermediate | kg carded cotton output/intermediate |
 | `combing_preparation` | Lap/sliver preparation, combing, and post-combing drawing | conditional | Include only when `route=combed` | remove short fibres and neps, parallel long fibres, and produce combed cotton | kg combed cotton output |
 | `site_services_packaging` | Attributable site services, dust control, inspection, and packaging | required | Packaging material is conditional on delivered form; humidification, compressed air, and onsite fuel are included when used | provide utilities, capture dust, inspect, and prepare saleable output | 1 kg delivered reference product |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Feedstock receiving and conditioning (`receiving_conditioning`)
 
@@ -659,6 +660,10 @@ For `route=carded`, this is the saleable reference product when no later deliver
 
 Source basis — per carding lot and per 1 kg final product of the declared route.
 
+Measurement basis — measured good carded output; final reference amount is fixed to 1 kg only when this is the delivered product.
+
+Use `carded_cotton_output` only for saleable carded cotton. For combed cotton use `combed_cotton_output` after final drawing or conditioning and account for removed short fibres. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Flow name: Cotton, carded or combed
 - Direction: Outputs (`outputs`)
 - Flow type: Product (`product`)
@@ -672,7 +677,7 @@ Source basis — per carding lot and per 1 kg final product of the declared rout
 - Source id or status: `un-cpc-3-2025`; `osha-1910-262-textiles`; confirmed UUID `93976740-418a-40e3-8901-dbc34f0acdc6`
 - Selected flow: Cotton, carded or combed `93976740-418a-40e3-8901-dbc34f0acdc6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured good carded output; final reference amount is fixed to 1 kg only when this is the delivered product
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -1416,44 +1421,6 @@ Report discarded steel bale straps/ties separately by actual recycling or treatm
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_auxiliary_packaging`
 - Sources: `eu-pef-2021-2279`
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Cotton, carded or combed `93976740-418a-40e3-8901-dbc34f0acdc6`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Cotton, carded or combed `93976740-418a-40e3-8901-dbc34f0acdc6`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

@@ -36,7 +36,11 @@ The two families shall not be combined in one foreground process system and shal
 | How much | 1 kg net product, excluding packaging |
 | How well | Meets the declared formulation, physical state, soluble-solids or moisture specification, food-safety release criteria, and market specification |
 | How long or cycle | One completed manufacturing batch or campaign normalized to 1 kg released product |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `packaged_maple_syrup` |
+
+Use `packaged_maple_syrup` only for family B syrup. Select `packaged_maple_sugar` for family B solid sugar or `packaged_formulated_sugar` for family A. Exclude packaging from net released mass.
+
+Keep the flow identity of the selected output.
 
 | Field | Value |
 | --- | --- |
@@ -93,7 +97,6 @@ Product and gate — Net mass of the single released product after final quality
 | `onsite_heat_generation` | On-site stationary heat or steam generation | conditional | Include when any selected-route operation combusts fuel on site. | Support-energy production and direct emissions | MJ useful heat or kg steam delivered |
 | `equipment_cleaning` | Equipment cleaning and sanitation | required | Include cleaning attributable to the selected route and reporting period. | Shared foreground support process | kg released selected-route product |
 | `packaging` | Route-specific final packaging | required | Include only packaging used for the single declared product. | Final foreground packaging and release | 1 kg net released product |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Family A formulation, mixing/coating, and conditional drying (`route_a_formulation`)
 
@@ -1203,9 +1206,13 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Measurement basis — measured net released product; applicable only to Family B syrup.
+
+Use `packaged_maple_syrup` for family B syrup, `packaged_maple_sugar` for family B solid sugar and `packaged_formulated_sugar` for family A. Measure only the released net contents. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+
 - Selected flow: Maple syrup
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net released product; applicable only to Family B syrup
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -1400,44 +1407,6 @@ This card records the named atomic exchange for the stated route condition.
 - Collection protocol: `cp_waste_and_release`
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

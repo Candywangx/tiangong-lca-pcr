@@ -37,7 +37,9 @@ sync_with: pcr.en-US.md
 | How much | 制造商最后物流平台处 1 kg 成品便携式计算机设备净质量，不含配送包装和消费者包装 |
 | How well | 完整、功能正常、经测试且可投放市场的不超过 10 kg 的设备；仅零部件、裸板和非便携式代理均不合格 |
 | How long or cycle | 一个申报的参考使用寿命和使用剖面；必须说明 RSL、各功耗模式年小时数、市场电力组合、维护和报废情景 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `finished_portable_computer` |
+
+按链接行说明的路线条件选取唯一实际产出。参考数量仅适用于所选产出。
 
 | 字段 | 值 |
 | --- | --- |
@@ -97,7 +99,6 @@ sync_with: pcr.en-US.md
 | `packaging_distribution` | 包装和配送 | required | 始终 | 包装生产及向申报市场的交付 | 每 1 kg 已交付成品设备净质量 |
 | `use_maintenance` | 使用、维护、维修和更换 | required | 始终；仅在有明确情景证据时，维修、再使用和翻新子活动可为零 | 运行电耗和使用寿命情景 | 每个申报 RSL 和使用剖面，归一化至 1 kg 设备 |
 | `end_of_life` | 收集和生命末期处理 | required | 始终 | WEEE 运输、去污染、拆解、回收和处置 | 每 1 kg 进入申报报废情景的设备 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：材料和零部件供应（`component_supply`）
 
@@ -248,9 +249,13 @@ sync_with: pcr.en-US.md
 
 这是唯一参考产品输出。它是完整、经测试且可投放市场的便携式计算机；除非数据集明确声明型号特定范围，否则不得用单一型号代理整个类别。
 
+计量依据　装配不合格品之后 1 kg 合格成品设备净质量。
+
+完整设备通过测试后取 `finished_portable_computer`。配送时以 `delivered_portable_computer` 跟踪同一设备，保留后续使用和寿命终止阶段。放行产品只计一次。
+
 - 选定流：重量不超过 10 千克的便携式自动数据处理机，如笔记本电脑、笔记本和次级笔记本电脑 `c4cb6070-944d-41be-a231-a0a2b9477174`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：装配不合格品之后 1 kg 合格成品设备净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
 - 归一化基准：每 1 kg 参考流
@@ -568,44 +573,6 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_end_of_life_scenario`
 - 来源：`eu-weee-2012-19`
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：重量不超过 10 kg 的便携式自动数据处理机，如膝上型电脑、笔记本电脑和超便携笔记本电脑 `c4cb6070-944d-41be-a231-a0a2b9477174`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：重量不超过 10 kg 的便携式自动数据处理机，如膝上型电脑、笔记本电脑和超便携笔记本电脑 `c4cb6070-944d-41be-a231-a0a2b9477174`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of qualifying product on the declared reference mass basis"
   how_well: "Meets the declared product specification and applicable food-safety acceptance criteria; taxon and route are identified"
   how_long_or_cycle: "One production lot released at the factory gate; storage duration is declared when storage is included"
-  reference_flow_link: "declared_gate_output"
+  reference_flow_link: "frozen_product"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -122,12 +122,6 @@ process_map:
     inclusion_condition: "Selected only when the declared route family is salted or in brine; declare dry-salt or brine technique"
     role: "Mutually exclusive finishing route"
     quantitative_reference: "kg qualifying product on declared net or drained basis"
-  - id: gate_accounting
-    name: "Net output at the declared gate"
-    inclusion: "required"
-    inclusion_condition: "Only the declared route and gate"
-    role: "Accounting only"
-    quantitative_reference: "1 kg"
 process_inventory:
   - id: prepare_molluscs
     label: "Receive and prepare molluscs"
@@ -405,9 +399,9 @@ process_inventory:
           flow_ref:
             uuid: "f8506281-c8fe-4960-b1eb-331d5d75811f"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Report the measured conforming output net of packaging and glaze and normalize it to the reference flow."
+          description: "Report the measured conforming output net of packaging and glaze and normalize it to the reference flow. Measurement basis — 1 kg qualifying product on the declared glaze-excluded net mass basis. Use frozen_product for frozen cephalopods, smoke_dry_product for smoked or dried product and salt_brine_product for salted or brined product. Apply the route-specific mass adjustments. Apply the stated quantity only to the matching released product. Leave other product variants inactive."
           amount:
-            expression: "1 kg qualifying product on the declared glaze-excluded net mass basis"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
@@ -741,58 +735,6 @@ process_inventory:
                 source_ids: []
       elementary:
         []
-  - id: gate_accounting
-    label: "Net output at the declared gate"
-    inputs:
-      product:
-        - row_id: declared_gate_transfer
-          role: "Transfer from the last included stage"
-          name: "Cephalopod"
-          flow_type: "product"
-          flow_ref:
-            uuid: "f8506281-c8fe-4960-b1eb-331d5d75811f"
-          property_unit: "Mass / kg"
-          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: declared_gate_output
-          role: "Declared reference output"
-          name: "Cephalopod"
-          flow_type: "product"
-          flow_ref:
-            uuid: "f8506281-c8fe-4960-b1eb-331d5d75811f"
-          property_unit: "Mass / kg"
-          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
 allocation_rules:
   - rule_id: allocation_rule_1
     applies_to: "foreground_burden_allocation"
@@ -995,19 +937,19 @@ data_sources:
     used_for: "Reference-unit normalization, boundary completeness, allocation hierarchy, representativeness, data quality, and reporting rules; no product-specific inventory default amounts"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ba6afbbaa63f363d7afb890ddbbf5f8bafba51a87ceb3c3a2c746a9e9da4251d"
+  source_sha256: "sha256:50f4ef9e4ae404354a7e5d9fcc64f10e3d72ec55f42c17e3fcd8b4a78b4eb8a7"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6439"
+    - unit_id: "normative_6600"
       family: "system_boundary"
       span:
         start:
-          offset: 6439
-          line: 64
+          offset: 6600
+          line: 66
           column: 1
         end:
-          offset: 9316
-          line: 85
+          offset: 9477
+          line: 87
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground begins when edible molluscs and ancillary materials are accepted at the processing facility and ends when the conforming preserved product is packaged and released at the factory gate. Include actual cleaning, evisceration or shell removal when performed, grading, route-specific preservation, cold or ambient holding attributable to the lot, packaging, direct water and energy use, food rejects, wastewater or spent brine, refrigerant leakage when applicable, and other direct emissions that cross the foreground boundary.\n\nPurchased raw molluscs, ingredients, utilities, refrigerants, and packaging require linked upstream datasets. Excluded capital goods or minor inputs may be omitted only under the applicable study rules and must be disclosed; the PCR sets no unsupported numeric cut-off. Transport within the declared foreground and transport separately purchased for the lot must not be double counted.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Edible received molluscs at the processing-facility gate, with taxon, prior preservation state, supplier or source, temperature where relevant, and received mass declared |\n| starting_condition_role | Foreground processing input; capture/aquaculture and earlier handling are upstream |\n| product_classification_scope | CPC 3.0 subclass 21268 for the qualifying finished product; the Cephalopod UUID is a narrower representative |\n| recursive_input_rule | A purchased input already in this PCR category is recorded once as an upstream product dataset with its state and mass basis; do not recursively reproduce its earlier preservation route in the foreground |\n| upstream_dataset_requirement | Link representative datasets for received molluscs and all material purchased inputs, energy, packaging, refrigerants, and inbound transport included in the study scope |\n| disclosure | Declare starting state, selected route, route exclusions, storage, packaging, mass-basis adjustments, non-food outputs, omitted flows, and upstream data substitutions |\n\n- `boundary_route_exclusivity`: Include `prepare_molluscs` and exactly one finishing route family: `freeze_product`, `smoke_or_dry_product`, or `salt_or_brine_product`. A combined commercial product must be assigned to the route that defines its declared market state and must disclose any additional unit operations without activating a second reference-product route.\n- `boundary_non_food`: Material not accepted as edible product must remain a waste or explicitly identified non-food co-product. It must not be counted in the reference flow or silently modelled as food.\n- `boundary_completeness`: Include all material, energy, water, direct-emission, waste, and treatment flows that materially cross the declared foreground; disclose any rule-based exclusions and the rule applied.\n\n"
       headings:
@@ -1026,12 +968,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6439
-              line: 64
+              offset: 6600
+              line: 66
               column: 1
             end:
-              offset: 6460
-              line: 64
+              offset: 6621
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1046,16 +988,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34539"
+    - unit_id: "normative_33552"
       family: "allocation"
       span:
         start:
-          offset: 34539
-          line: 674
+          offset: 33552
+          line: 641
           column: 1
         end:
-          offset: 35574
-          line: 680
+          offset: 34587
+          line: 647
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n- `allocation_subdivide_first`: Keep preparation and the selected preservation route at lot or line level and subdivide shared utilities whenever records permit. Do not average inactive routes into the reference product.\n- `allocation_physical_then_economic`: Where subdivision or system expansion is not feasible, use a physical relationship that reflects the process causality. Mass allocation is allowed only when mass is a defensible causal relationship and the same declared mass basis is used. If no defensible physical relationship exists, use economic allocation with representative prices, period, geography, and sensitivity disclosed, following the PEF hierarchy.\n- `allocation_non_food_outputs`: Food rejects, inedible fractions, spent brine, and wastes receive no edible reference product. If an output is sold or used as a non-food co-product, document its quantity, destination, substituted function if any, allocation treatment, and the effect of treating it as waste instead.\n\n"
       headings:
@@ -1074,12 +1016,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34539
-              line: 674
+              offset: 33552
+              line: 641
               column: 1
             end:
-              offset: 34579
-              line: 674
+              offset: 33592
+              line: 641
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1094,16 +1036,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42868"
+    - unit_id: "normative_41881"
       family: "validation"
       span:
         start:
-          offset: 42868
-          line: 714
+          offset: 41881
+          line: 681
           column: 1
         end:
-          offset: 44529
-          line: 724
+          offset: 43542
+          line: 691
           column: 1
       markdown: "## 9. Validation Rules\n\n- `validate_scope`: Confirm the product is an edible mollusc in one declared covered market state and is not a non-food product, fish, crustacean, or an undeclared fresh-only product.\n- `validate_reference_identity`: If product flow `f8506281-c8fe-4960-b1eb-331d5d75811f` is used, confirm the product is a cephalopod and disclose that the flow is narrower than CPC 21268; otherwise require a verified taxon-appropriate flow.\n- `validate_route`: Require `prepare_molluscs` and exactly one finishing route family. Reject datasets that combine two route outputs or average inactive routes without an explicit combined-product specification and allocation model.\n- `validate_reference_basis`: Require 1 kg qualifying output and all applicable net-mass, moisture, salt/salinity, glaze, drained-mass, packaging, geography, and period qualifiers. Recalculate the normalization from raw records.\n- `validate_inventory`: Confirm that selected-process inputs, utilities, packaging, direct emissions, rejects, wastewater or spent brine, and output destinations are present or explicitly justified as not applicable; require traceable upstream datasets for purchased inputs.\n- `validate_balance_and_allocation`: Reperform mass and route-transfer reconciliations and verify subdivision/allocation choices and non-food output treatment; unresolved differences or undocumented allocation make validation inconclusive.\n- `validate_estimates`: Identify every `reasoned_estimate`; fail reviewed use when replacement evidence is available but not applied, or when an estimate is used as a mandatory conformance limit without explicit reviewer acceptance.\n\n"
       headings:
@@ -1122,12 +1064,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42868
-              line: 714
+              offset: 41881
+              line: 681
               column: 1
             end:
-              offset: 42890
-              line: 714
+              offset: 41903
+              line: 681
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1146,246 +1088,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6439"
+      unit_id: "normative_6600"
       source_span:
         start:
-          offset: 6462
-          line: 66
+          offset: 6623
+          line: 68
           column: 1
         end:
-          offset: 7000
-          line: 66
+          offset: 7161
+          line: 68
           column: 539
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6439"
+      unit_id: "normative_6600"
       source_span:
         start:
-          offset: 7002
-          line: 68
+          offset: 7163
+          line: 70
           column: 1
         end:
-          offset: 7387
-          line: 68
+          offset: 7548
+          line: 70
           column: 386
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6439"
+      unit_id: "normative_6600"
       source_span:
         start:
-          offset: 8529
-          line: 81
+          offset: 8690
+          line: 83
           column: 1
         end:
-          offset: 8898
-          line: 81
+          offset: 9059
+          line: 83
           column: 370
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6439"
+      unit_id: "normative_6600"
       source_span:
         start:
-          offset: 8899
-          line: 82
+          offset: 9060
+          line: 84
           column: 1
         end:
-          offset: 9102
-          line: 82
+          offset: 9263
+          line: 84
           column: 204
     - pointer: "/system_boundary/rules/4"
       rule_id: "system_boundary_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6439"
+      unit_id: "normative_6600"
       source_span:
         start:
-          offset: 9103
-          line: 83
+          offset: 9264
+          line: 85
           column: 1
         end:
-          offset: 9314
-          line: 83
+          offset: 9475
+          line: 85
           column: 212
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_34539"
+      unit_id: "normative_33552"
       source_span:
         start:
-          offset: 34581
-          line: 676
+          offset: 33594
+          line: 643
           column: 1
         end:
-          offset: 34801
-          line: 676
+          offset: 33814
+          line: 643
           column: 221
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_34539"
+      unit_id: "normative_33552"
       source_span:
         start:
-          offset: 34802
-          line: 677
+          offset: 33815
+          line: 644
           column: 1
         end:
-          offset: 35254
-          line: 677
+          offset: 34267
+          line: 644
           column: 453
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_34539"
+      unit_id: "normative_33552"
       source_span:
         start:
-          offset: 35255
-          line: 678
+          offset: 34268
+          line: 645
           column: 1
         end:
-          offset: 35572
-          line: 678
+          offset: 34585
+          line: 645
           column: 318
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_42868"
+      unit_id: "normative_41881"
       source_span:
         start:
-          offset: 42892
-          line: 716
+          offset: 41905
+          line: 683
           column: 1
         end:
-          offset: 43075
-          line: 716
+          offset: 42088
+          line: 683
           column: 184
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_42868"
+      unit_id: "normative_41881"
       source_span:
         start:
-          offset: 43076
-          line: 717
+          offset: 42089
+          line: 684
           column: 1
         end:
-          offset: 43316
-          line: 717
+          offset: 42329
+          line: 684
           column: 241
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_42868"
+      unit_id: "normative_41881"
       source_span:
         start:
-          offset: 43317
-          line: 718
+          offset: 42330
+          line: 685
           column: 1
         end:
-          offset: 43550
-          line: 718
+          offset: 42563
+          line: 685
           column: 234
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_42868"
+      unit_id: "normative_41881"
       source_span:
         start:
-          offset: 43551
-          line: 719
+          offset: 42564
+          line: 686
           column: 1
         end:
-          offset: 43779
-          line: 719
+          offset: 42792
+          line: 686
           column: 229
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_42868"
+      unit_id: "normative_41881"
       source_span:
         start:
-          offset: 43780
-          line: 720
+          offset: 42793
+          line: 687
           column: 1
         end:
-          offset: 44054
-          line: 720
+          offset: 43067
+          line: 687
           column: 275
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_42868"
+      unit_id: "normative_41881"
       source_span:
         start:
-          offset: 44055
-          line: 721
+          offset: 43068
+          line: 688
           column: 1
         end:
-          offset: 44294
-          line: 721
+          offset: 43307
+          line: 688
           column: 240
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_42868"
+      unit_id: "normative_41881"
       source_span:
         start:
-          offset: 44295
-          line: 722
+          offset: 43308
+          line: 689
           column: 1
         end:
-          offset: 44527
-          line: 722
+          offset: 43540
+          line: 689
           column: 233
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6439"
+      unit_id: "normative_6600"
       source_span:
         start:
-          offset: 6439
-          line: 64
+          offset: 6600
+          line: 66
           column: 1
         end:
-          offset: 6460
-          line: 64
+          offset: 6621
+          line: 66
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6439"
+      unit_id: "normative_6600"
       source_span:
         start:
-          offset: 7415
-          line: 72
+          offset: 7576
+          line: 74
           column: 1
         end:
-          offset: 8527
-          line: 79
+          offset: 8688
+          line: 81
           column: 184
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34539"
+      unit_id: "normative_33552"
       source_span:
         start:
-          offset: 34539
-          line: 674
+          offset: 33552
+          line: 641
           column: 1
         end:
-          offset: 34579
-          line: 674
+          offset: 33592
+          line: 641
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42868"
+      unit_id: "normative_41881"
       source_span:
         start:
-          offset: 42868
-          line: 714
+          offset: 41881
+          line: 681
           column: 1
         end:
-          offset: 42890
-          line: 714
+          offset: 41903
+          line: 681
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1394,5 +1336,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ba6afbbaa63f363d7afb890ddbbf5f8bafba51a87ceb3c3a2c746a9e9da4251d"
-  generated_content_sha256: "sha256:c9a67b5a2bba39d1ed474f7b538daba3ec420979172b987e2ffb827435dfd6ad"
+    sha256: "sha256:50f4ef9e4ae404354a7e5d9fcc64f10e3d72ec55f42c17e3fcd8b4a78b4eb8a7"
+  generated_content_sha256: "sha256:f37609764e91309b081a33365dcf86544656df985eb9e1690cc5131a16ce1b72"

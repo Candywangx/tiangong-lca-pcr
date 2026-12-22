@@ -33,7 +33,9 @@ status: candidate
 | How much | 1,000 kg 合格产品净质量 |
 | How well | 满足已申报的钢种、外径、壁厚、长度、尺寸公差、热处理状态、表面状态和适用客户规范 |
 | How long or cycle | 截止生产厂门口的一个生产批次或生产周期；不表示使用阶段寿命 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_product` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -85,7 +87,6 @@ status: candidate
 | `hot_tube_forming` | 无缝钢管热成形 | required | 从钢坯、大方坯或圆钢生产时始终纳入 | 前景生产 | 1,000 kg 转移或销售的合格热加工钢管 |
 | `separate_heat_treatment` | 独立热处理 | conditional | 热轧后需要正火、回火或其他独立热循环时纳入 | 前景调质 | 1,000 kg 转移或销售的合格热处理钢管 |
 | `cold_tube_finishing` | 钢管冷加工精整 | conditional | 冷拔或冷轧减小直径、壁厚或形成申报表面状态时纳入 | 前景调质 | 1,000 kg 合格冷加工钢管 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1000 kg |
 
 ### 过程：无缝钢管热成形（`hot_tube_forming`）
 
@@ -209,9 +210,13 @@ status: candidate
 
 原始记录基准　每个热成形生产批次。
 
+计量依据　实测合格净输出质量。
+
+热加工后直接销售的管材取 `reference_product`。继续加工时按实际末道工序，单独热处理后取 `ht_finished_tube`，冷精整后取 `cf_finished_tube`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：其他圆形截面无缝钢管；UUID 未解决
 - 流属性/单位：Mass / kg
-- 数量规则：实测合格净输出质量
+- 数量规则：1000 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1000 kg 参考流
@@ -548,44 +553,6 @@ status: candidate
 - 来源：`ec-jrc-fmp-bref-2022`
 
 ##### 基本流
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1000 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1000 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1000 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1000 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

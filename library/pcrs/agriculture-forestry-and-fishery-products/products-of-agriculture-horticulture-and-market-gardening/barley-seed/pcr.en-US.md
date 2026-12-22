@@ -33,7 +33,9 @@ The PCR does not cover barley grown as grain for food, feed, malting, brewing, o
 | How much | 1 kg as-received mass of accepted reference product |
 | How well | Seed-grade and cleaned for sowing; variety, seed class, treatment state, certification or quality-assurance scheme, germination result, analytical purity result, moisture result, test method and date, and lot identity declared |
 | How long or cycle | One declared seed multiplication and conditioning campaign, including storage before the declared gate when storage is part of the foreground system |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_barley_seed_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -94,7 +96,6 @@ Product and gate — The functional unit is represented by the single reference 
 | `harvest_postharvest` | Harvest and post-harvest drying or handling | required |  | Harvest the seed crop and bring it to the declared conditioning intake state | kg unconditioned seed delivered to conditioning |
 | `seed_conditioning` | Seed reception, cleaning, grading, and release | required |  | Identify the lot, dry when needed, clean and grade, test, and separate accepted seed from rejects | kg accepted seed-grade barley seed |
 | `treatment_packaging_storage` | Seed treatment, packaging, and storage | conditional | Include every operation performed before the declared farm gate; otherwise record it as not performed | Apply declared seed treatment, package and label the lot, and store it before release | kg accepted reference product at the declared farm gate |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 Tiangong process searches identified `e2def1f7-e0e3-4946-8ee4-46bec2bf3c58` (Barley crop production for seed purpose) and `071917c6-aa61-4ac4-80c2-35c2ccad9e93` (Barley seed cleaning/conditioning) as identity candidates because they output the selected barley-seed flow. They are not default inventory datasets: their geography, technology, input/output state, compartments, and quantitative reference must be checked before use, and none of their exchange amounts is a PCR default.
 
@@ -569,9 +570,13 @@ Record actual electricity, fuel, or heat for included final operations and stora
 
 This is the final reference product after all operations included before the gate. Its treatment, packaging, storage, certification, and test states must match the declared qualifiers.
 
+Measurement basis — calibrated net lot mass released at the declared gate.
+
+Use `reference_barley_seed_output` after the last treatment, packing or storage operation. If released directly after conditioning, use `accepted_barley_seed`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Barley, seed `c0da91a0-5054-4e3c-954f-80ceb0f6dac5`
 - Flow property / unit: Mass / kg
-- Amount rule: calibrated net lot mass released at the declared gate
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -596,44 +601,6 @@ Record unused treatment residues, contaminated packaging, damaged bags, and othe
 - Collection protocol: `cp_coproduct_waste_destinations`
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Barley, seed `c0da91a0-5054-4e3c-954f-80ceb0f6dac5`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Barley, seed `c0da91a0-5054-4e3c-954f-80ceb0f6dac5`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

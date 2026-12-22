@@ -33,7 +33,9 @@ Excluded products are commodity wheat grain for food, feed, starch, ethanol, or 
 | How much | 1 kg |
 | How well | declared seed class, treatment status, moisture basis, physical purity, and germination rate |
 | How long or cycle | one seed production crop cycle; storage duration declared separately when included |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `cleaned_wheat_seed_for_sowing` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -101,7 +103,6 @@ This boundary is a data-production abstraction. A declared source seed lot is th
 | field_seed_multiplication | Field Seed Multiplication | required |  | foreground | harvested seed crop |
 | seed_conditioning_and_treatment | Seed Conditioning and Treatment | required |  | foreground | cleaned seed output |
 | storage_and_delivery | Storage and Delivery | conditional | include when the declared gate is delivered seed or storage materially affects the reference flow | foreground/downstream | delivered seed |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Field Seed Multiplication (`field_seed_multiplication`)
 
@@ -672,9 +673,11 @@ Include direct dust emissions, water use, and combustion emissions when plant re
 
 Cleaned wheat seed for sowing is recorded as an output product flow. Amount rule: measured cleaned seed mass; normalization basis: PCR reference output.
 
+Use `cleaned_wheat_seed_for_sowing` for seed released after conditioning and treatment. At a delivery gate use `declared_delivered_product` after storage and delivery losses. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Wheat `12da5e7d-9b93-4404-8c7d-08f98bec6238`
 - Flow property / unit: Mass / kg
-- Amount rule: measured cleaned seed mass
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -939,44 +942,6 @@ Source basis — per process inventory.
   - Basis: broad first-pass fossil carbon dioxide from storage and delivery energy per kg delivered seed
   - Basis kind: Fuel inventory (`fuel_inventory`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Wheat `12da5e7d-9b93-4404-8c7d-08f98bec6238`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Wheat `12da5e7d-9b93-4404-8c7d-08f98bec6238`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

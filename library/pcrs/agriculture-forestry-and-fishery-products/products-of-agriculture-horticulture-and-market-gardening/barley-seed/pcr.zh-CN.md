@@ -33,7 +33,9 @@ status: candidate
 | How much | 1 kg 已接受参考产品的接收状态质量 |
 | How well | 种子级且已清选至播种状态；声明品种、种子级别、处理状态、认证或质量保证方案、发芽结果、净度分析结果、水分结果、检测方法与日期及种子批身份 |
 | How long or cycle | 一个声明的繁种与加工周期；当前景系统包含声明边界前储存时亦包括该储存 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_barley_seed_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -94,7 +96,6 @@ status: candidate
 | `harvest_postharvest` | 收获及收获后干燥或处理 | required |  | 收获种子作物并使其达到声明的加工接收状态 | 交付加工的 kg 未加工种子 |
 | `seed_conditioning` | 种子接收、清选、分级和放行 | required |  | 识别种子批、按需干燥、清选和分级、检测，并分离已接受种子和废料 | kg 已接受种子级大麦种子 |
 | `treatment_packaging_storage` | 种子处理、包装和储存 | conditional | 纳入声明农场门前实际发生的每项作业；否则记录为未发生 | 施用声明种子处理、包装和标识种子批，并在放行前储存 | 声明农场门的 kg 已接受参考产品 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 Tiangong 过程检索确认 `e2def1f7-e0e3-4946-8ee4-46bec2bf3c58`（Barley crop production for seed purpose）和 `071917c6-aa61-4ac4-80c2-35c2ccad9e93`（Barley seed cleaning/conditioning）因输出所选大麦种子流而可作为身份候选。二者不是默认清单数据集：使用前必须检查地理、技术、输入/输出状态、区室和定量参考，其交换量均不构成本 PCR 默认值。
 
@@ -569,9 +570,13 @@ Tiangong 过程检索确认 `e2def1f7-e0e3-4946-8ee4-46bec2bf3c58`（Barley crop
 
 这是声明边界前所有纳入作业之后的最终参考产品，其处理、包装、储存、认证和检测状态必须与声明限定信息一致。
 
+计量依据　在声明边界放行的校准种子批净质量。
+
+处理、包装或储存结束后放行取 `reference_barley_seed_output`。精选后直接放行取 `accepted_barley_seed`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：大麦，种子 `c0da91a0-5054-4e3c-954f-80ceb0f6dac5`
 - 流属性/单位：Mass / kg
-- 数量规则：在声明边界放行的校准种子批净质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -596,44 +601,6 @@ Tiangong 过程检索确认 `e2def1f7-e0e3-4946-8ee4-46bec2bf3c58`（Barley crop
 - 采集协议：`cp_coproduct_waste_destinations`
 
 ##### 基本流
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：大麦，种子 `c0da91a0-5054-4e3c-954f-80ceb0f6dac5`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：大麦，种子 `c0da91a0-5054-4e3c-954f-80ceb0f6dac5`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

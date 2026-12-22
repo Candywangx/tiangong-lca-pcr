@@ -35,7 +35,9 @@ The selected Tiangong reference product flow is `Cephalopod`. Although that flow
 | How much | 1 kg of qualifying product on the declared reference mass basis |
 | How well | Meets the declared product specification and applicable food-safety acceptance criteria; taxon and route are identified |
 | How long or cycle | One production lot released at the factory gate; storage duration is declared when storage is included |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `frozen_product` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -92,7 +94,6 @@ Purchased raw molluscs, ingredients, utilities, refrigerants, and packaging requ
 | `freeze_product` | Freeze and finish product | conditional | Selected only when the declared route family is frozen | Mutually exclusive finishing route | kg qualifying frozen product excluding glaze |
 | `smoke_or_dry_product` | Smoke or dry and finish product | conditional | Selected only when the declared route family is smoked, smoke-dried, or dried; declare the technique | Mutually exclusive finishing route | kg qualifying as-sold product with moisture declared |
 | `salt_or_brine_product` | Salt or brine and finish product | conditional | Selected only when the declared route family is salted or in brine; declare dry-salt or brine technique | Mutually exclusive finishing route | kg qualifying product on declared net or drained basis |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 Every range labelled “Provisional screening estimate” is a conditional `reasoned_estimate`, not a conformance limit or substitute for foreground data. Use it only when route-specific measured records are temporarily unavailable. Replace it at the first availability of representative lot/campaign measurements, supplier or utility records, or reviewed source-backed evidence; at methodology review, three representative production lots or an approved alternative evidence basis triggers replacement.
 
@@ -347,9 +348,13 @@ Include attributable refrigerant leakage when mechanical refrigeration is within
 
 Report the measured conforming output net of packaging and glaze and normalize it to the reference flow.
 
+Measurement basis — 1 kg qualifying product on the declared glaze-excluded net mass basis.
+
+Use `frozen_product` for frozen cephalopods, `smoke_dry_product` for smoked or dried product and `salt_brine_product` for salted or brined product. Apply the route-specific mass adjustments. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+
 - Selected flow: Cephalopod `f8506281-c8fe-4960-b1eb-331d5d75811f`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg qualifying product on the declared glaze-excluded net mass basis
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -632,44 +637,6 @@ Record spent brine and salt-bearing wastewater separately from ordinary wastewat
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Cephalopod `f8506281-c8fe-4960-b1eb-331d5d75811f`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Cephalopod `f8506281-c8fe-4960-b1eb-331d5d75811f`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

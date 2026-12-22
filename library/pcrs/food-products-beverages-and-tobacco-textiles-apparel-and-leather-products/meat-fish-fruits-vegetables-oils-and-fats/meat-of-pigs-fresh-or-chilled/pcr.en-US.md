@@ -35,7 +35,9 @@ The PCR excludes live pigs as the reference product, edible offal sold as a sepa
 | How much | 1,000 kg net product mass, excluding transport and secondary packaging |
 | How well | Food-grade, passed applicable inspection, not frozen or further preserved, and meeting the declared fresh/chilled temperature specification |
 | How long or cycle | One production lot at dispatch; no service duration is assigned |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `chilled_carcass` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -91,7 +93,6 @@ The foreground boundary starts when live pigs cross the slaughterhouse gate and 
 | --- | --- | --- | --- | --- | --- |
 | `slaughter_dress_chill` | Pig slaughter, dressing and chilling | `required` | Always included for live-pig receipt to chilled carcass production | Foreground primary processing | 1,000 kg chilled dressed carcass output before conditional further cutting |
 | `cut_pack` | Carcass cutting, deboning and packaging | `conditional` | Include when the declared product is a side, named cut, boneless meat or packaged product rather than an unpackaged carcass | Foreground product-form conversion | 1,000 kg declared fresh or chilled meat output |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1000 kg |
 
 ### Process: Pig slaughter, dressing and chilling (`slaughter_dress_chill`)
 
@@ -234,9 +235,13 @@ Record direct water abstraction as an elementary input only when it is not alrea
 
 This is the representative reference product from slaughter and dressing. Measure dispatch or cold-carcass mass and retain the declared carcass definition and temperature state.
 
+Measurement basis — normalize measured qualifying output to exactly 1,000 kg.
+
+Use `chilled_carcass` for chilled carcasses. When cutting or deboning determines the saleable form, use `fresh_chilled_pork_output` with its own bone and temperature specifications. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Pig carcass, chilled `452e40cd-9178-4f2e-b248-18c81dd83f43`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: normalize measured qualifying output to exactly 1,000 kg
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1000 kg reference flow
@@ -556,44 +561,6 @@ Source basis — per 1,000 kg declared fresh or chilled meat output.
 ##### Elementary flows
 
 Record refrigerant loss and any direct emissions from the cutting and cold-storage systems when they are attributable and not already included in `slaughter_dress_chill`.
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1000 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1000 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1000 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1000 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net conforming product at the producer gate"
   how_well: "Meets the purchaser or refinery acceptance specification for copper assay, impurity profile, physical form, and, for anodes, geometry and integrity"
   how_long_or_cycle: "One completed production lot; no use-duration function is assigned"
-  reference_flow_link: "declared_gate_output"
+  reference_flow_link: "ac_anode_copper"
 system_boundary:
   rules:
     - rule_id: boundary_feed_gate
@@ -121,12 +121,6 @@ process_map:
     inclusion_condition: "Include when the declared product is a copper anode; otherwise document non-applicability"
     role: "Foreground casting, cooling, inspection, and reject return"
     quantitative_reference: "1,000 kg net conforming anode copper at the producer gate"
-  - id: gate_accounting
-    name: "Net output at the declared gate"
-    inclusion: "required"
-    inclusion_condition: "Only the declared route and gate"
-    role: "Accounting only"
-    quantitative_reference: "1000 kg"
 process_inventory:
   - id: fire_refining
     label: "Fire refining and off-gas handling"
@@ -492,9 +486,9 @@ process_inventory:
           flow_ref:
             uuid: "23b431ee-f7a0-4788-b2e2-7361cd48d4ad"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record only anodes accepted for transfer to electrolytic refining as reference output. Source basis — 1,000 kg net conforming anode copper."
+          description: "Record only anodes accepted for transfer to electrolytic refining as reference output. Source basis — 1,000 kg net conforming anode copper. Measurement basis — measured net conforming anode mass leaving casting. For accepted cast anodes use ac_anode_copper. For fire-refined copper sold before anode casting use fr_unrefined_copper_output. Exclude internally returned rejects. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
           amount:
-            expression: "measured net conforming anode mass leaving casting"
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
@@ -548,54 +542,6 @@ process_inventory:
               source_ids:
                 - ec-jrc-nfm-bref-2017
             ranges: []
-      elementary:
-        []
-  - id: gate_accounting
-    label: "Net output at the declared gate"
-    inputs:
-      product:
-        - row_id: declared_gate_transfer
-          role: "Transfer from the last included stage"
-          name: "Product released by the selected route as defined in Section 3"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
-          amount:
-            expression: "1000 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1000 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: declared_gate_output
-          role: "Declared reference output"
-          name: "Product released by the selected route as defined in Section 3"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
-          amount:
-            expression: "1000 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1000 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
       elementary:
         []
 allocation_rules:
@@ -839,19 +785,19 @@ data_sources:
     used_for: "Independent primary-route process decomposition, fuel, air, slag, particulate, and sulfur-dioxide exchanges"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f631fa2ca8e773e2dc80fb114d0709b422cd28bba74bb7799a4b950cbc60fbcf"
+  source_sha256: "sha256:6ca3f74779a73a8a1cdebf9448817878cedb2f404d67d277d32d19b0208233bf"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5669"
+    - unit_id: "normative_5831"
       family: "system_boundary"
       span:
         start:
-          offset: 5669
-          line: 61
+          offset: 5831
+          line: 63
           column: 1
         end:
-          offset: 8181
-          line: 81
+          offset: 8343
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Blister copper or copper scrap received at the fire-refining boundary, with mass, copper assay, impurity profile, physical state, temperature, origin, and upstream dataset identity declared |\n| starting_condition_role | Upstream copper-bearing product input to foreground fire refining |\n| product_classification_scope | Fire-refined unrefined copper and copper anodes intended for electrolytic refining; CPC 3.0 code 41412 is classification context rather than canonical identity |\n| recursive_input_rule | Record externally supplied same-category unrefined copper with its upstream dataset; record facility-internal fire-refined copper and off-spec anodes as internal transfers and do not recursively attach this PCR |\n| upstream_dataset_requirement | Each external blister-copper or copper-scrap input requires a named upstream dataset or documented cut-off, geography, technology, temporal coverage, assay, and allocation status |\n| disclosure | Declare feed route and shares, melting inclusion, reduction agent, oxygen enrichment, furnace type, off-gas controls, casting technology, cooling-water mode, internal recycling, product form, and excluded operations |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_feed_gate` | foreground starting boundary | Start at metered receipt of declared blister copper or copper scrap; exclude ore extraction, concentrate preparation, matte smelting, and converting unless an expanded dataset reports them separately. | `ec-jrc-nfm-bref-2017`; `us-epa-ap42-primary-copper-smelting-1986` |\n| `boundary_refining_operations` | foreground operations | Include oxidation, reduction or poling, slag removal, furnace and fugitive off-gas capture and treatment, and directly attributable utilities and emissions. | `ec-jrc-nfm-bref-2017`; `us-epa-ap42-primary-copper-smelting-1986` |\n| `boundary_anode_casting` | product-form condition | Include anode casting, cooling, reject handling, and casting emissions when the output is copper anodes; mark not applicable only for a declared non-anode output. | `ec-jrc-nfm-bref-2017` |\n| `boundary_electrorefining_exclusion` | downstream boundary | End at net conforming product at the producer gate; exclude electrolytic refining, cathode production, semi-fabrication, downstream transport, use, and end-of-life. | `ec-jrc-nfm-bref-2017`; `us-epa-ap42-primary-copper-smelting-1986` |\n\n"
       headings:
@@ -870,12 +816,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5669
-              line: 61
+              offset: 5831
+              line: 63
               column: 1
             end:
-              offset: 5690
-              line: 61
+              offset: 5852
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -890,16 +836,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26570"
+    - unit_id: "normative_25576"
       family: "allocation"
       span:
         start:
-          offset: 26570
-          line: 488
+          offset: 25576
+          line: 455
           column: 1
         end:
-          offset: 27804
-          line: 497
+          offset: 26810
+          line: 464
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | independently measurable operations | Avoid allocation by separately metering fire refining, off-gas treatment, and casting and assigning direct exchanges to the process that causes them. |  |\n| `allocation_internal_recycling` | slag, dust, fire-refined copper, and off-spec anodes returned within the site | Treat internal returns as internal transfers without upstream burden credit, avoided-product credit, or double counting; retain mass in the process balance. | `ec-jrc-nfm-bref-2017`; `us-epa-ap42-primary-copper-smelting-1986` |\n| `allocation_external_recovery` | residues leaving for external recovery | Model the residue transfer explicitly. Apply no substitution credit unless the governing study method requires one; disclose later system expansion outside this inventory. |  |\n| `allocation_multiple_products` | unavoidable joint production of marketed products | First use a documented physical causal relation. If none can be demonstrated, use net revenue at the gate and disclose prices, currency, period, and sensitivity; never allocate internal transfers as products. |  |\n\n"
       headings:
@@ -918,12 +864,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26570
-              line: 488
+              offset: 25576
+              line: 455
               column: 1
             end:
-              offset: 26610
-              line: 488
+              offset: 25616
+              line: 455
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -938,16 +884,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35102"
+    - unit_id: "normative_34108"
       family: "validation"
       span:
         start:
-          offset: 35102
-          line: 535
+          offset: 34108
+          line: 502
           column: 1
         end:
-          offset: 36584
-          line: 546
+          offset: 35590
+          line: 513
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | reference flow | Require 1,000 kg net conforming product and use the Anode copper UUID only for conforming anodes; keep non-anode output explicitly unresolved. | `un-cpc-3-0-2025` |\n| `validation_process_condition` | process map | Require `fire_refining`; require `anode_casting` for anode product and a documented non-applicability reason for non-anode product. | `ec-jrc-nfm-bref-2017` |\n| `validation_atomic_flows` | inventory | Reject combined fuel, utility, residue, wastewater, or emission labels; each row must be one exchange with its own amount, property, unit, and applicability. |  |\n| `validation_mass_balance` | copper-bearing flows | Require physical-mass and contained-copper reconciliation for each process; investigate and disclose unaccounted differences rather than forcing closure. | `ec-jrc-nfm-bref-2017` |\n| `validation_no_double_count` | residues and emissions | Confirm internal returns carry no duplicated burden, captured dust is not also emitted particulate, and upstream electricity or fuel emissions are not direct foreground emissions. | `ec-jrc-nfm-bref-2017`; `us-epa-ap42-primary-copper-smelting-1986` |\n| `validation_records` | data package | Require protocol linkage, temporal coverage, calibration, source and destination metadata, and disclosure for estimated, allocated, missing, or not-applicable values. |  |\n\n"
       headings:
@@ -966,12 +912,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35102
-              line: 535
+              offset: 34108
+              line: 502
               column: 1
             end:
-              offset: 35124
-              line: 535
+              offset: 34130
+              line: 502
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -990,233 +936,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_feed_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5669"
+      unit_id: "normative_5831"
       source_span:
         start:
-          offset: 7022
-          line: 76
+          offset: 7184
+          line: 78
           column: 1
         end:
-          offset: 7349
-          line: 76
+          offset: 7511
+          line: 78
           column: 328
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_refining_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5669"
+      unit_id: "normative_5831"
       source_span:
         start:
-          offset: 7350
-          line: 77
+          offset: 7512
+          line: 79
           column: 1
         end:
-          offset: 7636
-          line: 77
+          offset: 7798
+          line: 79
           column: 287
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_anode_casting"
       identity_kind: "explicit"
-      unit_id: "normative_5669"
+      unit_id: "normative_5831"
       source_span:
         start:
-          offset: 7637
-          line: 78
+          offset: 7799
+          line: 80
           column: 1
         end:
-          offset: 7880
-          line: 78
+          offset: 8042
+          line: 80
           column: 244
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_electrorefining_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_5669"
+      unit_id: "normative_5831"
       source_span:
         start:
-          offset: 7881
-          line: 79
+          offset: 8043
+          line: 81
           column: 1
         end:
-          offset: 8179
-          line: 79
+          offset: 8341
+          line: 81
           column: 299
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_26570"
+      unit_id: "normative_25576"
       source_span:
         start:
-          offset: 26683
-          line: 492
+          offset: 25689
+          line: 459
           column: 1
         end:
-          offset: 26904
-          line: 492
+          offset: 25910
+          line: 459
           column: 222
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_26570"
+      unit_id: "normative_25576"
       source_span:
         start:
-          offset: 26905
-          line: 493
+          offset: 25911
+          line: 460
           column: 1
         end:
-          offset: 27248
-          line: 493
+          offset: 26254
+          line: 460
           column: 344
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_external_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_26570"
+      unit_id: "normative_25576"
       source_span:
         start:
-          offset: 27249
-          line: 494
+          offset: 26255
+          line: 461
           column: 1
         end:
-          offset: 27501
-          line: 494
+          offset: 26507
+          line: 461
           column: 253
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_multiple_products"
       identity_kind: "explicit"
-      unit_id: "normative_26570"
+      unit_id: "normative_25576"
       source_span:
         start:
-          offset: 27502
-          line: 495
+          offset: 26508
+          line: 462
           column: 1
         end:
-          offset: 27802
-          line: 495
+          offset: 26808
+          line: 462
           column: 301
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_35102"
+      unit_id: "normative_34108"
       source_span:
         start:
-          offset: 35197
-          line: 539
+          offset: 34203
+          line: 506
           column: 1
         end:
-          offset: 35414
-          line: 539
+          offset: 34420
+          line: 506
           column: 218
     - pointer: "/validation_rules/1"
       rule_id: "validation_process_condition"
       identity_kind: "explicit"
-      unit_id: "normative_35102"
+      unit_id: "normative_34108"
       source_span:
         start:
-          offset: 35415
-          line: 540
+          offset: 34421
+          line: 507
           column: 1
         end:
-          offset: 35622
-          line: 540
+          offset: 34628
+          line: 507
           column: 208
     - pointer: "/validation_rules/2"
       rule_id: "validation_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_35102"
+      unit_id: "normative_34108"
       source_span:
         start:
-          offset: 35623
-          line: 541
+          offset: 34629
+          line: 508
           column: 1
         end:
-          offset: 35827
-          line: 541
+          offset: 34833
+          line: 508
           column: 205
     - pointer: "/validation_rules/3"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_35102"
+      unit_id: "normative_34108"
       source_span:
         start:
-          offset: 35828
-          line: 542
+          offset: 34834
+          line: 509
           column: 1
         end:
-          offset: 36061
-          line: 542
+          offset: 35067
+          line: 509
           column: 234
     - pointer: "/validation_rules/4"
       rule_id: "validation_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_35102"
+      unit_id: "normative_34108"
       source_span:
         start:
-          offset: 36062
-          line: 543
+          offset: 35068
+          line: 510
           column: 1
         end:
-          offset: 36370
-          line: 543
+          offset: 35376
+          line: 510
           column: 309
     - pointer: "/validation_rules/5"
       rule_id: "validation_records"
       identity_kind: "explicit"
-      unit_id: "normative_35102"
+      unit_id: "normative_34108"
       source_span:
         start:
-          offset: 36371
-          line: 544
+          offset: 35377
+          line: 511
           column: 1
         end:
-          offset: 36582
-          line: 544
+          offset: 35588
+          line: 511
           column: 212
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5669"
+      unit_id: "normative_5831"
       source_span:
         start:
-          offset: 5669
-          line: 61
+          offset: 5831
+          line: 63
           column: 1
         end:
-          offset: 5690
-          line: 61
+          offset: 5852
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5669"
+      unit_id: "normative_5831"
       source_span:
         start:
-          offset: 5718
-          line: 65
+          offset: 5880
+          line: 67
           column: 1
         end:
-          offset: 6949
-          line: 72
+          offset: 7111
+          line: 74
           column: 233
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26570"
+      unit_id: "normative_25576"
       source_span:
         start:
-          offset: 26570
-          line: 488
+          offset: 25576
+          line: 455
           column: 1
         end:
-          offset: 26610
-          line: 488
+          offset: 25616
+          line: 455
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35102"
+      unit_id: "normative_34108"
       source_span:
         start:
-          offset: 35102
-          line: 535
+          offset: 34108
+          line: 502
           column: 1
         end:
-          offset: 35124
-          line: 535
+          offset: 34130
+          line: 502
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1225,5 +1171,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f631fa2ca8e773e2dc80fb114d0709b422cd28bba74bb7799a4b950cbc60fbcf"
-  generated_content_sha256: "sha256:3dd0fe0c63626d47591959ab8f8a561069b1170edad4f68f873c0d2c94fdadeb"
+    sha256: "sha256:6ca3f74779a73a8a1cdebf9448817878cedb2f404d67d277d32d19b0208233bf"
+  generated_content_sha256: "sha256:978dd1529767b7c138c17b62d348887510fa265a7be3ab4bf219b90a8e64318e"

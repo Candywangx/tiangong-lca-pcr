@@ -33,7 +33,9 @@ Welded or open-seam pipe, cast pipe, non-circular tube or hollow profile, non-fe
 | How much | 1,000 kg net mass of conforming product |
 | How well | Meets the declared steel grade, outside diameter, wall thickness, length, dimensional tolerance, heat-treatment state, surface condition, and applicable customer specification |
 | How long or cycle | One production batch or campaign ending at the factory gate; no use-stage service life is represented |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_product` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -85,7 +87,6 @@ Product and gate — The net weighed conforming output after all included hot fo
 | `hot_tube_forming` | Hot seamless-tube forming | required | Always required for production from steel billet, bloom, or round bar | Foreground production | 1,000 kg hot-finished conforming tube transferred or sold |
 | `separate_heat_treatment` | Separate heat treatment | conditional | Include when normalising, tempering, or another separate thermal cycle is required after hot rolling | Foreground conditioning | 1,000 kg heat-treated conforming tube transferred or sold |
 | `cold_tube_finishing` | Cold tube finishing | conditional | Include when cold drawing or cold pilgering reduces diameter or wall thickness or establishes the declared finish | Foreground conditioning | 1,000 kg cold-finished conforming tube |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1000 kg |
 
 ### Process: Hot seamless-tube forming (`hot_tube_forming`)
 
@@ -209,9 +210,13 @@ The weighed hot-finished circular seamless steel tube is the process output, sol
 
 Source basis — per hot-forming production batch.
 
+Measurement basis — measured conforming net output mass.
+
+Use `reference_product` for hot-finished tubes sold directly. If further processed, use `ht_finished_tube` after separate heat treatment or `cf_finished_tube` after cold finishing according to the last operation. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Other tubes and pipes, of circular cross-section, seamless; UUID unresolved
 - Flow property / unit: Mass / kg
-- Amount rule: measured conforming net output mass
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1000 kg reference flow
@@ -548,44 +553,6 @@ Source basis — per 1,000 kg cold-finished conforming tube output.
 - Sources: `ec-jrc-fmp-bref-2022`
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1000 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1000 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1000 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1000 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

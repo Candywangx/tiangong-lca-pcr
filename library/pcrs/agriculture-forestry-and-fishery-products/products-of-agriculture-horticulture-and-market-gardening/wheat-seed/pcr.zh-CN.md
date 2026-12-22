@@ -33,7 +33,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg |
 | How well | 声明种子等级、处理状态、含水率基准、物理净度和发芽率 |
 | How long or cycle | 一个种子生产作物周期；纳入储存时另行声明储存时长 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `cleaned_wheat_seed_for_sowing` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -103,7 +105,6 @@ sync_with: pcr.en-US.md
 | field_seed_multiplication | 田间繁种 | required |  | 前景 | 收获种子作物 |
 | seed_conditioning_and_treatment | 种子加工与处理 | required |  | 前景 | 清选后种子输出 |
 | storage_and_delivery | 储存与交付 | conditional | 当声明边界为送达种子或储存对参考流有显著影响时纳入 | 前景/下游 | 已交付种子 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：田间繁种（`field_seed_multiplication`）
 
@@ -672,11 +673,13 @@ Harvested seed crop input作为输入产品流记录。数量规则：1,000-1,25
 
 ###### 清选后小麦播种种子（`cleaned_wheat_seed_for_sowing`）
 
-清选后小麦播种种子作为输出产品流记录。数量规则：measured cleaned seed mass；归一化基准：PCR reference output。
+将清选后用于播种的小麦种子作为产品流产出，按实测清选种子质量归一至参考产出。
+
+种子经精选、处理后放行时取 `cleaned_wheat_seed_for_sowing`。交付到货时取扣除储运损耗的 `declared_delivered_product`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
 
 - 选定流：Wheat `12da5e7d-9b93-4404-8c7d-08f98bec6238`
 - 流属性/单位：Mass / kg
-- 数量规则：measured cleaned seed mass
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -941,44 +944,6 @@ Marketable straw or residue owned by seed plant作为输出产品流记录。数
   - 基准：每 kg 交付种子中来自储存和交付能源的化石二氧化碳宽范围初筛估算
   - 基准类型：燃料清单（`fuel_inventory`）
   - 证据类型：推理估算（`reasoned_estimate`）
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：Wheat `12da5e7d-9b93-4404-8c7d-08f98bec6238`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：Wheat `12da5e7d-9b93-4404-8c7d-08f98bec6238`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

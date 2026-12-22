@@ -33,7 +33,9 @@ The declared route determines which process sections apply. A foreground data pa
 | How much | 1 kg net dry product mass, excluding any carrier, cone, wrap, pallet, or other packaging |
 | How well | Meets the declared route, material origin, sericin condition where applicable, yarn construction, linear density or gut diameter, twist where applicable, and tensile-quality specification |
 | How long or cycle | One production batch delivered at the factory gate; no use-stage duration is assigned to this intermediate product |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `spun_silk_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -46,7 +48,7 @@ The declared route determines which process sections apply. A foreground data pa
 
 When constructing a foreground data package, every item listed in `Required qualifiers` shall be declared in dataset metadata, process notes, reference-flow comments, the product description, or an equivalent data-package field. A route-inapplicable qualifier shall be explicitly marked not applicable rather than omitted.
 
-Product and gate — `reference_product`
+Product and gate — For spun silk use `spun_silk_output` before gassing or `gassing_spun_silk_output` if gassing precedes release. Use `filament_yarn_output` for filament yarn and `silkworm_gut_output` for silkworm gut.
 
 Quantity basis — 1 kg net dry product
 
@@ -94,7 +96,6 @@ Quantity basis — 1 kg net dry product
 | `spun_silk_spinning` | Spun-silk drafting, spinning, plying and winding | conditional | Required when the declared product is yarn spun from silk waste | Foreground spun-yarn production | Per 1 kg net dry spun silk yarn output |
 | `spun_silk_gassing` | Spun-silk yarn gassing | conditional | Included only when protruding fibres and neps are removed with a fuel-gas flame | Foreground route-specific yarn finishing | Per 1 kg net dry gassed spun silk yarn output |
 | `silkworm_gut_forming` | Silkworm-gut acid conditioning and stretching | conditional | Required when the declared product is silkworm gut | Foreground gut-filament forming | Per 1 kg net dry silkworm gut output |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Filament silk yarn forming, twisting and winding (`silk_filament_yarn_forming`)
 
@@ -401,9 +402,13 @@ Source basis — per 1 kg net dry spun silk yarn output.
 
 The conforming output is the representative reference product for the silk-waste spinning route.
 
+Measurement basis — Weighed net dry or conditioned conforming output.
+
+For spun silk use `spun_silk_output` before gassing or `gassing_spun_silk_output` if gassing precedes release. Use `filament_yarn_output` for filament yarn and `silkworm_gut_output` for silkworm gut. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Spun Silk `6c639604-29e8-44b6-be18-4e0ad97fdef8`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Weighed net dry or conditioned conforming output
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -684,44 +689,6 @@ Source basis — per 1 kg net dry silkworm gut output.
 - Sources: `cenis-et-al-2015-silkworm-gut`; `ifc-textiles-ehs-2007`
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Spun Silk `6c639604-29e8-44b6-be18-4e0ad97fdef8`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Spun Silk `6c639604-29e8-44b6-be18-4e0ad97fdef8`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

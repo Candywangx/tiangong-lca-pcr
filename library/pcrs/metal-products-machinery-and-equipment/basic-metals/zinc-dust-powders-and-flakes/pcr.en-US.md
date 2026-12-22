@@ -36,7 +36,9 @@ The boundary starts with purchased zinc, zinc oxide, zinc powder, energy carrier
 | How much | 1 kg net conforming product, excluding packaging unless packaging is explicitly included in the study boundary |
 | How well | Meets the producer's declared zinc content or alloy composition, particle-size distribution, morphology, apparent or tapped density, and moisture or residual-solvent specification |
 | How long or cycle | One production batch or campaign; no service lifetime is assigned |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `ar_zinc_dust_out` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -90,7 +92,6 @@ Product and gate — The reference amount equals the net mass of conforming prod
 | `atomization_finishing` | Atomization, cooling, recovery, and classification | conditional | Include when zinc dust or powder is produced by air, water, inert-gas, or centrifugal atomization | Foreground particle formation and product recovery | kg net conforming zinc dust or powder |
 | `dust_recovery_finishing` | Zinc-dust recovery and classification | conditional | Include when saleable zinc dust is recovered from a zinc-oxide bed rather than produced by atomization | Foreground dust recovery | kg net conforming recovered zinc dust |
 | `flake_milling_finishing` | Zinc flake milling, cooling, recovery, and classification | conditional | Include when zinc powder or dust is milled into flake form | Foreground morphology conversion and product finishing | kg net conforming zinc flake |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 At least one of `atomization_finishing`, `dust_recovery_finishing`, or `flake_milling_finishing` shall be included. Route conditions are applied to individual exchanges; unlisted recipe additives, process media, or direct releases shall be added as separate atomic rows when they cross the selected foreground boundary.
 
@@ -332,9 +333,13 @@ Source basis — per 1 kg net conforming atomized product.
 
 Record saleable material after cooling, fabric-filter recovery, classification, and internal recycle.
 
+Measurement basis — Weighed net conforming product leaving the foreground boundary.
+
+Select `ar_zinc_dust_out` for atomized dust, `dr_zinc_dust_out` for recovered dust or `fl_zinc_flake_out` for flake. Dust sent for milling is an intermediate. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Zinc dust `4d92b8d4-6633-4238-b0e2-9096db3e8882`
 - Flow property / unit: Mass / kg
-- Amount rule: Weighed net conforming product leaving the foreground boundary
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -582,44 +587,6 @@ Source basis — per 1 kg net conforming zinc flake.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_flake_milling_outputs`
 - Sources: `us-patent-7021573-zinc-flake`
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Zinc dust `4d92b8d4-6633-4238-b0e2-9096db3e8882`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Zinc dust `4d92b8d4-6633-4238-b0e2-9096db3e8882`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

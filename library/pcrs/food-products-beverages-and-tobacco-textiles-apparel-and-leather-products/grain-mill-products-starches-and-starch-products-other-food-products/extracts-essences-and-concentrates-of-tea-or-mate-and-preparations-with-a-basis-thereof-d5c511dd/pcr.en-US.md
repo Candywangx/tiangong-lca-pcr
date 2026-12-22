@@ -33,7 +33,9 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 | How much | 1 kg net product at the factory-storage gate, excluding packaging mass. |
 | How well | Delivered product state, botanical source, dry-solids or moisture basis, formulation, aroma-recovery status, heat-treatment status, and packaging configuration are declared and conform to the product specification. |
 | How long or cycle | One production batch or campaign ending at release to factory storage; storage duration and temperature are declared when they affect refrigeration or loss. |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_product_liquid_tea_extract` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -99,7 +101,6 @@ Quantity basis — 1 kg net declared product
 | `refrigeration` | Refrigeration | conditional | Include when process cooling or cold storage uses a refrigerant system within foreground control. | foreground utility | per refrigerant and metering period |
 | `sanitation_wastewater` | Sanitation and wastewater management | required | Include directly controlled cleaning and wastewater or sludge handling. | foreground support | per batch or cleaning cycle |
 | `packaging_and_storage` | Packaging and factory storage | required | Record each actual packaging component and storage condition. | foreground finishing | per 1 kg final product |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Raw-material receipt and screening (`raw_material_receipt`)
 
@@ -1620,9 +1621,13 @@ This atomic exchange is included only when the named flow and declared route app
 
 This atomic exchange is included only when the named flow and declared route apply; it shall not be combined with another botanical source, product state, or material.
 
+Measurement basis — exactly 1 kg net released product; tea and liquid-extract route only.
+
+Use `reference_product_liquid_tea_extract` only for liquid tea extract. For each lot select the matching reference_product_ row at packaging_and_storage by botanical source (tea or maté) and form (liquid extract, concentrate, instant powder or preparation). Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+
 - Selected flow: Packaged liquid tea extract
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg net released product; tea and liquid-extract route only
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -1814,44 +1819,6 @@ This atomic exchange is included only when the named flow and declared route app
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

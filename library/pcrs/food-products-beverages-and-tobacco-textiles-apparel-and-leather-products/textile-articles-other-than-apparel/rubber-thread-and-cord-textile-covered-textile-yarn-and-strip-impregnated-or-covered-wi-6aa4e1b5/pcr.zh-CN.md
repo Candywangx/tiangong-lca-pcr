@@ -33,7 +33,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 产品净质量，不含包装。 |
 | How well | 符合已声明的路线、基材、包覆或涂层配方、尺寸或线密度、包覆结构或干涂层上浆量、水分状态和适用测试规格。 |
 | How long or cycle | 一个工厂门生产批次；不表示使用阶段服务。 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `covered_thread_reference_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -90,7 +92,6 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | `textile_covering_and_packing` | 纺织包覆与包装 | `conditional` | 橡胶线或绳以纺织纱线机械包覆时必需。 | 生产纺织材料包覆橡胶线或绳的前景路线。 | 1 kg 可销售 CPC 27992 产品净输出 |
 | `impregnation_coating_and_packing` | 浸渍、涂层、干燥或固化及包装 | `conditional` | 纺织纱线或扁条以橡胶或塑料配方浸渍或包覆时必需。 | 生产橡胶或塑料处理纺织纱线或扁条的前景路线。 | 1 kg 可销售 CPC 27992 产品净输出 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 至少需要一个过程。针对一个实物产品批次的数据集只使用适用过程。
 
@@ -180,9 +181,13 @@ sync_with: pcr.en-US.md
 
 这是该路线的可销售产品输出和定量参考。精确天工身份已通过 state100 核验为 Product flow、CPC 27992、Mass 和 kg。
 
+计量依据　记录已声明水分状态下的合格产品净质量，并归一化为 1 kg。
+
+纺织纱线包覆的橡胶线或绳取 `covered_thread_reference_output`。浸渍或涂覆的纺织纱线或扁条取 `coated_yarn_strip_reference_output`。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+
 - 选定流：橡胶线和绳，已涂面的纺织品，已用橡胶或塑料浸渍或涂覆的线和纱条 `45e76d26-21e8-40f1-af58-1cc181d6832f`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：记录已声明水分状态下的合格产品净质量，并归一化为 1 kg。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -499,44 +504,6 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_output_waste`
 - 来源：`eu-textiles-bat-2022`
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：Rubber thread and cord, textile covered, textile yarn and strip, impregnated or covered with rubber or plastics `45e76d26-21e8-40f1-af58-1cc181d6832f`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：Rubber thread and cord, textile covered, textile yarn and strip, impregnated or covered with rubber or plastics `45e76d26-21e8-40f1-af58-1cc181d6832f`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与联产品处理
 

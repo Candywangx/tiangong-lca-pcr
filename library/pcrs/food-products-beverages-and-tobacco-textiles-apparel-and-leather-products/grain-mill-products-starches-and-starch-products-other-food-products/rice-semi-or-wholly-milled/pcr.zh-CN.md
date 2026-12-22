@@ -35,7 +35,9 @@ sync_with: pcr.en-US.md
 | How much | 按申明接收水分计量的 1 kg 净稻米产品 |
 | How well | 符合所申明的碾白度、水分、碎米率、杂质、蒸谷状态和包装状态产品规范 |
 | How long or cycle | 前景数据包所代表的一个生产批次或生产期；不指定使用寿命 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `bulk_milled_rice` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -90,7 +92,6 @@ sync_with: pcr.en-US.md
 | `parboiling` | 蒸谷与再干燥 | conditional | 当申明产品使用前景设施内蒸制的稻谷生产时纳入 | 前景路线特定处理 | 转入碾米的蒸谷稻谷 kg |
 | `milling_separation` | 脱壳、碾白或抛光及分离 | required | 半碾或全碾稻米始终纳入 | 前景核心生产 | 合格散装碾米产品 kg |
 | `packaging` | 发运产品包装 | conditional | 当包装属于所申明厂门交付状态时纳入 | 前景精整 | 包装参考产品 kg |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：稻谷接收、清理与调理（`paddy_receiving_conditioning`）
 
@@ -416,9 +417,13 @@ sync_with: pcr.en-US.md
 
 这是可选包装之前的定量参考产出。记录净质量、水分、碾白度和碎米率。
 
+计量依据　将实测合格产出归一化后恰好为 1 kg。
+
+散装米取 `bulk_milled_rice`。包装后放行取 `packaged_milled_rice`，均按大米净质量并保留规定的碎米比例。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：半碾或全碾的稻米 `4125cc1c-d304-48b4-a701-f40a581df3c3`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：将实测合格产出归一化后恰好为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -640,44 +645,6 @@ sync_with: pcr.en-US.md
   - 证据类型：推理估算（`reasoned_estimate`）
 
 ##### 基本流
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：半碾或全碾的稻米 `4125cc1c-d304-48b4-a701-f40a581df3c3`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：半碾或全碾的稻米 `4125cc1c-d304-48b4-a701-f40a581df3c3`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

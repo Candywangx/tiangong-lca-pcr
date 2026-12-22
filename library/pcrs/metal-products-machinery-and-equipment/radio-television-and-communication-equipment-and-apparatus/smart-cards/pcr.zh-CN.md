@@ -35,7 +35,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格智能卡；除非明确纳入并单独报告，否则不含包装 |
 | How well | 满足所声明的物理、接口、电气、外观、个性化和质量验收规范 |
 | How long or cycle | 一个生产批次或报告期；使用寿命单独披露，不作为归一化基准 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_smart_cards` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -93,7 +95,6 @@ sync_with: pcr.en-US.md
 | `p_lamination_print_cut` | 层组装、层压、印刷、后处理和裁切 | required | 仅在前景记录保留负荷和收率时拆分或合并单元操作 | 将分层结构转化为尺寸合规的未个性化卡 | kg 合格未个性化卡 |
 | `p_personalization` | 逻辑和可视个性化 | conditional | 仅当参考产品为预个性化或完全个性化且操作位于厂界内时纳入 | 加载或编码数据并施加产品特定可视特征 | kg 合格个性化卡 |
 | `p_final_test_packaging` | 最终电气/外观测试、质量放行与包装 | required | 包装可位于参考质量之外，但随产品供应时须单独建清单 | 放行合格参考卡并区分拒品、返工和包装 | kg 合格参考卡 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：卡体材料制备及片材或卡坯成形（`p_card_body`）
 
@@ -560,13 +561,17 @@ sync_with: pcr.en-US.md
 
 ###### 合格参考智能卡（`reference_smart_cards`）
 
-按声明产品画像记录净包装质量、卡数量、尺寸和实测单卡质量，并将全部前景清单归一化到此产出。
+记录合格智能卡的验收质量、卡数量、实测单卡质量、接口、材料结构、芯片或模块、适用时的天线、尺寸、个性化状态及包装纳入情况。
 
 计算依据　实测合格批次质量；仅可依据 `calc_reference_mass` 使用数量换算质量。
 
+计量依据　按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
+
+最终测试放行取 `reference_smart_cards`。个性化和单独最终包装均在边界外且裁切后直接放行时取 `unpersonalized_cards`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：智能卡 `da4b294a-b663-486c-8e61-05dc1a40ad40`
 - 流属性/单位：Mass / kg
-- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -591,44 +596,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_final_release_records`
 
 ##### 基本流
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：智能卡 `da4b294a-b663-486c-8e61-05dc1a40ad40`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：智能卡 `da4b294a-b663-486c-8e61-05dc1a40ad40`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

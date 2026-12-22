@@ -33,7 +33,9 @@ Included operations are charge receipt, melting where required, oxidation, reduc
 | How much | 1,000 kg net conforming product at the producer gate |
 | How well | Meets the purchaser or refinery acceptance specification for copper assay, impurity profile, physical form, and, for anodes, geometry and integrity |
 | How long or cycle | One completed production lot; no use-duration function is assigned |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `ac_anode_copper` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -86,7 +88,6 @@ Product and gate — Net conforming mass leaving the foreground boundary, exclud
 | --- | --- | --- | --- | --- | --- |
 | `fire_refining` | Fire refining and off-gas handling | required | Always required for the declared product boundary | Foreground oxidation, reduction or poling, slag removal, and off-gas handling | Net fire-refined copper transferred to casting or sold as declared unrefined copper |
 | `anode_casting` | Anode casting and cooling | conditional | Include when the declared product is a copper anode; otherwise document non-applicability | Foreground casting, cooling, inspection, and reject return | 1,000 kg net conforming anode copper at the producer gate |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1000 kg |
 
 ### Process: Fire refining and off-gas handling (`fire_refining`)
 
@@ -398,9 +399,13 @@ Record only anodes accepted for transfer to electrolytic refining as reference o
 
 Source basis — 1,000 kg net conforming anode copper.
 
+Measurement basis — measured net conforming anode mass leaving casting.
+
+For accepted cast anodes use `ac_anode_copper`. For fire-refined copper sold before anode casting use `fr_unrefined_copper_output`. Exclude internally returned rejects. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Anode copper `23b431ee-f7a0-4788-b2e2-7361cd48d4ad`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net conforming anode mass leaving casting
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1000 kg reference flow
@@ -446,44 +451,6 @@ Source basis — per 1,000 kg net conforming anode copper.
 - Sources: `ec-jrc-nfm-bref-2017`
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1000 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1000 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1000 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1000 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

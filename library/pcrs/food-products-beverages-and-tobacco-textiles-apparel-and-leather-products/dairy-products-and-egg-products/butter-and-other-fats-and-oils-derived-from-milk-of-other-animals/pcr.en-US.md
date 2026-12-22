@@ -37,7 +37,9 @@ The foreground gate begins with receipt of declared other-animal milk, cream, bu
 | How much | 1 kg net product at the declared gate |
 | How well | Meets the declared product identity and market specification; records source species, product form, fat and moisture measurement basis where relevant, and packaging and storage state |
 | How long or cycle | One production lot delivered at the declared factory or dispatch gate; no use-duration function is assigned |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `unpackaged_reference_product` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -91,7 +93,6 @@ Product and gate — The Tiangong product flow identified below, qualified by so
 | --- | --- | --- | --- | --- | --- |
 | `milkfat_product_manufacturing` | Other-animal milkfat product manufacturing | required |  | foreground manufacturing from received species-identified feedstock through unpackaged product | 1 kg unpackaged reference product |
 | `packaging_and_dispatch_storage` | Packaging and dispatch storage | conditional | Include when packaging or post-packaging storage occurs before the declared reference gate. | foreground finishing and dispatch | 1 kg packaged reference product |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Other-animal milkfat product manufacturing (`milkfat_product_manufacturing`)
 
@@ -201,9 +202,13 @@ Record each cleaning or sanitation chemical actually consumed, including CIP dos
 
 Record the accepted net mass of the declared product form at the manufacturing gate. The selected Tiangong flow identity is fixed; lot-specific qualifiers establish whether a concrete dataset conforms to this residual species category.
 
+Measurement basis — measured accepted net product mass; normalize to 1 kg reference product.
+
+At the manufacturing outlet use `unpackaged_reference_product`. When the boundary includes packaging and dispatch storage use `packaged_reference_product`, excluding packaging mass. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Butter and other fats and oils derived from milk of other animals `57b3e5ff-3686-4435-96b5-9c09b765a0ac`
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted net product mass; normalize to 1 kg reference product
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -370,44 +375,6 @@ Record rejected, damaged, or unused packaging leaving the process by material an
 - Sources:
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Butter and other fats and oils derived from milk of other animals `57b3e5ff-3686-4435-96b5-9c09b765a0ac`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Butter and other fats and oils derived from milk of other animals `57b3e5ff-3686-4435-96b5-9c09b765a0ac`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net product, excluding packaging"
   how_well: "Meets the declared formulation, physical state, soluble-solids or moisture specification, food-safety release criteria, and market specification"
   how_long_or_cycle: "One completed manufacturing batch or campaign normalized to 1 kg released product"
-  reference_flow_link: "declared_gate_output"
+  reference_flow_link: "packaged_maple_syrup"
 system_boundary:
   rules:
     - rule_id: sb_route_exclusivity
@@ -149,12 +149,6 @@ process_map:
     inclusion_condition: "Include only packaging used for the single declared product."
     role: "Final foreground packaging and release"
     quantitative_reference: "1 kg net released product"
-  - id: gate_accounting
-    name: "Net output at the declared gate"
-    inclusion: "required"
-    inclusion_condition: "Only the declared route and gate"
-    role: "Accounting only"
-    quantitative_reference: "1 kg"
 process_inventory:
   - id: route_a_formulation
     label: "Family A formulation, mixing/coating, and conditional drying"
@@ -1420,9 +1414,9 @@ process_inventory:
           name: "Maple syrup"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This card records the named atomic exchange for the stated route condition."
+          description: "This card records the named atomic exchange for the stated route condition. Measurement basis — measured net released product; applicable only to Family B syrup. Use packaged_maple_syrup for family B syrup, packaged_maple_sugar for family B solid sugar and packaged_formulated_sugar for family A. Measure only the released net contents. Apply the stated quantity only to the matching released product. Leave other product variants inactive."
           amount:
-            expression: "measured net released product; applicable only to Family B syrup"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
@@ -1670,54 +1664,6 @@ process_inventory:
               collection_protocol_id: cp_waste_and_release
               source_ids: []
             ranges: []
-      elementary:
-        []
-  - id: gate_accounting
-    label: "Net output at the declared gate"
-    inputs:
-      product:
-        - row_id: declared_gate_transfer
-          role: "Transfer from the last included stage"
-          name: "Product released by the selected route as defined in Section 3"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: declared_gate_output
-          role: "Declared reference output"
-          name: "Product released by the selected route as defined in Section 3"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
       elementary:
         []
 allocation_rules:
@@ -1981,19 +1927,19 @@ data_sources:
     used_for: "Fuel-specific energy activity data and direct CO2, CH4, and N2O calculation method"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ca38a7c8bb5a0db4f78e48d7ba28965baa8f8d12d193e4a18c7397d37998f580"
+  source_sha256: "sha256:e6b19215363749bb7e548598dea27e0a328005e2077609e94643c6b239229573"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5855"
+    - unit_id: "normative_6098"
       family: "system_boundary"
       span:
         start:
-          offset: 5855
-          line: 64
+          offset: 6098
+          line: 68
           column: 1
         end:
-          offset: 8441
-          line: 85
+          offset: 8684
+          line: 89
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Family A: purchased refined cane or beet sugar accepted at the formulation site. Family B: maple sap accepted at the sugarhouse or processing site. |\n| starting_condition_role | Foreground gate input; upstream production is represented by linked supplier or background datasets. |\n| product_classification_scope | One declared product within CPC 3.0 subclass 23530; the subclass contains two methodologically distinct product families. |\n| recursive_input_rule | If a same-category intermediate crosses the boundary, record its exact product identity and supplier dataset once and exclude the upstream processes already represented by that dataset; do not recursively reapply this PCR. |\n| upstream_dataset_requirement | Family A requires upstream datasets for refined cane sugar, refined beet sugar, ingredients, utilities, fuels, and packaging. Family B requires upstream datasets for maple sap, filtration materials, utilities, fuels, and packaging. |\n| disclosure | Declare the selected family and product state, starting condition, included substeps, drying/crystallization/RO status, heat source and fuels, packaging bill of materials, site, period, and any excluded or shared operation. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_route_exclusivity` | foreground system | Model exactly one of Family A or Family B. Do not include inactive-family processes or assume both families occur. | `unsd-cpc-3-0-structure-2024` |\n| `sb_family_a_start` | Family A | Start at purchased refined sugar receipt and include formulation, mixing or coating, conditional drying, cleaning, and packaging through released product. | `unsd-cpc-3-0-structure-2024`; `eu-pef-method-2021` |\n| `sb_family_b_start` | Family B | Start at maple sap receipt and include filtration, evaporation/concentration, cleaning, packaging, and crystallization only for solid maple sugar. | `cornell-maple-beginners-notebook-2019`; `penn-state-maple-syrup-production` |\n| `sb_complete_foreground` | selected route | Record all known material, water, energy, product, waste, wastewater, sludge, and direct elementary flows for included foreground operations. | `eu-pef-method-2021` |\n| `sb_stationary_combustion` | on-site heat generation | Record each combusted fuel separately and calculate direct carbon dioxide, methane, and nitrous oxide; distinguish fossil and biogenic carbon dioxide. | `ipcc-2006-stationary-combustion`; `checkoway-et-al-maple-footprint-2024` |\n\n"
       headings:
@@ -2012,12 +1958,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5855
-              line: 64
+              offset: 6098
+              line: 68
               column: 1
             end:
-              offset: 5876
-              line: 64
+              offset: 6119
+              line: 68
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -2032,16 +1978,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_66538"
+    - unit_id: "normative_65597"
       family: "allocation"
       span:
         start:
-          offset: 66538
-          line: 1442
+          offset: 65597
+          line: 1411
           column: 1
         end:
-          offset: 67812
-          line: 1451
+          offset: 66871
+          line: 1420
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_subdivide_routes` | all foreground operations | First subdivide Family A, Family B, syrup, solid sugar, and packaging lines using meters, batch records, and production time; never allocate burdens across the two product families by default. | `eu-pef-method-2021` |\n| `alloc_internal_heat` | on-site heat generation | Assign metered steam or useful heat directly to the consuming route; allocate only the unmetered remainder using a documented physical driver such as delivered energy. | `eu-pef-method-2021` |\n| `alloc_shared_cleaning` | equipment cleaning | Assign recipe- or campaign-specific cleaning directly; otherwise allocate shared cleaning using recorded cleaning time, vessel volume, or product-contact area and disclose the selected physical driver. | `eu-pef-method-2021` |\n| `alloc_recovered_material` | recovered product, filter residue, ash, and packaging waste | Treat a material as a co-product only when it has a documented beneficial use and economic or functional value; otherwise model it as waste with its treatment. Report avoided-burden or recycling substitution only in a separate declared scenario. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -2060,12 +2006,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 66538
-              line: 1442
+              offset: 65597
+              line: 1411
               column: 1
             end:
-              offset: 66578
-              line: 1442
+              offset: 65637
+              line: 1411
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2080,16 +2026,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_75509"
+    - unit_id: "normative_74568"
       family: "validation"
       span:
         start:
-          offset: 75509
-          line: 1487
+          offset: 74568
+          line: 1456
           column: 1
         end:
-          offset: 77661
-          line: 1501
+          offset: 76720
+          line: 1470
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_one_family` | dataset | Pass only when exactly one of Family A or Family B is selected and inactive-family exchanges are absent. | `unsd-cpc-3-0-structure-2024` |\n| `val_product_state` | Family B | Pass only when syrup or solid_sugar is declared; require crystallization for solid_sugar and prohibit it as a default syrup step. | `cornell-maple-beginners-notebook-2019` |\n| `val_family_a_steps` | Family A | Require purchased refined sugar, each actual flavouring/colour/anti-caking/carrier input, mixing or coating, conditional drying disclosure, product loss, cleaning, and packaging. | `eu-pef-method-2021` |\n| `val_family_b_steps` | Family B | Require maple sap receipt, filtration media, filtration residue, evaporation/concentration, product loss, wastewater, cleaning, packaging, and conditional crystallization disclosure. | `cornell-maple-beginners-notebook-2019`; `penn-state-maple-syrup-production` |\n| `val_fuels_and_emissions` | on-site combustion | Require a separate input for every actual fuel and fuel-resolved calculations for fossil CO2, biogenic CO2 when biomass is used, CH4, and N2O. | `ipcc-2006-stationary-combustion` |\n| `val_packaging_atomicity` | packaging | Require every actual primary, closure, label, secondary, tertiary, and reusable packaging component as a separate material flow and every physically separate packaging-waste stream as a separate output. | `eu-pef-method-2021` |\n| `val_reference_mass` | reference product | Require 1 kg net released product with the Mass and Units of mass UUIDs stated in section 3; packaging shall not be included in the reference mass. |  |\n| `val_mass_balance` | each route | Require an explained route mass-balance residual and prohibit hiding product loss, filter residue, wastewater, sludge, packaging waste, or evaporation in an unclassified difference. | `eu-pef-method-2021` |\n| `val_range_provenance` | ranges | Reject equal lower/upper bounds copied from one value and reject inferred empirical ranges without at least two independent compatible original sources. |  |\n\n"
       headings:
@@ -2108,12 +2054,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 75509
-              line: 1487
+              offset: 74568
+              line: 1456
               column: 1
             end:
-              offset: 75531
-              line: 1487
+              offset: 74590
+              line: 1456
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2132,285 +2078,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_5855"
+      unit_id: "normative_6098"
       source_span:
         start:
-          offset: 7236
-          line: 79
+          offset: 7479
+          line: 83
           column: 1
         end:
-          offset: 7431
-          line: 79
+          offset: 7674
+          line: 83
           column: 196
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_family_a_start"
       identity_kind: "explicit"
-      unit_id: "normative_5855"
+      unit_id: "normative_6098"
       source_span:
         start:
-          offset: 7432
-          line: 80
+          offset: 7675
+          line: 84
           column: 1
         end:
-          offset: 7677
-          line: 80
+          offset: 7920
+          line: 84
           column: 246
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_family_b_start"
       identity_kind: "explicit"
-      unit_id: "normative_5855"
+      unit_id: "normative_6098"
       source_span:
         start:
-          offset: 7678
-          line: 81
+          offset: 7921
+          line: 85
           column: 1
         end:
-          offset: 7940
-          line: 81
+          offset: 8183
+          line: 85
           column: 263
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_complete_foreground"
       identity_kind: "explicit"
-      unit_id: "normative_5855"
+      unit_id: "normative_6098"
       source_span:
         start:
-          offset: 7941
-          line: 82
+          offset: 8184
+          line: 86
           column: 1
         end:
-          offset: 8153
-          line: 82
+          offset: 8396
+          line: 86
           column: 213
     - pointer: "/system_boundary/rules/4"
       rule_id: "sb_stationary_combustion"
       identity_kind: "explicit"
-      unit_id: "normative_5855"
+      unit_id: "normative_6098"
       source_span:
         start:
-          offset: 8154
-          line: 83
+          offset: 8397
+          line: 87
           column: 1
         end:
-          offset: 8439
-          line: 83
+          offset: 8682
+          line: 87
           column: 286
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_subdivide_routes"
       identity_kind: "explicit"
-      unit_id: "normative_66538"
+      unit_id: "normative_65597"
       source_span:
         start:
-          offset: 66651
-          line: 1446
+          offset: 65710
+          line: 1415
           column: 1
         end:
-          offset: 66925
-          line: 1446
+          offset: 65984
+          line: 1415
           column: 275
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_internal_heat"
       identity_kind: "explicit"
-      unit_id: "normative_66538"
+      unit_id: "normative_65597"
       source_span:
         start:
-          offset: 66926
-          line: 1447
+          offset: 65985
+          line: 1416
           column: 1
         end:
-          offset: 67170
-          line: 1447
+          offset: 66229
+          line: 1416
           column: 245
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_shared_cleaning"
       identity_kind: "explicit"
-      unit_id: "normative_66538"
+      unit_id: "normative_65597"
       source_span:
         start:
-          offset: 67171
-          line: 1448
+          offset: 66230
+          line: 1417
           column: 1
         end:
-          offset: 67446
-          line: 1448
+          offset: 66505
+          line: 1417
           column: 276
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_recovered_material"
       identity_kind: "explicit"
-      unit_id: "normative_66538"
+      unit_id: "normative_65597"
       source_span:
         start:
-          offset: 67447
-          line: 1449
+          offset: 66506
+          line: 1418
           column: 1
         end:
-          offset: 67810
-          line: 1449
+          offset: 66869
+          line: 1418
           column: 364
     - pointer: "/validation_rules/0"
       rule_id: "val_one_family"
       identity_kind: "explicit"
-      unit_id: "normative_75509"
+      unit_id: "normative_74568"
       source_span:
         start:
-          offset: 75604
-          line: 1491
+          offset: 74663
+          line: 1460
           column: 1
         end:
-          offset: 75773
-          line: 1491
+          offset: 74832
+          line: 1460
           column: 170
     - pointer: "/validation_rules/1"
       rule_id: "val_product_state"
       identity_kind: "explicit"
-      unit_id: "normative_75509"
+      unit_id: "normative_74568"
       source_span:
         start:
-          offset: 75774
-          line: 1492
+          offset: 74833
+          line: 1461
           column: 1
         end:
-          offset: 75982
-          line: 1492
+          offset: 75041
+          line: 1461
           column: 209
     - pointer: "/validation_rules/2"
       rule_id: "val_family_a_steps"
       identity_kind: "explicit"
-      unit_id: "normative_75509"
+      unit_id: "normative_74568"
       source_span:
         start:
-          offset: 75983
-          line: 1493
+          offset: 75042
+          line: 1462
           column: 1
         end:
-          offset: 76222
-          line: 1493
+          offset: 75281
+          line: 1462
           column: 240
     - pointer: "/validation_rules/3"
       rule_id: "val_family_b_steps"
       identity_kind: "explicit"
-      unit_id: "normative_75509"
+      unit_id: "normative_74568"
       source_span:
         start:
-          offset: 76223
-          line: 1494
+          offset: 75282
+          line: 1463
           column: 1
         end:
-          offset: 76522
-          line: 1494
+          offset: 75581
+          line: 1463
           column: 300
     - pointer: "/validation_rules/4"
       rule_id: "val_fuels_and_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_75509"
+      unit_id: "normative_74568"
       source_span:
         start:
-          offset: 76523
-          line: 1495
+          offset: 75582
+          line: 1464
           column: 1
         end:
-          offset: 76754
-          line: 1495
+          offset: 75813
+          line: 1464
           column: 232
     - pointer: "/validation_rules/5"
       rule_id: "val_packaging_atomicity"
       identity_kind: "explicit"
-      unit_id: "normative_75509"
+      unit_id: "normative_74568"
       source_span:
         start:
-          offset: 76755
-          line: 1496
+          offset: 75814
+          line: 1465
           column: 1
         end:
-          offset: 77024
-          line: 1496
+          offset: 76083
+          line: 1465
           column: 270
     - pointer: "/validation_rules/6"
       rule_id: "val_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_75509"
+      unit_id: "normative_74568"
       source_span:
         start:
-          offset: 77025
-          line: 1497
+          offset: 76084
+          line: 1466
           column: 1
         end:
-          offset: 77222
-          line: 1497
+          offset: 76281
+          line: 1466
           column: 198
     - pointer: "/validation_rules/7"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_75509"
+      unit_id: "normative_74568"
       source_span:
         start:
-          offset: 77223
-          line: 1498
+          offset: 76282
+          line: 1467
           column: 1
         end:
-          offset: 77465
-          line: 1498
+          offset: 76524
+          line: 1467
           column: 243
     - pointer: "/validation_rules/8"
       rule_id: "val_range_provenance"
       identity_kind: "explicit"
-      unit_id: "normative_75509"
+      unit_id: "normative_74568"
       source_span:
         start:
-          offset: 77466
-          line: 1499
+          offset: 76525
+          line: 1468
           column: 1
         end:
-          offset: 77659
-          line: 1499
+          offset: 76718
+          line: 1468
           column: 194
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5855"
+      unit_id: "normative_6098"
       source_span:
         start:
-          offset: 5855
-          line: 64
-          column: 1
-        end:
-          offset: 5876
-          line: 64
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5855"
-      source_span:
-        start:
-          offset: 5904
+          offset: 6098
           line: 68
           column: 1
         end:
-          offset: 7163
-          line: 75
+          offset: 6119
+          line: 68
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6098"
+      source_span:
+        start:
+          offset: 6147
+          line: 72
+          column: 1
+        end:
+          offset: 7406
+          line: 79
           column: 241
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_66538"
+      unit_id: "normative_65597"
       source_span:
         start:
-          offset: 66538
-          line: 1442
+          offset: 65597
+          line: 1411
           column: 1
         end:
-          offset: 66578
-          line: 1442
+          offset: 65637
+          line: 1411
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_75509"
+      unit_id: "normative_74568"
       source_span:
         start:
-          offset: 75509
-          line: 1487
+          offset: 74568
+          line: 1456
           column: 1
         end:
-          offset: 75531
-          line: 1487
+          offset: 74590
+          line: 1456
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2419,5 +2365,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ca38a7c8bb5a0db4f78e48d7ba28965baa8f8d12d193e4a18c7397d37998f580"
-  generated_content_sha256: "sha256:f614b27644831d9540210c056bcb18618c977f3f37fd5e42562abead5d2b26ce"
+    sha256: "sha256:e6b19215363749bb7e548598dea27e0a328005e2077609e94643c6b239229573"
+  generated_content_sha256: "sha256:6aaf79bda272c0b998e68bbd3244ce89af74512feb911f1354d25061e3b2286a"

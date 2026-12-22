@@ -35,7 +35,9 @@ This PCR does not cover bare semiconductor dies or wafers, standalone integrated
 | How much | 1 kg of accepted smart cards, excluding packaging unless packaging is explicitly included and separately reported |
 | How well | Meets the declared physical, interface, electrical, visual, personalization, and quality-acceptance specification |
 | How long or cycle | One production lot or reporting campaign; service life is disclosed separately and is not the normalization basis |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_smart_cards` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -93,7 +95,6 @@ Product and gate — Accepted reference-product output from `p_final_test_packag
 | `p_lamination_print_cut` | Layer assembly, lamination, printing, finishing, and cutting | required | Split or combine unit operations only when foreground records preserve their burdens and yields | Convert layered constructions into dimensionally conforming unpersonalized cards | kg conforming unpersonalized cards |
 | `p_personalization` | Logical and visual personalization | conditional | Include only when the reference product is pre-personalized or fully personalized and the operations occur inside the plant boundary | Load or encode data and apply product-specific visual features | kg accepted personalized cards |
 | `p_final_test_packaging` | Final electrical/visual test, quality release, and packaging | required | Packaging may be outside the reference mass but must be separately inventoried when supplied with the product | Release accepted reference cards and segregate rejects, rework, and packaging | kg accepted reference cards |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Card-body material preparation and sheet or blank formation (`p_card_body`)
 
@@ -564,9 +565,13 @@ This is the reference output. Record accepted mass, count, measured unit-mass ba
 
 Calculation — measured accepted lot mass; count-derived mass is allowed only under `calc_reference_mass`.
 
+Measurement basis — Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
+
+Use `reference_smart_cards` at final test and release. When personalization and separate final packaging are both outside the boundary and the cards are released after cutting, use `unpersonalized_cards`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Smart cards `da4b294a-b663-486c-8e61-05dc1a40ad40`
 - Flow property / unit: Mass / kg
-- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -591,44 +596,6 @@ Record failed cards, cards routed to rework, cards destroyed after failed rework
 - Collection protocol: `cp_final_release_records`
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Smart cards `da4b294a-b663-486c-8e61-05dc1a40ad40`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Smart cards `da4b294a-b663-486c-8e61-05dc1a40ad40`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

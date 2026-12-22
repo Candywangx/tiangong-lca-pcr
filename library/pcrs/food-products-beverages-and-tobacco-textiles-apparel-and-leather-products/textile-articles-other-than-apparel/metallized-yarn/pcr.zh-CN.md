@@ -33,7 +33,9 @@ sync_with: pcr.en-US.md
 | How much | 工厂门口 1 kg 可销售金属化纱线净干质量。 |
 | How well | 符合生产者声明的基材、金属种类、金属质量分数、纱线结构、线密度、覆层状态和验收规范。 |
 | How long or cycle | 一个已完成生产批次；本中间产品不规定服务寿命。 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `metallized_yarn_output_coating` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -90,7 +92,6 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | `metal_coating` | 直接金属覆层、检验和卷绕 | conditional | 金属直接沉积或镀覆到纺织纱线时纳入。 | 以一种已声明纺织基材和一种已声明金属形成验收金属覆层纱线。 | 此路线 1 kg 验收金属化纱线 |
 | `metal_filament_combination` | 金属单丝结合、检验和卷绕 | conditional | 金属单丝与纺织基纱加捻或包缠时纳入。 | 以一种已声明基纱和一根已声明金属单丝形成验收复合金属纱线。 | 此路线 1 kg 验收金属化纱线 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：直接金属覆层、检验和卷绕（`metal_coating`）
 
@@ -161,9 +162,13 @@ sync_with: pcr.en-US.md
 
 验收覆层纱线是在完成在线检验、返工核算和卷绕后的路线特定参考产品。其净干质量不包括筒管、线轴、载体和运输包装。
 
+计量依据　根据参考流定义，恰好 1 kg 验收纱线净干质量。
+
+直接沉积或镀覆金属取 `metallized_yarn_output_coating`，金属单丝与基纱加捻或包缠取 `metallized_yarn_output_combination`。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+
 - 选定流：金属化纱线 `fae82400-7c2c-4779-a516-2c6dcdbee472`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：根据参考流定义，恰好 1 kg 验收纱线净干质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -291,44 +296,6 @@ sync_with: pcr.en-US.md
 - 来源：
 
 ##### 基本流
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：金属化纱线 `fae82400-7c2c-4779-a516-2c6dcdbee472`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：金属化纱线 `fae82400-7c2c-4779-a516-2c6dcdbee472`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

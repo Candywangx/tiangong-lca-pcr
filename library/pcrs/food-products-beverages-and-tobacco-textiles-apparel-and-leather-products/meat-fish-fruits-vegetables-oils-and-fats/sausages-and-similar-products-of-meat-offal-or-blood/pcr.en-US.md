@@ -33,7 +33,9 @@ Complete meals are excluded. Meat, offal, blood, galantine, meat paste, pâté, 
 | How much | 1 kg net conforming edible product, excluding every packaging material. |
 | How well | Meets the locked product specification, formulation revision, process-control release criteria, and final temperature or shelf-stability condition. |
 | How long or cycle | One released production batch; storage duration through facility-gate release is disclosed. |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `final_product_pork_fresh_chilled` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -111,7 +113,6 @@ Product and gate — The reference amount is assigned to exactly one concrete fi
 | `hygiene_cleaning_sanitation` | Hygiene cleaning and sanitation | `required` | Always include product-contact and area cleaning attributable to the locked production campaign. | Foreground cleaning, rinsing, sanitation, and residue removal. | cleaning campaign attributable to the locked product batch |
 | `onsite_heat_generation` | Onsite heat generation | `conditional` | Include only when steam or hot water is generated within the foreground facility. | Foreground boiler or heater operation for internally supplied steam or hot water. | measured onsite steam or hot-water output attributable to the locked batch |
 | `onsite_wastewater_treatment` | Onsite wastewater treatment | `conditional` | Include only when wastewater is treated inside the foreground facility boundary. | Foreground physical, chemical, and biological treatment of the two named wastewater streams. | measured wastewater volume treated for the locked production campaign |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Formulation material receiving and cold storage (`formulation_material_receiving`)
 
@@ -5927,9 +5928,13 @@ Propane (R290) refrigerant makeup is recorded as one atomic input exchange in th
 
 Pork fresh sausage, chilled is recorded as one atomic output exchange in this process; it is not a proxy for any other material, carrier, waste, or emission.
 
+Measurement basis — Record the measured foreground amount crossing this process boundary for the locked batch.
+
+Only chilled fresh pork sausage uses `final_product_pork_fresh_chilled`. Match exactly one final_product_ row at packaging_cold_storage_release to the declared species, tissue, processing and storage state. Never assign the pork flow to another product. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+
 - Selected flow: Pork fresh sausage, chilled
 - Flow property / unit: Mass / kg
-- Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -8150,44 +8155,6 @@ Ammonia to air is recorded as one atomic output exchange in this process; it is 
 - UUID status: Unresolved; blank pending exact dual-kernel verification.
 - Applicability: Record only when Ammonia to air physically crosses the process boundary for the single locked product formulation and treatment sequence; otherwise mark this atomic row not applicable.
 - Uncertainty: Retain sampling or mass-balance method, detection limit, temporal representativeness, conversion records, and analytical uncertainty.
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

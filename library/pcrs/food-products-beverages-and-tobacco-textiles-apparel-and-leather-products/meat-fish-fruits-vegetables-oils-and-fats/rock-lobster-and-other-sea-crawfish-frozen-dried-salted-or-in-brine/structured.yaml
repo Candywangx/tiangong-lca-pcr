@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net target product mass"
   how_well: "Conforms to the declared species, presentation, preservation route, food-safety controls, and dispatch condition"
   how_long_or_cycle: "One production lot through the producer dispatch gate; frozen storage duration is declared for the frozen route"
-  reference_flow_link: "declared_gate_output"
+  reference_flow_link: "packaged_preserved_product"
 system_boundary:
   rules:
     - rule_id: boundary_route_separation
@@ -121,12 +121,6 @@ process_map:
     inclusion_condition: "Include only for the frozen route and only through the declared producer-gate dispatch point"
     role: "Foreground cold storage"
     quantitative_reference: "Per 1 kg net frozen reference product and declared storage duration"
-  - id: gate_accounting
-    name: "Net output at the declared gate"
-    inclusion: "required"
-    inclusion_condition: "Only the declared route and gate"
-    role: "Accounting only"
-    quantitative_reference: "1 kg"
 process_inventory:
   - id: receipt_and_preparation
     label: "Receipt and preparation"
@@ -567,9 +561,9 @@ process_inventory:
           flow_ref:
             uuid: "7b3eb43f-1808-43ec-963b-40e088052194"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "For dried, dry-salted, and brined routes this is the producer-gate reference product; for the frozen route it transfers to frozen storage."
+          description: "For dried, dry-salted, and brined routes this is the producer-gate reference product; for the frozen route it transfers to frozen storage. Measurement basis — 1 kg net target product mass at the applicable gate. Use packaged_preserved_product when the gate is packaging. For frozen product dispatched from included cold storage use frozen_product_at_dispatch. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
           amount:
-            expression: "1 kg net target product mass at the applicable gate"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "not_applicable"
             basis:
@@ -738,58 +732,6 @@ process_inventory:
                 basis_kind: "storage_duration"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
-  - id: gate_accounting
-    label: "Net output at the declared gate"
-    inputs:
-      product:
-        - row_id: declared_gate_transfer
-          role: "Transfer from the last included stage"
-          name: "Rock lobster and other sea crawfish, frozen, dried, salted or in brine"
-          flow_type: "product"
-          flow_ref:
-            uuid: "7b3eb43f-1808-43ec-963b-40e088052194"
-          property_unit: "Mass / kg"
-          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: declared_gate_output
-          role: "Declared reference output"
-          name: "Rock lobster and other sea crawfish, frozen, dried, salted or in brine"
-          flow_type: "product"
-          flow_ref:
-            uuid: "7b3eb43f-1808-43ec-963b-40e088052194"
-          property_unit: "Mass / kg"
-          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
 allocation_rules:
   - rule_id: allocation_subdivide_routes
     applies_to: "frozen, dried, dry-salted, and brined production"
@@ -998,19 +940,19 @@ data_sources:
     used_for: "Functional-unit and boundary consistency, primary data, allocation hierarchy, data-quality assessment, and disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:fb8192c10f3ce5e1c780502b6b8caba82e1ebe11a78fbe1e4f77fe7da661daf9"
+  source_sha256: "sha256:1a1a3b1bae62590391d327c3099a205b752fc257d52b0bb22e743b1f2e9a33de"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5318"
+    - unit_id: "normative_5491"
       family: "system_boundary"
       span:
         start:
-          offset: 5318
-          line: 62
+          offset: 5491
+          line: 64
           column: 1
         end:
-          offset: 7583
-          line: 81
+          offset: 7756
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Species or commercial species group; live/fresh/chilled or other received state; whole/tail/other presentation; shell and cooking status; received mass and temperature; supplier lot; origin and upstream dataset reference |\n| starting_condition_role | Processing-gate input whose harvesting or aquaculture and inbound supply-chain burdens are supplied by upstream datasets |\n| product_classification_scope | Preserved rock lobster and other sea crawfish corresponding to CPC 3.0 code 21252, used only as classification context |\n| recursive_input_rule | If an already-preserved product in this same category is repacked, reconditioned, or stored, record it as an upstream product input and do not recreate its earlier preservation processes in the foreground system. |\n| upstream_dataset_requirement | Upstream datasets shall represent the declared species, production origin, source state, and inbound transport to the processing gate; proxies and mismatches shall be disclosed. |\n| disclosure | Declare starting condition, preservation route, edible presentation, process location, lot period, cut-offs, upstream dataset choices, cold-chain hand-off, and any route aggregation. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_separation` | foreground process boundary | Include receipt and preparation, exactly one declared preservation route, packaging, and frozen storage only when the product is frozen; never include non-applicable route operations as zero-data placeholders in a route result. | `codex-cxc-52-2003`; `unsd-cpc-3-0-2025` |\n| `boundary_upstream_supply` | source crustaceans and inbound supply | Represent harvesting or aquaculture, vessel or farm operations, and inbound transport with upstream datasets matched to the declared source condition. | `eu-pef-2021-2279` |\n| `boundary_food_safety_records` | foreground handling and preservation | Retain lot traceability, time-temperature, hygiene, salting/brining/drying control, and release records applicable to the declared route; these records support inventory quality but do not replace regulatory compliance. | `codex-cxc-52-2003` |\n\n"
       headings:
@@ -1029,12 +971,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5318
-              line: 62
+              offset: 5491
+              line: 64
               column: 1
             end:
-              offset: 5339
-              line: 62
+              offset: 5512
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1049,16 +991,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32683"
+    - unit_id: "normative_31601"
       family: "allocation"
       span:
         start:
-          offset: 32683
-          line: 650
+          offset: 31601
+          line: 617
           column: 1
         end:
-          offset: 33852
-          line: 658
+          offset: 32770
+          line: 625
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_routes` | frozen, dried, dry-salted, and brined production | Subdivide route-specific processes, utilities, yields, and wastes before allocation. Report each route result separately and do not use an unconditional multi-route average. | `eu-pef-2021-2279` |\n| `allocation_shared_operations` | shared preparation, packaging, and site utilities | Use direct measurement first; otherwise use a documented physical causal driver such as processed mass, metered operating time, or capacity-time. If no physical relationship can be justified, use a documented economic allocation with contemporaneous prices and a sensitivity result. | `eu-pef-2021-2279` |\n| `allocation_residues_and_coproducts` | shell, viscera, rejects, recovered product, and other outputs | Classify each output as product, co-product, or waste using its actual destination. Avoid allocation by process subdivision; when unavoidable, apply the same physical-then-economic hierarchy and disclose any credits or substituted products separately. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -1077,12 +1019,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32683
-              line: 650
+              offset: 31601
+              line: 617
               column: 1
             end:
-              offset: 32723
-              line: 650
+              offset: 31641
+              line: 617
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1097,16 +1039,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41470"
+    - unit_id: "normative_40388"
       family: "validation"
       span:
         start:
-          offset: 41470
-          line: 692
+          offset: 40388
+          line: 659
           column: 1
         end:
-          offset: 43314
-          line: 703
+          offset: 42232
+          line: 670
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference flow and packaged output | Verify one reference flow equals exactly 1 kg net target product using the declared drainage, glaze, packaging, and shell basis and the specified Mass property and unit group UUIDs. | `codex-cxc-52-2003` |\n| `validate_single_route` | process map and inventory | Verify exactly one of `frozen`, `dried`, `dry_salted`, or `brined` is declared for each result; frozen storage shall appear only for `frozen`, while salt and brine inputs shall appear only when used by the declared route. | `codex-cxc-52-2003`; `unsd-cpc-3-0-2025` |\n| `validate_mass_and_utility_completeness` | foreground inventory | Verify process mass reconciliation and coverage of material water or ice, electricity, thermal energy, salt, packaging, residues, wastewater or spent brine, and refrigerant flows applicable to the route; require a documented zero or exclusion for any applicable missing flow. | `eu-pef-2021-2279` |\n| `validate_food_safety_traceability` | lot and route records | Verify traceable lots and applicable time-temperature, hygiene, drying, salting/brining, and release-control records are retained; failure is a data-quality finding and this PCR does not certify legal compliance. | `codex-cxc-52-2003` |\n| `validate_provisional_ranges` | reasoned-estimate QA guardrails | Flag values outside a provisional range for investigation, but never replace foreground records with the range; all provisional ranges remain review items before activation. |  |\n| `validate_uuid_completeness` | non-reference inventory flows | Before activation, resolve and review Tiangong UUIDs for material non-reference flows or document an approved semantic fallback; the reference flow UUID is mandatory. |  |\n\n"
       headings:
@@ -1125,12 +1067,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41470
-              line: 692
+              offset: 40388
+              line: 659
               column: 1
             end:
-              offset: 41492
-              line: 692
+              offset: 40410
+              line: 659
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1149,207 +1091,207 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_route_separation"
       identity_kind: "explicit"
-      unit_id: "normative_5318"
+      unit_id: "normative_5491"
       source_span:
         start:
-          offset: 6684
-          line: 77
+          offset: 6857
+          line: 79
           column: 1
         end:
-          offset: 7018
-          line: 77
+          offset: 7191
+          line: 79
           column: 335
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_supply"
       identity_kind: "explicit"
-      unit_id: "normative_5318"
+      unit_id: "normative_5491"
       source_span:
         start:
-          offset: 7019
-          line: 78
+          offset: 7192
+          line: 80
           column: 1
         end:
-          offset: 7263
-          line: 78
+          offset: 7436
+          line: 80
           column: 245
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_food_safety_records"
       identity_kind: "explicit"
-      unit_id: "normative_5318"
+      unit_id: "normative_5491"
       source_span:
         start:
-          offset: 7264
-          line: 79
+          offset: 7437
+          line: 81
           column: 1
         end:
-          offset: 7581
-          line: 79
+          offset: 7754
+          line: 81
           column: 318
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_routes"
       identity_kind: "explicit"
-      unit_id: "normative_32683"
+      unit_id: "normative_31601"
       source_span:
         start:
-          offset: 32796
-          line: 654
+          offset: 31714
+          line: 621
           column: 1
         end:
-          offset: 33077
-          line: 654
+          offset: 31995
+          line: 621
           column: 282
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_32683"
+      unit_id: "normative_31601"
       source_span:
         start:
-          offset: 33078
-          line: 655
+          offset: 31996
+          line: 622
           column: 1
         end:
-          offset: 33470
-          line: 655
+          offset: 32388
+          line: 622
           column: 393
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residues_and_coproducts"
       identity_kind: "explicit"
-      unit_id: "normative_32683"
+      unit_id: "normative_31601"
       source_span:
         start:
-          offset: 33471
-          line: 656
+          offset: 32389
+          line: 623
           column: 1
         end:
-          offset: 33850
-          line: 656
+          offset: 32768
+          line: 623
           column: 380
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_41470"
+      unit_id: "normative_40388"
       source_span:
         start:
-          offset: 41565
-          line: 696
+          offset: 40483
+          line: 663
           column: 1
         end:
-          offset: 41837
-          line: 696
+          offset: 40755
+          line: 663
           column: 273
     - pointer: "/validation_rules/1"
       rule_id: "validate_single_route"
       identity_kind: "explicit"
-      unit_id: "normative_41470"
+      unit_id: "normative_40388"
       source_span:
         start:
-          offset: 41838
-          line: 697
+          offset: 40756
+          line: 664
           column: 1
         end:
-          offset: 42160
-          line: 697
+          offset: 41078
+          line: 664
           column: 323
     - pointer: "/validation_rules/2"
       rule_id: "validate_mass_and_utility_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_41470"
+      unit_id: "normative_40388"
       source_span:
         start:
-          offset: 42161
-          line: 698
+          offset: 41079
+          line: 665
           column: 1
         end:
-          offset: 42527
-          line: 698
+          offset: 41445
+          line: 665
           column: 367
     - pointer: "/validation_rules/3"
       rule_id: "validate_food_safety_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_41470"
+      unit_id: "normative_40388"
       source_span:
         start:
-          offset: 42528
-          line: 699
+          offset: 41446
+          line: 666
           column: 1
         end:
-          offset: 42828
-          line: 699
+          offset: 41746
+          line: 666
           column: 301
     - pointer: "/validation_rules/4"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_41470"
+      unit_id: "normative_40388"
       source_span:
         start:
-          offset: 42829
-          line: 700
+          offset: 41747
+          line: 667
           column: 1
         end:
-          offset: 43075
-          line: 700
+          offset: 41993
+          line: 667
           column: 247
     - pointer: "/validation_rules/5"
       rule_id: "validate_uuid_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_41470"
+      unit_id: "normative_40388"
       source_span:
         start:
-          offset: 43076
-          line: 701
+          offset: 41994
+          line: 668
           column: 1
         end:
-          offset: 43312
-          line: 701
+          offset: 42230
+          line: 668
           column: 237
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5318"
+      unit_id: "normative_5491"
       source_span:
         start:
-          offset: 5318
-          line: 62
+          offset: 5491
+          line: 64
           column: 1
         end:
-          offset: 5339
-          line: 62
+          offset: 5512
+          line: 64
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5318"
+      unit_id: "normative_5491"
       source_span:
         start:
-          offset: 5367
-          line: 66
+          offset: 5540
+          line: 68
           column: 1
         end:
-          offset: 6611
-          line: 73
+          offset: 6784
+          line: 75
           column: 200
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32683"
+      unit_id: "normative_31601"
       source_span:
         start:
-          offset: 32683
-          line: 650
+          offset: 31601
+          line: 617
           column: 1
         end:
-          offset: 32723
-          line: 650
+          offset: 31641
+          line: 617
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41470"
+      unit_id: "normative_40388"
       source_span:
         start:
-          offset: 41470
-          line: 692
+          offset: 40388
+          line: 659
           column: 1
         end:
-          offset: 41492
-          line: 692
+          offset: 40410
+          line: 659
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1358,5 +1300,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:fb8192c10f3ce5e1c780502b6b8caba82e1ebe11a78fbe1e4f77fe7da661daf9"
-  generated_content_sha256: "sha256:18fd612830fed73f82be1998071b61549e2a8b08b4763abd1f3de59057f45325"
+    sha256: "sha256:1a1a3b1bae62590391d327c3099a205b752fc257d52b0bb22e743b1f2e9a33de"
+  generated_content_sha256: "sha256:a72d9d2089df81cc3330d9b45fd380cb4ca6b01d33282f35770f3d61dbc73356"

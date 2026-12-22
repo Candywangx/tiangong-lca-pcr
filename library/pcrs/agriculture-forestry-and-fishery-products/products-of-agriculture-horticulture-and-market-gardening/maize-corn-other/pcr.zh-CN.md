@@ -33,7 +33,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg |
 | How well | 声明水分基准、相关时的籽粒类别或品种、等级或质量规格、预期用途类别和声明门点 |
 | How long or cycle | 一个玉米作物周期；纳入干燥、储存和交付时，应另行声明持续时间 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `saleable_maize_grain` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -89,7 +91,6 @@ sync_with: pcr.en-US.md
 | `field_maize_production` | Field Maize Production | required | include for all datasets producing maize grain from planted crop | foreground | kg harvested maize grain at field moisture basis |
 | `harvest_and_postharvest_handling` | Harvest and Post-harvest Handling | required | include harvest, shelling or threshing, drying, cleaning, grading, and storage when they occur before the declared gate | foreground | kg saleable maize grain at declared moisture basis |
 | `storage_and_delivery` | Storage and Delivery | conditional | include when the declared gate is after storage, elevator handling, packaging, or regional delivery | foreground/downstream | kg delivered maize grain |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：Field Maize Production (`field_maize_production`)
 
@@ -539,9 +540,13 @@ sync_with: pcr.en-US.md
 
 可销售玉米籽粒是按声明水分基准清选、干燥、分级并验收的输出。
 
+计量依据　按声明水分基准实测可销售籽粒质量。
+
+农场放行时取 `saleable_maize_grain`。交付粮取 `declared_delivered_maize_grain`，核对储存损失和声明的水分基准。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：Corn `f6cb6f61-5681-4f57-a44a-785ff0336a9b`
 - 流属性/单位：Mass / kg
-- 数量规则：按声明水分基准实测可销售籽粒质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -743,44 +748,6 @@ sync_with: pcr.en-US.md
   - 基准：每 kg 交付籽粒的宽泛首轮储存和交付能源化石二氧化碳估计
   - 基准类型：燃料清单（`fuel_inventory`）
   - 证据类型：推理估算（`reasoned_estimate`）
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：Corn `f6cb6f61-5681-4f57-a44a-785ff0336a9b`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：Corn `f6cb6f61-5681-4f57-a44a-785ff0336a9b`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

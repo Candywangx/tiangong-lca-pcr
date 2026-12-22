@@ -33,7 +33,9 @@ The methodology covers route-specific covering, winding, impregnation or coating
 | How much | 1 kg net product mass, excluding packaging. |
 | How well | Conforming to the declared route, substrate, cover or coating formulation, dimensions or linear density, cover construction or dry coating pickup, moisture condition, and applicable test specification. |
 | How long or cycle | One factory-gate production lot; no use-phase service is represented. |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `covered_thread_reference_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -90,7 +92,6 @@ Quantity basis — 1 kg net saleable product
 | --- | --- | --- | --- | --- | --- |
 | `textile_covering_and_packing` | Textile covering and packing | `conditional` | Required when rubber thread or cord is mechanically covered with textile yarn. | Foreground route producing textile-covered rubber thread or cord. | 1 kg net saleable CPC 27992 output |
 | `impregnation_coating_and_packing` | Impregnation, coating, drying or curing, and packing | `conditional` | Required when textile yarn or strip is impregnated or covered with a rubber or plastic compound. | Foreground route producing rubber- or plastic-treated textile yarn or strip. | 1 kg net saleable CPC 27992 output |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 At least one process is required. A dataset for one physical product lot uses the applicable process only.
 
@@ -180,9 +181,13 @@ Source basis — per 1 kg net textile-covered rubber thread or cord output.
 
 This is the route-specific saleable product output and the quantitative reference. The exact Tiangong identity was confirmed as Product flow, CPC 27992, Mass, and kg at state100.
 
+Measurement basis — Record net conforming product mass at the declared moisture condition and normalize it to 1 kg.
+
+Use `covered_thread_reference_output` for rubber thread or cord covered with textile yarn. For impregnated or coated textile yarn or strip use `coated_yarn_strip_reference_output`. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+
 - Selected flow: Rubber thread and cord, textile covered, textile yarn and strip, impregnated or covered with rubber or plastics `45e76d26-21e8-40f1-af58-1cc181d6832f`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Record net conforming product mass at the declared moisture condition and normalize it to 1 kg.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -499,44 +504,6 @@ Source basis — per 1 kg net treated textile yarn or strip output.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_output_waste`
 - Sources: `eu-textiles-bat-2022`
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Rubber thread and cord, textile covered, textile yarn and strip, impregnated or covered with rubber or plastics `45e76d26-21e8-40f1-af58-1cc181d6832f`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Rubber thread and cord, textile covered, textile yarn and strip, impregnated or covered with rubber or plastics `45e76d26-21e8-40f1-af58-1cc181d6832f`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

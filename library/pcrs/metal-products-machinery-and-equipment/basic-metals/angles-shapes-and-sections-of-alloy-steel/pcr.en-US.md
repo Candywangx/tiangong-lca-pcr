@@ -35,7 +35,9 @@ It excludes iron or non-alloy-steel sections, welded sections, sheet piling, tra
 | How much | 1,000 kg net saleable product at the producing mill dispatch gate |
 | How well | Conforms to the declared alloy family, grade/composition specification, section designation, dimensional tolerances, mechanical-property condition, heat treatment and surface condition |
 | How long or cycle | One production lot through dispatch; service life is not represented |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `hot_formed_alloy_steel_section_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -89,7 +91,6 @@ Quantity basis — 1,000 kg net saleable alloy-steel section
 | --- | --- | --- | --- | --- | --- |
 | `hot_section_forming` | Hot section forming and finishing | conditional | Include when hot rolling, hot drawing or hot extrusion occurs inside the foreground boundary; may precede on-site cold finishing. | Convert billet or bloom to hot-formed section and record site inputs, wastes and direct emissions. | kg hot-formed alloy-steel section output |
 | `cold_section_finishing` | Cold section forming and finishing | conditional | Include when a hot-formed section is cold-formed, cold-finished or otherwise further worked before dispatch. | Convert hot-formed section to the final cold-finished reference product. | kg cold-finished alloy-steel section output |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1000 kg |
 
 At least one process shall be included. If both are included, link the hot output to the cold input without duplicating burdens.
 
@@ -213,9 +214,13 @@ Source basis — per 1,000 kg applicable final reference-product output.
 
 This is the reference product if no cold stage follows; otherwise it is the linked intermediate.
 
+Measurement basis — measured conforming output, normalized to 1,000 kg when final.
+
+Select `hot_formed_alloy_steel_section_output` for sections sold after hot forming. After cold finishing select `reference_product_cold_route` and reconcile hot feed with cold process losses. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Angles, shapes and sections, of alloy steel
 - Flow property / unit: Mass / kg
-- Amount rule: measured conforming output, normalized to 1,000 kg when final
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1000 kg reference flow
@@ -449,44 +454,6 @@ Source basis — per 1,000 kg cold-finished reference-product output.
 - Sources:
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1000 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1000 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1000 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1000 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

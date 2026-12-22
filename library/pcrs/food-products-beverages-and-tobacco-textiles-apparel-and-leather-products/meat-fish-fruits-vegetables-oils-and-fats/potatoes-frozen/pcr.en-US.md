@@ -37,7 +37,9 @@ The PCR produces foreground data packages for a declared product, facility, tech
 | How much | 1 kg net product mass, excluding packaging |
 | How well | Dispatch-ready at the producing facility; frozen state, cut form, peel status, and uncooked, boiled, or steamed route declared; excludes mashed, fried, chipped, fat-precooked, and formulated potato products |
 | How long or cycle | One production lot through the end of the declared factory frozen-storage period |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `dispatch_ready_product_output` |
+
+Select one physical output for the declared route using the conditions on the linked card. The reference quantity applies to that output alone.
 
 | Field | Value |
 | --- | --- |
@@ -50,7 +52,7 @@ The PCR produces foreground data packages for a declared product, facility, tech
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
 
-Product and gate — rf_frozen_potatoes_at_plant
+Product and gate — Use `dispatch_ready_product_output` after the represented storage period. Reconcile `frozen_potatoes_output` before storage to dispatched net product and documented losses.
 
 Quantity basis — 1 kg net frozen potato product
 
@@ -96,7 +98,6 @@ Quantity basis — 1 kg net frozen potato product
 | `freezing_packaging` | Freezing and packaging | `required` | Always included | Foreground freezing and packing | 1 kg net frozen potato product |
 | `frozen_storage` | Factory frozen storage | `required` | Included for the storage duration represented at the factory gate | Foreground storage | 1 kg net frozen potato product over the declared storage duration |
 | `outbound_distribution` | Refrigerated outbound distribution | `excluded_by_default` | Include only when the declared study extends beyond the producing facility gate | Downstream distribution | tonne-kilometres and storage time under the extended scope |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Receiving, sorting, washing, peeling, and cutting (`receiving_preparation`)
 
@@ -488,7 +489,7 @@ No direct elementary input is prescribed for this process.
 
 ###### Frozen potato reference product (`frozen_potatoes_output`)
 
-This is the quantitative reference output. Record net product mass after freezing and before adding packaging mass.
+This is the freezer output before storage. Record net product mass after freezing and before adding packaging mass.
 
 - Selected flow: Potatoes, frozen / 冷冻土豆 `cca3d996-be28-4f23-915d-6432bd1bdac3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -621,9 +622,13 @@ No direct elementary input is prescribed for this process.
 
 Record the net mass of conforming frozen potato product at the declared factory gate after the represented storage period.
 
+Measurement basis — fixed reference output of 1 kg net dispatch-ready frozen potato product.
+
+Use `dispatch_ready_product_output` after the represented storage period. Reconcile `frozen_potatoes_output` before storage to dispatched net product and documented losses. Count the released product once.
+
 - Selected flow: Potatoes, frozen / 冷冻土豆 `cca3d996-be28-4f23-915d-6432bd1bdac3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference output of 1 kg net dispatch-ready frozen potato product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
 - Normalization basis: per 1 kg reference flow
@@ -683,44 +688,6 @@ Source basis — per 1 kg net frozen potato reference product over the declared 
   - Basis: refrigerant emitted per 1 kg net frozen potato reference product over the declared storage duration
   - Basis kind: Storage duration (`storage_duration`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Potatoes, frozen / 冷冻土豆 `cca3d996-be28-4f23-915d-6432bd1bdac3`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Potatoes, frozen / 冷冻土豆 `cca3d996-be28-4f23-915d-6432bd1bdac3`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

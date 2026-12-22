@@ -37,7 +37,11 @@ The PCR excludes industrial acetic acid sold as a chemical, acetate salts and bu
 | How much | 1 kg net product |
 | How well | Conforming to the declared product identity, route, acid-strength specification, physical form, market or jurisdictional specification, and packaging state |
 | How long or cycle | One production batch or reporting-period output delivered at the declared plant gate; use and storage duration are outside this reference function |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `finished_bulk_vinegar` |
+
+Bulk vinegar uses `finished_bulk_vinegar` and bulk substitute uses `finished_bulk_acetic_acid_substitute`. If packaged, use `packaged_finished_vinegar` or `packaged_finished_substitute` respectively, excluding packaging.
+
+Keep the flow identity of the selected output.
 
 | Field | Value |
 | --- | --- |
@@ -94,7 +98,6 @@ Product and gate — The functional unit is realized by exactly 1 kg of the decl
 | `acetic_acid_formulation` | Food-grade acetic acid formulation | `conditional` | Acetic-acid-substitute route is selected | Dilute and formulate food-grade acetic acid into the declared edible substitute | kg raw formulated substitute |
 | `finishing` | Blending, clarification, stabilization, and release | `required` | All routes | Blend, clarify, filter, stabilize, and release the product as applicable to the route | kg finished bulk product |
 | `packaging` | Primary and secondary packaging | `conditional` | The declared plant-gate product is packaged | Fill, close, label, and prepare the finished product for dispatch | kg net packaged product |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Agricultural feedstock preparation (`feedstock_preparation`)
 
@@ -2593,11 +2596,15 @@ Record Process Water as one independently quantified exchange.
 
 Record Vinegar and substitutes therefor obtained from acetic acid as one independently quantified exchange.
 
+Measurement basis — Measured net released mass at the declared plant gate.
+
+For bulk release select `finished_bulk_vinegar` or `finished_bulk_acetic_acid_substitute`. For filled units use the net contents of `packaged_finished_vinegar` or `packaged_finished_substitute` respectively. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Vinegar and substitutes therefor obtained from acetic acid `20393649-bcc3-43f0-a2df-1a99c0005e29`
 - UUID status: verified at state_code 100: Product flow; reference property matches Mass
 - Applicability: Required only for the representative finished-liquid vinegar route; mutually exclusive with the finished substitute output for one batch.
 - Flow property / unit: Mass / kg
-- Amount rule: Measured net released mass at the declared plant gate
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -3717,44 +3724,6 @@ Record Waste wooden pallets separately by measured quantity and destination.
 - Sources: `jrc-fdm-bref-2019`
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

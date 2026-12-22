@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net saleable unwrought lead at the producer gate"
   how_well: "Declared lead content, impurity or alloy composition, grade specification, primary/secondary route, casting form, and conformance status"
   how_long_or_cycle: "One production batch or reporting-period output; no use-stage service life is represented"
-  reference_flow_link: "declared_gate_output"
+  reference_flow_link: "primary_lead_product"
 system_boundary:
   rules:
     - rule_id: boundary_primary_route
@@ -118,12 +118,6 @@ process_map:
     inclusion_condition: "Include when waste and scrap of lead is the principal feed; declare scrap preparation and furnace configuration."
     role: "Foreground secondary recovery, smelting, refining, and casting"
     quantitative_reference: "kg net saleable unwrought lead"
-  - id: gate_accounting
-    name: "Net output at the declared gate"
-    inclusion: "required"
-    inclusion_condition: "Only the declared route and gate"
-    role: "Accounting only"
-    quantitative_reference: "1 kg"
 process_inventory:
   - id: primary_unwrought_lead
     label: "Primary unwrought lead production"
@@ -331,9 +325,9 @@ process_inventory:
           flow_ref:
             uuid: "063889a6-fcdf-48f8-a229-992a07bc2b0a"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "This is the quantitative-reference output for a primary-route data package."
+          description: "This is the quantitative-reference output for a primary-route data package. Measurement basis — 1 kg after normalization of measured net saleable output. Select primary_lead_product for concentrate-based production or secondary_lead_product for secondary smelting, according to the principal input specified in Section 3. Apply the stated quantity only to the matching released product. Leave other product variants inactive."
           amount:
-            expression: "1 kg after normalization of measured net saleable output"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
@@ -899,58 +893,6 @@ process_inventory:
                 - us-epa-ap42-secondary-lead-2010
                 - eu-jrc-nfm-bref-2017
             ranges: []
-  - id: gate_accounting
-    label: "Net output at the declared gate"
-    inputs:
-      product:
-        - row_id: declared_gate_transfer
-          role: "Transfer from the last included stage"
-          name: "Crude lead"
-          flow_type: "product"
-          flow_ref:
-            uuid: "063889a6-fcdf-48f8-a229-992a07bc2b0a"
-          property_unit: "Mass / kg"
-          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: declared_gate_output
-          role: "Declared reference output"
-          name: "Crude lead"
-          flow_type: "product"
-          flow_ref:
-            uuid: "063889a6-fcdf-48f8-a229-992a07bc2b0a"
-          property_unit: "Mass / kg"
-          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
 allocation_rules:
   - rule_id: allocation_subdivision_first
     applies_to: "Shared operations and route mixing"
@@ -1211,19 +1153,19 @@ data_sources:
     used_for: "Primary/secondary route distinction, direct-smelting and battery-recovery variants, utilities, residues, emissions, controls, and foreground qualifiers"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f60ba5d99f39b2e8876e6e2f3b0bb9d55228af31ffa1d930ff6af790e7200a88"
+  source_sha256: "sha256:224cfb2c56d2f722bd8df86c7daa96ac894e1a6d63c6a2917e1b9f7196594b2b"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4886"
+    - unit_id: "normative_5111"
       family: "system_boundary"
       span:
         start:
-          offset: 4886
-          line: 61
+          offset: 5111
+          line: 65
           column: 1
         end:
-          offset: 7343
-          line: 83
+          offset: 7568
+          line: 87
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Primary route: lead-bearing concentrate as received at the smelter gate. Secondary route: sorted lead scrap as received at the recovery/smelter gate. |\n| starting_condition_role | Purchased or transferred lead-bearing feed entering the foreground producer |\n| product_classification_scope | Unwrought lead metal independent of the external classification tree; CPC 41441 is mapping context |\n| recursive_input_rule | Unwrought lead internally remelted within the same reporting system is an internal loop and is not duplicated as an upstream product input; purchased unwrought lead is recorded as a separate input with an upstream dataset. |\n| upstream_dataset_requirement | Provide geographically and temporally representative upstream datasets for every purchased material, fuel, electricity, oxygen, water, reagent, and externally treated residue crossing the boundary. |\n| disclosure | Declare route, feed origin and composition, furnace/refining technology, gas and dust controls, sulfur management, co-product destinations, waste treatment, product grade, and all exclusions. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_primary_route` | Primary production | Include concentrate receipt and handling, preparation or sintering when used, smelting/reduction, gas cleaning and sulfur recovery when used, bullion refining, alloy adjustment, casting, on-site residue handling, and direct releases through the producer gate. | `us-epa-ap42-primary-lead-1995`; `eu-jrc-nfm-bref-2017` |\n| `boundary_secondary_route` | Secondary production | Include scrap receipt and preparation performed by the producer, smelting/reduction, gas cleaning, refining or alloy adjustment, casting, on-site residue handling, and direct releases through the producer gate. | `us-epa-ap42-secondary-lead-2010`; `eu-jrc-nfm-bref-2017` |\n| `boundary_upstream_inputs` | Purchased inputs | Link upstream supply datasets at the actual delivered grade, state, geography, and reference conditions; do not include their upstream emissions again as direct foreground releases. |  |\n| `boundary_exclusions` | Downstream stages | Exclude off-site transport after the producer gate, downstream forming/fabrication, product use, and end-of-life unless a broader study adds them as separately identified processes. |  |\n\n"
       headings:
@@ -1242,12 +1184,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4886
-              line: 61
+              offset: 5111
+              line: 65
               column: 1
             end:
-              offset: 4907
-              line: 61
+              offset: 5132
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1262,16 +1204,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38782"
+    - unit_id: "normative_37840"
       family: "allocation"
       span:
         start:
-          offset: 38782
-          line: 717
+          offset: 37840
+          line: 686
           column: 1
         end:
-          offset: 40171
-          line: 726
+          offset: 39229
+          line: 695
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | Shared operations and route mixing | Subdivide primary and secondary routes and separately metered refining, sulfur recovery, and residue recovery whenever records permit; do not average routes merely to avoid subdivision. |  |\n| `allocation_internal_recycling` | Internal lead, dust, slag, and dross loops | Exclude internal-loop exchanges from external inventory totals while retaining the gross records needed for mass-balance checks; allocate no separate burden to an internal loop. | `us-epa-ap42-primary-lead-1995`; `us-epa-ap42-secondary-lead-2010`; `eu-jrc-nfm-bref-2017` |\n| `allocation_scrap_input` | Secondary lead feed | Carry the selected upstream dataset for delivered lead scrap, including collection and pretreatment within that dataset boundary; do not add an avoided-primary-lead credit inside the foreground producer. |  |\n| `allocation_coproducts` | Sulfuric acid or another saleable co-product | Prefer separately measured subdivision or a documented causal physical relation. If neither is feasible, apply economic allocation using contemporaneous producer-gate values, disclose the period and price basis, and report a sensitivity result; residues without a market are treated as waste outputs, not co-products. |  |\n\n"
       headings:
@@ -1290,12 +1232,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38782
-              line: 717
+              offset: 37840
+              line: 686
               column: 1
             end:
-              offset: 38822
-              line: 717
+              offset: 37880
+              line: 686
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1310,16 +1252,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49934"
+    - unit_id: "normative_48992"
       family: "validation"
       span:
         start:
-          offset: 49934
-          line: 765
+          offset: 48992
+          line: 734
           column: 1
         end:
-          offset: 51703
-          line: 776
+          offset: 50761
+          line: 745
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Confirm that the quantitative-reference output is unwrought lead, uses the verified Crude lead UUID and Mass/kg support chain, and declares all required qualifiers. | `un-cpc-3-0-structure-2025` |\n| `validate_route_selection` | Process map | Require a primary, secondary, or explicitly measured mixed-site route declaration; reject a dataset that silently combines route defaults or incompatible furnace scenarios. | `eu-jrc-nfm-bref-2017` |\n| `validate_inventory_atomicity` | Inventory | Require each exchange to keep one chemical or physical identity, direction, flow type, property, unit, route condition, and destination; reject umbrella utilities, materials, wastes, or emissions. |  |\n| `validate_uuid_support` | UUID-bearing and unresolved rows | Recheck every final UUID against public state 100, bilingual baseName, flow type, classification, property, and unit group; unresolved rows must retain their exact identity and receive a reviewed UUID before publication. |  |\n| `validate_no_double_counting` | Utilities and emissions | Confirm that direct foreground CO2, SO2, lead, and particulate exclude upstream supply-chain emissions and that internal dust, slag, dross, or metal return loops are not counted as external flows. | `us-epa-ap42-primary-lead-1995`; `us-epa-ap42-secondary-lead-2010`; `eu-jrc-nfm-bref-2017` |\n| `validate_balance_and_coverage` | Dataset completeness | Review lead balance, total mass balance, temporal coverage, stock changes, missing records, control bypasses, co-product allocation, and waste destinations; unresolved discrepancies or undocumented exclusions fail validation. |  |\n\n"
       headings:
@@ -1338,12 +1280,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49934
-              line: 765
+              offset: 48992
+              line: 734
               column: 1
             end:
-              offset: 49956
-              line: 765
+              offset: 49014
+              line: 734
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1362,233 +1304,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_primary_route"
       identity_kind: "explicit"
-      unit_id: "normative_4886"
+      unit_id: "normative_5111"
       source_span:
         start:
-          offset: 6175
-          line: 78
+          offset: 6400
+          line: 82
           column: 1
         end:
-          offset: 6544
-          line: 78
+          offset: 6769
+          line: 82
           column: 370
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_secondary_route"
       identity_kind: "explicit"
-      unit_id: "normative_4886"
+      unit_id: "normative_5111"
       source_span:
         start:
-          offset: 6545
-          line: 79
+          offset: 6770
+          line: 83
           column: 1
         end:
-          offset: 6871
-          line: 79
+          offset: 7096
+          line: 83
           column: 327
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_4886"
+      unit_id: "normative_5111"
       source_span:
         start:
-          offset: 6872
-          line: 80
+          offset: 7097
+          line: 84
           column: 1
         end:
-          offset: 7108
-          line: 80
+          offset: 7333
+          line: 84
           column: 237
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_4886"
+      unit_id: "normative_5111"
       source_span:
         start:
-          offset: 7109
-          line: 81
+          offset: 7334
+          line: 85
           column: 1
         end:
-          offset: 7341
-          line: 81
+          offset: 7566
+          line: 85
           column: 233
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_38782"
+      unit_id: "normative_37840"
       source_span:
         start:
-          offset: 38895
-          line: 721
+          offset: 37953
+          line: 690
           column: 1
         end:
-          offset: 39157
-          line: 721
+          offset: 38215
+          line: 690
           column: 263
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_38782"
+      unit_id: "normative_37840"
       source_span:
         start:
-          offset: 39158
-          line: 722
+          offset: 38216
+          line: 691
           column: 1
         end:
-          offset: 39511
-          line: 722
+          offset: 38569
+          line: 691
           column: 354
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap_input"
       identity_kind: "explicit"
-      unit_id: "normative_38782"
+      unit_id: "normative_37840"
       source_span:
         start:
-          offset: 39512
-          line: 723
+          offset: 38570
+          line: 692
           column: 1
         end:
-          offset: 39771
-          line: 723
+          offset: 38829
+          line: 692
           column: 260
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_coproducts"
       identity_kind: "explicit"
-      unit_id: "normative_38782"
+      unit_id: "normative_37840"
       source_span:
         start:
-          offset: 39772
-          line: 724
+          offset: 38830
+          line: 693
           column: 1
         end:
-          offset: 40169
-          line: 724
+          offset: 39227
+          line: 693
           column: 398
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_49934"
+      unit_id: "normative_48992"
       source_span:
         start:
-          offset: 50029
-          line: 769
+          offset: 49087
+          line: 738
           column: 1
         end:
-          offset: 50276
-          line: 769
+          offset: 49334
+          line: 738
           column: 248
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_selection"
       identity_kind: "explicit"
-      unit_id: "normative_49934"
+      unit_id: "normative_48992"
       source_span:
         start:
-          offset: 50277
-          line: 770
+          offset: 49335
+          line: 739
           column: 1
         end:
-          offset: 50521
-          line: 770
+          offset: 49579
+          line: 739
           column: 245
     - pointer: "/validation_rules/2"
       rule_id: "validate_inventory_atomicity"
       identity_kind: "explicit"
-      unit_id: "normative_49934"
+      unit_id: "normative_48992"
       source_span:
         start:
-          offset: 50522
-          line: 771
+          offset: 49580
+          line: 740
           column: 1
         end:
-          offset: 50770
-          line: 771
+          offset: 49828
+          line: 740
           column: 249
     - pointer: "/validation_rules/3"
       rule_id: "validate_uuid_support"
       identity_kind: "explicit"
-      unit_id: "normative_49934"
+      unit_id: "normative_48992"
       source_span:
         start:
-          offset: 50771
-          line: 772
+          offset: 49829
+          line: 741
           column: 1
         end:
-          offset: 51059
-          line: 772
+          offset: 50117
+          line: 741
           column: 289
     - pointer: "/validation_rules/4"
       rule_id: "validate_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_49934"
+      unit_id: "normative_48992"
       source_span:
         start:
-          offset: 51060
-          line: 773
+          offset: 50118
+          line: 742
           column: 1
         end:
-          offset: 51411
-          line: 773
+          offset: 50469
+          line: 742
           column: 352
     - pointer: "/validation_rules/5"
       rule_id: "validate_balance_and_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_49934"
+      unit_id: "normative_48992"
       source_span:
         start:
-          offset: 51412
-          line: 774
+          offset: 50470
+          line: 743
           column: 1
         end:
-          offset: 51701
-          line: 774
+          offset: 50759
+          line: 743
           column: 290
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4886"
+      unit_id: "normative_5111"
       source_span:
         start:
-          offset: 4886
-          line: 61
-          column: 1
-        end:
-          offset: 4907
-          line: 61
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4886"
-      source_span:
-        start:
-          offset: 4935
+          offset: 5111
           line: 65
           column: 1
         end:
-          offset: 6082
-          line: 72
+          offset: 5132
+          line: 65
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5111"
+      source_span:
+        start:
+          offset: 5160
+          line: 69
+          column: 1
+        end:
+          offset: 6307
+          line: 76
           column: 209
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38782"
+      unit_id: "normative_37840"
       source_span:
         start:
-          offset: 38782
-          line: 717
+          offset: 37840
+          line: 686
           column: 1
         end:
-          offset: 38822
-          line: 717
+          offset: 37880
+          line: 686
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49934"
+      unit_id: "normative_48992"
       source_span:
         start:
-          offset: 49934
-          line: 765
+          offset: 48992
+          line: 734
           column: 1
         end:
-          offset: 49956
-          line: 765
+          offset: 49014
+          line: 734
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1597,5 +1539,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f60ba5d99f39b2e8876e6e2f3b0bb9d55228af31ffa1d930ff6af790e7200a88"
-  generated_content_sha256: "sha256:d2bb0c914dae2adae139d7dae1c7de4a952e8c4c46adb7199b30aa7a035dc5d0"
+    sha256: "sha256:224cfb2c56d2f722bd8df86c7daa96ac894e1a6d63c6a2917e1b9f7196594b2b"
+  generated_content_sha256: "sha256:b80b11dfe34d96764f6e6fd125f83ffd7e625aab866eed6a93aea8c8c11692c9"

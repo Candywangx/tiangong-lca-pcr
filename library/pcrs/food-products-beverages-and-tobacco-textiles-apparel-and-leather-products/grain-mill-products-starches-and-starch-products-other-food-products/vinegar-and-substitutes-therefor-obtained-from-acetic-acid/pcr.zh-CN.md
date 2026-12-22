@@ -37,7 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 产品净重 |
 | How well | 符合声明的产品标识、路线、酸度规格、物理形态、市场或司法管辖区规格及包装状态 |
 | How long or cycle | 在声明工厂门交付的一个生产批次或报告期产出；使用和储存期限不属于该参考功能 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `finished_bulk_vinegar` |
+
+散装醋取 `finished_bulk_vinegar`，散装代用醋取 `finished_bulk_acetic_acid_substitute`。包装后放行分别取 `packaged_finished_vinegar` 或 `packaged_finished_substitute`，扣除包装。
+
+沿用所选产出的产品身份。
 
 | 字段 | 值 |
 | --- | --- |
@@ -94,7 +98,6 @@ sync_with: pcr.en-US.md
 | `acetic_acid_formulation` | 食品级醋酸配制 | `conditional` | 选择醋酸代用品路线 | 稀释并配制食品级醋酸形成声明的食用代用品 | kg 生配制代用品 |
 | `finishing` | 调配、澄清、稳定与放行 | `required` | 全部路线 | 按路线进行调配、澄清、过滤、稳定和放行 | kg 成品散装产品 |
 | `packaging` | 初级与次级包装 | `conditional` | 声明的厂门产品为包装状态 | 灌装、封口、贴标并准备发运 | kg 净包装产品 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：农业原料制备 (`feedstock_preparation`)
 
@@ -2593,11 +2596,15 @@ sync_with: pcr.en-US.md
 
 将 Vinegar and substitutes therefor obtained from acetic acid 作为一个独立计量的交换记录。
 
+计量依据　在声明厂门处实测的净放行质量。
+
+散装交付取 `finished_bulk_vinegar` 或 `finished_bulk_acetic_acid_substitute`。灌装交付时分别按 `packaged_finished_vinegar` 或 `packaged_finished_substitute` 的净含量计量。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：自醋酸中提炼出来的醋及醋的代用品 `20393649-bcc3-43f0-a2df-1a99c0005e29`
 - UUID 状态：已在 state_code 100 核验：产品流；参考属性与 Mass 匹配
 - 适用条件：仅适用于代表性成品液态食醋路线；对同一批次与成品代用品输出互斥。
 - 流属性/单位：Mass / kg
-- 数量规则：在声明厂门处实测的净放行质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -3717,44 +3724,6 @@ sync_with: pcr.en-US.md
 - 来源：`jrc-fdm-bref-2019`
 
 ##### 基本流
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

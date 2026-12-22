@@ -35,7 +35,9 @@ This PCR applies to foreground data packages produced by farm operators or by pr
 | How much | 1 kg drained live weight in shell |
 | How well | Marketable size grade; live, fresh or chilled state as declared; mortality and reject share within declared limits |
 | How long or cycle | One grow-out production cycle from stocking to dispatch, including landing-site handling |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_product_output` |
+
+Select one physical output for the declared route using the conditions on the linked card. The reference quantity applies to that output alone.
 
 | Field | Value |
 | --- | --- |
@@ -90,7 +92,6 @@ Product and gate — Process `landing_site_handling`, Outputs, Product flows, ro
 | `grow_out_culture` | Grow-out culture on intertidal flats, in ponds or in suspended systems | required |  | foreground core | kg marketable live clams transferred to harvest per cycle |
 | `harvesting` | Harvesting of market-size clams | required |  | foreground | kg harvested live clams landed per cycle |
 | `landing_site_handling` | Landing-site washing, depuration, grading and chilling | conditional | Included when the declared route washes, depurates, grades or chills the product at a landing facility; required when the product is declared chilled or depurated | foreground | 1 kg live, fresh or chilled clams at the landing-site gate |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Grow-out culture on intertidal flats, in ponds or in suspended systems (`grow_out_culture`)
 
@@ -694,9 +695,13 @@ Source basis — per kg dispatched live, fresh or chilled clams.
 
 The reference product leaves the landing-site gate live, fresh or chilled for first sale. The quantity is obtained from dispatch weighing records and equals the reference flow amount of 1 kg in the normalized data package.
 
+Measurement basis — dispatched live weight per handling season; normalized to 1 kg reference flow.
+
+Use `reference_product_output` for the lot dispatched at the landing site. For direct release at landing reconcile `harvested_clams` with the dispatched drained, in-shell weight, recording any rejects or losses. Count the released product once.
+
 - Selected flow: Farmed clams, cockles and ark shells, live, fresh or chilled `4a6625c6-2c26-4618-aaab-4ea8949e5635`
 - Flow property / unit: Mass / kg
-- Amount rule: dispatched live weight per handling season; normalized to 1 kg reference flow
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -789,44 +794,6 @@ Source basis — per kg dispatched live, fresh or chilled clams.
   - Basis: kg suspended solids per kg dispatched live, fresh or chilled clams
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Farmed clams, cockles and ark shells, live, fresh or chilled `4a6625c6-2c26-4618-aaab-4ea8949e5635`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Farmed clams, cockles and ark shells, live, fresh or chilled `4a6625c6-2c26-4618-aaab-4ea8949e5635`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

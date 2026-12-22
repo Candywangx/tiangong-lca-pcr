@@ -33,7 +33,9 @@ It excludes rotary engines, compression-ignition engines, engines exceeding 1000
 | How much | 1 kg net mass of the complete saleable engine |
 | How well | Spark ignition; reciprocating piston design; motor-vehicle type; total cylinder capacity <= 1000 cm3; declared engine family and acceptance status |
 | How long or cycle | One production lot at the reporting plant; service life is outside this cradle-to-gate functional unit |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_engine_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -84,7 +86,6 @@ Product and gate — The single reference product flow defined below
 | --- | --- | --- | --- | --- | --- |
 | `engine_manufacturing` | Engine component manufacture, cleaning, assembly, and finishing | `required` | Always; record only activities and exchanges inside the declared plant boundary | Foreground production | 1 kg net saleable engine output |
 | `production_line_test` | Production-line engine hot test | `conditional` | Include when complete engines are operated at the plant for production, compliance, or performance acceptance | Foreground quality testing | Tested-engine mass and tested fraction per production lot |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Engine component manufacture, cleaning, assembly, and finishing (`engine_manufacturing`)
 
@@ -254,9 +255,13 @@ Record gaseous natural gas only when consumed on site for process heat allocated
 
 Record net output mass after final acceptance in the declared dry or fluid-filled shipping state.
 
+Measurement basis — measured accepted output mass normalized to exactly 1 kg reference product.
+
+Choose `reference_engine_output` for engines accepted at manufacture. If production-line testing is the last included acceptance step use `reference_engine_test_output`, excluding units still awaiting rework. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Spark-ignition reciprocating internal combustion piston engines, of a cylinder capacity not exceeding 1000 cc `68b3d069-e54c-4940-bf73-0ecce68d5cef`
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted output mass normalized to exactly 1 kg reference product
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -451,44 +456,6 @@ Record total measured nitrogen oxides emitted to air during production-line engi
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_production_test`
 - Sources: `us-ecfr-40-cfr-1065-15`
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Spark-ignition reciprocating internal combustion piston engines, of a cylinder capacity not exceeding 1000 cc `68b3d069-e54c-4940-bf73-0ecce68d5cef`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Spark-ignition reciprocating internal combustion piston engines, of a cylinder capacity not exceeding 1000 cc `68b3d069-e54c-4940-bf73-0ecce68d5cef`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

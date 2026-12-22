@@ -37,7 +37,9 @@ sync_with: pcr.en-US.md
 | How much | 制造厂门处按所声明干态或调湿质量基准计的 1 kg 可售织物。 |
 | How well | 棉低于干态纺织品质量的 85%；其余纤维主要或全部为人造纤维；织物满足所声明幅宽、单位面积质量、组织、颜色和整理验收要求。 |
 | How long or cycle | 在工厂门交付的一个完整制造批次或报告期生产混合；不指定使用阶段寿命。 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `inspected_fabric_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -97,7 +99,6 @@ sync_with: pcr.en-US.md
 | `coloration` | 染色或印花 | conditional | 所声明织物在报告场址染色或印花时纳入。 | 赋予所声明颜色或印花。 | kg 着色织物 |
 | `finishing` | 物理或化学整理、干燥或热定形 | conditional | 报告场址施加整理或热处理时纳入。 | 达到所声明外观、手感、尺寸或功能性能。 | kg 整理织物 |
 | `wastewater_treatment` | 厂内废水处理 | conditional | 纳入湿法工序产生的废水在现场处理时纳入。 | 排放或转移前处理水性废物。 | m3 已处理废水 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：纱线接收、整经或络筒及上浆（`yarn_preparation`）
 
@@ -347,9 +348,13 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 合格检验织物。
 
+计量依据　实测验收织物产出。
+
+验布后直接出售取 `inspected_fabric_output`。继续加工时，按实际末道工序选取 `pretreated_fabric_output`、`coloured_fabric_output` 或 `finished_fabric_output`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：含棉重量低于85%的、主要或仅仅与人造纤维混纺的棉机织织物 `a8f7d2d4-e619-4ae6-8f76-0557229851b7`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：实测验收织物产出
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -855,44 +860,6 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
 - 来源：`eu-textiles-bat-2022`
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：含棉重量低于85%的、主要或仅仅与人造纤维混纺的棉机织织物 `a8f7d2d4-e619-4ae6-8f76-0557229851b7`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：含棉重量低于85%的、主要或仅仅与人造纤维混纺的棉机织织物 `a8f7d2d4-e619-4ae6-8f76-0557229851b7`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

@@ -35,7 +35,9 @@ The minimum inventory below uses titanium plate as the representative wrought pr
 | How much | 1 kg net mass of conforming product |
 | How well | Meets the declared grade or alloy composition, geometry or particle-size distribution, temper or condition, surface finish, and quality acceptance criteria |
 | How long or cycle | At the plant gate; no use duration is assigned |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `mf_titanium_plate` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -48,7 +50,7 @@ The minimum inventory below uses titanium plate as the representative wrought pr
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. The confirmed reference flow is the representative titanium-plate identity only; a different covered product requires an exact product flow rather than semantic reuse of this UUID.
 
-Product and gate — `reference_product_mass`
+Product and gate — Select `mf_titanium_plate` for conforming titanium plate and `mp_magnesium_powder` for magnesium powder. For any other covered article identify its own accepted output before use. Do not substitute titanium plate.
 
 ## 4. Measurement and Unit Rules
 
@@ -88,7 +90,6 @@ Product and gate — `reference_product_mass`
 | --- | --- | --- | --- | --- | --- |
 | `metal_forming_fabrication` | Metal forming, fabrication, and finishing | required | Always for a wrought product or article; not used for a magnesium-powder-only data package | Foreground conversion of declared metal stock into the conforming wrought product | 1 kg conforming product |
 | `magnesium_powder_production` | Mechanical magnesium-powder production and conditioning | conditional | Include only when the reference product is magnesium powder | Foreground milling, abrading, or atomizing and final powder conditioning | 1 kg conforming magnesium powder |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Metal forming, fabrication, and finishing (`metal_forming_fabrication`)
 
@@ -219,9 +220,13 @@ No elementary input is prescribed for this gate-to-gate process. Resource extrac
 
 Record only plate that passes the declared product acceptance criteria. This output is the representative reference flow.
 
+Measurement basis — measured net conforming product mass; normalize the reported inventory to exactly 1 kg.
+
+Select `mf_titanium_plate` for conforming titanium plate and `mp_magnesium_powder` for magnesium powder. For any other covered article identify its own accepted output before use. Do not substitute titanium plate. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+
 - Selected flow: Titanium Plate `f32fc628-252f-40fe-8f8d-fd0efb955e92`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net conforming product mass; normalize the reported inventory to exactly 1 kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -424,44 +429,6 @@ Record direct fossil carbon dioxide only when an included powder-production unit
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions_records`
 - Sources:
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

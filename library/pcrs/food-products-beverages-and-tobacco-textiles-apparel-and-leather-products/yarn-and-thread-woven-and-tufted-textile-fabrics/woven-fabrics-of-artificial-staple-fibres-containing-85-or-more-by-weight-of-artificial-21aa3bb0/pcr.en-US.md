@@ -33,7 +33,9 @@ The foreground starts with accepted spun yarn at the weaving mill and covers yar
 | How much | 1 kg of saleable fabric at the factory gate |
 | How well | Meets the declared fibre composition, weave, width, mass per unit area, colour or finish, quality grade, and moisture condition |
 | How long or cycle | Not applicable to a mass-based intermediate product; one declared production lot is the reporting cycle |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `greige_fabric_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -88,7 +90,6 @@ Product and gate — The saleable fabric output of the last included foreground 
 | `sizing` | Warp sizing and drying | conditional | Include when size is applied to warp yarn at the reporting facility | Foreground yarn protection for weaving | kg sized warp yarn |
 | `weaving` | Loom weaving and fabric inspection | required | Always included | Foreground fabric formation | kg inspected greige woven fabric |
 | `wet_pretreatment_and_finishing` | Desizing, washing, dyeing, printing, coating, or functional finishing | conditional | Include each operation performed on-site or under operational control to reach the declared market state | Foreground finishing | kg saleable finished fabric |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Yarn acceptance, preparation, and warping (`yarn_preparation_and_warping`)
 
@@ -501,9 +502,13 @@ Record conditioned saleable greige mass after inspection. This row is the refere
 
 Source basis — 1 kg reference fabric when weaving is the last included process.
 
+Measurement basis — measured net saleable greige fabric mass.
+
+Choose `greige_fabric_output` for greige fabric, or `finished_fabric_output` when wet pretreatment or finishing sets the delivered state. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Woven fabrics of artificial staple fibres, containing 85% or more by weight of artificial staple fibres `7037e578-630a-4ba2-8768-7858df8a46aa`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net saleable greige fabric mass
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -818,44 +823,6 @@ Source basis — per 1 kg saleable finished fabric output.
 - Sources: `eu-jrc-textiles-bref-2023`
 
 Every additional site-relevant fuel, chemical formulation, packaging component, waste stream, or elementary emission must be represented by its own card with a unique `row_id`, one selected flow, and the actual foreground collection protocol. Do not reuse a listed UUID when the direct-read identity, grade, concentration, geography, state, or compartment does not match.
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Woven fabrics of artificial staple fibres, containing 85% or more by weight of artificial staple fibres `7037e578-630a-4ba2-8768-7858df8a46aa`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Woven fabrics of artificial staple fibres, containing 85% or more by weight of artificial staple fibres `7037e578-630a-4ba2-8768-7858df8a46aa`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

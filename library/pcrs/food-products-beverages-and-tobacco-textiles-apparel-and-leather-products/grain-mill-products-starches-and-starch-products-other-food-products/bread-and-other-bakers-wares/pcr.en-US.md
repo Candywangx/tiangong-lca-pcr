@@ -37,7 +37,9 @@ The historical International EPD System bakery PCR confirms the broader CPC 234 
 | How much | 1 kg of finished, conforming product; packaging mass is excluded from the 1 kg but packaging inputs are included in the inventory when present |
 | How well | Conforms to the declared product subgroup, recipe or composition, dimensions or portion format, moisture basis, preservation condition and applicable commercial quality specification |
 | How long or cycle | One production lot delivered at the bakery factory gate for the declared shelf-life or storage period; no use-phase service is implied |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_product_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -94,7 +96,6 @@ Quantity basis — 1 kg finished product, net of packaging
 | `baking_and_cooling` | Forming, conditional fermentation or proofing, baking or thermal setting, and cooling | `required` | Always included; fermentation and proofing are zero when not used | Foreground conversion | kg cooled, conforming intermediate product |
 | `finishing_packaging_and_storage` | Slicing, other finishing, packaging and controlled storage | `conditional` | Include each operation performed before the declared factory gate; otherwise document direct transfer from baking and cooling to the reference product | Foreground finishing | 1 kg finished reference product |
 | `site_utilities_and_cleaning` | Shared utilities, sanitation and cleaning | `required` | Always included, with zero amounts supported by records where no relevant shared service is consumed | Foreground support | Product-attributable share per 1 kg finished reference product |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Ingredient handling, dosing, mixing and dough preparation (`ingredient_and_dough_preparation`)
 
@@ -511,9 +512,13 @@ No elementary input is prescribed. Refrigerant makeup is a product input; measur
 
 This is the quantitative reference output. Record conforming net product mass after all included finishing and before factory-gate dispatch.
 
+Measurement basis — Exactly 1 kg net finished product; packaging mass excluded.
+
+Use `reference_product_output` after finishing, packing or controlled storage. For products sold directly after baking and cooling use `cooled_bakers_ware`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Bread `82f5df4a-9ada-46d2-8686-b3b1265a8188`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Exactly 1 kg net finished product; packaging mass excluded
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -766,44 +771,6 @@ When wastewater is treated on site, record monitored releases to water and air b
   - Basis: each separately identified treated-water emission per 1 kg finished reference product
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Bread `82f5df4a-9ada-46d2-8686-b3b1265a8188`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Bread `82f5df4a-9ada-46d2-8686-b3b1265a8188`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

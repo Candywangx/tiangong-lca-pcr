@@ -33,7 +33,9 @@ The foreground boundary begins with received live, fresh, chilled, or otherwise 
 | How much | 1 kg net target product mass |
 | How well | Conforms to the declared species, presentation, preservation route, food-safety controls, and dispatch condition |
 | How long or cycle | One production lot through the producer dispatch gate; frozen storage duration is declared for the frozen route |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `packaged_preserved_product` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -88,7 +90,6 @@ Quantity basis — 1 kg net target product mass
 | `route_specific_preservation` | Route-specific preservation | required | Execute exactly one declared route: freezing, hygienic drying, dry-salting, or brining/wet-salting | Foreground preservation | Per 1 kg net reference product |
 | `packaging` | Packaging | required | Include the packaging actually used for the declared market state | Foreground packaging | Per 1 kg net reference product |
 | `frozen_storage` | Frozen storage to dispatch | conditional | Include only for the frozen route and only through the declared producer-gate dispatch point | Foreground cold storage | Per 1 kg net frozen reference product and declared storage duration |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Receipt and preparation (`receipt_and_preparation`)
 
@@ -464,9 +465,13 @@ Record electricity for sealing, vacuum or modified-atmosphere equipment, labelli
 
 For dried, dry-salted, and brined routes this is the producer-gate reference product; for the frozen route it transfers to frozen storage.
 
+Measurement basis — 1 kg net target product mass at the applicable gate.
+
+Use `packaged_preserved_product` when the gate is packaging. For frozen product dispatched from included cold storage use `frozen_product_at_dispatch`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Rock lobster and other sea crawfish, frozen, dried, salted or in brine `7b3eb43f-1808-43ec-963b-40e088052194`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net target product mass at the applicable gate
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
 - Normalization basis: per 1 kg reference flow
@@ -608,44 +613,6 @@ Source basis — per 1 kg net frozen reference product and declared storage dura
   - Basis: allocated refrigerant loss per kg net frozen product
   - Basis kind: Storage duration (`storage_duration`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Rock lobster and other sea crawfish, frozen, dried, salted or in brine `7b3eb43f-1808-43ec-963b-40e088052194`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Rock lobster and other sea crawfish, frozen, dried, salted or in brine `7b3eb43f-1808-43ec-963b-40e088052194`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

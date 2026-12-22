@@ -39,7 +39,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净去壳稻米 |
 | How well | 满足声明的产品规格及适用法律/合同质量限值；声明水分和杂质基准；未经有意碾白或抛光 |
 | How long or cycle | 声明碾米厂/工厂门口的一个生产批次；该质量产品无使用期功能 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `husked_rice_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -96,7 +98,6 @@ sync_with: pcr.en-US.md
 | `dehusking_and_separation` | 脱壳与分离 | `required` | 始终纳入 | 前景去除稻壳并分离去壳稻米、稻壳和拒收物 | 1 kg 净合格去壳稻米输出 |
 | `conditioning_and_storage` | 调质与储存 | `conditional` | 声明输出门口之前发生干燥、通风、缓苏、储存或混配时纳入 | 前景调质和库存持有 | 放行调质去壳稻米 kg |
 | `packaging` | 包装 | `conditional` | 产品在声明输出门口之前包装时纳入 | 将产品包装为声明市场形态 | 1 kg 净包装去壳稻米，参考质量不含包装 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：稻谷接收与清理（`paddy_receipt_and_cleaning`）
 
@@ -269,9 +270,13 @@ sync_with: pcr.en-US.md
 
 记录分离后的净合格去壳稻米。该产品仅去除稻壳；有意去除糠层或胚芽不在范围内。
 
+计量依据　归一化后恰好 1 kg 净合格参考产品。
+
+脱壳后取 `husked_rice_output`，调质或储存后取 `conditioned_husked_rice_output`，包装后取 `packaged_husked_rice_output`。以最后纳入的工序产出为准。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：去壳的稻谷 `f762700e-8463-40fa-a164-0ecd28c744d6`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：归一化后恰好 1 kg 净合格参考产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
 - 归一化基准：每 1 kg 参考流
@@ -594,44 +599,6 @@ sync_with: pcr.en-US.md
   - 证据类型：推理估算（`reasoned_estimate`）
 
 ##### 基本流
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：去壳的稻谷 `f762700e-8463-40fa-a164-0ecd28c744d6`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：去壳的稻谷 `f762700e-8463-40fa-a164-0ecd28c744d6`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 
