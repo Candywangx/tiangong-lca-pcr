@@ -21,8 +21,8 @@ checkPaths:
   - .docpact/config.yaml
   - builder/**
   - classifications/**
-lastReviewedAt: 2026-12-21
-lastReviewedCommit: d8de3bd6da2b98ef3dd833408bb65ed04da6d2c8
+lastReviewedAt: 2026-12-22
+lastReviewedCommit: 929c57517df6ce4bee1165a7dccdb8e2f23b0fa7
 lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. Verified the single 99000 restoration, narrower household laundry scope for 98000 and retention of the existing 96113 and 96330 decisions."
 ---
 
@@ -75,6 +75,13 @@ mapping edges only for reviewed semantic matches, never by copying a PCR tree or
 
 External classification codes must not become PCR directory names. If two classification leaves resolve to the same semantic PCR, map both leaves to that PCR id. If two different PCRs would otherwise share the same semantic slug, disambiguate with a short stable hash or a clearer semantic qualifier, not with the classification code.
 
+When integrating separate decisions, distinguish an earlier hold on a shared proxy from later acceptance of
+individual methods. A narrower mapping can require an external classification decision for the precise supply.
+In that case, the accepted edge alone cannot establish that a particular delivery qualifies.
+
+The [CPC 88909 restoration](adr/2026-12-15-restore-cpc-88909-original-identity.md) retains the original ID for the complete umbrella service.
+The historical detached-canopy review applies only to the archived files and provides no accepted mapping.
+
 ## Coverage Read Model
 
 Classification coverage and the PCR catalog answer different questions:
@@ -117,6 +124,8 @@ point at an unknown coverage leaf. Rebuild with `npm run aliases:build` and veri
 hand-edit the registry. `library/catalog.yaml` pins its canonical path, exact-byte SHA-256, and entry count; runtime
 reads reject a missing declaration, missing file, extra registry, digest mismatch, or count mismatch.
 
+An authored material PCR retained at its original leaf-derived identity is not retired merely because its classification mapping is withdrawn. Alias generation safely reads the retained manifest and excludes that material identity; the code remains unmapped until a separate classification decision accepts an edge. Empty scaffolds and removed legacy identities retain their coverage locators. Invalid or mismatched retained manifests fail generation.
+
 Alias lookup occurs before catalog lookup, including while a legacy directory still exists. `resolve --pcr` returns
 `legacy_id_redirect`, the locator, its decision reference, and a copyable next command. It does not follow the target
 or infer a usable PCR. Content commands fail with `PCR_LEGACY_ID_REDIRECT` so retirement is not confused with
@@ -135,7 +144,8 @@ only, and the alias-first redirect contract preserves retired ids. The first phy
 `99000` scaffold. Its [identity restoration decision](adr/2026-12-10-restore-cpc-99000-original-identity.md) restores the original PCR for a narrower accepted method. Canonical manifests under `library/pcrs/` define the current
 physical inventory and lifecycle states. `library/indexes/pcr-index.yaml` enumerates material records; explicit
 `list --scope legacy` browsing inventories surviving scaffolds. Read alias membership from the registry and its
-verified count from `library/catalog.yaml`. CPC `98000` is a material candidate in its original directory, with an accepted narrower mapping for laundry performed by directly employed domestic workers. Bulk physical migration of other legacy directories remains pending.
+verified count from `library/catalog.yaml`. CPC `98000` is a material candidate in its original directory, with an accepted narrower mapping for laundry performed by directly employed domestic workers. A fully mapped classification can coexist with an empty scaffold inventory and retained canonical redirects.
+Check all three inventories separately. Acceptance of a scoped mapping leaves the PCR review status unchanged.
 
 ### Explicit material identity restorations
 

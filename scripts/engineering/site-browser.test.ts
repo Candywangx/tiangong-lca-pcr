@@ -3,7 +3,7 @@ import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,realpathSync,exi
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import {inspectSiteExport,parseSiteBrowserArguments,prepareSiteBrowserReport,withSiteExportServer,isCancelledSitePrefetch,captureCancelledSiteRequest,emittedLanguageCodes,browserLanguageScenarios,findInlineDownload,findNativeDownloads,isNativeDownloadCancellation,bindNativeScriptPreloads,isExpectedDisabledScriptPreload,qualifySiteBrowser,publishedCompatibilitySamples,assertPublishedCompatibilityCoverage} from './site-browser.ts';
+import {targetedPcrRoutes,inspectSiteExport,parseSiteBrowserArguments,prepareSiteBrowserReport,withSiteExportServer,isCancelledSitePrefetch,captureCancelledSiteRequest,emittedLanguageCodes,browserLanguageScenarios,findInlineDownload,findNativeDownloads,isNativeDownloadCancellation,bindNativeScriptPreloads,isExpectedDisabledScriptPreload,qualifySiteBrowser,publishedCompatibilitySamples,assertPublishedCompatibilityCoverage} from './site-browser.ts';
 import type {CancelledRequest,SiteBrowserEngine,ChapterCompatibilityEvidence} from './site-browser.ts';
 import {providerRuntimeSourceRoot} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
 import {prepareStaticRouteAliases} from '../../packages/pcr-docs/scripts/static-route-aliases.ts';
@@ -303,4 +303,13 @@ test('optional failure observations cannot hang or replace a qualification failu
  assert.deepEqual(await observeSiteFailure(async()=>{throw Error('private diagnostic exception');}),{status:'unavailable',reason:'evaluation-failed'});
  assert.deepEqual(await observeSiteFailure(()=>new Promise<never>(()=>{}),5),{status:'unavailable',reason:'timeout'});
  await assert.rejects(observeSiteFailure(async()=>null,2001),/diagnostic observation budget/u);
+});
+
+test('targeted PCR qualification requires every exact bilingual leaf and rejects path substitution',()=>{
+ const paths=['services/repair/motor-oil'];
+ const files=['en','zh'].map(locale=>({path:`${locale}/docs/pcr/services/repair/motor-oil/index.html`,bytes:1,sha256:'a'.repeat(64)}));
+ assert.deepEqual(targetedPcrRoutes(paths,files).map(row=>row.path),['/en/docs/pcr/services/repair/motor-oil/','/zh/docs/pcr/services/repair/motor-oil/']);
+ assert.throws(()=>targetedPcrRoutes(paths,files.slice(0,1)));
+ for(const bad of [[],['../repair/oil'],['a/b/c','a/b/c']])assert.throws(()=>targetedPcrRoutes(bad,files));
+ assert.deepEqual(parseSiteBrowserArguments(['--root','out','--report','report','--pcr-paths',paths[0]!]),{root:path.resolve('out'),report:path.resolve('report'),targetPcrPaths:paths});
 });

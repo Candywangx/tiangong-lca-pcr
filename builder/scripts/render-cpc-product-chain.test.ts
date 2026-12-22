@@ -618,7 +618,11 @@ test("rejects symlink and non-regular managed paths without mutation", () => {
         rmSync(structuredPath);
         symlinkSync(outsidePath, structuredPath);
       },
-      expected: /symbolic link.*structured\.yaml/u,
+      // A populated registry inspects catalog paths before the projection reader.
+      // With no aliases, the reader itself must reject the linked projection.
+      expected: (root: string) => readPcrIdAliases({ root }).length > 0
+        ? /symbolic link.*structured\.yaml/u
+        : /not usable for guidance.*structured_projection_unreadable/u,
     },
     {
       name: "structured directory",
@@ -686,7 +690,7 @@ test("rejects symlink and non-regular managed paths without mutation", () => {
       const protectedBefore = protectedDigest(root);
       assert.throws(
         () => withNetworkTraps(() => buildOrCheckCpcProductChain(root)),
-        scenario.expected,
+        typeof scenario.expected === "function" ? scenario.expected(root) : scenario.expected,
         scenario.name,
       );
       assert.equal(protectedDigest(root), protectedBefore);

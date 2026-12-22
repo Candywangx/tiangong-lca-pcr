@@ -21,8 +21,8 @@ checkPaths:
   - tests/agent/**
   - scripts/engineering/**
   - .github/workflows/**
-lastReviewedAt: "2026-12-12"
-lastReviewedCommit: "e11e3f8e34657d6475df67395930d154b14d4f92"
+lastReviewedAt: 2026-12-22
+lastReviewedCommit: 929c57517df6ce4bee1165a7dccdb8e2f23b0fa7
 lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. PCR #237 reviewed explicit inert-evidence registration, exact-source mode/reference guards and full-decision diagnostics; retained complete source/product gates. Exploratory performance evidence does not qualify a source or publication. Scientific/publication status and root integration remain separate. PCR #238: reviewed aged site-tool/type maintenance and bounded failed-search diagnostics; primary failures, exact source/seal identities, original acceptance deadlines, complete required qualification, raw originals and methodology/publication authority remain unchanged. The CPC 99000 catalog and identity assertions and 92200 CLI and agent scenarios change coverage expectations only. Existing test lanes and compiler gates remain in force."
 related:
   - repository-coding-guidelines.md
@@ -268,6 +268,14 @@ ordinary same-checkout generation-report verification remain supported.
 The full test-shard jobs, web build and documentation sealing each have a
 120-minute GitHub Actions job timeout. This limit applies independently to each job; dependency
 waiting time and the complete workflow duration are separate.
+
+Sealed browser preparation replaces the exact Azure Ubuntu archive URI with the
+official HTTPS archive in the runner's APT mirror list and source files. This
+avoids the observed slow Azure package transfers without changing repository
+suites, signing keys, package verification or the pinned Playwright engines.
+The browser job retains its 30-minute limit, all per-case deadlines, complete
+desktop/mobile matrix and native download assertions. See the
+[PR #222 infrastructure evidence](reviews/cpc-services-20261129/upstream-evidence/ci-followup-20261204.md).
 
 Full qualification partitions the entire discovered test inventory into eight
 fixed shards: `harness`, `core`, `builder`, `consumer`, `docs`, `engineering`,

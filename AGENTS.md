@@ -29,8 +29,8 @@ checkPaths:
   - classifications/**
   - library/modules/**
   - docs/**
-lastReviewedAt: 2026-12-21
-lastReviewedCommit: d8de3bd6da2b98ef3dd833408bb65ed04da6d2c8
+lastReviewedAt: 2026-12-22
+lastReviewedCommit: 929c57517df6ce4bee1165a7dccdb8e2f23b0fa7
 lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate. PCR #215 reviewed the 0.4.16 forward recovery from immutable 0.4.15/d8: Node transport host is not authority, fixed protected GitHub OIDC claims remain, native Request transfer preserves one bounded raw stream despite the legacy body getter, and diagnostics retain only safe HTTP status/phase. Recovery is closed to the exact old source and unchanged four-field original table with a fresh schema2 full-reuse signature; post-flip real OIDC verification remains mandatory before stable channels. Canonical108/432, raw originals, offline dependency closure, v4 navigation and the sole accepted CPC HEAD policy are unchanged; no old tag/package overwrite or manual promotion. PCR #237 reviewed explicit inert-evidence registration, exact-source mode/reference guards and full-decision diagnostics; retained complete source/product gates. Exploratory performance evidence does not qualify a source or publication. Scientific/publication status and root integration remain separate. PCR #238: reviewed aged site-tool/type maintenance and bounded failed-search diagnostics; primary failures, exact source/seal identities, original acceptance deadlines, complete required qualification, raw originals and methodology/publication authority remain unchanged. The documented 99000 exception restores one original identity. Other retired identities still resolve to terminal coverage locators."
 ---
 
@@ -101,6 +101,10 @@ Rules:
   `docs/reviews/pcr149-original-ids-20261127/README.md`. Do not recreate the removed candidate IDs or
   count a held `classification_refs` entry as an accepted mapping. Website URL compatibility is separate
   from PCR identity and cannot turn a retired candidate URL into another canonical PCR.
+- The [shared 44720/44730 draft](docs/adr/2026-12-15-archive-shared-44720-44730-candidate.md) is archived. Keep the two original IDs separate.
+  Do not restore or automatically redirect the shared proxy.
+- Keep the [restored CPC 88909 identity](docs/adr/2026-12-15-restore-cpc-88909-original-identity.md) for the complete umbrella service.
+  Its detached-canopy predecessor remains a historical hold.
 - After publication, the top-level four files are the current consumer-facing release. Open later work with
   `pcr:revise` and operate explicitly on `--workspace revision`; never edit, sync, or bump published/deprecated current
   content in place.
@@ -172,8 +176,8 @@ they are checked before catalog lookup, cannot chain or cycle, and must not be s
 `resolve --pcr` returns the locator and a copyable next command, while content commands fail with
 `PCR_LEGACY_ID_REDIRECT`. For CPC `99000`, the [identity restoration decision](docs/adr/2026-12-10-restore-cpc-99000-original-identity.md) reinstates the original PCR ID and directory. Its accepted narrower edge is governed by the mapping ADR.
 Explicit reviewed material-ID restorations are authored in `classifications/migrations/original-pcr-id-restorations.json` using the existing alias schema. The deterministic builder adds their terminal `canonical_pcr` locators to the generated registry; resolution never follows them into content, and a changed product boundary never implies method equivalence. Remaining legacy directories are compatibility artifacts. Inventory them from canonical manifests under
-`library/pcrs/`; `library/indexes/pcr-index.yaml` separately enumerates material records. Bulk physical migration
-is not complete.
+`library/pcrs/`; `library/indexes/pcr-index.yaml` separately enumerates material records. The legacy inventory and the alias
+registry can each be empty. Check both independently of classification coverage.
 
 ## Builder CLI and Authoring Docs
 
