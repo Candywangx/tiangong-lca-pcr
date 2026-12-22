@@ -33,11 +33,11 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 | How much | 1 kg net product at the factory-storage gate, excluding packaging mass. |
 | How well | Delivered product state, botanical source, dry-solids or moisture basis, formulation, aroma-recovery status, heat-treatment status, and packaging configuration are declared and conform to the product specification. |
 | How long or cycle | One production batch or campaign ending at release to factory storage; storage duration and temperature are declared when they affect refrigeration or loss. |
-| reference_flow_link | Exactly one final-product output row in `packaging_and_storage`, selected by the declared botanical source and product state. |
+| reference_flow_link | `declared_gate_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净声明产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 天工精确参考产品流尚未解决；不指定近似 UUID。 |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 | 必需限定信息 | botanical_source; delivered_product_state; tea_or_mate_type; extract_or_preparation_identity; net_mass; dry_solids_or_moisture_basis; formulation_bom; extraction_solvent; concentration_method; aroma_recovery_status; drying_route; heat_treatment_status; packaging_configuration; storage_temperature; storage_duration; geography; reference_period |
 
 未解决的参考产品 UUID 是发布阻断项。本类别不得用天工通用 `Tea` 流近似替代产品身份。
+
+产品及交付条件　Exactly one final-product output row in `packaging_and_storage`, selected by the declared botanical source and product state.
+
+计量口径　1 kg 净声明产品
 
 ## 4. 计量与单位规则
 
@@ -95,6 +99,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 | `refrigeration` | 制冷 | conditional | 过程冷却或冷藏使用前景控制范围内的制冷系统时纳入。 | 前景公用工程 | 每种制冷剂及计量期 |
 | `sanitation_wastewater` | 清洗与废水管理 | required | 纳入直接控制的清洗及废水或污泥处理。 | 前景辅助 | 每批次或清洗周期 |
 | `packaging_and_storage` | 包装与工厂储存 | required | 记录每个实际包装组件和储存条件。 | 前景终加工 | 每 1 kg 最终产品 |
+| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：原料接收与筛选（`raw_material_receipt`）
 
@@ -111,7 +116,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按批次实测接收量和拒收量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_material_batch_records`
@@ -125,7 +130,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按批次实测接收量和拒收量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_material_batch_records`
@@ -139,7 +144,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：分表计量接收、输送、筛选和破碎用电
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -157,7 +162,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测废料质量；仅适用于茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -171,7 +176,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测废料质量；仅适用于马黛茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -185,7 +190,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测废弃来料纸袋质量；其他实际来料包装材料须在数据包中另设原子废物流行
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -205,7 +210,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：计量加入浸提容器的水量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_extraction_records`
@@ -220,7 +225,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：分表计量浸提容器、搅拌、泵送和控制用电
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -234,7 +239,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：计量输送至浸提工序的外购蒸汽；未使用外购蒸汽时省略
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -248,7 +253,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：计量输送至浸提工序的外购非蒸汽热；无此输入时省略
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -262,7 +267,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按配方或投加记录计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_extraction_records`
@@ -277,7 +282,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按配方或投加记录计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_extraction_records`
@@ -292,7 +297,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测新鲜乙醇和补充乙醇；仅适用于已声明的乙醇辅助路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_extraction_records`
@@ -311,7 +316,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测容器排出量；仅适用于茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_extraction_records`
@@ -325,7 +330,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测容器排出量；仅适用于马黛茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_extraction_records`
@@ -345,7 +350,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：分表计量离心机、压榨机、筛分机、输送机和泵用电
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -359,7 +364,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测更换质量并按已处理批次分摊；仅在实际使用时纳入
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_separation_records`
@@ -377,7 +382,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测残渣湿质量、干质量和水分结果；仅适用于茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -392,7 +397,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测残渣湿质量、干质量和水分结果；仅适用于马黛茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -412,7 +417,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：分表计量澄清、过滤和泵送用电
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -426,7 +431,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按投加记录计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_clarification_records`
@@ -440,7 +445,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按投加记录计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_clarification_records`
@@ -454,7 +459,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按投加记录计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_clarification_records`
@@ -469,7 +474,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按投加记录计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_clarification_records`
@@ -483,7 +488,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测更换质量并按已处理批次分摊；仅在实际使用时纳入
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_clarification_records`
@@ -501,7 +506,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测滤饼湿质量、干质量并记录处理去向
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -515,7 +520,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测废弃膜质量；仅适用于膜处理路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -535,7 +540,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：分表计量蒸发器、真空系统、膜系统、泵和控制用电
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -549,7 +554,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：计量输送至浓缩工序的外购蒸汽；无此输入时省略
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -563,7 +568,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：计量输送至浓缩工序的外购非蒸汽热；无此输入时省略
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -581,7 +586,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测浓缩物质量和干物质；仅适用于茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_concentration_records`
@@ -596,7 +601,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测浓缩物质量和干物质；仅适用于马黛茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_concentration_records`
@@ -612,7 +617,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测或按质量平衡计算设备滞留、洒漏或拒收的浓缩物；仅适用于茶路线
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_mass_balance_records`
@@ -627,7 +632,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测或按质量平衡计算设备滞留、洒漏或拒收的浓缩物；仅适用于马黛茶路线
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_mass_balance_records`
@@ -641,7 +646,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：计量或按质量平衡计算排入废水的冷凝液；不包括作为内部循环保留的回收水
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_mass_balance_records`
@@ -661,7 +666,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：分表计量回收、冷凝、真空和泵送用电；仅在香气回收运行时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -679,7 +684,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测回收质量和去向；仅适用于茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_aroma_records`
@@ -693,7 +698,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测回收质量和去向；仅适用于马黛茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_aroma_records`
@@ -713,7 +718,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：分表计量雾化、送风、分离、输送和控制用电；仅适用于喷雾干燥粉体路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -728,7 +733,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：计量输送至喷雾干燥器的外购热；现场产热时省略
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -746,7 +751,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测放行粉体质量和水分；仅适用于茶喷雾干燥路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_drying_records`
@@ -761,7 +766,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测放行粉体质量和水分；仅适用于马黛茶喷雾干燥路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_drying_records`
@@ -777,7 +782,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测干燥室、旋风分离器、过滤器、洒漏和拒收粉体质量；仅适用于茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -792,7 +797,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测干燥室、旋风分离器、过滤器、洒漏和拒收粉体质量；仅适用于马黛茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -808,7 +813,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测治理后喷雾干燥尾气的烟囱排放，或以浓度乘流量计算
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_emission_records`
@@ -829,7 +834,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：分表计量冷冻、真空、加热、冷凝和控制用电；仅适用于冷冻干燥粉体路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -847,7 +852,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测放行粉体质量和水分；仅适用于茶冷冻干燥路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_drying_records`
@@ -861,7 +866,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测放行粉体质量和水分；仅适用于马黛茶冷冻干燥路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_drying_records`
@@ -877,7 +882,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测滞留、洒漏和拒收粉体质量；仅适用于茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -892,7 +897,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测滞留、洒漏和拒收粉体质量；仅适用于马黛茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -912,7 +917,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按批次配方记录计量；仅在已声明配方中纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_formulation_records`
@@ -927,7 +932,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按批次配方记录计量；仅在已声明配方中纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_formulation_records`
@@ -942,7 +947,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按批次配方记录计量；仅在已声明配方中纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_formulation_records`
@@ -957,7 +962,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按批次配方记录计量；仅在已声明配方中纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_formulation_records`
@@ -971,7 +976,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按批次配方记录计量；仅在已声明配方中纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_formulation_records`
@@ -985,7 +990,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按批次配方记录计量；仅在已声明配方中纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_formulation_records`
@@ -1000,7 +1005,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：分表计量调和、输送和控制用电
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -1018,7 +1023,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测滞留、洒漏和拒收制品质量；仅适用于茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -1033,7 +1038,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测滞留、洒漏和拒收制品质量；仅适用于马黛茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -1053,7 +1058,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：分表计量处理、泵送、保温和控制用电；仅在工序运行时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -1067,7 +1072,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：计量输送至产品热处理的外购蒸汽；无此输入时省略
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -1085,7 +1090,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测滞留、洒漏、不合格和拒收质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -1100,7 +1105,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测滞留、洒漏、不合格和拒收质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -1120,7 +1125,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：计量燃料能量；仅在现场燃烧时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_fuel_records`
@@ -1134,7 +1139,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按储罐或发票记录计量；仅在现场燃烧时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_fuel_records`
@@ -1148,7 +1153,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按储罐或发票记录计量；仅在现场燃烧时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_fuel_records`
@@ -1162,7 +1167,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按储罐或发票记录计量；仅在现场固定式热力装置中燃烧时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_fuel_records`
@@ -1176,7 +1181,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按称量或发票记录计量；仅在现场燃烧时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_fuel_records`
@@ -1194,7 +1199,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测排放，或依据采集的化石燃料消耗量按燃料种类计算
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_emission_records`
@@ -1208,7 +1213,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测排放，或依据采集的生物质燃料消耗量按燃料种类计算；与化石二氧化碳分开报告
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_emission_records`
@@ -1222,7 +1227,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：烟囱实测，或将批准的燃料与设备因子应用于已采集燃料用量
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_emission_records`
@@ -1237,7 +1242,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：烟囱实测，或对适用的含硫燃料按硫含量计算
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_emission_records`
@@ -1251,7 +1256,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：烟囱实测，或将批准的燃料与设备因子应用于已采集燃料用量
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_emission_records`
@@ -1272,7 +1277,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：分表计量过程冷却和冷藏用电
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -1286,7 +1291,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按维修日志记录补充质量；仅在系统使用氨时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_refrigerant_records`
@@ -1300,7 +1305,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按维修日志记录补充质量；仅在系统使用 R134a 时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_refrigerant_records`
@@ -1314,7 +1319,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按维修日志记录补充质量；仅在系统使用 R404A 时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_refrigerant_records`
@@ -1332,7 +1337,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测泄漏或按库存平衡计算损失；仅适用于氨系统
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_refrigerant_records`
@@ -1346,7 +1351,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测泄漏或按库存平衡计算损失；仅适用于 R134a 系统
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_refrigerant_records`
@@ -1360,7 +1365,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测泄漏或按库存平衡计算损失；仅适用于 R404A 系统
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_refrigerant_records`
@@ -1380,7 +1385,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：计量清洗水和漂洗水并按清洗周期归属
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cleaning_records`
@@ -1395,7 +1400,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按化学品领用或投加记录计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cleaning_records`
@@ -1409,7 +1414,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按化学品领用或投加记录计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cleaning_records`
@@ -1423,7 +1428,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按化学品领用或投加记录计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cleaning_records`
@@ -1441,7 +1446,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按去向计量排放量，并保留已测的 COD、TSS、氮、磷、pH 和温度
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_wastewater_records`
@@ -1456,7 +1461,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测湿质量、干物质和处理去向
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_wastewater_records`
@@ -1476,7 +1481,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按包装物料清单和领用量计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_packaging_records`
@@ -1490,7 +1495,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按包装物料清单和领用量计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_packaging_records`
@@ -1504,7 +1509,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按包装物料清单和领用量计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_packaging_records`
@@ -1518,7 +1523,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按包装物料清单和领用量计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_packaging_records`
@@ -1532,7 +1537,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按包装物料清单和领用量计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_packaging_records`
@@ -1546,7 +1551,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按包装物料清单和领用量计量；仅在使用该确切复合材料时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_packaging_records`
@@ -1560,7 +1565,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按包装物料清单和领用量计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_packaging_records`
@@ -1574,7 +1579,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：按包装物料清单和领用量计量；仅在实际使用时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_packaging_records`
@@ -1588,7 +1593,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测托盘质量并按有记录的周转次数或一次性使用分摊；仅在声明包装配置包含托盘时纳入
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_packaging_records`
@@ -1602,7 +1607,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：分表计量灌装、封口、输送、仓储搬运和非制冷储存用电
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_energy_records`
@@ -1620,7 +1625,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：净放行产品恰为 1 kg；仅适用于茶液体浸膏路线
 - 数值来源模式： 固定值 (`fixed_value`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 方法公式 (`method_formula`)
 - 来源： `eu-pef-method-2021`
@@ -1634,7 +1639,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：净放行产品恰为 1 kg；仅适用于茶液体浓缩物路线
 - 数值来源模式： 固定值 (`fixed_value`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 方法公式 (`method_formula`)
 - 来源： `eu-pef-method-2021`
@@ -1648,7 +1653,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：净放行产品恰为 1 kg；仅适用于茶粉体路线
 - 数值来源模式： 固定值 (`fixed_value`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 方法公式 (`method_formula`)
 - 来源： `eu-pef-method-2021`; `iso-6079-2021`
@@ -1662,7 +1667,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：净放行产品恰为 1 kg；仅适用于茶配方制品路线
 - 数值来源模式： 固定值 (`fixed_value`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 方法公式 (`method_formula`)
 - 来源： `eu-pef-method-2021`
@@ -1676,7 +1681,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：净放行产品恰为 1 kg；仅适用于马黛茶液体浸膏路线
 - 数值来源模式： 固定值 (`fixed_value`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 方法公式 (`method_formula`)
 - 来源： `eu-pef-method-2021`
@@ -1690,7 +1695,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：净放行产品恰为 1 kg；仅适用于马黛茶液体浓缩物路线
 - 数值来源模式： 固定值 (`fixed_value`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 方法公式 (`method_formula`)
 - 来源： `eu-pef-method-2021`
@@ -1704,7 +1709,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：净放行产品恰为 1 kg；仅适用于马黛茶粉体路线
 - 数值来源模式： 固定值 (`fixed_value`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 方法公式 (`method_formula`)
 - 来源： `eu-pef-method-2021`
@@ -1718,7 +1723,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：净放行产品恰为 1 kg；仅适用于马黛茶配方制品路线
 - 数值来源模式： 固定值 (`fixed_value`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 方法公式 (`method_formula`)
 - 来源： `eu-pef-method-2021`
@@ -1734,7 +1739,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测灌装、封口、检验、储存和放行拒收质量；仅适用于茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -1749,7 +1754,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测灌装、封口、检验、储存和放行拒收质量；仅适用于马黛茶路线
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -1763,7 +1768,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测破损和废弃玻璃包装质量；仅在使用玻璃时纳入
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -1777,7 +1782,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测破损和废弃 PET 包装质量；其他废弃聚合物须另设原子行
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -1791,7 +1796,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测破损和废弃铝包装质量；适用时钢包装须另设原子行
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
@@ -1805,10 +1810,48 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 数量规则：实测破损和废弃纸箱质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1 kg 最终产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
+
+### 过程：申报门净产量核算（`gate_accounting`）
+
+这里只核对申报量，不新增实际工序、损耗或资源消耗。
+
+#### 输入
+
+##### 产品流
+
+###### 由最后一个纳入工序转入（`declared_gate_transfer`）
+
+仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
+
+- 选定流：第 3 节所定义的所选路线放行产品
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
+
+#### 输出
+
+##### 产品流
+
+###### 申报参考输出（`declared_gate_output`）
+
+同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
+
+- 选定流：第 3 节所定义的所选路线放行产品
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 
@@ -1821,27 +1864,29 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
-| protocol_id | process_id | 流角色 | 记录类型 | 原始字段 | 采集方法 | 单位 | 频率 | 时间覆盖 | 场址范围 | 汇总规则 | 质量证据 |
+| protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_batch_records` | `raw_material_receipt` | tea or maté input and screening | weighbridge, lot, and laboratory records | botanical identity; supplier; origin; input state; gross mass; tare; accepted mass; reject mass; moisture | calibrated scale and lot identity review | kg; % w/w | every lot | representative reporting year | all supplying lots to modelled line | sum masses by botanical route; normalize only within the declared route | calibration, supplier document, lot trace |
-| `cp_extraction_records` | `aqueous_extraction` | water, solvent, aids, and extraction liquor | batch sheet and meters | batch id; raw material; water; solvent; enzyme; time; temperature; liquor mass; solids | calibrated meters, dosing logs, and laboratory solids test | kg; °C; min; % w/w | every batch | representative reporting year | all modelled extractors | sum by declared extraction route and divide by released product | meter calibration, batch reconciliation |
-| `cp_separation_records` | `solid_liquid_separation` | separation media and operation | maintenance and batch records | medium identity; installed mass; replacement date; processed mass; retained solids | stock issue plus equipment log | kg | every replacement and batch | representative reporting year | all modelled separators | allocate replacement mass over measured processed output | purchase and maintenance records |
-| `cp_clarification_records` | `clarification_filtration` | aids, media, filtrate, and filter cake | batch, dosing, and maintenance records | aid identity; dose; medium identity; replacement mass; feed; permeate; cake; solids | dosing system, scale, and laboratory test | kg; % w/w | every batch | representative reporting year | all modelled clarification lines | retain one aid or medium per row; reconcile feed, permeate, and residue | dosing calibration, batch reconciliation |
-| `cp_concentration_records` | `concentration` | concentrate output | batch and laboratory records | feed mass; feed solids; concentrate mass; concentrate solids; condensate; technology | calibrated tanks or scales and solids test | kg; % w/w | every batch | representative reporting year | all modelled concentrators | aggregate only compatible technology and botanical routes | calibration and solids method |
-| `cp_aroma_records` | `aroma_recovery` | recovered aroma | recovery batch record | botanical route; recovered mass; composition or solids; return, sale, or disposal destination | calibrated receiver and batch trace | kg | every applicable batch | representative reporting year | all modelled recovery equipment | sum by botanical route and destination | calibration and destination record |
-| `cp_drying_records` | `spray_drying`; `freeze_drying` | dried product output | dryer batch and laboratory records | drying route; feed mass; feed solids; powder mass; moisture; rejects | calibrated scales and moisture test | kg; % w/w | every batch | representative reporting year | all modelled dryers | never aggregate spray and freeze drying; normalize released output | calibration, moisture method, batch reconciliation |
-| `cp_formulation_records` | `formulation_blending` | each declared ingredient | approved formula, issue, and batch records | ingredient identity; supplier; lot; issued mass; returned mass; final formulation | weigh scale and electronic batch record | kg | every batch | representative reporting year | all modelled blending lines | one atomic row per ingredient; reconcile issued, returned, output, and loss | approved formula and scale calibration |
-| `cp_energy_records` | all foreground processes | electricity, purchased steam, and purchased heat | submeter and invoice records | carrier identity; meter start/end; energy; process; batch or period; supplier | calibrated submeter preferred; reconciled invoice otherwise | kWh; MJ | batch or monthly | representative reporting year | all modelled equipment | keep carriers separate; allocate shared meters by documented causal driver | calibration, invoice reconciliation |
-| `cp_fuel_records` | `thermal_utility_generation` | each on-site fuel | meter, tank, and invoice records | fuel identity; quantity; lower heating value; sulfur; biogenic fraction; unit | calibrated meter or stock reconciliation | kg; m3; MJ | delivery and monthly reconciliation | representative reporting year | all foreground combustion units | one atomic row per fuel and unit; convert with documented properties | invoice, meter calibration, fuel certificate |
-| `cp_refrigerant_records` | `refrigeration` | refrigerant make-up and leakage | equipment inventory and service logs | equipment id; refrigerant identity; opening charge; additions; recovery; closing charge; confirmed leaks | mass-balance inventory and service weighing | kg | every service and annual balance | representative reporting year | all foreground cooling systems | calculate loss separately for each refrigerant | service certificate and inventory reconciliation |
-| `cp_cleaning_records` | `sanitation_wastewater` | cleaning water and each chemical | CIP or manual cleaning logs | cycle id; equipment; water; chemical identity; concentration; dose; return; discharge | flow meter and chemical dosing record | kg; L | every cleaning cycle | representative reporting year | all foreground cleaning systems | one atomic row per chemical; assign by cleaned equipment or batch | meter and dosing calibration |
-| `cp_wastewater_records` | `sanitation_wastewater` | wastewater and sludge | discharge meter, sample, and sludge records | stream; flow; COD; TSS; N; P; pH; sludge wet mass; dry solids; destination | calibrated flow meter, accredited laboratory, and scale | kg; m3; mg/L; % w/w | continuous or batch; representative samples | representative reporting year | all foreground discharges and treatment units | retain streams and destinations; calculate pollutant loads from compatible flow and concentration periods | calibration, chain of custody, laboratory report |
-| `cp_packaging_records` | `packaging_and_storage` | each packaging component | packaging BOM, stock issue, and line records | component identity; material; mass per item; items issued; returned; damaged; pallet trips | supplier specification plus calibrated count or scale | kg; item | each packaging run | representative reporting year | all modelled packaging lines | one atomic row per material component; calculate reuse per documented trips | BOM approval, supplier spec, scale check |
-| `cp_waste_records` | all foreground processes | residues, filter waste, product loss, and packaging waste | scale, skip, rejection, and destination records | waste identity; botanical identity where relevant; wet mass; dry solids; destination; treatment | calibrated scale and waste transfer record | kg; % w/w | every batch or shipment | representative reporting year | all foreground waste points | never combine different waste identities or destinations | scale calibration and transfer receipt |
-| `cp_emission_records` | `spray_drying`; `thermal_utility_generation` | direct air emissions | stack tests, continuous monitoring, and factor calculations | source; pollutant; concentration; gas flow; operating time; fuel; factor; abatement | standard measurement or approved factor with activity data | kg; mg/Nm3 | permit or representative frequency | representative reporting year | all foreground emission points | calculate each pollutant separately and reconcile to operating period | laboratory report, monitor QA, factor reference |
-| `cp_mass_balance_records` | all production processes | yields, losses, and condensate | batch mass balance | input; output; water; residue; wastewater; loss; solids | reconciled calibrated measurements | kg; % w/w | every batch | representative reporting year | each declared botanical and product route | input mass plus additions equals products plus wastes, wastewater, emissions, and documented inventory change within uncertainty | signed reconciliation and meter QA |
+| `cp_material_batch_records` | `raw_material_receipt` | tea or maté input and screening | weighbridge, lot, and laboratory records | botanical identity; supplier; origin; input state; gross mass; tare; accepted mass; reject mass; moisture | calibrated scale and lot identity review。sum masses by botanical route; normalize only within the declared route | kg; % w/w | every lot | representative reporting year | all supplying lots to modelled line | 每 1 kg 参考流 | calibration, supplier document, lot trace |
+| `cp_extraction_records` | `aqueous_extraction` | water, solvent, aids, and extraction liquor | batch sheet and meters | batch id; raw material; water; solvent; enzyme; time; temperature; liquor mass; solids | calibrated meters, dosing logs, and laboratory solids test。sum by declared extraction route and divide by released product | kg; °C; min; % w/w | every batch | representative reporting year | all modelled extractors | 每 1 kg 参考流 | meter calibration, batch reconciliation |
+| `cp_separation_records` | `solid_liquid_separation` | separation media and operation | maintenance and batch records | medium identity; installed mass; replacement date; processed mass; retained solids | stock issue plus equipment log。allocate replacement mass over measured processed output | kg | every replacement and batch | representative reporting year | all modelled separators | 每 1 kg 参考流 | purchase and maintenance records |
+| `cp_clarification_records` | `clarification_filtration` | aids, media, filtrate, and filter cake | batch, dosing, and maintenance records | aid identity; dose; medium identity; replacement mass; feed; permeate; cake; solids | dosing system, scale, and laboratory test。retain one aid or medium per row; reconcile feed, permeate, and residue | kg; % w/w | every batch | representative reporting year | all modelled clarification lines | 每 1 kg 参考流 | dosing calibration, batch reconciliation |
+| `cp_concentration_records` | `concentration` | concentrate output | batch and laboratory records | feed mass; feed solids; concentrate mass; concentrate solids; condensate; technology | calibrated tanks or scales and solids test。aggregate only compatible technology and botanical routes | kg; % w/w | every batch | representative reporting year | all modelled concentrators | 每 1 kg 参考流 | calibration and solids method |
+| `cp_aroma_records` | `aroma_recovery` | recovered aroma | recovery batch record | botanical route; recovered mass; composition or solids; return, sale, or disposal destination | calibrated receiver and batch trace。sum by botanical route and destination | kg | every applicable batch | representative reporting year | all modelled recovery equipment | 每 1 kg 参考流 | calibration and destination record |
+| `cp_drying_records` | `spray_drying`; `freeze_drying` | dried product output | dryer batch and laboratory records | drying route; feed mass; feed solids; powder mass; moisture; rejects | calibrated scales and moisture test。never aggregate spray and freeze drying; normalize released output | kg; % w/w | every batch | representative reporting year | all modelled dryers | 每 1 kg 参考流 | calibration, moisture method, batch reconciliation |
+| `cp_formulation_records` | `formulation_blending` | each declared ingredient | approved formula, issue, and batch records | ingredient identity; supplier; lot; issued mass; returned mass; final formulation | weigh scale and electronic batch record。one atomic row per ingredient; reconcile issued, returned, output, and loss | kg | every batch | representative reporting year | all modelled blending lines | 每 1 kg 参考流 | approved formula and scale calibration |
+| `cp_energy_records` | all foreground processes | electricity, purchased steam, and purchased heat | submeter and invoice records | carrier identity; meter start/end; energy; process; batch or period; supplier | calibrated submeter preferred; reconciled invoice otherwise。keep carriers separate; allocate shared meters by documented causal driver | kWh; MJ | batch or monthly | representative reporting year | all modelled equipment | 每 1 kg 参考流 | calibration, invoice reconciliation |
+| `cp_fuel_records` | `thermal_utility_generation` | each on-site fuel | meter, tank, and invoice records | fuel identity; quantity; lower heating value; sulfur; biogenic fraction; unit | calibrated meter or stock reconciliation。one atomic row per fuel and unit; convert with documented properties | kg; m3; MJ | delivery and monthly reconciliation | representative reporting year | all foreground combustion units | 每 1 kg 参考流 | invoice, meter calibration, fuel certificate |
+| `cp_refrigerant_records` | `refrigeration` | refrigerant make-up and leakage | equipment inventory and service logs | equipment id; refrigerant identity; opening charge; additions; recovery; closing charge; confirmed leaks | mass-balance inventory and service weighing。calculate loss separately for each refrigerant | kg | every service and annual balance | representative reporting year | all foreground cooling systems | 每 1 kg 参考流 | service certificate and inventory reconciliation |
+| `cp_cleaning_records` | `sanitation_wastewater` | cleaning water and each chemical | CIP or manual cleaning logs | cycle id; equipment; water; chemical identity; concentration; dose; return; discharge | flow meter and chemical dosing record。one atomic row per chemical; assign by cleaned equipment or batch | kg; L | every cleaning cycle | representative reporting year | all foreground cleaning systems | 每 1 kg 参考流 | meter and dosing calibration |
+| `cp_wastewater_records` | `sanitation_wastewater` | wastewater and sludge | discharge meter, sample, and sludge records | stream; flow; COD; TSS; N; P; pH; sludge wet mass; dry solids; destination | calibrated flow meter, accredited laboratory, and scale。retain streams and destinations; calculate pollutant loads from compatible flow and concentration periods | kg; m3; mg/L; % w/w | continuous or batch; representative samples | representative reporting year | all foreground discharges and treatment units | 每 1 kg 参考流 | calibration, chain of custody, laboratory report |
+| `cp_packaging_records` | `packaging_and_storage` | each packaging component | packaging BOM, stock issue, and line records | component identity; material; mass per item; items issued; returned; damaged; pallet trips | supplier specification plus calibrated count or scale。one atomic row per material component; calculate reuse per documented trips | kg; item | each packaging run | representative reporting year | all modelled packaging lines | 每 1 kg 参考流 | BOM approval, supplier spec, scale check |
+| `cp_waste_records` | all foreground processes | residues, filter waste, product loss, and packaging waste | scale, skip, rejection, and destination records | waste identity; botanical identity where relevant; wet mass; dry solids; destination; treatment | calibrated scale and waste transfer record。never combine different waste identities or destinations | kg; % w/w | every batch or shipment | representative reporting year | all foreground waste points | 每 1 kg 参考流 | scale calibration and transfer receipt |
+| `cp_emission_records` | `spray_drying`; `thermal_utility_generation` | direct air emissions | stack tests, continuous monitoring, and factor calculations | source; pollutant; concentration; gas flow; operating time; fuel; factor; abatement | standard measurement or approved factor with activity data。calculate each pollutant separately and reconcile to operating period | kg; mg/Nm3 | permit or representative frequency | representative reporting year | all foreground emission points | 每 1 kg 参考流 | laboratory report, monitor QA, factor reference |
+| `cp_mass_balance_records` | all production processes | yields, losses, and condensate | batch mass balance | input; output; water; residue; wastewater; loss; solids | reconciled calibrated measurements。input mass plus additions equals products plus wastes, wastewater, emissions, and documented inventory change within uncertainty | kg; % w/w | every batch | representative reporting year | each declared botanical and product route | 每 1 kg 参考流 | signed reconciliation and meter QA |
 
 ### 计算规则
 

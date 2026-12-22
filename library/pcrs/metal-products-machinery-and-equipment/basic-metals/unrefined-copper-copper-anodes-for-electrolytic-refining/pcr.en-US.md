@@ -33,11 +33,11 @@ Included operations are charge receipt, melting where required, oxidation, reduc
 | How much | 1,000 kg net conforming product at the producer gate |
 | How well | Meets the purchaser or refinery acceptance specification for copper assay, impurity profile, physical form, and, for anodes, geometry and integrity |
 | How long or cycle | One completed production lot; no use-duration function is assigned |
-| reference_flow_link | Net conforming mass leaving the foreground boundary, excluding off-spec material returned internally |
+| reference_flow_link | `declared_gate_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Anode copper `23b431ee-f7a0-4788-b2e2-7361cd48d4ad` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Included operations are charge receipt, melting where required, oxidation, reduc
 | Required qualifiers | declared product form; copper assay and analytical basis; impurity profile; primary, secondary, or mixed feed route; physical state and temperature at gate; anode dimensions and acceptance specification when applicable; site and geography; reporting period; allocation method; upstream dataset identity and boundary for each external copper feed |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete. For a declared fire-refined non-anode output, retain the 1,000 kg mass function, disclose that the confirmed Anode copper UUID is only the category representative, and keep the non-anode output identity unresolved until an exact flow is available.
+
+Product and gate — Net conforming mass leaving the foreground boundary, excluding off-spec material returned internally
 
 ## 4. Measurement and Unit Rules
 
@@ -84,6 +86,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | --- | --- | --- | --- | --- | --- |
 | `fire_refining` | Fire refining and off-gas handling | required | Always required for the declared product boundary | Foreground oxidation, reduction or poling, slag removal, and off-gas handling | Net fire-refined copper transferred to casting or sold as declared unrefined copper |
 | `anode_casting` | Anode casting and cooling | conditional | Include when the declared product is a copper anode; otherwise document non-applicability | Foreground casting, cooling, inspection, and reject return | 1,000 kg net conforming anode copper at the producer gate |
+| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1000 kg |
 
 ### Process: Fire refining and off-gas handling (`fire_refining`)
 
@@ -95,12 +98,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record blister copper crossing the fire-refining gate for a primary or mixed feed route.
 
+Source basis — per 1,000 kg net conforming declared product.
+
 - Selected flow: Blister Copper `ca87ab19-c076-4ccf-9cbd-b76cb932a880`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured as-received blister-copper mass charged during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net conforming declared product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_copper_feed_mass`
@@ -110,12 +115,14 @@ Record blister copper crossing the fire-refining gate for a primary or mixed fee
 
 Record copper scrap when secondary feed crosses the boundary; declare grade, origin, contamination, preparation, and ownership transfer.
 
+Source basis — per 1,000 kg net conforming declared product.
+
 - Selected flow: Scrap copper `096e8470-e8e1-4aa9-b35e-c5b4350f145e`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted copper-scrap mass charged; zero and not applicable for routes without scrap feed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net conforming declared product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_copper_feed_mass`
@@ -125,12 +132,14 @@ Record copper scrap when secondary feed crosses the boundary; declare grade, ori
 
 Record natural gas crossing the boundary as furnace fuel or reducing agent.
 
+Source basis — per 1,000 kg net conforming declared product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered natural-gas volume allocated to refining and associated afterburning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming declared product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_reductant`
@@ -140,12 +149,14 @@ Record natural gas crossing the boundary as furnace fuel or reducing agent.
 
 Record propane only when it crosses the boundary as the declared poling agent or fuel.
 
+Source basis — per 1,000 kg net conforming declared product.
+
 - Selected flow: Propane `9c0d706a-c414-4afb-ad0c-4777c4072311`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured delivered propane mass attributable to refining; zero and not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net conforming declared product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_reductant`
@@ -155,12 +166,14 @@ Record propane only when it crosses the boundary as the declared poling agent or
 
 Record metered compressed air supplied to oxidation, combustion, or afterburning.
 
+Source basis — per 1,000 kg net conforming declared product.
+
 - Selected flow: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered compressed-air volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net conforming declared product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gases`
@@ -170,12 +183,14 @@ Record metered compressed air supplied to oxidation, combustion, or afterburning
 
 Record industrial oxygen only when supplied across the boundary for oxygen enrichment.
 
+Source basis — per 1,000 kg net conforming declared product.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered oxygen volume at declared reference conditions; zero and not applicable without enrichment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net conforming declared product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gases`
@@ -185,12 +200,14 @@ Record industrial oxygen only when supplied across the boundary for oxygen enric
 
 Record metered electricity for furnace drives, gas handling, pumps, fans, controls, and refining auxiliaries.
 
+Source basis — per 1,000 kg net conforming declared product.
+
 - Selected flow: alternating current `8bfc48b1-c262-4156-a817-b2c8a1b21598`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered or submetered electricity converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming declared product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
@@ -208,12 +225,14 @@ Record metered electricity for furnace drives, gas handling, pumps, fans, contro
 
 Record fire-refined unrefined copper sold at this gate or transferred internally to casting. No exact Tiangong UUID is confirmed for the generic non-anode state.
 
+Source basis — per 1,000 kg net conforming declared product.
+
 - Selected flow: Fire-refined unrefined copper
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net fire-refined copper mass after subtracting residues and furnace returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming declared product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refining_outputs`
@@ -225,12 +244,14 @@ Record fire-refined unrefined copper sold at this gate or transferred internally
 
 Record slag removed during oxidation and declare internal return, external recovery, or treatment destination.
 
+Source basis — per 1,000 kg net conforming declared product.
+
 - Selected flow: Copper-containing slag `199d719c-1505-4223-886f-cfef1f9c6392`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured slag mass leaving refining before external treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming declared product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_outputs`
@@ -240,12 +261,14 @@ Record slag removed during oxidation and declare internal return, external recov
 
 Record dry particulate collected from anode-furnace gas controls separately from residual air emissions. No exact Tiangong UUID is confirmed.
 
+Source basis — per 1,000 kg net conforming declared product.
+
 - Selected flow: Captured copper-bearing anode-furnace filter dust
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured collected filter-dust mass leaving the control unit or returned internally
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net conforming declared product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_outputs`
@@ -257,12 +280,14 @@ Record dry particulate collected from anode-furnace gas controls separately from
 
 Record only direct fossil carbon dioxide from foreground fuel combustion, reduction or poling, and afterburning.
 
+Source basis — per 1,000 kg net conforming declared product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured direct emission or verified site carbon-balance result
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming declared product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -272,12 +297,14 @@ Record only direct fossil carbon dioxide from foreground fuel combustion, reduct
 
 Record sulfur dioxide measured from the anode-furnace stack and attributable fugitive sources. No exact Tiangong UUID is confirmed for unspecified outdoor air.
 
+Source basis — per 1,000 kg net conforming declared product.
+
 - Selected flow: Sulfur dioxide
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured sulfur-dioxide mass after foreground controls
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming declared product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -287,12 +314,14 @@ Record sulfur dioxide measured from the anode-furnace stack and attributable fug
 
 Record particle-size-unspecified residual particulate after controls when no measured size split is available; exclude collected filter dust.
 
+Source basis — per 1,000 kg net conforming declared product.
+
 - Selected flow: Particulate matter, particle size unspecified `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured stack plus attributable fugitive particulate mass after controls
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming declared product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -308,13 +337,15 @@ Record particle-size-unspecified residual particulate after controls when no mea
 
 Record the measured internal transfer from fire refining to casting. It requires a facility-specific intermediate identity.
 
+Source basis — per 1,000 kg net conforming anode copper.
+
 - Selected flow: Fire-refined copper for anode casting
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured molten or solid fire-refined copper mass entering casting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming anode copper
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_mass`
 - Sources: `ec-jrc-nfm-bref-2017`
@@ -323,13 +354,15 @@ Record the measured internal transfer from fire refining to casting. It requires
 
 Record make-up or once-through cooling water crossing the boundary; exclude gross internal recirculation.
 
+Source basis — per 1,000 kg net conforming anode copper.
+
 - Selected flow: Cooling water `df413bba-3c03-412b-a80a-c6082b6b9b33`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered make-up plus once-through cooling-water mass attributable to casting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net conforming anode copper
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_water`
 - Sources: `ec-jrc-nfm-bref-2017`
@@ -338,13 +371,15 @@ Record make-up or once-through cooling water crossing the boundary; exclude gros
 
 Record electricity for caster drives, pumps, cooling, inspection, and directly attributable auxiliaries.
 
+Source basis — per 1,000 kg net conforming anode copper.
+
 - Selected flow: alternating current `8bfc48b1-c262-4156-a817-b2c8a1b21598`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered or submetered electricity converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net conforming anode copper
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
 - Sources: `ec-jrc-nfm-bref-2017`
@@ -361,12 +396,14 @@ Record electricity for caster drives, pumps, cooling, inspection, and directly a
 
 Record only anodes accepted for transfer to electrolytic refining as reference output.
 
+Source basis — 1,000 kg net conforming anode copper.
+
 - Selected flow: Anode copper `23b431ee-f7a0-4788-b2e2-7361cd48d4ad`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net conforming anode mass leaving casting
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net conforming anode copper
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_casting_mass`
@@ -376,13 +413,15 @@ Record only anodes accepted for transfer to electrolytic refining as reference o
 
 Record rejected anodes as a distinct internal intermediate; do not count them as reference output.
 
+Source basis — per 1,000 kg net conforming anode copper.
+
 - Selected flow: Off-spec copper anodes
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured rejected-anode mass returned internally
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming anode copper
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_mass`
 - Sources: `ec-jrc-nfm-bref-2017`
@@ -393,18 +432,58 @@ Record rejected anodes as a distinct internal intermediate; do not count them as
 
 Record wastewater when cooling water leaves casting for treatment or discharge; declare copper, suspended solids, temperature, and treatment status.
 
+Source basis — per 1,000 kg net conforming anode copper.
+
 - Selected flow: Wastewater `d4117728-768b-4cbe-8a3b-45b2ad87f2ab`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered wastewater volume sent to treatment or discharge; zero and not applicable for a closed loop without purge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net conforming anode copper
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_water`
 - Sources: `ec-jrc-nfm-bref-2017`
 
 ##### Elementary flows
+
+### Process: Net output at the declared gate (`gate_accounting`)
+
+This is a reporting identity. It adds no operation, loss or resource use.
+
+#### Inputs
+
+##### Product flows
+
+###### Transfer from the last included stage (`declared_gate_transfer`)
+
+Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
+
+- Selected flow: Product released by the selected route as defined in Section 3
+- Flow property / unit: Mass / kg
+- Amount rule: 1000 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Not applicable (`not_applicable`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
+
+#### Outputs
+
+##### Product flows
+
+###### Declared reference output (`declared_gate_output`)
+
+Report the same product once, retaining its route-specific flow identity, state and qualifiers.
+
+- Selected flow: Product released by the selected route as defined in Section 3
+- Flow property / unit: Mass / kg
+- Amount rule: 1000 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Not applicable (`not_applicable`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -417,18 +496,20 @@ Record wastewater when cooling water leaves casting for treatment or discharge; 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_copper_feed_mass` | `fire_refining` | blister copper and copper scrap | weighbridge, charge, assay, and inventory records | timestamp; batch; source; flow identity; net mass; copper assay; impurity profile; moisture basis; inventory | Reconcile deliveries and stock movement to charge records | kg and mass fraction | each delivery and charge | full reporting period | all refining units | Sum each atomic feed, adjust inventory change, normalize to net product | calibration; assay; tickets; charge log; reconciliation |
-| `cp_fuel_and_reductant` | `fire_refining` | natural gas and propane | meter, tank, and invoice records | timestamp; fuel identity; meter; mass or volume; reference conditions; allocation tag | Read dedicated meters or reconcile shared meters | m3 or kg | batch or daily | full reporting period | furnace and afterburner | Sum by concrete fuel and normalize; do not aggregate fuels | calibration; invoices; fuel specification |
-| `cp_process_gases` | `fire_refining` | compressed air and industrial oxygen | flowmeter and operating records | timestamp; gas; volume; pressure; temperature; humidity; purity; stage | Read flowmeters and retain condition conversion | m3 | batch or continuous | full reporting period | furnace and gas system | Sum each gas separately and normalize | calibration; gas certificate; operating log |
-| `cp_electricity` | `fire_refining` | electricity | meter records | timestamp; meter; process; kWh; voltage; geography; shared-load allocation | Read submeters; document shared-load allocation | kWh source and MJ reported | hourly, batch, or monthly | full reporting period | each process | Sum kWh by process, multiply by 3.6, normalize | calibration; invoice; allocation worksheet |
-| `cp_refining_outputs` | `fire_refining` | unrefined copper, slag, and dust | scales, batch, residue, assay, and inventory records | batch; identity; mass; assay; destination; return flag; inventory | Weigh outputs or reconcile calibrated vessel and inventory | kg | each tap or transfer | full reporting period | furnace and gas controls | Sum each output; retain internal returns; normalize | calibration; assay; transfer ticket; manifest |
-| `cp_direct_air_emissions` | `fire_refining` | carbon dioxide, sulfur dioxide, and particulate | stack test, continuous monitor, fugitive estimate, emissions report | source; pollutant; concentration; flow; duration; moisture; oxygen correction; conditions; control; uncertainty | Use approved measurement or verified mass balance; trace stack and fugitive parts | kg | continuous or campaign | representative campaigns and full-period operations | all attributable sources | Integrate by source, exclude overlap, normalize | calibration; method report; detection limit; uncertainty |
-| `cp_casting_mass` | `anode_casting` | transfer, conforming anodes, and off-spec anodes | transfer scale, batch, inspection, and rejection records | batch; transferred mass; count; mass; acceptance; rejection; destination; inventory | Reconcile transferred copper with conforming, rejected, and inventory mass | kg | each batch | full reporting period | all casting lines | Sum conforming and rejected separately; normalize | calibration; specification; reconciliation |
-| `cp_casting_water` | `anode_casting` | cooling water and wastewater | make-up, circulation, purge, and discharge meters | meter; amount; source; temperature; recirculation; purge; evaporation; destination; quality | Meter boundary-crossing make-up and discharge; exclude recirculation | kg input and m3 output | daily or continuous | full reporting period | casting cooling system | Sum input and output separately and normalize | calibration; water balance; discharge record; laboratory results |
+| `cp_copper_feed_mass` | `fire_refining` | blister copper and copper scrap | weighbridge, charge, assay, and inventory records | timestamp; batch; source; flow identity; net mass; copper assay; impurity profile; moisture basis; inventory | Reconcile deliveries and stock movement to charge records. Sum each atomic feed, adjust inventory change, normalize to net product | kg and mass fraction | each delivery and charge | full reporting period | all refining units | per 1000 kg reference flow | calibration; assay; tickets; charge log; reconciliation |
+| `cp_fuel_and_reductant` | `fire_refining` | natural gas and propane | meter, tank, and invoice records | timestamp; fuel identity; meter; mass or volume; reference conditions; allocation tag | Read dedicated meters or reconcile shared meters. Sum by concrete fuel and normalize; do not aggregate fuels | m3 or kg | batch or daily | full reporting period | furnace and afterburner | per 1000 kg reference flow | calibration; invoices; fuel specification |
+| `cp_process_gases` | `fire_refining` | compressed air and industrial oxygen | flowmeter and operating records | timestamp; gas; volume; pressure; temperature; humidity; purity; stage | Read flowmeters and retain condition conversion. Sum each gas separately and normalize | m3 | batch or continuous | full reporting period | furnace and gas system | per 1000 kg reference flow | calibration; gas certificate; operating log |
+| `cp_electricity` | `fire_refining` | electricity | meter records | timestamp; meter; process; kWh; voltage; geography; shared-load allocation | Read submeters; document shared-load allocation. Sum kWh by process, multiply by 3.6, normalize | kWh source and MJ reported | hourly, batch, or monthly | full reporting period | each process | per 1000 kg reference flow | calibration; invoice; allocation worksheet |
+| `cp_refining_outputs` | `fire_refining` | unrefined copper, slag, and dust | scales, batch, residue, assay, and inventory records | batch; identity; mass; assay; destination; return flag; inventory | Weigh outputs or reconcile calibrated vessel and inventory. Sum each output; retain internal returns; normalize | kg | each tap or transfer | full reporting period | furnace and gas controls | per 1000 kg reference flow | calibration; assay; transfer ticket; manifest |
+| `cp_direct_air_emissions` | `fire_refining` | carbon dioxide, sulfur dioxide, and particulate | stack test, continuous monitor, fugitive estimate, emissions report | source; pollutant; concentration; flow; duration; moisture; oxygen correction; conditions; control; uncertainty | Use approved measurement or verified mass balance; trace stack and fugitive parts. Integrate by source, exclude overlap, normalize | kg | continuous or campaign | representative campaigns and full-period operations | all attributable sources | per 1000 kg reference flow | calibration; method report; detection limit; uncertainty |
+| `cp_casting_mass` | `anode_casting` | transfer, conforming anodes, and off-spec anodes | transfer scale, batch, inspection, and rejection records | batch; transferred mass; count; mass; acceptance; rejection; destination; inventory | Reconcile transferred copper with conforming, rejected, and inventory mass. Sum conforming and rejected separately; normalize | kg | each batch | full reporting period | all casting lines | per 1000 kg reference flow | calibration; specification; reconciliation |
+| `cp_casting_water` | `anode_casting` | cooling water and wastewater | make-up, circulation, purge, and discharge meters | meter; amount; source; temperature; recirculation; purge; evaporation; destination; quality | Meter boundary-crossing make-up and discharge; exclude recirculation. Sum input and output separately and normalize | kg input and m3 output | daily or continuous | full reporting period | casting cooling system | per 1000 kg reference flow | calibration; water balance; discharge record; laboratory results |
 
 ### Calculation Rules
 

@@ -35,11 +35,11 @@ The category is heterogeneous. The inventory cards are a minimum route-specific 
 | How much | 1 kg net mass of accepted finished product at the factory gate |
 | How well | Meets the declared optical function, architecture, wavelength or spectral range where relevant, performance grade, dimensional configuration, safety class where relevant, and acceptance-test criteria |
 | How long or cycle | One factory-gate delivery; no use-life equivalence is asserted |
-| reference_flow_link | The reference product flow below is the accepted net product mass produced by the selected route |
+| reference_flow_link | `declared_gate_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Liquid crystal devices n.e.c., lasers, except laser diodes, other optical appliances and instruments n.e.c. `e2494992-0c4a-4d0f-9ef2-34c4eeedce96` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The category is heterogeneous. The inventory cards are a minimum route-specific 
 | Required qualifiers | selected route; product subtype and intended optical function; laser architecture and gain medium or LCD technology where applicable; wavelength or spectral range where applicable; performance grade and acceptance criteria; included components and accessories; net-product mass basis; packaging inclusion; manufacturing geography; technology period; factory-gate condition |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference product flow below is the accepted net product mass produced by the selected route
 
 ## 4. Measurement and Unit Rules
 
@@ -88,6 +90,7 @@ The foreground boundary begins when purchased materials, components, chemicals, 
 | `lcd_device_manufacturing` | Liquid-crystal-device manufacturing | `conditional` | Include only when the reference product is a liquid-crystal device within CPC 48315 | Foreground panel/device fabrication, cleaning, assembly, testing, rework, and reject handling | 1 kg accepted finished liquid-crystal device |
 | `non_diode_laser_manufacturing` | Non-diode-laser manufacturing | `conditional` | Include only when the reference product is a laser other than a laser diode | Foreground laser-head/system assembly, alignment, cooling integration, testing, rework, and reject handling | 1 kg accepted finished non-diode laser |
 | `other_optical_instrument_manufacturing` | Other optical-instrument manufacturing | `conditional` | Include only when the reference product is another optical appliance or instrument n.e.c. | Foreground optical-component preparation, electronics integration, assembly, alignment, testing, rework, and reject handling | 1 kg accepted finished other optical instrument |
+| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 Exactly one process in the Process Map applies to a conforming foreground data package.
 
@@ -106,7 +109,7 @@ Record the coated glass sheets consumed by the liquid-crystal-device route.
 - Amount rule: measured incoming mass issued to the route, net of returned unused sheets
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lcd_inputs`
@@ -121,7 +124,7 @@ Record the specific formulated liquid-crystal mixture charged to cells; disclose
 - Amount rule: measured mass issued minus documented recoverable return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lcd_inputs`
@@ -136,7 +139,7 @@ Record the mass of polarizer film laminated into the device, including route-con
 - Amount rule: measured mass issued to lamination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lcd_inputs`
@@ -151,7 +154,7 @@ Record sodium hydroxide crossing the site boundary for route-controlled cleaning
 - Amount rule: measured sodium-hydroxide product mass issued to the route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lcd_inputs`
@@ -166,7 +169,7 @@ Record metered electricity for panel/device processing, clean-room support alloc
 - Amount rule: route-attributed metered electricity converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lcd_inputs`
@@ -181,7 +184,7 @@ Record process water supplied for cleaning, rinsing, and other route-controlled 
 - Amount rule: measured supplied process-water mass, or converted volume under `water_mass_conversion`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lcd_inputs`
@@ -196,7 +199,7 @@ Record gaseous natural gas only when it crosses the foreground boundary as fuel 
 - Amount rule: measured delivered volume at disclosed reference conditions; record not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lcd_inputs`
@@ -221,7 +224,7 @@ Record the net mass of acceptance-tested finished liquid-crystal devices leaving
 - Amount rule: measured accepted net product mass before normalization
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: normalized to 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lcd_outputs`
@@ -238,7 +241,7 @@ Record discarded coated or uncoated glass generated by cutting, patterning, brea
 - Amount rule: measured mass transferred to recovery, treatment, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lcd_outputs`
@@ -253,7 +256,7 @@ Record spent or off-specification liquid-crystal mixture separately from aqueous
 - Amount rule: measured mass transferred to recovery, treatment, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lcd_outputs`
@@ -268,7 +271,7 @@ Record the aqueous wastewater leaving the LCD foreground process before off-site
 - Amount rule: measured discharge volume to the next treatment boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lcd_outputs`
@@ -293,7 +296,7 @@ Record the finished Nd:YAG gain crystal only for a solid-state-laser architectur
 - Amount rule: measured incoming crystal mass issued to accepted and rejected laser heads; record not applicable when the architecture does not use Nd:YAG
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_laser_inputs`
@@ -308,7 +311,7 @@ Record supplied carbon dioxide only for a carbon-dioxide-laser architecture; oth
 - Amount rule: measured supplied carbon-dioxide product mass; record not applicable when the architecture does not use carbon dioxide
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_laser_inputs`
@@ -323,7 +326,7 @@ Record optical glass incorporated into the laser resonator or beam-conditioning 
 - Amount rule: measured incoming optical-glass mass issued to the route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_laser_inputs`
@@ -338,7 +341,7 @@ Record metered electricity for assembly, optical alignment, power-conversion tes
 - Amount rule: route-attributed metered electricity converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_laser_inputs`
@@ -353,7 +356,7 @@ Record process water supplied to route-controlled cooling and cleaning; closed-l
 - Amount rule: measured make-up and once-through process-water mass, or converted volume under `water_mass_conversion`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_laser_inputs`
@@ -378,7 +381,7 @@ Record the net mass of acceptance-tested finished non-diode lasers leaving the p
 - Amount rule: measured accepted net product mass before normalization
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: normalized to 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_laser_outputs`
@@ -395,7 +398,7 @@ Record rejected or broken Nd:YAG gain crystals separately from other glass or el
 - Amount rule: measured mass transferred to recovery, treatment, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_laser_outputs`
@@ -410,7 +413,7 @@ Record aqueous wastewater from cleaning or once-through cooling before off-site 
 - Amount rule: measured discharge volume to the next treatment boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_laser_outputs`
@@ -435,7 +438,7 @@ Record optical glass issued to in-house shaping, polishing, or assembly; separat
 - Amount rule: measured incoming optical-glass mass issued to the route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_inputs`
@@ -450,7 +453,7 @@ Record printed wiring boards incorporated into instrument control, sensing, or r
 - Amount rule: measured incoming board mass incorporated into accepted and rejected assemblies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_inputs`
@@ -465,7 +468,7 @@ Record metered electricity for optical-component preparation, clean-room or cont
 - Amount rule: route-attributed metered electricity converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_inputs`
@@ -480,7 +483,7 @@ Record process water supplied for in-house glass preparation, polishing, and cle
 - Amount rule: measured process-water mass, or converted volume under `water_mass_conversion`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_inputs`
@@ -505,7 +508,7 @@ Record the net mass of acceptance-tested finished optical instruments leaving th
 - Amount rule: measured accepted net product mass before normalization
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: normalized to 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_outputs`
@@ -522,7 +525,7 @@ Record sludge containing glass fines and polishing medium from in-house optical-
 - Amount rule: measured wet mass transferred to recovery, treatment, or disposal, with dry-solids fraction reported
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_outputs`
@@ -537,7 +540,7 @@ Record aqueous wastewater from polishing and cleaning before off-site treatment,
 - Amount rule: measured discharge volume to the next treatment boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_outputs`
@@ -546,6 +549,44 @@ Record aqueous wastewater from polishing and cleaning before off-site treatment,
 ##### Elementary flows
 
 Add each measured direct emission from polishing, coating, cleaning, combustion, or testing as a separate elementary-flow card. Upstream electricity emissions are not foreground outputs.
+
+### Process: Net output at the declared gate (`gate_accounting`)
+
+This is a reporting identity. It adds no operation, loss or resource use.
+
+#### Inputs
+
+##### Product flows
+
+###### Transfer from the last included stage (`declared_gate_transfer`)
+
+Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
+
+- Selected flow: Liquid crystal devices n.e.c., lasers, except laser diodes, other optical appliances and instruments n.e.c. `e2494992-0c4a-4d0f-9ef2-34c4eeedce96`
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Not applicable (`not_applicable`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
+
+#### Outputs
+
+##### Product flows
+
+###### Declared reference output (`declared_gate_output`)
+
+Report the same product once, retaining its route-specific flow identity, state and qualifiers.
+
+- Selected flow: Liquid crystal devices n.e.c., lasers, except laser diodes, other optical appliances and instruments n.e.c. `e2494992-0c4a-4d0f-9ef2-34c4eeedce96`
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Not applicable (`not_applicable`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -558,16 +599,18 @@ Add each measured direct emission from polishing, coating, cleaning, combustion,
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_lcd_inputs` | `lcd_device_manufacturing` | each listed atomic product input | purchase, issue, return, meter, and batch records | row_id; supplier flow identity; quantity; unit; concentration or reference conditions; issue and return quantity; meter boundary; batch_id; timestamp | reconcile purchasing and stores records with route meters and production issues | row unit | each batch or continuous meter with monthly reconciliation | representative continuous 12-month period or all batches for shorter campaigns | all site operations serving the selected LCD route | sum net issued quantity by row and divide by accepted net product mass | invoices; material issue and return records; meter calibration; batch genealogy; reconciliation record |
-| `cp_lcd_outputs` | `lcd_device_manufacturing` | accepted product and each listed waste output | scale, acceptance, reject, discharge, and waste-transfer records | row_id; quantity; unit; batch_id; acceptance status; contamination; destination; discharge meter; timestamp | reconcile accepted-product scales with reject logs, discharge meters, and waste manifests | kg or m3 | each batch or dispatch, with monthly reconciliation | same period as `cp_lcd_inputs` | same foreground site and route | sum each output by row and divide by accepted net product mass | calibrated scales; acceptance records; waste manifests; discharge-meter records; mass-balance reconciliation |
-| `cp_laser_inputs` | `non_diode_laser_manufacturing` | each listed atomic product input | purchase, issue, gas, water, electricity, and test records | row_id; architecture; material or gas identity; quantity; unit; gas conditions; meter boundary; serial_or_batch_id; timestamp | reconcile component issues and utility meters to the declared laser architecture and accepted serial numbers | row unit | each build or continuous meter with monthly reconciliation | representative continuous 12-month period or all builds for shorter campaigns | all site operations serving the selected laser route | sum route-attributed quantity by row and divide by accepted net product mass | supplier records; issue records; meter calibration; architecture bill of materials; serial genealogy |
-| `cp_laser_outputs` | `non_diode_laser_manufacturing` | accepted product and each listed waste output | scale, acceptance-test, reject, discharge, and waste-transfer records | row_id; quantity; unit; architecture; serial_or_batch_id; acceptance status; destination; timestamp | reconcile accepted-product scales with test logs, reject records, wastewater meters, and waste manifests | kg or m3 | each build, test, or dispatch, with monthly reconciliation | same period as `cp_laser_inputs` | same foreground site and route | sum each output by row and divide by accepted net product mass | calibrated scales; test records; reject records; waste manifests; discharge-meter records |
-| `cp_optical_inputs` | `other_optical_instrument_manufacturing` | each listed atomic product input | purchase, issue, water, electricity, and production records | row_id; component state; quantity; unit; meter boundary; instrument_id_or_batch; timestamp | reconcile bill-of-materials issues and route meters to accepted instrument builds | row unit | each build or continuous meter with monthly reconciliation | representative continuous 12-month period or all builds for shorter campaigns | all site operations serving the selected optical-instrument route | sum route-attributed quantity by row and divide by accepted net product mass | supplier records; issue records; bill of materials; meter calibration; build genealogy |
-| `cp_optical_outputs` | `other_optical_instrument_manufacturing` | accepted product and each listed waste output | scale, acceptance-test, sludge, discharge, and waste-transfer records | row_id; quantity; unit; instrument_id_or_batch; acceptance status; sludge solids fraction; destination; timestamp | reconcile accepted-product scales with test logs, sludge records, discharge meters, and waste manifests | kg or m3 | each build or dispatch, with monthly reconciliation | same period as `cp_optical_inputs` | same foreground site and route | sum each output by row and divide by accepted net product mass | calibrated scales; acceptance records; sludge sampling; waste manifests; discharge-meter records |
+| `cp_lcd_inputs` | `lcd_device_manufacturing` | each listed atomic product input | purchase, issue, return, meter, and batch records | row_id; supplier flow identity; quantity; unit; concentration or reference conditions; issue and return quantity; meter boundary; batch_id; timestamp | reconcile purchasing and stores records with route meters and production issues. sum net issued quantity by row and divide by accepted net product mass | row unit | each batch or continuous meter with monthly reconciliation | representative continuous 12-month period or all batches for shorter campaigns | all site operations serving the selected LCD route | per 1 kg reference flow | invoices; material issue and return records; meter calibration; batch genealogy; reconciliation record |
+| `cp_lcd_outputs` | `lcd_device_manufacturing` | accepted product and each listed waste output | scale, acceptance, reject, discharge, and waste-transfer records | row_id; quantity; unit; batch_id; acceptance status; contamination; destination; discharge meter; timestamp | reconcile accepted-product scales with reject logs, discharge meters, and waste manifests. sum each output by row and divide by accepted net product mass | kg or m3 | each batch or dispatch, with monthly reconciliation | same period as `cp_lcd_inputs` | same foreground site and route | per 1 kg reference flow | calibrated scales; acceptance records; waste manifests; discharge-meter records; mass-balance reconciliation |
+| `cp_laser_inputs` | `non_diode_laser_manufacturing` | each listed atomic product input | purchase, issue, gas, water, electricity, and test records | row_id; architecture; material or gas identity; quantity; unit; gas conditions; meter boundary; serial_or_batch_id; timestamp | reconcile component issues and utility meters to the declared laser architecture and accepted serial numbers. sum route-attributed quantity by row and divide by accepted net product mass | row unit | each build or continuous meter with monthly reconciliation | representative continuous 12-month period or all builds for shorter campaigns | all site operations serving the selected laser route | per 1 kg reference flow | supplier records; issue records; meter calibration; architecture bill of materials; serial genealogy |
+| `cp_laser_outputs` | `non_diode_laser_manufacturing` | accepted product and each listed waste output | scale, acceptance-test, reject, discharge, and waste-transfer records | row_id; quantity; unit; architecture; serial_or_batch_id; acceptance status; destination; timestamp | reconcile accepted-product scales with test logs, reject records, wastewater meters, and waste manifests. sum each output by row and divide by accepted net product mass | kg or m3 | each build, test, or dispatch, with monthly reconciliation | same period as `cp_laser_inputs` | same foreground site and route | per 1 kg reference flow | calibrated scales; test records; reject records; waste manifests; discharge-meter records |
+| `cp_optical_inputs` | `other_optical_instrument_manufacturing` | each listed atomic product input | purchase, issue, water, electricity, and production records | row_id; component state; quantity; unit; meter boundary; instrument_id_or_batch; timestamp | reconcile bill-of-materials issues and route meters to accepted instrument builds. sum route-attributed quantity by row and divide by accepted net product mass | row unit | each build or continuous meter with monthly reconciliation | representative continuous 12-month period or all builds for shorter campaigns | all site operations serving the selected optical-instrument route | per 1 kg reference flow | supplier records; issue records; bill of materials; meter calibration; build genealogy |
+| `cp_optical_outputs` | `other_optical_instrument_manufacturing` | accepted product and each listed waste output | scale, acceptance-test, sludge, discharge, and waste-transfer records | row_id; quantity; unit; instrument_id_or_batch; acceptance status; sludge solids fraction; destination; timestamp | reconcile accepted-product scales with test logs, sludge records, discharge meters, and waste manifests. sum each output by row and divide by accepted net product mass | kg or m3 | each build or dispatch, with monthly reconciliation | same period as `cp_optical_inputs` | same foreground site and route | per 1 kg reference flow | calibrated scales; acceptance records; sludge sampling; waste manifests; discharge-meter records |
 
 ### Calculation Rules
 

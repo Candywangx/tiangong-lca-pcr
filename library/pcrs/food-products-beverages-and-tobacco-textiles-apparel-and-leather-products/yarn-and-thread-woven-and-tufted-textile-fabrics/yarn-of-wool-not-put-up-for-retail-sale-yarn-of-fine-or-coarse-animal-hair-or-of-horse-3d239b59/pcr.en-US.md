@@ -33,11 +33,11 @@ The PCR does not cover sewing thread; retail-packaged hand-knitting yarn classif
 | How much | 1 kg net dry-conditioned yarn at the declared mill gate |
 | How well | conforms to the declared fibre composition, spinning system, yarn count, twist or gimp construction, moisture or conditioning basis, colour state, and winding form |
 | How long or cycle | one completed production batch through the declared yarn-manufacturing gate |
-| reference_flow_link | Reference amount and Tiangong product flow below |
+| reference_flow_link | `declared_gate_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Yarn of wool, not put up for retail sale, yarn of fine or coarse animal hair or of horse hair (including gimped horsehair yarn), whether or not put up for retail sale `e4318719-55db-447b-8b6d-08a745a3dfb5` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR does not cover sewing thread; retail-packaged hand-knitting yarn classif
 | Required qualifiers | fibre species; mass fraction of every constituent fibre; woollen, worsted, or horsehair route; yarn count system and value; twist direction and level or gimp construction; dry-mass and moisture or conditioning basis; dyed or undyed state; winding support and net-versus-gross mass basis; production geography; reporting period; foreground gate |
 
 When constructing a foreground data package, all required qualifiers must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. The reference mass excludes the winding support and any outer packaging.
+
+Product and gate — Reference amount and Tiangong product flow below
 
 ## 4. Measurement and Unit Rules
 
@@ -87,6 +89,7 @@ The foreground boundary starts at receipt of the declared prepared fibre or wool
 | `raw_wool_scouring` | Raw-wool scouring | conditional | include when greasy shorn wool is scoured within the foreground system | foreground fibre preparation | kg scoured wool output |
 | `fibre_preparation_spinning_winding` | Fibre preparation, spinning, and winding | required | always included for the reference yarn | foreground yarn manufacture | kg net saleable yarn output |
 | `yarn_wet_finishing` | Yarn wet finishing | conditional | include when washing, dyeing, or finishing is required for the declared saleable yarn and is controlled within the foreground system | foreground wet processing | kg net finished yarn output |
+| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Raw-wool scouring (`raw_wool_scouring`)
 
@@ -98,13 +101,15 @@ The foreground boundary starts at receipt of the declared prepared fibre or wool
 
 Greasy shorn wool is recorded only when the reporting facility performs raw-wool scouring.
 
+Source basis — per 1 kg scoured wool output.
+
 - Selected flow: Shorn wool, greasy, including fleece-washed shorn wool `bc0047e4-c6e8-4758-b86e-887af8a1f176`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net greasy-wool mass entering the scouring batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg scoured wool output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scouring_batch_records`
 - Sources: `eu-textiles-bat-2022-2508`
@@ -113,13 +118,15 @@ Greasy shorn wool is recorded only when the reporting facility performs raw-wool
 
 Water supplied to the scouring bowls and rinsing steps is recorded as one product input.
 
+Source basis — per 1 kg scoured wool output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered or tank-balance water supplied to the scouring batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg scoured wool output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scouring_batch_records`
 - Sources: `eu-textiles-bat-2022-2508`
@@ -128,13 +135,15 @@ Water supplied to the scouring bowls and rinsing steps is recorded as one produc
 
 The actual non-ionic wool-scouring detergent formulation is recorded separately from every other scouring chemical.
 
+Source basis — per 1 kg scoured wool output.
+
 - Selected flow: Non-ionic wool-scouring detergent formulation
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: issued mass from batch formulation and stock records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg scoured wool output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scouring_batch_records`
 - Sources: `eu-jrc-textiles-bref-2023`
@@ -143,13 +152,15 @@ The actual non-ionic wool-scouring detergent formulation is recorded separately 
 
 Grid electricity crossing the scouring process boundary is recorded for the declared medium-voltage supply scenario.
 
+Source basis — per 1 kg scoured wool output.
+
 - Selected flow: Electricity, medium voltage, grid supply
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg scoured wool output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scouring_batch_records`
 - Sources: `eu-textiles-bat-2022-2508`
@@ -158,13 +169,15 @@ Grid electricity crossing the scouring process boundary is recorded for the decl
 
 Purchased steam is recorded only when this natural-gas-fired industrial supply scenario crosses the scouring boundary.
 
+Source basis — per 1 kg scoured wool output.
+
 - Selected flow: Steam, purchased from a natural-gas-fired industrial boiler
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered steam mass or supplier invoice allocated to the scouring batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg scoured wool output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scouring_batch_records`
 - Sources: `eu-textiles-bat-2022-2508`
@@ -185,13 +198,15 @@ Record each measured direct resource extraction or emission as a separate elemen
 
 Scoured wool is the cleaned fibre output transferred to carding, combing, or an upstream/downstream dataset boundary.
 
+Source basis — per 1 kg scoured wool output.
+
 - Selected flow: Scoured Wool `1f286780-8831-47b4-88dd-582d6b7f8947`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net scoured-wool mass on the declared moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg scoured wool output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scouring_batch_records`
 - Sources: `eu-textiles-bat-2022-2508`
@@ -200,13 +215,15 @@ Scoured wool is the cleaned fibre output transferred to carding, combing, or an 
 
 Recovered wool grease is recorded as one co-product only when it is physically recovered and leaves for beneficial use.
 
+Source basis — per 1 kg scoured wool output.
+
 - Selected flow: Wool grease (lanolin)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured recovered mass accepted as saleable or usable wool grease
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg scoured wool output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scouring_batch_records`
 - Sources: `eu-textiles-bat-2022-2508`
@@ -217,13 +234,15 @@ Recovered wool grease is recorded as one co-product only when it is physically r
 
 Untreated wastewater leaving scouring for treatment is recorded separately from sludge, recovered grease, or recycled internal water.
 
+Source basis — per 1 kg scoured wool output.
+
 - Selected flow: Untreated wool-scouring wastewater
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered discharge mass or volume converted with a documented density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg scoured wool output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scouring_batch_records`
 - Sources: `eu-textiles-bat-2022-2508`
@@ -247,7 +266,7 @@ Scoured wool is recorded when it is the specific prepared-fibre input to the dec
 - Amount rule: measured net mass issued to the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spinning_batch_records`
@@ -262,7 +281,7 @@ Wool top is recorded instead of scoured loose wool when it is the specific prepa
 - Amount rule: measured net wool-top mass issued to the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spinning_batch_records`
@@ -277,7 +296,7 @@ Grid electricity crossing the fibre-preparation, spinning, and winding boundary 
 - Amount rule: metered electricity or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spinning_batch_records`
@@ -292,7 +311,7 @@ Purchased steam is recorded only when this natural-gas-fired industrial supply s
 - Amount rule: metered steam mass or supplier invoice allocated to the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spinning_batch_records`
@@ -307,7 +326,7 @@ Water directly supplied for fibre conditioning or humidification is recorded whe
 - Amount rule: metered or tank-balance water supplied to the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spinning_batch_records`
@@ -322,7 +341,7 @@ The actual synthetic ester textile spinning lubricant is recorded as one formula
 - Amount rule: issued mass from batch formulation and stock records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spinning_batch_records`
@@ -337,7 +356,7 @@ The cardboard tube or paper core that leaves with the yarn is recorded separatel
 - Amount rule: measured issued mass of winding cores retained with saleable yarn
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spinning_batch_records`
@@ -364,7 +383,7 @@ The output is the net yarn mass that satisfies the reference-flow qualifiers at 
 - Amount rule: measured net yarn mass after excluding winding cores and outer packaging, normalized to 1 kg reference output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net saleable yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_spinning_batch_records`
@@ -381,7 +400,7 @@ Wool spinning waste is recorded once as the mass leaving carding, drawing, spinn
 - Amount rule: weighed waste mass by batch and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spinning_batch_records`
@@ -406,7 +425,7 @@ Unfinished yarn is recorded as a same-category product input when wet finishing 
 - Amount rule: measured net unfinished-yarn mass entering the wet-finishing batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_batch_records`
@@ -421,7 +440,7 @@ Water supplied to washing, dyeing, rinsing, or finishing baths is recorded as on
 - Amount rule: metered or tank-balance water supplied to the wet-finishing batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_batch_records`
@@ -436,7 +455,7 @@ Grid electricity crossing the wet-finishing boundary is recorded for the declare
 - Amount rule: metered electricity or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_batch_records`
@@ -451,7 +470,7 @@ Purchased steam is recorded only when this natural-gas-fired industrial supply s
 - Amount rule: metered steam mass or supplier invoice allocated to the wet-finishing batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_batch_records`
@@ -466,7 +485,7 @@ Acetic acid is recorded only when the actual wet-finishing recipe uses this chem
 - Amount rule: issued mass from batch recipe and stock records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_batch_records`
@@ -495,7 +514,7 @@ The output is the net wet-finished yarn mass satisfying the reference-flow quali
 - Amount rule: measured net finished-yarn mass normalized to 1 kg reference output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net finished yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_finishing_batch_records`
@@ -512,7 +531,7 @@ Untreated wastewater leaving the wet-finishing process for treatment is recorded
 - Amount rule: metered discharge mass or volume converted with a documented density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_batch_records`
@@ -521,6 +540,44 @@ Untreated wastewater leaving the wet-finishing process for treatment is recorded
 ##### Elementary flows
 
 Record each measured direct emission not carried in wastewater as a separate elementary-flow row.
+
+### Process: Net output at the declared gate (`gate_accounting`)
+
+This is a reporting identity. It adds no operation, loss or resource use.
+
+#### Inputs
+
+##### Product flows
+
+###### Transfer from the last included stage (`declared_gate_transfer`)
+
+Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
+
+- Selected flow: Yarn of wool, not put up for retail sale, yarn of fine or coarse animal hair or of horse hair (including gimped horsehair yarn), whether or not put up for retail sale `e4318719-55db-447b-8b6d-08a745a3dfb5`
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Not applicable (`not_applicable`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
+
+#### Outputs
+
+##### Product flows
+
+###### Declared reference output (`declared_gate_output`)
+
+Report the same product once, retaining its route-specific flow identity, state and qualifiers.
+
+- Selected flow: Yarn of wool, not put up for retail sale, yarn of fine or coarse animal hair or of horse hair (including gimped horsehair yarn), whether or not put up for retail sale `e4318719-55db-447b-8b6d-08a745a3dfb5`
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Not applicable (`not_applicable`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -533,13 +590,15 @@ Record each measured direct emission not carried in wastewater as a separate ele
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_scouring_batch_records` | `raw_wool_scouring` | all scouring inputs and outputs | batch record, meter record, stock issue, invoice, weighbridge record, discharge record | batch_id; start/end time; input and output flow identity; gross, tare, and net mass; moisture basis; water meter; electricity meter; steam meter or invoice; detergent issue; grease recovery; wastewater quantity; waste destination | reconcile signed production, utility, stock, and discharge records to one batch identifier | kg, kWh, or declared source unit | each scouring batch and each relevant meter period | dates spanning the declared reporting period | every included scouring line and shared utility boundary | sum verified records, allocate shared meters with the documented causal driver, then normalize to measured scoured-wool output | calibration status; invoice or stock reconciliation; batch sign-off; missing-record log |
-| `cp_spinning_batch_records` | `fibre_preparation_spinning_winding` | all fibre-preparation, spinning, winding, product, and waste exchanges | batch record, stock issue, meter record, core issue, product weighment, waste weighment | batch_id; fibre species and composition; spinning system; yarn count; twist; input mass and moisture; electricity; steam; process water; lubricant issue; core mass; net yarn mass; waste mass and destination | link production orders, meters, stock records, product weighments, and waste records to the same yarn batch | kg, kWh, or declared source unit | each production batch and each relevant meter period | dates spanning the declared reporting period | every included carding, combing, drawing, spinning, twisting, gimping, and winding line | sum verified records, subtract tare and core mass from reference yarn, allocate shared utilities with the documented driver, then normalize to net yarn output | scale and meter calibration; composition certificate; production-order closure; stock and waste reconciliation |
-| `cp_wet_finishing_batch_records` | `yarn_wet_finishing` | all yarn wet-finishing inputs and outputs | recipe, batch record, stock issue, meter record, product weighment, discharge record | batch_id; unfinished-yarn mass; recipe chemical identities and issued masses; water; electricity; steam; finished-yarn mass; colour state; wastewater quantity; treatment destination | reconcile recipe, stock, meter, product, and discharge records to one wet-finishing batch | kg, kWh, or declared source unit | each wet-finishing batch and each relevant meter period | dates spanning the declared reporting period | every included yarn washing, dyeing, rinsing, and finishing line | sum verified records, allocate shared utilities with the documented driver, then normalize to net finished-yarn output | recipe approval; scale and meter calibration; stock reconciliation; colour and product release record; discharge record |
+| `cp_scouring_batch_records` | `raw_wool_scouring` | all scouring inputs and outputs | batch record, meter record, stock issue, invoice, weighbridge record, discharge record | batch_id; start/end time; input and output flow identity; gross, tare, and net mass; moisture basis; water meter; electricity meter; steam meter or invoice; detergent issue; grease recovery; wastewater quantity; waste destination | reconcile signed production, utility, stock, and discharge records to one batch identifier. sum verified records, allocate shared meters with the documented causal driver, then normalize to measured scoured-wool output | kg, kWh, or declared source unit | each scouring batch and each relevant meter period | dates spanning the declared reporting period | every included scouring line and shared utility boundary | per 1 kg reference flow | calibration status; invoice or stock reconciliation; batch sign-off; missing-record log |
+| `cp_spinning_batch_records` | `fibre_preparation_spinning_winding` | all fibre-preparation, spinning, winding, product, and waste exchanges | batch record, stock issue, meter record, core issue, product weighment, waste weighment | batch_id; fibre species and composition; spinning system; yarn count; twist; input mass and moisture; electricity; steam; process water; lubricant issue; core mass; net yarn mass; waste mass and destination | link production orders, meters, stock records, product weighments, and waste records to the same yarn batch. sum verified records, subtract tare and core mass from reference yarn, allocate shared utilities with the documented driver, then normalize to net yarn output | kg, kWh, or declared source unit | each production batch and each relevant meter period | dates spanning the declared reporting period | every included carding, combing, drawing, spinning, twisting, gimping, and winding line | per 1 kg reference flow | scale and meter calibration; composition certificate; production-order closure; stock and waste reconciliation |
+| `cp_wet_finishing_batch_records` | `yarn_wet_finishing` | all yarn wet-finishing inputs and outputs | recipe, batch record, stock issue, meter record, product weighment, discharge record | batch_id; unfinished-yarn mass; recipe chemical identities and issued masses; water; electricity; steam; finished-yarn mass; colour state; wastewater quantity; treatment destination | reconcile recipe, stock, meter, product, and discharge records to one wet-finishing batch. sum verified records, allocate shared utilities with the documented driver, then normalize to net finished-yarn output | kg, kWh, or declared source unit | each wet-finishing batch and each relevant meter period | dates spanning the declared reporting period | every included yarn washing, dyeing, rinsing, and finishing line | per 1 kg reference flow | recipe approval; scale and meter calibration; stock reconciliation; colour and product release record; discharge record |
 
 ### Calculation Rules
 

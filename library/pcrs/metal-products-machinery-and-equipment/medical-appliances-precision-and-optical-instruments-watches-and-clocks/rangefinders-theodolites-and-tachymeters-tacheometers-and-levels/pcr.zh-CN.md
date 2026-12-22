@@ -35,7 +35,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 Item(s) |
+| 参考数量 | 1 |
 | 参考产品流 | 测距仪、经纬仪、速测仪/全站仪或水准仪 |
 | 参考流属性 | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -96,7 +96,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量发料质量减去经核实退回的可用库存，并按已验收仪器输出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 台已验收可销售测量仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_component_issue`
@@ -111,7 +111,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装入已验收仪器的实测或供应商声明净质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 台已验收可销售测量仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_component_issue`
@@ -126,7 +126,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应商声明或实测的线路板净质量乘以已验收仪器的安装数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 台已验收可销售测量仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_component_issue`
@@ -141,7 +141,7 @@ sync_with: pcr.en-US.md
 - 数量规则：清点安装在已验收仪器内或随其包装的电池
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 台已验收可销售测量仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_issue`
@@ -156,7 +156,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于本过程的电表 kWh 乘以 3.6，并按已验收仪器输出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 台已验收可销售测量仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_electricity_metering`
@@ -171,7 +171,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或供应商声明的纸箱净质量乘以随已验收仪器转移的纸箱数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 台已验收可销售测量仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_issue`
@@ -189,13 +189,15 @@ sync_with: pcr.en-US.md
 
 仅在完整仪器通过型号特定的校准、功能测试和验收后记录；尚未解决的 Tiangong 产品流 UUID 保持为空。
 
+产出计量　清点已验收的包装仪器。原始记录基准　过程输出与 1 Item(s) 参考数量核对一致。
+
 - 选定流：测距仪、经纬仪、速测仪/全站仪或水准仪
 - 流属性/单位：Number of items / Item(s)
-- 数量规则：清点已验收的包装仪器
+- 数量规则：1 Item(s)
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：过程输出与 1 Item(s) 参考数量核对一致
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finished_instrument_acceptance`
 - 来源：
@@ -214,13 +216,15 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+将归属总量除以相同申报配置的合格单元数。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_component_issue` | instrument_fabrication_assembly_test_packaging | 铝合金、光学元件、印制线路板和电池投入 | BOM、供应商规格、收货和发料记录 | 型号；零件 id；流身份；供应状态；数量；质量类投入的净质量；退回量；已验收输出数 | 用校准称量或供应商净质量数据以及发料/退料记录核对已批准 BOM | kg 或 Item(s) | 每物料批次或生产批次 | 有代表性的连续 12 个月或完整的较短生产期 | 声明的制造场址和型号 | 按原子流汇总净发料量并除以已验收输出数 | 已批准 BOM 版本；供应商规格；秤校准；发料和退料记录 |
-| `cp_electricity_metering` | instrument_fabrication_assembly_test_packaging | 外购电力 | 电表和生产时间记录 | 电表 id；期初与期末读数；kWh；过程份额；分配驱动因素；已验收输出数 | 优先使用专用分表，否则用有记录的因果分配核对工厂总表 | kWh | 每月和每次生产期 | 有代表性的连续 12 个月或完整的较短生产期 | 制造场址声明的前景过程 | 汇总归属 kWh，乘以 3.6 MJ/kWh 后除以已验收输出数 | 电表校准或电费账单核对；分配工作表 |
-| `cp_packaging_issue` | instrument_fabrication_assembly_test_packaging | 瓦楞纸销售包装箱 | 包装 BOM 和发料记录 | 纸箱规格；发料数量；每箱净质量；退回量；已验收输出数 | 用供应商质量声明或校准称量及发料记录核对包装 BOM | kg | 每包装批次或生产批次 | 有代表性的连续 12 个月或完整的较短生产期 | 声明的包装作业 | 纸箱净发料质量除以已验收输出数 | 包装规格；秤校准；发料记录 |
+| `cp_material_component_issue` | instrument_fabrication_assembly_test_packaging | 铝合金、光学元件、印制线路板和电池投入 | BOM、供应商规格、收货和发料记录 | 型号；零件 id；流身份；供应状态；数量；质量类投入的净质量；退回量；已验收输出数 | 用校准称量或供应商净质量数据以及发料/退料记录核对已批准 BOM。按原子流汇总净发料量并除以已验收输出数 | kg 或 Item(s) | 每物料批次或生产批次 | 有代表性的连续 12 个月或完整的较短生产期 | 声明的制造场址和型号 | 每个参考流 | 已批准 BOM 版本；供应商规格；秤校准；发料和退料记录 |
+| `cp_electricity_metering` | instrument_fabrication_assembly_test_packaging | 外购电力 | 电表和生产时间记录 | 电表 id；期初与期末读数；kWh；过程份额；分配驱动因素；已验收输出数 | 优先使用专用分表，否则用有记录的因果分配核对工厂总表。汇总归属 kWh，乘以 3.6 MJ/kWh 后除以已验收输出数 | kWh | 每月和每次生产期 | 有代表性的连续 12 个月或完整的较短生产期 | 制造场址声明的前景过程 | 每个参考流 | 电表校准或电费账单核对；分配工作表 |
+| `cp_packaging_issue` | instrument_fabrication_assembly_test_packaging | 瓦楞纸销售包装箱 | 包装 BOM 和发料记录 | 纸箱规格；发料数量；每箱净质量；退回量；已验收输出数 | 用供应商质量声明或校准称量及发料记录核对包装 BOM。纸箱净发料质量除以已验收输出数 | kg | 每包装批次或生产批次 | 有代表性的连续 12 个月或完整的较短生产期 | 声明的包装作业 | 每个参考流 | 包装规格；秤校准；发料记录 |
 | `cp_finished_instrument_acceptance` | instrument_fabrication_assembly_test_packaging | 已验收的包装测量仪器 | 校准、功能测试和放行记录 | 序列号；型号；仪器类别；测试程序；结果；验收或不合格状态；验收日期；包装配置 | 清点通过所声明型号验收程序且序列号唯一的单元 | Item(s) | 每台 | 有代表性的连续 12 个月或完整的较短生产期 | 声明的装配和测试作业 | 仅计入已验收单元，并与库存、销售放行和返工记录核对 | 签署或电子测试记录；校准状态；放行记录 |
 
 ### 计算规则

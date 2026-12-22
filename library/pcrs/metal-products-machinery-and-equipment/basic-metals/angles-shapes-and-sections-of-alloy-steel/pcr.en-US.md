@@ -35,16 +35,20 @@ It excludes iron or non-alloy-steel sections, welded sections, sheet piling, tra
 | How much | 1,000 kg net saleable product at the producing mill dispatch gate |
 | How well | Conforms to the declared alloy family, grade/composition specification, section designation, dimensional tolerances, mechanical-property condition, heat treatment and surface condition |
 | How long or cycle | One production lot through dispatch; service life is not represented |
-| reference_flow_link | Use `hot_formed_alloy_steel_section_output` when no cold-finishing stage follows; otherwise use `reference_product_cold_route` |
+| reference_flow_link | `declared_gate_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net saleable alloy-steel section |
+| Reference amount | 1000 |
 | Reference product flow | Angles, shapes and sections, of alloy steel |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | alloy family and grade; composition or product standard; section designation and dimensions; forming route; heat-treatment condition; surface condition; producing site and geography; production period; recycled-content accounting method; dispatch gate |
+
+Product and gate — Use `hot_formed_alloy_steel_section_output` when no cold-finishing stage follows; otherwise use `reference_product_cold_route`
+
+Quantity basis — 1,000 kg net saleable alloy-steel section
 
 ## 4. Measurement and Unit Rules
 
@@ -85,6 +89,7 @@ It excludes iron or non-alloy-steel sections, welded sections, sheet piling, tra
 | --- | --- | --- | --- | --- | --- |
 | `hot_section_forming` | Hot section forming and finishing | conditional | Include when hot rolling, hot drawing or hot extrusion occurs inside the foreground boundary; may precede on-site cold finishing. | Convert billet or bloom to hot-formed section and record site inputs, wastes and direct emissions. | kg hot-formed alloy-steel section output |
 | `cold_section_finishing` | Cold section forming and finishing | conditional | Include when a hot-formed section is cold-formed, cold-finished or otherwise further worked before dispatch. | Convert hot-formed section to the final cold-finished reference product. | kg cold-finished alloy-steel section output |
+| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1000 kg |
 
 At least one process shall be included. If both are included, link the hot output to the cold input without duplicating burdens.
 
@@ -98,12 +103,14 @@ At least one process shall be included. If both are included, link the hot outpu
 
 Record only when billet crosses the foreground boundary.
 
+Source basis — per 1,000 kg applicable final reference-product output.
+
 - Selected flow: Alloy-steel billet
 - Flow property / unit: Mass / kg
 - Amount rule: measured net billet mass charged to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg applicable final reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_mass_records`
@@ -113,12 +120,14 @@ Record only when billet crosses the foreground boundary.
 
 Record only when bloom crosses the foreground boundary.
 
+Source basis — per 1,000 kg applicable final reference-product output.
+
 - Selected flow: Alloy-steel bloom
 - Flow property / unit: Mass / kg
 - Amount rule: measured net bloom mass charged to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg applicable final reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_mass_records`
@@ -128,12 +137,14 @@ Record only when bloom crosses the foreground boundary.
 
 Record only when gaseous natural gas is combusted inside the boundary.
 
+Source basis — per 1,000 kg applicable final reference-product output at declared reference-volume conditions.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: supplier-metered volume assigned to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg applicable final reference-product output at declared reference-volume conditions
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_natural_gas_records`
@@ -143,12 +154,14 @@ Record only when gaseous natural gas is combusted inside the boundary.
 
 Record electricity delivered to forming, reheating auxiliaries, descaling, cooling and finishing equipment.
 
+Source basis — per 1,000 kg applicable final reference-product output.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity assigned to hot forming and finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg applicable final reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
@@ -158,12 +171,14 @@ Record electricity delivered to forming, reheating auxiliaries, descaling, cooli
 
 Record externally supplied make-up water for descaling, cooling or finishing; exclude internal recirculation.
 
+Source basis — per 1,000 kg applicable final reference-product output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: boundary-measured make-up-water mass assigned to the production lot; when only volume is metered, convert using documented density at the metered temperature and pressure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg applicable final reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -173,12 +188,14 @@ Record externally supplied make-up water for descaling, cooling or finishing; ex
 
 Record the declared lubricant only when used; do not combine it with hydraulic fluids or cleaning agents.
 
+Source basis — per 1,000 kg applicable final reference-product output.
+
 - Selected flow: Hot rolling oil `b6d54639-2da8-49b3-89d2-e14324bb14c8`
 - Flow property / unit: Mass / kg
 - Amount rule: issued mass minus documented reusable returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg applicable final reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lubricant_records`
@@ -201,7 +218,7 @@ This is the reference product if no cold stage follows; otherwise it is the link
 - Amount rule: measured conforming output, normalized to 1,000 kg when final
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: applicable final reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_and_scrap_mass`
@@ -213,12 +230,14 @@ This is the reference product if no cold stage follows; otherwise it is the link
 
 Record segregated oxide scale at its declared moisture and oil condition.
 
+Source basis — per 1,000 kg applicable final reference-product output.
+
 - Selected flow: Alloy-steel mill scale
 - Flow property / unit: Mass / kg
 - Amount rule: measured transferred mass with documented condition correction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg applicable final reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_transfer_records`
@@ -228,12 +247,14 @@ Record segregated oxide scale at its declared moisture and oil condition.
 
 Record segregated cropping, cutting and reject scrap leaving for recycling or treatment.
 
+Source basis — per 1,000 kg applicable final reference-product output.
+
 - Selected flow: Alloy-steel offcut scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured scrap mass leaving hot forming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg applicable final reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_scrap_mass`
@@ -243,12 +264,14 @@ Record segregated cropping, cutting and reject scrap leaving for recycling or tr
 
 Record only wastewater crossing the boundary after internal reuse.
 
+Source basis — per 1,000 kg applicable final reference-product output.
+
 - Selected flow: Oil- and scale-bearing hot-rolling wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: boundary-metered wastewater volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg applicable final reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -260,12 +283,14 @@ Record only wastewater crossing the boundary after internal reuse.
 
 Record monitored or site-calculated fossil carbon dioxide from natural-gas combustion.
 
+Source basis — per 1,000 kg applicable final reference-product output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: direct measurement or documented site calculation from fuel quantity and carbon/oxidation data
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg applicable final reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emission_records`
@@ -275,12 +300,14 @@ Record monitored or site-calculated fossil carbon dioxide from natural-gas combu
 
 Record monitored nitrogen oxides using the facility's declared species basis.
 
+Source basis — per 1,000 kg applicable final reference-product output.
+
 - Selected flow: Nitrogen oxides to air, unspecified
 - Flow property / unit: Mass / kg
 - Amount rule: monitored or source-tested mass assigned to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg applicable final reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emission_records`
@@ -290,12 +317,14 @@ Record monitored nitrogen oxides using the facility's declared species basis.
 
 Record monitored particulate matter on the facility's declared particle-size basis.
 
+Source basis — per 1,000 kg applicable final reference-product output.
+
 - Selected flow: Particulate matter to air, unspecified
 - Flow property / unit: Mass / kg
 - Amount rule: monitored or source-tested mass assigned to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg applicable final reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emission_records`
@@ -311,12 +340,14 @@ Record monitored particulate matter on the facility's declared particle-size bas
 
 Record the hot-formed section entering cold forming or finishing.
 
+Source basis — per 1,000 kg cold-finished reference-product output.
+
 - Selected flow: Angles, shapes and sections, of alloy steel
 - Flow property / unit: Mass / kg
 - Amount rule: measured net input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg cold-finished reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_mass_records`
@@ -326,12 +357,14 @@ Record the hot-formed section entering cold forming or finishing.
 
 Record electricity delivered to cold-forming, straightening, cutting and finishing equipment.
 
+Source basis — per 1,000 kg cold-finished reference-product output.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity assigned to cold finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cold-finished reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
@@ -341,12 +374,14 @@ Record electricity delivered to cold-forming, straightening, cutting and finishi
 
 Record the declared lubricant only when used; do not combine it with cleaning chemicals.
 
+Source basis — per 1,000 kg cold-finished reference-product output.
+
 - Selected flow: Cold-forming lubricant
 - Flow property / unit: Mass / kg
 - Amount rule: issued mass minus documented reusable returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg cold-finished reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lubricant_records`
@@ -364,12 +399,14 @@ Record the declared lubricant only when used; do not combine it with cleaning ch
 
 This is the reference product when cold finishing is included.
 
+Source basis — 1,000 kg cold-finished reference-product output.
+
 - Selected flow: Angles, shapes and sections, of alloy steel
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming output normalized to 1,000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg cold-finished reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_and_scrap_mass`
@@ -381,12 +418,14 @@ This is the reference product when cold finishing is included.
 
 Record segregated cutting and reject scrap leaving cold finishing.
 
+Source basis — per 1,000 kg cold-finished reference-product output.
+
 - Selected flow: Alloy-steel offcut scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured scrap mass leaving cold finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg cold-finished reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_scrap_mass`
@@ -396,18 +435,58 @@ Record segregated cutting and reject scrap leaving cold finishing.
 
 Record transferred spent lubricant as a distinct waste stream.
 
+Source basis — per 1,000 kg cold-finished reference-product output.
+
 - Selected flow: Used lubricating oil `55d93375-7f04-4166-b2a2-88ce929051a5`
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste-transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg cold-finished reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_transfer_records`
 - Sources:
 
 ##### Elementary flows
+
+### Process: Net output at the declared gate (`gate_accounting`)
+
+This is a reporting identity. It adds no operation, loss or resource use.
+
+#### Inputs
+
+##### Product flows
+
+###### Transfer from the last included stage (`declared_gate_transfer`)
+
+Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
+
+- Selected flow: Product released by the selected route as defined in Section 3
+- Flow property / unit: Mass / kg
+- Amount rule: 1000 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Not applicable (`not_applicable`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
+
+#### Outputs
+
+##### Product flows
+
+###### Declared reference output (`declared_gate_output`)
+
+Report the same product once, retaining its route-specific flow identity, state and qualifiers.
+
+- Selected flow: Product released by the selected route as defined in Section 3
+- Flow property / unit: Mass / kg
+- Amount rule: 1000 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Not applicable (`not_applicable`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -419,19 +498,21 @@ Record transferred spent lubricant as a distinct waste stream.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_steel_mass_records` | `hot_section_forming`; `cold_section_finishing` | Steel inputs | Weighbridge, charge and stock records | form; grade; heat/lot; gross; tare; net mass; stock change; time | Reconcile receipts, charges and stock by lot. | kg | Each event | At least 12 months or full campaign | Included lines | Sum attributable net mass and normalize to final product. | Calibration, traceability and reconciliation |
-| `cp_natural_gas_records` | `hot_section_forming` | Natural gas | Supplier and submeter records | volume; temperature; pressure; dryness; calorific value; allocation | Reconcile calibrated meters with invoices. | m3 | Continuous or billing interval | Product period | Included furnaces | Sum corrected attributable volume. | Calibration and invoice reconciliation |
-| `cp_electricity_records` | both route process ids | Alternating current | Revenue and submeter records | kWh; voltage; supplier; geography; allocation | Reconcile calibrated meters with invoices. | kWh and MJ | Continuous or billing interval | Product period | Production and controls | Sum attributable kWh, convert to MJ and normalize. | Calibration, invoice and meter map |
-| `cp_water_records` | `hot_section_forming` | Process water | Boundary meters | source; volume; recirculation; quality; allocation | Meter external make-up water. | m3 | Continuous or daily | Product period | Included water circuits | Sum attributable input and reconcile discharge. | Calibration and water balance |
-| `cp_lubricant_records` | both route process ids | Lubricant | Issue, return and stock records | identity; specification; issued; returned; stock | Reconcile each named product. | kg | Each event | Product period | Included lines | Issued plus stock decrease minus reusable returns. | Batch and stock reconciliation |
-| `cp_product_and_scrap_mass` | both route process ids | Product and scrap | Certified weights and transfer records | grade; section; lot; product; scrap; stock | Reconcile saleable, transfer and scrap mass. | kg | Each lot | Input period | Included lines | Sum outputs and normalize final product to 1,000 kg. | Calibration, conformity and mass balance |
-| `cp_waste_transfer_records` | both route process ids | Scale and spent lubricant | Waste transfer records | identity; mass; condition; destination; date | Use measured transfer mass. | kg | Each transfer | Product period | Waste points | Sum each distinct waste without netting credits. | Weighing and receiver confirmation |
-| `cp_wastewater_records` | `hot_section_forming` | Hot-rolling wastewater | Discharge records | volume; destination; reuse; sampling period | Meter boundary flow after reuse. | m3 | Continuous or event | Product period | Discharge points | Sum attributable boundary volume. | Calibration, water balance and permit records |
-| `cp_stack_emission_records` | `hot_section_forming` | CO2, NOx and particulate matter | Monitoring, source tests or site calculations | pollutant; basis; concentration; gas flow; time; fuel/carbon data | Use validated monitoring; calculate CO2 only with documented inputs. | kg | Continuous or test interval | Product period | Included emission points | Integrate mass, assign and normalize. | QA, test and operating records |
+| `cp_steel_mass_records` | `hot_section_forming`; `cold_section_finishing` | Steel inputs | Weighbridge, charge and stock records | form; grade; heat/lot; gross; tare; net mass; stock change; time | Reconcile receipts, charges and stock by lot. Sum attributable net mass and normalize to final product. | kg | Each event | At least 12 months or full campaign | Included lines | per 1000 kg reference flow | Calibration, traceability and reconciliation |
+| `cp_natural_gas_records` | `hot_section_forming` | Natural gas | Supplier and submeter records | volume; temperature; pressure; dryness; calorific value; allocation | Reconcile calibrated meters with invoices. Sum corrected attributable volume. | m3 | Continuous or billing interval | Product period | Included furnaces | per 1000 kg reference flow | Calibration and invoice reconciliation |
+| `cp_electricity_records` | both route process ids | Alternating current | Revenue and submeter records | kWh; voltage; supplier; geography; allocation | Reconcile calibrated meters with invoices. Sum attributable kWh, convert to MJ and normalize. | kWh and MJ | Continuous or billing interval | Product period | Production and controls | per 1000 kg reference flow | Calibration, invoice and meter map |
+| `cp_water_records` | `hot_section_forming` | Process water | Boundary meters | source; volume; recirculation; quality; allocation | Meter external make-up water. Sum attributable input and reconcile discharge. | m3 | Continuous or daily | Product period | Included water circuits | per 1000 kg reference flow | Calibration and water balance |
+| `cp_lubricant_records` | both route process ids | Lubricant | Issue, return and stock records | identity; specification; issued; returned; stock | Reconcile each named product. Issued plus stock decrease minus reusable returns. | kg | Each event | Product period | Included lines | per 1000 kg reference flow | Batch and stock reconciliation |
+| `cp_product_and_scrap_mass` | both route process ids | Product and scrap | Certified weights and transfer records | grade; section; lot; product; scrap; stock | Reconcile saleable, transfer and scrap mass. Sum outputs and normalize final product to 1,000 kg. | kg | Each lot | Input period | Included lines | per 1000 kg reference flow | Calibration, conformity and mass balance |
+| `cp_waste_transfer_records` | both route process ids | Scale and spent lubricant | Waste transfer records | identity; mass; condition; destination; date | Use measured transfer mass. Sum each distinct waste without netting credits. | kg | Each transfer | Product period | Waste points | per 1000 kg reference flow | Weighing and receiver confirmation |
+| `cp_wastewater_records` | `hot_section_forming` | Hot-rolling wastewater | Discharge records | volume; destination; reuse; sampling period | Meter boundary flow after reuse. Sum attributable boundary volume. | m3 | Continuous or event | Product period | Discharge points | per 1000 kg reference flow | Calibration, water balance and permit records |
+| `cp_stack_emission_records` | `hot_section_forming` | CO2, NOx and particulate matter | Monitoring, source tests or site calculations | pollutant; basis; concentration; gas flow; time; fuel/carbon data | Use validated monitoring; calculate CO2 only with documented inputs. Integrate mass, assign and normalize. | kg | Continuous or test interval | Product period | Included emission points | per 1000 kg reference flow | QA, test and operating records |
 
 ### Calculation Rules
 

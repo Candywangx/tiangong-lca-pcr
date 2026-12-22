@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂门口 1 kg 净合格产品 |
 | How well | 符合已声明的物理形态、银纯度或牌号、尺寸或粒径规格，以及适用时的金/铂镀层规格 |
 | How long or cycle | 一个生产批次；不指定使用阶段持续时间 |
-| reference_flow_link | `silver_product_reference` |
+| reference_flow_link | `declared_gate_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净合格产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 银 `7db0c01b-7605-4e92-90a1-c4bc6dd8e157` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品形态；银质量分数及分析基准；合金元素；镀层或无镀层状态；适用时的金或铂镀层身份及质量分数；尺寸或粒径分布；粉末水分与表面处理状态；生产路线；再生进料份额及核算方法；设施地理范围；技术；报告期；工厂门口状态 |
 
 构建前景数据包时，必须在元数据、过程说明、参考流备注、产品说明或等效字段中声明所有必需限定信息。通用 Tiangong 流身份不能替代这些限定信息。
+
+产品及交付条件　`silver_product_reference`
+
+计量口径　1 kg 净合格产品
 
 ## 4. 计量与单位规则
 
@@ -92,6 +96,7 @@ sync_with: pcr.en-US.md
 | `semi_manufacturing` | 银成形 | conditional | 进行轧制、挤压、拉拔或其他已声明半制成加工时纳入。 | 前景形状转化 | kg 合格银半制成品 |
 | `powder_manufacturing` | 银粉制造 | conditional | 采用气体雾化或湿法化学制粉时纳入，并声明一种实际技术。 | 前景粉末转化 | kg 合格银粉 |
 | `precious_metal_plating` | 银镀金或镀铂 | conditional | 仅当合格银产品镀金或镀铂时纳入。 | 前景表面处理 | kg 合格镀层银 |
+| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：含银进料精炼（`silver_refining`）
 
@@ -103,13 +108,15 @@ sync_with: pcr.en-US.md
 
 仅记录跨越精炼厂边界且已化验的多雷合金；多雷合金路线适用时纳入。
 
+原始记录基准　每 kg 精炼银输出。
+
 - 选定流：含银多雷合金
 - 流属性/单位：Mass / kg
 - 数量规则：按批次计量的接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 精炼银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -118,13 +125,15 @@ sync_with: pcr.en-US.md
 
 记录作为精炼进料接收且已化验的银废料；仅适用于二次生产路线。
 
+原始记录基准　每 kg 精炼银输出。
+
 - 选定流：回收用银废料
 - 流属性/单位：Mass / kg
 - 数量规则：按批次计量接收质量，并另行记录银品位
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 精炼银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -133,13 +142,15 @@ sync_with: pcr.en-US.md
 
 记录精炼、电解、泵送、抽风和减排设备的交流电用量。
 
+原始记录基准　每 kg 精炼银输出。
+
 - 选定流：交流电
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量；无法分表时采用有记录的设施总表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 精炼银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -148,13 +159,15 @@ sync_with: pcr.en-US.md
 
 仅纳入精炼炉或干燥器燃烧的气态天然气。
 
+原始记录基准　每 kg 精炼银输出。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume / m3
 - 数量规则：按已记录参考条件计量的体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精炼银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -163,13 +176,15 @@ sync_with: pcr.en-US.md
 
 纳入氧化、灰吹或富氧燃烧设备所用工业氧气。
 
+原始记录基准　每 kg 精炼银输出。
+
 - 选定流：工业氧气 `bd4b0f96-2090-4806-a648-335ab20ff401`
 - 流属性/单位：Volume / m3
 - 数量规则：按已记录参考条件计量或供应商记录的体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精炼银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -178,13 +193,15 @@ sync_with: pcr.en-US.md
 
 记录电解、洗涤、浸出及湿法减排的补充水，不与废水相抵。
 
+原始记录基准　每 kg 精炼银输出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：计量补充水质量，或用有记录密度把体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 精炼银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -193,13 +210,15 @@ sync_with: pcr.en-US.md
 
 仅在已声明浸出或溶解路线使用硝酸时纳入供货状态质量，并记录浓度。
 
+原始记录基准　每 kg 精炼银输出。
+
 - 选定流：硝酸
 - 流属性/单位：Mass / kg
 - 数量规则：计量供货状态质量和有效酸浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精炼银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -208,13 +227,15 @@ sync_with: pcr.en-US.md
 
 纳入处理、中和或碱洗所用氢氧化钠，并记录溶液浓度。
 
+原始记录基准　每 kg 精炼银输出。
+
 - 选定流：氢氧化钠 `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - 流属性/单位：Mass / kg
 - 数量规则：计量供货状态质量和浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精炼银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -231,13 +252,15 @@ sync_with: pcr.en-US.md
 
 记录离开本过程进入销售或后续前景加工的净精炼银。
 
+原始记录基准　每 kg 精炼银输出。
+
 - 选定流：银 `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - 流属性/单位：Mass / kg
 - 数量规则：扣除内部返回后的干基合格或转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 精炼银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -248,13 +271,15 @@ sync_with: pcr.en-US.md
 
 记录内部贵金属回收后离开精炼过程的矿渣，并披露品位和去向。
 
+原始记录基准　每 kg 精炼银输出。
+
 - 选定流：矿渣 `d7184b4f-1fa2-4f86-b004-3b1e9752f060`
 - 流属性/单位：Mass / kg
 - 数量规则：内部回收后的外运质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精炼银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -263,13 +288,15 @@ sync_with: pcr.en-US.md
 
 记录送往场内或外部处理的废水，并披露溶解金属和去向。
 
+原始记录基准　每 kg 精炼银输出。
+
 - 选定流：废水 `d2d44ce1-c0f4-461d-9413-f4b33e0d200f`
 - 流属性/单位：Mass / kg
 - 数量规则：计量排放质量，或用有记录密度把体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 精炼银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -280,13 +307,15 @@ sync_with: pcr.en-US.md
 
 报告场内燃料或含碳还原剂产生的直接化石二氧化碳；排除上游电力排放。
 
+计算依据　依据 `calc_fossil_co2` 用计量的化石碳氧化量计算。原始记录基准　每 kg 精炼银输出。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
-- 数量规则：依据 `calc_fossil_co2` 用计量的化石碳氧化量计算
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 精炼银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refining_records`
 - 来源：
@@ -295,13 +324,15 @@ sync_with: pcr.en-US.md
 
 记录减排后直接排入空气且粒径未特指的颗粒物。
 
+原始记录基准　每 kg 精炼银输出。
+
 - 选定流：颗粒物，粒径未特指 `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟囱排放质量，或由监测浓度和干烟气量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 精炼银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refining_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -310,13 +341,15 @@ sync_with: pcr.en-US.md
 
 按设施报告基准记录减排后直接排入空气的氮氧化物。
 
+原始记录基准　每 kg 精炼银输出。
+
 - 选定流：氮氧化物 `f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625`
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟囱排放质量，或由监测浓度和干烟气量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 精炼银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refining_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -331,13 +364,15 @@ sync_with: pcr.en-US.md
 
 记录转入或购入熔炼的银，并保留上游数据集链接。
 
+原始记录基准　每 kg 铸态银输出。
+
 - 选定流：银 `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - 流属性/单位：Mass / kg
 - 数量规则：实测投料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 铸态银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casting_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -352,13 +387,15 @@ sync_with: pcr.en-US.md
 
 记录进入轧制、挤压或拉拔的银坯、银棒、银粒或其他已声明进料形态。
 
+原始记录基准　每 kg 合格半制成银产品。
+
 - 选定流：银 `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - 流属性/单位：Mass / kg
 - 数量规则：实测投料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格半制成银产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -367,13 +404,15 @@ sync_with: pcr.en-US.md
 
 记录成形、退火、精整、抽排及辅助设备使用的交流电。
 
+原始记录基准　每 kg 合格半制成银产品。
+
 - 选定流：交流电
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量值或有记录的分摊电表用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格半制成银产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -382,13 +421,15 @@ sync_with: pcr.en-US.md
 
 计入被消耗或随废物离开的外购润滑油，并记录牌号和循环使用情况。
 
+原始记录基准　每 kg 合格半制成银产品。
+
 - 选定流：润滑油
 - 流属性/单位：Mass / kg
 - 数量规则：补充油库存平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格半制成银产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_forming_records`
 - 来源：
@@ -405,13 +446,15 @@ sync_with: pcr.en-US.md
 
 记录一种已声明的合格板、带、箔、棒、线或其他半制成形态。
 
+原始记录基准　每 kg 合格半制成银产品。
+
 - 选定流：银 `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - 流属性/单位：Mass / kg
 - 数量规则：实测净合格产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格半制成银产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -422,13 +465,15 @@ sync_with: pcr.en-US.md
 
 记录离开过程的固体边角料、切边料或不合格成形银；内部返回量仅纳入质量平衡，不重复计量。
 
+原始记录基准　每 kg 合格半制成银产品。
+
 - 选定流：含银过程废料
 - 流属性/单位：Mass / kg
 - 数量规则：扣除内部返回后的实测外运质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格半制成银产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_records`
 - 来源：
@@ -445,13 +490,15 @@ sync_with: pcr.en-US.md
 
 记录进入已声明制粉技术的银金属。
 
+原始记录基准　每 kg 合格银粉。
+
 - 选定流：银 `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - 流属性/单位：Mass / kg
 - 数量规则：实测投料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格银粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -460,13 +507,15 @@ sync_with: pcr.en-US.md
 
 记录雾化或湿法处理、干燥、分级、通风和减排使用的交流电。
 
+原始记录基准　每 kg 合格银粉。
+
 - 选定流：交流电
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量值或有记录的分摊电表用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格银粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -475,13 +524,15 @@ sync_with: pcr.en-US.md
 
 仅当已声明的雾化或惰化技术消耗气态氮时计入。
 
+原始记录基准　每 kg 合格银粉。
+
 - 选定流：气态氮
 - 流属性/单位：Volume / m3
 - 数量规则：在有记录参考条件下计量或供应商记录的体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格银粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_records`
 - 来源：
@@ -490,13 +541,15 @@ sync_with: pcr.en-US.md
 
 仅当已声明的湿化学制粉路线用水时，计入补充水。
 
+原始记录基准　每 kg 合格银粉。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：实测补充水质量，或用有记录密度把体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格银粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -505,13 +558,15 @@ sync_with: pcr.en-US.md
 
 仅当已声明的溶解或沉淀路线使用时，计入供应状态的硝酸并记录浓度。
 
+原始记录基准　每 kg 合格银粉。
+
 - 选定流：硝酸
 - 流属性/单位：Mass / kg
 - 数量规则：实测供应状态质量和有效酸浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格银粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -528,13 +583,15 @@ sync_with: pcr.en-US.md
 
 记录净合格银粉，并声明粒度分布、水分、纯度和表面处理。
 
+原始记录基准　每 kg 合格银粉。
+
 - 选定流：银 `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - 流属性/单位：Mass / kg
 - 数量规则：实测净合格粉末质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格银粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_records`
 - 来源：un-cpc-3-0-structure-2025
@@ -545,13 +602,15 @@ sync_with: pcr.en-US.md
 
 仅湿法路线计入废水，并披露溶解银、处理方式和去向。
 
+原始记录基准　每 kg 合格银粉。
+
 - 选定流：废水 `d2d44ce1-c0f4-461d-9413-f4b33e0d200f`
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放质量，或用有记录密度把体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格银粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -562,13 +621,15 @@ sync_with: pcr.en-US.md
 
 仅当硝酸处理产生直接空气排放时，计入减排后的氮氧化物。
 
+原始记录基准　每 kg 合格银粉。
+
 - 选定流：氮氧化物 `f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625`
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟囱排放质量，或由监测浓度和干烟气量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格银粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_powder_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -583,13 +644,15 @@ sync_with: pcr.en-US.md
 
 记录进入电镀线的已清洁银基材。
 
+原始记录基准　每 kg 合格镀层银产品。
+
 - 选定流：银 `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - 流属性/单位：Mass / kg
 - 数量规则：实测基材质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格镀层银产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_plating_records`
 - 来源：eu-jrc-stm-bref-2006
@@ -598,13 +661,15 @@ sync_with: pcr.en-US.md
 
 仅镀金时计入；量化进入产品的净金量以及所有供应的含金材料所产生的实测金损失。
 
+原始记录基准　每 kg 合格镀金银产品。
+
 - 选定流：金 `4ceb691b-15cf-4775-b55e-06a0370973a7`
 - 流属性/单位：Mass / kg
 - 数量规则：由镀液补加、库存变化、回收金、废物和镀层化验建立金质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格镀金银产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_plating_records`
 - 来源：eu-jrc-stm-bref-2006
@@ -613,13 +678,15 @@ sync_with: pcr.en-US.md
 
 仅镀铂时计入；量化进入产品的净铂量以及所有供应的含铂材料所产生的实测铂损失。
 
+原始记录基准　每 kg 合格镀铂银产品。
+
 - 选定流：铂
 - 流属性/单位：Mass / kg
 - 数量规则：由镀液补加、库存变化、回收铂、废物和镀层化验建立铂质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格镀铂银产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_plating_records`
 - 来源：eu-jrc-stm-bref-2006
@@ -628,13 +695,15 @@ sync_with: pcr.en-US.md
 
 记录电化学处理、泵送、加热、干燥、通风和减排使用的交流电。
 
+原始记录基准　每 kg 合格镀层银产品。
+
 - 选定流：交流电
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量值或有记录的分摊电表用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格镀层银产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_plating_records`
 - 来源：eu-jrc-stm-bref-2006
@@ -643,13 +712,15 @@ sync_with: pcr.en-US.md
 
 记录预处理、镀槽、漂洗和减排的补充水，不与废水净额相抵。
 
+原始记录基准　每 kg 合格镀层银产品。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：实测补充水质量，或用有记录密度把体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格镀层银产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_plating_records`
 - 来源：eu-jrc-stm-bref-2006
@@ -658,13 +729,15 @@ sync_with: pcr.en-US.md
 
 计入清洗、pH 调节或废水及废气处理所用氢氧化钠，并记录浓度。
 
+原始记录基准　每 kg 合格镀层银产品。
+
 - 选定流：氢氧化钠 `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - 流属性/单位：Mass / kg
 - 数量规则：实测供应状态质量和浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格镀层银产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_plating_records`
 - 来源：eu-jrc-stm-bref-2006
@@ -681,13 +754,15 @@ sync_with: pcr.en-US.md
 
 记录净合格镀金或镀铂银，并明确仅一种镀层金属及其规格。
 
+原始记录基准　每 kg 合格镀层银产品。
+
 - 选定流：银 `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - 流属性/单位：Mass / kg
 - 数量规则：实测产品总质量，并分别报告基材和镀层质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格镀层银产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_plating_records`
 - 来源：un-cpc-3-0-structure-2025; eu-jrc-stm-bref-2006
@@ -698,13 +773,15 @@ sync_with: pcr.en-US.md
 
 记录送往处理的废水，并酌情披露金、铂、银、氰化物及去向。
 
+原始记录基准　每 kg 合格镀层银产品。
+
 - 选定流：废水 `d2d44ce1-c0f4-461d-9413-f4b33e0d200f`
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放质量，或用有记录密度把体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格镀层银产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_plating_records`
 - 来源：eu-jrc-stm-bref-2006
@@ -721,13 +798,15 @@ sync_with: pcr.en-US.md
 
 记录熔炼、保温、铸造、抽排和减排设备使用的交流电。
 
+原始记录基准　每 kg 铸态银输出。
+
 - 选定流：交流电
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量值或有记录的分摊电表用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 铸态银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casting_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -736,13 +815,15 @@ sync_with: pcr.en-US.md
 
 仅计入熔炼炉或保温炉燃烧的气态天然气。
 
+原始记录基准　每 kg 铸态银输出。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume / m3
 - 数量规则：在有记录参考条件下计量的体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 铸态银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casting_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -751,13 +832,15 @@ sync_with: pcr.en-US.md
 
 仅当已声明的铸造路线包括富氧燃烧或氧化步骤时，计入工业氧气。
 
+原始记录基准　每 kg 铸态银输出。
+
 - 选定流：工业氧气 `bd4b0f96-2090-4806-a648-335ab20ff401`
 - 流属性/单位：Volume / m3
 - 数量规则：在有记录参考条件下计量或供应商记录的体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 铸态银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casting_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -774,13 +857,15 @@ sync_with: pcr.en-US.md
 
 记录净银粒、银锭、银条或银坯；数据集中仅声明一种输出形态。
 
+原始记录基准　每 kg 铸态银输出。
+
 - 选定流：银 `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - 流属性/单位：Mass / kg
 - 数量规则：扣除内部返回后的实测净铸态产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 铸态银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casting_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -791,13 +876,15 @@ sync_with: pcr.en-US.md
 
 记录内部银回收后离开铸造的矿渣或浮渣，并披露化验结果和去向。
 
+原始记录基准　每 kg 铸态银输出。
+
 - 选定流：矿渣 `d7184b4f-1fa2-4f86-b004-3b1e9752f060`
 - 流属性/单位：Mass / kg
 - 数量规则：扣除内部循环后的实测外运质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 铸态银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casting_records`
 - 来源：eu-jrc-nfm-bref-2017
@@ -808,13 +895,15 @@ sync_with: pcr.en-US.md
 
 报告场内铸造燃料产生的直接化石二氧化碳；排除上游电力排放。
 
+计算依据　依据 `calc_fossil_co2` 用计量的化石碳氧化量计算。原始记录基准　每 kg 铸态银输出。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
-- 数量规则：依据 `calc_fossil_co2` 用计量的化石碳氧化量计算
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 铸态银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_casting_records`
 - 来源：
@@ -823,16 +912,56 @@ sync_with: pcr.en-US.md
 
 记录减排后直接排入空气且粒径未特指的颗粒物。
 
+原始记录基准　每 kg 铸态银输出。
+
 - 选定流：颗粒物，粒径未特指 `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟囱排放质量，或由监测浓度和干烟气量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 铸态银输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_casting_records`
 - 来源：eu-jrc-nfm-bref-2017
+
+### 过程：申报门净产量核算（`gate_accounting`）
+
+这里只核对申报量，不新增实际工序、损耗或资源消耗。
+
+#### 输入
+
+##### 产品流
+
+###### 由最后一个纳入工序转入（`declared_gate_transfer`）
+
+仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
+
+- 选定流：第 3 节所定义的所选路线放行产品
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
+
+#### 输出
+
+##### 产品流
+
+###### 申报参考输出（`declared_gate_output`）
+
+同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
+
+- 选定流：第 3 节所定义的所选路线放行产品
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 
@@ -845,15 +974,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_refining_records` | `silver_refining` | 全部精炼交换 | 仪表、地磅、化验、批次、发票和烟囱记录 | 批号；进料质量及化验；公用工程；试剂；产品；残余物；废水；烟囱数据 | 将批次记录与经校准仪表和化验结果核对 | 每 kg 精炼银的原始单位 | 每批或每班，按月汇总 | 具有代表性的连续 12 个月，或完整较短生产期 | 精炼设施及其减排系统 | 汇总有效记录，扣除内部返回量，再除以净输出 | 校准、化验、覆盖率、缺失数据日志、质量平衡 |
-| `cp_casting_records` | `melting_casting` | 全部铸造交换 | 批次、仪表、秤量、燃料和烟囱记录 | 炉次；炉料；公用工程；产品；矿渣；碳；烟囱数据 | 将炉次表与仪表和秤量记录核对 | 每 kg 铸态银的原始单位 | 每炉次，按月汇总 | 具有代表性的连续 12 个月，或完整较短生产期 | 熔炼、铸造、抽排和减排 | 有效炉次汇总后除以净铸态输出 | 校准、炉次核对、化验、监测质量保证 |
-| `cp_forming_records` | `semi_manufacturing` | 成形交换 | 订单、仪表、秤量和库存记录 | 订单；形态；输入；输出；废料；电力；润滑油库存 | 核对订单和库存 | 每 kg 产品的 kg 和 kWh | 每订单，按月汇总 | 具有代表性的连续 12 个月，或完整较短生产期 | 已声明成形及辅助设备 | 按产量加权汇总后除以净输出 | 校准、库存核对、不合格品日志 |
-| `cp_powder_records` | `powder_manufacturing` | 制粉交换 | 批次、仪表、秤量、实验室和烟囱记录 | 技术；进料；公用工程；试剂；粉末；粒度；水分；废水；烟囱数据 | 核对批次、仪表、秤量、实验室和减排记录 | 每 kg 粉末的原始单位 | 每批，按月汇总 | 具有代表性的连续 12 个月，或完整较短生产期 | 已声明制粉技术及减排系统 | 雾化和湿法路线保持分开；如加权汇总须披露产量权重 | 校准、化验、粒度与水分方法、质量平衡 |
-| `cp_plating_records` | `precious_metal_plating` | 电镀交换 | 订单、镀槽、仪表、秤量、化验和废水记录 | 订单；镀层金属；基材；镀液补加和库存；回收；镀层化验；公用工程；产品；废水 | 将订单和镀液金属平衡与镀层化验核对 | 每 kg 镀层银的原始单位 | 每订单和每次镀液补加，按月汇总 | 具有代表性的连续 12 个月，或完整较短生产期 | 预处理至处理 | 分别计算沉积和损失的镀层金属，再除以净输出 | 校准、镀液核对、镀层化验、废水分析 |
+| `cp_refining_records` | `silver_refining` | 全部精炼交换 | 仪表、地磅、化验、批次、发票和烟囱记录 | 批号；进料质量及化验；公用工程；试剂；产品；残余物；废水；烟囱数据 | 将批次记录与经校准仪表和化验结果核对。汇总有效记录，扣除内部返回量，再除以净输出 | 每 kg 精炼银的原始单位 | 每批或每班，按月汇总 | 具有代表性的连续 12 个月，或完整较短生产期 | 精炼设施及其减排系统 | 每 1 kg 参考流 | 校准、化验、覆盖率、缺失数据日志、质量平衡 |
+| `cp_casting_records` | `melting_casting` | 全部铸造交换 | 批次、仪表、秤量、燃料和烟囱记录 | 炉次；炉料；公用工程；产品；矿渣；碳；烟囱数据 | 将炉次表与仪表和秤量记录核对。有效炉次汇总后除以净铸态输出 | 每 kg 铸态银的原始单位 | 每炉次，按月汇总 | 具有代表性的连续 12 个月，或完整较短生产期 | 熔炼、铸造、抽排和减排 | 每 1 kg 参考流 | 校准、炉次核对、化验、监测质量保证 |
+| `cp_forming_records` | `semi_manufacturing` | 成形交换 | 订单、仪表、秤量和库存记录 | 订单；形态；输入；输出；废料；电力；润滑油库存 | 核对订单和库存。按产量加权汇总后除以净输出 | 每 kg 产品的 kg 和 kWh | 每订单，按月汇总 | 具有代表性的连续 12 个月，或完整较短生产期 | 已声明成形及辅助设备 | 每 1 kg 参考流 | 校准、库存核对、不合格品日志 |
+| `cp_powder_records` | `powder_manufacturing` | 制粉交换 | 批次、仪表、秤量、实验室和烟囱记录 | 技术；进料；公用工程；试剂；粉末；粒度；水分；废水；烟囱数据 | 核对批次、仪表、秤量、实验室和减排记录。雾化和湿法路线保持分开；如加权汇总须披露产量权重 | 每 kg 粉末的原始单位 | 每批，按月汇总 | 具有代表性的连续 12 个月，或完整较短生产期 | 已声明制粉技术及减排系统 | 每 1 kg 参考流 | 校准、化验、粒度与水分方法、质量平衡 |
+| `cp_plating_records` | `precious_metal_plating` | 电镀交换 | 订单、镀槽、仪表、秤量、化验和废水记录 | 订单；镀层金属；基材；镀液补加和库存；回收；镀层化验；公用工程；产品；废水 | 将订单和镀液金属平衡与镀层化验核对。分别计算沉积和损失的镀层金属，再除以净输出 | 每 kg 镀层银的原始单位 | 每订单和每次镀液补加，按月汇总 | 具有代表性的连续 12 个月，或完整较短生产期 | 预处理至处理 | 每 1 kg 参考流 | 校准、镀液核对、镀层化验、废水分析 |
 
 ### 计算规则
 

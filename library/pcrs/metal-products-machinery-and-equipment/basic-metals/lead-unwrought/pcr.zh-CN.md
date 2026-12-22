@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 生产者大门处 1 kg 净可销售未锻轧铅 |
 | How well | 已声明铅含量、杂质或合金成分、产品牌号规范、原生/再生路线、铸造形态及符合性状态 |
 | How long or cycle | 一个生产批次或报告期产出；不表示使用阶段服务寿命 |
-| reference_flow_link | 按所声明路线选择 `primary_lead_product` 或 `secondary_lead_product` |
+| reference_flow_link | `declared_gate_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 粗铅 `063889a6-fcdf-48f8-a229-992a07bc2b0a` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 原生、再生或实测混合路线；铅纯度及完整声明的合金/杂质成分；产品牌号/规范；铸造形态；生产者地理位置；生产技术与炉型；报告期；再生含量核算约定；净质量及水分/污染物基准；生产者大门边界 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　按所声明路线选择 `primary_lead_product` 或 `secondary_lead_product`
 
 ## 4. 计量与单位规则
 
@@ -86,6 +88,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | `primary_unwrought_lead` | 原生未锻轧铅生产 | `conditional` | 当含铅精矿为主要进料时纳入；声明烧结/鼓风炉、直接冶炼或其他经核实炉型配置。 | 前景原生冶炼、精炼与铸造 | 净可销售未锻轧铅 kg |
 | `secondary_unwrought_lead` | 再生未锻轧铅生产 | `conditional` | 当铅废料为主要进料时纳入；声明废料预处理和炉型配置。 | 前景再生回收、冶炼、精炼与铸造 | 净可销售未锻轧铅 kg |
+| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 通常仅选择一条路线。兼有两条路线的生产者只有在分别记录路线产出和共享作业且无交换重复计数时，才可报告实测的场址特定混合路线。
 
@@ -104,7 +107,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量接收并消耗的精矿，核算干质量和含铅量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_materials`
@@ -119,7 +122,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量前景炉窑消耗的交付焦炭
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_materials`
@@ -134,7 +137,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量加入的石灰石
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_materials`
@@ -149,7 +152,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量加入的硅砂
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_materials`
@@ -164,7 +167,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明参考条件计量外购氧气；仅在证实未使用时记零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_utilities`
@@ -179,7 +182,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量净工艺用水投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_utilities`
@@ -194,7 +197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量外购电力，必要时由 kWh 转为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_utilities`
@@ -209,7 +212,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明参考条件计量天然气
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_utilities`
@@ -224,7 +227,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量氢氧化钠产品质量，并保留有效成分浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_materials`
@@ -251,7 +254,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量的净可销售产出归一化后为 1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_primary_outputs`
@@ -266,7 +269,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量跨越生产者边界的可销售硫酸；仅在未生产可销售硫酸时记零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_outputs`
@@ -283,7 +286,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量离开前景系统的炉渣质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_outputs`
@@ -298,7 +301,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量离开前景系统的浮渣质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_outputs`
@@ -313,7 +316,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量离开前景系统的锍质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_outputs`
@@ -328,7 +331,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量离开前景系统的黄渣质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_outputs`
@@ -345,7 +348,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量直接释放，或以场址特定碳平衡与前景化石碳投入核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_emissions`
@@ -360,7 +363,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量控制排放和无组织前景释放之和，且不得重复计数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_emissions`
@@ -375,7 +378,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排入未指定空气区室的铅，包括已量化无组织排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_emissions`
@@ -390,7 +393,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排气筒及量化无组织源的总颗粒物释放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售原生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_emissions`
@@ -411,7 +414,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量交付铅废料质量，并记录含铅量、水分、硫、塑料和污染物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_materials`
@@ -426,7 +429,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量前景作业消耗的焦炭
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_materials`
@@ -441,7 +444,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量加入的石灰石
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_materials`
@@ -456,7 +459,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量加入的钢铁废碎料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_materials`
@@ -471,7 +474,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明参考条件计量外购氧气；仅在证实未使用时记零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_utilities`
@@ -486,7 +489,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量净工艺用水投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_utilities`
@@ -501,7 +504,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量外购电力，必要时由 kWh 转为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_utilities`
@@ -516,7 +519,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明参考条件计量天然气
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_utilities`
@@ -531,7 +534,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量加入的碳酸钠产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_materials`
@@ -546,7 +549,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量氢氧化钠产品质量，并保留有效成分浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_materials`
@@ -573,7 +576,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量的净可销售产出归一化后为 1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_secondary_outputs`
@@ -590,7 +593,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量离开前景系统的炉渣质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_outputs`
@@ -605,7 +608,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量离开前景系统的浮渣质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_outputs`
@@ -622,7 +625,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量直接释放，或以场址特定碳平衡与前景化石碳投入核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_emissions`
@@ -637,7 +640,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量控制排放和无组织前景释放之和，且不得重复计数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_emissions`
@@ -652,7 +655,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排入未指定空气区室的铅，包括已量化无组织排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_emissions`
@@ -667,11 +670,49 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排气筒及量化无组织源的总颗粒物释放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售再生未锻轧铅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_emissions`
 - 来源：`us-epa-ap42-secondary-lead-2010`; `eu-jrc-nfm-bref-2017`
+
+### 过程：申报门净产量核算（`gate_accounting`）
+
+这里只核对申报量，不新增实际工序、损耗或资源消耗。
+
+#### 输入
+
+##### 产品流
+
+###### 由最后一个纳入工序转入（`declared_gate_transfer`）
+
+仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
+
+- 选定流：粗铅 `063889a6-fcdf-48f8-a229-992a07bc2b0a`
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
+
+#### 输出
+
+##### 产品流
+
+###### 申报参考输出（`declared_gate_output`）
+
+同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
+
+- 选定流：粗铅 `063889a6-fcdf-48f8-a229-992a07bc2b0a`
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 
@@ -684,18 +725,20 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
-| protocol_id | process_id | 流角色 | 记录类型 | 原始字段 | 采集方法 | 单位 | 频率 | 时间覆盖 | 场址范围 | 汇总规则 | 质量证据 |
+| protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_primary_materials` | `primary_unwrought_lead` | 精矿、焦炭、熔剂和精炼试剂 | 地磅、批次加料、化验及采购记录 | gross_mass; tare_mass; moisture; Pb_assay; material_grade; active_content; batch_id | 按物料核对交付、退回、库存和加料量 | kg | 每次交付和炉次 | 完整报告期 | 生产者边界内全部原生路线单元 | 按物料汇总净消耗质量；分别保留干质量和含铅量计算 | 经校准衡器；实验室证书；库存核对；批次日志 |
-| `cp_primary_utilities` | `primary_unwrought_lead` | 氧气、水、电力和天然气 | 公用工程仪表和发票 | meter_open; meter_close; import; export; reference_conditions; NCV; allocation_key | 将分表合计与设施发票和共享服务分配核对 | m3; kg; kWh; MJ | 连续或计费周期 | 完整报告期 | 全部前景原生作业及已记录共享服务 | 净输入减经核实输出；仅按第 4 节转换单位 | 仪表校准；发票；参考条件和低位热值记录；分配工作表 |
-| `cp_primary_outputs` | `primary_unwrought_lead` | 铅、硫酸、炉渣、浮渣、锍和黄渣 | 产品衡器、出货记录、残余物联单和化验 | output_mass; grade; composition; destination; recovery_status; batch_id | 核对产出、出货、库存、内部循环和废弃输出 | kg | 每批或每次出货 | 完整报告期 | 全部前景原生输出 | 按身份和去向汇总外部输出；内部循环单列 | 衡器校准；分析证书；出货和废物记录；库存核对 |
-| `cp_primary_emissions` | `primary_unwrought_lead` | 直接 CO2、SO2、铅和颗粒物 | 连续/定期监测、经验证烟道测试、无组织估算及燃料/碳平衡 | source_id; pollutant; concentration; gas_flow; duration; capture_status; fuel_carbon; uncertainty | 按排放源计算质量释放并核对捕集和旁路事件 | kg | 监测间隔及每次应报告事件 | 包括启停和异常事件的完整报告期 | 全部有组织和无组织前景源 | 每个源的直接释放只汇总一次；排除捕集回用和上游排放 | 校准和 QA 记录；测试报告；运行小时；碳硫平衡；不确定性说明 |
-| `cp_secondary_materials` | `secondary_unwrought_lead` | 铅废料、焦炭、石灰石、钢铁废碎料、碳酸钠和氢氧化钠 | 地磅、分选、化验、批次加料和采购记录 | net_mass; moisture; Pb_content; sulfur; plastics; contamination; material_grade; batch_id | 按物料核对交付、拒收、库存、分离和加料量 | kg | 每次交付和炉次 | 完整报告期 | 生产者边界内全部再生路线单元 | 按具体物料汇总净消耗质量；分离的非铅组分单列 | 经校准衡器；分选记录；实验室化验；库存核对；批次日志 |
-| `cp_secondary_utilities` | `secondary_unwrought_lead` | 氧气、水、电力和天然气 | 公用工程仪表和发票 | meter_open; meter_close; import; export; reference_conditions; NCV; allocation_key | 将分表合计与设施发票和共享服务分配核对 | m3; kg; kWh; MJ | 连续或计费周期 | 完整报告期 | 全部前景再生作业及已记录共享服务 | 净输入减经核实输出；仅按第 4 节转换单位 | 仪表校准；发票；参考条件和低位热值记录；分配工作表 |
-| `cp_secondary_outputs` | `secondary_unwrought_lead` | 铅、炉渣和浮渣 | 产品衡器、出货记录、残余物联单和化验 | output_mass; grade; composition; destination; recovery_status; batch_id | 核对产出、出货、库存、内部循环和废弃输出 | kg | 每批或每次出货 | 完整报告期 | 全部前景再生输出 | 按身份和去向汇总外部输出；内部循环单列 | 衡器校准；分析证书；出货和废物记录；库存核对 |
-| `cp_secondary_emissions` | `secondary_unwrought_lead` | 直接 CO2、SO2、铅和颗粒物 | 连续/定期监测、经验证烟道测试、无组织估算及燃料/碳平衡 | source_id; pollutant; concentration; gas_flow; duration; capture_status; fuel_carbon; uncertainty | 按排放源计算质量释放并核对控制、旁路和后燃烧事件 | kg | 监测间隔及每次应报告事件 | 包括启停和异常事件的完整报告期 | 全部有组织和无组织前景源 | 每个源的直接释放只汇总一次；排除捕集回用和上游排放 | 校准和 QA 记录；测试报告；运行小时；碳硫平衡；不确定性说明 |
+| `cp_primary_materials` | `primary_unwrought_lead` | 精矿、焦炭、熔剂和精炼试剂 | 地磅、批次加料、化验及采购记录 | gross_mass; tare_mass; moisture; Pb_assay; material_grade; active_content; batch_id | 按物料核对交付、退回、库存和加料量。按物料汇总净消耗质量；分别保留干质量和含铅量计算 | kg | 每次交付和炉次 | 完整报告期 | 生产者边界内全部原生路线单元 | 每 1 kg 参考流 | 经校准衡器；实验室证书；库存核对；批次日志 |
+| `cp_primary_utilities` | `primary_unwrought_lead` | 氧气、水、电力和天然气 | 公用工程仪表和发票 | meter_open; meter_close; import; export; reference_conditions; NCV; allocation_key | 将分表合计与设施发票和共享服务分配核对。净输入减经核实输出；仅按第 4 节转换单位 | m3; kg; kWh; MJ | 连续或计费周期 | 完整报告期 | 全部前景原生作业及已记录共享服务 | 每 1 kg 参考流 | 仪表校准；发票；参考条件和低位热值记录；分配工作表 |
+| `cp_primary_outputs` | `primary_unwrought_lead` | 铅、硫酸、炉渣、浮渣、锍和黄渣 | 产品衡器、出货记录、残余物联单和化验 | output_mass; grade; composition; destination; recovery_status; batch_id | 核对产出、出货、库存、内部循环和废弃输出。按身份和去向汇总外部输出；内部循环单列 | kg | 每批或每次出货 | 完整报告期 | 全部前景原生输出 | 每 1 kg 参考流 | 衡器校准；分析证书；出货和废物记录；库存核对 |
+| `cp_primary_emissions` | `primary_unwrought_lead` | 直接 CO2、SO2、铅和颗粒物 | 连续/定期监测、经验证烟道测试、无组织估算及燃料/碳平衡 | source_id; pollutant; concentration; gas_flow; duration; capture_status; fuel_carbon; uncertainty | 按排放源计算质量释放并核对捕集和旁路事件。每个源的直接释放只汇总一次；排除捕集回用和上游排放 | kg | 监测间隔及每次应报告事件 | 包括启停和异常事件的完整报告期 | 全部有组织和无组织前景源 | 每 1 kg 参考流 | 校准和 QA 记录；测试报告；运行小时；碳硫平衡；不确定性说明 |
+| `cp_secondary_materials` | `secondary_unwrought_lead` | 铅废料、焦炭、石灰石、钢铁废碎料、碳酸钠和氢氧化钠 | 地磅、分选、化验、批次加料和采购记录 | net_mass; moisture; Pb_content; sulfur; plastics; contamination; material_grade; batch_id | 按物料核对交付、拒收、库存、分离和加料量。按具体物料汇总净消耗质量；分离的非铅组分单列 | kg | 每次交付和炉次 | 完整报告期 | 生产者边界内全部再生路线单元 | 每 1 kg 参考流 | 经校准衡器；分选记录；实验室化验；库存核对；批次日志 |
+| `cp_secondary_utilities` | `secondary_unwrought_lead` | 氧气、水、电力和天然气 | 公用工程仪表和发票 | meter_open; meter_close; import; export; reference_conditions; NCV; allocation_key | 将分表合计与设施发票和共享服务分配核对。净输入减经核实输出；仅按第 4 节转换单位 | m3; kg; kWh; MJ | 连续或计费周期 | 完整报告期 | 全部前景再生作业及已记录共享服务 | 每 1 kg 参考流 | 仪表校准；发票；参考条件和低位热值记录；分配工作表 |
+| `cp_secondary_outputs` | `secondary_unwrought_lead` | 铅、炉渣和浮渣 | 产品衡器、出货记录、残余物联单和化验 | output_mass; grade; composition; destination; recovery_status; batch_id | 核对产出、出货、库存、内部循环和废弃输出。按身份和去向汇总外部输出；内部循环单列 | kg | 每批或每次出货 | 完整报告期 | 全部前景再生输出 | 每 1 kg 参考流 | 衡器校准；分析证书；出货和废物记录；库存核对 |
+| `cp_secondary_emissions` | `secondary_unwrought_lead` | 直接 CO2、SO2、铅和颗粒物 | 连续/定期监测、经验证烟道测试、无组织估算及燃料/碳平衡 | source_id; pollutant; concentration; gas_flow; duration; capture_status; fuel_carbon; uncertainty | 按排放源计算质量释放并核对控制、旁路和后燃烧事件。每个源的直接释放只汇总一次；排除捕集回用和上游排放 | kg | 监测间隔及每次应报告事件 | 包括启停和异常事件的完整报告期 | 全部有组织和无组织前景源 | 每 1 kg 参考流 | 校准和 QA 记录；测试报告；运行小时；碳硫平衡；不确定性说明 |
 
 ### 计算规则
 

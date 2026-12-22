@@ -33,11 +33,11 @@ status: candidate
 | How much | 1 kg 净干产品质量，不含筒管、锥管、包裹物、托盘或其他包装 |
 | How well | 符合已声明路线、材料来源、适用时的丝胶状态、纱线结构、线密度或钓线直径、适用时的捻度以及拉伸质量规格 |
 | How long or cycle | 在工厂门交付的一个生产批次；该中间产品不规定使用阶段持续时间 |
-| reference_flow_link | `reference_product` |
+| reference_flow_link | `declared_gate_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净干产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 绢纺丝 `6c639604-29e8-44b6-be18-4e0ad97fdef8` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ status: candidate
 | 必需限定信息 | 产品路线；已知时的蚕丝来源和物种；长丝或短纤形态；适用时的丝胶状态；单纱、合股或缆线结构；以 tex 表示的线密度，或蚕丝钓线的直径和长度；适用时的捻向和捻度；含水率或调湿基准；质量试验方法；生产地域；纳入的加工步骤；生产期间 |
 
 构建前景数据包时，应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明`必需限定信息`的每一项。路线不适用的限定信息应明确标为不适用，不得直接省略。
+
+产品及交付条件　`reference_product`
+
+计量口径　1 kg 净干产品
 
 ## 4. 计量与单位规则
 
@@ -90,6 +94,7 @@ status: candidate
 | `spun_silk_spinning` | 绢纺牵伸、纺纱、合股和络筒 | conditional | 声明产品为以丝绸废料制成的纱线时必需 | 前景绢纺丝生产 | 每 1 kg 净干绢纺丝产出 |
 | `spun_silk_gassing` | 绢纺丝烧毛 | conditional | 使用燃气火焰去除突出纤维和棉结时纳入 | 前景路线特定纱线整理 | 每 1 kg 净干烧毛绢纺丝产出 |
 | `silkworm_gut_forming` | 蚕丝钓线酸处理和拉伸 | conditional | 声明产品为蚕丝钓线时必需 | 前景钓线丝体成形 | 每 1 kg 净干蚕丝钓线产出 |
+| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：长丝蚕丝纱成形、加捻和络筒（`silk_filament_yarn_forming`）
 
@@ -101,13 +106,15 @@ status: candidate
 
 生丝跨入前景边界，经并合、加捻、捻制和络筒形成长丝纱。
 
+原始记录基准　每 1 kg 净干长丝蚕丝纱线产出。
+
 - 选定流：生丝 `343df125-d682-4ffa-8829-5fbc785bdbc9`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：发往路线的实测净干或调湿质量，扣除退回的未用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干长丝蚕丝纱线产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filament_batch_records`
 - 来源：`eu-textiles-bref-2023`
@@ -116,13 +123,15 @@ status: candidate
 
 加捻、捻制、络筒、通风及直接归属辅助设备的电力应与热和燃料分开记录。
 
+原始记录基准　每 1 kg 净干长丝蚕丝纱线产出。
+
 - 选定流：Electricity, medium voltage, grid supply at plant
 - 流属性/单位：Energy / kWh
 - 数量规则：路线归属的区间电表读数或有记录的分表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干长丝蚕丝纱线产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filament_electricity_meter`
 
@@ -138,13 +147,15 @@ status: candidate
 
 产出为符合已声明结构和线密度规格的捻制或加捻长丝蚕丝纱线。
 
+原始记录基准　包装前路线产出。
+
 - 选定流：Silk filament yarn, thrown and wound
 - 流属性/单位：Mass / kg
 - 数量规则：实测净干或调湿合格产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：包装前路线产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filament_batch_records`
 - 来源：`iso-1144-2016`; `iso-2060-1994`; `iso-2062-2009`
@@ -153,13 +164,15 @@ status: candidate
 
 作为可用投入转移到另一生产系统的蚕丝边角料和断丝，按本产品输出记录。
 
+原始记录基准　每 1 kg 净干长丝蚕丝纱线产出。
+
 - 选定流：丝绸废料 `e8fb97e6-a2ec-40d6-8dee-2cafe1a25106`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：已接受回收并转出过程的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干长丝蚕丝纱线产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filament_batch_records`
 - 来源：`yin-et-al-2021-spun-silk`
@@ -170,13 +183,15 @@ status: candidate
 
 未被接受回收并送往废物管理的蚕丝残余物，与回收丝绸废料分开记录。
 
+原始记录基准　每 1 kg 净干长丝蚕丝纱线产出。
+
 - 选定流：丝绸废料 `690d2d6b-d573-4ab5-9e50-742a2ee12275`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：跨越废物管理边界的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干长丝蚕丝纱线产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filament_batch_records`
 
@@ -192,13 +207,15 @@ status: candidate
 
 丝绸废料是路线特定原料，在外购或转入回收时作为产品投入记录。
 
+原始记录基准　每 kg 脱胶蚕丝纤维产出。
+
 - 选定流：丝绸废料 `e8fb97e6-a2ec-40d6-8dee-2cafe1a25106`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：发往批次的实测接收质量，并换算至声明含水率基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 脱胶蚕丝纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_degumming_batch_records`
 - 来源：`yin-et-al-2021-spun-silk`
@@ -207,13 +224,15 @@ status: candidate
 
 进入脱胶、水洗和漂洗的水作为一个水产品投入记录。
 
+原始记录基准　每 kg 脱胶蚕丝纤维产出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测工艺水质量，或用记录的水密度将实测体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 脱胶蚕丝纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_degumming_water_meter`
 - 来源：`eu-textiles-bref-2023`
@@ -222,13 +241,15 @@ status: candidate
 
 仅当有记录的脱胶配方实际使用该具体碱剂时记录碳酸钠。
 
+原始记录基准　每 kg 脱胶蚕丝纤维产出。
+
 - 选定流：碳酸钠 `5462c2da-d3dd-41f0-a78f-51024d2d1a69`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：由称重领料记录或供应商账单核对得到的批次净化学品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 脱胶蚕丝纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_degumming_batch_records`
 - 来源：`eu-textiles-bref-2023`
@@ -237,13 +258,15 @@ status: candidate
 
 跨越过程边界用于浴液加热的蒸汽应与电力和燃料分开记录。
 
+原始记录基准　每 kg 脱胶蚕丝纤维产出。
+
 - 选定流：Steam, 10 bar, supplied to plant
 - 流属性/单位：Mass / kg
 - 数量规则：分配至批次的实测外供蒸汽质量；声明压力和冷凝水回流边界
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 脱胶蚕丝纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_degumming_steam_meter`
 - 来源：`eu-textiles-bref-2023`
@@ -252,13 +275,15 @@ status: candidate
 
 浴液循环、水洗、精整、梳理及直接归属辅助设备的电力独立记录。
 
+原始记录基准　每 kg 脱胶蚕丝纤维产出。
+
 - 选定流：Electricity, medium voltage, grid supply at plant
 - 流属性/单位：Energy / kWh
 - 数量规则：路线归属的区间电表读数或有记录的分表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 脱胶蚕丝纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_degumming_electricity_meter`
 
@@ -274,13 +299,15 @@ status: candidate
 
 精整纤维已按路线声明去除部分丝胶和污染物，可转入牵伸与纺纱。
 
+原始记录基准　脱胶和精整批次产出。
+
 - 选定流：Degummed silk fibre
 - 流属性/单位：Mass / kg
 - 数量规则：转入纺纱的实测净干或调湿纤维质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：脱胶和精整批次产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_degumming_batch_records`
 - 来源：`eu-textiles-bref-2023`; `yin-et-al-2021-spun-silk`
@@ -289,13 +316,15 @@ status: candidate
 
 仅当丝胶回收、产品质量和转移均有记录时，才将分离出的可销售丝胶作为产品；仍溶于废水的丝胶不属于该产品。
 
+原始记录基准　每 kg 脱胶蚕丝纤维产出。
+
 - 选定流：Recovered sericin
 - 流属性/单位：Mass / kg
 - 数量规则：符合声明产品规格的实测干回收丝胶质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 脱胶蚕丝纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_degumming_batch_records`
 - 来源：`eu-textiles-bref-2023`
@@ -306,13 +335,15 @@ status: candidate
 
 送往场内或场外处理的含丝胶水流作为一个路线特定废物流记录。
 
+原始记录基准　每 kg 脱胶蚕丝纤维产出。
+
 - 选定流：Silk degumming wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：处理前分配至批次的实测排放质量，或用记录密度换算的实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 脱胶蚕丝纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_degumming_batch_records`
 - 来源：`eu-textiles-bref-2023`; `ifc-textiles-ehs-2007`
@@ -329,13 +360,15 @@ status: candidate
 
 脱胶和精整后的蚕丝纤维作为一个具体中间产品进入牵伸与纺纱。
 
+原始记录基准　每 1 kg 净干绢纺丝产出。
+
 - 选定流：Degummed silk fibre
 - 流属性/单位：Mass / kg
 - 数量规则：发往纺纱的实测净干或调湿纤维质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干绢纺丝产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_spinning_batch_records`
 - 来源：`yin-et-al-2021-spun-silk`
@@ -344,13 +377,15 @@ status: candidate
 
 牵伸、粗纱、纺纱、合股、络筒、通风及直接归属辅助设备的电力独立记录。
 
+原始记录基准　每 1 kg 净干绢纺丝产出。
+
 - 选定流：Electricity, medium voltage, grid supply at plant
 - 流属性/单位：Energy / kWh
 - 数量规则：路线归属的区间电表读数或有记录的分表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干绢纺丝产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_spinning_electricity_meter`
 
@@ -371,7 +406,7 @@ status: candidate
 - 数量规则：实测净干或调湿合格产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：包装前路线产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_spinning_batch_records`
@@ -383,13 +418,15 @@ status: candidate
 
 送往废物管理的短纤维、棉结和不合格蚕丝作为一个丝绸废物流记录。
 
+原始记录基准　每 1 kg 净干绢纺丝产出。
+
 - 选定流：丝绸废料 `690d2d6b-d573-4ab5-9e50-742a2ee12275`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：跨越废物管理边界的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干绢纺丝产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_spinning_batch_records`
 - 来源：`yin-et-al-2021-spun-silk`
@@ -406,13 +443,15 @@ status: candidate
 
 仅当使用燃气火焰去除突出纤维和棉结时，绢纺丝才进入该可选过程。
 
+原始记录基准　每 1 kg 净干烧毛绢纺丝产出。
+
 - 选定流：绢纺丝 `6c639604-29e8-44b6-be18-4e0ad97fdef8`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入烧毛线的实测净干或调湿质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干烧毛绢纺丝产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gassing_batch_records`
 - 来源：`yin-et-al-2021-spun-silk`
@@ -421,13 +460,15 @@ status: candidate
 
 烧毛火焰消耗的天然气作为一个燃料投入记录。
 
+原始记录基准　每 1 kg 净干烧毛绢纺丝产出。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：分配至烧毛线和生产批次的实测或开票燃料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干烧毛绢纺丝产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gassing_gas_meter`
 - 来源：`yin-et-al-2021-spun-silk`
@@ -436,13 +477,15 @@ status: candidate
 
 烧毛机、驱动、控制和直接归属抽风设备的电力应与天然气分开记录。
 
+原始记录基准　每 1 kg 净干烧毛绢纺丝产出。
+
 - 选定流：Electricity, medium voltage, grid supply at plant
 - 流属性/单位：Energy / kWh
 - 数量规则：生产线分表读数或区间电表记录的有据分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干烧毛绢纺丝产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gassing_electricity_meter`
 
@@ -463,7 +506,7 @@ status: candidate
 - 数量规则：实测净干或调湿合格产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：包装前路线产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gassing_batch_records`
@@ -475,13 +518,15 @@ status: candidate
 
 送往废物管理的捕集烧焦纤维、棉结和不合格蚕丝作为丝绸废料记录。
 
+原始记录基准　每 1 kg 净干烧毛绢纺丝产出。
+
 - 选定流：丝绸废料 `690d2d6b-d573-4ab5-9e50-742a2ee12275`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：跨越废物管理边界的实测捕集物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干烧毛绢纺丝产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gassing_batch_records`
 - 来源：`yin-et-al-2021-spun-silk`
@@ -492,13 +537,15 @@ status: candidate
 
 由路线特定监测或经验证的场址排放清单记录烧毛过程排至未指定空气的化石源一氧化碳。
 
+原始记录基准　每 1 kg 净干烧毛绢纺丝产出。
+
 - 选定流：一氧化碳（化石源） `08a91e70-3ddc-11dd-924e-0050c2490048`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：减排后实测或场址清单排放质量；本 PCR 不提供默认因子
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干烧毛绢纺丝产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gassing_air_monitoring`
 - 来源：`yin-et-al-2021-spun-silk`; `ifc-textiles-ehs-2007`
@@ -507,13 +554,15 @@ status: candidate
 
 未被抽风或减排系统捕集的直接细颗粒物应与捕集丝绸废料分开记录。
 
+原始记录基准　每 1 kg 净干烧毛绢纺丝产出。
+
 - 选定流：颗粒物（<2.5微米），排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：减排后实测排放质量；本 PCR 不提供默认因子
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干烧毛绢纺丝产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gassing_air_monitoring`
 - 来源：`yin-et-al-2021-spun-silk`; `ifc-textiles-ehs-2007`
@@ -528,13 +577,15 @@ status: candidate
 
 剥取的家蚕（Bombyx mori）丝腺是进入钓线成形路线的具体生物材料。
 
+原始记录基准　每 1 kg 净干蚕丝钓线产出。
+
 - 选定流：Silkworm silk gland
 - 流属性/单位：Mass / kg
 - 数量规则：发往成形批次的实测鲜丝腺质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干蚕丝钓线产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gut_batch_records`
 - 来源：`cenis-et-al-2015-silkworm-gut`
@@ -543,13 +594,15 @@ status: candidate
 
 制备酸浴和漂洗成形钓线所用的水应与乙酸分开记录。
 
+原始记录基准　每 1 kg 净干蚕丝钓线产出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测水质量，或用记录的水密度换算的实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干蚕丝钓线产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gut_water_meter`
 - 来源：`cenis-et-al-2015-silkworm-gut`
@@ -558,13 +611,15 @@ status: candidate
 
 处理浴中的乙酸按纯酸当量质量记录，并与浴水分开。
 
+计算依据　使用 `calc_acetic_acid_active_mass`，将溶液质量乘以供应商认证的乙酸质量分数。原始记录基准　每 1 kg 净干蚕丝钓线产出。
+
 - 选定流：乙酸（醋酸） `c7564d76-47c4-440c-9eb8-3242c38eeb1b`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：使用 `calc_acetic_acid_active_mass`，将溶液质量乘以供应商认证的乙酸质量分数
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干蚕丝钓线产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_gut_acid_records`
 - 来源：`cenis-et-al-2015-silkworm-gut`
@@ -586,7 +641,7 @@ status: candidate
 - 数量规则：实测净干合格产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：包装前路线产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gut_batch_records`
@@ -598,13 +653,15 @@ status: candidate
 
 剥取丝腺后送往废物管理的剩余生物组织作为一个具体废物流记录。
 
+原始记录基准　每 1 kg 净干蚕丝钓线产出。
+
 - 选定流：Silkworm tissue waste
 - 流属性/单位：Mass / kg
 - 数量规则：跨越废物管理边界的实测湿质量，并在测量时保留干物质含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干蚕丝钓线产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gut_batch_records`
 - 来源：`cenis-et-al-2015-silkworm-gut`
@@ -613,18 +670,58 @@ status: candidate
 
 送往处理的废乙酸水浴应与蚕体组织废物分开记录。
 
+原始记录基准　每 1 kg 净干蚕丝钓线产出。
+
 - 选定流：Spent silkworm-gut acetic-acid bath
 - 流属性/单位：Mass / kg
 - 数量规则：排往处理的实测浴液质量，或用记录密度换算的实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干蚕丝钓线产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gut_batch_records`
 - 来源：`cenis-et-al-2015-silkworm-gut`; `ifc-textiles-ehs-2007`
 
 ##### 基本流
+
+### 过程：申报门净产量核算（`gate_accounting`）
+
+这里只核对申报量，不新增实际工序、损耗或资源消耗。
+
+#### 输入
+
+##### 产品流
+
+###### 由最后一个纳入工序转入（`declared_gate_transfer`）
+
+仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
+
+- 选定流：绢纺丝 `6c639604-29e8-44b6-be18-4e0ad97fdef8`
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
+
+#### 输出
+
+##### 产品流
+
+###### 申报参考输出（`declared_gate_output`）
+
+同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
+
+- 选定流：绢纺丝 `6c639604-29e8-44b6-be18-4e0ad97fdef8`
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 
@@ -637,25 +734,27 @@ status: candidate
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_filament_batch_records` | `silk_filament_yarn_forming` | 材料、产品和丝绸废料质量 | 称重单和批次记录 | batch_id; row_id; gross_mass; tare_mass; moisture_or_conditioning_basis; accepted_output_mass; recovered_mass; discarded_mass | 经校准衡器关联生产和去向记录 | kg | 每批 | 有代表性的连续 12 个月，或声明的较短期间全部批次 | 所有纳入的长丝纱生产线 | 按 row_id 和批次求和；扣除皮重和退回材料；使用 `calc_normalize_reference` 归一化 | 校准记录、批次谱系、回收验收和废物转移记录 |
-| `cp_filament_electricity_meter` | `silk_filament_yarn_forming` | 中压电网供电 | 区间电表或分表 | meter_id; voltage; supplier; interval_start; interval_end; opening_kwh; closing_kwh; excluded_load_kwh | 校准电表；扣除有据非路线负荷 | kWh | 每区间并每月核对 | 与产品批次相同期间 | 所有纳入的长丝纱设备 | 汇总路线 kWh；共享实测负荷按披露驱动因子分配 | 电表校准、账单和负荷分配工作表 |
-| `cp_degumming_batch_records` | `silk_waste_degumming_dressing` | 丝绸废料、碳酸钠、纤维产出、回收丝胶和废水 | 衡器、配方和批次记录 | batch_id; row_id; gross_mass; tare_mass; moisture_basis; recipe_issue_mass; output_mass; wastewater_mass_or_volume; density; destination | 校准衡器及批次配方/去向记录 | kg | 每批 | 有代表性的连续 12 个月，或声明的较短期间全部批次 | 所有纳入的脱胶和精整线 | 每个 row 单独求和；废水体积仅用记录密度换算 | 校准、配方批准、批次谱系、排放和转移记录 |
-| `cp_degumming_water_meter` | `silk_waste_degumming_dressing` | 工艺用水 | 水表 | meter_id; opening_volume; closing_volume; density; batch_id; reused_water_mass | 校准水表并分配至批次 | kg | 每批或计量区间 | 与脱胶批次相同期间 | 所有纳入的湿法生产线 | 仅计新鲜投入；内部回用水单列且不得重复计数 | 水表校准和水量平衡 |
-| `cp_degumming_steam_meter` | `silk_waste_degumming_dressing` | 外供蒸汽 | 蒸汽表或供应商记录 | meter_id; steam_mass; pressure; condensate_return_mass; batch_id | 校准蒸汽表或核对后的供应商记录 | kg | 每批或计量区间 | 与脱胶批次相同期间 | 所有纳入的湿法生产线 | 汇总跨边界外供蒸汽；披露冷凝水回流约定 | 仪表校准、蒸汽平衡和账单核对 |
-| `cp_degumming_electricity_meter` | `silk_waste_degumming_dressing` | 中压电网供电 | 区间电表或分表 | meter_id; voltage; supplier; interval_start; interval_end; opening_kwh; closing_kwh; excluded_load_kwh | 校准电表；扣除有据非路线负荷 | kWh | 每区间并每月核对 | 与脱胶批次相同期间 | 所有纳入的湿法和精整设备 | 汇总路线 kWh；共享实测负荷按披露驱动因子分配 | 电表校准、账单和分配工作表 |
-| `cp_spinning_batch_records` | `spun_silk_spinning` | 脱胶纤维、绢纺丝和丝绸废料质量 | 称重单和批次记录 | batch_id; row_id; gross_mass; tare_mass; moisture_or_conditioning_basis; accepted_output_mass; discarded_mass | 经校准衡器关联纺纱和去向记录 | kg | 每批 | 有代表性的连续 12 个月，或声明的较短期间全部批次 | 所有纳入的纺纱线 | 按 row_id 和批次求和；扣除皮重；使用 `calc_normalize_reference` 归一化 | 校准、批次谱系、质量放行和废物转移记录 |
-| `cp_spinning_electricity_meter` | `spun_silk_spinning` | 中压电网供电 | 区间电表或分表 | meter_id; voltage; supplier; interval_start; interval_end; opening_kwh; closing_kwh; excluded_load_kwh | 校准电表；扣除有据非路线负荷 | kWh | 每区间并每月核对 | 与纺纱批次相同期间 | 所有纳入的纺纱设备 | 汇总路线 kWh；共享实测负荷按披露驱动因子分配 | 电表校准、账单和分配工作表 |
-| `cp_gassing_batch_records` | `spun_silk_gassing` | 纱线投入、纱线产出和捕集丝绸废料 | 称重单和批次记录 | batch_id; row_id; gross_mass; tare_mass; conditioning_basis; accepted_output_mass; captured_waste_mass | 经校准衡器关联烧毛和去向记录 | kg | 每批 | 声明期间全部烧毛批次 | 所有纳入的烧毛线 | 每个 row 单独求和，并使用 `calc_normalize_reference` 归一化 | 校准、批次谱系、质量放行和废物转移记录 |
-| `cp_gassing_gas_meter` | `spun_silk_gassing` | 气态天然气 | 燃气表或账单 | meter_id; raw_volume_or_mass; temperature; pressure; conversion_factor; assigned_batch; supplier | 校准仪表或含场址特定换算的供应商记录 | kg | 每区间并每月核对 | 与烧毛批次相同期间 | 所有纳入的烧毛燃烧器 | 用保留的实测状态将原始记录换算为 kg；共享用量按披露驱动因子分配 | 仪表校准、燃气账单和换算工作表 |
-| `cp_gassing_electricity_meter` | `spun_silk_gassing` | 中压电网供电 | 区间电表或分表 | meter_id; voltage; supplier; opening_kwh; closing_kwh; excluded_load_kwh | 校准电表；扣除有据非路线负荷 | kWh | 每区间并每月核对 | 与烧毛批次相同期间 | 烧毛驱动、控制和归属抽风设备 | 汇总路线 kWh；共享实测负荷按披露驱动因子分配 | 电表校准、账单和分配工作表 |
-| `cp_gassing_air_monitoring` | `spun_silk_gassing` | 一氧化碳和细颗粒物排放 | 烟道或工作区排风监测及运行日志 | sampling_point; pollutant; concentration; gas_flow; duration; abatement_state; batch_id; detection_limit | 在纳入减排设施下游使用经认可或有记录的场址方法 | kg | 有代表性运行监测及实质变更后 | 覆盖声明期间正常、启动和停机状态 | 每个纳入的烧毛排气口 | 由实测浓度、流量和时长计算排放质量；报告低于检出限的处理 | 方法、校准、检出限、实验室报告和运行日志 |
-| `cp_gut_batch_records` | `silkworm_gut_forming` | 丝腺、钓线产品、组织废物和废酸浴 | 衡器、浴液和批次记录 | batch_id; row_id; gross_mass; tare_mass; acid_bath_mass_or_volume; density; product_dry_mass; tissue_wet_mass; destination | 校准衡器和批次/去向记录 | kg | 每批 | 声明生产期间全部批次 | 所有纳入的钓线成形工位 | 每个 row 单独求和；保留湿/干基；使用 `calc_normalize_reference` 归一化 | 校准、批次谱系、产品质量和废物转移记录 |
-| `cp_gut_water_meter` | `silkworm_gut_forming` | 工艺用水 | 水表或称重加水 | batch_id; water_volume_or_mass; density; reused_water_mass | 校准水表或衡器 | kg | 每批 | 与钓线批次相同期间 | 所有纳入的浴液和漂洗工位 | 仅计新鲜投入；体积仅用记录密度换算 | 仪表或衡器校准和浴液单 |
-| `cp_gut_acid_records` | `silkworm_gut_forming` | 乙酸 | 供应商证书和溶液称重领料 | batch_id; solution_mass; certified_acetic_acid_mass_fraction; returned_solution_mass | 称重领料并与供应商浓度核对 | kg 活性乙酸 | 每批及每供应商批号 | 与钓线批次相同期间 | 所有纳入的酸浴 | 应用 `calc_acetic_acid_active_mass`；不得与工艺用水合并 | 衡器校准、分析证书和批次配方 |
+| `cp_filament_batch_records` | `silk_filament_yarn_forming` | 材料、产品和丝绸废料质量 | 称重单和批次记录 | batch_id; row_id; gross_mass; tare_mass; moisture_or_conditioning_basis; accepted_output_mass; recovered_mass; discarded_mass | 经校准衡器关联生产和去向记录。按 row_id 和批次求和；扣除皮重和退回材料；使用 `calc_normalize_reference` 归一化 | kg | 每批 | 有代表性的连续 12 个月，或声明的较短期间全部批次 | 所有纳入的长丝纱生产线 | 每 1 kg 参考流 | 校准记录、批次谱系、回收验收和废物转移记录 |
+| `cp_filament_electricity_meter` | `silk_filament_yarn_forming` | 中压电网供电 | 区间电表或分表 | meter_id; voltage; supplier; interval_start; interval_end; opening_kwh; closing_kwh; excluded_load_kwh | 校准电表；扣除有据非路线负荷。汇总路线 kWh；共享实测负荷按披露驱动因子分配 | kWh | 每区间并每月核对 | 与产品批次相同期间 | 所有纳入的长丝纱设备 | 每 1 kg 参考流 | 电表校准、账单和负荷分配工作表 |
+| `cp_degumming_batch_records` | `silk_waste_degumming_dressing` | 丝绸废料、碳酸钠、纤维产出、回收丝胶和废水 | 衡器、配方和批次记录 | batch_id; row_id; gross_mass; tare_mass; moisture_basis; recipe_issue_mass; output_mass; wastewater_mass_or_volume; density; destination | 校准衡器及批次配方/去向记录。每个 row 单独求和；废水体积仅用记录密度换算 | kg | 每批 | 有代表性的连续 12 个月，或声明的较短期间全部批次 | 所有纳入的脱胶和精整线 | 每 1 kg 参考流 | 校准、配方批准、批次谱系、排放和转移记录 |
+| `cp_degumming_water_meter` | `silk_waste_degumming_dressing` | 工艺用水 | 水表 | meter_id; opening_volume; closing_volume; density; batch_id; reused_water_mass | 校准水表并分配至批次。仅计新鲜投入；内部回用水单列且不得重复计数 | kg | 每批或计量区间 | 与脱胶批次相同期间 | 所有纳入的湿法生产线 | 每 1 kg 参考流 | 水表校准和水量平衡 |
+| `cp_degumming_steam_meter` | `silk_waste_degumming_dressing` | 外供蒸汽 | 蒸汽表或供应商记录 | meter_id; steam_mass; pressure; condensate_return_mass; batch_id | 校准蒸汽表或核对后的供应商记录。汇总跨边界外供蒸汽；披露冷凝水回流约定 | kg | 每批或计量区间 | 与脱胶批次相同期间 | 所有纳入的湿法生产线 | 每 1 kg 参考流 | 仪表校准、蒸汽平衡和账单核对 |
+| `cp_degumming_electricity_meter` | `silk_waste_degumming_dressing` | 中压电网供电 | 区间电表或分表 | meter_id; voltage; supplier; interval_start; interval_end; opening_kwh; closing_kwh; excluded_load_kwh | 校准电表；扣除有据非路线负荷。汇总路线 kWh；共享实测负荷按披露驱动因子分配 | kWh | 每区间并每月核对 | 与脱胶批次相同期间 | 所有纳入的湿法和精整设备 | 每 1 kg 参考流 | 电表校准、账单和分配工作表 |
+| `cp_spinning_batch_records` | `spun_silk_spinning` | 脱胶纤维、绢纺丝和丝绸废料质量 | 称重单和批次记录 | batch_id; row_id; gross_mass; tare_mass; moisture_or_conditioning_basis; accepted_output_mass; discarded_mass | 经校准衡器关联纺纱和去向记录。按 row_id 和批次求和；扣除皮重；使用 `calc_normalize_reference` 归一化 | kg | 每批 | 有代表性的连续 12 个月，或声明的较短期间全部批次 | 所有纳入的纺纱线 | 每 1 kg 参考流 | 校准、批次谱系、质量放行和废物转移记录 |
+| `cp_spinning_electricity_meter` | `spun_silk_spinning` | 中压电网供电 | 区间电表或分表 | meter_id; voltage; supplier; interval_start; interval_end; opening_kwh; closing_kwh; excluded_load_kwh | 校准电表；扣除有据非路线负荷。汇总路线 kWh；共享实测负荷按披露驱动因子分配 | kWh | 每区间并每月核对 | 与纺纱批次相同期间 | 所有纳入的纺纱设备 | 每 1 kg 参考流 | 电表校准、账单和分配工作表 |
+| `cp_gassing_batch_records` | `spun_silk_gassing` | 纱线投入、纱线产出和捕集丝绸废料 | 称重单和批次记录 | batch_id; row_id; gross_mass; tare_mass; conditioning_basis; accepted_output_mass; captured_waste_mass | 经校准衡器关联烧毛和去向记录。每个 row 单独求和，并使用 `calc_normalize_reference` 归一化 | kg | 每批 | 声明期间全部烧毛批次 | 所有纳入的烧毛线 | 每 1 kg 参考流 | 校准、批次谱系、质量放行和废物转移记录 |
+| `cp_gassing_gas_meter` | `spun_silk_gassing` | 气态天然气 | 燃气表或账单 | meter_id; raw_volume_or_mass; temperature; pressure; conversion_factor; assigned_batch; supplier | 校准仪表或含场址特定换算的供应商记录。用保留的实测状态将原始记录换算为 kg；共享用量按披露驱动因子分配 | kg | 每区间并每月核对 | 与烧毛批次相同期间 | 所有纳入的烧毛燃烧器 | 每 1 kg 参考流 | 仪表校准、燃气账单和换算工作表 |
+| `cp_gassing_electricity_meter` | `spun_silk_gassing` | 中压电网供电 | 区间电表或分表 | meter_id; voltage; supplier; opening_kwh; closing_kwh; excluded_load_kwh | 校准电表；扣除有据非路线负荷。汇总路线 kWh；共享实测负荷按披露驱动因子分配 | kWh | 每区间并每月核对 | 与烧毛批次相同期间 | 烧毛驱动、控制和归属抽风设备 | 每 1 kg 参考流 | 电表校准、账单和分配工作表 |
+| `cp_gassing_air_monitoring` | `spun_silk_gassing` | 一氧化碳和细颗粒物排放 | 烟道或工作区排风监测及运行日志 | sampling_point; pollutant; concentration; gas_flow; duration; abatement_state; batch_id; detection_limit | 在纳入减排设施下游使用经认可或有记录的场址方法。由实测浓度、流量和时长计算排放质量；报告低于检出限的处理 | kg | 有代表性运行监测及实质变更后 | 覆盖声明期间正常、启动和停机状态 | 每个纳入的烧毛排气口 | 每 1 kg 参考流 | 方法、校准、检出限、实验室报告和运行日志 |
+| `cp_gut_batch_records` | `silkworm_gut_forming` | 丝腺、钓线产品、组织废物和废酸浴 | 衡器、浴液和批次记录 | batch_id; row_id; gross_mass; tare_mass; acid_bath_mass_or_volume; density; product_dry_mass; tissue_wet_mass; destination | 校准衡器和批次/去向记录。每个 row 单独求和；保留湿/干基；使用 `calc_normalize_reference` 归一化 | kg | 每批 | 声明生产期间全部批次 | 所有纳入的钓线成形工位 | 每 1 kg 参考流 | 校准、批次谱系、产品质量和废物转移记录 |
+| `cp_gut_water_meter` | `silkworm_gut_forming` | 工艺用水 | 水表或称重加水 | batch_id; water_volume_or_mass; density; reused_water_mass | 校准水表或衡器。仅计新鲜投入；体积仅用记录密度换算 | kg | 每批 | 与钓线批次相同期间 | 所有纳入的浴液和漂洗工位 | 每 1 kg 参考流 | 仪表或衡器校准和浴液单 |
+| `cp_gut_acid_records` | `silkworm_gut_forming` | 乙酸 | 供应商证书和溶液称重领料 | batch_id; solution_mass; certified_acetic_acid_mass_fraction; returned_solution_mass | 称重领料并与供应商浓度核对。应用 `calc_acetic_acid_active_mass`；不得与工艺用水合并 | kg 活性乙酸 | 每批及每供应商批号 | 与钓线批次相同期间 | 所有纳入的酸浴 | 每 1 kg 参考流 | 衡器校准、分析证书和批次配方 |
 
 ### 计算规则
 

@@ -37,11 +37,11 @@ The foreground boundary starts with receipt of the declared silver-bearing feed 
 | How much | 1 kg net saleable product at the factory gate |
 | How well | Meets the declared physical form, silver purity or grade, dimensions or particle-size specification, and gold/platinum plating specification where applicable |
 | How long or cycle | One production lot; no use-stage duration is assigned |
-| reference_flow_link | `silver_product_reference` |
+| reference_flow_link | `declared_gate_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net saleable product |
+| Reference amount | 1 |
 | Reference product flow | silver `7db0c01b-7605-4e92-90a1-c4bc6dd8e157` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ The foreground boundary starts with receipt of the declared silver-bearing feed 
 | Required qualifiers | product form; silver mass fraction and analytical basis; alloying constituents; plated or unplated state; gold or platinum coating identity and coating mass fraction when plated; dimensions or particle-size distribution; powder moisture and surface-treatment state; production route; recycled-feed share and accounting method; facility geography; technology; reporting period; factory-gate condition |
 
 When constructing a foreground data package, every required qualifier shall be declared in metadata, process notes, the reference-flow comment, the product description, or an equivalent field. The generic Tiangong flow identity does not replace those qualifiers.
+
+Product and gate — `silver_product_reference`
+
+Quantity basis — 1 kg net saleable product
 
 ## 4. Measurement and Unit Rules
 
@@ -92,6 +96,7 @@ When constructing a foreground data package, every required qualifier shall be d
 | `semi_manufacturing` | Silver forming | conditional | Include for rolling, extrusion, drawing, or other declared semi-manufacturing. | Foreground shape conversion | kg saleable semi-manufactured silver |
 | `powder_manufacturing` | Silver powder manufacture | conditional | Include for gas-atomization or wet-chemical powder production; declare one actual technology. | Foreground powder conversion | kg saleable silver powder |
 | `precious_metal_plating` | Gold or platinum plating of silver | conditional | Include only when the saleable silver product is gold-plated or platinum-plated. | Foreground surface treatment | kg saleable plated silver |
+| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Silver-bearing feed refining (`silver_refining`)
 
@@ -103,13 +108,15 @@ When constructing a foreground data package, every required qualifier shall be d
 
 Record only assayed doré that crosses the refinery gate; include when the doré route applies.
 
+Source basis — per kg refined silver output.
+
 - Selected flow: Silver-bearing doré alloy
 - Flow property / unit: Mass / kg
 - Amount rule: measured received mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg refined silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -118,13 +125,15 @@ Record only assayed doré that crosses the refinery gate; include when the doré
 
 Record assayed silver scrap accepted as refinery feed; include only for the secondary route.
 
+Source basis — per kg refined silver output.
+
 - Selected flow: Silver scrap for recycling
 - Flow property / unit: Mass / kg
 - Amount rule: measured received mass by lot, with silver assay recorded separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg refined silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -133,13 +142,15 @@ Record assayed silver scrap accepted as refinery feed; include only for the seco
 
 Record alternating current metered to refining, electrolysis, pumps, extraction, and abatement.
 
+Source basis — per kg refined silver output.
+
 - Selected flow: Alternating current
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered consumption, or allocated facility meter consumption when documented
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg refined silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -148,13 +159,15 @@ Record alternating current metered to refining, electrolysis, pumps, extraction,
 
 Include only gaseous natural gas combusted in refining furnaces or dryers.
 
+Source basis — per kg refined silver output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered volume at documented reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refined silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -163,13 +176,15 @@ Include only gaseous natural gas combusted in refining furnaces or dryers.
 
 Include industrial oxygen supplied to oxidation, cupellation, or oxy-fuel equipment.
 
+Source basis — per kg refined silver output.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume / m3
 - Amount rule: metered or supplier-recorded volume at documented reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refined silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -178,13 +193,15 @@ Include industrial oxygen supplied to oxidation, cupellation, or oxy-fuel equipm
 
 Record make-up water supplied to electrolysis, washing, leaching, and wet abatement without netting wastewater.
 
+Source basis — per kg refined silver output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up water mass or volume converted with documented density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg refined silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -193,13 +210,15 @@ Record make-up water supplied to electrolysis, washing, leaching, and wet abatem
 
 Include as-supplied nitric acid only when the declared leaching or dissolution route uses it; record concentration.
 
+Source basis — per kg refined silver output.
+
 - Selected flow: Nitric acid
 - Flow property / unit: Mass / kg
 - Amount rule: measured as-supplied mass and active-acid concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refined silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -208,13 +227,15 @@ Include as-supplied nitric acid only when the declared leaching or dissolution r
 
 Include sodium hydroxide used for treatment, neutralization, or alkaline scrubbing; record solution concentration.
 
+Source basis — per kg refined silver output.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: measured as-supplied mass and concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refined silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -231,13 +252,15 @@ Include sodium hydroxide used for treatment, neutralization, or alkaline scrubbi
 
 Record net refined silver leaving this process for sale or downstream foreground conversion.
 
+Source basis — per kg refined silver output.
+
 - Selected flow: silver `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry saleable or transferred mass after deducting internal returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg refined silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -248,13 +271,15 @@ Record net refined silver leaving this process for sale or downstream foreground
 
 Record slag leaving refining after internal precious-metal recovery; disclose assay and destination.
 
+Source basis — per kg refined silver output.
+
 - Selected flow: slag `d7184b4f-1fa2-4f86-b004-3b1e9752f060`
 - Flow property / unit: Mass / kg
 - Amount rule: measured outbound mass after internal recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refined silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -263,13 +288,15 @@ Record slag leaving refining after internal precious-metal recovery; disclose as
 
 Record wastewater transferred to on-site or external treatment; disclose dissolved metals and destination.
 
+Source basis — per kg refined silver output.
+
 - Selected flow: Wastewater `d2d44ce1-c0f4-461d-9413-f4b33e0d200f`
 - Flow property / unit: Mass / kg
 - Amount rule: measured discharged mass or volume converted with documented density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg refined silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -280,13 +307,15 @@ Record wastewater transferred to on-site or external treatment; disclose dissolv
 
 Report direct fossil carbon dioxide from on-site fuel or carbon-bearing reductant use; exclude upstream electricity emissions.
 
+Calculation — calculate from measured fossil carbon oxidation using `calc_fossil_co2`. Source basis — per kg refined silver output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
-- Amount rule: calculate from measured fossil carbon oxidation using `calc_fossil_co2`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg refined silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refining_records`
 - Sources:
@@ -295,13 +324,15 @@ Report direct fossil carbon dioxide from on-site fuel or carbon-bearing reductan
 
 Record post-abatement particulate matter emitted directly to air with particle size unspecified.
 
+Source basis — per kg refined silver output.
+
 - Selected flow: Particulate matter, particle size unspecified `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or calculated from monitored concentration and dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg refined silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refining_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -310,13 +341,15 @@ Record post-abatement particulate matter emitted directly to air with particle s
 
 Record post-abatement nitrogen oxides emitted directly to air on the facility reporting basis.
 
+Source basis — per kg refined silver output.
+
 - Selected flow: Nitrogen oxides `f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625`
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or calculated from monitored concentration and dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg refined silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refining_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -331,13 +364,15 @@ Record post-abatement nitrogen oxides emitted directly to air on the facility re
 
 Record silver transferred or purchased for melting, preserving upstream dataset linkage.
 
+Source basis — per kg cast silver output.
+
 - Selected flow: silver `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cast silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -352,13 +387,15 @@ Record silver transferred or purchased for melting, preserving upstream dataset 
 
 Record silver billet, bar, grain, or other declared feed entering rolling, extrusion, or drawing.
 
+Source basis — per kg saleable semi-manufactured silver.
+
 - Selected flow: silver `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg saleable semi-manufactured silver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -367,13 +404,15 @@ Record silver billet, bar, grain, or other declared feed entering rolling, extru
 
 Record alternating current used by forming, annealing, finishing, extraction, and ancillary equipment.
 
+Source basis — per kg saleable semi-manufactured silver.
+
 - Selected flow: Alternating current
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered or documented allocated meter consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg saleable semi-manufactured silver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -382,13 +421,15 @@ Record alternating current used by forming, annealing, finishing, extraction, an
 
 Include purchased lubricating oil that is consumed or leaves with waste; record grade and recirculation.
 
+Source basis — per kg saleable semi-manufactured silver.
+
 - Selected flow: Lubricating oil
 - Flow property / unit: Mass / kg
 - Amount rule: inventory balance of make-up oil
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg saleable semi-manufactured silver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_records`
 - Sources:
@@ -405,13 +446,15 @@ Include purchased lubricating oil that is consumed or leaves with waste; record 
 
 Record one declared saleable sheet, strip, foil, rod, wire, or other semi-manufactured form.
 
+Source basis — per kg saleable semi-manufactured silver.
+
 - Selected flow: silver `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - Flow property / unit: Mass / kg
 - Amount rule: measured net conforming product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg saleable semi-manufactured silver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -422,13 +465,15 @@ Record one declared saleable sheet, strip, foil, rod, wire, or other semi-manufa
 
 Record solid offcuts, trimmings, or rejected formed silver leaving the process; internal returns remain in the mass balance without double counting.
 
+Source basis — per kg saleable semi-manufactured silver.
+
 - Selected flow: Silver-bearing process scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured outbound mass after internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg saleable semi-manufactured silver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_records`
 - Sources:
@@ -445,13 +490,15 @@ Record solid offcuts, trimmings, or rejected formed silver leaving the process; 
 
 Record silver metal entering the declared powder technology.
 
+Source basis — per kg saleable silver powder.
+
 - Selected flow: silver `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg saleable silver powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -460,13 +507,15 @@ Record silver metal entering the declared powder technology.
 
 Record alternating current used by atomization or wet processing, drying, classification, ventilation, and abatement.
 
+Source basis — per kg saleable silver powder.
+
 - Selected flow: Alternating current
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered or documented allocated meter consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg saleable silver powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -475,13 +524,15 @@ Record alternating current used by atomization or wet processing, drying, classi
 
 Include gaseous nitrogen only when the declared atomization or inerting technology consumes it.
 
+Source basis — per kg saleable silver powder.
+
 - Selected flow: Gaseous nitrogen
 - Flow property / unit: Volume / m3
 - Amount rule: metered or supplier-recorded volume at documented reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg saleable silver powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_records`
 - Sources:
@@ -490,13 +541,15 @@ Include gaseous nitrogen only when the declared atomization or inerting technolo
 
 Include make-up water only when the declared wet-chemical powder route uses it.
 
+Source basis — per kg saleable silver powder.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up water mass or volume converted with documented density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg saleable silver powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -505,13 +558,15 @@ Include make-up water only when the declared wet-chemical powder route uses it.
 
 Include as-supplied nitric acid only when the declared dissolution or precipitation route uses it; record concentration.
 
+Source basis — per kg saleable silver powder.
+
 - Selected flow: Nitric acid
 - Flow property / unit: Mass / kg
 - Amount rule: measured as-supplied mass and active-acid concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg saleable silver powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -528,13 +583,15 @@ Include as-supplied nitric acid only when the declared dissolution or precipitat
 
 Record net saleable silver powder and declare particle-size distribution, moisture, purity, and surface treatment.
 
+Source basis — per kg saleable silver powder.
+
 - Selected flow: silver `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - Flow property / unit: Mass / kg
 - Amount rule: measured net conforming powder mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg saleable silver powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_records`
 - Sources: un-cpc-3-0-structure-2025
@@ -545,13 +602,15 @@ Record net saleable silver powder and declare particle-size distribution, moistu
 
 Include wastewater only for a wet route; disclose dissolved silver, treatment, and destination.
 
+Source basis — per kg saleable silver powder.
+
 - Selected flow: Wastewater `d2d44ce1-c0f4-461d-9413-f4b33e0d200f`
 - Flow property / unit: Mass / kg
 - Amount rule: measured discharged mass or volume converted with documented density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg saleable silver powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -562,13 +621,15 @@ Include wastewater only for a wet route; disclose dissolved silver, treatment, a
 
 Include post-abatement nitrogen oxides only when nitric-acid processing generates a direct air emission.
 
+Source basis — per kg saleable silver powder.
+
 - Selected flow: Nitrogen oxides `f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625`
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or calculated from monitored concentration and dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg saleable silver powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_powder_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -583,13 +644,15 @@ Include post-abatement nitrogen oxides only when nitric-acid processing generate
 
 Record the cleaned silver substrate entering the plating line.
 
+Source basis — per kg saleable plated silver.
+
 - Selected flow: silver `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - Flow property / unit: Mass / kg
 - Amount rule: measured substrate mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg saleable plated silver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plating_records`
 - Sources: eu-jrc-stm-bref-2006
@@ -598,13 +661,15 @@ Record the cleaned silver substrate entering the plating line.
 
 Include only for gold plating; quantify the net gold entering the product plus measured gold losses from all supplied gold-bearing materials.
 
+Source basis — per kg saleable gold-plated silver.
+
 - Selected flow: Gold `4ceb691b-15cf-4775-b55e-06a0370973a7`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated gold mass balance from bath replenishment, inventory change, recovered gold, waste, and coating assay
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg saleable gold-plated silver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_plating_records`
 - Sources: eu-jrc-stm-bref-2006
@@ -613,13 +678,15 @@ Include only for gold plating; quantify the net gold entering the product plus m
 
 Include only for platinum plating; quantify the net platinum entering the product plus measured platinum losses from all supplied platinum-bearing materials.
 
+Source basis — per kg saleable platinum-plated silver.
+
 - Selected flow: Platinum
 - Flow property / unit: Mass / kg
 - Amount rule: calculated platinum mass balance from bath replenishment, inventory change, recovered platinum, waste, and coating assay
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg saleable platinum-plated silver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_plating_records`
 - Sources: eu-jrc-stm-bref-2006
@@ -628,13 +695,15 @@ Include only for platinum plating; quantify the net platinum entering the produc
 
 Record alternating current used by electrochemical treatment, pumps, heating, drying, ventilation, and abatement.
 
+Source basis — per kg saleable plated silver.
+
 - Selected flow: Alternating current
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered or documented allocated meter consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg saleable plated silver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plating_records`
 - Sources: eu-jrc-stm-bref-2006
@@ -643,13 +712,15 @@ Record alternating current used by electrochemical treatment, pumps, heating, dr
 
 Record make-up water supplied to pretreatment, baths, rinsing, and abatement without netting wastewater.
 
+Source basis — per kg saleable plated silver.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up water mass or volume converted with documented density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg saleable plated silver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plating_records`
 - Sources: eu-jrc-stm-bref-2006
@@ -658,13 +729,15 @@ Record make-up water supplied to pretreatment, baths, rinsing, and abatement wit
 
 Include sodium hydroxide used in cleaning, pH control, or wastewater and exhaust treatment; record concentration.
 
+Source basis — per kg saleable plated silver.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: measured as-supplied mass and concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg saleable plated silver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plating_records`
 - Sources: eu-jrc-stm-bref-2006
@@ -681,13 +754,15 @@ Include sodium hydroxide used in cleaning, pH control, or wastewater and exhaust
 
 Record net saleable gold-plated or platinum-plated silver and declare exactly one coating metal and specification.
 
+Source basis — per kg saleable plated silver.
+
 - Selected flow: silver `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - Flow property / unit: Mass / kg
 - Amount rule: measured total product mass with substrate and coating masses reported separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg saleable plated silver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plating_records`
 - Sources: un-cpc-3-0-structure-2025; eu-jrc-stm-bref-2006
@@ -698,13 +773,15 @@ Record net saleable gold-plated or platinum-plated silver and declare exactly on
 
 Record wastewater transferred to treatment; disclose gold, platinum, silver, cyanide where relevant, and destination.
 
+Source basis — per kg saleable plated silver.
+
 - Selected flow: Wastewater `d2d44ce1-c0f4-461d-9413-f4b33e0d200f`
 - Flow property / unit: Mass / kg
 - Amount rule: measured discharged mass or volume converted with documented density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg saleable plated silver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plating_records`
 - Sources: eu-jrc-stm-bref-2006
@@ -721,13 +798,15 @@ Record wastewater transferred to treatment; disclose gold, platinum, silver, cya
 
 Record alternating current used by melting, holding, casting, extraction, and abatement equipment.
 
+Source basis — per kg cast silver output.
+
 - Selected flow: Alternating current
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered or documented allocated meter consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cast silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -736,13 +815,15 @@ Record alternating current used by melting, holding, casting, extraction, and ab
 
 Include only gaseous natural gas combusted in melting or holding furnaces.
 
+Source basis — per kg cast silver output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered volume at documented reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg cast silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -751,13 +832,15 @@ Include only gaseous natural gas combusted in melting or holding furnaces.
 
 Include industrial oxygen only for an oxy-fuel or oxidation step in the declared casting route.
 
+Source basis — per kg cast silver output.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume / m3
 - Amount rule: metered or supplier-recorded volume at documented reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg cast silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -774,13 +857,15 @@ Include industrial oxygen only for an oxy-fuel or oxidation step in the declared
 
 Record net silver grain, ingot, bar, or billet; declare exactly one output form in the dataset.
 
+Source basis — per kg cast silver output.
+
 - Selected flow: silver `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - Flow property / unit: Mass / kg
 - Amount rule: measured net cast product mass after internal returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cast silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -791,13 +876,15 @@ Record net silver grain, ingot, bar, or billet; declare exactly one output form 
 
 Record slag or dross leaving casting after internal silver recovery; disclose assay and destination.
 
+Source basis — per kg cast silver output.
+
 - Selected flow: slag `d7184b4f-1fa2-4f86-b004-3b1e9752f060`
 - Flow property / unit: Mass / kg
 - Amount rule: measured outbound mass after internal recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg cast silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_records`
 - Sources: eu-jrc-nfm-bref-2017
@@ -808,13 +895,15 @@ Record slag or dross leaving casting after internal silver recovery; disclose as
 
 Report direct fossil carbon dioxide from on-site casting fuel; exclude upstream electricity emissions.
 
+Calculation — calculate from measured fossil carbon oxidation using `calc_fossil_co2`. Source basis — per kg cast silver output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
-- Amount rule: calculate from measured fossil carbon oxidation using `calc_fossil_co2`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cast silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_casting_records`
 - Sources:
@@ -823,16 +912,56 @@ Report direct fossil carbon dioxide from on-site casting fuel; exclude upstream 
 
 Record post-abatement particulate matter emitted directly to air with particle size unspecified.
 
+Source basis — per kg cast silver output.
+
 - Selected flow: Particulate matter, particle size unspecified `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or calculated from monitored concentration and dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cast silver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_casting_records`
 - Sources: eu-jrc-nfm-bref-2017
+
+### Process: Net output at the declared gate (`gate_accounting`)
+
+This is a reporting identity. It adds no operation, loss or resource use.
+
+#### Inputs
+
+##### Product flows
+
+###### Transfer from the last included stage (`declared_gate_transfer`)
+
+Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
+
+- Selected flow: Product released by the selected route as defined in Section 3
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Not applicable (`not_applicable`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
+
+#### Outputs
+
+##### Product flows
+
+###### Declared reference output (`declared_gate_output`)
+
+Report the same product once, retaining its route-specific flow identity, state and qualifiers.
+
+- Selected flow: Product released by the selected route as defined in Section 3
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Not applicable (`not_applicable`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -845,15 +974,17 @@ Record post-abatement particulate matter emitted directly to air with particle s
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_refining_records` | `silver_refining` | all refining exchanges | meter, weighbridge, assay, batch, invoice, and stack records | lot id; feed mass and assay; utilities; reagents; product; residues; wastewater; stack data | reconcile batches to calibrated meters and assays | native units per kg refined silver | each lot or shift, monthly aggregation | 12 representative months or full shorter campaign | refinery and its abatement | sum valid records, subtract internal returns, divide by net output | calibration, assay, coverage, missing-data log, mass balance |
-| `cp_casting_records` | `melting_casting` | all casting exchanges | batch, meter, scale, fuel, and stack records | heat id; charge; utilities; product; slag; carbon; stack data | reconcile heat sheets to meters and scales | native units per kg cast silver | each heat, monthly aggregation | 12 representative months or full shorter campaign | melting, casting, extraction, and abatement | sum valid heats divided by net cast output | calibration, heat reconciliation, assay, monitoring QA |
-| `cp_forming_records` | `semi_manufacturing` | forming exchanges | order, meter, scale, and inventory records | order; form; input; output; scrap; electricity; lubricant stocks | reconcile orders and inventories | kg and kWh per kg product | each order, monthly aggregation | 12 representative months or full shorter campaign | declared forming and ancillary equipment | production-weighted sum divided by net output | calibration, stock reconciliation, reject log |
-| `cp_powder_records` | `powder_manufacturing` | powder exchanges | batch, meter, scale, laboratory, and stack records | technology; feed; utilities; reagents; powder; particle size; moisture; wastewater; stack data | reconcile batches, meters, scales, laboratory and abatement records | native units per kg powder | each batch, monthly aggregation | 12 representative months or full shorter campaign | declared powder technology and abatement | keep atomization and wet routes separate unless disclosed production weighting is used | calibration, assay, particle-size and moisture methods, mass balance |
-| `cp_plating_records` | `precious_metal_plating` | plating exchanges | order, bath, meter, scale, assay, and wastewater records | order; coating metal; substrate; bath additions and inventory; recovery; coating assay; utilities; product; wastewater | reconcile order and bath metal balances to coating assay | native units per kg plated silver | each order and bath addition, monthly aggregation | 12 representative months or full shorter campaign | pretreatment through treatment | calculate deposited and lost coating metal separately, divide by net output | calibration, bath reconciliation, coating assay, wastewater analysis |
+| `cp_refining_records` | `silver_refining` | all refining exchanges | meter, weighbridge, assay, batch, invoice, and stack records | lot id; feed mass and assay; utilities; reagents; product; residues; wastewater; stack data | reconcile batches to calibrated meters and assays. sum valid records, subtract internal returns, divide by net output | native units per kg refined silver | each lot or shift, monthly aggregation | 12 representative months or full shorter campaign | refinery and its abatement | per 1 kg reference flow | calibration, assay, coverage, missing-data log, mass balance |
+| `cp_casting_records` | `melting_casting` | all casting exchanges | batch, meter, scale, fuel, and stack records | heat id; charge; utilities; product; slag; carbon; stack data | reconcile heat sheets to meters and scales. sum valid heats divided by net cast output | native units per kg cast silver | each heat, monthly aggregation | 12 representative months or full shorter campaign | melting, casting, extraction, and abatement | per 1 kg reference flow | calibration, heat reconciliation, assay, monitoring QA |
+| `cp_forming_records` | `semi_manufacturing` | forming exchanges | order, meter, scale, and inventory records | order; form; input; output; scrap; electricity; lubricant stocks | reconcile orders and inventories. production-weighted sum divided by net output | kg and kWh per kg product | each order, monthly aggregation | 12 representative months or full shorter campaign | declared forming and ancillary equipment | per 1 kg reference flow | calibration, stock reconciliation, reject log |
+| `cp_powder_records` | `powder_manufacturing` | powder exchanges | batch, meter, scale, laboratory, and stack records | technology; feed; utilities; reagents; powder; particle size; moisture; wastewater; stack data | reconcile batches, meters, scales, laboratory and abatement records. keep atomization and wet routes separate unless disclosed production weighting is used | native units per kg powder | each batch, monthly aggregation | 12 representative months or full shorter campaign | declared powder technology and abatement | per 1 kg reference flow | calibration, assay, particle-size and moisture methods, mass balance |
+| `cp_plating_records` | `precious_metal_plating` | plating exchanges | order, bath, meter, scale, assay, and wastewater records | order; coating metal; substrate; bath additions and inventory; recovery; coating assay; utilities; product; wastewater | reconcile order and bath metal balances to coating assay. calculate deposited and lost coating metal separately, divide by net output | native units per kg plated silver | each order and bath addition, monthly aggregation | 12 representative months or full shorter campaign | pretreatment through treatment | per 1 kg reference flow | calibration, bath reconciliation, coating assay, wastewater analysis |
 
 ### Calculation Rules
 

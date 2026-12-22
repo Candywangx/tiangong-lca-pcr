@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂大门处 1 kg 验收合格成品净质量 |
 | How well | 满足所声明的光学功能、架构、适用时的波长或光谱范围、性能等级、尺寸配置、适用时的安全等级及验收测试准则 |
 | How long or cycle | 一次工厂大门交付；不主张使用寿命等效性 |
-| reference_flow_link | 下列参考产品流为所选路线生产的验收合格产品净质量 |
+| reference_flow_link | `declared_gate_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 未另列明的液晶装置，激光器，激光二极管除外，未另列明的其他光学器械和仪器 `e2494992-0c4a-4d0f-9ef2-34c4eeedce96` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 所选路线；产品子型与预期光学功能；适用时的激光架构与增益介质或液晶技术；适用时的波长或光谱范围；性能等级与验收准则；随附部件与附件；产品净质量基准；是否包含包装；制造地理位置；技术时期；工厂大门状态 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　下列参考产品流为所选路线生产的验收合格产品净质量
 
 ## 4. 计量与单位规则
 
@@ -88,6 +90,7 @@ sync_with: pcr.en-US.md
 | `lcd_device_manufacturing` | 液晶装置制造 | `conditional` | 仅当参考产品是 CPC 48315 范围内液晶装置时纳入 | 前景面板/装置制造、清洗、装配、测试、返工及废品处理 | 1 kg 验收合格液晶装置成品 |
 | `non_diode_laser_manufacturing` | 非二极管激光器制造 | `conditional` | 仅当参考产品是非激光二极管的激光器时纳入 | 前景激光头/系统装配、对准、冷却集成、测试、返工及废品处理 | 1 kg 验收合格非二极管激光器成品 |
 | `other_optical_instrument_manufacturing` | 其他光学仪器制造 | `conditional` | 仅当参考产品是未另列明的其他光学器械或仪器时纳入 | 前景光学部件制备、电子集成、装配、对准、测试、返工及废品处理 | 1 kg 验收合格其他光学仪器成品 |
+| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 合规前景数据包在过程图中恰好只有一个适用过程。
 
@@ -106,7 +109,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发给该路线的来料实测质量，扣除已退回未使用玻璃片
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lcd_inputs`
@@ -121,7 +124,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用实测质量减去有记录的可回收退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lcd_inputs`
@@ -136,7 +139,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发给层压工序的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lcd_inputs`
@@ -151,7 +154,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发给该路线的氢氧化钠产品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lcd_inputs`
@@ -166,7 +169,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属该路线的电表读数换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lcd_inputs`
@@ -181,7 +184,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测供应工艺用水质量，或依据 `water_mass_conversion` 换算体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lcd_inputs`
@@ -196,7 +199,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按所声明参考状态计量交付体积；不存在时记录不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lcd_inputs`
@@ -221,7 +224,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归一化前实测验收合格产品净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：归一化为 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lcd_outputs`
@@ -238,7 +241,7 @@ sync_with: pcr.en-US.md
 - 数量规则：移交回收、处理或处置的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lcd_outputs`
@@ -253,7 +256,7 @@ sync_with: pcr.en-US.md
 - 数量规则：移交回收、处理或处置的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lcd_outputs`
@@ -268,7 +271,7 @@ sync_with: pcr.en-US.md
 - 数量规则：排至下一处理边界的实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lcd_outputs`
@@ -293,7 +296,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发给合格及淘汰激光头的来料晶体实测质量；架构不采用 Nd:YAG 时记录不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_laser_inputs`
@@ -308,7 +311,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测供应的二氧化碳产品质量；架构不采用二氧化碳时记录不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_laser_inputs`
@@ -323,7 +326,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发给该路线的来料光学玻璃实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_laser_inputs`
@@ -338,7 +341,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属该路线的电表读数换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_laser_inputs`
@@ -353,7 +356,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测补水与一次通过工艺用水质量，或依据 `water_mass_conversion` 换算体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_laser_inputs`
@@ -378,7 +381,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归一化前实测验收合格产品净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：归一化为 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_laser_outputs`
@@ -395,7 +398,7 @@ sync_with: pcr.en-US.md
 - 数量规则：移交回收、处理或处置的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_laser_outputs`
@@ -410,7 +413,7 @@ sync_with: pcr.en-US.md
 - 数量规则：排至下一处理边界的实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_laser_outputs`
@@ -435,7 +438,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发给该路线的来料光学玻璃实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_inputs`
@@ -450,7 +453,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入合格和淘汰组件的来料线路板实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_inputs`
@@ -465,7 +468,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属该路线的电表读数换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_inputs`
@@ -480,7 +483,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测工艺用水质量，或依据 `water_mass_conversion` 换算体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_inputs`
@@ -505,7 +508,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归一化前实测验收合格产品净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：归一化为 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_outputs`
@@ -522,7 +525,7 @@ sync_with: pcr.en-US.md
 - 数量规则：移交回收、处理或处置的湿重实测质量，同时报告干固体分数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_outputs`
@@ -537,7 +540,7 @@ sync_with: pcr.en-US.md
 - 数量规则：排至下一处理边界的实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_outputs`
@@ -546,6 +549,44 @@ sync_with: pcr.en-US.md
 ##### 基本流
 
 抛光、镀膜、清洗、燃烧或测试产生的每种实测直接排放均须建立独立基本流卡片。不得把上游电力排放作为前景输出。
+
+### 过程：申报门净产量核算（`gate_accounting`）
+
+这里只核对申报量，不新增实际工序、损耗或资源消耗。
+
+#### 输入
+
+##### 产品流
+
+###### 由最后一个纳入工序转入（`declared_gate_transfer`）
+
+仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
+
+- 选定流：未另列明的液晶装置，激光器，激光二极管除外，未另列明的其他光学器械和仪器 `e2494992-0c4a-4d0f-9ef2-34c4eeedce96`
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
+
+#### 输出
+
+##### 产品流
+
+###### 申报参考输出（`declared_gate_output`）
+
+同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
+
+- 选定流：未另列明的液晶装置，激光器，激光二极管除外，未另列明的其他光学器械和仪器 `e2494992-0c4a-4d0f-9ef2-34c4eeedce96`
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 
@@ -558,16 +599,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_lcd_inputs` | `lcd_device_manufacturing` | each listed atomic product input | purchase, issue, return, meter, and batch records | row_id; supplier flow identity; quantity; unit; concentration or reference conditions; issue and return quantity; meter boundary; batch_id; timestamp | 将采购和仓储记录与路线计量及生产领料进行核对 | row unit | 每批次或连续计量，并按月核对 | 有代表性的连续 12 个月；较短生产期覆盖全部批次 | 为所选 LCD 路线服务的全部场址作业 | 每行净领用量求和后除以验收合格产品净质量 | 发票；领退料记录；仪表校准；批次谱系；核对记录 |
-| `cp_lcd_outputs` | `lcd_device_manufacturing` | accepted product and each listed waste output | scale, acceptance, reject, discharge, and waste-transfer records | row_id; quantity; unit; batch_id; acceptance status; contamination; destination; discharge meter; timestamp | 将成品衡器记录与废品日志、排水表和废物联单核对 | kg or m3 | 每批或每次移交，并按月核对 | 与 `cp_lcd_inputs` 相同 | 相同前景场址和路线 | 每项输出按行求和后除以验收合格产品净质量 | 经校准衡器；验收记录；废物联单；排水表记录；质量平衡核对 |
-| `cp_laser_inputs` | `non_diode_laser_manufacturing` | each listed atomic product input | purchase, issue, gas, water, electricity, and test records | row_id; architecture; material or gas identity; quantity; unit; gas conditions; meter boundary; serial_or_batch_id; timestamp | 将部件领用和公用工程计量与所声明激光架构及合格序列号核对 | row unit | 每台构建或连续计量，并按月核对 | 有代表性的连续 12 个月；较短生产期覆盖全部构建 | 为所选激光器路线服务的全部场址作业 | 每行路线归属量求和后除以验收合格产品净质量 | 供应商记录；领料记录；仪表校准；架构物料清单；序列号谱系 |
-| `cp_laser_outputs` | `non_diode_laser_manufacturing` | accepted product and each listed waste output | scale, acceptance-test, reject, discharge, and waste-transfer records | row_id; quantity; unit; architecture; serial_or_batch_id; acceptance status; destination; timestamp | 将成品衡器记录与测试日志、废品记录、废水表和废物联单核对 | kg or m3 | 每台构建、测试或移交，并按月核对 | 与 `cp_laser_inputs` 相同 | 相同前景场址和路线 | 每项输出按行求和后除以验收合格产品净质量 | 经校准衡器；测试记录；废品记录；废物联单；排水表记录 |
-| `cp_optical_inputs` | `other_optical_instrument_manufacturing` | each listed atomic product input | purchase, issue, water, electricity, and production records | row_id; component state; quantity; unit; meter boundary; instrument_id_or_batch; timestamp | 将物料清单领用和路线计量与合格仪器构建核对 | row unit | 每台构建或连续计量，并按月核对 | 有代表性的连续 12 个月；较短生产期覆盖全部构建 | 为所选光学仪器路线服务的全部场址作业 | 每行路线归属量求和后除以验收合格产品净质量 | 供应商记录；领料记录；物料清单；仪表校准；构建谱系 |
-| `cp_optical_outputs` | `other_optical_instrument_manufacturing` | accepted product and each listed waste output | scale, acceptance-test, sludge, discharge, and waste-transfer records | row_id; quantity; unit; instrument_id_or_batch; acceptance status; sludge solids fraction; destination; timestamp | 将成品衡器记录与测试日志、污泥记录、排水表和废物联单核对 | kg or m3 | 每台构建或每次移交，并按月核对 | 与 `cp_optical_inputs` 相同 | 相同前景场址和路线 | 每项输出按行求和后除以验收合格产品净质量 | 经校准衡器；验收记录；污泥取样；废物联单；排水表记录 |
+| `cp_lcd_inputs` | `lcd_device_manufacturing` | each listed atomic product input | purchase, issue, return, meter, and batch records | row_id; supplier flow identity; quantity; unit; concentration or reference conditions; issue and return quantity; meter boundary; batch_id; timestamp | 将采购和仓储记录与路线计量及生产领料进行核对。每行净领用量求和后除以验收合格产品净质量 | row unit | 每批次或连续计量，并按月核对 | 有代表性的连续 12 个月；较短生产期覆盖全部批次 | 为所选 LCD 路线服务的全部场址作业 | 每 1 kg 参考流 | 发票；领退料记录；仪表校准；批次谱系；核对记录 |
+| `cp_lcd_outputs` | `lcd_device_manufacturing` | accepted product and each listed waste output | scale, acceptance, reject, discharge, and waste-transfer records | row_id; quantity; unit; batch_id; acceptance status; contamination; destination; discharge meter; timestamp | 将成品衡器记录与废品日志、排水表和废物联单核对。每项输出按行求和后除以验收合格产品净质量 | kg or m3 | 每批或每次移交，并按月核对 | 与 `cp_lcd_inputs` 相同 | 相同前景场址和路线 | 每 1 kg 参考流 | 经校准衡器；验收记录；废物联单；排水表记录；质量平衡核对 |
+| `cp_laser_inputs` | `non_diode_laser_manufacturing` | each listed atomic product input | purchase, issue, gas, water, electricity, and test records | row_id; architecture; material or gas identity; quantity; unit; gas conditions; meter boundary; serial_or_batch_id; timestamp | 将部件领用和公用工程计量与所声明激光架构及合格序列号核对。每行路线归属量求和后除以验收合格产品净质量 | row unit | 每台构建或连续计量，并按月核对 | 有代表性的连续 12 个月；较短生产期覆盖全部构建 | 为所选激光器路线服务的全部场址作业 | 每 1 kg 参考流 | 供应商记录；领料记录；仪表校准；架构物料清单；序列号谱系 |
+| `cp_laser_outputs` | `non_diode_laser_manufacturing` | accepted product and each listed waste output | scale, acceptance-test, reject, discharge, and waste-transfer records | row_id; quantity; unit; architecture; serial_or_batch_id; acceptance status; destination; timestamp | 将成品衡器记录与测试日志、废品记录、废水表和废物联单核对。每项输出按行求和后除以验收合格产品净质量 | kg or m3 | 每台构建、测试或移交，并按月核对 | 与 `cp_laser_inputs` 相同 | 相同前景场址和路线 | 每 1 kg 参考流 | 经校准衡器；测试记录；废品记录；废物联单；排水表记录 |
+| `cp_optical_inputs` | `other_optical_instrument_manufacturing` | each listed atomic product input | purchase, issue, water, electricity, and production records | row_id; component state; quantity; unit; meter boundary; instrument_id_or_batch; timestamp | 将物料清单领用和路线计量与合格仪器构建核对。每行路线归属量求和后除以验收合格产品净质量 | row unit | 每台构建或连续计量，并按月核对 | 有代表性的连续 12 个月；较短生产期覆盖全部构建 | 为所选光学仪器路线服务的全部场址作业 | 每 1 kg 参考流 | 供应商记录；领料记录；物料清单；仪表校准；构建谱系 |
+| `cp_optical_outputs` | `other_optical_instrument_manufacturing` | accepted product and each listed waste output | scale, acceptance-test, sludge, discharge, and waste-transfer records | row_id; quantity; unit; instrument_id_or_batch; acceptance status; sludge solids fraction; destination; timestamp | 将成品衡器记录与测试日志、污泥记录、排水表和废物联单核对。每项输出按行求和后除以验收合格产品净质量 | kg or m3 | 每台构建或每次移交，并按月核对 | 与 `cp_optical_inputs` 相同 | 相同前景场址和路线 | 每 1 kg 参考流 | 经校准衡器；验收记录；污泥取样；废物联单；排水表记录 |
 
 ### 计算规则
 

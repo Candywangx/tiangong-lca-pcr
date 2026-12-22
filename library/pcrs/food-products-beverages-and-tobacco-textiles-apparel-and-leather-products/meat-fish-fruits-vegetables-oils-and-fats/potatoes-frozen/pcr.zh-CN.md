@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 产品净重，不含包装 |
 | How well | 在生产设施达到可发运状态；申报冷冻状态、切制形式、带皮状态及未烹制、水煮或蒸制路线；排除制泥、油炸、切片制脆片、油脂预煮和配方加工的马铃薯产品 |
 | How long or cycle | 一个生产批次，直至申报的工厂冻藏期结束 |
-| reference_flow_link | rf_frozen_potatoes_at_plant |
+| reference_flow_link | `declared_gate_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净重冷冻马铃薯产品 |
+| 参考数量 | 1 |
 | 参考产品流 | Potatoes, frozen / 冷冻土豆 `cca3d996-be28-4f23-915d-6432bd1bdac3` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 未烹制、水煮或蒸制路线；整颗或切制形式；带皮状态；冻结技术；包装形式和净重；工厂门点位；冻藏时长和温度记录；地域；参考期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　rf_frozen_potatoes_at_plant
+
+计量口径　1 kg 净重冷冻马铃薯产品
 
 ## 4. 计量与单位规则
 
@@ -92,6 +96,7 @@ sync_with: pcr.en-US.md
 | `freezing_packaging` | 冻结与包装 | `required` | 始终纳入 | 前景冻结与包装 | 1 kg 净重冷冻马铃薯产品 |
 | `frozen_storage` | 工厂冻藏 | `required` | 对工厂门所代表的储存时长纳入 | 前景储存 | 1 kg 净重冷冻马铃薯产品及其申报储存时长 |
 | `outbound_distribution` | 冷藏出厂配送 | `excluded_by_default` | 仅当申报研究扩展到生产设施门外时纳入 | 下游配送 | 扩展范围下的吨公里及储存时间 |
+| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：接收、分选、清洗、去皮和切制（`receiving_preparation`）
 
@@ -108,7 +113,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配到生产批次或生产期的实测接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_mass_balance`
@@ -131,7 +136,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或核算平衡后的准备用水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_water`
@@ -154,7 +159,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或核算平衡后的准备工序电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_energy`
@@ -189,7 +194,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量，或接收实测质量减去实测剔除物和可核算损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_mass_balance`
@@ -214,7 +219,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实测的残余物质量，或附有核算证据的质量平衡差额
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_mass_balance`
@@ -237,7 +242,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量或经核算的水平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_water`
@@ -270,7 +275,7 @@ sync_with: pcr.en-US.md
 - 数量规则：等于已烹制路线从准备工序实测或核算后的转移量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：已烹制路线每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooking_mass_balance`
@@ -293,7 +298,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或核算后的烹制与冷却用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：已烹制路线每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_utilities`
@@ -316,7 +321,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或核算的热能消耗，并采用有记录的因子换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：已烹制路线每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_utilities`
@@ -351,7 +356,7 @@ sync_with: pcr.en-US.md
 - 数量规则：申报沥水或脱水后的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：已烹制路线每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_mass_balance`
@@ -376,7 +381,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量或经核算的水平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：已烹制路线每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_utilities`
@@ -409,7 +414,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自适用上游前景过程的实测转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_mass_balance`
@@ -432,7 +437,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或核算后的冻结与包装电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_energy`
@@ -455,7 +460,7 @@ sync_with: pcr.en-US.md
 - 数量规则：物料清单质量加实测或核算后的生产线损耗
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -490,7 +495,7 @@ sync_with: pcr.en-US.md
 - 数量规则：固定参考产出 1 kg 净重冷冻马铃薯产品
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：每参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：
@@ -507,7 +512,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测边角料或包装质量平衡差额
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -532,7 +537,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配到冻结和包装设备的计算制冷剂损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_refrigerant`
@@ -561,7 +566,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归一化至可发运产出的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每发运 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_product_records`
@@ -579,12 +584,14 @@ sync_with: pcr.en-US.md
 
 记录申报储存时长内制冷、风机、照明、除霜及可归属储存辅助设备的电力。
 
+原始记录基准　申报储存时长内每 1 kg 净重冷冻马铃薯参考产品。
+
 - 选定流：供应至场址的电力（Tiangong UUID 未解决）
 - 流属性/单位：Energy / kWh
 - 数量规则：采用占用质量-时间或其他披露的因果驱动因子分配的计量或核算储存电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：申报储存时长内每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_energy`
@@ -619,7 +626,7 @@ sync_with: pcr.en-US.md
 - 数量规则：固定参考产出 1 kg 净重可发运冷冻马铃薯产品
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：每参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：
@@ -636,7 +643,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测库存核销或核算后的储存质量平衡差额
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每发运 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_product_records`
@@ -656,12 +663,14 @@ sync_with: pcr.en-US.md
 
 依据储存系统补充、回收和库存变化记录计算排放到空气的制冷剂，并明确制冷剂物种。
 
+原始记录基准　申报储存时长内每 1 kg 净重冷冻马铃薯参考产品。
+
 - 选定流：排放到空气的制冷剂物种（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：按设备服务及占用质量-时间分配的计算制冷剂损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：申报储存时长内每 1 kg 净重冷冻马铃薯参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_refrigerant`
@@ -675,6 +684,44 @@ sync_with: pcr.en-US.md
   - 基准类型：储存时长（`storage_duration`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
+### 过程：申报门净产量核算（`gate_accounting`）
+
+这里只核对申报量，不新增实际工序、损耗或资源消耗。
+
+#### 输入
+
+##### 产品流
+
+###### 由最后一个纳入工序转入（`declared_gate_transfer`）
+
+仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
+
+- 选定流：Potatoes, frozen / 冷冻土豆 `cca3d996-be28-4f23-915d-6432bd1bdac3`
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
+
+#### 输出
+
+##### 产品流
+
+###### 申报参考输出（`declared_gate_output`）
+
+同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
+
+- 选定流：Potatoes, frozen / 冷冻土豆 `cca3d996-be28-4f23-915d-6432bd1bdac3`
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
+
 ## 7. 分配与共产品处理
 
 | rule_id | 适用对象 | 规则 | source_ids |
@@ -686,22 +733,24 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_mass_balance` | `receiving_preparation` | 原料马铃薯、准备后转移和残余物 | 地磅、接收、批次、转移、剔除和废物记录 | lot_id; received_mass; prepared_transfer_mass; reject_or_residue_mass; destination; inventory_change; timestamp | 校准秤及核算后的生产记录 | kg | 每批次 | 所有被代表的生产日 | 所有纳入的接收和准备生产线 | 按路线汇总可归属质量，除以合格参考产品产出，并核算库存变化 | 校准记录；批次可追溯性；签署的质量平衡核算 |
-| `cp_preparation_water` | `receiving_preparation` | 准备用水和废水 | 水表、发票、罐体和排放记录 | opening_reading; closing_reading; water_source; discharge_quantity; production_period; shared_use_driver | 优先使用校准水表；无专用计量时核算发票或罐体记录 | kg 或采用有记录换算的 m3 | 连续或每生产班次 | 与被代表生产相同的时期 | 所有纳入的准备设备及可归属于产品的卫生清洁 | 扣除非生产及不可归属用水，再归一化至合格产出 | 水表校准；发票；水平衡检查；分配记录 |
-| `cp_preparation_energy` | `receiving_preparation` | 准备工序电力 | 电表和设备运行时间记录 | meter_open; meter_close; runtime; rated_load_if_needed; production_period; shared_use_driver | 优先使用专用电表；否则采用经记录因果分配并与设施电表核算 | kWh | 连续或每班次 | 与被代表生产相同的时期 | 所有纳入的准备设备 | 汇总实测用量或计算核算后的分配用量，并归一化至合格产出 | 电表校准；发票核算；分配工作表 |
-| `cp_cooking_mass_balance` | `cooking_conditioning` | 准备后投入和熟制转移 | 批次和秤记录 | batch_id; route; prepared_input_mass; cooked_output_mass; drain_or_dewater_condition; timestamp | 校准的批次秤或生产线秤 | kg | 每个熟制批次 | 所有被代表的已烹制路线生产 | 所有纳入的水煮、蒸制、冷却和脱水生产线 | 按水煮或蒸制路线汇总，并归一化至各自合格产出 | 校准；批次可追溯性；质量平衡检查 |
-| `cp_cooking_utilities` | `cooking_conditioning` | 烹制用水、废水、蒸汽、燃料和电力 | 计量、供应商、锅炉、批次和排放记录 | carrier; quantity; unit; meter_readings; batch_id; wastewater_quantity; conversion_factor | 条件允许时专用计量；否则采用有记录的工程核算 | kg、kWh、MJ 或供应商单位 | 每批次、班次或计量期 | 与被代表的已烹制路线生产相同的时期 | 所有纳入的烹制、冷却及可归属公用工程设备 | 按路线汇总，避免蒸汽/燃料重复计算，采用有记录的因子换算，并归一化至已烹制路线产出 | 仪表校准；供应商记录；换算工作表；水与能源核算 |
-| `cp_freezing_mass_balance` | `freezing_packaging` | 冻结设备投入和冷冻产出 | 转移、冻结设备和包装记录 | route; input_mass; frozen_net_output_mass; rejected_mass; inventory_change; timestamp | 校准的生产线秤和包装记录 | kg | 每批次或班次 | 所有被代表的冻结生产 | 所有纳入的冻结和包装生产线 | 按路线核算投入、产出、损失和库存变化，并归一化至净重参考产品 | 校准；批次可追溯性；质量平衡检查 |
-| `cp_freezing_energy` | `freezing_packaging` | 冻结与包装电力 | 分表、设施电表、运行时间和生产记录 | meter_open; meter_close; freezer_runtime; defrost_energy; packed_output_mass; shared_use_driver | 优先使用专用分表；否则采用有记录的工程或因果分配 | kWh | 连续或每班次 | 与被代表的冻结生产相同的时期 | 所有纳入的冻结、制冷辅助和包装设备 | 尽可能分开冻结与储存，并将可归属用量归一化至净重包装产出 | 电表校准；发票核算；分配工作表 |
-| `cp_packaging_records` | `freezing_packaging` | 包装投入和废物 | 物料清单、采购、领用、退回和边角料记录 | package_format; material; unit_mass; units_used; scrap_mass; returned_mass; packed_output_mass | 件数乘以经核验单件质量，并与材料领用和边角料核算 | kg | 每种包装形式的批次或生产期 | 与被代表生产相同的时期 | 所有纳入的包装形式和包装生产线 | 按材料计算每 kg 产品净重的净材料投入和边角料 | 供应商规格；抽样称重；库存核算 |
-| `cp_freezing_refrigerant` | `freezing_packaging` | 冻结系统制冷剂损失 | 维护、采购、回收、充注和设备记录 | refrigerant_species; opening_charge; additions; recovery; closing_charge; equipment_id; service_date | 采用经核验维护记录的设备特定质量平衡 | kg | 每次维护且至少每年 | 覆盖被代表生产期 | 服务于被代表生产的所有冻结系统设备 | 计算净损失，并采用设备服务、运行时间或冷负荷驱动因子分配 | 维护证书；钢瓶称重；设备日志；计算工作表 |
-| `cp_storage_product_records` | `frozen_storage` | 储存产品投入、产出、时长和损失 | 仓库管理、发运、核销和温度记录 | lot_id; mass_in; mass_out; entry_time; dispatch_time; write_off_mass; loss_reason; temperature_series | 仓库记录与定期实物盘点核算 | kg 和 d | 每次移动并每日监测 | 完整的申报工厂储存期 | 服务于被代表产品的所有冻藏库房和批次 | 计算占用质量-时间，并将发运加损失与接收及库存变化核算 | 库存核算；批次可追溯性；温度监测完整性 |
-| `cp_storage_energy` | `frozen_storage` | 冻藏电力 | 分表、设施电表、占用和运行记录 | meter_open; meter_close; occupied_mass_time; defrost_energy; shared_use_driver; period | 优先使用专用分表；否则基于储存服务采用有记录的因果分配 | kWh | 连续或每月计量期 | 完整的申报工厂储存期 | 所有纳入的冷库和可归属储存辅助设备 | 将可归属用量分配至占用质量-时间，并归一化至申报参考产品时长 | 电表校准；发票核算；占用记录；分配工作表 |
-| `cp_storage_refrigerant` | `frozen_storage` | 储存系统制冷剂损失 | 维护、采购、回收、充注和设备记录 | refrigerant_species; opening_charge; additions; recovery; closing_charge; equipment_id; service_date | 采用经核验维护记录的设备特定质量平衡 | kg | 每次维护且至少每年 | 覆盖申报的工厂储存期 | 服务于被代表产品的所有储存系统设备 | 计算净损失，并按设备服务及占用质量-时间分配 | 维护证书；钢瓶称重；设备日志；计算工作表 |
+| `cp_receiving_mass_balance` | `receiving_preparation` | 原料马铃薯、准备后转移和残余物 | 地磅、接收、批次、转移、剔除和废物记录 | lot_id; received_mass; prepared_transfer_mass; reject_or_residue_mass; destination; inventory_change; timestamp | 校准秤及核算后的生产记录。按路线汇总可归属质量，除以合格参考产品产出，并核算库存变化 | kg | 每批次 | 所有被代表的生产日 | 所有纳入的接收和准备生产线 | 每 1 kg 参考流 | 校准记录；批次可追溯性；签署的质量平衡核算 |
+| `cp_preparation_water` | `receiving_preparation` | 准备用水和废水 | 水表、发票、罐体和排放记录 | opening_reading; closing_reading; water_source; discharge_quantity; production_period; shared_use_driver | 优先使用校准水表；无专用计量时核算发票或罐体记录。扣除非生产及不可归属用水，再归一化至合格产出 | kg 或采用有记录换算的 m3 | 连续或每生产班次 | 与被代表生产相同的时期 | 所有纳入的准备设备及可归属于产品的卫生清洁 | 每 1 kg 参考流 | 水表校准；发票；水平衡检查；分配记录 |
+| `cp_preparation_energy` | `receiving_preparation` | 准备工序电力 | 电表和设备运行时间记录 | meter_open; meter_close; runtime; rated_load_if_needed; production_period; shared_use_driver | 优先使用专用电表；否则采用经记录因果分配并与设施电表核算。汇总实测用量或计算核算后的分配用量，并归一化至合格产出 | kWh | 连续或每班次 | 与被代表生产相同的时期 | 所有纳入的准备设备 | 每 1 kg 参考流 | 电表校准；发票核算；分配工作表 |
+| `cp_cooking_mass_balance` | `cooking_conditioning` | 准备后投入和熟制转移 | 批次和秤记录 | batch_id; route; prepared_input_mass; cooked_output_mass; drain_or_dewater_condition; timestamp | 校准的批次秤或生产线秤。按水煮或蒸制路线汇总，并归一化至各自合格产出 | kg | 每个熟制批次 | 所有被代表的已烹制路线生产 | 所有纳入的水煮、蒸制、冷却和脱水生产线 | 每 1 kg 参考流 | 校准；批次可追溯性；质量平衡检查 |
+| `cp_cooking_utilities` | `cooking_conditioning` | 烹制用水、废水、蒸汽、燃料和电力 | 计量、供应商、锅炉、批次和排放记录 | carrier; quantity; unit; meter_readings; batch_id; wastewater_quantity; conversion_factor | 条件允许时专用计量；否则采用有记录的工程核算。按路线汇总，避免蒸汽/燃料重复计算，采用有记录的因子换算，并归一化至已烹制路线产出 | kg、kWh、MJ 或供应商单位 | 每批次、班次或计量期 | 与被代表的已烹制路线生产相同的时期 | 所有纳入的烹制、冷却及可归属公用工程设备 | 每 1 kg 参考流 | 仪表校准；供应商记录；换算工作表；水与能源核算 |
+| `cp_freezing_mass_balance` | `freezing_packaging` | 冻结设备投入和冷冻产出 | 转移、冻结设备和包装记录 | route; input_mass; frozen_net_output_mass; rejected_mass; inventory_change; timestamp | 校准的生产线秤和包装记录。按路线核算投入、产出、损失和库存变化，并归一化至净重参考产品 | kg | 每批次或班次 | 所有被代表的冻结生产 | 所有纳入的冻结和包装生产线 | 每 1 kg 参考流 | 校准；批次可追溯性；质量平衡检查 |
+| `cp_freezing_energy` | `freezing_packaging` | 冻结与包装电力 | 分表、设施电表、运行时间和生产记录 | meter_open; meter_close; freezer_runtime; defrost_energy; packed_output_mass; shared_use_driver | 优先使用专用分表；否则采用有记录的工程或因果分配。尽可能分开冻结与储存，并将可归属用量归一化至净重包装产出 | kWh | 连续或每班次 | 与被代表的冻结生产相同的时期 | 所有纳入的冻结、制冷辅助和包装设备 | 每 1 kg 参考流 | 电表校准；发票核算；分配工作表 |
+| `cp_packaging_records` | `freezing_packaging` | 包装投入和废物 | 物料清单、采购、领用、退回和边角料记录 | package_format; material; unit_mass; units_used; scrap_mass; returned_mass; packed_output_mass | 件数乘以经核验单件质量，并与材料领用和边角料核算。按材料计算每 kg 产品净重的净材料投入和边角料 | kg | 每种包装形式的批次或生产期 | 与被代表生产相同的时期 | 所有纳入的包装形式和包装生产线 | 每 1 kg 参考流 | 供应商规格；抽样称重；库存核算 |
+| `cp_freezing_refrigerant` | `freezing_packaging` | 冻结系统制冷剂损失 | 维护、采购、回收、充注和设备记录 | refrigerant_species; opening_charge; additions; recovery; closing_charge; equipment_id; service_date | 采用经核验维护记录的设备特定质量平衡。计算净损失，并采用设备服务、运行时间或冷负荷驱动因子分配 | kg | 每次维护且至少每年 | 覆盖被代表生产期 | 服务于被代表生产的所有冻结系统设备 | 每 1 kg 参考流 | 维护证书；钢瓶称重；设备日志；计算工作表 |
+| `cp_storage_product_records` | `frozen_storage` | 储存产品投入、产出、时长和损失 | 仓库管理、发运、核销和温度记录 | lot_id; mass_in; mass_out; entry_time; dispatch_time; write_off_mass; loss_reason; temperature_series | 仓库记录与定期实物盘点核算。计算占用质量-时间，并将发运加损失与接收及库存变化核算 | kg 和 d | 每次移动并每日监测 | 完整的申报工厂储存期 | 服务于被代表产品的所有冻藏库房和批次 | 每 1 kg 参考流 | 库存核算；批次可追溯性；温度监测完整性 |
+| `cp_storage_energy` | `frozen_storage` | 冻藏电力 | 分表、设施电表、占用和运行记录 | meter_open; meter_close; occupied_mass_time; defrost_energy; shared_use_driver; period | 优先使用专用分表；否则基于储存服务采用有记录的因果分配。将可归属用量分配至占用质量-时间，并归一化至申报参考产品时长 | kWh | 连续或每月计量期 | 完整的申报工厂储存期 | 所有纳入的冷库和可归属储存辅助设备 | 每 1 kg 参考流 | 电表校准；发票核算；占用记录；分配工作表 |
+| `cp_storage_refrigerant` | `frozen_storage` | 储存系统制冷剂损失 | 维护、采购、回收、充注和设备记录 | refrigerant_species; opening_charge; additions; recovery; closing_charge; equipment_id; service_date | 采用经核验维护记录的设备特定质量平衡。计算净损失，并按设备服务及占用质量-时间分配 | kg | 每次维护且至少每年 | 覆盖申报的工厂储存期 | 服务于被代表产品的所有储存系统设备 | 每 1 kg 参考流 | 维护证书；钢瓶称重；设备日志；计算工作表 |
 
 ### 计算规则
 
